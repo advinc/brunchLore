@@ -16,6 +16,12 @@ layout: default
   </aside>
   <a class="read" href="{{ today.url | relative_url }}">Read the whole card</a>
 </article>
+{% assign crumb = site.data.crumbs | sample %}
+<aside class="crumb" aria-labelledby="crumb-h">
+  <h2 id="crumb-h">Overheard at brunch</h2>
+  <p>{{ crumb.text }}</p>
+  <p class="src">Source: <a href="{{ crumb.source_url }}" rel="noopener noreferrer">{{ crumb.source_name }}</a></p>
+</aside>
 <section class="list" aria-labelledby="more">
   <h2 id="more">More from the table</h2>
   <ol>

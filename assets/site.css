@@ -49,3 +49,8 @@ a { color: var(--num); }
 .page h2 { font-family: "Space Grotesk", sans-serif; font-size: 21px; margin-top: 28px; }
 .foot { color: var(--muted); font-size: 13px; padding-top: 30px; padding-bottom: 40px; border-top: 1px solid var(--line); margin-top: 30px; }
 .foot a { color: var(--muted); }
+.crumb { border: 2px dashed var(--card); border-radius: 18px; padding: 16px 18px; margin: 26px 0 8px; }
+.crumb h2 { font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--num); margin: 0 0 6px; }
+.crumb p { margin: 0; }
+.crumb .src { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.crumb .src a { color: var(--muted); }
