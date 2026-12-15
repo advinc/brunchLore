@@ -14,7 +14,7 @@ permalink: /feed.json
     "favorites": {% if site.data.favorites %}{{ site.data.favorites | jsonify }}{% else %}[]{% endif %}
   },
   "items": [
-  {% for p in site.posts limit: 200 %}{% assign slug = p.slug %}{% capture img %}/assets/cards/{{ p.date | date: '%Y-%m-%d' }}-{{ slug }}.png{% endcapture %}
+  {% for p in site.posts limit: 1000 %}{% assign slug = p.slug %}{% capture img %}/assets/cards/{{ p.date | date: '%Y-%m-%d' }}-{{ slug }}.png{% endcapture %}
     {
       "id": {{ slug | jsonify }},
       "url": {{ p.url | absolute_url | jsonify }},
