@@ -1,0 +1,13 @@
+---
+layout: default
+title: Archive
+permalink: /archive/
+---
+<section class="list page">
+  <h1>Every card so far</h1>
+  <ol>
+  {% for p in site.posts %}
+    <li><a href="{{ p.url | relative_url }}"><span class="n">{{ p.lane }}</span>{{ p.title }}</a></li>
+  {% endfor %}
+  </ol>
+</section>

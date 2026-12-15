@@ -1,0 +1,29 @@
+---
+layout: default
+---
+<article class="card">
+  <div class="card-top">
+    <span class="chip">{{ page.lane }}</span>
+    <span class="num">{{ page.series | default: "Daily Inquiry" }}{% if page.number %} #{{ page.number }}{% endif %}</span>
+  </div>
+  <h1>{{ page.title }}</h1>
+  <p class="byline">{{ page.date | date: "%B %-d, %Y" }} · {{ page.author | default: site.pen_name }}</p>
+  <div class="body">{{ content }}</div>
+  {% if page.starter %}
+  <aside class="starter">
+    <div class="label">Conversation starter</div>
+    <p>{{ page.starter }}</p>
+  </aside>
+  {% endif %}
+  {% if page.sources %}
+  <p class="sources">Source{% if page.sources.size > 1 %}s{% endif %}:
+  {% for s in page.sources %}<a href="{{ s.url }}" rel="noopener noreferrer">{{ s.name }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+  {% endif %}
+</article>
+<div class="actions">
+  <button class="share" type="button" data-title="{{ page.title | escape }}" data-text="{{ page.starter | escape }}">Share this card</button>
+</div>
+<nav class="pager" aria-label="More inquiries">
+  {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+  {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title }} →</a>{% endif %}
+</nav>

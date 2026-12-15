@@ -1,0 +1,26 @@
+---
+layout: default
+---
+{% assign today = site.posts.first %}
+<p class="intro">{{ site.tagline }}</p>
+<article class="card">
+  <div class="card-top">
+    <span class="chip">{{ today.lane }}</span>
+    <span class="num">Today's card</span>
+  </div>
+  <h1><a href="{{ today.url | relative_url }}">{{ today.title }}</a></h1>
+  <p class="dek">{{ today.dek }}</p>
+  <aside class="starter">
+    <div class="label">Conversation starter</div>
+    <p>{{ today.starter }}</p>
+  </aside>
+  <a class="read" href="{{ today.url | relative_url }}">Read the whole card</a>
+</article>
+<section class="list" aria-labelledby="more">
+  <h2 id="more">More from the table</h2>
+  <ol>
+  {% for p in site.posts offset: 1 limit: 10 %}
+    <li><a href="{{ p.url | relative_url }}"><span class="n">{{ forloop.index }}</span>{{ p.title }}</a></li>
+  {% endfor %}
+  </ol>
+</section>
