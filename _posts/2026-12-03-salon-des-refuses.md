@@ -3,7 +3,7 @@ layout: post
 redirect_from: /2026/12/15/salon-des-refuses/
 title: "The 1863 art show made entirely of rejects"
 number: 2
-date: 2026-12-13 07:00:00 -0500
+date: 2026-12-03 07:00:00 -0500
 lane: Art history
 topic: History
 dek: "What happens when the art world's gatekeepers say no to thousands of paintings at once?"

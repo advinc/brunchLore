@@ -2,7 +2,7 @@
 layout: post
 title: "Who named brunch?"
 number: 4
-date: 2026-12-15 07:00:00 -0500
+date: 2026-12-05 07:00:00 -0500
 lane: Food history
 dek: "Every meal has a story. Brunch has a pitch."
 starter: "Brunch started as a 19th-century opinion piece, and its first selling point was that it puts you in a good temper."

@@ -3,7 +3,7 @@ layout: post
 redirect_from: /2026/12/15/mephitic-and-execrable/
 title: '"Mephitic" and "execrable," two insults with ancient roots'
 number: 3
-date: 2026-12-14 07:00:00 -0500
+date: 2026-12-04 07:00:00 -0500
 lane: Words
 dek: 'Where do gloriously dramatic words like "mephitic" and "execrable" come from, and how do you say them without tripping?'
 starter: '"Sacred" and "execrable" share a Latin root, and a stinky Roman-era goddess gave her name to the skunk.'

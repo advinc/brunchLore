@@ -3,7 +3,7 @@ layout: post
 redirect_from: /2026/12/15/ant-survives-skyscraper-fall/
 title: "Why an ant can survive a fall from a skyscraper"
 number: 1
-date: 2026-12-12 07:00:00 -0500
+date: 2026-12-02 07:00:00 -0500
 lane: Science
 dek: "Drop an ant off the top of a skyscraper and it walks away. Drop a horse off a barn roof and, well, don't."
 starter: "For an ant, falling off a skyscraper is less dangerous than being stepped on at the bottom."
