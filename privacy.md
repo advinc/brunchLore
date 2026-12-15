@@ -21,7 +21,7 @@ Brunchlore changes colors with the time of day. Your browser reads its own clock
 
 ## Sharing
 
-The "Share this card" button opens your device's own share menu or copies the link. We don't load any social-media share widgets, so those companies don't see your visit.
+The "Share this card" button opens your device's own share menu or copies the link. The WhatsApp, Facebook, X, Pinterest, text and email buttons are plain links: nothing from those companies loads on Brunchlore, so they learn nothing about your visit unless you tap one, and then only what their own site collects.
 
 ## Our host
 

@@ -20,8 +20,17 @@ layout: default
   {% for s in page.sources %}<a href="{{ s.url }}" rel="noopener noreferrer">{{ s.name }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
   {% endif %}
 </article>
+{% assign u = page.url | absolute_url | url_encode %}{% assign t = page.starter | append: " " | url_encode %}
 <div class="actions">
   <button class="share" type="button" data-title="{{ page.title | escape }}" data-text="{{ page.starter | escape }}">Share this card</button>
+  <div class="sharelinks" aria-label="Share on">
+    <a href="sms:?&amp;body={{ t }}{{ u }}">Text</a>
+    <a href="https://wa.me/?text={{ t }}{{ u }}" rel="noopener noreferrer">WhatsApp</a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u={{ u }}" rel="noopener noreferrer">Facebook</a>
+    <a href="https://x.com/intent/post?text={{ t }}&amp;url={{ u }}" rel="noopener noreferrer">X</a>
+    <a href="https://www.pinterest.com/pin/create/button/?url={{ u }}&amp;description={{ t }}" rel="noopener noreferrer">Pinterest</a>
+    <a href="mailto:?subject={{ page.title | url_encode }}&amp;body={{ t }}{{ u }}">Email</a>
+  </div>
 </div>
 <nav class="pager" aria-label="More inquiries">
   {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}

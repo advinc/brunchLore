@@ -32,7 +32,10 @@ a { color: var(--num); }
 .starter p { margin: 4px 0 0; font-size: 18px; font-weight: 600; line-height: 1.4; }
 .sources { font-size: 13px; margin: 16px 0 0; }
 .read { display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; font-weight: 700; }
-.actions { display: flex; }
+.actions { display: flex; flex-direction: column; gap: 10px; }
+.sharelinks { display: flex; flex-wrap: wrap; gap: 8px; }
+.sharelinks a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 99px; color: var(--text); text-decoration: none; font-size: 14px; font-weight: 600; }
+.sharelinks a:hover { border-color: var(--share); }
 .share { width: 100%; min-height: 50px; border: 0; border-radius: 14px; background: var(--share); color: var(--onShare); font: 700 16px Inter, sans-serif; cursor: pointer; }
 .pager { display: flex; justify-content: space-between; gap: 16px; margin: 22px 0; font-size: 15px; }
 .pager a { color: var(--text); }
