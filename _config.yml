@@ -3,8 +3,8 @@ title: Brunchlore
 tagline: One small, curious question a day, served with history and a side of wit.
 pen_name: The Brunchlore Desk     # byline shown on posts. Never put a real name here.
 description: A daily card of history, science, words and DIY curiosities. Read in two minutes, repeat at dinner.
-url: "https://advinc.github.io"
-baseurl: "/brunchlore"
+url: "https://brunchlore.com"
+baseurl: ""
 permalink: /:year/:month/:day/:title/
 timezone: America/New_York
 markdown: kramdown
