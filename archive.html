@@ -5,6 +5,11 @@ permalink: /archive/
 ---
 <section class="list page">
   <h1>Every card so far</h1>
+  <form class="archive-search" role="search" action="{{ '/search/' | relative_url }}" method="get">
+    <label for="aq" class="skip">Search every card</label>
+    <input id="aq" name="q" type="search" placeholder="Search every card">
+    <button type="submit">Search</button>
+  </form>
   <ol>
   {% for p in site.posts %}
     <li><a href="{{ p.url | relative_url }}"><span class="n">{{ p.lane }}</span>{{ p.title }}</a></li>

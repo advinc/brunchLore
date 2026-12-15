@@ -54,3 +54,21 @@ a { color: var(--num); }
 .crumb p { margin: 0; }
 .crumb .src { font-size: 13px; color: var(--muted); margin-top: 8px; }
 .crumb .src a { color: var(--muted); }
+.search label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+.search input[type=search] { width: 100%; min-height: 52px; padding: 0 16px; border-radius: 14px; border: 2px solid var(--card); background: transparent; color: var(--text); font: 500 18px Inter, sans-serif; }
+.search input[type=search]::placeholder { color: var(--muted); }
+.search input[type=search]:focus { outline: 3px solid var(--card); outline-offset: 2px; }
+.lanes { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+.lanes button { min-height: 44px; padding: 0 14px; border-radius: 99px; border: 1.5px solid var(--line); background: transparent; color: var(--text); font: 600 14px Inter, sans-serif; cursor: pointer; }
+.lanes button[aria-pressed=true] { background: var(--card); color: var(--ink); border-color: var(--card); }
+.count { color: var(--muted); font-size: 14px; }
+.results { list-style: none; padding: 0; margin: 0; }
+.results li a { display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--text); text-decoration: none; }
+.results .meta { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--num); }
+.results .t { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 20px; line-height: 1.2; }
+.results .snip { font-size: 15px; color: var(--muted); }
+.results mark { background: var(--card); color: var(--ink); border-radius: 3px; padding: 0 2px; }
+.results .none { color: var(--muted); padding: 14px 0; }
+.archive-search { display: flex; gap: 8px; margin: 8px 0 18px; }
+.archive-search input { flex: 1; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 2px solid var(--line); background: transparent; color: var(--text); font: 500 16px Inter, sans-serif; }
+.archive-search button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--share); color: var(--onShare); font: 700 15px Inter, sans-serif; cursor: pointer; }

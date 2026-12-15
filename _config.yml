@@ -5,7 +5,8 @@ pen_name: The Brunchlore Desk     # byline shown on posts. Never put a real name
 description: A daily card of history, science, words and DIY curiosities. Read in two minutes, repeat at dinner.
 url: "https://brunchlore.com"
 baseurl: ""
-permalink: /:year/:month/:day/:title/
+permalink: /:title/
 timezone: America/New_York
 markdown: kramdown
 exclude: [README.md, LICENSE, LICENSE-content.md]
+plugins: [jekyll-redirect-from]

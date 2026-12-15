@@ -1,0 +1,18 @@
+---
+layout: default
+title: Search
+permalink: /search/
+---
+<section class="page search">
+  <h1>Search every card</h1>
+  <form role="search" action="{{ '/search/' | relative_url }}" method="get" onsubmit="return false">
+    <label for="q">Search by word, topic or name</label>
+    <input id="q" name="q" type="search" autocomplete="off" placeholder="Try ants, Manet or Latin" autofocus>
+  </form>
+  <div class="lanes" id="lanes" aria-label="Filter by lane"></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <ol class="results" id="results"></ol>
+  <noscript><p>Search needs JavaScript. The <a href="{{ '/archive/' | relative_url }}">archive</a> lists every card.</p></noscript>
+</section>
+<script>window.SEARCH_INDEX = {{ '/search.json' | relative_url | jsonify }};</script>
+<script src="{{ '/assets/search.js' | relative_url }}" defer></script>
