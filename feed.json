@@ -1,0 +1,37 @@
+---
+layout: null
+permalink: /feed.json
+---
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": {{ site.title | jsonify }},
+  "home_page_url": {{ '/' | absolute_url | jsonify }},
+  "feed_url": {{ '/feed.json' | absolute_url | jsonify }},
+  "description": {{ site.tagline | jsonify }},
+  "authors": [{ "name": {{ site.pen_name | jsonify }} }],
+  "_brunchlore": {
+    "schema": 1,
+    "favorites": {% if site.data.favorites %}{{ site.data.favorites | jsonify }}{% else %}[]{% endif %}
+  },
+  "items": [
+  {% for p in site.posts limit: 200 %}{% assign slug = p.slug %}{% capture img %}/assets/cards/{{ p.date | date: '%Y-%m-%d' }}-{{ slug }}.png{% endcapture %}
+    {
+      "id": {{ slug | jsonify }},
+      "url": {{ p.url | absolute_url | jsonify }},
+      "title": {{ p.title | jsonify }},
+      "summary": {{ p.dek | jsonify }},
+      "content_html": {{ p.content | jsonify }},
+      "date_published": {{ p.date | date_to_xmlschema | jsonify }},
+      "image": {{ img | absolute_url | jsonify }},
+      "_brunchlore": {
+        "number": {{ p.number | default: 0 }},
+        "lane": {{ p.lane | jsonify }},
+        "topic": {{ p.topic | default: p.lane | jsonify }},
+        "starter": {{ p.starter | jsonify }},
+        "after_hours": {% if p.after_hours %}true{% else %}false{% endif %},
+        "sources": {% if p.sources %}{{ p.sources | jsonify }}{% else %}[]{% endif %}
+      }
+    }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+  ]
+}
