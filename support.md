@@ -1,0 +1,24 @@
+---
+layout: default
+title: Help
+permalink: /support/
+---
+<section class="page" markdown="1">
+
+# Help
+
+**Where do new cards come from?** A new card is posted on brunchlore.com most days. The app and the Home Screen widget pick it up automatically. Pull down on the Today screen to check right away.
+
+**Do I need an account?** No. Reading, liking, saving and sharing all work without one. Your likes, saved cards and settings stay on your phone.
+
+**How do I change the colors?** In the app, open Settings > Theme. Brunch o'clock changes colors with the time of day; you can also pick one palette to keep.
+
+**How do I add the widget?** Press and hold an empty spot on your Home Screen, tap Edit > Add Widget, and search for Brunchlore.
+
+**How do I turn off the daily reminder?** Settings > Daily reminder in the app, or Notifications in your iPhone's Settings app.
+
+**What is After Hours?** The cheeky side of history: royal affairs, Victorian scandals and odd old words. Witty, never explicit. You can hide it in Settings.
+
+**Spotted a mistake or need help?** Email [hello@brunchlore.com](mailto:hello@brunchlore.com). Corrections get fixed on the card itself.
+
+</section>

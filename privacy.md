@@ -19,6 +19,10 @@ Nothing. This site has no accounts, no comments, no sign-up forms, no ads, no an
 
 Brunchlore changes colors with the time of day. Your browser reads its own clock to pick the colors. That happens entirely on your device and is never sent anywhere.
 
+## The iPhone app
+
+The Brunchlore app works the same way: no account, no ads, no analytics and no tracking. It downloads cards from brunchlore.com. Your likes, saved cards, theme and reminder time are stored only on your phone and are erased when you delete the app. The daily reminder is scheduled by your phone itself; no server sends it. The Home Screen widget downloads today's card from brunchlore.com and nothing else.
+
 ## Sharing
 
 The "Share this card" button opens your device's own share menu or copies the link. The WhatsApp, Facebook, X, Pinterest, text and email buttons are plain links: nothing from those companies loads on Brunchlore, so they learn nothing about your visit unless you tap one, and then only what their own site collects.
