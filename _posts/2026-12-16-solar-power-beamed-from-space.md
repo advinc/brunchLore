@@ -4,8 +4,8 @@ title: "Has anyone beamed solar power down from space yet?"
 number: 81
 date: 2026-12-16 07:00:00 -0500
 lane: "Science"
-dek: "A viral post says Japan just sent solar power down from orbit. What has actually happened?"
-starter: "In 2023, a Caltech test in orbit beamed power about a foot, lit two LEDs, and a rooftop in Pasadena caught the signal."
+dek: "A viral post says Japan already beamed solar power to Earth. It hasn't yet, so who has come closest?"
+starter: "In 2023, a Caltech satellite in orbit sent power wirelessly across about one foot of space and lit two tiny LEDs."
 sources:
   - name: "Japan Space Systems, OHISAMA project lecture (2025)"
     url: https://www.jspacesystems.or.jp/jss/wp-content/uploads/2025/11/lecture-3.pdf
