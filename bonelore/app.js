@@ -96,6 +96,7 @@
       card.append(btn);
     }
     out.append(card);
+    out.append(reportCard(q, r));
     // Graph for one-variable equations
     const plot = plotFor(r, q);
     if (plot) out.append(h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, 'See it on a graph'), plot.canvas, h('p', { class: 'small muted' }, plot.caption, ' ', h('a', { href: '#calculators' }, 'How to do this on your graphing calculator'), '.')));
@@ -112,6 +113,14 @@
     const tl = topicLinks(r.topic); if (tl) out.append(tl);
     out.append(videoLinks(r.topic));
     if (plot) plot.draw();
+  }
+  function reportCard(q, r) {
+    const body = `Problem: ${q}\nBonelore's answer: ${r.answerText || r.answer || '(none)'}\n\nWhat looks wrong:\n`;
+    const mail = `mailto:hello@brunchlore.com?subject=${encodeURIComponent('Bonelore mistake report')}&body=${encodeURIComponent(body)}`;
+    return h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, 'Check it, and tell us if it\'s wrong'),
+      h('p', { class: 'small' }, 'Plug the answer back into the original problem, by hand or on a calculator, and compare it with a textbook answer key when there is one. Bonelore can make mistakes.'),
+      h('p', {}, h('a', { class: 'btn sm', href: mail }, '✉️ Report a mistake')),
+      h('p', { class: 'small muted' }, 'This opens your own email app with the problem filled in. Nothing is sent unless you send it.'));
   }
   function cleanErr(m) { return String(m).replace(/\(char \d+\)/, '').replace(/^Undefined symbol/, 'Unknown word or letter:'); }
 
