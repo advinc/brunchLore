@@ -7,9 +7,11 @@ permalink: /privacy/
 
 # Privacy policy
 
-*Last updated December 15, 2026*
+*Last updated December 16, 2026*
 
-The short version: Brunchlore doesn't collect anything about you.
+This policy covers the Brunchlore website and the apps published under Brunchlore: the Brunchlore app and Seedline.
+
+The short version: Brunchlore and its apps don't collect anything about you. The one exception is Seedline Pro, an optional paid feature you have to turn on yourself, explained below.
 
 ## What we collect
 
@@ -19,9 +21,19 @@ Nothing. This site has no accounts, no comments, no sign-up forms, no ads, no an
 
 Brunchlore changes colors with the time of day. Your browser reads its own clock to pick the colors. That happens entirely on your device and is never sent anywhere.
 
-## The iPhone app
+## The Brunchlore iPhone app
 
 The Brunchlore app works the same way: no account, no ads, no analytics and no tracking. It downloads cards from brunchlore.com. Your likes, saved cards, theme and reminder time are stored only on your phone and are erased when you delete the app. The daily reminder is scheduled by your phone itself; no server sends it. The Home Screen widget downloads today's card from brunchlore.com and nothing else.
+
+## Seedline, the plant app
+
+Seedline keeps your plants, photos, health checks and care logs on your iPhone. It has no account, no ads, no analytics and no tracking, and deleting the app deletes your data. To work, it asks a few services for information:
+
+- **Apple Weather:** the city you type for an outdoor plant, so Apple can return that day's sun, rain and temperature.
+- **PubChem** (U.S. National Library of Medicine): the name of a plant compound, such as "linalool", to show its formula. Nothing about you is sent.
+- **brunchlore.com:** a small settings file that turns features on or off. Nothing is sent.
+
+Seedline Pro, an optional subscription, sends a plant's photo, details, typed location and care log to our server, which asks Anthropic's Claude AI to research it. It only runs after you subscribe and turn on "Allow AI research". The [Seedline privacy policy](/seedline/privacy/) has the full details.
 
 ## Sharing
 
@@ -37,7 +49,7 @@ Cards link to their sources, such as Wikipedia or dictionaries. Those sites have
 
 ## Children
 
-Brunchlore is written for a general audience and collects no personal information from anyone, including children under 13.
+Brunchlore and Seedline are written for a general audience and collect no personal information from anyone, including children under 13.
 
 ## Changes
 
