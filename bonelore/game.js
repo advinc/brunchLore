@@ -95,6 +95,16 @@
     b.append(g);
     const ds = S.daily.streak || 0;
     if (ds) b.append(h('p', { class: 'small muted' }, `🔥 Daily streak: ${ds} day${ds > 1 ? 's' : ''}.`));
+    if (PASS.enforce) {
+      const post = (action) => window.webkit.messageHandlers.bonelore.postMessage({ action });
+      if (hasPass()) b.insertBefore(h('p', { class: 'small muted gpassline' }, '🎟️ Game Night Pass is on: unlimited games. Thank you!'), g);
+      else {
+        const left = Math.max(0, PASS.freePerDay - (S.plays[today()] || 0));
+        b.insertBefore(h('div', { class: 'card gpassline' },
+          h('p', { class: 'small', style: 'margin:0 0 8px' }, `${left} of ${PASS.freePerDay} free games left today. The Daily challenge is always free. The Game Night Pass unlocks unlimited games for your whole family.`),
+          h('div', { class: 'row' }, h('button', { class: 'btn sm', type: 'button', onclick: () => post('pass') }, '🎟️ Game Night Pass'), h('button', { class: 'btn sm ghost', type: 'button', onclick: () => post('restore') }, 'Restore purchases'))), g);
+      }
+    }
   }
   function start(id) {
     if (id !== 'daily' && !allowed()) { box().innerHTML = ''; box().append(passCard()); return; }
@@ -308,7 +318,7 @@
   }
 
   // When a purchase or restore finishes, leave the pass card.
-  window.addEventListener('bonelorepass', () => { if (hasPass() && $('.gpass')) home(); });
+  window.addEventListener('bonelorepass', () => { if ($('.gpass') ? hasPass() : $('.gpassline')) home(); });
 
   let shown = false;
   window.BoneloreGame = { show(arg) { if (!shown || arg === 'home') { shown = true; home(); } if (arg && ['party', 'climb', 'sprint', 'daily', 'target'].includes(arg)) start(arg); }, PASS };
