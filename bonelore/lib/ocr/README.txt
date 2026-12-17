@@ -1,0 +1,1 @@
+tesseract.js 7.0.0 and tesseract.js-core 7.0.0 (Apache-2.0, github.com/naptha/tesseract.js), English data from tessdata (Apache-2.0) via @tesseract.js-data/eng 1.0.0. Served from this site; nothing is sent elsewhere.

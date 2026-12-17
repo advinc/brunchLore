@@ -69,3 +69,38 @@ canvas.plot{width:100%;height:260px;border:1px solid var(--line);border-radius:1
 .tag-pill{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
 .view{display:none}.view.on{display:block}
 .katex{font-size:1.06em}
+/* steps behind their own links */
+.steps details.step{border:0;padding:0}.steps details.step summary{list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.steps details.step summary::-webkit-details-marker{display:none}
+.steps .open-hint{font-size:.82rem;color:var(--accent);font-weight:600;white-space:nowrap;text-decoration:underline}
+.steps details[open] .open-hint{display:none}
+.steps .stepbody{padding-top:4px}
+.proof li .d div{overflow-x:auto}
+.photo{margin-top:12px;padding:12px;border:1.5px dashed var(--line);border-radius:12px}
+.photo .line{margin:6px 0}
+/* watch feed */
+#watchChips{margin:12px 0}
+#watchFeed{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.vtile{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
+.vtile .play{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-size:.95rem}
+/* worksheets */
+.sheethead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.namelines{display:flex;gap:30px;flex-wrap:wrap;margin:14px 0 4px}
+.sheetlist{padding-left:28px;margin:16px 0}.sheetlist li{padding:8px 4px;break-inside:avoid}
+.sheetlist.two{columns:2;column-gap:36px}.sheetlist.space li{padding-bottom:90px}
+.keylist{padding-left:28px}.keylist>li{padding:10px 0;border-top:1px solid var(--line);break-inside:avoid}
+.keyans{margin:4px 0}.steps.compact li{padding:6px 0 6px 36px}.steps.compact li::before{width:24px;height:24px;top:6px;font-size:.78rem}
+.printhead{display:none}
+@media print{
+  body{background:#fff;color:#000;font-size:12pt}
+  .top,.tabs,.foot,.noprint,#recentCard,.ask,.hero,.view>p.muted,.view>h1{display:none!important}
+  .card{box-shadow:none;border:0;padding:0;margin:0 0 14pt;background:#fff}
+  main{padding:0;max-width:none}
+  body.print-solve #v-solve>.card,body.print-solve #out>.card:not(.answer):not(.proofcard):not(.stepscard){display:none}
+  body.print-solve .printhead{display:block}
+  body.print-solve #out>.card.noprint{display:none}
+  body.print-sheet #v-practice>*:not(#sheet){display:none!important}
+  body.print-sheet .keypage{break-before:page}
+  .steps details.step summary .open-hint{display:none}
+  canvas.plot{max-height:200pt}
+}

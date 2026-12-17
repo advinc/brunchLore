@@ -41,7 +41,7 @@ Bowerlore keeps everything you write on your iPhone or iPad: children's first na
 
 ## Bonelore, the math app
 
-Bonelore solves math problems step by step on your device, on the web at [brunchlore.com/bonelore](/bonelore/) and in the iPhone app. The problems you type, your practice work and the numbers you put into its formula tools are never sent anywhere. It has no account, no ads, no analytics and no tracking. Your last few problems are kept in your browser or on your phone so you can tap them again, and you can clear them at any time. Links to free textbooks, videos and research sites are plain links that load nothing until you tap them. The [Bonelore privacy policy](/bonelore/privacy/) has the full details.
+Bonelore solves math problems step by step on your device, on the web at [brunchlore.com/bonelore](/bonelore/) and in the iPhone app. The problems you type, your practice work and the numbers you put into its formula tools are never sent anywhere. It has no account, no ads, no analytics and no tracking. Your last few problems are kept in your browser or on your phone so you can tap them again, and you can clear them at any time. Photos of homework are read on your device (Apple Vision on iPhone, a built-in reader on the web) and are never uploaded or saved. Links to free textbooks, videos and research sites are plain links that load nothing until you tap them, and videos never play inside Bonelore. The [Bonelore privacy policy](/bonelore/privacy/) has the full details.
 
 ## Sharing
 

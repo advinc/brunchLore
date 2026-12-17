@@ -301,5 +301,36 @@
   /* Standard atomic weights (IUPAC, rounded) for the molar mass tool. */
   const ATOMIC = { H: 1.008, He: 4.0026, Li: 6.94, Be: 9.0122, B: 10.81, C: 12.011, N: 14.007, O: 15.999, F: 18.998, Ne: 20.180, Na: 22.990, Mg: 24.305, Al: 26.982, Si: 28.085, P: 30.974, S: 32.06, Cl: 35.45, Ar: 39.948, K: 39.098, Ca: 40.078, Sc: 44.956, Ti: 47.867, V: 50.942, Cr: 51.996, Mn: 54.938, Fe: 55.845, Co: 58.933, Ni: 58.693, Cu: 63.546, Zn: 65.38, Ga: 69.723, Ge: 72.630, As: 74.922, Se: 78.971, Br: 79.904, Kr: 83.798, Rb: 85.468, Sr: 87.62, Y: 88.906, Zr: 91.224, Mo: 95.95, Ag: 107.87, Cd: 112.41, Sn: 118.71, Sb: 121.76, I: 126.90, Xe: 131.29, Cs: 132.91, Ba: 137.33, W: 183.84, Pt: 195.08, Au: 196.97, Hg: 200.59, Pb: 207.2, Bi: 208.98, Rn: 222, Ra: 226, U: 238.03 };
 
-  window.ML_CONTENT = { CHANNELS, SUBJECTS, MORE_BOOKS, RESEARCH, CALCULATORS, TOOLS, ATOMIC, YT, KA };
+
+  /* Watch feed: channels that teachers, education departments and math societies have recognised.
+     Each entry says why it is on the list and links to the source. Videos open on YouTube; nothing is embedded. */
+  const BONELORE_CHANNEL = ''; // set to the YouTube handle (without @) once Bonelore's channel is live
+  const WATCH = [
+    { id: 'khan', name: 'Khan Academy', groups: ['math', 'science'],
+      why: 'Free lessons on every school math and science subject. Founder Sal Khan was named to the TIME 100 in 2012.',
+      src: 'https://en.wikipedia.org/wiki/Sal_Khan', srcName: 'Wikipedia: Sal Khan' },
+    { id: 'woo', name: 'Eddie Woo', search: 'Eddie Woo WooTube', subjects: ['prealgebra', 'algebra1', 'geometry', 'algebra2', 'trig', 'precalc', 'calc1', 'stats'],
+      why: 'A Sydney high school math teacher who films his real lessons. Global Teacher Prize top 10 finalist and Australia\'s Local Hero, both in 2018.',
+      src: 'https://www.sbs.com.au/news/article/sydney-maths-teacher-behind-wootube-in-worlds-top-10/10m5c0rwp', srcName: 'SBS News, 2018' },
+    { id: 'leonard', name: 'Professor Leonard', subjects: ['prealgebra', 'algebra1', 'algebra2', 'precalc', 'calc1', 'calc2', 'calc3', 'stats', 'diffeq'],
+      why: 'Full-length college lectures from a California math professor. Featured by the NSW Department of Education in "Maths teachers who became YouTube stars".',
+      src: 'https://education.nsw.gov.au/teaching-and-learning/curriculum/mathematics/everyday-maths/careers/maths-teachers-who-became-youtube-stars', srcName: 'NSW Department of Education' },
+    { id: 'krista', name: 'Krista King', search: 'Krista King math', subjects: ['algebra1', 'algebra2', 'precalc', 'calc1', 'calc2', 'calc3', 'stats', 'linalg', 'diffeq'],
+      why: 'Short, clear worked examples from pre-algebra to calculus. Featured by the NSW Department of Education in the same list.',
+      src: 'https://education.nsw.gov.au/teaching-and-learning/curriculum/mathematics/everyday-maths/careers/maths-teachers-who-became-youtube-stars', srcName: 'NSW Department of Education' },
+    { id: 'b3', name: '3Blue1Brown', subjects: ['calc1', 'calc2', 'linalg', 'diffeq', 'stats', 'physics'],
+      why: 'Animated explanations of why the math works. Its creator co-taught MIT\'s Introduction to Computational Thinking, and the videos have been featured in Quanta Magazine.',
+      src: 'https://en.wikipedia.org/wiki/3Blue1Brown', srcName: 'Wikipedia: 3Blue1Brown' },
+    { id: 'numberphile', name: 'Numberphile', groups: ['math'], fun: true,
+      why: 'Mathematicians talking about numbers and puzzles. Creator Brady Haran won the 2024 Christopher Zeeman Medal for communicating mathematics.',
+      src: 'https://www.lms.ac.uk/news/brady-haran-2024-christopher-zeeman-medal', srcName: 'London Mathematical Society' },
+    { id: 'standup', name: 'Stand-up Maths', search: 'Stand-up Maths Matt Parker', groups: ['math'], fun: true,
+      why: 'Matt Parker\'s funny, careful math videos. He won the 2020 Christopher Zeeman Medal, and the citation names this channel.',
+      src: 'https://www.lms.ac.uk/news-entry/17072020-1434/matt-parker-awarded-2020-christopher-zeeman-medal', srcName: 'London Mathematical Society' },
+    { id: 'mit', name: 'MIT OpenCourseWare', search: 'MIT OpenCourseWare', subjects: ['calc1', 'calc2', 'calc3', 'linalg', 'diffeq', 'stats', 'physics', 'chemistry', 'biology'],
+      why: 'Real MIT lectures and recitations, published free by MIT.',
+      src: 'https://ocw.mit.edu/', srcName: 'MIT OpenCourseWare' },
+  ];
+  const YTS = (q) => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+  window.ML_CONTENT = { WATCH, BONELORE_CHANNEL, YTS, CHANNELS, SUBJECTS, MORE_BOOKS, RESEARCH, CALCULATORS, TOOLS, ATOMIC, YT, KA };
 })();

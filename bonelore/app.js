@@ -18,7 +18,7 @@
   const keyify = (s) => s.split(/(\[[^\]]+\])/).map((p) => (/^\[.+\]$/.test(p) ? h('span', { class: 'kbd' }, p.slice(1, -1)) : p));
 
   /* ---------------- routing ---------------- */
-  const views = ['solve', 'practice', 'subjects', 'calculators', 'research'];
+  const views = ['solve', 'practice', 'watch', 'subjects', 'calculators', 'research'];
   function route() {
     const raw = decodeURIComponent(location.hash.slice(1));
     let [v, arg] = raw.split(/=(.*)/s);
@@ -27,6 +27,7 @@
     document.querySelectorAll('#tabs a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
     if (v === 'solve' && arg) { $('#q').value = arg; solve(); }
     if (v === 'practice' && arg && E.GEN[arg]) { $('#ptopic').value = arg; newPractice(); }
+    if (v === 'watch') showWatch(arg);
     if (v === 'subjects' && arg) { arg.split(',').forEach((id) => picked.add(id)); renderSubjects(); }
     if (v === 'calculators' && !gDrawn) { gDrawn = true; setTimeout(drawGraph, 30); }
     window.scrollTo(0, 0);
@@ -60,12 +61,18 @@
     const ul = h('ul', { class: 'links' });
     ch.forEach((c) => ul.append(h('li', {}, ext(C.YT(C.CHANNELS[c].handle, name), `${C.CHANNELS[c].name}: ${name}`))));
     ul.append(h('li', {}, ext(`https://www.khanacademy.org/search?page_search_query=${encodeURIComponent(name)}`, `Khan Academy lessons: ${name}`)));
-    return h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, 'Watch it explained'), ul, h('p', { class: 'small muted' }, 'These open YouTube or Khan Academy in a new tab. Nothing from those sites loads inside Bonelore.'));
+    ul.append(h('li', {}, h('a', { href: `#watch=${(C.SUBJECTS.find((s) => s.topics.includes(topicKey)) || C.SUBJECTS[1]).id}` }, 'Keep watching: a feed of lessons on this subject')));
+    return h('div', { class: 'card noprint' }, h('h3', { style: 'margin-top:0' }, 'Watch it explained'), ul, h('p', { class: 'small muted' }, 'These open YouTube or Khan Academy in a new tab. Nothing from those sites loads inside Bonelore.'));
   }
 
   function renderSteps(list, steps, oneByOne) {
     list.innerHTML = '';
     steps.forEach((s, i) => {
+      if (oneByOne === 'tap') { // each step sits behind its own link until tapped
+        const body = h('div', { class: 'stepbody' }, h('div', { class: 'm' }, math(s.tex, true)), s.note ? h('div', { class: 'n' }, ...noteParts(s.note)) : null);
+        list.append(h('li', {}, h('details', { class: 'step' }, h('summary', {}, h('span', { class: 't' }, s.title), h('span', { class: 'open-hint' }, 'Show step')), body)));
+        return;
+      }
       const li = h('li', { class: oneByOne && i > 0 ? 'hidden' : '' }, h('div', { class: 't' }, s.title), h('div', { class: 'm' }, math(s.tex, true)));
       if (s.note) li.append(h('div', { class: 'n' }, ...noteParts(s.note)));
       list.append(li);
@@ -86,16 +93,20 @@
     }
     saveRecent(q);
     const one = $('#onebyone').checked;
-    if (r.answer) out.append(h('div', { class: 'card answer' }, h('div', { class: 'k' }, 'Answer'), h('div', { class: 'v' }, math(r.answer, true))));
+    out.append(h('div', { class: 'printhead' }, h('div', { class: 'small muted' }, 'Bonelore · brunchlore.com/bonelore'), h('h2', {}, 'Problem'), h('div', { class: 'v' }, h('code', {}, q))));
+    if (r.answer) out.append(h('div', { class: 'card answer' }, h('div', { class: 'k' }, 'Answer'), h('div', { class: 'v' }, math(r.answer, true)),
+      h('div', { class: 'row noprint', style: 'margin-top:8px' }, h('button', { class: 'btn sm ghost', onclick: () => printNow('solve') }, '🖨️ Print solution'))));
     if (r.note) out.append(h('div', { class: 'card' }, h('p', { style: 'margin:0' }, r.note)));
     const list = h('ol', { class: 'steps' });
-    renderSteps(list, r.steps, one);
-    const card = h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, 'Step by step'), list);
+    renderSteps(list, r.steps, one ? 'tap' : false);
+    const card = h('div', { class: 'card stepscard' }, h('h3', { style: 'margin-top:0' }, 'Step by step'), list);
     if (one && r.steps.length > 1) {
-      const btn = h('button', { class: 'btn sm', onclick: () => { const nx = list.querySelector('li.hidden'); if (nx) nx.classList.remove('hidden'); if (!list.querySelector('li.hidden')) btn.remove(); } }, 'Next step');
-      card.append(btn);
+      card.append(h('div', { class: 'row noprint', style: 'margin-top:8px' },
+        h('button', { class: 'btn sm', onclick: () => { const nx = [...list.querySelectorAll('details')].find((d) => !d.open); if (nx) nx.open = true; } }, 'Next step'),
+        h('button', { class: 'btn sm ghost', onclick: () => list.querySelectorAll('details').forEach((d) => { d.open = true; }) }, 'Show all')));
     }
     out.append(card);
+    const pc = proofCard(q, r); if (pc) out.append(pc);
     out.append(reportCard(q, r));
     // Graph for one-variable equations
     const plot = plotFor(r, q);
@@ -103,7 +114,7 @@
     // Practice & similar
     const sims = E.similar(r, 3);
     if (sims.length || (r.similar && r.similar.gen)) {
-      const c = h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, 'Similar problems'));
+      const c = h('div', { class: 'card noprint' }, h('h3', { style: 'margin-top:0' }, 'Similar problems'));
       const chips = h('div', { class: 'chips' });
       sims.forEach((p) => chips.append(h('button', { class: 'chip', onclick: () => { $('#q').value = p; solve(); window.scrollTo(0, 0); } }, h('code', {}, p))));
       c.append(chips);
@@ -117,8 +128,8 @@
   function reportCard(q, r) {
     const body = `Problem: ${q}\nBonelore's answer: ${r.answerText || r.answer || '(none)'}\n\nWhat looks wrong:\n`;
     const mail = `mailto:hello@brunchlore.com?subject=${encodeURIComponent('Bonelore mistake report')}&body=${encodeURIComponent(body)}`;
-    return h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, 'Check it, and tell us if it\'s wrong'),
-      h('p', { class: 'small' }, 'Plug the answer back into the original problem, by hand or on a calculator, and compare it with a textbook answer key when there is one. Bonelore can make mistakes.'),
+    return h('div', { class: 'card noprint' }, h('h3', { style: 'margin-top:0' }, 'Spot a mistake? Tell us'),
+      h('p', { class: 'small' }, 'Bonelore checks its own answers above, but it can still make mistakes. If something looks wrong, let us know and we\'ll fix it.'),
       h('p', {}, h('a', { class: 'btn sm', href: mail }, '✉️ Report a mistake')),
       h('p', { class: 'small muted' }, 'This opens your own email app with the problem filled in. Nothing is sent unless you send it.'));
   }
@@ -482,7 +493,215 @@
     $('#researchOut').append(h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, g.group), ul));
   });
 
+  /* ---------------- proof: put the answer back in ---------------- */
+  function proofCard(q, r) {
+    let rows = [];
+    try { rows = proofRows(q, r); } catch (e) { console.warn('proof check skipped:', e.message); rows = []; }
+    if (!rows.length) return null;
+    const ul = h('ul', { class: 'links proof' });
+    rows.forEach((x) => ul.append(h('li', {}, h('div', {}, h('span', { class: x.ok ? 'ok' : 'no' }, x.ok ? '✓ ' : '✗ '), h('b', {}, x.label)),
+      h('div', { class: 'd' }, ...x.lines.map((l) => h('div', {}, l))),
+      x.calc ? h('div', { class: 'd' }, 'On a calculator, type: ', h('code', {}, x.calc)) : null)));
+    const all = rows.every((x) => x.ok);
+    return h('div', { class: 'card proofcard' }, h('h3', { style: 'margin-top:0' }, 'Proof: check the answer by working backward'), ul,
+      h('p', { class: 'small ' + (all ? 'ok' : 'no') }, all ? 'Every check matches, so the answer is right.' : 'A check did not match. Please report this so we can fix it.'));
+  }
+  const MJ = window.math;
+  const nfmt = (v) => { if (typeof v === 'number') { const t = +v.toPrecision(10); return String(Math.abs(t) < 1e-12 ? 0 : t); } return MJ.format(v, { precision: 10 }); };
+  const close = (a, b) => typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) <= 1e-6 * (1 + Math.abs(a) + Math.abs(b));
+  function subIn(expr, scope) {
+    let out = expr;
+    Object.keys(scope).forEach((k) => { out = out.replace(new RegExp(`(?<![A-Za-z])${k}(?![A-Za-z])`, 'g'), `(${nfmt(scope[k])})`); });
+    return out.replace(/\s+/g, ' ').trim();
+  }
+  const ev = (expr, scope) => { const v = MJ.evaluate(expr, scope || {}); return typeof v === 'number' ? v : (v && v.re !== undefined && Math.abs(v.im) < 1e-9 ? v.re : MJ.number(v)); };
+  function proofRows(q, r) {
+    const c = r.check; const src = E.normalize(q); const rows = [];
+    if (!c) return rows;
+    if (c.type === 'roots' && /^[^=<>]+=[^=<>]+$/.test(src) && !/\bfor\b|\bwhen\b/.test(src)) {
+      const [L, R] = src.split('=');
+      c.roots.slice(0, 4).forEach((root) => {
+        const sc = { [c.v]: root }; const a = ev(L, sc), b = ev(R, sc);
+        rows.push({ ok: close(a, b), label: `Put ${c.v} = ${nfmt(root)} back in`, lines: [`Left side: ${subIn(L, sc)} = ${nfmt(a)}`, `Right side: ${subIn(R, sc)} = ${nfmt(b)}`], calc: subIn(L, sc) });
+      });
+    } else if (c.type === 'point') {
+      const sc = Object.fromEntries(c.vars.map((v, i) => [v, c.values[i]]));
+      src.split(',').forEach((eq) => { const [L, R] = eq.split('='); if (R === undefined) return; const a = ev(L, sc), b = ev(R, sc);
+        rows.push({ ok: close(a, b), label: `Check ${eq.trim()}`, lines: [`${subIn(L, sc)} = ${nfmt(a)}, and the right side is ${nfmt(b)}`], calc: subIn(L, sc) }); });
+    } else if (c.type === 'ineq') {
+      const m = src.match(/^(.+?)(<=|>=|<|>)(.+)$/); if (!m) return rows;
+      const [, L, op, R] = m; const test = (a, b) => ({ '<': a < b, '>': a > b, '<=': a <= b, '>=': a >= b })[op];
+      const inside = c.op.includes('>') ? c.sol + 1 : c.sol - 1, outside = c.op.includes('>') ? c.sol - 1 : c.sol + 1; // c.op is the answer's direction
+      // the solution's direction may be flipped relative to the original, so test which side really works
+      const sIn = { [c.v]: inside }, sOut = { [c.v]: outside }, sB = { [c.v]: c.sol };
+      const okIn = test(ev(L, sIn), ev(R, sIn)), okOut = !test(ev(L, sOut), ev(R, sOut));
+      rows.push({ ok: close(ev(L, sB), ev(R, sB)), label: `At the boundary ${c.v} = ${nfmt(c.sol)} both sides are equal`, lines: [`${subIn(L, sB)} = ${nfmt(ev(L, sB))} and ${subIn(R, sB)} = ${nfmt(ev(R, sB))}`], calc: subIn(L, sB) });
+      rows.push({ ok: okIn, label: `A number in the answer works: ${c.v} = ${nfmt(inside)}`, lines: [`${subIn(L, sIn)} = ${nfmt(ev(L, sIn))} ${op} ${nfmt(ev(R, sIn))} is ${okIn ? 'true' : 'false'}`], calc: subIn(L, sIn) });
+      rows.push({ ok: okOut, label: `A number outside it fails: ${c.v} = ${nfmt(outside)}`, lines: [`${subIn(L, sOut)} = ${nfmt(ev(L, sOut))} ${op} ${nfmt(ev(R, sOut))} is ${okOut ? 'false, as it should be' : 'true'}`], calc: subIn(L, sOut) });
+    } else if (c.type === 'equiv' && r.kind === 'derivative') {
+      const f = src.replace(/^.*?(derivative of|d\/dx)\s*/i, ''); const x0 = 1.3, hh = 1e-5;
+      const slope = (ev(f, { x: x0 + hh }) - ev(f, { x: x0 - hh })) / (2 * hh); const fromAns = ev(r.answerText, { x: x0 });
+      rows.push({ ok: Math.abs(slope - fromAns) < 1e-4 * (1 + Math.abs(slope)), label: `Measure the slope at x = ${x0}`, lines: [`Slope of the original curve, measured: about ${nfmt(+slope.toFixed(5))}`, `The answer at x = ${x0}: ${nfmt(+fromAns.toFixed(5))}`], calc: `(${subIn(f, { x: x0 + 0.00001 })} - ${subIn(f, { x: x0 - 0.00001 })}) / 0.00002` });
+    } else if (c.type === 'equiv' && r.answerText) {
+      const vars = c.vars && c.vars.length === 1 ? c.vars : null; if (!vars) return rows;
+      const ans = r.answerText;
+      [2, -1, 3].forEach((x) => { const sc = { [vars[0]]: x }; const a = ev(c.expr, sc), b = ev(ans, sc);
+        rows.push({ ok: close(a, b), label: `Try ${vars[0]} = ${x} in both`, lines: [`Original: ${nfmt(a)}`, `Answer ${ans}: ${nfmt(b)}`], calc: subIn(ans, sc) }); });
+    } else if (c.type === 'antiderivative') {
+      const F = r.answerText.replace(/\+\s*C\s*$/, ''); const d = MJ.derivative(F, c.v);
+      [1.3, 2.1].forEach((x) => { const sc = { [c.v]: x }; const a = d.evaluate(sc), b = ev(c.integrand, sc);
+        rows.push({ ok: close(a, b), label: `Take the derivative of the answer and compare at ${c.v} = ${x}`, lines: [`Derivative of the answer: ${nfmt(+a.toFixed(8))}`, `Original function: ${nfmt(+b.toFixed(8))}`] }); });
+    } else if (c.type === 'value') {
+      const di = src.match(/^integral from (.+?) to (.+?) of (.+?)\s*d([a-z])$/i);
+      const wh = src.match(/^(.+?)\s+when\s+([a-z])\s*=\s*(.+)$/i);
+      if (di) {
+        const a = ev(di[1]), b = ev(di[2]), n = 1000, hs = (b - a) / n; let sum = 0;
+        for (let i = 0; i <= n; i++) { const w = i === 0 || i === n ? 1 : i % 2 ? 4 : 2; sum += w * ev(di[3], { [di[4]]: a + i * hs }); }
+        const est = sum * hs / 3;
+        rows.push({ ok: close(+est.toFixed(6), +c.value.toFixed(6)), label: 'Add up the area in 1,000 thin slices', lines: [`Area by slices (Simpson's rule): about ${nfmt(+est.toFixed(6))}`, `The answer: ${nfmt(+c.value.toFixed(6))}`] });
+      } else if (wh) {
+        const sc = { [wh[2]]: ev(wh[3]) }; const v = ev(wh[1], sc);
+        rows.push({ ok: close(v, c.value), label: 'Work it out again in one go', lines: [`${subIn(wh[1], sc)} = ${nfmt(v)}`], calc: subIn(wh[1], sc) });
+      } else if (r.kind === 'arithmetic') {
+        const v = ev(src); rows.push({ ok: close(v, c.value), label: 'Work it out again in one go', lines: [`${src} = ${nfmt(v)}`], calc: src });
+      }
+    }
+    return rows;
+  }
+
+  /* ---------------- printing ---------------- */
+  function printNow(what) {
+    document.body.classList.add('print-' + what);
+    const opened = [];
+    document.querySelectorAll('#out details:not([open])').forEach((d) => { d.open = true; opened.push(d); });
+    const done = () => { document.body.classList.remove('print-' + what); opened.forEach((d) => { d.open = false; }); };
+    const bridge = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.bonelore;
+    if (bridge) { window.BonelorePrintDone = done; bridge.postMessage({ action: 'print', title: what === 'sheet' ? ($('#wsTitle').value || 'Worksheet') : 'Bonelore solution' }); return; } // the iPhone app calls BonelorePrintDone when the print sheet closes
+    window.addEventListener('afterprint', done, { once: true });
+    window.print();
+  }
+
+  /* ---------------- photo of homework ---------------- */
+  function cleanOcr(t) {
+    return String(t).replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
+      .replace(/^\s*(\(?[0-9]{1,3}\)|[a-h][.)])\s*/gm, '') // drop "1)", "(2)" or "a." numbering
+      .split(/\n+/).map((l) => l.trim()).filter((l) => l.length > 1 && /[0-9a-z]/i.test(l))
+      .map((l, i, all) => { // "1." "2." ... numbering, even when the photo lost the space after it
+        const numbered = all.filter((x, j) => new RegExp(`^${j + 1}\\.`).test(x)).length >= Math.min(2, all.length);
+        return numbered ? l.replace(new RegExp(`^${i + 1}\\.\\s*`), '') : l.replace(/^[0-9]{1,3}\.\s+/, '');
+      })
+      .map((l) => E.normalize(l).replace(/\s{2,}/g, ' ').trim());
+  }
+  function showPhotoText(lines, how) {
+    const box = $('#photoOut'); box.innerHTML = '';
+    if (!lines.length) { box.append(h('p', { class: 'small no' }, 'Bonelore couldn\'t find any math in that photo. Try a closer, well-lit photo of one problem, or type it in.')); return; }
+    const card = h('div', { class: 'photo' }, h('p', { class: 'small' }, h('b', {}, `Bonelore read ${lines.length} line${lines.length > 1 ? 's' : ''} ${how}. `), 'Check each one, fix anything it misread (photos of powers and fractions are tricky), then tap Solve.'));
+    lines.slice(0, 20).forEach((l) => {
+      const inp = h('input', { class: 'f', value: l, autocapitalize: 'off', spellcheck: 'false' });
+      card.append(h('div', { class: 'line' }, inp, h('button', { class: 'btn sm', type: 'button', onclick: () => { $('#q').value = inp.value; solve(); $('#out').scrollIntoView({ behavior: 'smooth' }); } }, 'Solve')));
+    });
+    box.append(card);
+  }
+  // The iPhone app reads photos with Apple's on-device text recognition and calls this.
+  window.BonelorePhotoResult = (text) => showPhotoText(cleanOcr(text), 'on this iPhone');
+  let ocrWorker = null;
+  async function readPhotoWeb(file) {
+    const box = $('#photoOut'); box.innerHTML = ''; const msg = h('p', { class: 'small muted' }, 'Reading your photo on this device… The first time takes a moment to load the reader (about 9 MB).'); box.append(msg);
+    try {
+      if (!window.Tesseract) await new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = 'lib/ocr/tesseract.min.js'; sc.onload = ok; sc.onerror = no; document.head.append(sc); });
+      if (!ocrWorker) {
+        const base = new URL('lib/ocr/', location.href).href;
+        ocrWorker = await window.Tesseract.createWorker('eng', 1, { workerPath: base + 'worker.min.js', corePath: base, langPath: base, gzip: true, workerBlobURL: false,
+          logger: (m) => { if (m.status === 'recognizing text') msg.textContent = `Reading your photo on this device… ${Math.round(m.progress * 100)}%`; } });
+      }
+      const { data } = await ocrWorker.recognize(file);
+      showPhotoText(cleanOcr(data.text), 'on this device');
+    } catch (e) { box.innerHTML = ''; box.append(h('p', { class: 'small no' }, 'The photo reader couldn\'t start in this browser. You can still type the problem in.')); }
+  }
+  $('#photoBtn').addEventListener('click', () => {
+    const bridge = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.bonelore;
+    if (bridge) bridge.postMessage({ action: 'photo' }); else $('#photoIn').click();
+  });
+  $('#photoIn').addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; if (f) readPhotoWeb(f); e.target.value = ''; });
+
+  /* ---------------- watch feed ---------------- */
+  let watchPicked = new Set(['algebra1']), watchQueue = [], watchShown = 0;
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const channelsFor = (s) => C.WATCH.filter((w) => (w.subjects && w.subjects.includes(s.id)) || (w.groups && w.groups.includes(s.group)));
+  const topicNames = (s) => { const names = s.topics.map((t) => (TOPICS[t] && TOPICS[t].name) || t.replace(/-/g, ' ')); return names.length ? names : [s.name]; };
+  function buildQueue() {
+    const items = [];
+    C.SUBJECTS.filter((s) => watchPicked.has(s.id)).forEach((s) => topicNames(s).forEach((t) => channelsFor(s).forEach((w) => {
+      if (w.fun && Math.random() < 0.5) return; // fun channels mixed in, not every topic
+      items.push({ s, t, w, q: `${w.search || w.name} ${t}` });
+    })));
+    watchQueue = shuffle(items); watchShown = 0;
+  }
+  function moreWatch(n = 12) {
+    const feed = $('#watchFeed');
+    if (!watchQueue.length) { feed.innerHTML = ''; feed.append(h('p', { class: 'muted' }, 'Pick a subject above to start a feed.')); return; }
+    for (let i = 0; i < n; i++) {
+      if (watchShown >= watchQueue.length) { const old = watchQueue; buildQueue(); if (!watchQueue.length) watchQueue = old; } // endless: start a new shuffled round
+      const it = watchQueue[watchShown++];
+      feed.append(h('a', { class: 'vtile', href: C.YTS(it.q), target: '_blank', rel: 'noopener noreferrer' },
+        h('span', { class: 'play' }, '▶'), h('span', {}, h('b', {}, it.t), h('span', { class: 'small muted', style: 'display:block' }, `${it.w.name} · ${it.s.name}${it.w.fun ? ' · just for fun' : ''}`))));
+    }
+  }
+  function renderWatch() {
+    document.querySelectorAll('#watchChips .chip').forEach((b) => b.classList.toggle('on', watchPicked.has(b.dataset.id)));
+    const own = $('#watchOwn'); own.innerHTML = '';
+    const names = C.SUBJECTS.filter((s) => watchPicked.has(s.id)).map((s) => s.name).join(', ');
+    own.append(h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, '🦴 Bonelore\'s own solved-and-checked videos'),
+      C.BONELORE_CHANNEL ? h('p', {}, ext(C.YTS(`@${C.BONELORE_CHANNEL} ${names}`), `Watch Bonelore videos on ${names || 'every subject'}`), h('span', { class: 'small muted' }, ' · every answer checked against a free answer key and a calculator'))
+        : h('p', { class: 'small muted', style: 'margin:0' }, 'Coming soon: short videos where each problem is solved step by step, then checked against a free answer key and on a calculator. Until then, here are the channels teachers trust.')));
+    $('#watchFeed').innerHTML = ''; buildQueue(); moreWatch(12);
+  }
+  C.SUBJECTS.forEach((s) => $('#watchChips').append(h('button', { class: 'chip', type: 'button', 'data-id': s.id, onclick: () => { watchPicked.has(s.id) ? watchPicked.delete(s.id) : watchPicked.add(s.id); renderWatch(); } }, `${s.emoji} ${s.name}`)));
+  C.WATCH.forEach((w) => $('#watchWhy').append(h('details', {}, h('summary', {}, w.name), h('p', { class: 'small', style: 'margin:6px 0' }, w.why, ' Source: ', ext(w.src, w.srcName), '.'))));
+  $('#watchWhy').append(h('p', { class: 'small muted', style: 'margin-bottom:0' }, 'We only list channels with recognition from teachers, schools, education departments or math societies. Know one that belongs here? Email hello@brunchlore.com.'));
+  $('#watchMore').addEventListener('click', () => moreWatch(12));
+  $('#watchShuffle').addEventListener('click', renderWatch);
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { if (es[0].isIntersecting && $('#v-watch').classList.contains('on') && watchQueue.length) moreWatch(8); }).observe($('#watchMore'));
+  let watchInit = false;
+  function showWatch(arg) {
+    if (arg) watchPicked = new Set(arg.split(',').filter((id) => C.SUBJECTS.some((s) => s.id === id)));
+    if (arg || !watchInit) { watchInit = true; renderWatch(); }
+  }
+
+  /* ---------------- worksheet maker ---------------- */
+  const wsPicked = new Set(['linear', 'quadratic']);
+  Object.entries(GEN_NAMES).forEach(([k, n]) => $('#wsTopics').append(h('button', { class: 'chip', type: 'button', 'data-k': k, onclick: (e) => { wsPicked.has(k) ? wsPicked.delete(k) : wsPicked.add(k); e.currentTarget.classList.toggle('on', wsPicked.has(k)); } }, n)));
+  document.querySelectorAll('#wsTopics .chip').forEach((b) => b.classList.toggle('on', wsPicked.has(b.dataset.k)));
+  function makeSheet() {
+    const sheet = $('#sheet'); sheet.innerHTML = '';
+    const topics = [...wsPicked]; if (!topics.length) { sheet.append(h('p', { class: 'no' }, 'Pick at least one topic.')); return; }
+    const n = +$('#wsCount').value, key = $('#wsKey').value, seen = new Set(), probs = [];
+    for (let i = 0, tries = 0; probs.length < n && tries < n * 30; tries++) {
+      const g = topics[i % topics.length];
+      try { const p = E.GEN[g](); if (seen.has(p)) continue; const r = E.solve(p); if (!r.answer) continue; seen.add(p); probs.push({ p, r, g }); i++; } catch (e) { /* try another */ }
+    }
+    const page = h('div', { class: 'card sheetpage' },
+      h('div', { class: 'sheethead' }, h('h2', { style: 'margin:0' }, $('#wsTitle').value || 'Practice worksheet'), h('div', { class: 'small muted' }, topics.map((t) => GEN_NAMES[t]).join(' · '))),
+      $('#wsName').checked ? h('div', { class: 'namelines' }, h('span', {}, 'Name ____________________'), h('span', {}, 'Date __________')) : null);
+    const ol = h('ol', { class: 'sheetlist' + ($('#wsCols').value === '2' ? ' two' : '') + ($('#wsSpace').checked ? ' space' : '') });
+    probs.forEach((x) => ol.append(h('li', {}, math(x.r.steps[0].tex))));
+    page.append(ol, h('p', { class: 'small muted' }, 'Made with Bonelore · brunchlore.com/bonelore'));
+    sheet.append(page);
+    if (key !== 'none') {
+      const kp = h('div', { class: 'card sheetpage keypage' }, h('h2', { style: 'margin-top:0' }, `Answer key: ${$('#wsTitle').value || 'Practice worksheet'}`));
+      const kl = h('ol', { class: 'keylist' });
+      probs.forEach((x) => {
+        const li = h('li', {}, h('div', {}, math(x.r.steps[0].tex)), h('div', { class: 'keyans' }, h('b', {}, 'Answer: '), math(x.r.answer)));
+        if (key === 'full') { const st = h('ol', { class: 'steps compact' }); renderSteps(st, x.r.steps.slice(1), false); li.append(st); }
+        kl.append(li);
+      });
+      kp.append(kl); sheet.append(kp);
+    }
+  }
+  $('#wsMake').addEventListener('click', makeSheet);
+  $('#wsPrint').addEventListener('click', () => { if (!$('#sheet').children.length) makeSheet(); printNow('sheet'); });
+
   /* start */
-  showRecent(); newPractice(); renderSubjects(); route();
+  showRecent(); newPractice(); renderSubjects(); makeSheet(); route();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
