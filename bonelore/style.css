@@ -104,3 +104,8 @@ canvas.plot{width:100%;height:260px;border:1px solid var(--line);border-radius:1
   .steps details.step summary .open-hint{display:none}
   canvas.plot{max-height:200pt}
 }
+/* keep each math line whole; one column on narrow screens (print keeps the chosen layout) */
+.sheetlist li .katex,.keylist .katex{white-space:nowrap}
+.sheetlist li{overflow-x:auto}
+@media screen and (max-width:640px){.sheetlist.two{columns:1}}
+@media print{.sheetlist li{overflow:visible}}

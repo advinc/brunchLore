@@ -652,9 +652,9 @@
     document.querySelectorAll('#watchChips .chip').forEach((b) => b.classList.toggle('on', watchPicked.has(b.dataset.id)));
     const own = $('#watchOwn'); own.innerHTML = '';
     const names = C.SUBJECTS.filter((s) => watchPicked.has(s.id)).map((s) => s.name).join(', ');
-    own.append(h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, '🦴 Bonelore\'s own solved-and-checked videos'),
-      C.BONELORE_CHANNEL ? h('p', {}, ext(C.YTS(`@${C.BONELORE_CHANNEL} ${names}`), `Watch Bonelore videos on ${names || 'every subject'}`), h('span', { class: 'small muted' }, ' · every answer checked against a free answer key and a calculator'))
-        : h('p', { class: 'small muted', style: 'margin:0' }, 'Coming soon: short videos where each problem is solved step by step, then checked against a free answer key and on a calculator. Until then, here are the channels teachers trust.')));
+    // Bonelore's own videos appear only once the channel is live (set C.BONELORE_CHANNEL).
+    if (C.BONELORE_CHANNEL) own.append(h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, '🦴 Bonelore\'s own solved-and-checked videos'),
+      h('p', {}, ext(C.YTS(`@${C.BONELORE_CHANNEL} ${names}`), `Watch Bonelore videos on ${names || 'every subject'}`), h('span', { class: 'small muted' }, ' · every answer checked against a free answer key and a calculator'))));
     $('#watchFeed').innerHTML = ''; buildQueue(); moreWatch(12);
   }
   C.SUBJECTS.forEach((s) => $('#watchChips').append(h('button', { class: 'chip', type: 'button', 'data-id': s.id, onclick: () => { watchPicked.has(s.id) ? watchPicked.delete(s.id) : watchPicked.add(s.id); renderWatch(); } }, `${s.emoji} ${s.name}`)));
