@@ -9,9 +9,9 @@ permalink: /privacy/
 
 *Last updated December 16, 2026*
 
-This policy covers the Brunchlore website and the apps published under Brunchlore: the Brunchlore app and Seedline.
+This policy covers the Brunchlore website and the apps published under Brunchlore: the Brunchlore app, Bloomlore and Bowerlore.
 
-The short version: Brunchlore and its apps don't collect anything about you. The one exception is Seedline Pro, an optional paid feature you have to turn on yourself, explained below.
+The short version: Brunchlore and its apps don't collect anything about you. The one exception is Bloomlore Pro, an optional paid feature you have to turn on yourself, explained below.
 
 ## What we collect
 
@@ -25,15 +25,19 @@ Brunchlore changes colors with the time of day. Your browser reads its own clock
 
 The Brunchlore app works the same way: no account, no ads, no analytics and no tracking. It downloads cards from brunchlore.com. Your likes, saved cards, theme and reminder time are stored only on your phone and are erased when you delete the app. The daily reminder is scheduled by your phone itself; no server sends it. The Home Screen widget downloads today's card from brunchlore.com and nothing else.
 
-## Seedline, the plant app
+## Bloomlore, the plant app
 
-Seedline keeps your plants, photos, health checks and care logs on your iPhone. It has no account, no ads, no analytics and no tracking, and deleting the app deletes your data. To work, it asks a few services for information:
+Bloomlore keeps your plants, photos, health checks and care logs on your iPhone. It has no account, no ads, no analytics and no tracking, and deleting the app deletes your data. To work, it asks a few services for information:
 
 - **Apple Weather:** the city you type for an outdoor plant, so Apple can return that day's sun, rain and temperature.
 - **PubChem** (U.S. National Library of Medicine): the name of a plant compound, such as "linalool", to show its formula. Nothing about you is sent.
 - **brunchlore.com:** a small settings file that turns features on or off. Nothing is sent.
 
-Seedline Pro, an optional subscription, sends a plant's photo, details, typed location and care log to our server, which asks Anthropic's Claude AI to research it. It only runs after you subscribe and turn on "Allow AI research". The [Seedline privacy policy](/seedline/privacy/) has the full details.
+Bloomlore Pro, an optional subscription, sends a plant's photo, details, typed location and care log to our server, which asks Anthropic's Claude AI to research it. It only runs after you subscribe and turn on "Allow AI research". The [Bloomlore privacy policy](/bloomlore/privacy/) has the full details.
+
+## Bowerlore, the children's app
+
+Bowerlore is our upcoming app for children. Before it launches, this page will list exactly what it does with information, and it will follow the U.S. Children's Online Privacy Protection Act (COPPA).
 
 ## Sharing
 
@@ -49,7 +53,7 @@ Cards link to their sources, such as Wikipedia or dictionaries. Those sites have
 
 ## Children
 
-Brunchlore and Seedline are written for a general audience and collect no personal information from anyone, including children under 13.
+Brunchlore and Bloomlore are written for a general audience and collect no personal information from anyone, including children under 13.
 
 ## Changes
 
