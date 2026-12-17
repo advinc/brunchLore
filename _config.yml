@@ -10,3 +10,4 @@ timezone: America/New_York
 markdown: kramdown
 exclude: [README.md, LICENSE, LICENSE-content.md]
 plugins: [jekyll-redirect-from]
+future: true   # publish new cards right away even if their date is later today
