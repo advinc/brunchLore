@@ -24,9 +24,11 @@
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
   /* ---------- Game Night Pass ----------
-     The plan (waiting on Yessi's go-ahead for prices): the Daily challenge stays free for everyone, plus a few free games
-     each day; the pass unlocks unlimited games. While `enforce` is false, every game is free. */
-  const PASS = { enforce: false, freePerDay: 3 };
+     $2.99 a month or $19.99 a year (Yessi, 2026-12-17). The Daily challenge stays free for everyone, plus a few free games
+     each day; the pass unlocks unlimited games. Only the iPhone app sells the pass, so only the app counts games;
+     the website's games stay free. */
+  const inApp = !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.bonelore);
+  const PASS = { enforce: inApp, freePerDay: 3 };
   const hasPass = () => !!(window.BonelorePass && window.BonelorePass.active);
   function allowed() {
     if (!PASS.enforce || hasPass()) return true;
@@ -39,6 +41,7 @@
     return h('div', { class: 'card gpass' }, h('h2', { style: 'margin-top:0' }, '🎟️ Game Night Pass'),
       h('p', {}, `You've played your ${PASS.freePerDay} free games today. The Daily challenge is always free, and so is everything else in Bonelore: solving, practice, worksheets, videos and Wonders.`),
       h('p', {}, 'The pass unlocks unlimited game nights, Climb, Sprint and Target games for your whole family.'),
+      h('p', {}, 'Share it with your family through Apple Family Sharing. Cancel any time in Settings.'),
       ios ? h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: () => window.webkit.messageHandlers.bonelore.postMessage({ action: 'pass' }) }, 'See the pass'), h('button', { class: 'btn ghost', type: 'button', onclick: () => window.webkit.messageHandlers.bonelore.postMessage({ action: 'restore' }) }, 'Restore'))
         : h('p', { class: 'small muted' }, 'The pass is available in the Bonelore iPhone app.'),
       h('button', { class: 'btn sm ghost', type: 'button', onclick: home }, '← Back'));
@@ -303,6 +306,9 @@
       h('div', { class: 'row' }, h('button', { class: 'btn sm ghost', type: 'button', onclick: (e) => { e.currentTarget.replaceWith(h('span', { class: 'small' }, 'One way: ', h('b', {}, t.solution, ` = ${t.target}`))); } }, 'Show one way'),
         h('button', { class: 'btn sm', type: 'button', onclick: () => start('target') }, 'New puzzle'), h('button', { class: 'btn sm ghost', type: 'button', onclick: home }, 'Games'))));
   }
+
+  // When a purchase or restore finishes, leave the pass card.
+  window.addEventListener('bonelorepass', () => { if (hasPass() && $('.gpass')) home(); });
 
   let shown = false;
   window.BoneloreGame = { show(arg) { if (!shown || arg === 'home') { shown = true; home(); } if (arg && ['party', 'climb', 'sprint', 'daily', 'target'].includes(arg)) start(arg); }, PASS };
