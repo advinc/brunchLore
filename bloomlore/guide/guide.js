@@ -3,7 +3,7 @@
 (function () {
   const app = document.getElementById('app');
   const APP_URL = 'https://apps.apple.com/app/id6848423836';
-  let G = null;
+  let G = null, CRED = {};
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
@@ -37,7 +37,7 @@
       const hits = G.plants.filter(p => (!cat || p.category === cat) &&
         (!f || [p.common, p.scientific, ...p.aliases].some(n => norm(n).includes(f))));
       document.getElementById('grid').innerHTML = hits.length ? hits.map(p =>
-        `<a class="plant" href="#/plant/${p.id}"><span class="cat">${esc(p.category)}</span><b>${esc(p.common)}</b><i>${esc(p.scientific)}</i></a>`).join('')
+        `<a class="plant" href="#/plant/${p.id}"><img src="photos/photo-${p.id}.jpg" alt="" loading="lazy"><span class="cat">${esc(p.category)}</span><b>${esc(p.common)}</b><i>${esc(p.scientific)}</i></a>`).join('')
         : `<p class="muted">“${esc(filter)}” isn’t in the free guide yet. New plants are added with every update.</p>`;
     }
   }
@@ -52,6 +52,7 @@
     const s = p.sections;
     app.innerHTML = `
       <p><a href="#/">&larr; All plants</a></p>
+      <figure class="hero"><img src="photos/photo-${p.id}.jpg" alt="${esc(p.common)}">${CRED[p.id] ? `<figcaption>Photo: <a href="${esc(CRED[p.id].url)}" rel="noopener">${esc(CRED[p.id].artist.replace(/^photo by /i, ""))}</a>, ${esc(CRED[p.id].license)}</figcaption>` : ''}</figure>
       <p class="muted" style="margin:0;text-transform:uppercase;font-size:.75rem;letter-spacing:.08em">${esc(s.idr.family)}</p>
       <h1>${esc(p.common)}</h1>
       <p class="muted" style="margin-top:0"><i>${esc(p.scientific)}</i></p>
@@ -176,13 +177,22 @@
     window.scrollTo(0, 0);
   }
 
+  function credits() {
+    document.title = 'Photo credits · Bloomlore';
+    app.innerHTML = `<p><a href="#/">&larr; All plants</a></p><h1>Photo credits</h1>
+      <p class="muted">Plant photos are free-licensed images from Wikimedia Commons, resized for this guide. Thank you to every photographer.</p>
+      <div class="card">${Object.values(CRED).sort((a, b) => a.plant.localeCompare(b.plant)).map(c => `<p><b>${esc(c.plant)}</b><br><a href="${esc(c.url)}" rel="noopener">${esc(c.artist)}</a> · ${esc(c.license)}</p>`).join('')}</div>`;
+    window.scrollTo(0, 0);
+  }
+
   // ---------- Router ----------
   function route() {
     const parts = location.hash.replace(/^#\/?/, '').split('/');
     if (parts[0] === 'plant') plant(parts[1], parts[2]);
     else if (parts[0] === 'health') health(parts[1]);
+    else if (parts[0] === 'credits') credits();
     else home();
   }
-  fetch('guide.json').then(r => r.json()).then(j => { G = j; window.addEventListener('hashchange', route); route(); })
+  Promise.all([fetch('guide.json').then(r => r.json()), fetch('credits.json').then(r => r.json()).catch(() => [])]).then(([j, c]) => { G = j; c.forEach(x => CRED[x.id] = x); window.addEventListener('hashchange', route); route(); })
     .catch(() => { app.innerHTML = '<p>Couldn’t load the guide. Please refresh.</p>'; });
 })();

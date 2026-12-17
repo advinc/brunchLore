@@ -1,0 +1,723 @@
+[
+{
+"id": "aloe",
+"plant": "Aloe vera",
+"artist": "Collage by en:User:MidgleyDJ, original images from Wikimedia commons (Image:Aloe_vera_offsets.jpg and Image:Aloe_vera_C.",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Aloe_vera_flower_inset.png"
+},
+{
+"id": "apple",
+"plant": "Apple",
+"artist": "Abhijit Tembhekar from Mumbai, India",
+"license": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg"
+},
+{
+"id": "ashwagandha",
+"plant": "Ashwagandha",
+"artist": "Wowbobwow12",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:WithaniaFruit.jpg"
+},
+{
+"id": "bay",
+"plant": "Bay laurel",
+"artist": "Forest and Kim Starr",
+"license": "CC BY 3.0 us",
+"url": "https://commons.wikimedia.org/wiki/File:Starr-071024-0195-Laurus_nobilis-leaves-Enchanting_Floral_Gardens_of_Kula-Maui_(24867859296).jpg"
+},
+{
+"id": "beet",
+"plant": "Beet",
+"artist": "Frank Schulenburg",
+"license": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:Beta_vulgaris,_San_Francisco_farmers_market.jpg"
+},
+{
+"id": "blackberry",
+"plant": "Blackberry",
+"artist": "Ragesoss",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Ripe,_ripening,_and_green_blackberries.jpg"
+},
+{
+"id": "blueberry",
+"plant": "Blueberry",
+"artist": "Unknown",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Vaccinium_corymbosum(01).jpg"
+},
+{
+"id": "borage",
+"plant": "Borage",
+"artist": "Dominicus Johannes Bergsma",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Borago_officinalis._Locatie,_De_Kruidhof.jpg"
+},
+{
+"id": "bostonfern",
+"plant": "Boston fern",
+"artist": "Mokkie",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Boston_Fern_(Nephrolepis_exaltata)_1.jpg"
+},
+{
+"id": "broccoli",
+"plant": "Broccoli",
+"artist": "Steffen Bauer SaatPilot",
+"license": "CC BY 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Brassica_oleracea_var._italica_Calabrese_(broccoli)_(SaatPilot).jpg"
+},
+{
+"id": "cabbage",
+"plant": "Cabbage",
+"artist": "Diego Delso",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Col_de_Saboya_-_Savoy_cabbage_(Brassica_oleracea_var._sabauda),_Bijuesca,_Espa%C3%B1a.JPG"
+},
+{
+"id": "cactus",
+"plant": "Cactus",
+"artist": "Ukman12345",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Cactus-plant-pot-stand-1599155636.jpg"
+},
+{
+"id": "calendula",
+"plant": "Calendula (pot marigold)",
+"artist": "Betty Cai",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Calendula_officinalis,_pot_marigold.JPG"
+},
+{
+"id": "carrot",
+"plant": "Carrot",
+"artist": "Stephen Ausmus",
+"license": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Carrots_of_many_colors.jpg"
+},
+{
+"id": "catnip",
+"plant": "Catnip",
+"artist": "Cbaile19",
+"license": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:Nepeta_cataria,_2021-07-04,_Bethel_Park,_03.jpg"
+},
+{
+"id": "pepper",
+"plant": "Chili pepper",
+"artist": "PierreSelim",
+"license": "CC BY 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Capsicum_annuum_var._Fiesta_-_MHNT.jpg"
+},
+{
+"id": "chives",
+"plant": "Chives",
+"artist": "范皓程",
+"license": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:Chives(Allium_schoenoprasum).jpg"
+},
+{
+"id": "cilantro",
+"plant": "Cilantro (coriander)",
+"artist": "ShahadatHossain",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Coriander_01.jpg"
+},
+{
+"id": "comfrey",
+"plant": "Comfrey",
+"artist": "Robert Flogaus-Faust",
+"license": "CC BY 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Symphytum_officinale_RF.jpg"
+},
+{
+"id": "thyme",
+"plant": "Common thyme",
+"artist": "Henry Brisse (upload by user:Abalg)",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Thymus_vulgaris1.JPG"
+},
+{
+"id": "cosmos",
+"plant": "Cosmos",
+"artist": "Joydeep",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Cosmos_bipinnatus_pink,_Burdwan,_West_Bengal,_India_10_01_2013.jpg"
+},
+{
+"id": "cucumber",
+"plant": "Cucumber",
+"artist": "Stephen Ausmus, USDA ARS",
+"license": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:ARS_cucumber.jpg"
+},
+{
+"id": "daffodil",
+"plant": "Daffodil",
+"artist": "Unknown",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Narcissus_pseudonarcissus_flower_300303.jpg"
+},
+{
+"id": "dahlia",
+"plant": "Dahlia",
+"artist": "W. Bulach",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:,00_0904_Dahlia_%C3%97_pinnata.jpg"
+},
+{
+"id": "dandelion",
+"plant": "Dandelion",
+"artist": "Мандрівниця",
+"license": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B0_%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%BD%D1%96_%E2%80%94_%D0%BA%D1%83%D0%BB%D1%8C%D0%B1%D0%B0%D0%B1%D0%B0_%D0%BB%D1%96%D0%BA%D0%B0%D1%80%D1%81%D1%8C%D0%BA%D0%B0_(Taraxacum_officinale)_%D1%83_%D1%84%D0%B0%D0%B7%D1%96_%D0%B4%D0%BE%D0%B7%D1%80%D1%96%D0%B2%D0%B0%D0%BD%D0%BD%D1%8F_%D0%BF%D0%BB%D0%BE%D0%B4%D1%96%D0%B2,_%D0%B2%D1%96%D0%B4%D0%BE%D0%BC%D0%B8%D1%85_%D1%8F%D0%BA_%22%D0%BF%D0%B0%D1%80%D0%B0%D1%88%D1%83%D1%82%D0%B8%D0%BA%D0%B8%22_%D0%B0%D0%B1%D0%BE_%D1%87%D1%83%D0%B1%D0%BE%D0%BA._01.jpg"
+},
+{
+"id": "dill",
+"plant": "Dill",
+"artist": "JLPC",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Aneth_FR_2012.jpg"
+},
+{
+"id": "eggplant",
+"plant": "Eggplant",
+"artist": "Joydeep",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG"
+},
+{
+"id": "elderberry",
+"plant": "Elderberry",
+"artist": "Willow",
+"license": "CC BY 2.5",
+"url": "https://commons.wikimedia.org/wiki/File:Sambucus_nigra_004.jpg"
+},
+{
+"id": "lavender",
+"plant": "English lavender",
+"artist": "Wilfredo Rodríguez (Wilfredor)",
+"license": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:Lavender_field_at_La_Seigneurie_de_l%27%C3%8Ele_d%27Orl%C3%A9ans_2.jpg"
+},
+{
+"id": "fennel",
+"plant": "Fennel",
+"artist": "Alvesgaspar",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Foeniculum_July_2011-1a.jpg"
+},
+{
+"id": "feverfew",
+"plant": "Feverfew",
+"artist": "Unknown",
+"license": "CC BY 2.5",
+"url": "https://commons.wikimedia.org/wiki/File:Feverfew.jpg"
+},
+{
+"id": "fiddleleaf",
+"plant": "Fiddle-leaf fig",
+"artist": "Djibo Zanzot",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Ficus_lyrata_393081768.jpg"
+},
+{
+"id": "fig",
+"plant": "Fig",
+"artist": "TopTropicals.com",
+"license": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Fig_fruit._Ficus_carica._Purple_fig_variety_(52335020972).jpg"
+},
+{
+"id": "tarragon",
+"plant": "French tarragon",
+"artist": "Kolforn (Kolforn) I'd appreciate if you could mail me (Kolforn@gmail.com) if you want to use this picture out of the Wik",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:-2019-07-21_Tarragon,_(Artemisia_dracunculus),_Trimingham.JPG"
+},
+{
+"id": "pea",
+"plant": "Garden pea",
+"artist": "Steffen Bauer SaatPilot",
+"license": "CC BY 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Pisum_sativum_Early_Onward_(garden_pea),_harvested_pods_(SaatPilot).jpg"
+},
+{
+"id": "sage",
+"plant": "Garden sage",
+"artist": "Didier Descouens",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:(MHNT)_Salvia_officinalis_flowers.jpg"
+},
+{
+"id": "garlic",
+"plant": "Garlic",
+"artist": "Ivar Leidus",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Garlic_bulbs_and_cloves.jpg"
+},
+{
+"id": "chamomile",
+"plant": "German chamomile",
+"artist": "Alvesgaspar",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Matricaria_February_2008-1.jpg"
+},
+{
+"id": "ginger",
+"plant": "Ginger",
+"artist": "Schlaghecken Josef",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Ingwer_(Zingiber_officinale)_Freiland_Anbau_Pflanze-3-Josef_Schlaghecken.jpg"
+},
+{
+"id": "grape",
+"plant": "Grape",
+"artist": "Unknown",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Cabernet_Sauvignon_Gaillac.jpg"
+},
+{
+"id": "greenbean",
+"plant": "Green bean",
+"artist": "Schlaghecken Josef",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Buschbohnen_%C3%9Cberst%C3%A4ndiger_Bestand-2-Josef_Schlaghecken.jpg"
+},
+{
+"id": "philodendron",
+"plant": "Heartleaf philodendron",
+"artist": "KENPEI",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Philodendron_scandens_subsp_oxycardium2.jpg"
+},
+{
+"id": "hibiscus",
+"plant": "Hibiscus (roselle)",
+"artist": "Invertzoo",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Roselle,_Hibiscus_sabdariffa,_2014_01.JPG"
+},
+{
+"id": "holybasil",
+"plant": "Holy basil (tulsi)",
+"artist": "Steffen Bauer SaatPilot",
+"license": "CC BY 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Ocimum_tenuiflorum_(holy_basil,_tulsi),_flowering_plants_(SaatPilot).jpg"
+},
+{
+"id": "hydrangea",
+"plant": "Hydrangea",
+"artist": "Raul654",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla_-_Hortensia_hydrangea.jpg"
+},
+{
+"id": "hyssop",
+"plant": "Hyssop",
+"artist": "Sten Porse",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Hyssopus-officinalis-flowers.jpg"
+},
+{
+"id": "jadeplant",
+"plant": "Jade plant",
+"artist": "author is sannse.",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Crassula_ovata_700.jpg"
+},
+{
+"id": "jasmine",
+"plant": "Jasmine (Arabian)",
+"artist": "PapiPijuan",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Jasminum_sambac_Flower.jpg"
+},
+{
+"id": "kale",
+"plant": "Kale",
+"artist": "MPF",
+"license": "CC BY 2.5",
+"url": "https://commons.wikimedia.org/wiki/File:Brassica_oleracea0.jpg"
+},
+{
+"id": "lemon",
+"plant": "Lemon",
+"artist": "André Karwath aka Aka",
+"license": "CC BY-SA 2.5",
+"url": "https://commons.wikimedia.org/wiki/File:Lemon.jpg"
+},
+{
+"id": "lemonbalm",
+"plant": "Lemon balm",
+"artist": "Amitchell125",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Lemon_balm_plant.jpg"
+},
+{
+"id": "lemonverbena",
+"plant": "Lemon verbena",
+"artist": "H. Zell",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Aloysia_citriodora_002.jpg"
+},
+{
+"id": "lemongrass",
+"plant": "Lemongrass",
+"artist": "Raffi Kojian",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Gardenology.org-IMG_2892_rbgs11jan.jpg"
+},
+{
+"id": "lettuce",
+"plant": "Lettuce",
+"artist": "DeFacto",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Lactuca_sativa_%27Ashbrook%27.jpg"
+},
+{
+"id": "marigold",
+"plant": "Marigold (Tagetes)",
+"artist": "Jim Evans",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:French_Marigold_--_October_Birthday_Flower_--_Tagetes_patula.jpg"
+},
+{
+"id": "marshmallow",
+"plant": "Marshmallow",
+"artist": "Steffen Bauer SaatPilot",
+"license": "CC BY 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Althaea_officinalis_(marsh_mallow),_close-up_of_pale_pink_flowers_(SaatPilot).jpg"
+},
+{
+"id": "monstera",
+"plant": "Monstera",
+"artist": "Unknown",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Monstera_deliciosa2.jpg"
+},
+{
+"id": "orchid",
+"plant": "Moth orchid",
+"artist": "JLPC",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Phalaenopsis_cultivar_FR_2012.jpg"
+},
+{
+"id": "mullein",
+"plant": "Mullein",
+"artist": "Fischer.H",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:K%C3%B6nigskerze_P1250816.jpg"
+},
+{
+"id": "nasturtium",
+"plant": "Nasturtium",
+"artist": "George Chernilevsky",
+"license": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Tropaeolum_majus_2005_G1.jpg"
+},
+{
+"id": "okra",
+"plant": "Okra",
+"artist": "Earth100",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG"
+},
+{
+"id": "onion",
+"plant": "Onion",
+"artist": "Colin",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg"
+},
+{
+"id": "oregano",
+"plant": "Oregano",
+"artist": "Ivar Leidus",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Origanum_vulgare_inflorescence_-_Keila.jpg"
+},
+{
+"id": "parsley",
+"plant": "Parsley",
+"artist": "H. Zell",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Petroselinum_crispum_003.JPG"
+},
+{
+"id": "passionflower",
+"plant": "Passionflower (maypop)",
+"artist": "H3ini",
+"license": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Passiflora_incarnata_fruit.jpg"
+},
+{
+"id": "peacelily",
+"plant": "Peace lily",
+"artist": "W.carter",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Peace_lily_-_1_-_cropped.jpg"
+},
+{
+"id": "peach",
+"plant": "Peach",
+"artist": "Jack Dykinga, USDA",
+"license": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Autumn_Red_peaches.jpg"
+},
+{
+"id": "peony",
+"plant": "Peony",
+"artist": "Ulf Eliasson",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Lactiflora1b.UME.jpg"
+},
+{
+"id": "peppermint",
+"plant": "Peppermint",
+"artist": "Kızıl",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Mentha_%C3%97_piperita%E2%80%93IMG_6075.jpg"
+},
+{
+"id": "plantain",
+"plant": "Plantain (broadleaf)",
+"artist": "Rasbak",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Grote_weegbree_bloeiwijze_Plantago_major_subsp._major.jpg"
+},
+{
+"id": "potato",
+"plant": "Potato",
+"artist": "Scott Bauer, USDA ARS",
+"license": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Patates.jpg"
+},
+{
+"id": "pothos",
+"plant": "Pothos",
+"artist": "Slyronit",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Epipremnum_aureum_(Golden_Pothos).jpg"
+},
+{
+"id": "pumpkin",
+"plant": "Pumpkin and winter squash",
+"artist": "JLPC",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Citrouille_FR_2013.jpg"
+},
+{
+"id": "echinacea",
+"plant": "Purple coneflower (echinacea)",
+"artist": "Rhododendrites",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Brown-belted_bumblebee_on_purple_coneflower_(74743).jpg"
+},
+{
+"id": "radish",
+"plant": "Radish",
+"artist": "Steffen Bauer SaatPilot",
+"license": "CC BY 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Raphanus_sativus_Scarlet_Champion_(radish)_(SaatPilot).jpg"
+},
+{
+"id": "raspberry",
+"plant": "Raspberry",
+"artist": "Kollányi Gábor",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Fert%C5%91di_k%C3%A1rmin_m%C3%A1lna.JPG"
+},
+{
+"id": "rose",
+"plant": "Rose",
+"artist": "Deepika Govindaraj",
+"license": "CC BY 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Rosa_spp.jpg"
+},
+{
+"id": "rosemary",
+"plant": "Rosemary",
+"artist": "THOR",
+"license": "CC BY 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Rosmarinus_officinalis133095382.jpg"
+},
+{
+"id": "rubberplant",
+"plant": "Rubber plant",
+"artist": "B.navez",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Ficus_elastica_leaves_02.JPG"
+},
+{
+"id": "saffron",
+"plant": "Saffron crocus",
+"artist": "KENPEI",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Crocus_sativus2.jpg"
+},
+{
+"id": "snakeplant",
+"plant": "Snake plant",
+"artist": "Mokkie",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Snake_Plant_(Sansevieria_trifasciata_%27Laurentii%27).jpg"
+},
+{
+"id": "spearmint",
+"plant": "Spearmint",
+"artist": "Forest and Kim Starr",
+"license": "CC BY 3.0 us",
+"url": "https://commons.wikimedia.org/wiki/File:Starr-080608-7435-Mentha_spicata-leaves-Water_plant_Sand_Island-Midway_Atoll_(41264499822).jpg"
+},
+{
+"id": "spiderplant",
+"plant": "Spider plant",
+"artist": "Hierbabuena_0611.JPG: Dtarazona derivative work: Peter coxhead (talk)",
+"license": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Hierbabuena_0611_Revised.jpg"
+},
+{
+"id": "spinach",
+"plant": "Spinach",
+"artist": "Алексей Тараканов",
+"license": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Spinacia_oleracea_(51364931334).jpg"
+},
+{
+"id": "stjohnswort",
+"plant": "St. John's wort",
+"artist": "W. Bulach",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:.00_3738_St._John%27s_wort_(Hypericum_perforatum).jpg"
+},
+{
+"id": "stevia",
+"plant": "Stevia",
+"artist": "Sten Porse",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Stevia-rebaudiana-total.JPG"
+},
+{
+"id": "nettle",
+"plant": "Stinging nettle",
+"artist": "Evelyn Simak",
+"license": "CC BY-SA 2.0",
+"url": "https://commons.wikimedia.org/wiki/File:Fen_nettle_(Urtica_dioica_ssp._galeopsifolia)_-_geograph.org.uk_-_5423125.jpg"
+},
+{
+"id": "strawberry",
+"plant": "Strawberry",
+"artist": "Ivar Leidus",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg"
+},
+{
+"id": "sunflower",
+"plant": "Sunflower",
+"artist": "Johann Jaritz",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Eberndorf_K%C3%B6cking_Sonnenblumenfeld_Biohof_Tomic_18072014_0792.jpg"
+},
+{
+"id": "basil",
+"plant": "Sweet basil",
+"artist": "Photo by David J. Stang",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Ocimum_basilicum_8zz.jpg"
+},
+{
+"id": "corn",
+"plant": "Sweet corn",
+"artist": "Forest and Kim Starr",
+"license": "CC BY 3.0 us",
+"url": "https://commons.wikimedia.org/wiki/File:Starr-120628-7715-Zea_mays-cv_Ilini_Xtra_Sweet_secondary_ear_still_on_plant-Hawea_Pl_Olinda-Maui_(25185717685).jpg"
+},
+{
+"id": "marjoram",
+"plant": "Sweet marjoram",
+"artist": "H. Zell",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Origanum_majorana_002.JPG"
+},
+{
+"id": "sweetpotato",
+"plant": "Sweet potato",
+"artist": "Llez",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG"
+},
+{
+"id": "tomatillo",
+"plant": "Tomatillo",
+"artist": "Unknown",
+"license": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Tomatillo.jpg"
+},
+{
+"id": "tomato",
+"plant": "Tomato",
+"artist": "Friedrich Haag",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:2012_07_26_016_Cocktailtomaten.jpg"
+},
+{
+"id": "tulip",
+"plant": "Tulip",
+"artist": "Dina L",
+"license": "CC0",
+"url": "https://commons.wikimedia.org/wiki/File:%D7%A6%D7%91%D7%A2%D7%95%D7%A0%D7%99%D7%9D.JPG"
+},
+{
+"id": "turmeric",
+"plant": "Turmeric",
+"artist": "Johnnybam",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Curcuma_longa_Plant_Growing_in_Soil.jpg"
+},
+{
+"id": "valerian",
+"plant": "Valerian",
+"artist": "Ivar Leidus",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Valeriana_officinalis_inflorescence_-_Niitv%C3%A4lja.jpg"
+},
+{
+"id": "watermelon",
+"plant": "Watermelon",
+"artist": "فارس البلغم",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:%D8%A7%D9%84%D8%A8%D8%B7%D9%8A%D8%AE_%D8%A7%D9%84%D8%A3%D8%AD%D9%85%D8%B1.JPG"
+},
+{
+"id": "yarrow",
+"plant": "Yarrow",
+"artist": "Petar Milošević",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Yarrow_(Achillea_millefolium).jpg"
+},
+{
+"id": "zzplant",
+"plant": "ZZ plant",
+"artist": "Mokkie",
+"license": "CC BY-SA 3.0",
+"url": "https://commons.wikimedia.org/wiki/File:ZZ_Plant_(Zamioculcas_zamiifolia).jpg"
+},
+{
+"id": "zinnia",
+"plant": "Zinnia",
+"artist": "Ermell",
+"license": "CC BY-SA 4.0",
+"url": "https://commons.wikimedia.org/wiki/File:Zinnienbl%C3%BCte_Zinnia_elegans_stack15_20190722-RM-7222254.jpg"
+},
+{
+"id": "zucchini",
+"plant": "Zucchini (summer squash)",
+"artist": "Meanos",
+"license": "Public domain",
+"url": "https://commons.wikimedia.org/wiki/File:Courgette_Cucurbita_pepo_2.jpg"
+}
+]

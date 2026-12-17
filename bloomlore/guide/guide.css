@@ -42,3 +42,6 @@ button.primary{background:var(--accent);color:var(--bg);border:0;padding:12px 18
 .cta a{color:var(--bg);font-weight:700}
 footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:.82rem;color:var(--muted)}
 select{font-size:.95rem;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.plant img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;margin-bottom:8px;background:var(--soft)}
+.hero{margin:0 0 12px}.hero img{width:100%;max-height:340px;object-fit:cover;border-radius:16px;background:var(--soft)}
+.hero figcaption{font-size:.72rem;color:var(--muted);margin-top:4px}.hero figcaption a{color:var(--muted)}
