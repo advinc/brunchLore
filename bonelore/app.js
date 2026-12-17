@@ -275,7 +275,8 @@
   $('#myCheck').addEventListener('click', check);
   $('#myLine').addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
   $('#myHint').addEventListener('click', () => { if (!mine) return; const s = mine.r.steps[hintAt]; if (!s) return; $('#mySteps').append(h('li', {}, h('div', { class: 't' }, 'Hint: ' + s.title), s.note ? h('div', { class: 'n' }, ...noteParts(s.note)) : null)); hintAt++; });
-  $('#mySolve').addEventListener('click', () => { if (!mine) return; renderSteps($('#mySteps'), mine.r.steps.slice(1), false); if (mine.r.answer) $('#mySteps').append(h('li', {}, h('div', { class: 't' }, 'Answer'), h('div', { class: 'm' }, math(mine.r.answer, true)))); });
+  $('#myAnswer').addEventListener('click', () => { if (!mine || !mine.r.answer) return; $('#mySteps').append(h('li', {}, h('div', { class: 't' }, 'Answer'), h('div', { class: 'm' }, math(mine.r.answer, true)), h('div', { class: 'n' }, 'Want to see how? Tap Show solution.'))); });
+  $('#mySolve').addEventListener('click', () => { if (!mine) return; $('#mySteps').innerHTML = ''; renderSteps($('#mySteps'), mine.r.steps.slice(1), false); if (mine.r.answer) $('#mySteps').append(h('li', {}, h('div', { class: 't' }, 'Answer'), h('div', { class: 'm' }, math(mine.r.answer, true)))); });
 
   /* ---------------- subjects ---------------- */
   const picked = new Set();
@@ -692,9 +693,11 @@
       const kl = h('ol', { class: 'keylist' });
       probs.forEach((x) => {
         const li = h('li', {}, h('div', {}, math(x.r.steps[0].tex)), h('div', { class: 'keyans' }, h('b', {}, 'Answer: '), math(x.r.answer)));
-        if (key === 'full') { const st = h('ol', { class: 'steps compact' }); renderSteps(st, x.r.steps.slice(1), false); li.append(st); }
+        const st = h('ol', { class: 'steps compact' }); renderSteps(st, x.r.steps.slice(1), false);
+        if (key === 'full') li.append(st); else li.append(h('details', { class: 'noprint wsol' }, h('summary', {}, 'Show worked solution'), st));
         kl.append(li);
       });
+      if (key === 'answers') kp.append(h('div', { class: 'row noprint', style: 'margin-bottom:8px' }, h('button', { class: 'btn sm ghost', type: 'button', onclick: () => kl.querySelectorAll('details.wsol').forEach((d) => { d.open = true; }) }, 'Show all worked solutions')));
       kp.append(kl); sheet.append(kp);
     }
   }
