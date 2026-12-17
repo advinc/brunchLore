@@ -37,7 +37,7 @@ Bloomlore Pro, an optional subscription, sends a plant's photo, details, typed l
 
 ## Bowerlore, the family learning app
 
-Bowerlore keeps everything you write on your iPhone or iPad: children's first names or nicknames, passport stamps, nature journal pages, field guide entries, dinners, recipes, your lore book and wish list. It does not need an account, show ads, use analytics or track you, and it never connects to the internet. Deleting the app deletes your data, and "Erase everything" in the app does the same. Two links to the Common Core and Next Generation Science Standards websites open in your browser; those sites have their own privacy policies. The share buttons open your device's own share menu and send only what you choose.
+Bowerlore keeps everything you write on your iPhone: children's first names or nicknames, passport stamps, nature journal pages, field guide entries, dinners, recipes, your lore book and wish list. It does not need an account, show ads, use analytics or track you, and it never connects to the internet. Deleting the app deletes your data, and "Erase everything" in the app does the same. Links to the Common Core and Next Generation Science Standards websites, each state's education pages, free open textbooks and the MacTutor mathematics archive open in your browser; those sites have their own privacy policies. The share buttons open your device's own share menu and send only what you choose. The [Bowerlore privacy policy](/bowerlore/privacy/) has the full details.
 
 ## Bonelore, the math app
 
