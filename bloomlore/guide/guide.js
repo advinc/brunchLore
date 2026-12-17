@@ -3,7 +3,7 @@
 (function () {
   const app = document.getElementById('app');
   const APP_URL = 'https://apps.apple.com/app/id6848423836';
-  let G = null, CRED = {};
+  let G = null, CRED = {}, L = null;
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
@@ -26,6 +26,7 @@
       <input class="search" id="q" type="search" placeholder="Search basil, daffodil, Ocimum…" value="${esc(filter)}" autocomplete="off">
       <div class="chips" id="cats">${['', ...Object.keys(CATS)].map(c => `<button class="chip ${c === cat ? 'on' : ''}" data-c="${c}">${c ? CATS[c] : 'All'}</button>`).join('')}</div>
       <div class="grid" id="grid"></div>
+      <div class="card"><h2>Plant lore</h2><p>Famous botanists, how cross-pollination works, and where foods like the lemon, lime and corn came from.</p><a href="#/lore">Read the lore &rarr;</a></div>
       <div class="card"><h2>Leaves looking off?</h2><p>Answer a quick checklist and get a 0&ndash;100 health score with likely causes and fixes.</p><a href="#/health">Start the health check &rarr;</a></div>
       ${cta('Track your own plants, log water, sun and rain, get reminders and automatic weather.')}`;
     const q = document.getElementById('q');
@@ -116,7 +117,48 @@
       <div class="card"><h2>History</h2><p>${esc(h.overview)}</p>${(h.entries || []).map(e => `
         <h3>${esc(e.people)}</h3><p class="muted">${esc(e.region)} · ${esc(e.era)}</p><p>${esc(e.use)}${e.prep ? `<br><b>Preparation:</b> ${esc(e.prep)}` : ''}${e.culture ? `<br><b>Cultural role:</b> ${esc(e.culture)}` : ''}<br><span class="muted">Source: ${esc(e.source)}</span></p>`).join('')}
         ${(h.timeline || []).length ? '<h3>Timeline</h3><ul>' + h.timeline.map(t => `<li><b>${esc(t.year)}</b> ${esc(t.event)}</li>`).join('') + '</ul>' : ''}</div>
+      ${plantLore(p)}
       <div class="card"><h2>Sources to consult</h2>${list((c.sources || []).map(s => s.title + ' · ' + s.publisher))}</div>`;
+  }
+
+  // ---------- Lore ----------
+  const LORE = [['botanists', 'Botanists', 'Famous botanists', 'The people who named, studied and bred the plants we grow.'],
+    ['pollination', 'Pollination', 'Cross-pollination', 'How flowers make seeds, and how crosses make new plants.'],
+    ['origins', 'Origins', 'Where our food came from', 'Ancient foods and the wild plants they came from, like the lemon and the lime.'],
+    ['why', 'Why', 'Why people changed plants', 'Survival, culture, faith, medicine, money and law.']];
+  const chips = ids => {
+    const ps = (ids || []).map(id => G.plants.find(x => x.id === id)).filter(Boolean);
+    return ps.length ? `<div class="chips">${ps.map(x => `<a class="chip" href="#/plant/${x.id}/learn">${esc(x.common)}</a>`).join('')}</div>` : '';
+  };
+  const eyebrow = s => `<p class="muted" style="margin:0;text-transform:uppercase;font-size:.75rem;letter-spacing:.08em">${esc(s)}</p>`;
+  function lore(sec) {
+    if (!L) { app.innerHTML = '<p>Couldn’t load the lore. Please refresh.</p>'; return; }
+    const cur = LORE.find(x => x[0] === sec) || LORE[0];
+    document.title = `${cur[2]} · Bloomlore`;
+    const body = {
+      botanists: () => L.botanists.map(b => `<div class="card" id="${b.id}">${eyebrow(b.years + ' · ' + b.place)}<h2>${esc(b.name)}</h2>
+        <p><b>${esc(b.headline)}</b></p><p>${esc(b.story)}</p><p class="muted">${esc(b.legacy)}</p>${chips(b.plants)}<p class="muted"><small>Known for: ${esc(b.source)}</small></p></div>`).join(''),
+      pollination: () => L.pollination.map(x => `<div class="card" id="${x.id}"><h2>${esc(x.title)}</h2>${x.paragraphs.map(t => `<p>${esc(t)}</p>`).join('')}${chips(x.plants)}</div>`).join(''),
+      origins: () => L.origins.map(o => `<div class="card" id="${o.id}">${eyebrow([o.place, o.when].filter(Boolean).join(' · '))}<h2>${esc(o.name)}</h2>
+        <p><b>From:</b> ${esc(o.parents)}</p><p>${esc(o.story)}</p>${chips(o.plants)}<p class="muted"><small>Source: ${esc(o.source)}</small></p></div>`).join(''),
+      why: () => L.why.map(w => `<div class="card" id="${w.id}"><h2>${esc(w.title)}</h2><p>${esc(w.body)}</p>${list(w.examples)}${chips(w.plants)}</div>`).join('')
+    }[cur[0]]();
+    app.innerHTML = `<p><a href="#/">&larr; All plants</a></p><h1>Plant lore</h1>
+      <div class="tabs">${LORE.map(([k, l]) => `<a class="tab ${k === cur[0] ? 'on' : ''}" href="#/lore/${k}">${l}</a>`).join('')}</div>
+      <h2 style="margin-bottom:2px">${esc(cur[2])}</h2><p class="muted" style="margin-top:0">${esc(cur[3])}</p>
+      ${body}<p class="muted"><small>${esc(L.intro)}</small></p>
+      ${cta('Read the lore offline and track your own garden in the iPhone app.')}`;
+    window.scrollTo(0, 0);
+  }
+  function plantLore(p) {
+    if (!L) return '';
+    const has = x => (x.plants || []).includes(p.id);
+    const o = L.origins.filter(has), b = L.botanists.filter(has), more = [...L.pollination.filter(has).map(x => ['pollination', x]), ...L.why.filter(has).map(x => ['why', x])];
+    if (!o.length && !b.length && !more.length) return '';
+    return `<div class="card"><h2>Lore</h2>
+      ${o.map(x => `<h3>Where it came from</h3><p><b>From:</b> ${esc(x.parents)} · ${esc(x.place)}</p><p>${esc(x.story)}</p>`).join('')}
+      ${b.map(x => `<p><a href="#/lore/botanists"><b>${esc(x.name)}</b></a> (${esc(x.years)})<br><span class="muted">${esc(x.headline)}</span></p>`).join('')}
+      ${more.length ? `<p class="muted">Also in Plant lore: ${more.map(([s, x]) => `<a href="#/lore/${s}">${esc(x.title)}</a>`).join(', ')}</p>` : ''}</div>`;
   }
 
   function market(p) {
@@ -191,8 +233,9 @@
     if (parts[0] === 'plant') plant(parts[1], parts[2]);
     else if (parts[0] === 'health') health(parts[1]);
     else if (parts[0] === 'credits') credits();
+    else if (parts[0] === 'lore') lore(parts[1]);
     else home();
   }
-  Promise.all([fetch('guide.json').then(r => r.json()), fetch('credits.json').then(r => r.json()).catch(() => [])]).then(([j, c]) => { G = j; c.forEach(x => CRED[x.id] = x); window.addEventListener('hashchange', route); route(); })
+  Promise.all([fetch('guide.json').then(r => r.json()), fetch('credits.json').then(r => r.json()).catch(() => []), fetch('lore.json').then(r => r.json()).catch(() => null)]).then(([j, c, lo]) => { G = j; L = lo; c.forEach(x => CRED[x.id] = x); window.addEventListener('hashchange', route); route(); })
     .catch(() => { app.innerHTML = '<p>Couldn’t load the guide. Please refresh.</p>'; });
 })();
