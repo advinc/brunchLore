@@ -71,7 +71,7 @@
     }, 'data-v': c }, showAns(c))));
     return g;
   }
-  const why = (q) => (q.why ? h('p', { class: 'small muted gwhy' }, '💡 ', q.why) : null);
+  const why = (q) => (q.why ? h('p', { class: 'small muted gwhy' }, '💡 ', q.why) : '');
   function stars(n) { return '★'.repeat(n) + '☆'.repeat(Math.max(0, 3 - n)); }
 
   /* ---------- home ---------- */
@@ -231,7 +231,7 @@
         if (ok) { streak++; run++; miss = 0; if (run >= 3) { run = 0; if (lv < L.length - 1) { lv++; note = `⬆️ Up to ${L[lv].name}!`; } else note = '🐉 Top level! Keep the streak going.'; } }
         else { streak = 0; run = 0; miss++; if (miss >= 2 && lv > 0) { lv--; miss = 0; note = `⬇️ Back to ${L[lv].name}. You've got this.`; } }
         if (streak > (S.best[S.level] || 0)) { S.best[S.level] = streak; save(); }
-        after.append(h('p', { class: ok ? 'ok' : 'no' }, ok ? '✓ Right!' : '✗ Not quite.', ' ', note), ok ? null : h('p', {}, 'Answer: ', showAns(q.a)), why(q),
+        after.append(h('p', { class: ok ? 'ok' : 'no' }, ok ? '✓ Right!' : '✗ Not quite.', ' ', note), ok ? '' : h('p', {}, 'Answer: ', showAns(q.a)), why(q),
           h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: one }, 'Next →'), h('button', { class: 'btn ghost', type: 'button', onclick: home }, 'Stop')));
       }));
       card.append(after); b.append(card);
@@ -270,7 +270,7 @@
       const after = h('div', { class: 'gafter' });
       card.append(choiceGrid(q, (ok) => {
         marks.push(ok ? '🟩' : '🟥');
-        after.append(ok ? null : h('p', {}, 'Answer: ', showAns(q.a)), why(q), h('button', { class: 'btn', type: 'button', onclick: () => { i++; if (i < 5) one(); else finishDaily(); } }, i < 4 ? 'Next →' : 'See my result'));
+        after.append(ok ? '' : h('p', {}, 'Answer: ', showAns(q.a)), why(q), h('button', { class: 'btn', type: 'button', onclick: () => { i++; if (i < 5) one(); else finishDaily(); } }, i < 4 ? 'Next →' : 'See my result'));
       }));
       card.append(after); b.append(card);
     }
