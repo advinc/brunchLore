@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bonelore: step-by-step math, free and private</title>
+<meta name="description" content="Type any math problem and see it solved step by step, with links to matching problems in free OpenStax textbooks. Practice side by side, watch free videos, and learn your graphing calculator.">
+<link rel="canonical" href="https://brunchlore.com/bonelore/">
+<meta name="theme-color" content="#1B2333">
+<meta property="og:title" content="Bonelore: step-by-step math">
+<meta property="og:description" content="Type a problem, see every step, practice side by side. Free textbooks, videos and graphing calculator guides. No account, no tracking.">
+<meta property="og:image" content="https://brunchlore.com/bonelore/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bonelore">
+<link rel="stylesheet" href="lib/katex.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="#solve">Bone<b>lore</b></a>
+  <span class="tag">Math, one step at a time.</span>
+</div></header>
+<nav class="tabs" id="tabs">
+  <a href="#solve" data-v="solve"><span>✏️</span>Solve</a>
+  <a href="#practice" data-v="practice"><span>🧩</span>Practice</a>
+  <a href="#subjects" data-v="subjects"><span>📚</span>Subjects</a>
+  <a href="#calculators" data-v="calculators"><span>🧮</span>Calculators</a>
+  <a href="#research" data-v="research"><span>🔎</span>Research</a>
+</nav>
+<main>
+  <section class="view" id="v-solve">
+    <div class="hero"><h1>Solve it step by step</h1></div>
+    <p class="muted">Type a problem. Bonelore shows every step, links you to matching problems in free textbooks, and lets you practice one like it.</p>
+    <div class="ask card">
+      <label for="q" class="small muted">Your problem</label>
+      <textarea id="q" rows="2" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="2(x - 3) = 4x + 10"></textarea>
+      <div class="keys" id="keys"></div>
+      <div class="row"><button class="btn" id="go">Solve step by step</button><label class="small muted"><input type="checkbox" id="onebyone"> One step at a time</label></div>
+      <p class="small muted" style="margin:10px 0 0">Try:</p>
+      <div class="chips" id="examples"></div>
+    </div>
+    <div id="out"></div>
+    <div class="card" id="recentCard" hidden><h3 style="margin-top:0">Recent</h3><div class="chips" id="recent"></div><p class="small muted">Recent problems stay in this browser only. <a href="#" id="clearRecent">Clear</a></p></div>
+    <div class="card small"><h3 style="margin-top:0">What you can type</h3>
+      <table>
+        <tr><td>Arithmetic</td><td><code>3 + 4*(2 - 5)^2</code>, <code>2/3 + 1/6</code></td></tr>
+        <tr><td>Equations</td><td><code>3x + 5 = 2x - 7</code>, <code>x^2 - 5x + 6 = 0</code>, <code>2^(x+1) = 16</code></td></tr>
+        <tr><td>Inequalities</td><td><code>-3x + 4 &lt; 10</code></td></tr>
+        <tr><td>Systems</td><td><code>2x + 3y = 7, x - y = 1</code></td></tr>
+        <tr><td>Simplify, expand, factor</td><td><code>expand (x+2)(x-3)</code>, <code>factor x^2 + 5x + 6</code></td></tr>
+        <tr><td>Evaluate</td><td><code>2x^2 + 3 when x = -2</code></td></tr>
+        <tr><td>Formulas</td><td><code>A = l*w for w</code></td></tr>
+        <tr><td>Percents</td><td><code>15% of 80</code>, <code>12 is what percent of 80</code></td></tr>
+        <tr><td>Calculus</td><td><code>derivative of x^2*sin(x)</code>, <code>integral of 3x^2 + 2x dx</code>, <code>integral from 0 to 2 of x^2 dx</code></td></tr>
+      </table>
+      <p>Use <code>*</code> for times, <code>^</code> for powers, <code>sqrt()</code> for square roots, <code>pi</code> for π.</p>
+    </div>
+  </section>
+
+  <section class="view" id="v-practice">
+    <h1>Practice side by side</h1>
+    <p class="muted">On the left, a worked example you reveal one step at a time. On the right, a problem just like it for you. Type each step and Bonelore checks it.</p>
+    <div class="card"><label class="small muted" for="ptopic">Topic</label><select id="ptopic"></select>
+      <div class="row" style="margin-top:10px"><button class="btn sm" id="pnew">New problems</button></div></div>
+    <div class="split">
+      <div class="card pane"><h3>Worked example</h3><div class="prob" id="exProb"></div><ol class="steps" id="exSteps"></ol>
+        <div class="row"><button class="btn sm" id="exNext">Show next step</button><button class="btn sm ghost" id="exAll">Show all</button></div></div>
+      <div class="card pane"><h3>Your turn</h3><div class="prob" id="myProb"></div>
+        <ul class="tries" id="tries"></ul>
+        <div class="line"><input id="myLine" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Type your next step"><button class="btn sm" id="myCheck">Check</button></div>
+        <div class="row"><button class="btn sm ghost" id="myHint">Hint</button><button class="btn sm ghost" id="mySolve">Show solution</button></div>
+        <ol class="steps" id="mySteps" style="margin-top:10px"></ol></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-subjects">
+    <h1>Pick your subjects</h1>
+    <p class="muted">Choose one or more. Each comes with free textbooks (with answer keys), videos, practice and formula tools.</p>
+    <div class="grid" id="subjGrid"></div>
+    <div id="subjOut"></div>
+    <h2>Every free textbook in Bonelore</h2>
+    <div class="card" id="library"></div>
+  </section>
+
+  <section class="view" id="v-calculators">
+    <h1>Graphing calculator guides</h1>
+    <p class="muted">Step-by-step help for the calculators students use most, plus a quick grapher right here.</p>
+    <div class="chips" id="calcChips"></div>
+    <div id="calcOut"></div>
+    <h2>Quick grapher</h2>
+    <div class="card"><div class="line"><input id="gExpr" value="x^2 - 5x + 6; 2x - 3" autocapitalize="off" spellcheck="false"><button class="btn sm" id="gGo">Graph</button></div>
+      <p class="small muted">Separate functions with a semicolon. Drag to move, pinch or scroll to zoom.</p><canvas class="plot" id="gCanvas"></canvas></div>
+  </section>
+
+  <section class="view" id="v-research">
+    <h1>Free research library</h1>
+    <p class="muted">Free, trusted sites for writing, citing, finding papers, and math, physics, chemistry and biology. Links open the site itself; Bonelore doesn't track what you click.</p>
+    <div id="researchOut"></div>
+  </section>
+
+  <p class="foot">Bonelore is part of <a href="https://brunchlore.com/">Brunchlore</a>. <a href="privacy/">Privacy</a> · <a href="support/">Help</a> · Textbook links go to <a href="https://openstax.org/" rel="noreferrer">OpenStax</a>, free books from Rice University.</p>
+</main>
+<script src="lib/math.js"></script>
+<script src="lib/katex.min.js"></script>
+<script src="engine.js"></script>
+<script src="data-books.js"></script>
+<script src="data-content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

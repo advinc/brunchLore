@@ -1,0 +1,479 @@
+/* Bonelore app. Everything runs in this page; nothing you type is sent anywhere. */
+(function () {
+  'use strict';
+  const E = window.BoneloreEngine, C = window.ML_CONTENT, BOOKS = window.ML_BOOKS, TOPICS = window.ML_TOPICS;
+  const $ = (s, el = document) => el.querySelector(s);
+  const h = (tag, attrs = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (k === 'class') el.className = v; else if (k === 'html') el.innerHTML = v; else if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else if (v !== false && v != null) el.setAttribute(k, v === true ? '' : v);
+    }
+    kids.flat().forEach((k) => { if (k != null && k !== false) el.append(k.nodeType ? k : document.createTextNode(k)); });
+    return el;
+  };
+  const math = (t, display) => { const s = h('span'); try { katex.render(t, s, { throwOnError: false, displayMode: !!display }); } catch (e) { s.textContent = t; } return s; };
+  const ext = (href, text) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
+  const bookBySlug = Object.fromEntries(BOOKS.map((b) => [b.slug, b]));
+  const osUrl = (slug, u) => `https://openstax.org/books/${slug}/pages/${u}`;
+  const keyify = (s) => s.split(/(\[[^\]]+\])/).map((p) => (/^\[.+\]$/.test(p) ? h('span', { class: 'kbd' }, p.slice(1, -1)) : p));
+
+  /* ---------------- routing ---------------- */
+  const views = ['solve', 'practice', 'subjects', 'calculators', 'research'];
+  function route() {
+    const raw = decodeURIComponent(location.hash.slice(1));
+    let [v, arg] = raw.split(/=(.*)/s);
+    if (!views.includes(v)) v = 'solve';
+    views.forEach((x) => { $('#v-' + x).classList.toggle('on', x === v); });
+    document.querySelectorAll('#tabs a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
+    if (v === 'solve' && arg) { $('#q').value = arg; solve(); }
+    if (v === 'practice' && arg && E.GEN[arg]) { $('#ptopic').value = arg; newPractice(); }
+    if (v === 'subjects' && arg) { arg.split(',').forEach((id) => picked.add(id)); renderSubjects(); }
+    if (v === 'calculators' && !gDrawn) { gDrawn = true; setTimeout(drawGraph, 30); }
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+
+  /* ---------------- solve ---------------- */
+  const KEYS = ['x', 'y', '^', '√', '/', '(', ')', '=', '<', '>', 'π', '%', ','];
+  const KEYINS = { '√': 'sqrt(', 'π': 'pi' };
+  KEYS.forEach((k) => $('#keys').append(h('button', { type: 'button', onclick: () => insert($('#q'), KEYINS[k] || k) }, k)));
+  function insert(el, t) { const a = el.selectionStart, b = el.selectionEnd; el.value = el.value.slice(0, a) + t + el.value.slice(b); el.focus(); el.selectionStart = el.selectionEnd = a + t.length; }
+  const EXAMPLES = ['2(x - 3) = 4x + 10', 'x^2 - 5x + 6 = 0', '2x + 3y = 7, x - y = 1', '3 + 4*(2 - 5)^2', 'derivative of x^2*sin(x)', 'integral of 3x^2 + 2x dx', '15% of 80', '-3x + 4 < 10', '2^(x+1) = 16'];
+  EXAMPLES.forEach((x) => $('#examples').append(h('button', { class: 'chip', type: 'button', onclick: () => { $('#q').value = x; solve(); } }, h('code', {}, x))));
+  $('#go').addEventListener('click', () => solve());
+  $('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); solve(); } });
+
+  function topicLinks(topicKey) {
+    const t = TOPICS[topicKey];
+    if (!t) return null;
+    const ul = h('ul', { class: 'links' });
+    t.sections.forEach((s) => {
+      const b = bookBySlug[s.book];
+      ul.append(h('li', {}, ext(osUrl(s.book, s.u), `${b.short}, ${s.n} ${s.t}`), h('div', { class: 'd' }, 'Worked examples, then exercises like yours. ', ext(osUrl(s.book, `chapter-${s.ch}`), `Answer key, chapter ${s.ch}`), '.')));
+    });
+    return h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, `In the free textbooks: ${t.name}`), ul,
+      h('p', { class: 'small muted' }, 'OpenStax books are free from Rice University. Answer keys sit at the back of each book.'));
+  }
+  function videoLinks(topicKey, subjectHint) {
+    const name = (TOPICS[topicKey] && TOPICS[topicKey].name) || topicKey;
+    const ch = topicKey.startsWith('deriv') || topicKey.includes('integr') || topicKey === 'chain-rule' ? ['leonard', 'oct', 'b3'] : ['khan', 'oct', 'pjmt'];
+    const ul = h('ul', { class: 'links' });
+    ch.forEach((c) => ul.append(h('li', {}, ext(C.YT(C.CHANNELS[c].handle, name), `${C.CHANNELS[c].name}: ${name}`))));
+    ul.append(h('li', {}, ext(`https://www.khanacademy.org/search?page_search_query=${encodeURIComponent(name)}`, `Khan Academy lessons: ${name}`)));
+    return h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, 'Watch it explained'), ul, h('p', { class: 'small muted' }, 'These open YouTube or Khan Academy in a new tab. Nothing from those sites loads inside Bonelore.'));
+  }
+
+  function renderSteps(list, steps, oneByOne) {
+    list.innerHTML = '';
+    steps.forEach((s, i) => {
+      const li = h('li', { class: oneByOne && i > 0 ? 'hidden' : '' }, h('div', { class: 't' }, s.title), h('div', { class: 'm' }, math(s.tex, true)));
+      if (s.note) li.append(h('div', { class: 'n' }, ...noteParts(s.note)));
+      list.append(li);
+    });
+  }
+  function noteParts(n) { // allow \( ... \) inline math in notes
+    return n.split(/\\\((.*?)\\\)/).map((p, i) => (i % 2 ? math(p) : p));
+  }
+
+  function solve() {
+    const q = $('#q').value.trim();
+    const out = $('#out'); out.innerHTML = '';
+    if (!q) return;
+    let r;
+    try { r = E.solve(q); } catch (e) {
+      out.append(h('div', { class: 'card' }, h('p', { class: 'err' }, 'Bonelore couldn\'t read that problem.'), h('p', { class: 'muted' }, cleanErr(e.message)), h('p', { class: 'small muted' }, 'Tip: use * for times (2*x or 2x), ^ for powers, and sqrt() for square roots. Check that every ( has a ).')));
+      return;
+    }
+    saveRecent(q);
+    const one = $('#onebyone').checked;
+    if (r.answer) out.append(h('div', { class: 'card answer' }, h('div', { class: 'k' }, 'Answer'), h('div', { class: 'v' }, math(r.answer, true))));
+    if (r.note) out.append(h('div', { class: 'card' }, h('p', { style: 'margin:0' }, r.note)));
+    const list = h('ol', { class: 'steps' });
+    renderSteps(list, r.steps, one);
+    const card = h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, 'Step by step'), list);
+    if (one && r.steps.length > 1) {
+      const btn = h('button', { class: 'btn sm', onclick: () => { const nx = list.querySelector('li.hidden'); if (nx) nx.classList.remove('hidden'); if (!list.querySelector('li.hidden')) btn.remove(); } }, 'Next step');
+      card.append(btn);
+    }
+    out.append(card);
+    // Graph for one-variable equations
+    const plot = plotFor(r, q);
+    if (plot) out.append(h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, 'See it on a graph'), plot.canvas, h('p', { class: 'small muted' }, plot.caption, ' ', h('a', { href: '#calculators' }, 'How to do this on your graphing calculator'), '.')));
+    // Practice & similar
+    const sims = E.similar(r, 3);
+    if (sims.length || (r.similar && r.similar.gen)) {
+      const c = h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, 'Similar problems'));
+      const chips = h('div', { class: 'chips' });
+      sims.forEach((p) => chips.append(h('button', { class: 'chip', onclick: () => { $('#q').value = p; solve(); window.scrollTo(0, 0); } }, h('code', {}, p))));
+      c.append(chips);
+      if (r.similar && E.GEN[r.similar.gen]) c.append(h('p', {}, h('a', { class: 'btn sm', href: `#practice=${r.similar.gen}` }, '🧩 Practice one side by side')));
+      out.append(c);
+    }
+    const tl = topicLinks(r.topic); if (tl) out.append(tl);
+    out.append(videoLinks(r.topic));
+    if (plot) plot.draw();
+  }
+  function cleanErr(m) { return String(m).replace(/\(char \d+\)/, '').replace(/^Undefined symbol/, 'Unknown word or letter:'); }
+
+  /* recent problems: kept in this browser's localStorage only */
+  const RKEY = 'bonelore.recent';
+  function getRecent() { try { return JSON.parse(localStorage.getItem(RKEY) || '[]'); } catch (e) { return []; } }
+  function saveRecent(q) { try { const r = [q, ...getRecent().filter((x) => x !== q)].slice(0, 12); localStorage.setItem(RKEY, JSON.stringify(r)); } catch (e) { /* private mode */ } showRecent(); }
+  function showRecent() {
+    const r = getRecent(); $('#recentCard').hidden = !r.length; const box = $('#recent'); box.innerHTML = '';
+    r.forEach((x) => box.append(h('button', { class: 'chip', onclick: () => { $('#q').value = x; solve(); window.scrollTo(0, 0); } }, h('code', {}, x))));
+  }
+  $('#clearRecent').addEventListener('click', (e) => { e.preventDefault(); try { localStorage.removeItem(RKEY); } catch (x) { /* ignore */ } showRecent(); });
+
+  /* ---------------- plotting ---------------- */
+  function makePlot(canvas, fns, view) {
+    const ctx = canvas.getContext('2d');
+    let v = Object.assign({ cx: 0, cy: 0, sx: 10 }, view); // sx = half-width in x units
+    const colors = ['#2E4FA3', '#E39B2D', '#1F7A4D', '#B23A3A'];
+    function draw() {
+      const dpr = window.devicePixelRatio || 1, W = canvas.clientWidth, H = canvas.clientHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const sy = v.sy || v.sx * H / W;
+      const X = (x) => (x - (v.cx - v.sx)) / (2 * v.sx) * W, Y = (y) => H - (y - (v.cy - sy)) / (2 * sy) * H;
+      const cs = getComputedStyle(document.documentElement);
+      ctx.clearRect(0, 0, W, H);
+      const nice = (r) => { const p = Math.pow(10, Math.floor(Math.log10(r))), m = r / p; return p * (m > 5 ? 2 : m > 2 ? 1 : 0.5); };
+      const step = nice(v.sx), stepY = nice(sy);
+      ctx.strokeStyle = cs.getPropertyValue('--line'); ctx.lineWidth = 1; ctx.fillStyle = cs.getPropertyValue('--muted'); ctx.font = '11px -apple-system,sans-serif';
+      for (let x = Math.ceil((v.cx - v.sx) / step) * step; x <= v.cx + v.sx; x += step) { ctx.beginPath(); ctx.moveTo(X(x), 0); ctx.lineTo(X(x), H); ctx.stroke(); if (Math.abs(x) > 1e-9) ctx.fillText(+x.toPrecision(4), X(x) + 2, Math.min(H - 4, Math.max(12, Y(0) - 4))); }
+      for (let y = Math.ceil((v.cy - sy) / stepY) * stepY; y <= v.cy + sy; y += stepY) { ctx.beginPath(); ctx.moveTo(0, Y(y)); ctx.lineTo(W, Y(y)); ctx.stroke(); if (Math.abs(y) > 1e-9) ctx.fillText(+y.toPrecision(4), Math.min(W - 30, Math.max(2, X(0) + 3)), Y(y) - 2); }
+      ctx.strokeStyle = cs.getPropertyValue('--ink'); ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(0, Y(0)); ctx.lineTo(W, Y(0)); ctx.moveTo(X(0), 0); ctx.lineTo(X(0), H); ctx.stroke();
+      fns.forEach((f, i) => {
+        ctx.strokeStyle = colors[i % colors.length]; ctx.lineWidth = 2.4; ctx.beginPath();
+        let pen = false, last = null;
+        for (let px = 0; px <= W; px += 1) {
+          const x = v.cx - v.sx + px / W * 2 * v.sx; let y; try { y = f.fn(x); } catch (e) { y = NaN; }
+          if (!isFinite(y) || (last !== null && Math.abs(Y(y) - last) > H)) { pen = false; last = null; continue; }
+          if (pen) ctx.lineTo(px, Y(y)); else { ctx.moveTo(px, Y(y)); pen = true; }
+          last = Y(y);
+        }
+        ctx.stroke();
+      });
+      (view.points || []).forEach((p) => { ctx.fillStyle = colors[1]; ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), 5, 0, 7); ctx.fill(); ctx.fillStyle = cs.getPropertyValue('--ink'); ctx.font = 'bold 12px -apple-system,sans-serif'; ctx.fillText(`(${+p[0].toPrecision(4)}, ${+p[1].toPrecision(4)})`, X(p[0]) + 7, Y(p[1]) - 7); });
+    }
+    // pan & zoom
+    let drag = null; const pts = new Map();
+    canvas.addEventListener('pointerdown', (e) => { canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); drag = { x: e.clientX, y: e.clientY, cx: v.cx, cy: v.cy, sx: v.sx, d: pts.size === 2 ? dist() : 0 }; });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!drag || !pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+      const W = canvas.clientWidth;
+      if (pts.size === 2 && drag.d) { const k = drag.d / dist() * drag.sx / v.sx; v.sx *= k; if (v.sy) v.sy *= k; }
+      else { v.cx = drag.cx - (e.clientX - drag.x) / W * 2 * v.sx; v.cy = drag.cy + (e.clientY - drag.y) / canvas.clientHeight * 2 * (v.sy || v.sx * canvas.clientHeight / W); }
+      draw();
+    });
+    const up = (e) => { pts.delete(e.pointerId); drag = pts.size ? drag : null; };
+    canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+    canvas.addEventListener('wheel', (e) => { e.preventDefault(); const k = Math.exp(e.deltaY * 0.0015); v.sx *= k; if (v.sy) v.sy *= k; draw(); }, { passive: false });
+    function dist() { const [a, b] = [...pts.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; }
+    window.addEventListener('resize', draw);
+    return { draw };
+  }
+  function fnOf(expr, v = 'x') { const c = math_.parse(expr).compile(); return (x) => { const s = {}; s[v] = x; const r = c.evaluate(s); return typeof r === 'number' ? r : NaN; }; }
+  const math_ = window.math;
+  function plotFor(r, q) {
+    try {
+      const s = E.normalize(q).replace(/^(solve|simplify|expand|factor)\s*:?\s*/i, '');
+      let fns = [], cap = '', points = [];
+      const roots = r.check && r.check.type === 'roots' ? r.check.roots : [];
+      if (['linear', 'quadratic', 'polynomial', 'exponential', 'numeric', 'rational', 'inequality'].includes(r.kind)) {
+        const m = s.match(/^(.*?)(<=|>=|=|<|>)(.*)$/); if (!m) return null;
+        const v = (r.check && r.check.v) || 'x';
+        fns = [{ fn: fnOf(m[1], v) }, { fn: fnOf(m[3], v) }];
+        points = roots.map((x) => [x, fns[0].fn(x)]);
+        cap = 'Blue is the left side and gold is the right side. They cross at the answer.';
+        if (v !== 'x') return null;
+      } else if (r.kind === 'derivative') {
+        const body = s.replace(/^(?:find\s+)?(?:the\s+)?(?:derivative|differentiate|d\/dx)\s*(?:of\s*)?/i, '');
+        fns = [{ fn: fnOf(body) }, { fn: fnOf(r.answerText) }];
+        cap = 'Blue is the function. Gold is its derivative: it is zero wherever blue is flat.';
+      } else if (r.kind === 'system' && r.check && r.check.vars && r.check.vars.length === 2) {
+        const eqs = s.split(/\s*(?:;|,(?![^(]*\))|\band\b)\s*/);
+        const [xv, yv] = r.check.vars;
+        fns = eqs.map((e) => { const [a, b] = e.split('='); const n = math_.parse(`(${a})-(${b})`); const sol = (x) => { const sc = {}; sc[xv] = x; sc[yv] = 0; const c0 = n.evaluate(sc); sc[yv] = 1; const c1 = n.evaluate(sc) - c0; return -c0 / c1; }; return { fn: sol }; });
+        points = [r.check.values];
+        cap = 'Each equation is a line. The answer is where they cross.';
+      } else return null;
+      const canvas = h('canvas', { class: 'plot' });
+      const xs = points.map((p) => p[0]).filter(isFinite);
+      const cx = xs.length ? (Math.min(...xs) + Math.max(...xs)) / 2 : 0;
+      const sx = xs.length ? Math.max(5, (Math.max(...xs) - Math.min(...xs)) * 0.8 + 3) : 8;
+      // fit the y range to the curves in view
+      const ys = [];
+      fns.forEach((f) => { for (let i = 0; i <= 60; i++) { const y = f.fn(cx - sx + i / 30 * sx); if (isFinite(y)) ys.push(y); } });
+      points.forEach((pt) => ys.push(pt[1])); ys.push(0);
+      ys.sort((a, b) => a - b);
+      const lo = ys[Math.floor(ys.length * 0.05)], hi = ys[Math.ceil(ys.length * 0.95) - 1];
+      const cy = (lo + hi) / 2, sy = Math.max(1, (hi - lo) * 0.6);
+      const p = makePlot(canvas, fns, { cx, cy, sx, sy, points });
+      return { canvas, caption: cap, draw: p.draw };
+    } catch (e) { return null; }
+  }
+  let gDrawn = false;
+  function drawGraph() {
+    const parts = $('#gExpr').value.split(';').map((x) => x.trim()).filter(Boolean).map((x) => x.replace(/^y\s*=\s*/i, ''));
+    try { const fns = parts.map((x) => ({ fn: fnOf(E.normalize(x)) })); const c = $('#gCanvas'); const fresh = c.cloneNode(); c.replaceWith(fresh); makePlot(fresh, fns, { sx: 10 }).draw(); }
+    catch (e) { alertMsg($('#gExpr'), 'Couldn\'t graph that. Use x as the variable.'); }
+  }
+  function alertMsg(el, m) { el.setCustomValidity(m); el.reportValidity(); setTimeout(() => el.setCustomValidity(''), 2500); }
+  $('#gGo').addEventListener('click', drawGraph);
+  $('#gExpr').addEventListener('keydown', (e) => { if (e.key === 'Enter') drawGraph(); });
+
+  /* ---------------- practice ---------------- */
+  const GEN_NAMES = { linear: 'Linear equations', inequality: 'Linear inequalities', system: 'Systems of equations', quadratic: 'Quadratic equations', cubic: 'Polynomial equations', expand: 'Multiplying polynomials', factor: 'Factoring', exponential: 'Exponential equations', arithmetic: 'Order of operations', evaluate: 'Evaluating expressions', percent: 'Percents', derivative: 'Derivatives', integral: 'Integrals' };
+  Object.entries(GEN_NAMES).forEach(([k, n]) => $('#ptopic').append(h('option', { value: k }, n)));
+  let ex = null, mine = null, hintAt = 0;
+  function newPractice() {
+    const g = $('#ptopic').value;
+    const fresh = () => { for (let i = 0; i < 20; i++) { try { const p = E.GEN[g](); return { p, r: E.solve(p) }; } catch (e) { /* retry */ } } return null; };
+    ex = fresh(); mine = fresh(); hintAt = 1;
+    if (!ex || !mine) return;
+    $('#exProb').innerHTML = ''; $('#exProb').append(math(ex.r.steps[0].tex, true));
+    renderSteps($('#exSteps'), ex.r.steps.slice(1), true);
+    if (ex.r.answer) $('#exSteps').append(h('li', { class: 'hidden' }, h('div', { class: 't' }, 'Answer'), h('div', { class: 'm' }, math(ex.r.answer, true))));
+    $('#myProb').innerHTML = ''; $('#myProb').append(math(mine.r.steps[0].tex, true), h('div', { class: 'small muted' }, h('code', {}, mine.p)));
+    $('#tries').innerHTML = ''; $('#mySteps').innerHTML = ''; $('#myLine').value = '';
+    $('#exNext').disabled = false;
+  }
+  $('#ptopic').addEventListener('change', newPractice);
+  $('#pnew').addEventListener('click', newPractice);
+  $('#exNext').addEventListener('click', () => { const nx = $('#exSteps li.hidden'); if (nx) nx.classList.remove('hidden'); if (!$('#exSteps li.hidden')) $('#exNext').disabled = true; });
+  $('#exAll').addEventListener('click', () => { document.querySelectorAll('#exSteps li.hidden').forEach((x) => x.classList.remove('hidden')); $('#exNext').disabled = true; });
+  function check() {
+    const line = $('#myLine').value.trim(); if (!line || !mine) return;
+    const res = E.checkLine(mine.r, line);
+    let shown; try { shown = math(E.tex(E.normalize(line).replace(/(<=|>=|<|>)/, '=')).replace(/=/, ({ '<': '<', '>': '>', '<=': '\\le', '>=': '\\ge' })[(line.match(/<=|>=|<|>/) || ['='])[0]] || '='), true); } catch (e) { shown = h('code', {}, line); }
+    $('#tries').append(h('li', {}, h('div', { class: 'm' }, shown), h('div', { class: res.ok ? 'ok' : 'no' }, (res.ok ? '✓ ' : '✗ ') + res.msg)));
+    if (res.ok) $('#myLine').value = '';
+    if (res.done) $('#tries').append(h('li', {}, h('button', { class: 'btn sm', onclick: newPractice }, 'Next problem →')));
+  }
+  $('#myCheck').addEventListener('click', check);
+  $('#myLine').addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
+  $('#myHint').addEventListener('click', () => { if (!mine) return; const s = mine.r.steps[hintAt]; if (!s) return; $('#mySteps').append(h('li', {}, h('div', { class: 't' }, 'Hint: ' + s.title), s.note ? h('div', { class: 'n' }, ...noteParts(s.note)) : null)); hintAt++; });
+  $('#mySolve').addEventListener('click', () => { if (!mine) return; renderSteps($('#mySteps'), mine.r.steps.slice(1), false); if (mine.r.answer) $('#mySteps').append(h('li', {}, h('div', { class: 't' }, 'Answer'), h('div', { class: 'm' }, math(mine.r.answer, true)))); });
+
+  /* ---------------- subjects ---------------- */
+  const picked = new Set();
+  C.SUBJECTS.forEach((s) => $('#subjGrid').append(h('button', { class: 'subj', type: 'button', 'data-id': s.id, onclick: () => { picked.has(s.id) ? picked.delete(s.id) : picked.add(s.id); renderSubjects(); } }, h('span', { class: 'e' }, s.emoji), h('span', { class: 'nm' }, s.name), h('span', { class: 'small muted' }, s.group === 'science' ? 'Science' : 'Math'))));
+  function renderSubjects() {
+    document.querySelectorAll('.subj').forEach((b) => b.classList.toggle('on', picked.has(b.dataset.id)));
+    const out = $('#subjOut'); out.innerHTML = '';
+    C.SUBJECTS.filter((s) => picked.has(s.id)).forEach((s) => {
+      const card = h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, `${s.emoji} ${s.name}`), h('p', { class: 'muted' }, s.blurb));
+      if (s.practice && s.practice.length) {
+        card.append(h('h3', {}, 'Practice side by side'));
+        const chips = h('div', { class: 'chips' }); s.practice.forEach((g) => chips.append(h('a', { class: 'chip', href: `#practice=${g}` }, GEN_NAMES[g]))); card.append(chips);
+      }
+      if (s.tools && s.tools.length) {
+        card.append(h('h3', {}, 'Formula tools (with steps)'));
+        s.tools.forEach((t) => card.append(toolCard(t)));
+      }
+      card.append(h('h3', {}, 'Videos'));
+      const vl = h('ul', { class: 'links' });
+      s.videos.forEach(([c, q]) => vl.append(h('li', {}, ext(C.YT(C.CHANNELS[c].handle, q), `${C.CHANNELS[c].name}: ${q}`))));
+      vl.append(h('li', {}, ext(s.ka, `Khan Academy: ${s.name} course`)));
+      if (s.ocw) vl.append(h('li', {}, ext(s.ocw[1], s.ocw[0]), h('div', { class: 'd' }, 'Full lecture videos, problem sets and exams with solutions.')));
+      card.append(vl);
+      const books = BOOKS.filter((b) => b.subjects.includes(s.id));
+      const more = C.MORE_BOOKS.filter((b) => b.subjects.includes(s.id));
+      if (books.length || more.length) {
+        card.append(h('h3', {}, 'Free textbooks'));
+        const bl = h('ul', { class: 'links' });
+        books.forEach((b) => bl.append(h('li', {}, ext(`https://openstax.org/details/books/${b.slug}`, b.title), h('div', { class: 'd' }, `OpenStax, free. ${b.chapters.length} chapters with an answer key at the back. `, h('a', { href: '#', onclick: (e) => { e.preventDefault(); openBook(b.slug); } }, 'Browse chapters')))));
+        more.forEach((b) => bl.append(h('li', {}, ext(b.url, b.title), h('div', { class: 'd' }, `${b.by}. ${b.answers}.`))));
+        card.append(bl);
+      }
+      if (s.topics.length) {
+        card.append(h('h3', {}, 'Textbook sections by topic'));
+        s.topics.forEach((tk) => {
+          const t = TOPICS[tk]; if (!t) return;
+          const d = h('details', {}, h('summary', {}, t.name));
+          const ul = h('ul', { class: 'links' });
+          t.sections.forEach((x) => ul.append(h('li', {}, ext(osUrl(x.book, x.u), `${bookBySlug[x.book].short} ${x.n}: ${x.t}`), ' · ', ext(osUrl(x.book, `chapter-${x.ch}`), 'answers'))));
+          d.append(ul); card.append(d);
+        });
+      }
+      out.append(card);
+    });
+    if (!picked.size) out.append(h('p', { class: 'muted' }, 'Tap one or more subjects above.'));
+  }
+
+  function toolCard(id) {
+    const t = C.TOOLS[id] || (id === 'molarmass' ? { name: 'Molar mass from a formula', special: 'molarmass' } : id === 'punnett' ? { name: 'Punnett square', special: 'punnett' } : id === 'hardyweinberg' ? { name: 'Hardy-Weinberg', special: 'hw' } : id === 'stats' ? { name: 'Mean, median and standard deviation', special: 'stats' } : null);
+    if (!t) return h('span');
+    const box = h('div', { class: 'card tool' }, h('h3', { style: 'margin-top:0' }, t.name));
+    const res = h('div');
+    if (t.special === 'molarmass') {
+      const inp = h('input', { class: 'f', value: 'Ca(OH)2', autocapitalize: 'off', spellcheck: 'false' });
+      box.append(h('label', {}, 'Chemical formula'), inp, h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { class: 'btn sm', onclick: () => { res.innerHTML = ''; res.append(molarMass(inp.value)); } }, 'Show steps')), res);
+      return box;
+    }
+    if (t.special === 'punnett') {
+      const a = h('input', { class: 'f', value: 'Aa' }), b = h('input', { class: 'f', value: 'Aa' });
+      box.append(h('div', { class: 'vars' }, h('div', {}, h('label', {}, 'Parent 1 (two letters)'), a), h('div', {}, h('label', {}, 'Parent 2'), b)), h('button', { class: 'btn sm', onclick: () => { res.innerHTML = ''; res.append(punnett(a.value, b.value)); } }, 'Show steps'), res);
+      return box;
+    }
+    if (t.special === 'hw') {
+      const q2 = h('input', { class: 'f', value: '0.16', inputmode: 'decimal' });
+      box.append(h('label', {}, 'Fraction of the population showing the recessive trait (q²)'), q2, h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { class: 'btn sm', onclick: () => { res.innerHTML = ''; res.append(hardy(+q2.value)); } }, 'Show steps')), res);
+      return box;
+    }
+    if (t.special === 'stats') {
+      const d = h('input', { class: 'f', value: '4, 8, 15, 16, 23, 42' });
+      box.append(h('label', {}, 'Data (separate with commas)'), d, h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { class: 'btn sm', onclick: () => { res.innerHTML = ''; res.append(stats(d.value)); } }, 'Show steps')), res);
+      return box;
+    }
+    box.append(h('div', { class: 'm' }, math(t.tex, true)));
+    const vars = Object.keys(t.vars);
+    const sel = h('select', {}); Object.keys(t.solve).forEach((v) => sel.append(h('option', { value: v }, `${t.vars[v][0]} (${v})`)));
+    const fields = {};
+    const grid = h('div', { class: 'vars' });
+    const refresh = () => { grid.innerHTML = ''; vars.filter((v) => v !== sel.value && (t.solve[sel.value].match(new RegExp(`\\b${v}\\b`)))).forEach((v) => { fields[v] = fields[v] || h('input', { class: 'f', inputmode: 'decimal', placeholder: t.vars[v][1] }); grid.append(h('div', {}, h('label', {}, `${t.vars[v][0]} (${v})${t.vars[v][1] ? ', ' + t.vars[v][1] : ''}`), fields[v])); }); };
+    sel.addEventListener('change', refresh); refresh();
+    box.append(h('label', {}, 'Solve for'), sel, grid, h('button', { class: 'btn sm', onclick: () => { res.innerHTML = ''; res.append(runTool(t, sel.value, fields)); } }, 'Show steps'), res);
+    return box;
+  }
+  const texVar = (v) => ({ rho: '\\rho', theta: '\\theta', v0: 'v_0', N0: 'N_0', C1: 'C_1', C2: 'C_2', V1: 'V_1', V2: 'V_2', x1: 'x_1', x2: 'x_2', y1: 'y_1', y2: 'y_2', KE: 'KE', PE: 'PE' }[v] || v);
+  function runTool(t, want, fields) {
+    const expr = t.solve[want];
+    const need = Object.keys(t.vars).filter((v) => v !== want && new RegExp(`\\b${v}\\b`).test(expr));
+    const scope = {}; const missing = [];
+    need.forEach((v) => { const raw = (fields[v] && fields[v].value || '').trim(); if (!raw) missing.push(t.vars[v][0]); else { try { scope[v] = math_.evaluate(raw); } catch (e) { missing.push(t.vars[v][0]); } } });
+    if (missing.length) return h('p', { class: 'err' }, `Enter: ${missing.join(', ')}.`);
+    const node = math_.parse(expr);
+    const sub = node.transform((n) => (n.isSymbolNode && scope[n.name] !== undefined ? new math_.ConstantNode(scope[n.name]) : n));
+    let val; try { val = node.evaluate(Object.assign({}, scope)); } catch (e) { return h('p', { class: 'err' }, 'That combination has no real answer. Check the numbers.'); }
+    if (typeof val !== 'number' || !isFinite(val)) return h('p', { class: 'err' }, 'That combination has no real answer (for example, a square root of a negative number or dividing by zero).');
+    const unit = t.vars[want][1];
+    const ol = h('ol', { class: 'steps' });
+    const add = (title, tx, note) => ol.append(h('li', {}, h('div', { class: 't' }, title), h('div', { class: 'm' }, math(tx, true)), note ? h('div', { class: 'n' }, note) : null));
+    const texOf = (n) => n.toTex({ parenthesis: 'auto', handler: (k, o) => (k.isSymbolNode && texVar(k.name) !== k.name ? texVar(k.name) : undefined) });
+    add('Start with the formula', t.tex);
+    add(`Rearrange to solve for ${t.vars[want][0]}`, `${texVar(want)} = ${texOf(node)}`, 'Do the same operation to both sides until the unknown is alone.');
+    add('Substitute the known values', `${texVar(want)} = ${texOf(sub)}`);
+    add('Calculate', `${texVar(want)} = ${+val.toPrecision(6)}${unit ? `\\ \\text{${unit.replace(/[%]/g, '\\%')}}` : ''}`, 'Round to the number of significant figures in your data.');
+    const wrap = h('div', {}, ol);
+    const tl = TOPICS[t.topic]; if (tl) wrap.append(h('p', { class: 'small' }, 'Read more: ', ...tl.sections.slice(0, 2).flatMap((x, i) => [i ? ' · ' : '', ext(osUrl(x.book, x.u), `${bookBySlug[x.book].short} ${x.n}`)])));
+    return wrap;
+  }
+  function molarMass(f) {
+    const ol = h('ol', { class: 'steps' });
+    const add = (title, tx, note) => ol.append(h('li', {}, h('div', { class: 't' }, title), tx ? h('div', { class: 'm' }, math(tx, true)) : null, note ? h('div', { class: 'n' }, note) : null));
+    // parse formula with parentheses and hydrates like CuSO4·5H2O
+    const parse = (s) => {
+      const parts = s.replace(/\s/g, '').split(/[·.*]/); const total = {};
+      for (const part of parts) {
+        const m0 = part.match(/^(\d+)(.*)$/); const mult = m0 ? +m0[1] : 1; const body = m0 ? m0[2] : part;
+        const stack = [{}]; let i = 0;
+        while (i < body.length) {
+          const c = body[i];
+          if (c === '(' || c === '[') { stack.push({}); i++; continue; }
+          if (c === ')' || c === ']') { i++; let n = ''; while (/\d/.test(body[i] || '')) n += body[i++]; const top = stack.pop(); const k = n ? +n : 1; for (const e in top) stack[stack.length - 1][e] = (stack[stack.length - 1][e] || 0) + top[e] * k; continue; }
+          const m = body.slice(i).match(/^([A-Z][a-z]?)(\d*)/); if (!m) throw new Error(`Can't read "${body.slice(i)}". Element symbols start with a capital letter.`);
+          if (!C.ATOMIC[m[1]]) throw new Error(`Unknown element "${m[1]}".`);
+          stack[stack.length - 1][m[1]] = (stack[stack.length - 1][m[1]] || 0) + (m[2] ? +m[2] : 1); i += m[0].length;
+        }
+        if (stack.length !== 1) throw new Error('Check your parentheses.');
+        for (const e in stack[0]) total[e] = (total[e] || 0) + stack[0][e] * mult;
+      }
+      return total;
+    };
+    let counts; try { counts = parse(f); } catch (e) { return h('p', { class: 'err' }, e.message); }
+    add('Count the atoms of each element', Object.entries(counts).map(([e, n]) => `\\text{${e}}: ${n}`).join(',\\quad '), 'A subscript after parentheses multiplies everything inside them.');
+    let sum = 0; const rows = [];
+    Object.entries(counts).forEach(([e, n]) => { const m = C.ATOMIC[e] * n; sum += m; rows.push(`\\text{${e}}: ${n} \\times ${C.ATOMIC[e]} = ${+m.toFixed(3)}`); });
+    add('Multiply each count by the atomic mass (g/mol)', rows.join(' \\\\ '), 'Atomic masses come from the periodic table.');
+    add('Add them up', `M = ${+sum.toFixed(3)}\\ \\text{g/mol}`);
+    const wrap = h('div', {}, ol, h('p', { class: 'small' }, 'Read more: ', ext(osUrl('chemistry-2e', '3-1-formula-mass-and-the-mole-concept'), 'Chemistry 2e 3.1 Formula Mass and the Mole Concept')));
+    return wrap;
+  }
+  function punnett(a, b) {
+    a = a.trim(); b = b.trim();
+    if (!/^[A-Za-z]{2}$/.test(a) || !/^[A-Za-z]{2}$/.test(b) || a[0].toLowerCase() !== a[1].toLowerCase() || a[0].toLowerCase() !== b[0].toLowerCase()) return h('p', { class: 'err' }, 'Use two letters for one gene, like Aa, AA or aa, with the same letter for both parents.');
+    const g = (x, y) => (x === x.toUpperCase() ? x + y : y + x);
+    const table = h('table', {}, h('tr', {}, h('th', {}, ''), h('th', {}, b[0]), h('th', {}, b[1])), ...[0, 1].map((i) => h('tr', {}, h('th', {}, a[i]), h('td', {}, g(a[i], b[0])), h('td', {}, g(a[i], b[1])))));
+    const kids = [g(a[0], b[0]), g(a[0], b[1]), g(a[1], b[0]), g(a[1], b[1])];
+    const cnt = {}; kids.forEach((k) => (cnt[k] = (cnt[k] || 0) + 1));
+    const dom = kids.filter((k) => k[0] === k[0].toUpperCase()).length;
+    return h('div', {}, h('ol', { class: 'steps' },
+      h('li', {}, h('div', { class: 't' }, 'Split each parent into the two alleles it can pass on'), h('div', { class: 'n' }, `Parent 1 gives ${a[0]} or ${a[1]}; parent 2 gives ${b[0]} or ${b[1]}.`)),
+      h('li', {}, h('div', { class: 't' }, 'Fill in the square: each box combines its row and column'), table),
+      h('li', {}, h('div', { class: 't' }, 'Count the genotypes (out of 4)'), h('div', { class: 'n' }, Object.entries(cnt).map(([k, n]) => `${k}: ${n}/4 = ${n * 25}%`).join(' · '))),
+      h('li', {}, h('div', { class: 't' }, 'Phenotypes, if the capital letter is dominant'), h('div', { class: 'n' }, `Dominant trait: ${dom}/4 (${dom * 25}%), recessive trait: ${4 - dom}/4 (${(4 - dom) * 25}%).`))),
+      h('p', { class: 'small' }, 'Read more: ', ext(osUrl('biology-2e', '12-3-laws-of-inheritance'), 'Biology 2e 12.3 Laws of Inheritance')));
+  }
+  function hardy(q2) {
+    if (!(q2 >= 0 && q2 <= 1)) return h('p', { class: 'err' }, 'Enter a fraction between 0 and 1, like 0.16 for 16%.');
+    const q = Math.sqrt(q2), p = 1 - q, f = (x) => +x.toFixed(4);
+    const ol = h('ol', { class: 'steps' });
+    const add = (title, tx, note) => ol.append(h('li', {}, h('div', { class: 't' }, title), h('div', { class: 'm' }, math(tx, true)), note ? h('div', { class: 'n' }, note) : null));
+    add('The two Hardy-Weinberg equations', 'p + q = 1, \\qquad p^2 + 2pq + q^2 = 1', 'p is the dominant allele frequency, q the recessive one.');
+    add('Recessive individuals are q²; take the square root', `q = \\sqrt{${q2}} = ${f(q)}`);
+    add('Use p + q = 1', `p = 1 - ${f(q)} = ${f(p)}`);
+    add('Genotype frequencies', `p^2 = ${f(p * p)}\\ (\\text{AA}),\\quad 2pq = ${f(2 * p * q)}\\ (\\text{Aa}),\\quad q^2 = ${q2}\\ (\\text{aa})`, 'Check: they add up to 1.');
+    return h('div', {}, ol, h('p', { class: 'small' }, 'Read more: ', ext(osUrl('biology-2e', '19-2-population-genetics'), 'Biology 2e 19.2 Population Genetics')));
+  }
+  function stats(s) {
+    const xs = s.split(/[,\s;]+/).filter(Boolean).map(Number);
+    if (xs.length < 2 || xs.some((x) => !isFinite(x))) return h('p', { class: 'err' }, 'Enter at least two numbers separated by commas.');
+    const n = xs.length, sorted = [...xs].sort((a, b) => a - b), sum = xs.reduce((a, b) => a + b, 0), mean = sum / n;
+    const med = n % 2 ? sorted[(n - 1) / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+    const ss = xs.reduce((a, x) => a + (x - mean) ** 2, 0), sd = Math.sqrt(ss / (n - 1)), f = (x) => +x.toPrecision(6);
+    const ol = h('ol', { class: 'steps' });
+    const add = (title, tx, note) => ol.append(h('li', {}, h('div', { class: 't' }, title), h('div', { class: 'm' }, math(tx, true)), note ? h('div', { class: 'n' }, note) : null));
+    add('Mean: add them up and divide by how many there are', `\\bar{x} = \\frac{${f(sum)}}{${n}} = ${f(mean)}`);
+    add('Median: sort them and take the middle', `${sorted.join(',\\ ')} \\;\\Rightarrow\\; ${f(med)}`, n % 2 ? 'Odd count: the single middle value.' : 'Even count: average the two middle values.');
+    add('Squared distances from the mean, added up', `\\sum (x - \\bar{x})^2 = ${f(ss)}`);
+    add('Sample standard deviation', `s = \\sqrt{\\frac{${f(ss)}}{${n} - 1}} = ${f(sd)}`, 'Divide by n − 1 for a sample. For a whole population divide by n: σ = ' + f(Math.sqrt(ss / n)) + '.');
+    return h('div', {}, ol, h('p', { class: 'small' }, 'Read more: ', ext(osUrl('introductory-statistics-2e', '2-7-measures-of-the-spread-of-the-data'), 'Introductory Statistics 2e 2.7')));
+  }
+
+  /* library */
+  function openBook(slug) { const d = document.getElementById('book-' + slug); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth' }); } }
+  BOOKS.forEach((b) => {
+    const d = h('details', { id: 'book-' + b.slug }, h('summary', {}, b.title, ' ', h('span', { class: 'tag-pill' }, 'answer key')));
+    d.addEventListener('toggle', () => {
+      if (!d.open || d.dataset.built) return; d.dataset.built = 1;
+      d.append(h('p', { class: 'small' }, ext(`https://openstax.org/details/books/${b.slug}`, 'Book home and free PDF')));
+      b.chapters.forEach((c) => {
+        const cd = h('details', {}, h('summary', {}, `${c.n}. ${c.t}`));
+        const ul = h('ul', { class: 'links' });
+        c.s.forEach(([n, t, u]) => ul.append(h('li', {}, ext(osUrl(b.slug, u), `${n} ${t}`))));
+        ul.append(h('li', {}, ext(osUrl(b.slug, `chapter-${c.n}`), `Answer key for chapter ${c.n}`)));
+        cd.append(ul); d.append(cd);
+      });
+    });
+    $('#library').append(d);
+  });
+  const moreD = h('details', {}, h('summary', {}, 'More free books'));
+  const mul = h('ul', { class: 'links' }); C.MORE_BOOKS.forEach((b) => mul.append(h('li', {}, ext(b.url, b.title), h('div', { class: 'd' }, `${b.by}. ${b.answers}.`)))); moreD.append(mul); $('#library').append(moreD);
+
+  /* ---------------- calculators ---------------- */
+  let calcOn = 'ti84';
+  function renderCalc() {
+    $('#calcChips').innerHTML = '';
+    C.CALCULATORS.forEach((c) => $('#calcChips').append(h('button', { class: 'chip' + (c.id === calcOn ? ' on' : ''), onclick: () => { calcOn = c.id; renderCalc(); } }, c.name)));
+    const c = C.CALCULATORS.find((x) => x.id === calcOn);
+    const out = $('#calcOut'); out.innerHTML = '';
+    const card = h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, c.name), h('p', { class: 'muted' }, c.note));
+    c.sections.forEach(([title, steps]) => { card.append(h('h3', {}, title)); card.append(h('ol', {}, ...steps.map((s) => h('li', {}, ...keyify(s))))); });
+    out.append(card);
+  }
+  renderCalc();
+
+  /* ---------------- research ---------------- */
+  C.RESEARCH.forEach((g) => {
+    const ul = h('ul', { class: 'links' });
+    g.items.forEach(([n, u, d]) => ul.append(h('li', {}, ext(u, n), h('div', { class: 'd' }, d))));
+    $('#researchOut').append(h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, g.group), ul));
+  });
+
+  /* start */
+  showRecent(); newPractice(); renderSubjects(); route();
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+})();
