@@ -99,7 +99,7 @@ canvas.plot{width:100%;height:260px;border:1px solid var(--line);border-radius:1
   body.print-solve #v-solve>.card,body.print-solve #out>.card:not(.answer):not(.proofcard):not(.stepscard){display:none}
   body.print-solve .printhead{display:block}
   body.print-solve #out>.card.noprint{display:none}
-  body.print-sheet #v-practice>*:not(#sheet){display:none!important}
+  body.print-sheet #v-practice>*:not(#pt-sheet),body.print-sheet #pt-sheet>*:not(#sheet){display:none!important}
   body.print-sheet .keypage{break-before:page}
   .steps details.step summary .open-hint{display:none}
   canvas.plot{max-height:200pt}
@@ -109,3 +109,37 @@ canvas.plot{width:100%;height:260px;border:1px solid var(--line);border-radius:1
 .sheetlist li>span{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:top} /* scroll the math, not the list item, so the number stays visible */
 @media screen and (max-width:640px){.sheetlist.two{columns:1}}
 @media print{.sheetlist li>span{overflow:visible}}
+/* collapsible cards and sections */
+details.fold{padding:0}
+details.fold>summary{list-style:none;cursor:pointer;padding:14px 18px;font-weight:700;font-size:1.02rem;display:flex;align-items:center;gap:8px}
+details.fold>summary::-webkit-details-marker,details.sub>summary::-webkit-details-marker{display:none}
+details.fold>summary::before,details.sub>summary::before{content:"▸";color:var(--accent);transition:transform .15s;display:inline-block;width:1em}
+details.fold[open]>summary::before,details.sub[open]>summary::before{transform:rotate(90deg)}
+details.fold>summary .small{font-weight:500}
+details.fold>:not(summary){margin-left:18px;margin-right:18px}
+details.fold[open]{padding-bottom:14px}
+details.fold>summary:hover{color:var(--accent)}
+details.sub{border-top:1px solid var(--line);padding:6px 0}
+details.sub>summary{list-style:none;cursor:pointer;font-weight:650;padding:6px 0;display:flex;gap:6px}
+details.sub>*:not(summary){margin-top:6px}
+.foldall{justify-content:flex-end;margin:4px 0 -4px}
+/* tabs inside a page */
+.seg{display:flex;gap:4px;padding:4px;background:var(--chip);border-radius:14px;margin:14px 0}
+.seg button{flex:1;border:0;background:transparent;border-radius:10px;padding:9px 8px;font-weight:650;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--accent);box-shadow:var(--shadow)}
+.segpane{display:none}.segpane.on{display:block}
+/* back to top */
+.totop{position:fixed;right:16px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:7;width:46px;height:46px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);font-size:1.4rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+@media (min-width:760px){.totop{bottom:24px}}
+/* help button + welcome */
+.helpbtn{margin-left:auto;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:800;cursor:pointer}
+.welcome{position:fixed;inset:0;z-index:20;background:rgba(10,14,22,.55);display:grid;place-items:center;padding:20px}
+.welcome[hidden]{display:none}
+.wbox{background:var(--card);border-radius:20px;max-width:440px;width:100%;padding:22px 22px 16px;box-shadow:0 10px 40px rgba(0,0,0,.3);max-height:90vh;overflow:auto}
+.wpage{display:none}.wpage.on{display:block}
+.wpage h2{font-family:Georgia,serif;color:var(--ink);font-size:1.4rem;margin:6px 0 10px}
+.wemoji{font-size:2.4rem}
+.wdots{display:flex;justify-content:center;gap:8px;margin:14px 0 10px}.wdots span{width:8px;height:8px;border-radius:50%;background:var(--line)}.wdots span.on{background:var(--accent)}
+body.modal{overflow:hidden}
+@media print{.totop,.welcome,.helpbtn,.seg,.foldall{display:none!important}details.fold>summary::before,details.sub>summary::before{display:none}details.fold>:not(summary){margin-left:0}body.print-sheet #v-practice>*:not(#pt-sheet),body.print-sheet #pt-sheet>*:not(#sheet){display:none!important}body.print-sheet #pt-sheet{display:block!important}}
+[hidden]{display:none!important}

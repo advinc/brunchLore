@@ -17,16 +17,44 @@
   const osUrl = (slug, u) => `https://openstax.org/books/${slug}/pages/${u}`;
   const keyify = (s) => s.split(/(\[[^\]]+\])/).map((p) => (/^\[.+\]$/.test(p) ? h('span', { class: 'kbd' }, p.slice(1, -1)) : p));
 
+  /* ---------------- folding: long sections open and close ---------------- */
+  // Turn a card whose first child is a heading into <details>, keeping its classes. The heading becomes the summary.
+  function foldCard(card, open) {
+    const head = card.firstElementChild; if (!head || !/^H[1-4]$/.test(head.tagName)) return card;
+    const d = h('details', { class: card.className + ' fold' }, h('summary', {}, ...head.childNodes));
+    if (open) d.open = true;
+    [...card.childNodes].slice(1).forEach((n) => d.append(n));
+    return d;
+  }
+  // Inside a container, turn every h3 and the blocks after it (until the next h3) into a collapsible sub-section.
+  function sectionize(box, openFirst) {
+    const kids = [...box.children]; let cur = null, first = true;
+    kids.forEach((k) => {
+      if (k.tagName === 'H3') { cur = h('details', { class: 'sub' }, h('summary', {}, ...k.childNodes)); if (openFirst && first) cur.open = true; first = false; k.replaceWith(cur); }
+      else if (cur && k.tagName !== 'SUMMARY') cur.append(k);
+    });
+    return box;
+  }
+  document.querySelectorAll('.foldall button').forEach((b) => b.addEventListener('click', () => document.querySelectorAll(`${b.dataset.fold} details`).forEach((d) => { d.open = b.dataset.open === '1'; })));
+  // Tabs inside a page
+  document.querySelectorAll('.seg').forEach((seg) => seg.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-t]'); if (!b) return; showSeg(seg, b.dataset.t);
+  }));
+  function showSeg(seg, id) {
+    seg.querySelectorAll('button[data-t]').forEach((x) => { x.classList.toggle('on', x.dataset.t === id); x.setAttribute('aria-selected', x.dataset.t === id); document.getElementById(x.dataset.t).classList.toggle('on', x.dataset.t === id); });
+  }
+
   /* ---------------- routing ---------------- */
   const views = ['solve', 'practice', 'watch', 'subjects', 'calculators', 'research'];
   function route() {
     const raw = decodeURIComponent(location.hash.slice(1));
     let [v, arg] = raw.split(/=(.*)/s);
+    if (v === 'welcome') { openWelcome(); history.replaceState(null, '', '#solve'); v = 'solve'; arg = ''; }
     if (!views.includes(v)) v = 'solve';
     views.forEach((x) => { $('#v-' + x).classList.toggle('on', x === v); });
     document.querySelectorAll('#tabs a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
     if (v === 'solve' && arg) { $('#q').value = arg; solve(); }
-    if (v === 'practice' && arg && E.GEN[arg]) { $('#ptopic').value = arg; newPractice(); }
+    if (v === 'practice' && arg && E.GEN[arg]) { showSeg($('.seg[data-group=practice]'), 'pt-side'); $('#ptopic').value = arg; newPractice(); }
     if (v === 'watch') showWatch(arg);
     if (v === 'subjects' && arg) { arg.split(',').forEach((id) => picked.add(id)); renderSubjects(); }
     if (v === 'calculators' && !gDrawn) { gDrawn = true; setTimeout(drawGraph, 30); }
@@ -105,12 +133,12 @@
         h('button', { class: 'btn sm', onclick: () => { const nx = [...list.querySelectorAll('details')].find((d) => !d.open); if (nx) nx.open = true; } }, 'Next step'),
         h('button', { class: 'btn sm ghost', onclick: () => list.querySelectorAll('details').forEach((d) => { d.open = true; }) }, 'Show all')));
     }
-    out.append(card);
-    const pc = proofCard(q, r); if (pc) out.append(pc);
-    out.append(reportCard(q, r));
+    out.append(foldCard(card, true));
+    const pc = proofCard(q, r); if (pc) out.append(foldCard(pc, true));
+    out.append(foldCard(reportCard(q, r), false));
     // Graph for one-variable equations
     const plot = plotFor(r, q);
-    if (plot) out.append(h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, 'See it on a graph'), plot.canvas, h('p', { class: 'small muted' }, plot.caption, ' ', h('a', { href: '#calculators' }, 'How to do this on your graphing calculator'), '.')));
+    if (plot) out.append(foldCard(h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, 'See it on a graph'), plot.canvas, h('p', { class: 'small muted' }, plot.caption, ' ', h('a', { href: '#calculators' }, 'How to do this on your graphing calculator'), '.')), true));
     // Practice & similar
     const sims = E.similar(r, 3);
     if (sims.length || (r.similar && r.similar.gen)) {
@@ -119,10 +147,10 @@
       sims.forEach((p) => chips.append(h('button', { class: 'chip', onclick: () => { $('#q').value = p; solve(); window.scrollTo(0, 0); } }, h('code', {}, p))));
       c.append(chips);
       if (r.similar && E.GEN[r.similar.gen]) c.append(h('p', {}, h('a', { class: 'btn sm', href: `#practice=${r.similar.gen}` }, '🧩 Practice one side by side')));
-      out.append(c);
+      out.append(foldCard(c, true));
     }
-    const tl = topicLinks(r.topic); if (tl) out.append(tl);
-    out.append(videoLinks(r.topic));
+    const tl = topicLinks(r.topic); if (tl) out.append(foldCard(tl, false));
+    out.append(foldCard(videoLinks(r.topic), false));
     if (plot) plot.draw();
   }
   function reportCard(q, r) {
@@ -286,6 +314,7 @@
     const out = $('#subjOut'); out.innerHTML = '';
     C.SUBJECTS.filter((s) => picked.has(s.id)).forEach((s) => {
       const card = h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, `${s.emoji} ${s.name}`), h('p', { class: 'muted' }, s.blurb));
+      card.dataset.subject = s.id;
       if (s.practice && s.practice.length) {
         card.append(h('h3', {}, 'Practice side by side'));
         const chips = h('div', { class: 'chips' }); s.practice.forEach((g) => chips.append(h('a', { class: 'chip', href: `#practice=${g}` }, GEN_NAMES[g]))); card.append(chips);
@@ -319,9 +348,10 @@
           d.append(ul); card.append(d);
         });
       }
-      out.append(card);
+      out.append(foldCard(sectionize(card, true), true));
     });
     if (!picked.size) out.append(h('p', { class: 'muted' }, 'Tap one or more subjects above.'));
+    $('#subjPicked').textContent = picked.size ? `(${C.SUBJECTS.filter((s) => picked.has(s.id)).map((s) => s.name).join(', ')})` : '';
   }
 
   function toolCard(id) {
@@ -483,7 +513,7 @@
     const out = $('#calcOut'); out.innerHTML = '';
     const card = h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, c.name), h('p', { class: 'muted' }, c.note));
     c.sections.forEach(([title, steps]) => { card.append(h('h3', {}, title)); card.append(h('ol', {}, ...steps.map((s) => h('li', {}, ...keyify(s))))); });
-    out.append(card);
+    out.append(sectionize(card, true));
   }
   renderCalc();
 
@@ -491,7 +521,7 @@
   C.RESEARCH.forEach((g) => {
     const ul = h('ul', { class: 'links' });
     g.items.forEach(([n, u, d]) => ul.append(h('li', {}, ext(u, n), h('div', { class: 'd' }, d))));
-    $('#researchOut').append(h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, g.group), ul));
+    $('#researchOut').append(foldCard(h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, g.group), ul), !$('#researchOut').children.length));
   });
 
   /* ---------------- proof: put the answer back in ---------------- */
@@ -652,6 +682,7 @@
     document.querySelectorAll('#watchChips .chip').forEach((b) => b.classList.toggle('on', watchPicked.has(b.dataset.id)));
     const own = $('#watchOwn'); own.innerHTML = '';
     const names = C.SUBJECTS.filter((s) => watchPicked.has(s.id)).map((s) => s.name).join(', ');
+    $('#watchPicked').textContent = names ? `(${names})` : '';
     // Bonelore's own videos appear only once the channel is live (set C.BONELORE_CHANNEL).
     if (C.BONELORE_CHANNEL) own.append(h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, '🦴 Bonelore\'s own solved-and-checked videos'),
       h('p', {}, ext(C.YTS(`@${C.BONELORE_CHANNEL} ${names}`), `Watch Bonelore videos on ${names || 'every subject'}`), h('span', { class: 'small muted' }, ' · every answer checked against a free answer key and a calculator'))));
@@ -703,6 +734,32 @@
   }
   $('#wsMake').addEventListener('click', makeSheet);
   $('#wsPrint').addEventListener('click', () => { if (!$('#sheet').children.length) makeSheet(); printNow('sheet'); });
+
+  /* ---------------- back to top ---------------- */
+  const toTop = $('#toTop');
+  window.addEventListener('scroll', () => { toTop.hidden = window.scrollY < 500; }, { passive: true });
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ---------------- welcome: three pages on first launch ---------------- */
+  const WKEY = 'bonelore.welcomed';
+  let wAt = 0;
+  function showW(i) {
+    const pages = document.querySelectorAll('.wpage'); wAt = Math.max(0, Math.min(pages.length - 1, i));
+    pages.forEach((p, j) => p.classList.toggle('on', j === wAt));
+    document.querySelectorAll('.wdots span').forEach((d, j) => d.classList.toggle('on', j === wAt));
+    $('#wBack').hidden = wAt === 0; $('#wNext').textContent = wAt === pages.length - 1 ? 'Start solving' : 'Next';
+  }
+  function openWelcome() { showW(0); $('#welcome').hidden = false; document.body.classList.add('modal'); $('#wNext').focus(); }
+  function closeWelcome() { $('#welcome').hidden = true; document.body.classList.remove('modal'); try { localStorage.setItem(WKEY, '1'); } catch (e) { /* private mode */ } }
+  $('#wNext').addEventListener('click', () => { if (wAt >= document.querySelectorAll('.wpage').length - 1) closeWelcome(); else showW(wAt + 1); });
+  $('#wBack').addEventListener('click', () => showW(wAt - 1));
+  $('#wSkip').addEventListener('click', closeWelcome);
+  $('#helpBtn').addEventListener('click', openWelcome);
+  $('#welcome').addEventListener('click', (e) => { if (e.target.id === 'welcome') closeWelcome(); });
+  document.addEventListener('keydown', (e) => { if ($('#welcome').hidden) return; if (e.key === 'Escape') closeWelcome(); if (e.key === 'ArrowRight') showW(wAt + 1); if (e.key === 'ArrowLeft') showW(wAt - 1); });
+  let wx = null; $('#welcome').addEventListener('touchstart', (e) => { wx = e.touches[0].clientX; }, { passive: true });
+  $('#welcome').addEventListener('touchend', (e) => { if (wx == null) return; const dx = e.changedTouches[0].clientX - wx; if (Math.abs(dx) > 50) showW(wAt + (dx < 0 ? 1 : -1)); wx = null; });
+  try { if (!localStorage.getItem(WKEY) && !location.hash.startsWith('#welcome')) openWelcome(); } catch (e) { /* private mode */ }
 
   /* start */
   showRecent(); newPractice(); renderSubjects(); makeSheet(); route();

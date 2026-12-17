@@ -22,6 +22,7 @@
 <header class="top"><div class="in">
   <a class="logo" href="#solve">Bone<b>lore</b></a>
   <span class="tag">Math, one step at a time.</span>
+  <button class="helpbtn" id="helpBtn" type="button" aria-label="How to use Bonelore">?</button>
 </div></header>
 <nav class="tabs" id="tabs">
   <a href="#solve" data-v="solve"><span>✏️</span>Solve</a>
@@ -47,7 +48,7 @@
     </div>
     <div id="out"></div>
     <div class="card" id="recentCard" hidden><h3 style="margin-top:0">Recent</h3><div class="chips" id="recent"></div><p class="small muted">Recent problems stay in this browser only. <a href="#" id="clearRecent">Clear</a></p></div>
-    <div class="card small"><h3 style="margin-top:0">What you can type</h3>
+    <details class="card small fold"><summary>What you can type</summary>
       <table>
         <tr><td>Arithmetic</td><td><code>3 + 4*(2 - 5)^2</code>, <code>2/3 + 1/6</code></td></tr>
         <tr><td>Equations</td><td><code>3x + 5 = 2x - 7</code>, <code>x^2 - 5x + 6 = 0</code>, <code>2^(x+1) = 16</code></td></tr>
@@ -60,12 +61,15 @@
         <tr><td>Calculus</td><td><code>derivative of x^2*sin(x)</code>, <code>integral of 3x^2 + 2x dx</code>, <code>integral from 0 to 2 of x^2 dx</code></td></tr>
       </table>
       <p>Use <code>*</code> for times, <code>^</code> for powers, <code>sqrt()</code> for square roots, <code>pi</code> for π.</p>
-    </div>
+    </details>
   </section>
 
   <section class="view" id="v-practice">
     <h1>Practice side by side</h1>
-    <p class="muted">On the left, a worked example you reveal one step at a time. On the right, a problem just like it for you. Type each step and Bonelore checks it.</p>
+    <p class="muted">Work a problem side by side with an example, or make a printable worksheet.</p>
+    <div class="seg" role="tablist" data-group="practice"><button type="button" role="tab" data-t="pt-side" class="on">🧩 Side by side</button><button type="button" role="tab" data-t="pt-sheet">🖨️ Worksheets</button></div>
+    <div class="segpane on" id="pt-side">
+    <p class="small muted">On the left, a worked example you reveal one step at a time. On the right, a problem just like it for you. Type each step and Bonelore checks it.</p>
     <div class="card"><label class="small muted" for="ptopic">Topic</label><select id="ptopic"></select>
       <div class="row" style="margin-top:10px"><button class="btn sm" id="pnew">New problems</button></div></div>
     <div class="split" id="practiceSplit">
@@ -77,6 +81,8 @@
         <div class="row"><button class="btn sm ghost" id="myHint">Hint</button><button class="btn sm ghost" id="myAnswer">Show answer</button><button class="btn sm ghost" id="mySolve">Show solution</button></div>
         <ol class="steps" id="mySteps" style="margin-top:10px"></ol></div>
     </div>
+    </div>
+    <div class="segpane" id="pt-sheet">
     <h2 id="worksheet">Printable worksheet maker</h2>
     <div class="card" id="wsForm">
       <p class="small muted" style="margin-top:0">Pick topics and how many problems. Bonelore makes new random problems each time and solves every one, so the answer key is ready to print too.</p>
@@ -92,26 +98,33 @@
       <div class="row" style="margin-top:12px"><button class="btn sm" id="wsMake">Make a new worksheet</button><button class="btn sm ghost" id="wsPrint">🖨️ Print</button></div>
     </div>
     <div id="sheet"></div>
+    </div>
   </section>
 
   <section class="view" id="v-watch">
     <h1>Watch and learn</h1>
-    <p class="muted">Pick a subject and keep watching: a feed of solved problems and lessons from math channels that teachers, education departments and math societies recognize. Videos open on YouTube; nothing from YouTube loads inside Bonelore.</p>
-    <div class="chips" id="watchChips"></div>
+    <p class="muted">An endless feed of lessons from math channels teachers trust. Videos open on YouTube.</p>
+    <div class="seg" role="tablist" data-group="watch"><button type="button" role="tab" data-t="wt-feed" class="on">▶ Feed</button><button type="button" role="tab" data-t="wt-why">⭐ The channels</button></div>
+    <div class="segpane on" id="wt-feed">
+    <details class="card fold" id="watchPick" open><summary>Subjects <span class="small muted" id="watchPicked"></span></summary><div class="chips" id="watchChips"></div></details>
     <div id="watchOwn"></div>
+    <details class="card fold" open><summary>Videos</summary>
     <div id="watchFeed"></div>
-    <div class="row" style="margin:10px 0"><button class="btn sm" id="watchMore">Keep watching: load more</button><button class="btn sm ghost" id="watchShuffle">Shuffle</button></div>
-    <h2>Why these channels</h2>
+    <div class="row" style="margin:10px 0 0"><button class="btn sm" id="watchMore">Keep watching: load more</button><button class="btn sm ghost" id="watchShuffle">Shuffle</button></div>
+    </details>
+    </div>
+    <div class="segpane" id="wt-why">
     <div class="card" id="watchWhy"></div>
+    </div>
   </section>
 
   <section class="view" id="v-subjects">
     <h1>Pick your subjects</h1>
     <p class="muted">Choose one or more. Each comes with free textbooks (with answer keys), videos, practice and formula tools.</p>
-    <div class="grid" id="subjGrid"></div>
+    <details class="card fold" id="subjPick" open><summary>Subjects <span class="small muted" id="subjPicked"></span></summary><div class="grid" id="subjGrid"></div></details>
+    <div class="row foldall"><button class="btn sm ghost" type="button" data-fold="#subjOut" data-open="1">Open all</button><button class="btn sm ghost" type="button" data-fold="#subjOut" data-open="0">Close all</button></div>
     <div id="subjOut"></div>
-    <h2>Every free textbook in Bonelore</h2>
-    <div class="card" id="library"></div>
+    <details class="card fold"><summary>Every free textbook in Bonelore</summary><div id="library"></div></details>
   </section>
 
   <section class="view" id="v-calculators">
@@ -119,19 +132,43 @@
     <p class="muted">Step-by-step help for the calculators students use most, plus a quick grapher right here.</p>
     <div class="chips" id="calcChips"></div>
     <div id="calcOut"></div>
-    <h2>Quick grapher</h2>
-    <div class="card"><div class="line"><input id="gExpr" value="x^2 - 5x + 6; 2x - 3" autocapitalize="off" spellcheck="false"><button class="btn sm" id="gGo">Graph</button></div>
-      <p class="small muted">Separate functions with a semicolon. Drag to move, pinch or scroll to zoom.</p><canvas class="plot" id="gCanvas"></canvas></div>
+    <details class="card fold" open><summary>Quick grapher</summary><div class="line"><input id="gExpr" value="x^2 - 5x + 6; 2x - 3" autocapitalize="off" spellcheck="false"><button class="btn sm" id="gGo">Graph</button></div>
+      <p class="small muted">Separate functions with a semicolon. Drag to move, pinch or scroll to zoom.</p><canvas class="plot" id="gCanvas"></canvas></details>
   </section>
 
   <section class="view" id="v-research">
     <h1>Free research library</h1>
     <p class="muted">Free, trusted sites for writing, citing, finding papers, and math, physics, chemistry and biology. Links open the site itself; Bonelore doesn't track what you click.</p>
+    <div class="row foldall"><button class="btn sm ghost" type="button" data-fold="#researchOut" data-open="1">Open all</button><button class="btn sm ghost" type="button" data-fold="#researchOut" data-open="0">Close all</button></div>
     <div id="researchOut"></div>
   </section>
 
-  <p class="foot">Bonelore is part of <a href="https://brunchlore.com/">Brunchlore</a>. <a href="privacy/">Privacy</a> · <a href="support/">Help</a> · Textbook links go to <a href="https://openstax.org/" rel="noreferrer">OpenStax</a>, free books from Rice University.</p>
+  <p class="foot">Bonelore is part of <a href="https://brunchlore.com/">Brunchlore</a>. <a href="privacy/">Privacy</a> · <a href="support/">Help</a> · <a href="#welcome">How to use</a> · Textbook links go to <a href="https://openstax.org/" rel="noreferrer">OpenStax</a>, free books from Rice University.</p>
 </main>
+<button class="totop" id="toTop" type="button" aria-label="Back to top" hidden>↑</button>
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden>
+  <div class="wbox">
+    <div class="wpage on">
+      <div class="wemoji">✏️</div><h2 id="wTitle">Solve any problem</h2>
+      <p>Type a problem, or tap <b>📷 Photo of homework</b> and Bonelore reads it on your device.</p>
+      <p>Each step hides behind a <b>Show step</b> link, so you can try the next move first. The <b>Proof</b> puts the answer back into the problem to show it's right.</p>
+      <p>Print any solution, or tap <b>Report a mistake</b> if something looks wrong.</p>
+    </div>
+    <div class="wpage">
+      <div class="wemoji">🧩</div><h2>Practice until it clicks</h2>
+      <p><b>Side by side</b>: a worked example on one side, your own problem on the other. Bonelore checks each line you type. Stuck? Use <b>Hint</b>, <b>Show answer</b> or <b>Show solution</b>.</p>
+      <p><b>Worksheets</b>: pick topics and get a fresh printable worksheet with an answer key, worked out step by step.</p>
+    </div>
+    <div class="wpage">
+      <div class="wemoji">📺</div><h2>Learn more, your way</h2>
+      <p><b>Watch</b> lessons from channels teachers trust. <b>Subjects</b> has free textbooks and formula tools. <b>Calculator</b> shows your graphing calculator key by key. <b>Research</b> lists free academic sites.</p>
+      <p>Tap any heading with a ▸ to open or close it, and tap <b>↑</b> to jump back to the top.</p>
+      <p class="small muted">Everything you type stays on your device. Bonelore does not need an account and does not track you.</p>
+    </div>
+    <div class="wdots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+    <div class="row wbtns"><button class="btn sm ghost" type="button" id="wSkip">Skip</button><span style="flex:1"></span><button class="btn sm ghost" type="button" id="wBack" hidden>Back</button><button class="btn sm" type="button" id="wNext">Next</button></div>
+  </div>
+</div>
 <script src="lib/math.js"></script>
 <script src="lib/katex.min.js"></script>
 <script src="engine.js"></script>
