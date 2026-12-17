@@ -107,6 +107,21 @@
 
   /* The research page. */
   const RESEARCH = [
+    { group: 'Tutors and homework help', items: [
+      ['Schoolhouse.world', 'https://schoolhouse.world/', 'Free. Live small-group tutoring over video from trained volunteer tutors, started by Khan Academy\'s founder.'],
+      ['UPchieve', 'https://upchieve.org/', 'Free. 24/7 online tutors for U.S. students in grades 8 to 12 from lower-income families.'],
+      ['Khan Academy', 'https://www.khanacademy.org/', 'Free. Lessons and practice from counting to calculus, with hints on every problem.'],
+      ['Tutor.com', 'https://www.tutor.com/', 'Live tutors online. Many public libraries and U.S. military families get it for free; ask your library.'],
+      ['Brainfuse', 'https://www.brainfuse.com/', 'Live online tutors, free through many public libraries with a library card.'],
+      ['Art of Problem Solving', 'https://artofproblemsolving.com/', 'Free forums and Alcumus practice for strong students; paid classes for math contests.'],
+      ['Math Stack Exchange', 'https://math.stackexchange.com/', 'Free. Ask a math question and get answers from mathematicians. Show your own work first.'],
+      ['Paul\'s Online Math Notes', 'https://tutorial.math.lamar.edu/', 'Free. Clear notes and worked problems for algebra and calculus, from Lamar University.'],
+      ['Purplemath', 'https://www.purplemath.com/', 'Free. Friendly algebra lessons that explain the why.'],
+      ['Wyzant', 'https://www.wyzant.com/', 'Paid. Find a private math tutor near you or online and compare prices and reviews.'],
+      ['Varsity Tutors', 'https://www.varsitytutors.com/', 'Paid. One-on-one online tutoring in every math subject, plus some free classes.'],
+      ['Mathnasium', 'https://www.mathnasium.com/', 'Paid. In-person math learning centers for kids in many countries.'],
+      ['Kumon', 'https://www.kumon.com/', 'Paid. Daily worksheet practice at local centers, from early counting up.'],
+    ] },
     { group: 'Writing, citing and research skills', items: [
       ['Purdue OWL', 'https://owl.purdue.edu/owl/purdue_owl.html', 'The Online Writing Lab: essays, research papers, APA and MLA citation, avoiding plagiarism.'],
       ['Excelsior OWL', 'https://owl.excelsior.edu/', 'Another free writing lab with videos and exercises on writing and citing.'],

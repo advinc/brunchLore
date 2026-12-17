@@ -30,6 +30,8 @@
   <a href="#watch" data-v="watch"><span>📺</span>Watch</a>
   <a href="#subjects" data-v="subjects"><span>📚</span>Subjects</a>
   <a href="#calculators" data-v="calculators"><span>🧮</span>Calculator</a>
+  <a href="#wonders" data-v="wonders"><span>🌀</span>Wonders</a>
+  <a href="#game" data-v="game"><span>🎲</span>Games</a>
   <a href="#research" data-v="research"><span>🔎</span>Research</a>
 </nav>
 <main>
@@ -136,9 +138,29 @@
       <p class="small muted">Separate functions with a semicolon. Drag to move, pinch or scroll to zoom.</p><canvas class="plot" id="gCanvas"></canvas></details>
   </section>
 
+  <section class="view" id="v-wonders">
+    <h1>Wonders of math</h1>
+    <p class="muted">Famous patterns you can play with, the most beautiful equations, the people who found them, and where to read more. Free for everyone, always.</p>
+    <div class="seg" role="tablist" data-group="wonders"><button type="button" role="tab" data-t="wn-patterns" class="on">🌀 Patterns</button><button type="button" role="tab" data-t="wn-equations">✨ Equations</button><button type="button" role="tab" data-t="wn-people">🧑‍🏫 People</button><button type="button" role="tab" data-t="wn-history">📜 History</button></div>
+    <div class="segpane on" id="wn-patterns"><p class="small muted">Tap a pattern to open it, then move the slider. Every picture is drawn on your device.</p><div id="wPhen"></div></div>
+    <div class="segpane" id="wn-equations"><p class="small muted">Equations mathematicians call beautiful, and what each one says in plain words.</p><div class="eqgrid" id="wEq"></div></div>
+    <div class="segpane" id="wn-people"><p class="small muted">Mathematicians from every part of the world and every age, with the equation each is known for. Tap a name's links to read their full story.</p><div id="wPeople"></div></div>
+    <div class="segpane" id="wn-history">
+      <details class="card fold" open><summary>Timeline: 20,000 years of math</summary><ol class="timeline" id="wTimeline"></ol></details>
+      <details class="card fold" open><summary>Encyclopedias, national archives and history organizations</summary><div id="wSources"></div></details>
+      <p class="card small">🧑‍🏫 Want a person to explain it? See <a href="#research">tutors and homework help</a>: free volunteer tutors, library tutors and paid tutoring sites.</p>
+    </div>
+  </section>
+
+  <section class="view" id="v-game">
+    <h1>Math games</h1>
+    <p class="muted">Game night trivia for the whole family, and quick solo games from kindergarten to calculus. Scores stay on this device.</p>
+    <div id="gameBox"></div>
+  </section>
+
   <section class="view" id="v-research">
     <h1>Free research library</h1>
-    <p class="muted">Free, trusted sites for writing, citing, finding papers, and math, physics, chemistry and biology. Links open the site itself; Bonelore doesn't track what you click.</p>
+    <p class="muted">Tutors and homework help, plus free, trusted sites for writing, citing, finding papers, and math, physics, chemistry and biology. Links open the site itself; Bonelore doesn't track what you click.</p>
     <div class="row foldall"><button class="btn sm ghost" type="button" data-fold="#researchOut" data-open="1">Open all</button><button class="btn sm ghost" type="button" data-fold="#researchOut" data-open="0">Close all</button></div>
     <div id="researchOut"></div>
   </section>
@@ -161,7 +183,7 @@
     </div>
     <div class="wpage">
       <div class="wemoji">📺</div><h2>Learn more, your way</h2>
-      <p><b>Watch</b> lessons from channels teachers trust. <b>Subjects</b> has free textbooks and formula tools. <b>Calculator</b> shows your graphing calculator key by key. <b>Research</b> lists free academic sites.</p>
+      <p><b>Watch</b> lessons from channels teachers trust. <b>Subjects</b> has free textbooks and formula tools. <b>Calculator</b> shows your graphing calculator key by key. <b>Wonders</b> has famous patterns, beautiful equations and the mathematicians behind them. <b>Games</b> has family game night trivia and quick solo games. <b>Research</b> lists free academic sites.</p>
       <p>Tap any heading with a ▸ to open or close it, and tap <b>↑</b> to jump back to the top.</p>
       <p class="small muted">Everything you type stays on your device. Bonelore does not need an account and does not track you.</p>
     </div>
@@ -174,6 +196,11 @@
 <script src="engine.js"></script>
 <script src="data-books.js"></script>
 <script src="data-content.js"></script>
+<script src="data-wonders.js"></script>
+<script src="img/people/list.js"></script>
+<script src="wonders.js"></script>
+<script src="data-game.js"></script>
+<script src="game.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

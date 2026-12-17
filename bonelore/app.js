@@ -45,7 +45,7 @@
   }
 
   /* ---------------- routing ---------------- */
-  const views = ['solve', 'practice', 'watch', 'subjects', 'calculators', 'research'];
+  const views = ['solve', 'practice', 'watch', 'subjects', 'calculators', 'wonders', 'game', 'research'];
   function route() {
     const raw = decodeURIComponent(location.hash.slice(1));
     let [v, arg] = raw.split(/=(.*)/s);
@@ -57,6 +57,8 @@
     if (v === 'practice' && arg && E.GEN[arg]) { showSeg($('.seg[data-group=practice]'), 'pt-side'); $('#ptopic').value = arg; newPractice(); }
     if (v === 'watch') showWatch(arg);
     if (v === 'subjects' && arg) { arg.split(',').forEach((id) => picked.add(id)); renderSubjects(); }
+    if (v === 'wonders' && window.BoneloreWonders) window.BoneloreWonders.show(arg);
+    if (v === 'game' && window.BoneloreGame) window.BoneloreGame.show(arg);
     if (v === 'calculators' && !gDrawn) { gDrawn = true; setTimeout(drawGraph, 30); }
     window.scrollTo(0, 0);
   }
