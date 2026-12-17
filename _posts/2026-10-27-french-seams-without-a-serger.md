@@ -12,7 +12,7 @@ sources:
 ---
 **Today's inquiry:** How do you get clean, store-bought-looking seams without a serger?
 
-Look inside most store-bought clothes and you'll see edges wrapped in overlock stitching from a serger. No serger? Sewists managed beautifully for centuries without one. The trick is to hide or tame the raw edges so they can't fray.
+Look inside most store-bought clothes and you'll see edges wrapped in overlock stitching from a serger. Don't have a serger? Sewists managed beautifully for centuries without one. The trick is to hide or tame the raw edges so they can't fray.
 
 **The French seam** is the classic. Sew the seam with the *wrong* sides of the fabric together, trim the seam allowance down to about 1/8 inch, and press. Then fold the fabric so the *right* sides face each other and stitch again, [enclosing the first seam and raw edges](https://courses.ideate.cmu.edu/99-361/s2018a/wp-content/uploads/2018/02/1474570667940-beginners-guide-to-sewing-professional-quality-seams_453269.pdf). The result is a neat little tube with nothing to unravel. It's ["perfect for lightweight and sheer fabrics"](https://courses.ideate.cmu.edu/99-361/s2018a/wp-content/uploads/2018/02/1474570667940-beginners-guide-to-sewing-professional-quality-seams_453269.pdf) and for seams that show, like inside an unlined jacket.
 

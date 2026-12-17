@@ -15,7 +15,7 @@ sources:
 
 **The kid-sized answer:** The Moon doesn't have a bedtime. It keeps its own schedule, and some days that schedule overlaps with lunch.
 
-**The grown-up answer:** The Moon makes no light of its own. As NASA scientist Sarah Noble explains, ["We can only see it because light from the Sun is reflecting off of its surface."](https://www.nasa.gov/solar-system/why-can-you-see-the-moon-during-the-day-we-asked-a-nasa-scientist-episode-19)
+**The grown-up answer:** The Moon does not make any light of its own. As NASA scientist Sarah Noble explains, ["We can only see it because light from the Sun is reflecting off of its surface."](https://www.nasa.gov/solar-system/why-can-you-see-the-moon-during-the-day-we-asked-a-nasa-scientist-episode-19)
 
 Stars are also overhead during the day, but the bright blue sky drowns them out. The Moon is close and bright enough that ["you can see it day or night as long as it's in the right part of the sky."](https://www.nasa.gov/solar-system/why-can-you-see-the-moon-during-the-day-we-asked-a-nasa-scientist-episode-19)
 

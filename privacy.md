@@ -15,7 +15,7 @@ The short version: Brunchlore and its apps don't collect anything about you. The
 
 ## What we collect
 
-Nothing. This site has no accounts, no comments, no sign-up forms, no ads, no analytics, no tracking pixels and no cookies. The fonts are stored on this site, so loading a page doesn't contact a font service either.
+Nothing. This site does not have accounts, comments, sign-up forms, ads, analytics, tracking pixels or cookies. The fonts are stored on this site, so loading a page doesn't contact a font service either.
 
 ## The color theme
 
@@ -23,11 +23,11 @@ Brunchlore changes colors with the time of day. Your browser reads its own clock
 
 ## The Brunchlore iPhone app
 
-The Brunchlore app works the same way: no account, no ads, no analytics and no tracking. It downloads cards from brunchlore.com. Your likes, saved cards, theme and reminder time are stored only on your phone and are erased when you delete the app. The daily reminder is scheduled by your phone itself; no server sends it. The Home Screen widget downloads today's card from brunchlore.com and nothing else.
+The Brunchlore app works the same way: it does not need an account, show ads, use analytics or track you. It downloads cards from brunchlore.com. Your likes, saved cards, theme and reminder time are stored only on your phone and are erased when you delete the app. The daily reminder is scheduled by your phone itself; a server does not send it. The Home Screen widget downloads today's card from brunchlore.com and nothing else.
 
 ## Bloomlore, the plant app
 
-Bloomlore keeps your plants, photos, health checks and care logs on your iPhone. It has no account, no ads, no analytics and no tracking, and deleting the app deletes your data. To work, it asks a few services for information:
+Bloomlore keeps your plants, photos, health checks and care logs on your iPhone. It does not need an account, show ads, use analytics or track you, and deleting the app deletes your data. To work, it asks a few services for information:
 
 - **Apple Weather:** the city you type for an outdoor plant, so Apple can return that day's sun, rain and temperature.
 - **PubChem** (U.S. National Library of Medicine): the name of a plant compound, such as "linalool", to show its formula. Nothing about you is sent.
@@ -37,11 +37,11 @@ Bloomlore Pro, an optional subscription, sends a plant's photo, details, typed l
 
 ## Bowerlore, the family learning app
 
-Bowerlore keeps everything you write on your iPhone or iPad: children's first names or nicknames, passport stamps, nature journal pages, field guide entries, dinners, recipes, your lore book and wish list. It has no account, no ads, no analytics and no tracking, and it never connects to the internet. Deleting the app deletes your data, and "Erase everything" in the app does the same. Two links to the Common Core and Next Generation Science Standards websites open in your browser; those sites have their own privacy policies. The share buttons open your device's own share menu and send only what you choose.
+Bowerlore keeps everything you write on your iPhone or iPad: children's first names or nicknames, passport stamps, nature journal pages, field guide entries, dinners, recipes, your lore book and wish list. It does not need an account, show ads, use analytics or track you, and it never connects to the internet. Deleting the app deletes your data, and "Erase everything" in the app does the same. Two links to the Common Core and Next Generation Science Standards websites open in your browser; those sites have their own privacy policies. The share buttons open your device's own share menu and send only what you choose.
 
 ## Bonelore, the math app
 
-Bonelore solves math problems step by step on your device, on the web at [brunchlore.com/bonelore](/bonelore/) and in the iPhone app. The problems you type, your practice work and the numbers you put into its formula tools are never sent anywhere. It has no account, no ads, no analytics and no tracking. Your last few problems are kept in your browser or on your phone so you can tap them again, and you can clear them at any time. Photos of homework are read on your device (Apple Vision on iPhone, a built-in reader on the web) and are never uploaded or saved. Links to free textbooks, videos and research sites are plain links that load nothing until you tap them, and videos never play inside Bonelore. The [Bonelore privacy policy](/bonelore/privacy/) has the full details.
+Bonelore solves math problems step by step on your device, on the web at [brunchlore.com/bonelore](/bonelore/) and in the iPhone app. The problems you type, your practice work and the numbers you put into its formula tools are never sent anywhere. It does not need an account, show ads, use analytics or track you. Your last few problems are kept in your browser or on your phone so you can tap them again, and you can clear them at any time. Photos of homework are read on your device (Apple Vision on iPhone, a built-in reader on the web) and are never uploaded or saved. Links to free textbooks, videos and research sites are plain links that load nothing until you tap them, and videos never play inside Bonelore. The [Bonelore privacy policy](/bonelore/privacy/) has the full details.
 
 ## Sharing
 
@@ -57,7 +57,7 @@ Cards link to their sources, such as Wikipedia or dictionaries. Those sites have
 
 ## Children
 
-Brunchlore, Bloomlore, Bowerlore and Bonelore are written for a general audience and collect no personal information from anyone, including children under 13. Bowerlore is used by parents; any children's names a parent types stay on the device.
+Brunchlore, Bloomlore, Bowerlore and Bonelore are written for a general audience and do not collect personal information from anyone, including children under 13. Bowerlore is used by parents; any children's names a parent types stay on the device.
 
 ## Changes
 

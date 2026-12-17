@@ -375,9 +375,9 @@
     }
     if (Math.abs(a1) < EPS) {
       const ok = { '=': Math.abs(b2) < EPS, '<': 0 < b2, '>': 0 > b2, '<=': 0 <= b2, '>=': 0 >= b2 }[op];
-      step(r, `The ${v} terms cancel`, `0 ${OPTEX[op]} ${nt(b2)}`, ok ? 'This is always true, so every real number is a solution.' : 'This is never true, so there is no solution.');
-      r.answer = ok ? '\\text{All real numbers}' : '\\text{No solution}';
-      r.answerText = ok ? 'all real numbers' : 'no solution';
+      step(r, `The ${v} terms cancel`, `0 ${OPTEX[op]} ${nt(b2)}`, ok ? 'This is always true, so every real number is a solution.' : 'This is never true, so it does not have a solution.');
+      r.answer = ok ? '\\text{All real numbers}' : '\\text{Does not have a solution}';
+      r.answerText = ok ? 'all real numbers' : 'does not have a solution';
       r.similar = { gen: ineq ? 'inequality' : 'linear' };
       return r;
     }
@@ -445,7 +445,7 @@
       } else {
         step(r, 'Use the quadratic formula', `${v} = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}, \\quad a = ${nt(A)},\\ b = ${nt(B)},\\ c = ${nt(C)}`, 'This expression doesn\'t factor nicely, so use the formula that always works.');
         step(r, 'Substitute', `${v} = \\frac{-(${nt(B)}) \\pm \\sqrt{(${nt(B)})^2 - 4(${nt(A)})(${nt(C)})}}{2(${nt(A)})}`);
-        step(r, 'Find the discriminant b² − 4ac', `b^2 - 4ac = ${nt(D)}`, D > 0 ? 'Positive: two real solutions.' : D === 0 ? 'Zero: one repeated solution.' : 'Negative: no real solutions, two complex ones.');
+        step(r, 'Find the discriminant b² − 4ac', `b^2 - 4ac = ${nt(D)}`, D > 0 ? 'Positive: two real solutions.' : D === 0 ? 'Zero: one repeated solution.' : 'Negative: it does not have real solutions, but it has two complex ones.');
         const allInt = [A, B, C].every(isInt);
         if (allInt) {
           const [k, m] = simplifyRadical(Math.abs(Math.round(D)));
@@ -525,11 +525,11 @@
       roots.push(-cc[0] / cc[1]);
     } else if (cc.length > 3) {
       const num = realRootsNumeric((x) => polyEval(cc, x));
-      step(r, 'No more rational roots: find the rest numerically', num.length ? num.map((x) => `${v} \\approx ${fmtDec(x)}`).join(',\\ ') : '\\text{no more real roots}', 'Bonelore looks for sign changes and zooms in with Newton\'s method.');
+      step(r, 'The rational roots are used up: find the rest numerically', num.length ? num.map((x) => `${v} \\approx ${fmtDec(x)}`).join(',\\ ') : '\\text{does not have more real roots}', 'Bonelore looks for sign changes and zooms in with Newton\'s method.');
       roots.push(...num);
     }
     const uniq = roots.filter((x, i) => roots.findIndex((y) => near(x, y)) === i).sort((a, b) => a - b);
-    r.answer = uniq.length ? uniq.map((x) => `${v} = ${nt(x)}`).join(',\\quad ') : '\\text{No real solutions}';
+    r.answer = uniq.length ? uniq.map((x) => `${v} = ${nt(x)}`).join(',\\quad ') : '\\text{Does not have real solutions}';
     r.answerText = uniq.map((x) => `${v} = ${ns(x)}`).join(', ');
     r.check = { type: 'roots', v, roots: uniq };
     r.similar = { gen: 'cubic' };
@@ -564,8 +564,8 @@
     const roots = trig ? realRootsNumeric(f, 0, 2 * Math.PI - 1e-9, 2000) : realRootsNumeric(f).slice(0, 10);
     if (trig) step(r, 'Trig functions repeat, so look at one full turn: 0 ≤ ' + v + ' < 2π', `0 \\le ${v} < 2\\pi`, 'Every other answer is one of these plus a multiple of 2π.');
     if (eq.op === '=') {
-      step(r, 'Look for where the graph crosses zero, then zoom in', roots.length ? roots.map((x) => `${v} \\approx ${fmtDec(x)}`).join(',\\ ') : '\\text{No real solutions between -100 and 100}', 'Each answer is accurate to about 8 digits. Graph both sides to see the crossing points.');
-      r.answer = roots.length ? roots.map((x) => `${v} \\approx ${fmtDec(x)}`).join(',\\ ') + (trig ? ' \\ (+2\\pi k)' : '') : '\\text{No real solution found}';
+      step(r, 'Look for where the graph crosses zero, then zoom in', roots.length ? roots.map((x) => `${v} \\approx ${fmtDec(x)}`).join(',\\ ') : '\\text{Does not have real solutions between -100 and 100}', 'Each answer is accurate to about 8 digits. Graph both sides to see the crossing points.');
+      r.answer = roots.length ? roots.map((x) => `${v} \\approx ${fmtDec(x)}`).join(',\\ ') + (trig ? ' \\ (+2\\pi k)' : '') : '\\text{Bonelore did not find a real solution}';
       r.answerText = roots.map((x) => `${v} ≈ ${fmtDec(x)}`).join(', ') + (trig ? ' (+ 2πk)' : '');
       r.periodic = trig;
       r.check = { type: 'roots', v, roots };
@@ -582,7 +582,7 @@
         if (ok) parts.push(`${isFinite(a) ? (eq.op.includes('=') ? '[' : '(') + fmtDec(a) : '(-\\infty'}, ${isFinite(b) ? fmtDec(b) + (eq.op.includes('=') ? ']' : ')') : '\\infty)'}`);
       }
       step(r, 'Test a point in each interval', parts.join(' \\cup ') || '\\varnothing');
-      r.answer = parts.join(' \\cup ') || '\\text{No solution}';
+      r.answer = parts.join(' \\cup ') || '\\text{Does not have a solution}';
     }
     r.similar = null;
     return r;
@@ -606,7 +606,7 @@
     step(r, 'Start', startTex);
     let target = rhs / k;
     if (!near(k, 1)) step(r, `Divide both sides by ${nt(k)}`, `${tex(pw)} = ${nt(target)}`);
-    if (target <= 0) { step(r, 'An exponential is always positive', `${tex(pw)} > 0`, 'So there is no real solution.'); r.answer = '\\text{No real solution}'; return r; }
+    if (target <= 0) { step(r, 'An exponential is always positive', `${tex(pw)} > 0`, 'So it does not have a real solution.'); r.answer = '\\text{Does not have a real solution}'; return r; }
     const exT = tex(ex), bT = base === Math.E ? 'e' : nt(base);
     // exact when target is a power of base
     const p = Math.log(target) / Math.log(base);
@@ -654,7 +654,7 @@
     const good = roots.filter((x) => !excluded.some((e) => near(e, x)));
     const bad = roots.filter((x) => excluded.some((e) => near(e, x)));
     if (bad.length) step(r, 'Reject extraneous solutions', `${v} = ${bad.map(nt).join(', ')}\\ \\text{makes a denominator 0}`);
-    r.answer = good.length ? good.map((x) => `${v} = ${nt(x)}`).join(' \\quad\\text{or}\\quad ') : '\\text{No solution}';
+    r.answer = good.length ? good.map((x) => `${v} = ${nt(x)}`).join(' \\quad\\text{or}\\quad ') : '\\text{Does not have a solution}';
     r.answerText = good.map((x) => `${v} = ${ns(x)}`).join(' or ');
     r.check = { type: 'roots', v, roots: good };
     return r;
@@ -708,8 +708,8 @@
       const det = a1 * b2 - a2 * b1;
       if (Math.abs(det) < EPS) {
         const consistent = near(a1 * c2, a2 * c1) && near(b1 * c2, b2 * c1);
-        step(r, 'The equations have the same left side (up to a multiple)', sysTex(rows), consistent ? 'They describe the same line: infinitely many solutions.' : 'Parallel lines never cross: no solution.');
-        r.answer = consistent ? '\\text{Infinitely many solutions}' : '\\text{No solution}';
+        step(r, 'The equations have the same left side (up to a multiple)', sysTex(rows), consistent ? 'They describe the same line: infinitely many solutions.' : 'Parallel lines never cross, so the system does not have a solution.');
+        r.answer = consistent ? '\\text{Infinitely many solutions}' : '\\text{Does not have a solution}';
         r.similar = { gen: 'system' };
         return r;
       }
@@ -732,7 +732,7 @@
     } else {
       const A = rows.map((rw) => rw.a), b = rows.map((rw) => rw.b);
       let sol;
-      try { sol = M.lusolve(A, b).map((x) => x[0]); } catch (e) { r.answer = '\\text{No unique solution}'; return r; }
+      try { sol = M.lusolve(A, b).map((x) => x[0]); } catch (e) { r.answer = '\\text{Does not have a unique solution}'; return r; }
       step(r, 'Write the augmented matrix', `\\left[\\begin{array}{${'r'.repeat(n)}|r} ${rows.map((rw) => rw.a.map(nt).join(' & ') + ' & ' + nt(rw.b)).join(' \\\\ ')} \\end{array}\\right]`);
       step(r, 'Use row operations (Gaussian elimination) to reach reduced row-echelon form', `\\left[\\begin{array}{${'r'.repeat(n)}|r} ${sol.map((s, i) => vars.map((_, j) => (i === j ? 1 : 0)).join(' & ') + ' & ' + nt(s)).join(' \\\\ ')} \\end{array}\\right]`, 'Each row now reads off one variable.');
       r.answer = vars.map((v, i) => `${v} = ${nt(sol[i])}`).join(',\\ ');

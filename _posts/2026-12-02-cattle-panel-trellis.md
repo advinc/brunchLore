@@ -12,7 +12,7 @@ sources:
 ---
 **Today's inquiry:** Why do so many gardeners grow vegetables on panels meant to fence in cattle?
 
-Because they're tough. Cattle panels are wire fence sections made to hold in livestock, so a load of vines is no challenge. An Ohio State University Extension educator calls cattle panel ["one of my favorite trellis items"](https://u.osu.edu/mcdermott.15/2017/06/04/vertical-gardening-experiments/), praising it as inexpensive and durable.
+Because they're tough. Cattle panels are wire fence sections made to hold in livestock, so a load of vines is easy work for them. An Ohio State University Extension educator calls cattle panel ["one of my favorite trellis items"](https://u.osu.edu/mcdermott.15/2017/06/04/vertical-gardening-experiments/), praising it as inexpensive and durable.
 
 One panel goes a long way. He cut [a 16-foot panel in half](https://u.osu.edu/mcdermott.15/2017/06/04/vertical-gardening-experiments/), which gives you either a 4-foot-high trellis that's 8 feet long or an 8-foot-high one that's 4 feet long. Zip-tie two pieces together at the top in a steep triangle and you have a freestanding A-frame. At season's end, snip the ties and store it flat.
 

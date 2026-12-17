@@ -21,6 +21,6 @@ Pretty far. In 1928, the psychologist John B. Watson published *Psychological Ca
 
 Watson wasn't alone in fearing the kiss. A 1923 nursing textbook in the National Library of Medicine's collection warns: ["If possible do not let any one kiss the baby; certainly never allow any one to kiss him on the mouth."](https://collections.nlm.nih.gov/ocr/nlm:nlmuid-54521240R-bk) That one was about germs, but the mood was the same: keep a tidy distance.
 
-The era's leading advice, as the article's title sums it up, was fixed schedules and no kissing. Watson's handshake plan is mostly remembered now as a cautionary tale, and as proof that confident parenting advice has a shelf life.
+The era's leading advice, as the article's title sums it up, was fixed schedules and never kissing. Watson's handshake plan is mostly remembered now as a cautionary tale, and as proof that confident parenting advice has a shelf life.
 
 Which raises a fair question about whatever the current bestseller says.

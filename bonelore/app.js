@@ -368,8 +368,8 @@
     if (missing.length) return h('p', { class: 'err' }, `Enter: ${missing.join(', ')}.`);
     const node = math_.parse(expr);
     const sub = node.transform((n) => (n.isSymbolNode && scope[n.name] !== undefined ? new math_.ConstantNode(scope[n.name]) : n));
-    let val; try { val = node.evaluate(Object.assign({}, scope)); } catch (e) { return h('p', { class: 'err' }, 'That combination has no real answer. Check the numbers.'); }
-    if (typeof val !== 'number' || !isFinite(val)) return h('p', { class: 'err' }, 'That combination has no real answer (for example, a square root of a negative number or dividing by zero).');
+    let val; try { val = node.evaluate(Object.assign({}, scope)); } catch (e) { return h('p', { class: 'err' }, 'That combination does not have a real answer. Check the numbers.'); }
+    if (typeof val !== 'number' || !isFinite(val)) return h('p', { class: 'err' }, 'That combination does not have a real answer (for example, a square root of a negative number or dividing by zero).');
     const unit = t.vars[want][1];
     const ol = h('ol', { class: 'steps' });
     const add = (title, tx, note) => ol.append(h('li', {}, h('div', { class: 't' }, title), h('div', { class: 'm' }, math(tx, true)), note ? h('div', { class: 'n' }, note) : null));

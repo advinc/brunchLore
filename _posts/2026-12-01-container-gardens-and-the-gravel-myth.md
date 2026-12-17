@@ -12,7 +12,7 @@ sources:
 ---
 **Today's inquiry:** Old boots, teapots, wagons, buckets. Can you plant in anything? And what about that layer of rocks in the bottom?
 
-Almost anything can hold a plant, with one rule. ["Planting containers must have drainage holes for root aeration."](https://wpcdn.web.wsu.edu/wp-puyallup/uploads/sites/403/2015/03/container-drainage.pdf) Roots need air as much as water. If your teapot has no hole, drill one, or use it as a cover for a plain pot with holes.
+Almost anything can hold a plant, with one rule. ["Planting containers must have drainage holes for root aeration."](https://wpcdn.web.wsu.edu/wp-puyallup/uploads/sites/403/2015/03/container-drainage.pdf) Roots need air as much as water. If your teapot doesn't have a hole, drill one, or use it as a cover for a plain pot with holes.
 
 Now the rocks. Generations of gardeners have been told to add ["a layer of gravel or other coarse material in the bottom of containers to improve drainage."](https://wpcdn.web.wsu.edu/wp-puyallup/uploads/sites/403/2015/03/container-drainage.pdf) Washington State University's extension horticulturist calls it ["just one of those myths that refuses to die, regardless of solid scientific evidence to the contrary!"](https://wpcdn.web.wsu.edu/wp-puyallup/uploads/sites/403/2015/03/container-drainage.pdf)
 

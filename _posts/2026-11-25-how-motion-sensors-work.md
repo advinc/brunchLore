@@ -18,4 +18,4 @@ Most use a PIR sensor, short for passive infrared. They detect motion by ["measu
 
 The clever part is the split. The tiny heat-sensing chip is divided in two. When something warm moves, ["half of this sensor detects a change in IR before the other,"](https://itll-wiki.colorado.edu/bookstack/books/sensors-equipment/page/passive-infrared-pir-sensors) and that difference flips the signal from off to on. Standing perfectly still, you're nearly invisible to it. The dome or textured plastic cover is a Fresnel lens that ["helps focus light from any direction"](https://itll-wiki.colorado.edu/bookstack/books/sensors-equipment/page/passive-infrared-pir-sensors) onto the chip.
 
-So to silence a jumpy prop, aim it away from foot traffic, or cover the lens. No heat change, no shriek.
+So to silence a jumpy prop, aim it away from foot traffic, or cover the lens. If the heat doesn't change, the alarm doesn't shriek.

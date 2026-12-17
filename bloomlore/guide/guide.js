@@ -1,4 +1,4 @@
-// Bloomlore web plant guide. Uses the same guide.json as the iPhone app. No tracking, no cookies;
+// Bloomlore web plant guide. Uses the same guide.json as the iPhone app. It does not track you or set cookies;
 // the only thing stored is the state you pick for buyer leads (in your own browser).
 (function () {
   const app = document.getElementById('app');
@@ -164,7 +164,7 @@
       const picked = G.symptoms.filter(s => document.querySelector(`#qs input[value="${s.id}"]`).checked);
       const pests = document.getElementById('pests').checked;
       const score = Math.max(5, 100 - picked.reduce((a, s) => a + s.weight, 0) - (pests ? 8 : 0));
-      const summary = !picked.length && !pests ? 'No problems reported. Keep up the current care.' : score >= 75 ? 'Minor issues. Small care changes should fix them.' : score >= 50 ? 'Stressed. Start with the fixes below.' : 'Serious problems. Act on the urgent steps today.';
+      const summary = !picked.length && !pests ? 'You did not report any problems. Keep up the current care.' : score >= 75 ? 'Minor issues. Small care changes should fix them.' : score >= 50 ? 'Stressed. Start with the fixes below.' : 'Serious problems. Act on the urgent steps today.';
       document.getElementById('res').innerHTML = `<div class="card"><div class="score">${score}<small style="font-size:1rem" class="muted"> / 100</small></div>
         <h2 style="margin-top:6px">${grade(score)}</h2><p>${summary}</p></div>
         ${picked.length ? `<div class="card"><h2>Why the leaves look this way</h2>${picked.map(s => s.causes.map(c => `
