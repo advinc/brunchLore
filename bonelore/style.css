@@ -194,3 +194,4 @@ body.modal{overflow:hidden}
 .gtarget{text-align:center;margin:10px 0}.gtn{font:800 3rem Georgia,serif;color:var(--warm)}.gnums{display:flex;justify-content:center;gap:8px;margin-top:6px}
 .gnums span{min-width:48px;padding:8px 10px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:1.3rem}
 .gwhy{margin:6px 0}.gpass h2{color:var(--ink)}
+.pcred{font-size:.72rem;margin-top:6px;overflow-wrap:anywhere}

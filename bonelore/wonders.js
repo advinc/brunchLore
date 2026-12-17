@@ -211,7 +211,8 @@
     return h('article', { class: 'person card' }, face,
       h('div', { class: 'pbody' }, h('h3', {}, p.name), h('div', { class: 'small muted' }, `${p.years} · ${p.place}`),
         h('div', { class: 'peq' }, tex(p.eq, false)), h('p', { class: 'small' }, p.did),
-        h('div', { class: 'small' }, ...p.links.flatMap(([t, u], j) => [j ? ' · ' : '', ext(u, t)]), ' · ', ext(W.brit(p.name.replace(/^The /, '')), 'Britannica'))));
+        h('div', { class: 'small' }, ...p.links.flatMap(([t, u], j) => [j ? ' · ' : '', ext(u, t)]), ' · ', ext(W.brit(p.name.replace(/^The /, '')), 'Britannica')),
+        credit ? h('div', { class: 'small muted pcred' }, 'Portrait: ', credit) : null));
   }
   function build() {
     if (built) return; built = true;
