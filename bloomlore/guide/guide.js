@@ -1,0 +1,188 @@
+// Bloomlore web plant guide. Uses the same guide.json as the iPhone app. No tracking, no cookies;
+// the only thing stored is the state you pick for buyer leads (in your own browser).
+(function () {
+  const app = document.getElementById('app');
+  const APP_URL = 'https://apps.apple.com/app/id6848423836';
+  let G = null;
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+  const CATS = { herb: 'Herbs', medicinal: 'Medicinal', vegetable: 'Vegetables', fruit: 'Fruits', flower: 'Flowers', houseplant: 'Houseplants', succulent: 'Succulents' };
+  const list = a => (a && a.length) ? '<ul>' + a.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '';
+  const fact = (k, v) => v ? `<div class="fact"><small>${esc(k)}</small>${esc(v)}</div>` : '';
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } } };
+
+  function cta(text) {
+    return `<div class="cta">${esc(text)} <a href="${APP_URL}">Get Bloomlore for iPhone &rarr;</a></div>`;
+  }
+
+  // ---------- Home: search and browse ----------
+  let filter = '', cat = '';
+  function home() {
+    document.title = 'Bloomlore plant guide';
+    app.innerHTML = `
+      <h1>Know every plant.</h1>
+      <p class="muted">Care, harvest, chemistry, medicinal history and how to sell it, for ${G.plants.length} plants. Free.</p>
+      <input class="search" id="q" type="search" placeholder="Search basil, daffodil, Ocimum…" value="${esc(filter)}" autocomplete="off">
+      <div class="chips" id="cats">${['', ...Object.keys(CATS)].map(c => `<button class="chip ${c === cat ? 'on' : ''}" data-c="${c}">${c ? CATS[c] : 'All'}</button>`).join('')}</div>
+      <div class="grid" id="grid"></div>
+      <div class="card"><h2>Leaves looking off?</h2><p>Answer a quick checklist and get a 0&ndash;100 health score with likely causes and fixes.</p><a href="#/health">Start the health check &rarr;</a></div>
+      ${cta('Track your own plants, log water, sun and rain, get reminders and automatic weather.')}`;
+    const q = document.getElementById('q');
+    q.addEventListener('input', () => { filter = q.value; draw(); });
+    document.getElementById('cats').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.c; home(); });
+    draw();
+    function draw() {
+      const f = norm(filter);
+      const hits = G.plants.filter(p => (!cat || p.category === cat) &&
+        (!f || [p.common, p.scientific, ...p.aliases].some(n => norm(n).includes(f))));
+      document.getElementById('grid').innerHTML = hits.length ? hits.map(p =>
+        `<a class="plant" href="#/plant/${p.id}"><span class="cat">${esc(p.category)}</span><b>${esc(p.common)}</b><i>${esc(p.scientific)}</i></a>`).join('')
+        : `<p class="muted">“${esc(filter)}” isn’t in the free guide yet. New plants are added with every update.</p>`;
+    }
+  }
+
+  // ---------- Plant page ----------
+  const TABS = [['overview', 'Overview'], ['care', 'Care'], ['learn', 'Learn'], ['market', 'Market']];
+  function plant(id, tab) {
+    const p = G.plants.find(x => x.id === id);
+    if (!p) { app.innerHTML = '<p>Plant not found. <a href="#/">Back to the guide</a></p>'; return; }
+    tab = tab || 'overview';
+    document.title = `${p.common} (${p.scientific}) · Bloomlore`;
+    const s = p.sections;
+    app.innerHTML = `
+      <p><a href="#/">&larr; All plants</a></p>
+      <p class="muted" style="margin:0;text-transform:uppercase;font-size:.75rem;letter-spacing:.08em">${esc(s.idr.family)}</p>
+      <h1>${esc(p.common)}</h1>
+      <p class="muted" style="margin-top:0"><i>${esc(p.scientific)}</i></p>
+      <div class="tabs">${TABS.map(([k, l]) => `<a class="tab ${k === tab ? 'on' : ''}" href="#/plant/${p.id}/${k}">${l}</a>`).join('')}</div>
+      <div id="body"></div>
+      ${cta(`Growing ${p.common.toLowerCase()}? Bloomlore tracks yours: watering reminders, harvest alerts and automatic weather logs.`)}`;
+    document.getElementById('body').innerHTML = ({ overview, care, learn, market })[tab](p);
+    if (tab === 'market') wireMarket(p);
+    window.scrollTo(0, 0);
+  }
+
+  function overview(p) {
+    const i = p.sections.idr, t = i.traits || {}, g = p.sections.grow;
+    return `<div class="card"><div class="facts">
+        ${fact('Lifecycle', t.lifecycle)}${fact('Native range', t.nativeRange)}${fact('Hardiness', t.hardinessZones)}
+        ${fact('Mature height', t.matureHeight)}${fact('Mature spread', t.matureSpread)}${fact('Growth rate', t.growthRate)}</div>
+        ${i.otherNames?.length ? `<p><b>Also called:</b> ${esc(i.otherNames.join(', '))}</p>` : ''}</div>
+      <div class="card"><h2>At a glance</h2><div class="facts">
+        ${fact('Water', g.water.frequency)}${fact('Light', g.light.hours)}${fact('Soil pH', g.soil.ph)}
+        ${fact('First harvest', g.harvest.firstDay ? 'About day ' + g.harvest.firstDay : '')}${fact('Harvest window', g.harvest.window)}</div></div>
+      <div class="card"><h2>History</h2><p>${esc(p.sections.hist.overview)}</p><a href="#/plant/${p.id}/learn">Chemistry, medicine and history &rarr;</a></div>
+      <div class="card"><h2>How healthy is yours?</h2><p>Tick what you see on the leaves, stems and soil to get a score and likely causes.</p><a href="#/health/${p.id}">Start the health check &rarr;</a></div>`;
+  }
+
+  function care(p) {
+    const g = p.sections.grow, w = g.water, pr = g.projection || {};
+    const end = Math.max(...(g.timeline || []).map(x => x.endDay), 1);
+    return `<div class="card"><h2>Water</h2><div class="facts">${fact('Amount', w.amount)}${fact('How often', w.frequency)}</div>
+        <p>${esc(w.method)}</p><p class="muted"><b>Too much:</b> ${esc(w.signsOver)}<br><b>Too little:</b> ${esc(w.signsUnder)}</p></div>
+      <div class="card"><h2>Light, soil &amp; temperature</h2><div class="facts">
+        ${fact('Direct sun', g.light.hours)}${fact('Light type', g.light.type)}${fact('Soil pH', g.soil.ph)}${fact('Soil', g.soil.texture)}
+        ${fact('Ideal temp', g.temperature.ideal)}${fact('Min / max', g.temperature.min + ' / ' + g.temperature.max)}</div>
+        <p><b>Feeding:</b> ${esc(g.fertilizer)}</p></div>
+      <div class="card"><h2>Maximize growth</h2>${list(g.maximize)}<p><b>Pruning:</b> ${esc(g.pruning)}</p>
+        <div class="facts">${fact('Max height', pr.maxHeight ? pr.maxHeight + ' in' : '')}${fact('Max spread', pr.maxSpread ? pr.maxSpread + ' in' : '')}${fact('Days to maturity', pr.daysToMaturity)}</div></div>
+      <div class="card"><h2>Season timeline</h2>${(g.timeline || []).map(x => `
+        <b>${esc(x.stage)}</b> <span class="muted">day ${x.startDay}&ndash;${x.endDay}</span>
+        <div class="bar"><span style="left:${x.startDay / end * 100}%;width:${Math.max(2, (x.endDay - x.startDay) / end * 100)}%"></span></div>
+        <p class="muted" style="margin-top:-4px">${esc(x.todo)}</p>`).join('')}</div>
+      <div class="card"><h2>Harvest</h2><div class="facts">${fact('Ready when', g.harvest.signs)}${fact('How', g.harvest.method)}${fact('How often', g.harvest.frequency)}${fact('Expected yield', g.harvest.yield)}</div></div>
+      <div class="card"><h2>Companion planting</h2>
+        ${g.companions.good.length ? '<h3>Good neighbors</h3><ul>' + g.companions.good.map(c => `<li><b>${esc(c.plant)}</b>: ${esc(c.why)}</li>`).join('') + '</ul>' : ''}
+        ${g.companions.avoid.length ? '<h3>Keep apart</h3><ul>' + g.companions.avoid.map(c => `<li><b>${esc(c.plant)}</b>: ${esc(c.why)}</li>`).join('') + '</ul>' : ''}</div>
+      <div class="card"><h2>Pests &amp; natural control</h2>${(g.pests || []).map(x => `
+        <h3>${esc(x.pest)}</h3><p class="muted">${esc(x.signs)}</p>
+        <p><b>Natural:</b> ${esc((x.natural || []).join('; '))}</p>
+        ${x.companions?.length ? `<p><b>Repellent plants:</b> ${esc(x.companions.join('; '))}</p>` : ''}
+        ${x.conventional?.length ? `<p class="muted"><b>Conventional:</b> ${esc(x.conventional.join('; '))}</p>` : ''}`).join('')}</div>`;
+  }
+
+  function learn(p) {
+    const c = p.sections.chem, h = p.sections.hist, sf = c.safety || {};
+    return `<div class="card"><h2>Chemistry</h2>${(c.compounds || []).map(x => `
+        <p><b>${esc(x.name)}</b> <span class="muted">· ${esc(x.class)} · ${esc(x.part)}</span><br>${esc(x.activity)}</p>`).join('')}</div>
+      <div class="card"><h2>Medicinal properties</h2>
+        <p class="muted">Evidence: <b>traditional</b> = recorded in historic or folk practice · <b>preclinical</b> = lab or animal studies · <b>clinical</b> = human trials</p>
+        ${(c.medicinal || []).map(m => `<p><b>${esc(m.use)}</b><span class="badge ${esc(m.evidence)}">${esc(m.evidence)}</span><br>
+          <span class="muted">${esc(m.system)} · ${esc(m.part)}</span><br><b>Preparation:</b> ${esc(m.prep)}<br>${esc(m.notes)}</p>`).join('')}</div>
+      <div class="card warn"><h2>Safety</h2><div class="facts">${fact('Cautions', sf.contraindications)}${fact('Drug interactions', sf.interactions)}${fact('Toxicity', sf.toxicity)}${fact('Pregnancy', sf.pregnancy)}</div>
+        <p class="muted">For information and history only, not medical advice.</p></div>
+      <div class="card"><h2>History</h2><p>${esc(h.overview)}</p>${(h.entries || []).map(e => `
+        <h3>${esc(e.people)}</h3><p class="muted">${esc(e.region)} · ${esc(e.era)}</p><p>${esc(e.use)}${e.prep ? `<br><b>Preparation:</b> ${esc(e.prep)}` : ''}${e.culture ? `<br><b>Cultural role:</b> ${esc(e.culture)}` : ''}<br><span class="muted">Source: ${esc(e.source)}</span></p>`).join('')}
+        ${(h.timeline || []).length ? '<h3>Timeline</h3><ul>' + h.timeline.map(t => `<li><b>${esc(t.year)}</b> ${esc(t.event)}</li>`).join('') + '</ul>' : ''}</div>
+      <div class="card"><h2>Sources to consult</h2>${list((c.sources || []).map(s => s.title + ' · ' + s.publisher))}</div>`;
+  }
+
+  function market(p) {
+    const m = p.sections.market, d = m.demand || {};
+    const st = store.get('bl.state') || '';
+    return `<div class="card"><h2>Harvest</h2><div class="facts">${fact('Best time', m.harvest.bestTime)}${fact('Tools', m.harvest.tools)}</div>
+        <p><b>Method:</b> ${esc(m.harvest.method)}</p><p><b>After harvest:</b> ${esc(m.harvest.post)}</p></div>
+      <div class="card"><h2>Preserve</h2>${(m.preserve || []).map(x => `<p><b>${esc(x.method)}</b> <span class="muted">· ${esc(x.shelfLife)}</span><br>${esc(x.steps)}<br><span class="muted">Best for: ${esc(x.bestFor)}</span></p>`).join('')}</div>
+      <div class="card"><h2>Package for sale</h2>${(m.package || []).map(x => `<p><b>${esc(x.format)}</b><br>Materials: ${esc(x.materials)}<br>Label: ${esc(x.label)}<br><span class="muted">Shelf life: ${esc(x.shelfLife)}</span></p>`).join('')}</div>
+      <div class="card"><h2>Pricing</h2><div class="facts">${fact('Retail', m.pricing.retail)}${fact('Wholesale', m.pricing.wholesale)}${fact('Farmers market', m.pricing.farmersMarket)}</div><p class="muted">${esc(m.pricing.note)}</p></div>
+      <div class="card"><h2>Who buys this</h2>${(d.cuisines || []).map(c => `<p><b>${esc(c.cuisine)}</b>: ${esc(c.dishes)}<br><span class="muted">${esc(c.why)}</span></p>`).join('')}
+        <p><b>Other buyers:</b> ${esc((d.buyers || []).join(', '))}</p></div>
+      <div class="card"><h2>Find buyers near you</h2><p>Pick your state for live map searches in its biggest cities.</p>
+        <select id="state"><option value="">Choose a state</option>${Object.keys(G.stateCities).sort().map(k => `<option ${k === st ? 'selected' : ''}>${k}</option>`).join('')}</select>
+        <div id="leads"></div></div>
+      <div class="card"><h2>Selling rules</h2><p>${esc(m.regulations.summary)}</p><p>${esc(m.regulations.cottage)}</p>
+        ${(m.regulations.links || []).map(l => `<a href="${esc(l.url)}" rel="noopener">${esc(l.name)}</a>`).join('<br>')}</div>`;
+  }
+  function wireMarket(p) {
+    const sel = document.getElementById('state'), out = document.getElementById('leads');
+    const draw = () => {
+      const st = sel.value; store.set('bl.state', st);
+      if (!st) { out.innerHTML = ''; return; }
+      const cs = p.sections.market.demand.cuisines || [];
+      out.innerHTML = G.stateCities[st].map(city => `<h3>${esc(city)}</h3>` + cs.map(c => {
+        const q = c.search ? `${c.search} in ${city}` : `${c.cuisine} restaurants in ${city}`;
+        return `<a href="https://maps.apple.com/?q=${encodeURIComponent(q)}" rel="noopener">${esc(q)}</a>`;
+      }).join('<br>') + `<br><a href="https://maps.apple.com/?q=${encodeURIComponent('farmers market in ' + city)}" rel="noopener">Farmers markets in ${esc(city)}</a>`).join('');
+    };
+    sel.addEventListener('change', draw); draw();
+  }
+
+  // ---------- Health check (same rubric as the app) ----------
+  function grade(s) { return s >= 90 ? 'Thriving' : s >= 75 ? 'Healthy' : s >= 60 ? 'Fair' : s >= 40 ? 'Stressed' : 'Critical'; }
+  function health(id) {
+    const p = id && G.plants.find(x => x.id === id);
+    document.title = 'Plant health check · Bloomlore';
+    app.innerHTML = `<p><a href="${p ? '#/plant/' + p.id : '#/'}">&larr; Back</a></p>
+      <h1>Health check${p ? ': ' + esc(p.common) : ''}</h1>
+      <p class="muted">Look at the whole plant, both sides of a few leaves, the stem at the soil, and feel the soil an inch down. Tick everything you see.</p>
+      <div class="card" id="qs">${G.symptoms.map(s => `<label class="check"><input type="checkbox" value="${esc(s.id)}"><span>${esc(s.question)}</span></label>`).join('')}
+        <label class="check"><input type="checkbox" id="pests"><span>Insects or eggs on the plant</span></label></div>
+      <button class="primary" id="go">See my plant’s score</button><div id="res"></div>`;
+    document.getElementById('go').onclick = () => {
+      const picked = G.symptoms.filter(s => document.querySelector(`#qs input[value="${s.id}"]`).checked);
+      const pests = document.getElementById('pests').checked;
+      const score = Math.max(5, 100 - picked.reduce((a, s) => a + s.weight, 0) - (pests ? 8 : 0));
+      const summary = !picked.length && !pests ? 'No problems reported. Keep up the current care.' : score >= 75 ? 'Minor issues. Small care changes should fix them.' : score >= 50 ? 'Stressed. Start with the fixes below.' : 'Serious problems. Act on the urgent steps today.';
+      document.getElementById('res').innerHTML = `<div class="card"><div class="score">${score}<small style="font-size:1rem" class="muted"> / 100</small></div>
+        <h2 style="margin-top:6px">${grade(score)}</h2><p>${summary}</p></div>
+        ${picked.length ? `<div class="card"><h2>Why the leaves look this way</h2>${picked.map(s => s.causes.map(c => `
+          <p><b>${esc(c.cause)}</b><span class="badge">${esc(c.likelihood)} likelihood</span><br><span class="muted">${esc(s.question)}</span><br>
+          <b>Evidence:</b> ${esc(c.evidence)}<br><b>Fix:</b> ${esc(c.fix)}</p>`).join('')).join('')}</div>` : ''}
+        ${pests ? `<div class="card"><p>Identify the pest using the plant’s Care tab, then start with the natural controls.</p></div>` : ''}
+        ${cta('Save checks over time and watch the score improve in the app.')}`;
+      document.getElementById('res').scrollIntoView({ behavior: 'smooth' });
+    };
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- Router ----------
+  function route() {
+    const parts = location.hash.replace(/^#\/?/, '').split('/');
+    if (parts[0] === 'plant') plant(parts[1], parts[2]);
+    else if (parts[0] === 'health') health(parts[1]);
+    else home();
+  }
+  fetch('guide.json').then(r => r.json()).then(j => { G = j; window.addEventListener('hashchange', route); route(); })
+    .catch(() => { app.innerHTML = '<p>Couldn’t load the guide. Please refresh.</p>'; });
+})();
