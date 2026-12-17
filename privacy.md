@@ -35,9 +35,9 @@ Bloomlore keeps your plants, photos, health checks and care logs on your iPhone.
 
 Bloomlore Pro, an optional subscription, sends a plant's photo, details, typed location and care log to our server, which asks Anthropic's Claude AI to research it. It only runs after you subscribe and turn on "Allow AI research". The [Bloomlore privacy policy](/bloomlore/privacy/) has the full details.
 
-## Bowerlore, the children's app
+## Bowerlore, the family learning app
 
-Bowerlore is our upcoming app for children. Before it launches, this page will list exactly what it does with information, and it will follow the U.S. Children's Online Privacy Protection Act (COPPA).
+Bowerlore keeps everything you write on your iPhone or iPad: children's first names or nicknames, passport stamps, nature journal pages, field guide entries, dinners, recipes, your lore book and wish list. It has no account, no ads, no analytics and no tracking, and it never connects to the internet. Deleting the app deletes your data, and "Erase everything" in the app does the same. Two links to the Common Core and Next Generation Science Standards websites open in your browser; those sites have their own privacy policies. The share buttons open your device's own share menu and send only what you choose.
 
 ## Sharing
 
@@ -53,7 +53,7 @@ Cards link to their sources, such as Wikipedia or dictionaries. Those sites have
 
 ## Children
 
-Brunchlore and Bloomlore are written for a general audience and collect no personal information from anyone, including children under 13.
+Brunchlore, Bloomlore and Bowerlore are written for a general audience and collect no personal information from anyone, including children under 13. Bowerlore is used by parents; any children's names a parent types stay on the device.
 
 ## Changes
 
