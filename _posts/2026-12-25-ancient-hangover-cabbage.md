@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "The ancient Greek morning after ran on cabbage"
+title: "The ancient Greek morning-after ran on cabbage"
 number: 90
 date: 2026-12-25 07:00:00 -0500
 lane: "History"
@@ -24,4 +24,4 @@ sources:
 
 **Enter the dog.** Centuries later, Europe settled on a different fix: more drink. A Venetian physician named Santorio put it in rhyme: ["If over Nights Debauch does Hurtful prove, a Glass next Morning will your Pains remove."](https://becker.wustl.edu/news/hair-dog/) A 1634 English edition of a medieval health poem agreed: ["Drinke eareley the next morning, and it's mended."](https://becker.wustl.edu/news/hair-dog/) In one copy now at Washington University, an earlier owner scribbled ["A dogge of y same haire"](https://becker.wustl.edu/news/hair-dog/) in the margin. That phrase began as [old advice for dog bites](https://becker.wustl.edu/news/hair-dog/), where the biting dog's own hair went on the wound.
 
-**The takeaway.** For about two thousand years, the morning after has sounded the same. Only the menu changed: cabbage in Athens, another round in Venice, and somewhere in between, a poet hoping for bad news.
+**The takeaway.** For about two thousand years, the morning-after has sounded the same. Only the menu changed: cabbage in Athens, another round in Venice, and somewhere in between, a poet hoping for bad news.
