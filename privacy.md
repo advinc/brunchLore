@@ -25,6 +25,14 @@ Brunchlore changes colors with the time of day. Your browser reads its own clock
 
 The Brunchlore app works the same way: it does not need an account, show ads, use analytics or track you. It downloads cards from brunchlore.com. Your likes, saved cards, theme and reminder time are stored only on your phone and are erased when you delete the app. The daily reminder is scheduled by your phone itself; a server does not send it. The Home Screen widget downloads today's card from brunchlore.com and nothing else.
 
+## The free website widget
+
+Sites that add the Brunchlore widget show an embedded card from brunchlore.com. The widget reads brunchlore.com's public card list and nothing else. It does not set cookies, use ads or trackers, or collect anything about the people reading that site.
+
+## Brunchlore in Claude and ChatGPT
+
+The Brunchlore app for AI assistants only reads the public cards on brunchlore.com. It does not ask you to sign in, and it does not store what you ask. Your assistant's own privacy policy covers the rest of your chat.
+
 ## Bloomlore, the plant app
 
 Bloomlore keeps your plants, photos, health checks and care logs on your iPhone. It does not need an account, show ads, use analytics or track you, and deleting the app deletes your data. To work, it asks a few services for information:

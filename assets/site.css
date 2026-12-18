@@ -87,3 +87,15 @@ a { color: var(--num); }
 .card .body a { color: inherit; text-decoration: underline; text-decoration-style: dotted; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .card .body a:hover { text-decoration-style: solid; }
 .sources { opacity: .85; }
+
+/* Widget and creator pages */
+.plug .code { background: var(--line); color: var(--text); padding: 14px; border-radius: 12px; overflow-x: auto; font-size: 13px; white-space: pre-wrap; word-break: break-all; }
+.plug .copy { max-width: 260px; margin-bottom: 8px; }
+.plug code { background: var(--line); padding: 1px 6px; border-radius: 6px; font-size: 14px; }
+.plug .brunchlore-card { margin: 18px 0 8px; }
+.soon-banner { background: var(--card); color: var(--ink); padding: 14px 16px; border-radius: 14px; }
+.soon-banner a { color: var(--ink); }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.plan { border: 1.5px solid var(--line); border-radius: 16px; padding: 4px 16px 10px; }
+.plan h3 { font-family: "Space Grotesk", sans-serif; margin: 12px 0 2px; }
+.plan ul { padding-left: 18px; font-size: 15px; }
