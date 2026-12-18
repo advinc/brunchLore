@@ -1,4 +1,4 @@
-// Bloomlore web plant guide. Uses the same guide.json as the iPhone app. It does not track you or set cookies;
+// Bloomlore web plant guide. Uses the same guide.json as the iPhone and iPad app. It does not track you or set cookies;
 // the only thing stored is the state you pick for buyer leads (in your own browser).
 (function () {
   const app = document.getElementById('app');
@@ -34,7 +34,7 @@
   const howList = (a, plantName) => (a && a.length) ? '<ul class="howlist">' + a.map(x => `<li>${howto(x, plantName)}</li>`).join('') + '</ul>' : '';
 
   function cta(text) {
-    return `<div class="cta">${esc(text)} <b>Bloomlore for iPhone is in publishing now and coming soon to the App Store.</b></div>`;
+    return `<div class="cta">${esc(text)} <b>Bloomlore for iPhone and iPad is in App Review now and coming soon to the App Store.</b></div>`;
   }
 
   // ---------- Home: search and browse ----------
@@ -50,6 +50,13 @@
       <button class="more" id="more" hidden></button>
       <div class="card"><h2>Plant lore</h2><p>Famous botanists, how cross-pollination works, and where foods like the lemon, lime and corn came from.</p><a href="#/lore">Read the lore &rarr;</a></div>
       <div class="card"><h2>Leaves looking off?</h2><p>Answer a quick checklist and get a 0&ndash;100 health score with likely causes and fixes.</p><a href="#/health">Start the health check &rarr;</a></div>
+      <div class="card"><h2>New in the app</h2><ul class="news">
+        <li><b>Made for iPad</b> &ndash; a full-screen garden home with live weather art, plus the iPhone version.</li>
+        <li><b>Plant gallery</b> &ndash; browse all ${G.plants.length} plants with photos and add any of them to your garden in one tap.</li>
+        <li><b>Kids corner</b> &ndash; card matching, name-that-plant and fruit-or-veggie sorting games.</li>
+        <li><b>Mimi vs. the Garden</b> &ndash; a daily mystery-plant riddle with five clues. Share your score.</li>
+        <li><b>Home Screen widgets</b> &ndash; Plant of the day, Lore of the day and the daily riddle, in English, Spanish, French and Portuguese.</li>
+      </ul></div>
       ${cta('Track your own plants, log water, sun and rain, get reminders and automatic weather.')}`;
     const q = document.getElementById('q');
     q.addEventListener('input', () => { filter = q.value; shown = 24; draw(); });
@@ -174,7 +181,7 @@
       <div class="tabs">${LORE.map(([k, l]) => `<a class="tab ${k === cur[0] ? 'on' : ''}" href="#/lore/${k}">${l}</a>`).join('')}</div>
       <h2 style="margin-bottom:2px">${esc(cur[2])}</h2><p class="muted" style="margin-top:0">${esc(cur[3])}</p>
       ${body}<p class="muted"><small>${esc(L.intro)}</small></p>
-      ${cta('Read the lore offline and track your own garden in the iPhone app.')}`;
+      ${cta('Read the lore offline and track your own garden in the iPhone and iPad app.')}`;
     window.scrollTo(0, 0);
   }
   function plantLore(p) {
