@@ -59,7 +59,7 @@
       </ul></div>
       <div class="card widgetcard"><div class="wmock" style="background-image:url('${BASE}photos/photo-${G.plants[Math.floor(Date.now()/864e5) % G.plants.length].id}.jpg')"><small>PLANT OF THE DAY</small><b>${esc(G.plants[Math.floor(Date.now()/864e5) % G.plants.length].common)}</b></div>
         <div><h2>Bloomlore on your Home Screen</h2><p>Three widgets: Plant of the day, Lore of the day and the daily riddle. They follow your phone&rsquo;s language: English, Spanish, French or Portuguese.</p><p class="muted">Touch and hold your Home Screen &rsaquo; Edit &rsaquo; Add Widget &rsaquo; Bloomlore</p></div></div>
-      <div class="card"><h2>From the Brunchlore family</h2><p><b>&#x1F9C8; Butterlore</b> <span class="soonpill">coming soon</span><br>Cook, keep your pantry, eat out and learn food history, all in one private food app. Grow it with Bloomlore, then cook it with Butterlore.</p><p>Bloomlore is one of the Brunchlore apps. Open <a href="/">The Spread</a> on brunchlore.com to see them all. More are coming soon.</p></div>
+      <div class="card"><h2>From the Brunchlore family</h2><p><b>&#x1F9C8; <a href="/butterlore/">Butterlore</a></b> <span class="soonpill">coming soon</span><br>Cook, keep your pantry, eat out and learn food history, all in one private food app. Grow it with Bloomlore, then cook it with Butterlore.</p><p>Bloomlore is one of the Brunchlore apps. Open <a href="/">The Spread</a> on brunchlore.com to see them all. More are coming soon.</p></div>
       ${cta('Track your own plants, log water, sun and rain, get reminders and automatic weather.')}`;
     const q = document.getElementById('q');
     q.addEventListener('input', () => { filter = q.value; shown = 24; draw(); });
