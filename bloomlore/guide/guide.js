@@ -57,6 +57,9 @@
         <li><b>Mimi vs. the Garden</b> &ndash; a daily mystery-plant riddle with five clues. Share your score.</li>
         <li><b>Home Screen widgets</b> &ndash; Plant of the day, Lore of the day and the daily riddle, in English, Spanish, French and Portuguese.</li>
       </ul></div>
+      <div class="card widgetcard"><div class="wmock" style="background-image:url('${BASE}photos/photo-${G.plants[Math.floor(Date.now()/864e5) % G.plants.length].id}.jpg')"><small>PLANT OF THE DAY</small><b>${esc(G.plants[Math.floor(Date.now()/864e5) % G.plants.length].common)}</b></div>
+        <div><h2>Bloomlore on your Home Screen</h2><p>Three widgets: Plant of the day, Lore of the day and the daily riddle. They follow your phone&rsquo;s language: English, Spanish, French or Portuguese.</p><p class="muted">Touch and hold your Home Screen &rsaquo; Edit &rsaquo; Add Widget &rsaquo; Bloomlore</p></div></div>
+      <div class="card"><h2>From the Brunchlore family</h2><p><b>&#x1F9C8; Butterlore</b> <span class="soonpill">coming soon</span><br>Cook, keep your pantry, eat out and learn food history, all in one private food app. Grow it with Bloomlore, then cook it with Butterlore.</p></div>
       ${cta('Track your own plants, log water, sun and rain, get reminders and automatic weather.')}`;
     const q = document.getElementById('q');
     q.addEventListener('input', () => { filter = q.value; shown = 24; draw(); });
