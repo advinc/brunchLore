@@ -38,7 +38,7 @@
   }
 
   // ---------- Home: search and browse ----------
-  let filter = '', cat = '';
+  let filter = '', cat = '', shown = 24;
   function home() {
     document.title = 'Bloomlore plant guide';
     app.innerHTML = `
@@ -47,20 +47,26 @@
       <input class="search" id="q" type="search" placeholder="Search basil, daffodil, Ocimum…" value="${esc(filter)}" autocomplete="off">
       <div class="chips" id="cats">${['', ...Object.keys(CATS)].map(c => `<button class="chip ${c === cat ? 'on' : ''}" data-c="${c}">${c ? CATS[c] : 'All'}</button>`).join('')}</div>
       <div class="grid" id="grid"></div>
+      <button class="more" id="more" hidden></button>
       <div class="card"><h2>Plant lore</h2><p>Famous botanists, how cross-pollination works, and where foods like the lemon, lime and corn came from.</p><a href="#/lore">Read the lore &rarr;</a></div>
       <div class="card"><h2>Leaves looking off?</h2><p>Answer a quick checklist and get a 0&ndash;100 health score with likely causes and fixes.</p><a href="#/health">Start the health check &rarr;</a></div>
       ${cta('Track your own plants, log water, sun and rain, get reminders and automatic weather.')}`;
     const q = document.getElementById('q');
-    q.addEventListener('input', () => { filter = q.value; draw(); });
-    document.getElementById('cats').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.c; home(); });
+    q.addEventListener('input', () => { filter = q.value; shown = 24; draw(); });
+    document.getElementById('cats').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.c; shown = 24; home(); });
     draw();
     function draw() {
       const f = norm(filter);
       const hits = G.plants.filter(p => (!cat || p.category === cat) &&
         (!f || [p.common, p.scientific, ...p.aliases].some(n => norm(n).includes(f))));
-      document.getElementById('grid').innerHTML = hits.length ? hits.map(p =>
+      const page = hits.slice(0, shown), more = hits.length - page.length;
+      document.getElementById('grid').innerHTML = hits.length ? page.map(p =>
         `<a class="plant" href="#/plant/${p.id}"><img src="${BASE}photos/photo-${p.id}.jpg" alt="" loading="lazy"><span class="cat">${esc(p.category)}</span><b>${esc(p.common)}</b><i>${esc(p.scientific)}</i></a>`).join('')
         : `<p class="muted">“${esc(filter)}” isn’t in the free guide yet. New plants are added with every update.</p>`;
+      const btn = document.getElementById('more');
+      btn.hidden = more <= 0;
+      btn.textContent = `Show more plants (${more} more)`;
+      btn.onclick = () => { shown += 24; draw(); };
     }
   }
 
@@ -264,7 +270,26 @@
     else if (parts[0] === 'credits') credits();
     else if (parts[0] === 'lore') lore(parts[1]);
     else home();
+    foldForSmallScreens(parts[0]);
   }
+
+  // On phones, long pages open with every section folded except the first, so nobody scrolls forever.
+  // Tap a heading to open it. Wider screens keep everything open.
+  function foldForSmallScreens(page) {
+    if (!(page === 'plant' || page === 'lore') || !matchMedia('(max-width: 700px)').matches) return;
+    [...app.querySelectorAll('.card')].filter(c => c.querySelector(':scope > h2')).slice(1).forEach(c => {
+      c.classList.add('folded');
+      c.querySelector(':scope > h2').setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  // Back-to-top button: shows once you scroll down a screen.
+  const top = document.createElement('button');
+  top.className = 'totop'; top.type = 'button'; top.setAttribute('aria-label', 'Back to top'); top.innerHTML = '&uarr;';
+  top.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.body.appendChild(top);
+  const showTop = () => top.classList.toggle('on', window.scrollY > window.innerHeight * 0.8);
+  window.addEventListener('scroll', showTop, { passive: true });
   Promise.all([fetch(BASE + 'guide.json').then(r => r.json()), fetch(BASE + 'credits.json').then(r => r.json()).catch(() => []), fetch(BASE + 'lore.json').then(r => r.json()).catch(() => null)]).then(([j, c, lo]) => { G = j; L = lo; c.forEach(x => CRED[x.id] = x); window.addEventListener('hashchange', route); route(); })
     .catch(() => { app.innerHTML = '<p>Couldn’t load the guide. Please refresh.</p>'; });
 })();
