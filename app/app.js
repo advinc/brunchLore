@@ -69,7 +69,8 @@
     }).catch(function () { loadError = "Brunchlore could not reach the kitchen. Check your connection and pull down or reopen the app."; })
       .then(function () { loaded = true; render(); });
   }
-  function visible() { return settings.afterHours ? posts : posts.filter(function (p) { return !p.afterHours; }); }
+  // Cards scheduled for a later day stay hidden until their day comes.
+  function visible() { var now = new Date(); return posts.filter(function (p) { return p.date <= now && (settings.afterHours || !p.afterHours); }); }
   function byId(id) { return posts.filter(function (p) { return p.id === id; })[0] || saved.filter(function (p) { return p.id === id; })[0]; }
 
   // ---------- Small helpers ----------
@@ -127,7 +128,7 @@
   function topicList(name) {
     var t = TOPICS.filter(function (x) { return x.name === name; })[0];
     if (!t) return emptyState("That topic is not on the menu.");
-    var list = (t.cheeky ? posts : visible()).filter(function (p) { return topicMatches(t, p); });
+    var list = (t.cheeky ? posts.filter(function (p) { return p.date <= new Date(); }) : visible()).filter(function (p) { return topicMatches(t, p); });
     return '<p class="muted">' + esc(t.blurb) + '</p><section class="list">' + (list.length ? list.map(function (p) { return rowHTML(p); }).join("") : emptyState("There are not any cards here yet.")) + '</section>';
   }
   function allCards(filter) {
