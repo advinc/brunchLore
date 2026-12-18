@@ -34,7 +34,7 @@
   const howList = (a, plantName) => (a && a.length) ? '<ul class="howlist">' + a.map(x => `<li>${howto(x, plantName)}</li>`).join('') + '</ul>' : '';
 
   function cta(text) {
-    return `<div class="cta">${esc(text)} <a href="${APP_URL}">Get Bloomlore for iPhone &rarr;</a></div>`;
+    return `<div class="cta">${esc(text)} <b>Bloomlore for iPhone is in publishing now and coming soon to the App Store.</b></div>`;
   }
 
   // ---------- Home: search and browse ----------

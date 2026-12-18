@@ -43,7 +43,7 @@
       h('p', {}, 'The pass unlocks unlimited game nights, Climb, Sprint and Target games for your whole family.'),
       h('p', {}, 'Share it with your family through Apple Family Sharing. Cancel any time in Settings.'),
       ios ? h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: () => window.webkit.messageHandlers.bonelore.postMessage({ action: 'pass' }) }, 'See the pass'), h('button', { class: 'btn ghost', type: 'button', onclick: () => window.webkit.messageHandlers.bonelore.postMessage({ action: 'restore' }) }, 'Restore'))
-        : h('p', { class: 'small muted' }, 'The pass is available in the Bonelore iPhone app.'),
+        : h('p', { class: 'small muted' }, 'The pass comes with the Bonelore iPhone app, which is in publishing now and coming soon to the App Store.'),
       h('button', { class: 'btn sm ghost', type: 'button', onclick: home }, '← Back'));
   }
 
