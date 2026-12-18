@@ -1,0 +1,24 @@
+{%- comment -%} One rotating promo. Without JavaScript the first one shows. Picked in the browser; nothing is sent anywhere. {%- endcomment -%}
+<div class="promos" data-promos>
+{%- for p in site.data.promos %}
+  <aside class="promo"{% unless forloop.first %} hidden{% endunless %} data-weight="{{ p.weight | default: 1 }}" data-id="{{ p.id }}">
+    <h2>From the kitchen</h2>
+    <p class="promo-title">{{ p.title }}</p>
+    <p>{{ p.text }}</p>
+    <a class="promo-go" href="{% if p.url contains '://' %}{{ p.url }}{% else %}{{ p.url | relative_url }}{% endif %}">{{ p.button }}</a>
+  </aside>
+{%- endfor %}
+</div>
+<script>
+(function () {
+  var box = document.currentScript.previousElementSibling, all = box.querySelectorAll(".promo"), here = location.pathname, pool = [], i;
+  for (i = 0; i < all.length; i++) {
+    var a = all[i].querySelector("a"), w = +all[i].getAttribute("data-weight") || 1;
+    if (a.getAttribute("href") === here) continue; // never promote the page you are on
+    while (w--) pool.push(all[i]);
+  }
+  if (!pool.length) return;
+  var pick = pool[Math.floor(Math.random() * pool.length)];
+  for (i = 0; i < all.length; i++) all[i].hidden = all[i] !== pick;
+})();
+</script>

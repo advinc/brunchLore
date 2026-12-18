@@ -99,3 +99,10 @@ a { color: var(--num); }
 .plan { border: 1.5px solid var(--line); border-radius: 16px; padding: 4px 16px 10px; }
 .plan h3 { font-family: "Space Grotesk", sans-serif; margin: 12px 0 2px; }
 .plan ul { padding-left: 18px; font-size: 15px; }
+
+/* "From the kitchen" rotating promo */
+.promo { border: 1.5px solid var(--line); border-radius: 18px; padding: 14px 18px 16px; margin: 22px 0 8px; }
+.promo h2 { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; font-family: Inter, sans-serif; }
+.promo .promo-title { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 19px; margin: 0 0 2px; }
+.promo p { margin: 0; }
+.promo-go { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; padding: 0 16px; border-radius: 99px; background: var(--card); color: var(--ink); font-weight: 700; font-size: 14px; text-decoration: none; }

@@ -1,0 +1,38 @@
+# "From the kitchen": one small promo is shown at a time, picked at random in the reader's browser.
+# weight = how often it shows compared with the others. Only list things that are live.
+- id: widget
+  weight: 3
+  title: Put Brunchlore on your site
+  text: Have a blog, newsletter or class page? Add today's card for free with two lines of code.
+  button: Get the free widget
+  url: /widget/
+- id: creators
+  weight: 1
+  title: Run a trivia night or a newsletter?
+  text: Creator plans for reusing our fact-checked cards are opening soon. Join the early list.
+  button: See creator plans
+  url: /license/
+- id: iphone
+  weight: 2
+  title: A card a day on your iPhone
+  text: Brunchlore is free on the App Store, with a Home Screen widget.
+  button: Get the app
+  url: https://apps.apple.com/us/app/brunchlore/id6847823691
+- id: bloomlore
+  weight: 1
+  title: Bloomlore, the plant guide
+  text: Grow it, harvest it, even sell it. Our sister site for plant people.
+  button: Visit Bloomlore
+  url: /bloomlore/
+- id: bonelore
+  weight: 1
+  title: Bonelore, the math helper
+  text: Step-by-step help for the math homework at your kitchen table.
+  button: Visit Bonelore
+  url: /bonelore/
+- id: bowerlore
+  weight: 1
+  title: Bowerlore, the family learning passport
+  text: A family learning passport. Learn something new together.
+  button: Visit Bowerlore
+  url: /bowerlore/

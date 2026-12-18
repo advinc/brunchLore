@@ -32,6 +32,7 @@ layout: default
     <a href="mailto:?subject={{ page.title | url_encode }}&amp;body={{ t }}{{ u }}">Email</a>
   </div>
 </div>
+{% include promo.html %}
 <nav class="pager" aria-label="More inquiries">
   {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
   {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title }} →</a>{% endif %}

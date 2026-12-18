@@ -25,6 +25,8 @@ h1 a { color: inherit; text-decoration: none; }
 .foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; }
 .foot a { color: var(--ink); font-weight: 700; }
 .brand { font-family: "Space Grotesk", sans-serif; text-decoration: none; }
+.right { display: flex; gap: 10px; align-items: center; }
+.foot a.add { font-weight: 500; font-size: 12px; opacity: .8; }
 .compact .dek { display: none; }
 .msg { padding: 18px; }
 </style>
@@ -83,7 +85,10 @@ h1 a { color: inherit; text-decoration: none; }
     }
     var f = el("div", "foot");
     f.appendChild(link(url, "Read the full card →"));
-    f.appendChild(link("https://brunchlore.com/?ref=widget", "Brunchlore", "brand"));
+    var r = el("span", "right");
+    r.appendChild(link("https://brunchlore.com/widget/?ref=widget", "Add to your site", "add"));
+    r.appendChild(link("https://brunchlore.com/?ref=widget", "Brunchlore", "brand"));
+    f.appendChild(r);
     box.appendChild(f);
     tell();
   }).catch(function () {
