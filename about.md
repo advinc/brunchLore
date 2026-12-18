@@ -2,6 +2,7 @@
 layout: default
 title: About
 permalink: /about/
+description: "Who writes Brunchlore, how each daily card is fact-checked against trusted sources, and why every card ends with a conversation starter."
 ---
 <section class="page" markdown="1">
 

@@ -2,6 +2,7 @@
 layout: default
 title: Help
 permalink: /support/
+description: "Help and contact for Brunchlore, the daily history, science and word-lore card, and its free iPhone app."
 ---
 <section class="page" markdown="1">
 

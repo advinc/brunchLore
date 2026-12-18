@@ -2,6 +2,7 @@
 layout: default
 title: Free Brunchlore widget
 permalink: /widget/
+description: "Put a free, self-updating Brunchlore card on your blog, newsletter page, library site or classroom page. You do not need an account."
 ---
 <section class="page plug" markdown="1">
 

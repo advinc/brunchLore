@@ -2,6 +2,7 @@
 layout: default
 title: Brunchlore in Claude and ChatGPT
 permalink: /ai/
+description: "Brunchlore in Claude and ChatGPT, coming soon: ask your AI assistant for a fun fact and get a real, fact-checked Brunchlore card right in the chat."
 ---
 <section class="page plug" markdown="1">
 

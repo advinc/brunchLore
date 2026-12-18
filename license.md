@@ -2,6 +2,7 @@
 layout: default
 title: Brunchlore for creators
 permalink: /license/
+description: "A creator plan for newsletters, trivia nights, classes and shows: reuse fact-checked Brunchlore history cards in your own work, with credit."
 ---
 <section class="page plug" markdown="1">
 

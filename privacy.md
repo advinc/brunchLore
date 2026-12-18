@@ -2,6 +2,7 @@
 layout: default
 title: Privacy policy
 permalink: /privacy/
+description: "Brunchlore privacy policy: the site does not use cookies, analytics or ad trackers, and the apps keep your data on your own device."
 ---
 <section class="page" markdown="1">
 
