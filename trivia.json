@@ -3458,6 +3458,24 @@
    }
   },
   {
+   "id": "h1169df",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "US",
+   "q": "Which Shoshone woman helped guide the Lewis and Clark expedition?",
+   "answers": [
+    "Sacagawea",
+    "Pocahontas",
+    "La Malinche",
+    "Wilma Mankiller"
+   ],
+   "fact": "She made the journey caring for her infant son, Jean Baptiste.",
+   "source": {
+    "name": "National Park Service: Sacagawea (Knife River Indian Villages)",
+    "url": "https://www.nps.gov/knri/learn/historyculture/sacagawea.htm"
+   }
+  },
+  {
    "id": "he03e9b",
    "cat": "History",
    "era": "Early modern",
@@ -3530,6 +3548,186 @@
    }
   },
   {
+   "id": "h051aeb",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Asia",
+   "q": "Which Mughal emperor built the Taj Mahal for his wife?",
+   "answers": [
+    "Shah Jahan",
+    "Akbar",
+    "Babur",
+    "Aurangzeb"
+   ],
+   "fact": "He built it in memory of his wife Mumtaz Mahal, between about 1632 and 1648.",
+   "source": {
+    "name": "UNESCO World Heritage: Taj Mahal",
+    "url": "https://whc.unesco.org/en/list/252/"
+   }
+  },
+  {
+   "id": "hfb5480",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Asia",
+   "q": "Which Japanese period, run by the descendants of Tokugawa Ieyasu, lasted until 1868?",
+   "answers": [
+    "The Edo period",
+    "The Meiji era",
+    "The Heian period",
+    "The Showa era"
+   ],
+   "fact": "For over 250 years, his family governed a tightly controlled feudal society.",
+   "source": {
+    "name": "The Met: Art of the Edo Period (1615 to 1868)",
+    "url": "https://www.metmuseum.org/essays/art-of-the-edo-period-1615-1868"
+   }
+  },
+  {
+   "id": "hc87828",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Asia",
+   "q": "Which Beijing palace complex was the center of imperial China from 1420 to 1912?",
+   "answers": [
+    "The Forbidden City",
+    "The Summer Palace",
+    "Tiananmen Gate",
+    "The Temple of Heaven"
+   ],
+   "fact": "It was home to 24 rulers: 14 Ming and 10 Qing.",
+   "source": {
+    "name": "National Geographic: Emperors ruled from China's Forbidden City for nearly 5 centuries",
+    "url": "https://www.nationalgeographic.com/history/history-magazine/article/emperors-ruled-from-chinas-forbidden-city-for-nearly-5-centuries"
+   }
+  },
+  {
+   "id": "hfd2863",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Asia",
+   "q": "Which navigator mapped Australia's east coast and claimed it for Britain in 1770?",
+   "answers": [
+    "James Cook",
+    "Abel Tasman",
+    "William Bligh",
+    "Matthew Flinders"
+   ],
+   "fact": "He named it New South Wales, on Possession Island in the Torres Strait.",
+   "source": {
+    "name": "National Museum of Australia: Cook claims Australia",
+    "url": "https://nma.gov.au/defining-moments/resources/cook-claims-australia"
+   }
+  },
+  {
+   "id": "h400316",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Middle East",
+   "q": "Which Ottoman sultan was popularly known as \"the Magnificent\" or \"the Lawmaker\"?",
+   "answers": [
+    "Suleiman I",
+    "Mehmed II",
+    "Osman I",
+    "Selim II"
+   ],
+   "fact": "His armies advanced as far west as Vienna.",
+   "source": {
+    "name": "The Met: The age of Süleyman the Magnificent",
+    "url": "https://www.metmuseum.org/essays/the-age-of-suleyman-the-magnificent-r-1520-1566"
+   }
+  },
+  {
+   "id": "hf3c123",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Africa",
+   "q": "Which queen of Ndongo and Matamba challenged Portuguese control until her death in 1663?",
+   "answers": [
+    "Queen Nzinga",
+    "Queen Amina",
+    "Queen Nefertari",
+    "Queen Ranavalona"
+   ],
+   "fact": "She allied with Portugal, then with the Dutch, and ended up dealing with the Portuguese as an equal.",
+   "source": {
+    "name": "The Met: Ana Nzinga, Queen of Ndongo",
+    "url": "https://www.metmuseum.org/essays/ana-nzinga-queen-of-ndongo"
+   }
+  },
+  {
+   "id": "h808a82",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Africa",
+   "q": "Which West African kingdom was famous for its brass plaques and sculptures?",
+   "answers": [
+    "Benin",
+    "Ghana",
+    "Songhai",
+    "Ashanti"
+   ],
+   "fact": "British troops took more than 900 brass plaques from the royal palace in 1897.",
+   "source": {
+    "name": "British Museum: The Benin Bronzes",
+    "url": "https://www.britishmuseum.org/about-us/british-museum-story/contested-objects-collection/benin-bronzes"
+   }
+  },
+  {
+   "id": "h22dcdc",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Europe",
+   "q": "Which mathematician built a calculator, starting in 1642, to help his father collect taxes?",
+   "answers": [
+    "Blaise Pascal",
+    "Charles Babbage",
+    "Ada Lovelace",
+    "Gottfried Leibniz"
+   ],
+   "fact": "He started it at 18 and worked on it for three years.",
+   "source": {
+    "name": "MacTutor (St Andrews): Blaise Pascal",
+    "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Pascal/"
+   }
+  },
+  {
+   "id": "h53219d",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Europe",
+   "q": "Which Scottish economist wrote The Wealth of Nations in 1776?",
+   "answers": [
+    "Adam Smith",
+    "John Maynard Keynes",
+    "Karl Marx",
+    "David Hume"
+   ],
+   "fact": "He is often linked with the \"invisible hand,\" an idea people often oversimplify.",
+   "source": {
+    "name": "University of Glasgow: The Wealth of Nations",
+    "url": "https://www.gla.ac.uk/explore/adamsmith300/explorelearn/ideas/keyworks/wealthofnations/"
+   }
+  },
+  {
+   "id": "hd3fba6",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Europe",
+   "q": "Which composer kept writing music after going almost completely deaf?",
+   "answers": [
+    "Ludwig van Beethoven",
+    "Mozart",
+    "Bach",
+    "Vivaldi"
+   ],
+   "fact": "When he finished his Ninth Symphony in 1824, he had been nearly deaf for over 20 years.",
+   "source": {
+    "name": "Kennedy Center: Ludwig van Beethoven",
+    "url": "https://www.kennedy-center.org/education/resources-for-educators/classroom-resources/media-and-interactives/artists/beethoven-ludwig-van/"
+   }
+  },
+  {
    "id": "h1537a4",
    "cat": "History",
    "era": "Modern",
@@ -3545,6 +3743,168 @@
    "source": {
     "name": "National Archives: Emancipation Proclamation",
     "url": "https://www.archives.gov/exhibits/featured-documents/emancipation-proclamation"
+   }
+  },
+  {
+   "id": "he9ea56",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "About how long is Lincoln's Gettysburg Address?",
+   "answers": [
+    "About 270 words",
+    "About 2,700 words",
+    "About 27 words",
+    "About 10,000 words"
+   ],
+   "fact": "It was 272 words and took two minutes. Edward Everett, who spoke before him, went on for two hours.",
+   "source": {
+    "name": "Ben's Guide (US Government Publishing Office): Gettysburg Address facts and figures",
+    "url": "https://bensguide.gpo.gov/gettysburg-address-facts-and-figures"
+   }
+  },
+  {
+   "id": "h3c2fa4",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Which woman escaped slavery and led others north on the Underground Railroad?",
+   "answers": [
+    "Harriet Tubman",
+    "Sojourner Truth",
+    "Rosa Parks",
+    "Phillis Wheatley"
+   ],
+   "fact": "She made about 13 trips back to Maryland, and later served the Army as a spy, scout, nurse and cook.",
+   "source": {
+    "name": "National Park Service: Harriet Tubman",
+    "url": "https://www.nps.gov/people/harriet-tubman.htm"
+   }
+  },
+  {
+   "id": "h2dba87",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Which discovery in 1848 set off the California Gold Rush?",
+   "answers": [
+    "Gold at Sutter's Mill",
+    "Gold in the Yukon",
+    "Silver in Nevada",
+    "Oil in Texas"
+   ],
+   "fact": "James Marshall spotted it on January 24, 1848, at a sawmill he was building for John Sutter.",
+   "source": {
+    "name": "Library of Congress: Discovery of gold",
+    "url": "https://www.loc.gov/collections/california-first-person-narratives/articles-and-essays/early-california-history/discovery-of-gold/"
+   }
+  },
+  {
+   "id": "h17ea53",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "In 1867 the US bought Alaska from which country?",
+   "answers": [
+    "Russia",
+    "Canada",
+    "Britain",
+    "Japan"
+   ],
+   "fact": "The price was $7.2 million. Skeptics called it \"Seward's Folly.\"",
+   "source": {
+    "name": "US State Department Office of the Historian: Purchase of Alaska, 1867",
+    "url": "https://history.state.gov/milestones/1866-1898/alaska-purchase"
+   }
+  },
+  {
+   "id": "h520086",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "At which Utah spot was the first transcontinental railroad completed on May 10, 1869?",
+   "answers": [
+    "Promontory Summit",
+    "Salt Lake City",
+    "Ogden Pass",
+    "Golden Gate"
+   ],
+   "fact": "Historians call its Last Spike Site one of the most important places in the West.",
+   "source": {
+    "name": "National Park Service: The Last Spike, history at a glance",
+    "url": "https://nps.gov/gosp/learn/historyculture/the-last-spike-history-at-a-glance.htm"
+   }
+  },
+  {
+   "id": "hd7cf50",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Which country gave the US the Statue of Liberty?",
+   "answers": [
+    "France",
+    "Britain",
+    "Italy",
+    "Spain"
+   ],
+   "fact": "It was dedicated on October 28, 1886, for the US centennial.",
+   "source": {
+    "name": "National Park Service: Statue of Liberty facts",
+    "url": "https://home.nps.gov/stli/learn/statue-of-liberty-facts.htm"
+   }
+  },
+  {
+   "id": "he0e959",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Which New York island was the main entry point for immigrants from 1892 to 1954?",
+   "answers": [
+    "Ellis Island",
+    "Staten Island",
+    "Long Island",
+    "Roosevelt Island"
+   ],
+   "fact": "Over 12 million immigrants passed through it.",
+   "source": {
+    "name": "National Park Service: Ellis Island fact sheet",
+    "url": "https://www.nps.gov/npnh/learn/news/fact-sheet-elis.htm"
+   }
+  },
+  {
+   "id": "h553fa7",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Where did the Wright brothers make the first powered airplane flight in 1903?",
+   "answers": [
+    "Kitty Hawk, North Carolina",
+    "Dayton, Ohio",
+    "Cape Canaveral, Florida",
+    "Detroit, Michigan"
+   ],
+   "fact": "On December 17, 1903, the first flight lasted 12 seconds.",
+   "source": {
+    "name": "National Park Service: The First Flight",
+    "url": "https://www.nps.gov/articles/firstflight.htm"
+   }
+  },
+  {
+   "id": "h42e5a1",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Which Ford car rolled off the first moving assembly line?",
+   "answers": [
+    "The Model T",
+    "The Mustang",
+    "The Model A",
+    "The Thunderbird"
+   ],
+   "fact": "Starting in 1913 at Highland Park, a Model T could be built in about 90 minutes.",
+   "source": {
+    "name": "Ford Motor Company: The moving assembly line",
+    "url": "https://corporate.ford.com/articles/history/moving-assembly-line/"
    }
   },
   {
@@ -3566,6 +3926,78 @@
    }
   },
   {
+   "id": "h94c99e",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Black Tuesday, October 29, 1929, is remembered for what?",
+   "answers": [
+    "The stock market crash",
+    "The Dust Bowl",
+    "Prohibition",
+    "World War I"
+   ],
+   "fact": "Fed historians say the crash alone did not cause the Great Depression. Later banking troubles deepened it.",
+   "source": {
+    "name": "Federal Reserve History: Stock market crash of 1929",
+    "url": "https://www.federalreservehistory.org/essays/stock_market_crash_of_1929"
+   }
+  },
+  {
+   "id": "h241018",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "On what date did Japan attack Pearl Harbor?",
+   "answers": [
+    "December 7, 1941",
+    "June 6, 1944",
+    "November 11, 1918",
+    "July 4, 1942"
+   ],
+   "fact": "President Roosevelt called it \"a date which will live in infamy.\"",
+   "source": {
+    "name": "National Archives: FDR's joint address to Congress",
+    "url": "https://www.archives.gov/milestone-documents/joint-address-to-congress-declaration-of-war-against-japan"
+   }
+  },
+  {
+   "id": "h611c8f",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Who refused to give up her bus seat in Montgomery, Alabama, in 1955?",
+   "answers": [
+    "Rosa Parks",
+    "Harriet Tubman",
+    "Coretta Scott King",
+    "Ruby Bridges"
+   ],
+   "fact": "She was arrested on December 1, 1955, and the bus boycott began four days later.",
+   "source": {
+    "name": "National Archives Prologue blog: The Montgomery Bus Boycott",
+    "url": "https://prologue.blogs.archives.gov/2015/11/30/the-montgomery-bus-boycott/"
+   }
+  },
+  {
+   "id": "h999bab",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Where did Martin Luther King Jr. give his \"I Have a Dream\" speech in 1963?",
+   "answers": [
+    "The Lincoln Memorial",
+    "The White House",
+    "Selma, Alabama",
+    "Atlanta's Ebenezer Church"
+   ],
+   "fact": "An estimated 250,000 people came to the March on Washington.",
+   "source": {
+    "name": "National Park Service: March on Washington for Jobs and Freedom",
+    "url": "https://www.nps.gov/articles/march-on-washington.htm"
+   }
+  },
+  {
    "id": "h4a5042",
    "cat": "History",
    "era": "Modern",
@@ -3581,6 +4013,510 @@
    "source": {
     "name": "NASA: Apollo 11",
     "url": "https://www.nasa.gov/mission/apollo-11/"
+   }
+  },
+  {
+   "id": "hfe12a7",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Which 1969 music festival drew over 400,000 people to a dairy farm near Bethel, New York?",
+   "answers": [
+    "Woodstock",
+    "Monterey Pop",
+    "Lollapalooza",
+    "Coachella"
+   ],
+   "fact": "It happened on Max Yasgur's dairy farm. Estimates run past 450,000.",
+   "source": {
+    "name": "National Park Service: Woodstock Music Festival Site",
+    "url": "https://www.nps.gov/places/woodstock-music-festival-site.htm"
+   }
+  },
+  {
+   "id": "h1e3dc2",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Which Native American athlete won Olympic gold in both the pentathlon and decathlon in 1912?",
+   "answers": [
+    "Jim Thorpe",
+    "Jesse Owens",
+    "Billy Mills",
+    "Carl Lewis"
+   ],
+   "fact": "He was stripped of the medals in 1913 over minor-league baseball pay. The IOC restored him as sole winner in 2022.",
+   "source": {
+    "name": "Smithsonian Magazine: Jim Thorpe's 1912 Olympic gold medals reinstated",
+    "url": "https://www.smithsonianmag.com/smart-news/jim-thorpe-olympic-gold-medals-reinstated-180980444/"
+   }
+  },
+  {
+   "id": "hac0d8e",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Which athlete won four gold medals at the 1936 Berlin Olympics?",
+   "answers": [
+    "Jesse Owens",
+    "Jim Thorpe",
+    "Carl Lewis",
+    "Joe Louis"
+   ],
+   "fact": "He was the first person to win four track golds at a single Olympics.",
+   "source": {
+    "name": "Ohio State University Libraries: Jesse Owens, 1936 Olympics",
+    "url": "https://library.osu.edu/site/jesseowens/1936-olympics/"
+   }
+  },
+  {
+   "id": "h712258",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Who broke Major League Baseball's color line in 1947?",
+   "answers": [
+    "Jackie Robinson",
+    "Willie Mays",
+    "Satchel Paige",
+    "Hank Aaron"
+   ],
+   "fact": "He started playing for the Dodgers in 1947, at age 28.",
+   "source": {
+    "name": "Library of Congress: Baseball, the color line and Jackie Robinson",
+    "url": "https://www.loc.gov/collections/jackie-robinson-baseball/articles-and-essays/baseball-the-color-line-and-jackie-robinson/"
+   }
+  },
+  {
+   "id": "h47a8b2",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "Whose assassination in 1914 triggered World War I?",
+   "answers": [
+    "Archduke Franz Ferdinand",
+    "Kaiser Wilhelm II",
+    "Tsar Nicholas II",
+    "King George V"
+   ],
+   "fact": "Gavrilo Princip shot him in Sarajevo on June 28, 1914, setting off the July Crisis.",
+   "source": {
+    "name": "The Open University: The assassination of Franz Ferdinand",
+    "url": "https://www.open.edu/openlearn/history-the-arts/history/world-history/the-assassination-franz-ferdinand"
+   }
+  },
+  {
+   "id": "h2e21b5",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "What happened at the eleventh hour of the eleventh day of the eleventh month in 1918?",
+   "answers": [
+    "World War I fighting stopped",
+    "The Titanic sank",
+    "Russia's revolution began",
+    "The League of Nations met"
+   ],
+   "fact": "In the US it was Armistice Day until 1954, when it became Veterans Day.",
+   "source": {
+    "name": "US Department of Veterans Affairs: History of Veterans Day",
+    "url": "https://department.va.gov/veterans-day/history-of-veterans-day/"
+   }
+  },
+  {
+   "id": "h7c3332",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "The Titanic sank in 1912 on its first voyage to which city?",
+   "answers": [
+    "New York",
+    "Boston",
+    "Halifax",
+    "Southampton"
+   ],
+   "fact": "It left Southampton and struck an iceberg on the night of April 14.",
+   "source": {
+    "name": "Royal Museums Greenwich: RMS Titanic facts",
+    "url": "https://www.rmg.co.uk/stories/maritime-history/rms-titanic-facts"
+   }
+  },
+  {
+   "id": "h201a59",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "On what date did the D-Day landings in Normandy happen?",
+   "answers": [
+    "June 6, 1944",
+    "December 7, 1941",
+    "May 8, 1945",
+    "September 1, 1939"
+   ],
+   "fact": "It was the largest amphibious invasion in history: over 5,000 ships and landing craft, and 150,000 troops.",
+   "source": {
+    "name": "Imperial War Museums: 10 things you need to know about D-Day",
+    "url": "https://www.iwm.org.uk/history/second-world-war/d-day/10-things-you-need-to-know-about-d-day"
+   }
+  },
+  {
+   "id": "hdf9bf4",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "Which British prime minister promised \"blood, toil, tears and sweat\" in 1940?",
+   "answers": [
+    "Winston Churchill",
+    "Neville Chamberlain",
+    "Clement Attlee",
+    "Margaret Thatcher"
+   ],
+   "fact": "He said it on May 13, 1940, in his first speech to the Commons as prime minister.",
+   "source": {
+    "name": "International Churchill Society: Blood, toil, tears and sweat",
+    "url": "https://winstonchurchill.org/resources/speeches/1940-the-finest-hour/blood-toil-tears-sweat/"
+   }
+  },
+  {
+   "id": "h68be42",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "In what year did the Berlin Wall fall?",
+   "answers": [
+    "1989",
+    "1961",
+    "1975",
+    "1991"
+   ],
+   "fact": "On November 9, an East German official said new travel rules applied \"immediately,\" and crowds streamed to the border.",
+   "source": {
+    "name": "German Federal Government: The day the Berlin Wall fell",
+    "url": "https://www.bundesregierung.de/breg-en/service/the-day-berlin-wall-fell-in-november-1989-404490"
+   }
+  },
+  {
+   "id": "hed312a",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "Which scientist was the first person ever to win two Nobel Prizes?",
+   "answers": [
+    "Marie Curie",
+    "Albert Einstein",
+    "Niels Bohr",
+    "Linus Pauling"
+   ],
+   "fact": "Physics in 1903, chemistry in 1911.",
+   "source": {
+    "name": "Nobel Prize: Marie Curie facts",
+    "url": "https://nobelprize.org/prizes/physics/1903/marie-curie/facts"
+   }
+  },
+  {
+   "id": "h34eb37",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "Which naturalist's 1859 book On the Origin of Species explained natural selection?",
+   "answers": [
+    "Charles Darwin",
+    "Alfred Wallace",
+    "Gregor Mendel",
+    "Louis Agassiz"
+   ],
+   "fact": "His voyage on HMS Beagle lasted five years, from 1831 to 1836.",
+   "source": {
+    "name": "Royal Museums Greenwich: Charles Darwin",
+    "url": "https://www.rmg.co.uk/stories/topics/charles-darwin-one-britains-most-celebrated-naturalists"
+   }
+  },
+  {
+   "id": "h045550",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "Which nurse became famous as \"the Lady with the Lamp\" in the Crimean War?",
+   "answers": [
+    "Florence Nightingale",
+    "Clara Barton",
+    "Mary Seacole",
+    "Edith Cavell"
+   ],
+   "fact": "She was also a pioneering statistician and, in 1859, the first woman in the Royal Statistical Society.",
+   "source": {
+    "name": "National Army Museum: Florence Nightingale, the Lady with the Lamp",
+    "url": "https://www.nam.ac.uk/explore/florence-nightingale-lady-lamp"
+   }
+  },
+  {
+   "id": "h573671",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "Which queen reigned over Britain for almost 64 years in the 1800s?",
+   "answers": [
+    "Queen Victoria",
+    "Queen Anne",
+    "Queen Mary",
+    "Queen Elizabeth I"
+   ],
+   "fact": "She reigned 63 years, 7 months and 2 days, from 1837 to 1901.",
+   "source": {
+    "name": "Royal Museums Greenwich: The life of Queen Victoria and her family",
+    "url": "https://rmg.co.uk/stories/topics/life-queen-victoria-her-family"
+   }
+  },
+  {
+   "id": "h14c938",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "In 1922, Irish author James Joyce published which novel, set on a single day in Dublin?",
+   "answers": [
+    "Ulysses",
+    "Dracula",
+    "Dubliners Night",
+    "The Hobbit"
+   ],
+   "fact": "It follows one day, June 16, 1904, now celebrated worldwide as Bloomsday.",
+   "source": {
+    "name": "Ireland.ie: What is Bloomsday?",
+    "url": "https://api.ireland.ie/en/irish-literature/bloomsday/what-is-bloomsday/"
+   }
+  },
+  {
+   "id": "ha087b4",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Asia",
+   "q": "Which leader led India's nonviolent independence movement?",
+   "answers": [
+    "Mahatma Gandhi",
+    "Jawaharlal Nehru",
+    "Indira Gandhi",
+    "B.R. Ambedkar"
+   ],
+   "fact": "His 1930 Salt March covered 240 miles.",
+   "source": {
+    "name": "National Geographic: How Gandhi started a nonviolent revolution",
+    "url": "https://www.nationalgeographic.com/history/article/gandhi-activism-nonviolence-protests"
+   }
+  },
+  {
+   "id": "hb90690",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Asia",
+   "q": "In what year did India gain independence from Britain?",
+   "answers": [
+    "1947",
+    "1857",
+    "1919",
+    "1960"
+   ],
+   "fact": "Independence came at midnight on August 15, 1947, after 200 years of British rule.",
+   "source": {
+    "name": "US Census Bureau: India Independence Day",
+    "url": "https://census.gov/newsroom/stories/india-independence-day.html"
+   }
+  },
+  {
+   "id": "hf8a2e8",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Asia",
+   "q": "Which period of rapid modernization began in Japan in 1868?",
+   "answers": [
+    "The Meiji Restoration",
+    "The Edo period",
+    "The Taisho era",
+    "The Showa era"
+   ],
+   "fact": "A palace coup on January 3, 1868, ousted the Tokugawa military government.",
+   "source": {
+    "name": "Origins (Ohio State): Japan's Meiji Restoration",
+    "url": "https://origins.osu.edu/index.php/read/japans-meiji-restoration"
+   }
+  },
+  {
+   "id": "hd3fad8",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Asia",
+   "q": "Who was the last emperor of China?",
+   "answers": [
+    "Puyi",
+    "Cixi",
+    "Sun Yat-sen",
+    "Guangxu"
+   ],
+   "fact": "He was named emperor at two years and ten months old, the last of the Qing dynasty.",
+   "source": {
+    "name": "History (UK): The last emperor",
+    "url": "https://www.history.co.uk/article/the-last-emperor"
+   }
+  },
+  {
+   "id": "hb11d39",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Asia",
+   "q": "The 1883 eruption of which Indonesian volcano was heard more than 2,800 miles away?",
+   "answers": [
+    "Krakatoa",
+    "Mount Fuji",
+    "Pinatubo",
+    "Tambora"
+   ],
+   "fact": "People in Australia and Mauritius thought they heard distant gunfire. Its ash drifted around the globe.",
+   "source": {
+    "name": "NOAA NCEI: The historic Krakatau eruption of 1883",
+    "url": "https://www.ncei.noaa.gov/news/day-historic-krakatau-eruption-1883"
+   }
+  },
+  {
+   "id": "h4e01ca",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Africa",
+   "q": "Which canal, opened in 1869, links the Mediterranean and the Red Sea?",
+   "answers": [
+    "The Suez Canal",
+    "The Panama Canal",
+    "The Kiel Canal",
+    "The Corinth Canal"
+   ],
+   "fact": "It cut more than 4,000 miles off the trip between Europe and Asia.",
+   "source": {
+    "name": "Smithsonian Magazine: How the Suez Canal transformed shipping",
+    "url": "https://www.smithsonianmag.com/smart-news/how-the-groundbreaking-suez-canal-forever-transformed-the-worlds-shipping-routes-180985273/"
+   }
+  },
+  {
+   "id": "he67440",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Africa",
+   "q": "Which West African country declared independence from Britain on March 6, 1957?",
+   "answers": [
+    "Ghana",
+    "Kenya",
+    "Nigeria",
+    "South Africa"
+   ],
+   "fact": "It was formerly the British colony of the Gold Coast.",
+   "source": {
+    "name": "US State Department Office of the Historian: Ghana",
+    "url": "https://history.state.gov/countries/ghana"
+   }
+  },
+  {
+   "id": "hbe5bb3",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Africa",
+   "q": "Which Ethiopian army defeated an Italian invasion at the Battle of Adwa in 1896?",
+   "answers": [
+    "Emperor Menelik II's",
+    "Haile Selassie's",
+    "Shaka Zulu's",
+    "Mansa Musa's"
+   ],
+   "fact": "Menelik II defeated a European power on the battlefield to defend Ethiopia's independence.",
+   "source": {
+    "name": "Library of Congress blog: Emperor Menelik II and the Battle of Adwa",
+    "url": "https://blogs.loc.gov/international-collections/2020/03/emperor-menelik-ii-of-ethiopia-and-the-battle-of-adwa-a-pictorial-history/"
+   }
+  },
+  {
+   "id": "h7c24ad",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Americas",
+   "q": "Which canal opened in 1914 to connect the Atlantic and Pacific?",
+   "answers": [
+    "The Panama Canal",
+    "The Suez Canal",
+    "The Erie Canal",
+    "The Nicaragua Canal"
+   ],
+   "fact": "The first official ship, the Ancon, rose through locks to Gatun Lake in August 1914.",
+   "source": {
+    "name": "Smithsonian Torch: Connecting the oceans, the Panama Canal at 100",
+    "url": "https://torch.si.edu/2014/08/connecting-the-oceans-the-100th-anniversary-of-the-panama-canal"
+   }
+  },
+  {
+   "id": "hd52718",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Americas",
+   "q": "Which revolution included the leaders Pancho Villa and Emiliano Zapata?",
+   "answers": [
+    "The Mexican Revolution",
+    "The Cuban Revolution",
+    "The Haitian Revolution",
+    "The Texas Revolution"
+   ],
+   "fact": "Villa funded his fight from wealthy hacienda owners, not poor villagers.",
+   "source": {
+    "name": "Library of Congress: The Mexican Revolution and the United States",
+    "url": "https://www.loc.gov/exhibits/mexican-revolution-and-the-united-states/war-against-huerta.html"
+   }
+  },
+  {
+   "id": "h8e0065",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Oceania",
+   "q": "In 1893, which became the first self-governing country to give women the vote?",
+   "answers": [
+    "New Zealand",
+    "United States",
+    "Britain",
+    "Australia"
+   ],
+   "fact": "The campaign was led by Kate Sheppard.",
+   "source": {
+    "name": "NZHistory: Women's suffrage",
+    "url": "https://nzhistory.govt.nz/politics/womens-suffrage"
+   }
+  },
+  {
+   "id": "hd63161",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Oceania",
+   "q": "Which iconic building opened in Australia in 1973?",
+   "answers": [
+    "The Sydney Opera House",
+    "The Sydney Harbour Bridge",
+    "Uluru Visitor Centre",
+    "Parliament House"
+   ],
+   "fact": "Its Danish architect, Jørn Utzon, was not invited to the opening and never returned to Australia.",
+   "source": {
+    "name": "Smithsonian Magazine: The Sydney Opera House architect wasn't invited to its opening",
+    "url": "https://www.smithsonianmag.com/smart-news/architect-sydney-opera-house-wasnt-invited-opening-180956175/"
+   }
+  },
+  {
+   "id": "h1c7bd1",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "Who was the first human in space, in 1961?",
+   "answers": [
+    "Yuri Gagarin",
+    "Neil Armstrong",
+    "Alan Shepard",
+    "Valentina Tereshkova"
+   ],
+   "fact": "His Vostok 1 flight around Earth lasted 108 minutes.",
+   "source": {
+    "name": "NASA: April 1961, first human entered space",
+    "url": "https://www.nasa.gov/image-article/april-1961-first-human-entered-space/"
    }
   },
   {
@@ -3602,6 +4538,92 @@
    }
   },
   {
+   "id": "h4864cc",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "Who invented the World Wide Web in 1989?",
+   "answers": [
+    "Tim Berners-Lee",
+    "Bill Gates",
+    "Steve Jobs",
+    "Vint Cerf"
+   ],
+   "fact": "He wrote the first proposal for it in March 1989, while working at CERN in Geneva.",
+   "source": {
+    "name": "CERN: A short history of the Web",
+    "url": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/"
+   }
+  },
+  {
+   "id": "he561e2",
+   "cat": "Headlines",
+   "region": "Europe",
+   "q": "In 1994, which tunnel opened to link Britain and France under the sea?",
+   "answers": [
+    "The Channel Tunnel",
+    "The Gotthard Tunnel",
+    "The Seikan Tunnel",
+    "The Øresund Tunnel"
+   ],
+   "fact": "At 31.5 miles it is the world's longest undersea tunnel, with 23.5 miles under the Channel.",
+   "source": {
+    "name": "Institution of Civil Engineers: The Channel Tunnel",
+    "url": "https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/the-channel-tunnel"
+   }
+  },
+  {
+   "id": "hfa6d29",
+   "cat": "Headlines",
+   "region": "Africa",
+   "q": "In 1994, who became South Africa's first Black president?",
+   "answers": [
+    "Nelson Mandela",
+    "Desmond Tutu",
+    "Thabo Mbeki",
+    "Jacob Zuma"
+   ],
+   "fact": "He had spent 27 years in prison.",
+   "source": {
+    "name": "Voice of America: Mandela becomes South Africa's first Black president",
+    "url": "https://www.voanews.com/amp/nelson-mandela-defies-centuries-white-minority-rule-becoming-president-of-south-africa/3846170.html"
+   }
+  },
+  {
+   "id": "hacb530",
+   "cat": "Headlines",
+   "region": "Europe",
+   "q": "Which country reunified at midnight on October 3, 1990?",
+   "answers": [
+    "Germany",
+    "Korea",
+    "Vietnam",
+    "Yemen"
+   ],
+   "fact": "East Germany joined the Federal Republic, and Berlin was reunited.",
+   "source": {
+    "name": "German History in Documents and Images (GHI): The Day of German Unity",
+    "url": "https://germanhistorydocs.org/a-new-germany-1990-2023/celebrating-the-day-of-german-unity-october-3-1990"
+   }
+  },
+  {
+   "id": "h44b0a6",
+   "cat": "Headlines",
+   "region": "Europe",
+   "q": "In which year did the Soviet Union officially dissolve?",
+   "answers": [
+    "1991",
+    "1989",
+    "1985",
+    "1999"
+   ],
+   "fact": "On December 25, 1991, Gorbachev accepted its dissolution and resigned as president.",
+   "source": {
+    "name": "Seventeen Moments in Soviet History (Michigan State University): End of the Soviet Union",
+    "url": "https://soviethistory.msu.edu/1991/end-of-the-soviet-union/"
+   }
+  },
+  {
    "id": "h813943",
    "cat": "Headlines",
    "region": "Space",
@@ -3616,6 +4638,40 @@
    "source": {
     "name": "NASA: Hubble",
     "url": "https://science.nasa.gov/mission/hubble/"
+   }
+  },
+  {
+   "id": "hc0512c",
+   "cat": "Headlines",
+   "region": "Europe",
+   "q": "What was the name of the sheep cloned in Scotland and announced in 1997?",
+   "answers": [
+    "Dolly",
+    "Polly",
+    "Molly",
+    "Daisy"
+   ],
+   "fact": "She was made from a mammary gland cell of a six-year-old ewe and born at the Roslin Institute on July 5, 1996.",
+   "source": {
+    "name": "University of Edinburgh: Cloning of Dolly the Sheep, 1996",
+    "url": "https://ourhistory.is.ed.ac.uk/index.php/Cloning_of_Dolly_the_Sheep,_1996"
+   }
+  },
+  {
+   "id": "h880b0a",
+   "cat": "Headlines",
+   "region": "Asia",
+   "q": "In 1997, Britain handed which city back to China?",
+   "answers": [
+    "Hong Kong",
+    "Macau",
+    "Singapore",
+    "Shanghai"
+   ],
+   "fact": "The handover ceremony was held at midnight as June 30 turned into July 1, 1997.",
+   "source": {
+    "name": "Ministry of Foreign Affairs of China: The return of Hong Kong",
+    "url": "https://www.mfa.gov.cn/mfa_eng/zy/wjls/3604_665547/202405/t20240531_11367565.html"
    }
   },
   {
@@ -3667,6 +4723,91 @@
    "source": {
     "name": "NASA: Pluto",
     "url": "https://science.nasa.gov/dwarf-planets/pluto/"
+   }
+  },
+  {
+   "id": "h8ff957",
+   "cat": "Headlines",
+   "region": "US",
+   "q": "Which phone did Apple introduce in January 2007?",
+   "answers": [
+    "The iPhone",
+    "The iPod",
+    "The iPad",
+    "The Apple Watch"
+   ],
+   "fact": "Apple said it combined three products: a phone, a widescreen iPod and an Internet device.",
+   "source": {
+    "name": "Apple Newsroom: Apple Reinvents the Phone with iPhone (January 9, 2007)",
+    "url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html"
+   }
+  },
+  {
+   "id": "hcc44c1",
+   "cat": "Headlines",
+   "region": "Asia",
+   "q": "Which city hosted the 2008 Summer Olympics?",
+   "answers": [
+    "Beijing",
+    "Tokyo",
+    "Seoul",
+    "Shanghai"
+   ],
+   "fact": "Opening day, the eighth day of the eighth month of 2008, was considered a lucky date.",
+   "source": {
+    "name": "KPBS: Summer Olympics open with a bang in Beijing",
+    "url": "https://www.kpbs.org/news/international/2008/08/08/summer-olympics-open-with-a-bang-in-beijing"
+   }
+  },
+  {
+   "id": "h6ae3f3",
+   "cat": "Headlines",
+   "region": "Asia",
+   "q": "Which swimmer won a record eight gold medals at a single Olympics in 2008?",
+   "answers": [
+    "Michael Phelps",
+    "Mark Spitz",
+    "Ryan Lochte",
+    "Ian Thorpe"
+   ],
+   "fact": "He beat Mark Spitz's record of seven golds at one Games.",
+   "source": {
+    "name": "Olympics.com: Phelps rewrites Olympic record books",
+    "url": "https://olympics.com/en/news/phelps-rewrites-olympic-record-books"
+   }
+  },
+  {
+   "id": "hf15928",
+   "cat": "Headlines",
+   "region": "Middle East",
+   "q": "Which building in Dubai became the world's tallest in 2010?",
+   "answers": [
+    "The Burj Khalifa",
+    "Taipei 101",
+    "Shanghai Tower",
+    "Petronas Towers"
+   ],
+   "fact": "It stands 828 meters, or 2,717 feet, and opened in January 2010.",
+   "source": {
+    "name": "Institution of Civil Engineers: Burj Khalifa",
+    "url": "https://www.ice.org.uk/what-is-civil-engineering/what-do-civil-engineers-do/burj-khalifa"
+   }
+  },
+  {
+   "id": "hb8382b",
+   "cat": "Headlines",
+   "region": "Americas",
+   "q": "In 2010, 33 trapped miners were rescued after 69 days underground in which country?",
+   "answers": [
+    "Chile",
+    "Peru",
+    "Bolivia",
+    "China"
+   ],
+   "fact": "They were lifted out one at a time in a capsule called Fenix 2, with help from NASA engineers.",
+   "source": {
+    "name": "Smithsonian Magazine: The capsule that saved the Chilean miners",
+    "url": "https://www.smithsonianmag.com/innovation/the-capsule-that-saved-the-chilean-miners-5620851/"
    }
   },
   {
@@ -3755,6 +4896,23 @@
    }
   },
   {
+   "id": "h38996e",
+   "cat": "Headlines",
+   "region": "US",
+   "q": "Which baseball team won the 2016 World Series, ending a 108-year drought?",
+   "answers": [
+    "The Chicago Cubs",
+    "The Boston Red Sox",
+    "The Cleveland Indians",
+    "The New York Mets"
+   ],
+   "fact": "They beat Cleveland 8-7 in 10 innings of Game 7; their previous title came in 1908.",
+   "source": {
+    "name": "MLB.com: Chicago Cubs win 2016 World Series",
+    "url": "https://www.mlb.com/news/chicago-cubs-win-2016-world-series-c207938228"
+   }
+  },
+  {
    "id": "h58620f",
    "cat": "Headlines",
    "region": "US",
@@ -3786,6 +4944,23 @@
    "source": {
     "name": "Event Horizon Telescope: First image",
     "url": "https://eventhorizontelescope.org/press-release-april-10-2019-astronomers-capture-first-image-black-hole"
+   }
+  },
+  {
+   "id": "h123578",
+   "cat": "Headlines",
+   "region": "Europe",
+   "q": "Which Paris cathedral was badly damaged by fire in April 2019?",
+   "answers": [
+    "Notre-Dame",
+    "Sacré-Cœur",
+    "Sainte-Chapelle",
+    "Chartres"
+   ],
+   "fact": "It reopened on December 7, 2024.",
+   "source": {
+    "name": "National Geographic: The reopening of Notre-Dame",
+    "url": "https://www.nationalgeographic.com/travel/article/notre-dame-cathedral-reopening"
    }
   },
   {
@@ -3823,6 +4998,40 @@
    }
   },
   {
+   "id": "h0eb8e2",
+   "cat": "Headlines",
+   "region": "Asia",
+   "q": "The 2020 Tokyo Summer Olympics were actually held in which year?",
+   "answers": [
+    "2021",
+    "2020",
+    "2019",
+    "2022"
+   ],
+   "fact": "They ran July 23 to August 8, 2021, and kept the name Tokyo 2020.",
+   "source": {
+    "name": "NPR: Tokyo 2020 Olympics have a new start date, July of 2021",
+    "url": "https://www.npr.org/sections/coronavirus-live-updates/2020/03/30/823780370/tokyo-2020-olympics-have-a-new-start-date-july-of-2021"
+   }
+  },
+  {
+   "id": "h730d04",
+   "cat": "Headlines",
+   "region": "Europe",
+   "q": "In 2022, which British monarch died after 70 years on the throne?",
+   "answers": [
+    "Queen Elizabeth II",
+    "Queen Victoria",
+    "King George VI",
+    "Queen Mary"
+   ],
+   "fact": "She reigned longer than any other British monarch, from February 1952 to September 2022.",
+   "source": {
+    "name": "NPR: Queen Elizabeth II, the longest-serving British monarch, has died at 96",
+    "url": "https://www.npr.org/2022/09/08/1121744376"
+   }
+  },
+  {
    "id": "h977dec",
    "cat": "Headlines",
    "region": "Space",
@@ -3837,6 +5046,23 @@
    "source": {
     "name": "NASA: DART",
     "url": "https://science.nasa.gov/mission/dart/"
+   }
+  },
+  {
+   "id": "h6b9232",
+   "cat": "Headlines",
+   "region": "Americas",
+   "q": "Which country won the 2022 FIFA World Cup in Qatar?",
+   "answers": [
+    "Argentina",
+    "France",
+    "Brazil",
+    "Croatia"
+   ],
+   "fact": "It beat France 4-2 on penalties after a 3-3 draw.",
+   "source": {
+    "name": "Olympics.com: Messi scores twice as Argentina beat France in the 2022 World Cup final",
+    "url": "https://olympics.com/en/news/lionel-messi-world-cup-final-trophy-argentina-france-2022-penalties"
    }
   },
   {
@@ -3874,6 +5100,23 @@
    }
   },
   {
+   "id": "hc07fa4",
+   "cat": "Headlines",
+   "region": "Europe",
+   "q": "Which city hosted the 2024 Summer Olympics?",
+   "answers": [
+    "Paris",
+    "Los Angeles",
+    "London",
+    "Rome"
+   ],
+   "fact": "It was Paris's third Games, after 1900 and 1924.",
+   "source": {
+    "name": "City of Paris: Paris and the Olympic Games",
+    "url": "https://www.paris.fr/en/pages/paris-and-the-olympic-games-an-enduring-partnership-27736"
+   }
+  },
+  {
    "id": "h75ebcf",
    "cat": "Headlines",
    "region": "Europe",
@@ -3888,6 +5131,40 @@
    "source": {
     "name": "Olympics.com: Breaking",
     "url": "https://www.olympics.com/en/sports/breaking/"
+   }
+  },
+  {
+   "id": "h23d4aa",
+   "cat": "Headlines",
+   "region": "US",
+   "q": "Which pop star's Eras Tour became the first concert tour to gross over $1 billion?",
+   "answers": [
+    "Taylor Swift",
+    "Beyoncé",
+    "Elton John",
+    "Ed Sheeran"
+   ],
+   "fact": "By its end in December 2024, the 149-show tour had grossed over $2 billion.",
+   "source": {
+    "name": "Guinness World Records: First music tour to gross $1 billion",
+    "url": "https://guinnessworldrecords.com/world-records/775408-first-music-tour-to-gross-1-billion"
+   }
+  },
+  {
+   "id": "h0f8b11",
+   "cat": "Headlines",
+   "region": "US",
+   "q": "In 2024, SpaceX first caught a returning Starship booster with what?",
+   "answers": [
+    "Giant mechanical arms on the launch tower",
+    "A huge net",
+    "A ship's deck",
+    "A parachute and balloon"
+   ],
+   "fact": "It happened on October 13, 2024, in Texas. The arms are nicknamed \"chopsticks.\"",
+   "source": {
+    "name": "Scientific American: SpaceX catches a falling Starship booster",
+    "url": "https://www.scientificamerican.com/article/spacex-catches-a-falling-starship-a-first-in-spaceflight-history/"
    }
   },
   {
@@ -3942,6 +5219,40 @@
    }
   },
   {
+   "id": "h91eeb5",
+   "cat": "Headlines",
+   "region": "Asia",
+   "q": "In 2018, divers rescued 12 boys and their soccer coach from a flooded cave in which country?",
+   "answers": [
+    "Thailand",
+    "Vietnam",
+    "Laos",
+    "Philippines"
+   ],
+   "fact": "The team, the Wild Boars, was trapped in Tham Luang cave from June 23.",
+   "source": {
+    "name": "PBS NewsHour: Entire Thai soccer team now rescued from cave",
+    "url": "https://www.pbs.org/newshour/world/entire-thai-soccer-team-now-rescued-from-cave"
+   }
+  },
+  {
+   "id": "h179d84",
+   "cat": "Headlines",
+   "region": "US",
+   "q": "In 2012, Felix Baumgartner jumped from a balloon about how high above New Mexico?",
+   "answers": [
+    "About 24 miles",
+    "About 2 miles",
+    "About 240 miles",
+    "About 4 miles"
+   ],
+   "fact": "He jumped from 128,100 feet over Roswell and broke the sound barrier in free fall.",
+   "source": {
+    "name": "NPR: Jumping from the top of the world, skydiver breaks sound barrier",
+    "url": "https://www.npr.org/sections/thetwo-way/2012/10/14/162905829/jumping-from-the-top-of-the-world-skydiver-breaks-sound-barrier"
+   }
+  },
+  {
    "id": "hfbfb35",
    "cat": "Headlines",
    "region": "Space",
@@ -3956,6 +5267,23 @@
    "source": {
     "name": "NASA: SpaceX Demo-2 launches into history",
     "url": "https://www.nasa.gov/image-article/spacex-demo-2-mission-launches-into-history/"
+   }
+  },
+  {
+   "id": "h5ffefa",
+   "cat": "Headlines",
+   "region": "US",
+   "q": "Which AI chatbot, launched in November 2022, became one of the fastest-growing apps ever?",
+   "answers": [
+    "ChatGPT",
+    "Siri",
+    "Alexa",
+    "Clippy"
+   ],
+   "fact": "OpenAI introduced it on November 30, 2022.",
+   "source": {
+    "name": "OpenAI: Introducing ChatGPT (November 30, 2022)",
+    "url": "https://openai.com/index/chatgpt/"
    }
   }
  ]
