@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brunchlore</title>
+<meta name="description" content="Brunchlore: a card a day of history, food, words and clever fixes. Install it on your Android phone or tablet from Chrome.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#14213D">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6847823691">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar">
+  <button class="back" id="back" hidden aria-label="Back">&#8249;</button>
+  <h1 id="title">Brunchlore</h1>
+  <button class="icon" id="searchBtn" aria-label="Search all cards"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+</header>
+<main id="view" tabindex="-1"><p class="muted center pad">Setting the table&hellip;</p></main>
+<nav class="tabs" aria-label="Main">
+  <a href="#today" data-tab="today"><span class="ti">&#9728;</span>Today</a>
+  <a href="#topics" data-tab="topics"><span class="ti">&#9638;</span>Topics</a>
+  <a href="#saved" data-tab="saved"><span class="ti">&#9733;</span>Saved</a>
+  <a href="#settings" data-tab="settings"><span class="ti">&#9881;</span>Settings</a>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
