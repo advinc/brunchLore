@@ -2,6 +2,8 @@
 // the only thing stored is the state you pick for buyer leads (in your own browser).
 (function () {
   const app = document.getElementById('app');
+  // Data and photos live next to this script (bloomlore/guide/), wherever the page itself is served.
+  const BASE = new URL('.', document.currentScript.src).href;
   const APP_URL = 'https://apps.apple.com/app/id6848423836';
   let G = null, CRED = {}, L = null;
 
@@ -11,6 +13,25 @@
   const list = a => (a && a.length) ? '<ul>' + a.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : '';
   const fact = (k, v) => v ? `<div class="fact"><small>${esc(k)}</small>${esc(v)}</div>` : '';
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } } };
+
+  // ---------- How-to links (same keyword map as the app's HowTo.swift) ----------
+  const HOWTO = [[["fish emulsion", "compost tea", "fertiliz", "feed with", "feeding", "balanced organic"], "Feed it", "how to fertilize {p} plants organically"], [["top inch", "overwater", "water less", "stop watering", "soil an inch"], "Check soil moisture", "how to check soil moisture before watering plants"], [["soil ph", "ph;"], "Test soil pH", "how to test soil pH at home"], [["chelated iron"], "Chelated iron", "how to use chelated iron on plants"], [["epsom"], "Epsom salt", "how to use epsom salt on {p} plants"], [["water deeply", "water slowly", "water at the base", "deep and even", "water mornings"], "Water deeply", "how to water {p} plants deeply at the base"], [["mulch"], "Mulch", "how to mulch {p} plants"], [["shade"], "Shade cloth", "how to give garden plants afternoon shade"], [["flush"], "Flush the pot", "how to flush potted plant soil"], [["drainage"], "Improve drainage", "how to improve soil drainage for plants"], [["mushy roots", "root rot", "repot"], "Fix root rot", "how to save a plant from root rot and repot"], [["remove spotted", "remove infected", "remove badly", "damaged leaves", "remove dead", "leaves touching the soil"], "Remove bad leaves", "how to remove diseased leaves from {p} plants"], [["airflow"], "Improve airflow", "how to prune {p} for better airflow"], [["milk", "potassium bicarbonate", "powdery mildew"], "Treat mildew", "how to treat powdery mildew naturally"], [["downy mildew"], "Downy mildew", "how to treat downy mildew"], [["blight", "leaf spot"], "Treat leaf spot", "how to treat early blight on {p}"], [["hand-pick", "flashlight"], "Hand-pick pests", "how to hand pick garden pests at night"], [["bt ", "bt;", "bt.", "bacillus"], "Bt spray", "how to use Bt spray for caterpillars"], [["spray off", "spray of water", "rinse", "knock off"], "Hose off pests", "how to spray aphids off plants with water"], [["insecticidal soap"], "Insecticidal soap", "how to use insecticidal soap on plants"], [["neem"], "Neem oil", "how to use neem oil on plants safely"], [["humidity"], "Raise humidity", "how to raise humidity for plants"], [["grow light"], "Grow light", "how to set up a grow light for {p}"], [["more direct sun", "more light", "direct sun", "full sun"], "Find more sun", "how much sun does {p} need"], [["pinch flower", "bolting"], "Pinch flowers", "how to stop {p} from bolting"], [["sow a new round", "succession"], "Succession planting", "how to do succession planting"], [["bone meal"], "Bone meal", "how to use bone meal fertilizer"], [["nights under", "frost", "cold"], "Protect from cold", "how to protect plants from cold nights"], [["weed killer", "herbicide"], "Herbicide damage", "herbicide drift damage on plants what to do"], [["stake", "cage"], "Stake or cage", "how to stake or cage {p}"], [["prune", "pruning", "sucker"], "Prune", "how to prune {p}"], [["pinch"], "Pinch back", "how to pinch back {p}"], [["plant deep"], "Plant deep", "how to plant {p} deep"], [["blossom-end rot", "blossom end rot"], "Blossom-end rot", "how to prevent blossom end rot"], [["identify the pest", "pests", "insects"], "Identify pests", "common {p} pests and how to identify them"], [["lady beetle", "ladybug"], "Attract ladybugs", "how to attract ladybugs to your garden"], [["companion", "trap crop"], "Companion plants", "companion plants for {p}"], [["compost"], "Add compost", "how to add compost to garden soil"]];
+  function howtoTopics(text, plantName) {
+    const t = ' ' + String(text).toLowerCase() + ' ', pn = plantName ? plantName.toLowerCase() : 'garden', out = [];
+    for (const [keys, label, q] of HOWTO) {
+      if (keys.some(k => t.includes(k))) { const query = q.replace('{p}', pn); if (!out.some(o => o.query === query)) out.push({ label, query }); if (out.length === 3) break; }
+    }
+    if (!out.length) out.push({ label: 'How to do this', query: 'how to ' + String(text).split(/[.;:]/)[0].split(' ').slice(0, 8).join(' ').toLowerCase() + ' ' + pn });
+    return out;
+  }
+  const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+  const wh = q => 'https://www.wikihow.com/wikiHowTo?search=' + encodeURIComponent(q);
+  function howto(text, plantName) {
+    const ts = howtoTopics(text, plantName);
+    return `<a class="howtext" href="${yt(ts[0].query)}" target="_blank" rel="noopener">${esc(text)}</a><span class="howto">${ts.map(x =>
+      `<a href="${yt(x.query)}" target="_blank" rel="noopener">&#9654; ${esc(x.label)}</a><a href="${wh(x.query)}" target="_blank" rel="noopener">Steps</a>`).join('')}</span>`;
+  }
+  const howList = (a, plantName) => (a && a.length) ? '<ul class="howlist">' + a.map(x => `<li>${howto(x, plantName)}</li>`).join('') + '</ul>' : '';
 
   function cta(text) {
     return `<div class="cta">${esc(text)} <a href="${APP_URL}">Get Bloomlore for iPhone &rarr;</a></div>`;
@@ -38,7 +59,7 @@
       const hits = G.plants.filter(p => (!cat || p.category === cat) &&
         (!f || [p.common, p.scientific, ...p.aliases].some(n => norm(n).includes(f))));
       document.getElementById('grid').innerHTML = hits.length ? hits.map(p =>
-        `<a class="plant" href="#/plant/${p.id}"><img src="photos/photo-${p.id}.jpg" alt="" loading="lazy"><span class="cat">${esc(p.category)}</span><b>${esc(p.common)}</b><i>${esc(p.scientific)}</i></a>`).join('')
+        `<a class="plant" href="#/plant/${p.id}"><img src="${BASE}photos/photo-${p.id}.jpg" alt="" loading="lazy"><span class="cat">${esc(p.category)}</span><b>${esc(p.common)}</b><i>${esc(p.scientific)}</i></a>`).join('')
         : `<p class="muted">“${esc(filter)}” isn’t in the free guide yet. New plants are added with every update.</p>`;
     }
   }
@@ -53,7 +74,7 @@
     const s = p.sections;
     app.innerHTML = `
       <p><a href="#/">&larr; All plants</a></p>
-      <figure class="hero"><img src="photos/photo-${p.id}.jpg" alt="${esc(p.common)}">${CRED[p.id] ? `<figcaption>Photo: <a href="${esc(CRED[p.id].url)}" rel="noopener">${esc(CRED[p.id].artist.replace(/^photo by /i, ""))}</a>, ${esc(CRED[p.id].license)}</figcaption>` : ''}</figure>
+      <figure class="hero"><img src="${BASE}photos/photo-${p.id}.jpg" alt="${esc(p.common)}">${CRED[p.id] ? `<figcaption>Photo: <a href="${esc(CRED[p.id].url)}" rel="noopener">${esc(CRED[p.id].artist.replace(/^photo by /i, ""))}</a>, ${esc(CRED[p.id].license)}</figcaption>` : ''}</figure>
       <p class="muted" style="margin:0;text-transform:uppercase;font-size:.75rem;letter-spacing:.08em">${esc(s.idr.family)}</p>
       <h1>${esc(p.common)}</h1>
       <p class="muted" style="margin-top:0"><i>${esc(p.scientific)}</i></p>
@@ -87,7 +108,7 @@
         ${fact('Direct sun', g.light.hours)}${fact('Light type', g.light.type)}${fact('Soil pH', g.soil.ph)}${fact('Soil', g.soil.texture)}
         ${fact('Ideal temp', g.temperature.ideal)}${fact('Min / max', g.temperature.min + ' / ' + g.temperature.max)}</div>
         <p><b>Feeding:</b> ${esc(g.fertilizer)}</p></div>
-      <div class="card"><h2>Maximize growth</h2>${list(g.maximize)}<p><b>Pruning:</b> ${esc(g.pruning)}</p>
+      <div class="card"><h2>Maximize growth</h2>${howList(g.maximize, p.common)}<p><b>Pruning:</b> ${esc(g.pruning)}</p>
         <div class="facts">${fact('Max height', pr.maxHeight ? pr.maxHeight + ' in' : '')}${fact('Max spread', pr.maxSpread ? pr.maxSpread + ' in' : '')}${fact('Days to maturity', pr.daysToMaturity)}</div></div>
       <div class="card"><h2>Season timeline</h2>${(g.timeline || []).map(x => `
         <b>${esc(x.stage)}</b> <span class="muted">day ${x.startDay}&ndash;${x.endDay}</span>
@@ -99,7 +120,7 @@
         ${g.companions.avoid.length ? '<h3>Keep apart</h3><ul>' + g.companions.avoid.map(c => `<li><b>${esc(c.plant)}</b>: ${esc(c.why)}</li>`).join('') + '</ul>' : ''}</div>
       <div class="card"><h2>Pests &amp; natural control</h2>${(g.pests || []).map(x => `
         <h3>${esc(x.pest)}</h3><p class="muted">${esc(x.signs)}</p>
-        <p><b>Natural:</b> ${esc((x.natural || []).join('; '))}</p>
+        <p><b>Natural controls:</b></p>${howList(x.natural, p.common)}
         ${x.companions?.length ? `<p><b>Repellent plants:</b> ${esc(x.companions.join('; '))}</p>` : ''}
         ${x.conventional?.length ? `<p class="muted"><b>Conventional:</b> ${esc(x.conventional.join('; '))}</p>` : ''}`).join('')}</div>`;
   }
@@ -211,7 +232,7 @@
         <h2 style="margin-top:6px">${grade(score)}</h2><p>${summary}</p></div>
         ${picked.length ? `<div class="card"><h2>Why the leaves look this way</h2>${picked.map(s => s.causes.map(c => `
           <p><b>${esc(c.cause)}</b><span class="badge">${esc(c.likelihood)} likelihood</span><br><span class="muted">${esc(s.question)}</span><br>
-          <b>Evidence:</b> ${esc(c.evidence)}<br><b>Fix:</b> ${esc(c.fix)}</p>`).join('')).join('')}</div>` : ''}
+          <b>Evidence:</b> ${esc(c.evidence)}<br><b>Fix:</b> ${howto(c.fix, p ? p.common : '')}</p>`).join('')).join('')}</div>` : ''}
         ${pests ? `<div class="card"><p>Identify the pest using the plant’s Care tab, then start with the natural controls.</p></div>` : ''}
         ${cta('Save checks over time and watch the score improve in the app.')}`;
       document.getElementById('res').scrollIntoView({ behavior: 'smooth' });
@@ -227,6 +248,14 @@
     window.scrollTo(0, 0);
   }
 
+  // ---------- Fold any card by tapping its heading (open by default) ----------
+  app.addEventListener('click', e => {
+    const h = e.target.closest('.card > h2');
+    if (!h || e.target.closest('a')) return;
+    const folded = h.parentElement.classList.toggle('folded');
+    h.setAttribute('aria-expanded', String(!folded));
+  });
+
   // ---------- Router ----------
   function route() {
     const parts = location.hash.replace(/^#\/?/, '').split('/');
@@ -236,6 +265,6 @@
     else if (parts[0] === 'lore') lore(parts[1]);
     else home();
   }
-  Promise.all([fetch('guide.json').then(r => r.json()), fetch('credits.json').then(r => r.json()).catch(() => []), fetch('lore.json').then(r => r.json()).catch(() => null)]).then(([j, c, lo]) => { G = j; L = lo; c.forEach(x => CRED[x.id] = x); window.addEventListener('hashchange', route); route(); })
+  Promise.all([fetch(BASE + 'guide.json').then(r => r.json()), fetch(BASE + 'credits.json').then(r => r.json()).catch(() => []), fetch(BASE + 'lore.json').then(r => r.json()).catch(() => null)]).then(([j, c, lo]) => { G = j; L = lo; c.forEach(x => CRED[x.id] = x); window.addEventListener('hashchange', route); route(); })
     .catch(() => { app.innerHTML = '<p>Couldn’t load the guide. Please refresh.</p>'; });
 })();
