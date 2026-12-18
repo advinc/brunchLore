@@ -21,11 +21,13 @@ a { color: var(--num); }
 .spread[open] summary::after { transform: rotate(180deg); }
 .spread-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; width: 270px; max-width: calc(100vw - 40px); background: var(--ground); border: 1.5px solid var(--card); border-radius: 18px; padding: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
 .spread-note { margin: 4px 10px 6px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
-.spread-menu a, .spread-menu .soon { display: flex; flex-direction: column; padding: 10px 12px; min-height: 44px; border-radius: 12px; color: var(--text); text-decoration: none; }
+.top .spread-menu a, .spread-menu .soon { display: flex; border: 0; font-weight: 400; font-size: inherit; align-items: stretch; flex-direction: column; padding: 10px 12px; min-height: 44px; border-radius: 12px; color: var(--text); text-decoration: none; }
 .spread-menu a:hover, .spread-menu a:focus-visible { background: var(--line); }
 .spread-menu b { font-size: 15px; }
 .spread-menu span { font-size: 13px; color: var(--muted); }
 .spread-menu .soon { opacity: .7; }
+/* On phones and small tablets the pill can sit anywhere in the wrapped nav, so the menu hangs full width under the header and always stays on screen. */
+@media (max-width: 720px) { .top { position: relative; } .spread { position: static; } .spread-menu { top: calc(100% - 4px); left: 20px; right: 20px; width: auto; max-width: none; } }
 .top nav a { color: var(--text); text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 12px; border-radius: 99px; border: 1.5px solid var(--line); min-height: 44px; display: inline-flex; align-items: center; }
 .top nav a:hover { border-color: var(--card); }
 .intro { color: var(--muted); margin: 8px 0 18px; }
@@ -82,7 +84,7 @@ a { color: var(--num); }
 .results mark { background: var(--card); color: var(--ink); border-radius: 3px; padding: 0 2px; }
 .results .none { color: var(--muted); padding: 14px 0; }
 .archive-search { display: flex; gap: 8px; margin: 8px 0 18px; }
-.archive-search input { flex: 1; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 2px solid var(--line); background: transparent; color: var(--text); font: 500 16px Inter, sans-serif; }
+.archive-search input { flex: 1; min-width: 0; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 2px solid var(--line); background: transparent; color: var(--text); font: 500 16px Inter, sans-serif; }
 .archive-search button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--share); color: var(--onShare); font: 700 15px Inter, sans-serif; cursor: pointer; }
 .card .body a { color: inherit; text-decoration: underline; text-decoration-style: dotted; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .card .body a:hover { text-decoration-style: solid; }
