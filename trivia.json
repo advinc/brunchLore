@@ -1,0 +1,5290 @@
+{
+ "schema": 1,
+ "updated": "2026-12-18",
+ "questions": [
+  {
+   "id": "c001",
+   "cat": "Science",
+   "q": "Which British biologist wrote that when dropped down a mine shaft, \"a rat is killed, a man is broken, a horse splashes\"?",
+   "answers": [
+    "J.B.S. Haldane",
+    "Charles Darwin",
+    "Thomas Huxley",
+    "Francis Crick"
+   ],
+   "fact": "Haldane's essay \"On Being the Right Size\" says a mouse just gets a slight shock and walks away.",
+   "card": "ant-survives-skyscraper-fall",
+   "source": {
+    "name": "Brunchlore card #1: Why an ant can survive a fall from a skyscraper",
+    "url": "https://brunchlore.com/ant-survives-skyscraper-fall/"
+   }
+  },
+  {
+   "id": "c002",
+   "cat": "History",
+   "q": "Which painting by Édouard Manet was the star of the 1863 Salon des Refusés?",
+   "answers": [
+    "Le Déjeuner sur l'herbe",
+    "Olympia",
+    "The Starry Night",
+    "Water Lilies"
+   ],
+   "fact": "Napoleon III set up the show of rejects after artists protested the official Salon.",
+   "card": "salon-des-refuses",
+   "source": {
+    "name": "Brunchlore card #2: The 1863 art show made entirely of rejects",
+    "url": "https://brunchlore.com/salon-des-refuses/"
+   }
+  },
+  {
+   "id": "c003",
+   "cat": "Words",
+   "q": "The striped skunk's scientific name, Mephitis mephitis, means what?",
+   "answers": [
+    "A foul, noxious smell",
+    "Striped thief",
+    "Night walker",
+    "Little bear"
+   ],
+   "fact": "Mefitis was a Roman-era goddess of foul gases.",
+   "card": "mephitic-and-execrable",
+   "source": {
+    "name": "Brunchlore card #3: \"Mephitic\" and \"execrable,\" two insults with ancient roots",
+    "url": "https://brunchlore.com/mephitic-and-execrable/"
+   }
+  },
+  {
+   "id": "c004",
+   "cat": "Food",
+   "q": "In what year did the word \"brunch\" first appear in print?",
+   "answers": [
+    "1895",
+    "1825",
+    "1920",
+    "1951"
+   ],
+   "fact": "Guy Beringer's \"Brunch: A Plea\" promised that brunch \"puts you in a good temper.\"",
+   "card": "who-named-brunch",
+   "source": {
+    "name": "Brunchlore card #4: Who named brunch?",
+    "url": "https://brunchlore.com/who-named-brunch/"
+   }
+  },
+  {
+   "id": "c005",
+   "cat": "Food",
+   "q": "The earliest British ketchup recipes were built on which ingredient?",
+   "answers": [
+    "Anchovies",
+    "Tomatoes",
+    "Strawberries",
+    "Beets"
+   ],
+   "fact": "Tomatoes did not join ketchup until the early 1800s.",
+   "card": "ketchup-was-once-fish-sauce",
+   "source": {
+    "name": "Brunchlore card #5: Ketchup used to be fish sauce",
+    "url": "https://brunchlore.com/ketchup-was-once-fish-sauce/"
+   }
+  },
+  {
+   "id": "c006",
+   "cat": "History",
+   "q": "According to historians, what was the ninja's (shinobi's) main job?",
+   "answers": [
+    "Espionage",
+    "Assassination",
+    "Tea ceremonies",
+    "Guarding temples"
+   ],
+   "fact": "Many shinobi came from the mountainous Iga and Kōga regions.",
+   "card": "ninja-versus-samurai",
+   "source": {
+    "name": "Brunchlore card #6: Ninja versus samurai: what the old texts actually say",
+    "url": "https://brunchlore.com/ninja-versus-samurai/"
+   }
+  },
+  {
+   "id": "c007",
+   "cat": "Science",
+   "q": "What is the scattering that makes the sky blue called?",
+   "answers": [
+    "Rayleigh scattering",
+    "Doppler scattering",
+    "Newton scattering",
+    "Kepler scattering"
+   ],
+   "fact": "It's named after the British physicist Lord Rayleigh.",
+   "card": "why-the-sky-is-blue",
+   "source": {
+    "name": "Brunchlore card #7: Why the sky is blue, in one sentence and then properly",
+    "url": "https://brunchlore.com/why-the-sky-is-blue/"
+   }
+  },
+  {
+   "id": "c008",
+   "cat": "Words",
+   "q": "Which famous TV dance did the US Copyright Office refuse to register, calling it a simple dance routine?",
+   "answers": [
+    "The Carlton",
+    "The Macarena",
+    "The Electric Slide",
+    "The Moonwalk"
+   ],
+   "fact": "Choreography can be copyrighted. A few simple steps cannot.",
+   "card": "can-you-copyright-a-dance-move",
+   "source": {
+    "name": "Brunchlore card #8: Can you copyright a dance move?",
+    "url": "https://brunchlore.com/can-you-copyright-a-dance-move/"
+   }
+  },
+  {
+   "id": "c009",
+   "cat": "History",
+   "q": "Which 1494 treaty split the newly explored world between Spain and Portugal?",
+   "answers": [
+    "Treaty of Tordesillas",
+    "Treaty of Paris",
+    "Treaty of Utrecht",
+    "Peace of Westphalia"
+   ],
+   "fact": "The line is a big reason Brazil speaks Portuguese.",
+   "card": "when-spain-and-portugal-split-the-world",
+   "source": {
+    "name": "Brunchlore card #9: When Spain and Portugal split the world in two",
+    "url": "https://brunchlore.com/when-spain-and-portugal-split-the-world/"
+   }
+  },
+  {
+   "id": "c010",
+   "cat": "Science",
+   "q": "What is the largest living lizard in the world?",
+   "answers": [
+    "Komodo dragon",
+    "Green iguana",
+    "Gila monster",
+    "Nile monitor"
+   ],
+   "fact": "Two female Komodos in British zoos laid eggs that hatched with no father in 2006.",
+   "card": "komodo-dragons",
+   "source": {
+    "name": "Brunchlore card #10: Komodo dragons: the closest thing to a real dragon",
+    "url": "https://brunchlore.com/komodo-dragons/"
+   }
+  },
+  {
+   "id": "c011",
+   "cat": "History",
+   "q": "Which word was popularized in 1950 by journalist Edward Hunter's book about China?",
+   "answers": [
+    "Brainwashing",
+    "Propaganda",
+    "Groupthink",
+    "Doublespeak"
+   ],
+   "fact": "Richard Condon's 1959 novel The Manchurian Candidate tapped right into that fear.",
+   "card": "manchurian-candidate",
+   "source": {
+    "name": "Brunchlore card #11: Where \"Manchurian candidate\" came from",
+    "url": "https://brunchlore.com/manchurian-candidate/"
+   }
+  },
+  {
+   "id": "c012",
+   "cat": "Words",
+   "q": "What does the Japanese word \"dōjō\" literally mean?",
+   "answers": [
+    "Place of the Way",
+    "House of fighting",
+    "Training floor",
+    "Hall of masters"
+   ],
+   "fact": "The \"dō\" is the same \"way\" found in judo, kendo and aikido.",
+   "card": "what-a-dojo-really-is",
+   "source": {
+    "name": "Brunchlore card #12: What a dojo really is",
+    "url": "https://brunchlore.com/what-a-dojo-really-is/"
+   }
+  },
+  {
+   "id": "c013",
+   "cat": "Food",
+   "q": "Why is it called \"shortening\"?",
+   "answers": [
+    "Fat makes baked goods short, meaning tender",
+    "It shortens baking time",
+    "It was sold in short cans",
+    "It shortens the dough's rise"
+   ],
+   "fact": "Fat breaks up gluten, so pancakes stay soft instead of chewy.",
+   "card": "melted-butter-in-pancakes",
+   "source": {
+    "name": "Brunchlore card #13: What melted butter does to pancake batter",
+    "url": "https://brunchlore.com/melted-butter-in-pancakes/"
+   }
+  },
+  {
+   "id": "c014",
+   "cat": "DIY & Tech",
+   "q": "In what year did the first online bulletin board system (BBS) go live?",
+   "answers": [
+    "1978",
+    "1965",
+    "1984",
+    "1991"
+   ],
+   "fact": "Ward Christensen had to answer the phone and set it into the modem by hand.",
+   "card": "geek-culture-before-social-media",
+   "source": {
+    "name": "Brunchlore card #14: Where geek culture lived online before social media",
+    "url": "https://brunchlore.com/geek-culture-before-social-media/"
+   }
+  },
+  {
+   "id": "c015",
+   "cat": "Science",
+   "q": "In the famous Soviet experiment, foxes bred only for tameness started to develop what?",
+   "answers": [
+    "Floppy ears and wagging tails",
+    "Longer legs",
+    "Webbed feet",
+    "Shorter lifespans"
+   ],
+   "fact": "Dmitry Belyaev began breeding silver foxes in 1959.",
+   "card": "evolution-you-can-watch",
+   "source": {
+    "name": "Brunchlore card #15: Evolution you can watch: tame foxes, guppies and fast plants",
+    "url": "https://brunchlore.com/evolution-you-can-watch/"
+   }
+  },
+  {
+   "id": "c016",
+   "cat": "History",
+   "q": "What was Truth or Dare called in 18th-century Britain?",
+   "answers": [
+    "Questions and Commands",
+    "Forfeits and Fancies",
+    "Secrets and Sins",
+    "Tell or Toll"
+   ],
+   "fact": "Bryn Mawr librarians say \"the forfeits are the essential feature.\"",
+   "card": "truth-or-dare-is-older-than-you-think",
+   "source": {
+    "name": "Brunchlore card #16: Truth or Dare is older than you think",
+    "url": "https://brunchlore.com/truth-or-dare-is-older-than-you-think/"
+   }
+  },
+  {
+   "id": "c017",
+   "cat": "Science",
+   "q": "The Christmas Bird Count began in 1900 as an alternative to what?",
+   "answers": [
+    "A holiday contest to shoot birds",
+    "A Christmas parade",
+    "A bird-watching race",
+    "A turkey raffle"
+   ],
+   "fact": "Frank Chapman and 27 others counted birds that first Christmas Day.",
+   "card": "citizen-science",
+   "source": {
+    "name": "Brunchlore card #17: Citizen science: from the Christmas Bird Count to backyard microscopes",
+    "url": "https://brunchlore.com/citizen-science/"
+   }
+  },
+  {
+   "id": "c018",
+   "cat": "DIY & Tech",
+   "q": "Which old-fashioned glue do many luthiers still use to fix cracked guitars?",
+   "answers": [
+    "Hot hide glue",
+    "Rubber cement",
+    "Super glue",
+    "Flour paste"
+   ],
+   "fact": "It dries very hard and carries vibration better than common wood glue.",
+   "card": "fixing-a-cracked-guitar",
+   "source": {
+    "name": "Brunchlore card #18: Fixing a cracked solid-wood guitar without ruining its tone",
+    "url": "https://brunchlore.com/fixing-a-cracked-guitar/"
+   }
+  },
+  {
+   "id": "c019",
+   "cat": "History",
+   "q": "According to Plutarch, Cleopatra knew how many languages besides Greek and Egyptian?",
+   "answers": [
+    "Six",
+    "None",
+    "Two",
+    "Twenty"
+   ],
+   "fact": "She was famous for doing diplomacy in her guest's own language.",
+   "card": "cleopatra-strategist",
+   "source": {
+    "name": "Brunchlore card #19: Cleopatra: strategist, not just a love story",
+    "url": "https://brunchlore.com/cleopatra-strategist/"
+   }
+  },
+  {
+   "id": "c020",
+   "cat": "Food",
+   "q": "What did James Caleb Jackson call the first cold breakfast cereal, made in 1863?",
+   "answers": [
+    "Granula",
+    "Corn Flakes",
+    "Grape-Nuts",
+    "Bran Buds"
+   ],
+   "fact": "It had to soak \"preferably overnight\" before anyone could eat it.",
+   "card": "breakfast-cereal-was-health-food",
+   "source": {
+    "name": "Brunchlore card #20: Breakfast cereal started as health food",
+    "url": "https://brunchlore.com/breakfast-cereal-was-health-food/"
+   }
+  },
+  {
+   "id": "c021",
+   "cat": "Food",
+   "q": "Why do farmers flood rice paddies?",
+   "answers": [
+    "To keep weeds down",
+    "Rice must grow underwater",
+    "To keep birds away",
+    "To warm the soil"
+   ],
+   "fact": "Rice does not need standing water. Most weeds just can't survive it.",
+   "card": "rice-paddies",
+   "source": {
+    "name": "Brunchlore card #21: Rice paddies: thousands of years of flooding fields on purpose",
+    "url": "https://brunchlore.com/rice-paddies/"
+   }
+  },
+  {
+   "id": "c022",
+   "cat": "DIY & Tech",
+   "q": "In what year did Google introduce PageRank?",
+   "answers": [
+    "1998",
+    "1993",
+    "2004",
+    "2010"
+   ],
+   "fact": "PageRank weighed each link by the reputation of the page it came from.",
+   "card": "seo-spam-history",
+   "source": {
+    "name": "Brunchlore card #22: Why search results fill up with junk",
+    "url": "https://brunchlore.com/seo-spam-history/"
+   }
+  },
+  {
+   "id": "c023",
+   "cat": "History",
+   "q": "Eugène-François Vidocq, the first famous detective, started out as what?",
+   "answers": [
+    "A thief and forger",
+    "A priest",
+    "A soldier",
+    "A newspaper editor"
+   ],
+   "fact": "He claimed he once escaped prison disguised as a nun.",
+   "card": "real-detectives-versus-fictional-ones",
+   "source": {
+    "name": "Brunchlore card #23: Real detectives versus fictional ones, from Vidocq to Sherlock",
+    "url": "https://brunchlore.com/real-detectives-versus-fictional-ones/"
+   }
+  },
+  {
+   "id": "c024",
+   "cat": "Science",
+   "q": "Why does rock candy form?",
+   "answers": [
+    "Hot water holds more sugar than cold, and the extra crystallizes",
+    "Sugar reacts with the string",
+    "Air pressure squeezes it",
+    "Sugar turns into salt"
+   ],
+   "fact": "Dissolved sugar is still in the water, just spread out.",
+   "card": "where-does-sugar-go-when-it-dissolves",
+   "source": {
+    "name": "Brunchlore card #24: Where does sugar go when it dissolves?",
+    "url": "https://brunchlore.com/where-does-sugar-go-when-it-dissolves/"
+   }
+  },
+  {
+   "id": "c025",
+   "cat": "Words",
+   "q": "\"Platitude\" comes from the French word for what?",
+   "answers": [
+    "Flat",
+    "Plate",
+    "Plain",
+    "Polite"
+   ],
+   "fact": "A platitude is a remark that falls flat.",
+   "card": "platitude-or-truism",
+   "source": {
+    "name": "Brunchlore card #25: Platitude, truism, or just stating the obvious?",
+    "url": "https://brunchlore.com/platitude-or-truism/"
+   }
+  },
+  {
+   "id": "c026",
+   "cat": "Science",
+   "q": "Dolly the sheep was the one success out of how many attempts?",
+   "answers": [
+    "277",
+    "3",
+    "50",
+    "1,000"
+   ],
+   "fact": "Dolly was cloned at Scotland's Roslin Institute in 1996.",
+   "card": "dolly-the-sheep-and-cloning",
+   "source": {
+    "name": "Brunchlore card #26: From Dolly the sheep to today: what cloning really is",
+    "url": "https://brunchlore.com/dolly-the-sheep-and-cloning/"
+   }
+  },
+  {
+   "id": "c027",
+   "cat": "History",
+   "q": "About how much did Thoreau spend building his cabin at Walden Pond?",
+   "answers": [
+    "$28.12½",
+    "$2.50",
+    "$300",
+    "$1,000"
+   ],
+   "fact": "He reused boards from a workman's shanty.",
+   "card": "living-off-the-grid",
+   "source": {
+    "name": "Brunchlore card #27: Living off the grid: from Thoreau's cabin to solar homesteads",
+    "url": "https://brunchlore.com/living-off-the-grid/"
+   }
+  },
+  {
+   "id": "c028",
+   "cat": "History",
+   "q": "To the ancient Greeks, who was supposed to punish someone who lied under oath?",
+   "answers": [
+    "The gods",
+    "The king",
+    "The jury",
+    "The victim's family"
+   ],
+   "fact": "Scholars note that \"the punishment of perjury is not a human concern.\"",
+   "card": "ancient-greek-oaths",
+   "source": {
+    "name": "Brunchlore card #28: Why ancient Greeks made the gods witness their oaths",
+    "url": "https://brunchlore.com/ancient-greek-oaths/"
+   }
+  },
+  {
+   "id": "c029",
+   "cat": "Food",
+   "q": "Who won France's prize for a new way to preserve food, which led to canning?",
+   "answers": [
+    "Nicolas Appert",
+    "Louis Pasteur",
+    "Napoleon",
+    "Peter Durand"
+   ],
+   "fact": "Appert shared his method in 1810 instead of patenting it.",
+   "card": "napoleon-and-the-birth-of-canning",
+   "source": {
+    "name": "Brunchlore card #29: Napoleon's food prize and the birth of canning",
+    "url": "https://brunchlore.com/napoleon-and-the-birth-of-canning/"
+   }
+  },
+  {
+   "id": "c030",
+   "cat": "DIY & Tech",
+   "q": "Which typically lasts longer in a car engine?",
+   "answers": [
+    "A timing chain",
+    "A timing belt",
+    "A fan belt",
+    "A serpentine belt"
+   ],
+   "fact": "Most timing belts need replacing every 60,000 to 100,000 miles.",
+   "card": "timing-belt-versus-timing-chain",
+   "source": {
+    "name": "Brunchlore card #30: Timing belts versus timing chains, and why replacing one is a big job",
+    "url": "https://brunchlore.com/timing-belt-versus-timing-chain/"
+   }
+  },
+  {
+   "id": "c031",
+   "cat": "DIY & Tech",
+   "q": "Which type of seam do blue jeans use?",
+   "answers": [
+    "Flat-felled seam",
+    "French seam",
+    "Serged seam",
+    "Pinked seam"
+   ],
+   "fact": "It hides every raw edge inside a folded double row of stitching.",
+   "card": "french-seams-without-a-serger",
+   "source": {
+    "name": "Brunchlore card #31: Professional seams without a serger",
+    "url": "https://brunchlore.com/french-seams-without-a-serger/"
+   }
+  },
+  {
+   "id": "c032",
+   "cat": "Food",
+   "q": "Which Harvard chemistry professor developed a modern baking powder in the 1850s?",
+   "answers": [
+    "Eben Horsford",
+    "Count Rumford",
+    "Louis Pasteur",
+    "Gail Borden"
+   ],
+   "fact": "His company was named after Count Rumford, who had funded his Harvard job.",
+   "card": "baking-powder-history",
+   "source": {
+    "name": "Brunchlore card #32: Baking powder: the 19th-century invention behind fluffy pancakes",
+    "url": "https://brunchlore.com/baking-powder-history/"
+   }
+  },
+  {
+   "id": "c033",
+   "cat": "Science",
+   "q": "What is the seaweed that piles up along a beach's tide line called?",
+   "answers": [
+    "Wrack",
+    "Kelp mat",
+    "Brine weed",
+    "Tideline moss"
+   ],
+   "fact": "Beach hoppers and microbes break it down and feed the whole shore.",
+   "card": "beach-crabs-and-sand-cleaners",
+   "source": {
+    "name": "Brunchlore card #33: Beach crabs and microbes: nature's sand cleaners",
+    "url": "https://brunchlore.com/beach-crabs-and-sand-cleaners/"
+   }
+  },
+  {
+   "id": "c034",
+   "cat": "DIY & Tech",
+   "q": "What was the name of the FTC's 2021 report to Congress on repair restrictions?",
+   "answers": [
+    "Nixing the Fix",
+    "Fix It Fair",
+    "Right to Repair Act",
+    "Broken by Design"
+   ],
+   "fact": "The FTC found \"scant evidence\" for many makers' repair limits.",
+   "card": "why-phone-repair-got-so-hard",
+   "source": {
+    "name": "Brunchlore card #34: Why phone repair got so hard: a short history of right to repair",
+    "url": "https://brunchlore.com/why-phone-repair-got-so-hard/"
+   }
+  },
+  {
+   "id": "c035",
+   "cat": "Food",
+   "q": "The pepperoni roll was designed as a lunch for which workers?",
+   "answers": [
+    "Coal miners",
+    "Railroad crews",
+    "Steel workers",
+    "Lumberjacks"
+   ],
+   "fact": "It needed no refrigeration and could be eaten underground.",
+   "card": "pepperoni-roll-coal-country",
+   "source": {
+    "name": "Brunchlore card #35: The pepperoni roll: a lunch built for the coal mine",
+    "url": "https://brunchlore.com/pepperoni-roll-coal-country/"
+   }
+  },
+  {
+   "id": "c036",
+   "cat": "Food",
+   "q": "At the 1904 World's Fair, puffed rice was fired from what?",
+   "answers": [
+    "Bronze cannons",
+    "Popcorn machines",
+    "Steam trains",
+    "Hot-air balloons"
+   ],
+   "fact": "Quaker Oats later sold it as \"the cereals shot from guns.\"",
+   "card": "puffed-rice-and-marshmallows",
+   "source": {
+    "name": "Brunchlore card #36: Shot from guns: the wild origins of puffed rice and marshmallows",
+    "url": "https://brunchlore.com/puffed-rice-and-marshmallows/"
+   }
+  },
+  {
+   "id": "c037",
+   "cat": "Science",
+   "q": "Why do museums keep pressed plants that are 150 years old?",
+   "answers": [
+    "They show how climate and environments changed",
+    "They are worth a lot of money",
+    "They are used for perfume",
+    "They are replanted every spring"
+   ],
+   "fact": "A flower picked in 1875 is a data point.",
+   "card": "pressing-flowers",
+   "source": {
+    "name": "Brunchlore card #37: Pressed flowers: a craft that doubles as science",
+    "url": "https://brunchlore.com/pressing-flowers/"
+   }
+  },
+  {
+   "id": "c038",
+   "cat": "Science",
+   "q": "Which gas makes a ripe banana speed up the rest of the fruit bowl?",
+   "answers": [
+    "Ethylene",
+    "Methane",
+    "Carbon dioxide",
+    "Nitrogen"
+   ],
+   "fact": "Bananas, apples and peaches keep pumping it out after they're picked.",
+   "card": "fruit-ripening-on-the-counter",
+   "source": {
+    "name": "Brunchlore card #38: Why one banana can ripen the whole fruit bowl",
+    "url": "https://brunchlore.com/fruit-ripening-on-the-counter/"
+   }
+  },
+  {
+   "id": "c039",
+   "cat": "Words",
+   "q": "Before it was a ballet pose, an \"arabesque\" was what?",
+   "answers": [
+    "A swirling border decoration",
+    "A desert dance",
+    "A type of tent",
+    "A horse's gait"
+   ],
+   "fact": "The term points to the art and architecture of the Arab world.",
+   "card": "arabesque-art-and-ballet",
+   "source": {
+    "name": "Brunchlore card #39: Arabesque: one word, a swirl of ornament and a ballet pose",
+    "url": "https://brunchlore.com/arabesque-art-and-ballet/"
+   }
+  },
+  {
+   "id": "c040",
+   "cat": "Science",
+   "q": "Which physicist proposed the \"tiny solar system\" picture of the atom?",
+   "answers": [
+    "Ernest Rutherford",
+    "Albert Einstein",
+    "Isaac Newton",
+    "Marie Curie"
+   ],
+   "fact": "Electrons do not actually circle the nucleus in neat orbits.",
+   "card": "atom-diagrams-are-wrong",
+   "source": {
+    "name": "Brunchlore card #40: The atom in your textbook is a cartoon",
+    "url": "https://brunchlore.com/atom-diagrams-are-wrong/"
+   }
+  },
+  {
+   "id": "c041",
+   "cat": "Words",
+   "q": "What does copyright protect?",
+   "answers": [
+    "How you express something, never the idea",
+    "Inventions",
+    "Brand names and logos",
+    "Facts and data"
+   ],
+   "fact": "Inventions get patents. Brand names get trademarks.",
+   "card": "patents-vs-copyright",
+   "source": {
+    "name": "Brunchlore card #41: Patent, copyright or trademark? A quick field guide",
+    "url": "https://brunchlore.com/patents-vs-copyright/"
+   }
+  },
+  {
+   "id": "c042",
+   "cat": "Science",
+   "q": "The Yellowstone microbe Thermus aquaticus gave us the enzyme behind which test?",
+   "answers": [
+    "PCR tests",
+    "Pregnancy tests",
+    "Blood typing",
+    "Litmus paper"
+   ],
+   "fact": "Thomas Brock found it in 1964 on a break from a long car trip.",
+   "card": "yellowstone-heat-loving-microbes",
+   "source": {
+    "name": "Brunchlore card #42: The Yellowstone hot spring bug behind modern DNA tests",
+    "url": "https://brunchlore.com/yellowstone-heat-loving-microbes/"
+   }
+  },
+  {
+   "id": "c043",
+   "cat": "DIY & Tech",
+   "q": "To keep basil leaves tasting their best, what should you pinch off?",
+   "answers": [
+    "The flower buds",
+    "The roots",
+    "The lowest leaves",
+    "The stem tips only at night"
+   ],
+   "fact": "Pinching the tips makes one stem branch into two.",
+   "card": "harvesting-basil",
+   "source": {
+    "name": "Brunchlore card #43: How to harvest basil so it keeps growing",
+    "url": "https://brunchlore.com/harvesting-basil/"
+   }
+  },
+  {
+   "id": "c044",
+   "cat": "DIY & Tech",
+   "q": "In which country was the bread machine invented in 1986?",
+   "answers": [
+    "Japan",
+    "Germany",
+    "United States",
+    "France"
+   ],
+   "fact": "It reached the US a year later.",
+   "card": "what-bread-machines-do",
+   "source": {
+    "name": "Brunchlore card #44: What a bread machine actually does all day",
+    "url": "https://brunchlore.com/what-bread-machines-do/"
+   }
+  },
+  {
+   "id": "c045",
+   "cat": "Science",
+   "q": "An organ-on-a-chip is about the size of what?",
+   "answers": [
+    "A computer memory stick",
+    "A shoebox",
+    "A grain of rice",
+    "A dinner plate"
+   ],
+   "fact": "Some lung chips even stretch to mimic breathing.",
+   "card": "organs-on-chips",
+   "source": {
+    "name": "Brunchlore card #45: Organs on chips: a lung the size of a memory stick",
+    "url": "https://brunchlore.com/organs-on-chips/"
+   }
+  },
+  {
+   "id": "c046",
+   "cat": "History",
+   "q": "Which first-century Greek physician wrote De Materia Medica, used for about 1,500 years?",
+   "answers": [
+    "Dioscorides",
+    "Hippocrates",
+    "Galen",
+    "Aristotle"
+   ],
+   "fact": "The Library of Congress calls him the father of pharmacology.",
+   "card": "oldest-herbals-dioscorides",
+   "source": {
+    "name": "Brunchlore card #46: The 1,500-year bestseller: the first great herbal",
+    "url": "https://brunchlore.com/oldest-herbals-dioscorides/"
+   }
+  },
+  {
+   "id": "c047",
+   "cat": "DIY & Tech",
+   "q": "Old Hollywood's three-point lighting uses a key light, a fill light and what?",
+   "answers": [
+    "A backlight",
+    "A floor light",
+    "A spotlight",
+    "A black light"
+   ],
+   "fact": "The backlight rims the hair and separates the star from the background.",
+   "card": "old-hollywood-lighting",
+   "source": {
+    "name": "Brunchlore card #47: The three lights old Hollywood used on every star",
+    "url": "https://brunchlore.com/old-hollywood-lighting/"
+   }
+  },
+  {
+   "id": "c048",
+   "cat": "DIY & Tech",
+   "q": "According to NASA's research, what makes bolts shake loose?",
+   "answers": [
+    "Tiny sideways slips between the clamped parts",
+    "Rust",
+    "Heat alone",
+    "Loud noises"
+   ],
+   "fact": "NASA tested safety wire on vibrating bolts and called it \"inadequate.\"",
+   "card": "why-bolts-loosen",
+   "source": {
+    "name": "Brunchlore card #48: Why bolts shake loose, according to NASA",
+    "url": "https://brunchlore.com/why-bolts-loosen/"
+   }
+  },
+  {
+   "id": "c049",
+   "cat": "Food",
+   "q": "Self-rising flour is regular flour plus what?",
+   "answers": [
+    "Baking powder and salt",
+    "Yeast and sugar",
+    "Baking soda and vinegar",
+    "Cornstarch and eggs"
+   ],
+   "fact": "Chemistry works in minutes. Yeast, which is alive, takes hours.",
+   "card": "self-rising-flour-versus-yeast",
+   "source": {
+    "name": "Brunchlore card #49: Self-rising flour vs. yeast: fast chemistry or slow biology",
+    "url": "https://brunchlore.com/self-rising-flour-versus-yeast/"
+   }
+  },
+  {
+   "id": "c050",
+   "cat": "Science",
+   "q": "Cadaverine and putrescine are molecules behind which smell?",
+   "answers": [
+    "Decay",
+    "Fresh-cut grass",
+    "Rain on pavement",
+    "Burnt toast"
+   ],
+   "fact": "Each microbe species gives off its own mix of airborne compounds.",
+   "card": "why-decay-smells",
+   "source": {
+    "name": "Brunchlore card #50: Why decay smells so bad: meet the molecules",
+    "url": "https://brunchlore.com/why-decay-smells/"
+   }
+  },
+  {
+   "id": "c051",
+   "cat": "Science",
+   "q": "Seeds in a sunflower head are placed at what angle from each other?",
+   "answers": [
+    "The golden angle, about 137.5 degrees",
+    "90 degrees",
+    "45 degrees",
+    "180 degrees"
+   ],
+   "fact": "Count the spirals and you land on Fibonacci numbers, exactly.",
+   "card": "fibonacci-in-sunflowers",
+   "source": {
+    "name": "Brunchlore card #51: The math hiding in a sunflower",
+    "url": "https://brunchlore.com/fibonacci-in-sunflowers/"
+   }
+  },
+  {
+   "id": "c052",
+   "cat": "Food",
+   "q": "Why does old whole wheat flour smell funny?",
+   "answers": [
+    "Its natural oils go rancid",
+    "It absorbs fridge smells",
+    "The gluten rots",
+    "Bugs lay eggs in it"
+   ],
+   "fact": "Penn State Extension says to keep whole wheat flour in the fridge.",
+   "card": "why-old-flour-smells",
+   "source": {
+    "name": "Brunchlore card #52: Why old flour smells funny",
+    "url": "https://brunchlore.com/why-old-flour-smells/"
+   }
+  },
+  {
+   "id": "c053",
+   "cat": "Science",
+   "q": "Who discovered penicillin in 1928 after coming back from vacation?",
+   "answers": [
+    "Alexander Fleming",
+    "Louis Pasteur",
+    "Jonas Salk",
+    "Marie Curie"
+   ],
+   "fact": "A stronger strain later turned up on a cantaloupe in Peoria, Illinois.",
+   "card": "famous-lab-accidents",
+   "source": {
+    "name": "Brunchlore card #53: Famous lab accidents that changed everything",
+    "url": "https://brunchlore.com/famous-lab-accidents/"
+   }
+  },
+  {
+   "id": "c054",
+   "cat": "Food",
+   "q": "Which browning reaction gives pizza crust its toasty flavor?",
+   "answers": [
+    "The Maillard reaction",
+    "Photosynthesis",
+    "Fermentation",
+    "Oxidation"
+   ],
+   "fact": "It only works at high heat, so low and slow gives you pale bread.",
+   "card": "why-pizza-wants-a-hot-oven",
+   "source": {
+    "name": "Brunchlore card #54: Why pizza wants an oven hotter than yours",
+    "url": "https://brunchlore.com/why-pizza-wants-a-hot-oven/"
+   }
+  },
+  {
+   "id": "c055",
+   "cat": "DIY & Tech",
+   "q": "Since which model year has every gas car sold in the US needed an OBD II computer?",
+   "answers": [
+    "1996",
+    "1975",
+    "1988",
+    "2005"
+   ],
+   "fact": "That's why mechanics plug a scanner in before opening the hood.",
+   "card": "why-cars-need-a-scanner",
+   "source": {
+    "name": "Brunchlore card #55: The check engine light, explained",
+    "url": "https://brunchlore.com/why-cars-need-a-scanner/"
+   }
+  },
+  {
+   "id": "c056",
+   "cat": "History",
+   "q": "The Library of Congress has a free, rights-free image set devoted entirely to which animal?",
+   "answers": [
+    "Cats",
+    "Horses",
+    "Owls",
+    "Goldfish"
+   ],
+   "fact": "Its Free to Use and Reuse collection has more than 100 sets.",
+   "card": "library-of-congress-free-images",
+   "source": {
+    "name": "Brunchlore card #56: The Library of Congress is giving away its pictures",
+    "url": "https://brunchlore.com/library-of-congress-free-images/"
+   }
+  },
+  {
+   "id": "c057",
+   "cat": "DIY & Tech",
+   "q": "Nonstick PTFE coating was discovered by accident in what year?",
+   "answers": [
+    "1938",
+    "1901",
+    "1955",
+    "1972"
+   ],
+   "fact": "Above 500°F the coating starts to release fumes.",
+   "card": "nonstick-ceramic-stainless-pans",
+   "source": {
+    "name": "Brunchlore card #57: Nonstick, ceramic, stainless, cast iron: what's on your pan?",
+    "url": "https://brunchlore.com/nonstick-ceramic-stainless-pans/"
+   }
+  },
+  {
+   "id": "c058",
+   "cat": "Words",
+   "q": "The word \"plumber\" comes from the Latin word for which metal?",
+   "answers": [
+    "Lead",
+    "Copper",
+    "Iron",
+    "Tin"
+   ],
+   "fact": "Lead's chemical symbol is Pb, for plumbum.",
+   "card": "soldering-basics-and-history",
+   "source": {
+    "name": "Brunchlore card #58: Soldering: an ancient trick in a modern toolbox",
+    "url": "https://brunchlore.com/soldering-basics-and-history/"
+   }
+  },
+  {
+   "id": "c059",
+   "cat": "Food",
+   "q": "Homemade powdered sugar needs granulated sugar and what?",
+   "answers": [
+    "Cornstarch",
+    "Salt",
+    "Baking soda",
+    "Flour"
+   ],
+   "fact": "One cup of sugar, one tablespoon of cornstarch, one loud minute in the blender.",
+   "card": "powdered-sugar-two-ingredients",
+   "source": {
+    "name": "Brunchlore card #59: Powdered sugar is just two ingredients",
+    "url": "https://brunchlore.com/powdered-sugar-two-ingredients/"
+   }
+  },
+  {
+   "id": "c060",
+   "cat": "DIY & Tech",
+   "q": "What does a PIR motion sensor actually detect?",
+   "answers": [
+    "Changes in infrared heat",
+    "Sound waves",
+    "Radio signals",
+    "Visible light"
+   ],
+   "fact": "\"Passive\" means it does not send out any signal of its own.",
+   "card": "how-motion-sensors-work",
+   "source": {
+    "name": "Brunchlore card #60: How a motion sensor knows you're there",
+    "url": "https://brunchlore.com/how-motion-sensors-work/"
+   }
+  },
+  {
+   "id": "c061",
+   "cat": "Science",
+   "q": "How wide is \"bee space,\" the gap that changed beekeeping?",
+   "answers": [
+    "3/8 inch",
+    "1 foot",
+    "1/100 inch",
+    "3 inches"
+   ],
+   "fact": "Lorenzo Langstroth found it in 1851.",
+   "card": "from-skeps-to-modern-hives",
+   "source": {
+    "name": "Brunchlore card #61: From straw skeps to box hives: the gap that changed beekeeping",
+    "url": "https://brunchlore.com/from-skeps-to-modern-hives/"
+   }
+  },
+  {
+   "id": "c062",
+   "cat": "Science",
+   "q": "According to an NIH scientist, most bone is built by about what age?",
+   "answers": [
+    "18 to 20",
+    "5",
+    "35",
+    "50"
+   ],
+   "fact": "Bones keep breaking down and rebuilding for life.",
+   "card": "bones-are-alive",
+   "source": {
+    "name": "Brunchlore card #62: Your skeleton is remodeling right now",
+    "url": "https://brunchlore.com/bones-are-alive/"
+   }
+  },
+  {
+   "id": "c063",
+   "cat": "History",
+   "q": "When did the terms \"pen pal\" and \"pen friend\" enter American English?",
+   "answers": [
+    "Between the two world wars",
+    "The 1700s",
+    "The Civil War",
+    "The 1980s"
+   ],
+   "fact": "American and Soviet women wrote as pen friends during the early Cold War.",
+   "card": "history-of-pen-pals",
+   "source": {
+    "name": "Brunchlore card #63: Pen pals: the original long-distance friendship",
+    "url": "https://brunchlore.com/history-of-pen-pals/"
+   }
+  },
+  {
+   "id": "c064",
+   "cat": "History",
+   "q": "What was the mascot of the postwar temp industry?",
+   "answers": [
+    "The Kelly Girl",
+    "Rosie the Riveter",
+    "The Avon Lady",
+    "Betty Crocker"
+   ],
+   "fact": "She was bright-eyed and white-gloved.",
+   "card": "why-temp-agencies",
+   "source": {
+    "name": "Brunchlore card #64: The white-gloved origins of the temp agency",
+    "url": "https://brunchlore.com/why-temp-agencies/"
+   }
+  },
+  {
+   "id": "c065",
+   "cat": "DIY & Tech",
+   "q": "What does white smoke from an air fryer usually mean?",
+   "answers": [
+    "Grease or fat is burning",
+    "It's done cooking",
+    "The fan is broken",
+    "There's too much water"
+   ],
+   "fact": "Black smoke means food is stuck on the heating element.",
+   "card": "how-air-fryers-work",
+   "source": {
+    "name": "Brunchlore card #65: An air fryer is a tiny convection oven",
+    "url": "https://brunchlore.com/how-air-fryers-work/"
+   }
+  },
+  {
+   "id": "c066",
+   "cat": "DIY & Tech",
+   "q": "What does a layer of gravel at the bottom of a flower pot actually do?",
+   "answers": [
+    "Makes drainage worse",
+    "Makes drainage better",
+    "Feeds the roots",
+    "Keeps bugs out"
+   ],
+   "fact": "A WSU horticulturist calls it a myth that refuses to die.",
+   "card": "container-gardens-and-the-gravel-myth",
+   "source": {
+    "name": "Brunchlore card #66: Container gardens: skip the gravel at the bottom",
+    "url": "https://brunchlore.com/container-gardens-and-the-gravel-myth/"
+   }
+  },
+  {
+   "id": "c067",
+   "cat": "DIY & Tech",
+   "q": "Gardeners love using which farm item as a vegetable trellis?",
+   "answers": [
+    "A cattle panel",
+    "A hay bale",
+    "A wagon wheel",
+    "A horse saddle"
+   ],
+   "fact": "Cut a 16-foot panel in half and you get two sturdy trellises.",
+   "card": "cattle-panel-trellis",
+   "source": {
+    "name": "Brunchlore card #67: Why gardeners love a fence made for cows",
+    "url": "https://brunchlore.com/cattle-panel-trellis/"
+   }
+  },
+  {
+   "id": "c068",
+   "cat": "Science",
+   "q": "Baker's yeast survives freezing partly thanks to channels that move what?",
+   "answers": [
+    "Water",
+    "Sugar",
+    "Oxygen",
+    "Salt"
+   ],
+   "fact": "These channels are called aquaporins.",
+   "card": "how-water-moves-in-yeast",
+   "source": {
+    "name": "Brunchlore card #68: How a single yeast cell survives the freezer",
+    "url": "https://brunchlore.com/how-water-moves-in-yeast/"
+   }
+  },
+  {
+   "id": "c069",
+   "cat": "History",
+   "q": "John Mason patented his threaded fruit jar in which year?",
+   "answers": [
+    "1858",
+    "1776",
+    "1901",
+    "1920"
+   ],
+   "fact": "The two-piece lid traces back to that patent.",
+   "card": "mason-jar-and-fabric-covers",
+   "source": {
+    "name": "Brunchlore card #69: The Mason jar, and why its lid comes in two pieces",
+    "url": "https://brunchlore.com/mason-jar-and-fabric-covers/"
+   }
+  },
+  {
+   "id": "c070",
+   "cat": "DIY & Tech",
+   "q": "Classroom document cameras replaced which older machine?",
+   "answers": [
+    "Overhead projectors",
+    "Chalkboards",
+    "Slide rules",
+    "Typewriters"
+   ],
+   "fact": "The University at Buffalo retired its overheads in 2016.",
+   "card": "phone-document-camera",
+   "source": {
+    "name": "Brunchlore card #70: Make a document camera from your phone",
+    "url": "https://brunchlore.com/phone-document-camera/"
+   }
+  },
+  {
+   "id": "c071",
+   "cat": "History",
+   "q": "Which future author of Moby-Dick campaigned against flogging in the US Navy?",
+   "answers": [
+    "Herman Melville",
+    "Mark Twain",
+    "Edgar Allan Poe",
+    "Walt Whitman"
+   ],
+   "fact": "Congress abolished flogging on Navy ships in 1850.",
+   "card": "end-of-military-flogging",
+   "source": {
+    "name": "Brunchlore card #71: When the Navy put away the whip",
+    "url": "https://brunchlore.com/end-of-military-flogging/"
+   }
+  },
+  {
+   "id": "c072",
+   "cat": "Parents' Corner",
+   "q": "According to the US Geological Survey, where does the ocean's salt come from?",
+   "answers": [
+    "Rocks on land",
+    "Fish",
+    "Undersea volcanoes only",
+    "Melting icebergs"
+   ],
+   "fact": "Rain wears down rocks and rivers carry the salt to the sea.",
+   "card": "why-is-the-ocean-salty",
+   "source": {
+    "name": "Brunchlore card #72: Why the ocean is salty: blame the rocks",
+    "url": "https://brunchlore.com/why-is-the-ocean-salty/"
+   }
+  },
+  {
+   "id": "c073",
+   "cat": "Parents' Corner",
+   "q": "What is the theory that people drift toward things that sound like their own names?",
+   "answers": [
+    "Implicit egotism",
+    "Name gravity",
+    "The Dennis effect",
+    "Nominal bias"
+   ],
+   "fact": "A Wharton professor later explained much of it away.",
+   "card": "is-dennis-a-dentist",
+   "source": {
+    "name": "Brunchlore card #73: Is Dennis more likely to be a dentist?",
+    "url": "https://brunchlore.com/is-dennis-a-dentist/"
+   }
+  },
+  {
+   "id": "c074",
+   "cat": "Parents' Corner",
+   "q": "The velvet Fauntleroy suit came from which 1886 children's book?",
+   "answers": [
+    "Little Lord Fauntleroy",
+    "Peter Pan",
+    "The Secret Garden",
+    "Tom Sawyer"
+   ],
+   "fact": "Frances Hodgson Burnett also wrote The Secret Garden.",
+   "card": "little-lord-fauntleroy-suit",
+   "source": {
+    "name": "Brunchlore card #74: The velvet suit that a generation of boys never forgave",
+    "url": "https://brunchlore.com/little-lord-fauntleroy-suit/"
+   }
+  },
+  {
+   "id": "c075",
+   "cat": "Parents' Corner",
+   "q": "Why can we see the Moon during the day?",
+   "answers": [
+    "It reflects sunlight and is bright enough to show",
+    "It makes its own light",
+    "It moves closer in the daytime",
+    "The sky is darker near the Moon"
+   ],
+   "fact": "The stars are up there too. The bright sky just drowns them out.",
+   "card": "why-is-the-moon-out-during-the-day",
+   "source": {
+    "name": "Brunchlore card #75: Why the Moon shows up for the day shift",
+    "url": "https://brunchlore.com/why-is-the-moon-out-during-the-day/"
+   }
+  },
+  {
+   "id": "c076",
+   "cat": "Parents' Corner",
+   "q": "What did John B. Watson's 1928 parenting book advise doing with your kids in the morning?",
+   "answers": [
+    "Shake hands with them",
+    "Sing to them",
+    "Feed them cereal",
+    "Let them sleep in"
+   ],
+   "fact": "\"Never hug and kiss them,\" he wrote.",
+   "card": "dont-kiss-the-baby",
+   "source": {
+    "name": "Brunchlore card #76: When experts told parents to shake hands with their toddlers",
+    "url": "https://brunchlore.com/dont-kiss-the-baby/"
+   }
+  },
+  {
+   "id": "c077",
+   "cat": "Parents' Corner",
+   "q": "The Social Security baby name lists go back to which year?",
+   "answers": [
+    "1880",
+    "1776",
+    "1935",
+    "1997"
+   ],
+   "fact": "The agency started compiling them in 1997, then reached back.",
+   "card": "where-baby-name-lists-come-from",
+   "source": {
+    "name": "Brunchlore card #77: Where the baby name list comes from (and why 'Baby' is on it)",
+    "url": "https://brunchlore.com/where-baby-name-lists-come-from/"
+   }
+  },
+  {
+   "id": "c078",
+   "cat": "Parents' Corner",
+   "q": "Where do a leaf's fall yellows come from?",
+   "answers": [
+    "They were under the green all summer",
+    "Frost paints them",
+    "The tree adds them in fall",
+    "Sunburn"
+   ],
+   "fact": "The green chlorophyll fades and reveals carotenoids.",
+   "card": "why-leaves-change-color",
+   "source": {
+    "name": "Brunchlore card #78: Leaves don't turn yellow. They were yellow all along.",
+    "url": "https://brunchlore.com/why-leaves-change-color/"
+   }
+  },
+  {
+   "id": "c079",
+   "cat": "Parents' Corner",
+   "q": "In what year did the \"helicopter parent\" metaphor first appear in a book?",
+   "answers": [
+    "1969",
+    "1949",
+    "1995",
+    "2008"
+   ],
+   "fact": "It came from Haim Ginott's Between Parent and Teenager.",
+   "card": "where-helicopter-parent-came-from",
+   "source": {
+    "name": "Brunchlore card #79: The helicopter parent took off in 1969",
+    "url": "https://brunchlore.com/where-helicopter-parent-came-from/"
+   }
+  },
+  {
+   "id": "c080",
+   "cat": "Parents' Corner",
+   "q": "In one study, people matched a stranger's face to their real name how well?",
+   "answers": [
+    "Better than chance",
+    "Never better than chance",
+    "Perfectly",
+    "Only with twins"
+   ],
+   "fact": "A computer beat a coin flip too.",
+   "card": "do-we-look-like-our-names",
+   "source": {
+    "name": "Brunchlore card #80: Do you look like a 'Dan'? Strangers might guess yes",
+    "url": "https://brunchlore.com/do-we-look-like-our-names/"
+   }
+  },
+  {
+   "id": "c081",
+   "cat": "Science",
+   "q": "In 2023, what did a Caltech satellite power with energy beamed across space?",
+   "answers": [
+    "Two tiny LEDs",
+    "A whole city block",
+    "A laptop",
+    "A car"
+   ],
+   "fact": "Japan's OHISAMA satellite has not flown yet.",
+   "card": "solar-power-beamed-from-space",
+   "source": {
+    "name": "Brunchlore card #81: Has anyone beamed solar power down from space yet?",
+    "url": "https://brunchlore.com/solar-power-beamed-from-space/"
+   }
+  },
+  {
+   "id": "c082",
+   "cat": "History",
+   "q": "What was the name of Henry VIII's fool, one man allowed to tease the king?",
+   "answers": [
+    "Will Somer",
+    "Tom Fool",
+    "Jack Point",
+    "Robin Goodfellow"
+   ],
+   "fact": "He called the king's auditors \"frauditers.\"",
+   "card": "the-fool-who-teased-henry-viii",
+   "source": {
+    "name": "Brunchlore card #82: The one man allowed to tease Henry VIII",
+    "url": "https://brunchlore.com/the-fool-who-teased-henry-viii/"
+   }
+  },
+  {
+   "id": "c083",
+   "cat": "Food",
+   "q": "According to Herodotus, the Babylonians used oil made only from which plant?",
+   "answers": [
+    "Sesame",
+    "Olive",
+    "Walnut",
+    "Coconut"
+   ],
+   "fact": "That's a fine reason for sesame to get the magic password.",
+   "card": "sesame-lore",
+   "source": {
+    "name": "Brunchlore card #83: Why sesame gets the magic password",
+    "url": "https://brunchlore.com/sesame-lore/"
+   }
+  },
+  {
+   "id": "c084",
+   "cat": "Words",
+   "q": "In Homer's Odyssey, who stands forever in a lake he can never drink from?",
+   "answers": [
+    "Tantalus",
+    "Sisyphus",
+    "Prometheus",
+    "Narcissus"
+   ],
+   "fact": "His punishment gave us the word \"tantalize.\"",
+   "card": "tantalus-out-of-reach",
+   "source": {
+    "name": "Brunchlore card #84: The king who gave us the word tantalize",
+    "url": "https://brunchlore.com/tantalus-out-of-reach/"
+   }
+  },
+  {
+   "id": "c085",
+   "cat": "Science",
+   "q": "Adding the numbers 1 through 100, like young Gauss, gives what?",
+   "answers": [
+    "5,050",
+    "10,000",
+    "5,000",
+    "1,010"
+   ],
+   "fact": "Fifty pairs of 101 each.",
+   "card": "gauss-and-the-schoolmaster",
+   "source": {
+    "name": "Brunchlore card #85: Did little Gauss really add 1 to 100?",
+    "url": "https://brunchlore.com/gauss-and-the-schoolmaster/"
+   }
+  },
+  {
+   "id": "c086",
+   "cat": "Parents' Corner",
+   "q": "In the oldest source, what did Diogenes say he was looking for with his lamp?",
+   "answers": [
+    "A man",
+    "An honest man",
+    "His lost dog",
+    "The sunrise"
+   ],
+   "fact": "\"Honest\" was added by later retellings.",
+   "card": "diogenes-and-the-lamp",
+   "source": {
+    "name": "Brunchlore card #86: Was Diogenes really looking for an honest man?",
+    "url": "https://brunchlore.com/diogenes-and-the-lamp/"
+   }
+  },
+  {
+   "id": "c087",
+   "cat": "History",
+   "q": "According to Suetonius, what did Caesar say as he crossed the Rubicon?",
+   "answers": [
+    "The die is cast",
+    "Veni, vidi, vici",
+    "Et tu, Brute?",
+    "Carpe diem"
+   ],
+   "fact": "Plutarch has it in Greek as \"Let the die be cast.\"",
+   "card": "caesar-crosses-the-rubicon",
+   "source": {
+    "name": "Brunchlore card #87: What did Caesar really say at the Rubicon?",
+    "url": "https://brunchlore.com/caesar-crosses-the-rubicon/"
+   }
+  },
+  {
+   "id": "c088",
+   "cat": "Science",
+   "q": "Who gave every plant a two-word Latin name in his 1753 Species Plantarum?",
+   "answers": [
+    "Carl Linnaeus",
+    "Charles Darwin",
+    "Gregor Mendel",
+    "Aristotle"
+   ],
+   "fact": "Before him, the tomato's name was a whole Latin sentence.",
+   "card": "linnaeus-named-every-plant-twice",
+   "source": {
+    "name": "Brunchlore card #88: Did Linnaeus really name every plant twice?",
+    "url": "https://brunchlore.com/linnaeus-named-every-plant-twice/"
+   }
+  },
+  {
+   "id": "c089",
+   "cat": "History",
+   "q": "In 218 BC, Hannibal crossed the Alps with an army and what famous animals?",
+   "answers": [
+    "War elephants",
+    "Camels",
+    "Bears",
+    "Lions"
+   ],
+   "fact": "He took the heights at night after the guards went home.",
+   "card": "hannibal-crosses-the-alps",
+   "source": {
+    "name": "Brunchlore card #89: Did Hannibal wait for someone to open the Alps?",
+    "url": "https://brunchlore.com/hannibal-crosses-the-alps/"
+   }
+  },
+  {
+   "id": "c090",
+   "cat": "Food",
+   "q": "Which vegetable did ancient Greek comic poets prescribe for a hangover?",
+   "answers": [
+    "Boiled cabbage",
+    "Raw onion",
+    "Garlic soup",
+    "Pickled beets"
+   ],
+   "fact": "\"Take some boil'd cabbage when you wake.\"",
+   "card": "ancient-hangover-cabbage",
+   "source": {
+    "name": "Brunchlore card #90: The ancient Greek morning-after ran on cabbage",
+    "url": "https://brunchlore.com/ancient-hangover-cabbage/"
+   }
+  },
+  {
+   "id": "c091",
+   "cat": "History",
+   "q": "Where were many of the nastiest pamphlets about Marie Antoinette printed and smuggled from?",
+   "answers": [
+    "London",
+    "Vienna",
+    "Rome",
+    "Madrid"
+   ],
+   "fact": "Louis XVI, unlike his grandfather, did not have a mistress.",
+   "card": "the-pamphlets-that-haunted-louis-xvi",
+   "source": {
+    "name": "Brunchlore card #91: The London gossip sheets that haunted Louis XVI",
+    "url": "https://brunchlore.com/the-pamphlets-that-haunted-louis-xvi/"
+   }
+  },
+  {
+   "id": "h4d6595",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Middle East",
+   "q": "Which ancient people developed cuneiform, one of the first writing systems?",
+   "answers": [
+    "The Sumerians",
+    "The Romans",
+    "The Maya",
+    "The Vikings"
+   ],
+   "fact": "Cuneiform means \"wedge-shaped,\" from the marks a reed pressed into wet clay.",
+   "source": {
+    "name": "Britannica: Cuneiform",
+    "url": "https://www.britannica.com/topic/cuneiform"
+   }
+  },
+  {
+   "id": "h3128e6",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Middle East",
+   "q": "Which Babylonian king is famous for an early written law code?",
+   "answers": [
+    "Hammurabi",
+    "Nebuchadnezzar",
+    "Cyrus",
+    "Sargon"
+   ],
+   "fact": "His laws were carved on a tall stone stela now in the Louvre.",
+   "source": {
+    "name": "Britannica: Code of Hammurabi",
+    "url": "https://www.britannica.com/topic/Code-of-Hammurabi"
+   }
+  },
+  {
+   "id": "h0b67f6",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Africa",
+   "q": "Which pharaoh is the Great Pyramid of Giza believed to have been built for?",
+   "answers": [
+    "Khufu",
+    "Tutankhamun",
+    "Ramses II",
+    "Cleopatra"
+   ],
+   "fact": "It was the tallest human-made structure on Earth for thousands of years.",
+   "source": {
+    "name": "Britannica: Pyramids of Giza",
+    "url": "https://www.britannica.com/topic/Pyramids-of-Giza"
+   }
+  },
+  {
+   "id": "hba2952",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Africa",
+   "q": "Which stone helped scholars finally read Egyptian hieroglyphs?",
+   "answers": [
+    "The Rosetta Stone",
+    "The Blarney Stone",
+    "The Moabite Stone",
+    "The Stone of Scone"
+   ],
+   "fact": "It carries the same decree in hieroglyphs, demotic and Greek.",
+   "source": {
+    "name": "Britannica: Rosetta Stone",
+    "url": "https://www.britannica.com/topic/Rosetta-Stone"
+   }
+  },
+  {
+   "id": "he82da3",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Africa",
+   "q": "Who announced the decipherment of Egyptian hieroglyphs in 1822?",
+   "answers": [
+    "Jean-François Champollion",
+    "Howard Carter",
+    "Napoleon Bonaparte",
+    "Thomas Young"
+   ],
+   "fact": "He worked from the Rosetta Stone and other inscriptions.",
+   "source": {
+    "name": "Britannica: Jean-François Champollion",
+    "url": "https://www.britannica.com/biography/Jean-Francois-Champollion"
+   }
+  },
+  {
+   "id": "h93c34e",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Africa",
+   "q": "In what year did Howard Carter find Tutankhamun's tomb?",
+   "answers": [
+    "1922",
+    "1799",
+    "1878",
+    "1955"
+   ],
+   "fact": "It was the most intact royal tomb ever found in the Valley of the Kings.",
+   "source": {
+    "name": "Britannica: Tutankhamun",
+    "url": "https://www.britannica.com/biography/Tutankhamun"
+   }
+  },
+  {
+   "id": "h26edee",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Africa",
+   "q": "Which woman ruled Egypt as pharaoh and is often shown wearing a false beard?",
+   "answers": [
+    "Hatshepsut",
+    "Nefertiti",
+    "Cleopatra VII",
+    "Isis"
+   ],
+   "fact": "Official portraits showed her with the pharaoh's ceremonial beard.",
+   "source": {
+    "name": "Britannica: Hatshepsut",
+    "url": "https://www.britannica.com/biography/Hatshepsut"
+   }
+  },
+  {
+   "id": "he8742d",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Africa",
+   "q": "The ancient kingdom of Kush, south of Egypt, built pyramids in what is now which country?",
+   "answers": [
+    "Sudan",
+    "Morocco",
+    "Kenya",
+    "Libya"
+   ],
+   "fact": "Kushite kings even ruled Egypt as its 25th dynasty.",
+   "source": {
+    "name": "Britannica: Kush",
+    "url": "https://www.britannica.com/place/Kush-ancient-kingdom-Africa"
+   }
+  },
+  {
+   "id": "h0e6a6c",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Europe",
+   "q": "Which city-state was famous for raising its boys as soldiers from age seven?",
+   "answers": [
+    "Sparta",
+    "Athens",
+    "Corinth",
+    "Thebes"
+   ],
+   "fact": "The training system was called the agoge.",
+   "source": {
+    "name": "Britannica: Sparta",
+    "url": "https://www.britannica.com/place/Sparta"
+   }
+  },
+  {
+   "id": "h20272d",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Europe",
+   "q": "According to tradition, the first ancient Olympic Games were held in what year?",
+   "answers": [
+    "776 BC",
+    "1200 BC",
+    "300 BC",
+    "AD 100"
+   ],
+   "fact": "The games honored Zeus at Olympia.",
+   "source": {
+    "name": "Britannica: Olympic Games",
+    "url": "https://www.britannica.com/sports/Olympic-Games"
+   }
+  },
+  {
+   "id": "h6ea60e",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Europe",
+   "q": "Who was the teacher of Alexander the Great?",
+   "answers": [
+    "Aristotle",
+    "Socrates",
+    "Plato",
+    "Homer"
+   ],
+   "fact": "Philip II of Macedon hired him to tutor his teenage son.",
+   "source": {
+    "name": "Britannica: Aristotle",
+    "url": "https://www.britannica.com/biography/Aristotle"
+   }
+  },
+  {
+   "id": "h63b671",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Europe",
+   "q": "Which Athenian philosopher was sentenced to death by drinking hemlock?",
+   "answers": [
+    "Socrates",
+    "Plato",
+    "Pythagoras",
+    "Diogenes"
+   ],
+   "fact": "He was convicted in 399 BC of impiety and corrupting the youth.",
+   "source": {
+    "name": "Britannica: Socrates",
+    "url": "https://www.britannica.com/biography/Socrates"
+   }
+  },
+  {
+   "id": "h6fbec4",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Europe",
+   "q": "Who is often called the \"Father of History\"?",
+   "answers": [
+    "Herodotus",
+    "Thucydides",
+    "Homer",
+    "Livy"
+   ],
+   "fact": "His Histories tell of the wars between Greece and Persia.",
+   "source": {
+    "name": "Britannica: Herodotus",
+    "url": "https://www.britannica.com/biography/Herodotus-Greek-historian"
+   }
+  },
+  {
+   "id": "hdaa6f9",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Europe",
+   "q": "At which battle in 480 BC did 300 Spartans make a famous stand?",
+   "answers": [
+    "Thermopylae",
+    "Marathon",
+    "Troy",
+    "Actium"
+   ],
+   "fact": "King Leonidas led the Greek defense of the narrow pass.",
+   "source": {
+    "name": "Britannica: Battle of Thermopylae",
+    "url": "https://www.britannica.com/event/Battle-of-Thermopylae-Greek-history-480-BC"
+   }
+  },
+  {
+   "id": "h7b53e7",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Europe",
+   "q": "Which volcano buried Pompeii in AD 79?",
+   "answers": [
+    "Mount Vesuvius",
+    "Mount Etna",
+    "Stromboli",
+    "Mount Olympus"
+   ],
+   "fact": "The ash preserved the town in remarkable detail.",
+   "source": {
+    "name": "Britannica: Pompeii",
+    "url": "https://www.britannica.com/place/Pompeii"
+   }
+  },
+  {
+   "id": "h786223",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Europe",
+   "q": "On what date was Julius Caesar assassinated?",
+   "answers": [
+    "The Ides of March",
+    "New Year's Day",
+    "The summer solstice",
+    "Christmas Eve"
+   ],
+   "fact": "The Ides of March is March 15. The year was 44 BC.",
+   "source": {
+    "name": "Britannica: Julius Caesar",
+    "url": "https://www.britannica.com/biography/Julius-Caesar-Roman-ruler"
+   }
+  },
+  {
+   "id": "h5b3eed",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Europe",
+   "q": "Who became Rome's first emperor?",
+   "answers": [
+    "Augustus",
+    "Julius Caesar",
+    "Nero",
+    "Romulus"
+   ],
+   "fact": "He was Caesar's adopted heir, born Octavian.",
+   "source": {
+    "name": "Britannica: Augustus",
+    "url": "https://www.britannica.com/biography/Augustus-Roman-emperor"
+   }
+  },
+  {
+   "id": "h62d05b",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Europe",
+   "q": "Which Roman emperor built a wall across northern Britain?",
+   "answers": [
+    "Hadrian",
+    "Caligula",
+    "Constantine",
+    "Marcus Aurelius"
+   ],
+   "fact": "Hadrian's Wall ran about 73 miles coast to coast.",
+   "source": {
+    "name": "Britannica: Hadrian's Wall",
+    "url": "https://www.britannica.com/topic/Hadrians-Wall"
+   }
+  },
+  {
+   "id": "h060d26",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Europe",
+   "q": "Which Roman building, with its huge unsupported concrete dome, still stands in Rome?",
+   "answers": [
+    "The Pantheon",
+    "The Colosseum",
+    "The Parthenon",
+    "The Forum"
+   ],
+   "fact": "Its dome is still the world's largest of unreinforced concrete.",
+   "source": {
+    "name": "Britannica: Pantheon",
+    "url": "https://www.britannica.com/topic/Pantheon-building-Rome-Italy"
+   }
+  },
+  {
+   "id": "hde1173",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Europe",
+   "q": "Which gladiator led a huge slave revolt against Rome in 73 BC?",
+   "answers": [
+    "Spartacus",
+    "Maximus",
+    "Brutus",
+    "Commodus"
+   ],
+   "fact": "His army grew to tens of thousands before it was crushed.",
+   "source": {
+    "name": "Britannica: Spartacus",
+    "url": "https://www.britannica.com/biography/Spartacus-Roman-gladiator"
+   }
+  },
+  {
+   "id": "h5fbf24",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Europe",
+   "q": "Which emperor made Byzantium his new capital, later called Constantinople?",
+   "answers": [
+    "Constantine I",
+    "Justinian",
+    "Augustus",
+    "Theodosius"
+   ],
+   "fact": "Today the city is Istanbul.",
+   "source": {
+    "name": "Britannica: Constantine I",
+    "url": "https://www.britannica.com/biography/Constantine-I-Roman-emperor"
+   }
+  },
+  {
+   "id": "h760259",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Europe",
+   "q": "In what year is the Western Roman Empire traditionally said to have fallen?",
+   "answers": [
+    "AD 476",
+    "AD 1066",
+    "AD 79",
+    "AD 1453"
+   ],
+   "fact": "A Germanic leader, Odoacer, deposed the last western emperor.",
+   "source": {
+    "name": "Britannica: Fall of Rome",
+    "url": "https://www.britannica.com/event/fall-of-Rome"
+   }
+  },
+  {
+   "id": "h89c7c8",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Asia",
+   "q": "Which Chinese emperor unified China in 221 BC and was buried with the Terracotta Army?",
+   "answers": [
+    "Qin Shi Huang",
+    "Kublai Khan",
+    "Emperor Wu",
+    "Puyi"
+   ],
+   "fact": "The name China may come from his Qin dynasty.",
+   "source": {
+    "name": "Britannica: Qin Shi Huang",
+    "url": "https://www.britannica.com/biography/Shihuangdi"
+   }
+  },
+  {
+   "id": "h2b367d",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Asia",
+   "q": "About how many life-size clay soldiers are thought to be in the Terracotta Army?",
+   "answers": [
+    "About 8,000",
+    "About 80",
+    "About 800",
+    "About 80,000"
+   ],
+   "fact": "Farmers digging a well found the first figures in 1974.",
+   "source": {
+    "name": "Britannica: Terracotta Army",
+    "url": "https://www.britannica.com/topic/terra-cotta-army"
+   }
+  },
+  {
+   "id": "h4473da",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Asia",
+   "q": "Which Chinese thinker taught respect for family, ritual and good government around 500 BC?",
+   "answers": [
+    "Confucius",
+    "Laozi",
+    "Sun Tzu",
+    "Mencius"
+   ],
+   "fact": "His sayings were collected as the Analects.",
+   "source": {
+    "name": "Britannica: Confucius",
+    "url": "https://www.britannica.com/biography/Confucius"
+   }
+  },
+  {
+   "id": "hed0fc8",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Asia",
+   "q": "Which ancient Chinese general is credited with The Art of War?",
+   "answers": [
+    "Sun Tzu",
+    "Cao Cao",
+    "Genghis Khan",
+    "Zheng He"
+   ],
+   "fact": "Business schools still quote it.",
+   "source": {
+    "name": "Britannica: Sunzi",
+    "url": "https://www.britannica.com/biography/Sunzi"
+   }
+  },
+  {
+   "id": "haf2522",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Asia",
+   "q": "Which Indus Valley city had planned streets, drains and a \"Great Bath\"?",
+   "answers": [
+    "Mohenjo-daro",
+    "Babylon",
+    "Ur",
+    "Persepolis"
+   ],
+   "fact": "The Indus script on its seals has never been deciphered.",
+   "source": {
+    "name": "Britannica: Mohenjo-daro",
+    "url": "https://www.britannica.com/place/Mohenjo-daro"
+   }
+  },
+  {
+   "id": "h9325c6",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Asia",
+   "q": "Which Indian emperor gave up war and spread Buddhism after the bloody conquest of Kalinga?",
+   "answers": [
+    "Ashoka",
+    "Akbar",
+    "Chandragupta II",
+    "Shah Jahan"
+   ],
+   "fact": "His edicts were carved on pillars and rocks across India.",
+   "source": {
+    "name": "Britannica: Ashoka",
+    "url": "https://www.britannica.com/biography/Ashoka"
+   }
+  },
+  {
+   "id": "h647cb0",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Asia",
+   "q": "The trade routes linking China with the Mediterranean are known by what name?",
+   "answers": [
+    "The Silk Road",
+    "The Spice Line",
+    "The Jade Way",
+    "The Amber Road"
+   ],
+   "fact": "The name was coined by a German geographer in 1877.",
+   "source": {
+    "name": "Britannica: Silk Road",
+    "url": "https://www.britannica.com/topic/Silk-Road-trade-route"
+   }
+  },
+  {
+   "id": "he014f1",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Middle East",
+   "q": "Which Persian king founded the Achaemenid Empire and freed the Jews in Babylon?",
+   "answers": [
+    "Cyrus the Great",
+    "Darius III",
+    "Xerxes",
+    "Nebuchadnezzar"
+   ],
+   "fact": "A clay barrel inscription, the Cyrus Cylinder, records his policies.",
+   "source": {
+    "name": "Britannica: Cyrus II",
+    "url": "https://www.britannica.com/biography/Cyrus-II"
+   }
+  },
+  {
+   "id": "h3d0d64",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Middle East",
+   "q": "Which seafaring people's alphabet became the ancestor of the Greek and Latin alphabets?",
+   "answers": [
+    "The Phoenicians",
+    "The Egyptians",
+    "The Hittites",
+    "The Sumerians"
+   ],
+   "fact": "Their city of Carthage later fought Rome.",
+   "source": {
+    "name": "Britannica: Phoenician alphabet",
+    "url": "https://www.britannica.com/topic/Phoenician-alphabet"
+   }
+  },
+  {
+   "id": "h59a455",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Middle East",
+   "q": "Which ancient city did Rome destroy at the end of the Third Punic War in 146 BC?",
+   "answers": [
+    "Carthage",
+    "Troy",
+    "Babylon",
+    "Athens"
+   ],
+   "fact": "Carthage was Hannibal's home city in North Africa.",
+   "source": {
+    "name": "Britannica: Carthage",
+    "url": "https://www.britannica.com/place/Carthage-ancient-city-Tunisia"
+   }
+  },
+  {
+   "id": "h2b30db",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Middle East",
+   "q": "Which city is carved into rose-red sandstone cliffs in Jordan?",
+   "answers": [
+    "Petra",
+    "Palmyra",
+    "Jericho",
+    "Damascus"
+   ],
+   "fact": "It was the capital of the Nabataean kingdom.",
+   "source": {
+    "name": "Britannica: Petra",
+    "url": "https://www.britannica.com/place/Petra-ancient-city-Jordan"
+   }
+  },
+  {
+   "id": "h90cfe5",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Americas",
+   "q": "Which civilization carved colossal stone heads in Mexico's Gulf Coast?",
+   "answers": [
+    "The Olmec",
+    "The Inca",
+    "The Aztec",
+    "The Navajo"
+   ],
+   "fact": "Some heads weigh more than 20 tons.",
+   "source": {
+    "name": "Britannica: Olmec",
+    "url": "https://www.britannica.com/topic/Olmec"
+   }
+  },
+  {
+   "id": "hb85c2a",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Americas",
+   "q": "The ancient Maya are known for which mathematical idea, centuries before Europe?",
+   "answers": [
+    "The concept of zero",
+    "The decimal point",
+    "Negative numbers",
+    "Calculus"
+   ],
+   "fact": "Their calendar tracked cycles of thousands of years.",
+   "source": {
+    "name": "Britannica: Maya",
+    "url": "https://www.britannica.com/topic/Maya-people"
+   }
+  },
+  {
+   "id": "h39fc6c",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Americas",
+   "q": "Which great city near Mexico City had the Pyramid of the Sun?",
+   "answers": [
+    "Teotihuacan",
+    "Tenochtitlan",
+    "Chichén Itzá",
+    "Cusco"
+   ],
+   "fact": "The Aztecs found it already in ruins and gave it its name.",
+   "source": {
+    "name": "Britannica: Teotihuacan",
+    "url": "https://www.britannica.com/place/Teotihuacan"
+   }
+  },
+  {
+   "id": "h6f2551",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Americas",
+   "q": "Which ancient desert designs in Peru are best seen from the air?",
+   "answers": [
+    "The Nazca Lines",
+    "Machu Picchu",
+    "The Serpent Mound",
+    "Chan Chan"
+   ],
+   "fact": "Figures include a hummingbird, a monkey and a spider.",
+   "source": {
+    "name": "Britannica: Nazca Lines",
+    "url": "https://www.britannica.com/topic/Nazca-Lines"
+   }
+  },
+  {
+   "id": "h40194b",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Americas",
+   "q": "Which ancient Native American city near today's St. Louis was the largest north of Mexico?",
+   "answers": [
+    "Cahokia",
+    "Mesa Verde",
+    "Chaco Canyon",
+    "Jamestown"
+   ],
+   "fact": "Its Monks Mound is the largest earthwork in the Americas.",
+   "source": {
+    "name": "Britannica: Cahokia Mounds",
+    "url": "https://www.britannica.com/place/Cahokia-Mounds"
+   }
+  },
+  {
+   "id": "hd8dca4",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Europe",
+   "q": "Which monument of huge standing stones on England's Salisbury Plain is aligned with the solstices?",
+   "answers": [
+    "Stonehenge",
+    "Newgrange",
+    "Avebury Ring",
+    "Carnac"
+   ],
+   "fact": "Its earliest phase dates to about 3000 BC.",
+   "source": {
+    "name": "Britannica: Stonehenge",
+    "url": "https://www.britannica.com/topic/Stonehenge"
+   }
+  },
+  {
+   "id": "h4c9f24",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Europe",
+   "q": "Which 5,000-year-old man was found frozen in the Alps in 1991?",
+   "answers": [
+    "Ötzi",
+    "Lucy",
+    "Tollund Man",
+    "Cheddar Man"
+   ],
+   "fact": "He carried a copper axe and had more than 60 tattoos.",
+   "source": {
+    "name": "Britannica: Ötzi",
+    "url": "https://www.britannica.com/topic/Otzi"
+   }
+  },
+  {
+   "id": "h3f2715",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Africa",
+   "q": "\"Lucy,\" found in Ethiopia in 1974, belongs to which species?",
+   "answers": [
+    "Australopithecus afarensis",
+    "Homo sapiens",
+    "Neanderthal",
+    "Homo erectus"
+   ],
+   "fact": "She lived about 3.2 million years ago.",
+   "source": {
+    "name": "Britannica: Lucy",
+    "url": "https://www.britannica.com/topic/Lucy-fossil"
+   }
+  },
+  {
+   "id": "h7ae68c",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Europe",
+   "q": "Which French cave has Ice Age paintings of horses and bulls discovered by teenagers in 1940?",
+   "answers": [
+    "Lascaux",
+    "Altamira",
+    "Chauvet",
+    "Les Eyzies"
+   ],
+   "fact": "The cave was closed to the public in 1963 to protect the art.",
+   "source": {
+    "name": "Britannica: Lascaux",
+    "url": "https://www.britannica.com/place/Lascaux"
+   }
+  },
+  {
+   "id": "hbc398a",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Oceania",
+   "q": "On which island stand nearly 1,000 giant stone statues called moai?",
+   "answers": [
+    "Easter Island (Rapa Nui)",
+    "Tahiti",
+    "Hawaii",
+    "Fiji"
+   ],
+   "fact": "The island belongs to Chile.",
+   "source": {
+    "name": "Britannica: Easter Island",
+    "url": "https://www.britannica.com/place/Easter-Island"
+   }
+  },
+  {
+   "id": "h251ff8",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Asia",
+   "q": "Which Japanese dynasty is the oldest continuous hereditary monarchy in the world?",
+   "answers": [
+    "Japan's imperial line",
+    "The Ming dynasty",
+    "The Mughal dynasty",
+    "The Joseon dynasty"
+   ],
+   "fact": "Tradition dates it to 660 BC.",
+   "source": {
+    "name": "Britannica: Emperor of Japan",
+    "url": "https://www.britannica.com/topic/emperor-of-Japan"
+   }
+  },
+  {
+   "id": "h71b335",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Europe",
+   "q": "Which wonder of the ancient world was a giant bronze statue at a Greek island harbor?",
+   "answers": [
+    "The Colossus of Rhodes",
+    "The Lighthouse of Alexandria",
+    "The Hanging Gardens",
+    "The Statue of Zeus"
+   ],
+   "fact": "It stood only about 54 years before an earthquake toppled it.",
+   "source": {
+    "name": "Britannica: Colossus of Rhodes",
+    "url": "https://www.britannica.com/topic/Colossus-of-Rhodes"
+   }
+  },
+  {
+   "id": "h7cd20d",
+   "cat": "History",
+   "era": "Ancient",
+   "region": "Africa",
+   "q": "Which famous library was founded in Egypt under the Ptolemies?",
+   "answers": [
+    "The Library of Alexandria",
+    "The Library of Pergamum",
+    "The Bodleian Library",
+    "The House of Wisdom"
+   ],
+   "fact": "Scholars there tried to collect every book in Greek.",
+   "source": {
+    "name": "Britannica: Library of Alexandria",
+    "url": "https://www.britannica.com/topic/Library-of-Alexandria"
+   }
+  },
+  {
+   "id": "he74bab",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Europe",
+   "q": "In what year did William the Conqueror win the Battle of Hastings?",
+   "answers": [
+    "1066",
+    "1215",
+    "966",
+    "1415"
+   ],
+   "fact": "The Bayeux Tapestry tells the story in about 230 feet of embroidery.",
+   "source": {
+    "name": "Britannica: Battle of Hastings",
+    "url": "https://www.britannica.com/event/Battle-of-Hastings"
+   }
+  },
+  {
+   "id": "h5166a6",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Europe",
+   "q": "Which English king agreed to Magna Carta in 1215?",
+   "answers": [
+    "King John",
+    "Richard the Lionheart",
+    "Henry VIII",
+    "William I"
+   ],
+   "fact": "It put the king under the law for the first time in writing.",
+   "source": {
+    "name": "Britannica: Magna Carta",
+    "url": "https://www.britannica.com/topic/Magna-Carta"
+   }
+  },
+  {
+   "id": "h388071",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Europe",
+   "q": "Who was crowned emperor of the Romans on Christmas Day in 800?",
+   "answers": [
+    "Charlemagne",
+    "Otto the Great",
+    "Clovis",
+    "Constantine"
+   ],
+   "fact": "He was crowned by Pope Leo III in Rome.",
+   "source": {
+    "name": "Britannica: Charlemagne",
+    "url": "https://www.britannica.com/biography/Charlemagne"
+   }
+  },
+  {
+   "id": "h951a30",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Europe",
+   "q": "Which Viking explorer reached North America around the year 1000?",
+   "answers": [
+    "Leif Erikson",
+    "Erik the Red",
+    "Ragnar Lothbrok",
+    "Harald Hardrada"
+   ],
+   "fact": "A Norse site at L'Anse aux Meadows in Newfoundland confirms the Vikings got there.",
+   "source": {
+    "name": "Britannica: Leif Eriksson",
+    "url": "https://www.britannica.com/biography/Leif-Eriksson"
+   }
+  },
+  {
+   "id": "hbbe432",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Europe",
+   "q": "Which pandemic killed roughly a third of Europe's people in the mid-1300s?",
+   "answers": [
+    "The Black Death",
+    "The Spanish flu",
+    "Smallpox",
+    "Cholera"
+   ],
+   "fact": "It reached Europe in 1347 through Mediterranean ports.",
+   "source": {
+    "name": "Britannica: Black Death",
+    "url": "https://www.britannica.com/event/Black-Death"
+   }
+  },
+  {
+   "id": "h82e283",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Europe",
+   "q": "How long did the Hundred Years' War between England and France actually last?",
+   "answers": [
+    "116 years",
+    "100 years",
+    "99 years",
+    "75 years"
+   ],
+   "fact": "It ran from 1337 to 1453, with long truces.",
+   "source": {
+    "name": "Britannica: Hundred Years' War",
+    "url": "https://www.britannica.com/event/Hundred-Years-War"
+   }
+  },
+  {
+   "id": "hcb3132",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Europe",
+   "q": "Which teenage peasant led French forces to lift the siege of Orléans in 1429?",
+   "answers": [
+    "Joan of Arc",
+    "Eleanor of Aquitaine",
+    "Catherine de' Medici",
+    "Marie Antoinette"
+   ],
+   "fact": "She was burned at the stake in 1431 and declared a saint in 1920.",
+   "source": {
+    "name": "Britannica: Saint Joan of Arc",
+    "url": "https://www.britannica.com/biography/Saint-Joan-of-Arc"
+   }
+  },
+  {
+   "id": "h116418",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Europe",
+   "q": "Who wrote The Canterbury Tales?",
+   "answers": [
+    "Geoffrey Chaucer",
+    "William Shakespeare",
+    "John Milton",
+    "Thomas Malory"
+   ],
+   "fact": "The pilgrims tell stories on the road to Canterbury.",
+   "source": {
+    "name": "Britannica: Geoffrey Chaucer",
+    "url": "https://www.britannica.com/biography/Geoffrey-Chaucer"
+   }
+  },
+  {
+   "id": "h571f58",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Europe",
+   "q": "Which Italian poet wrote the Divine Comedy, with its journey through Hell?",
+   "answers": [
+    "Dante Alighieri",
+    "Petrarch",
+    "Boccaccio",
+    "Virgil"
+   ],
+   "fact": "In the poem, the Roman poet Virgil is Dante's guide.",
+   "source": {
+    "name": "Britannica: Dante",
+    "url": "https://www.britannica.com/biography/Dante-Alighieri"
+   }
+  },
+  {
+   "id": "he24867",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Europe",
+   "q": "Which queen was married to the kings of both France and England?",
+   "answers": [
+    "Eleanor of Aquitaine",
+    "Isabella of Castile",
+    "Mary, Queen of Scots",
+    "Anne Boleyn"
+   ],
+   "fact": "Two of her sons, Richard and John, became kings of England.",
+   "source": {
+    "name": "Britannica: Eleanor of Aquitaine",
+    "url": "https://www.britannica.com/biography/Eleanor-of-Aquitaine"
+   }
+  },
+  {
+   "id": "h5e1ca9",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Europe",
+   "q": "Which Old English poem tells of a hero who fights the monster Grendel?",
+   "answers": [
+    "Beowulf",
+    "The Song of Roland",
+    "El Cid",
+    "The Nibelungenlied"
+   ],
+   "fact": "It survives in a single manuscript.",
+   "source": {
+    "name": "Britannica: Beowulf",
+    "url": "https://www.britannica.com/topic/Beowulf"
+   }
+  },
+  {
+   "id": "h5a654c",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Europe",
+   "q": "Which city fell to the Ottoman Turks in 1453?",
+   "answers": [
+    "Constantinople",
+    "Rome",
+    "Vienna",
+    "Athens"
+   ],
+   "fact": "Sultan Mehmed II's cannons broke its ancient walls.",
+   "source": {
+    "name": "Britannica: Fall of Constantinople",
+    "url": "https://www.britannica.com/event/Fall-of-Constantinople-1453"
+   }
+  },
+  {
+   "id": "ha8b532",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Europe",
+   "q": "Which 9th-century king of Wessex is the only English king called \"the Great\"?",
+   "answers": [
+    "Alfred",
+    "Canute",
+    "Edward",
+    "Harold"
+   ],
+   "fact": "A legend says he burned a peasant woman's cakes while lost in thought.",
+   "source": {
+    "name": "Britannica: Alfred",
+    "url": "https://www.britannica.com/biography/Alfred-king-of-Wessex"
+   }
+  },
+  {
+   "id": "h860504",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Asia",
+   "q": "Who founded the Mongol Empire?",
+   "answers": [
+    "Genghis Khan",
+    "Kublai Khan",
+    "Attila",
+    "Tamerlane"
+   ],
+   "fact": "It became the largest land empire in history.",
+   "source": {
+    "name": "Britannica: Genghis Khan",
+    "url": "https://www.britannica.com/biography/Genghis-Khan"
+   }
+  },
+  {
+   "id": "h270c77",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Asia",
+   "q": "Which Venetian traveler served at the court of Kublai Khan?",
+   "answers": [
+    "Marco Polo",
+    "Christopher Columbus",
+    "Ibn Battuta",
+    "Vasco da Gama"
+   ],
+   "fact": "He dictated his travels while in a Genoese prison.",
+   "source": {
+    "name": "Britannica: Marco Polo",
+    "url": "https://www.britannica.com/biography/Marco-Polo"
+   }
+  },
+  {
+   "id": "h8c1480",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Asia",
+   "q": "Which Chinese admiral led huge treasure fleets as far as East Africa in the early 1400s?",
+   "answers": [
+    "Zheng He",
+    "Sun Yat-sen",
+    "Koxinga",
+    "Yue Fei"
+   ],
+   "fact": "Some of his ships were among the largest wooden ships ever built.",
+   "source": {
+    "name": "Britannica: Zheng He",
+    "url": "https://www.britannica.com/biography/Zheng-He"
+   }
+  },
+  {
+   "id": "h51b88a",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Asia",
+   "q": "Which invention came out of China's Tang dynasty and was first used for fireworks and weapons?",
+   "answers": [
+    "Gunpowder",
+    "Paper",
+    "Silk",
+    "The compass"
+   ],
+   "fact": "Alchemists hunting for a life-extending elixir stumbled on it.",
+   "source": {
+    "name": "Britannica: Gunpowder",
+    "url": "https://www.britannica.com/technology/gunpowder"
+   }
+  },
+  {
+   "id": "hb57a7e",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Asia",
+   "q": "Which Cambodian temple, built in the 1100s, is the largest religious monument in the world?",
+   "answers": [
+    "Angkor Wat",
+    "Borobudur",
+    "Taj Mahal",
+    "Shwedagon"
+   ],
+   "fact": "It appears on Cambodia's national flag.",
+   "source": {
+    "name": "Britannica: Angkor Wat",
+    "url": "https://www.britannica.com/topic/Angkor-Wat"
+   }
+  },
+  {
+   "id": "hc39824",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Asia",
+   "q": "Which Japanese woman wrote The Tale of Genji, often called the world's first novel?",
+   "answers": [
+    "Murasaki Shikibu",
+    "Sei Shōnagon",
+    "Ono no Komachi",
+    "Empress Suiko"
+   ],
+   "fact": "She was a lady-in-waiting at the Heian court around 1000.",
+   "source": {
+    "name": "Britannica: Murasaki Shikibu",
+    "url": "https://www.britannica.com/biography/Murasaki-Shikibu"
+   }
+  },
+  {
+   "id": "h826c1f",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Asia",
+   "q": "In 1281, which storm helped wreck a Mongol fleet invading Japan, giving us a famous word?",
+   "answers": [
+    "Kamikaze, the \"divine wind\"",
+    "Tsunami",
+    "Typhoon Yuki",
+    "Shogun wind"
+   ],
+   "fact": "Japanese pilots borrowed the name in World War II.",
+   "source": {
+    "name": "Britannica: Kamikaze",
+    "url": "https://www.britannica.com/topic/kamikaze"
+   }
+  },
+  {
+   "id": "h3ebad2",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Asia",
+   "q": "Which Korean king introduced the Hangul alphabet in the 1440s?",
+   "answers": [
+    "Sejong the Great",
+    "Taejo",
+    "Gojong",
+    "Gwanggaeto"
+   ],
+   "fact": "Hangul Day is still celebrated in South Korea every October.",
+   "source": {
+    "name": "Britannica: Sejong",
+    "url": "https://www.britannica.com/biography/Sejong"
+   }
+  },
+  {
+   "id": "h22be66",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Africa",
+   "q": "Which king of Mali is often called the richest person in history?",
+   "answers": [
+    "Mansa Musa",
+    "Sundiata",
+    "Askia Muhammad",
+    "Shaka"
+   ],
+   "fact": "His 1324 pilgrimage to Mecca handed out so much gold it upset Cairo's economy.",
+   "source": {
+    "name": "Britannica: Mansa Musa",
+    "url": "https://www.britannica.com/biography/Musa-I-of-Mali"
+   }
+  },
+  {
+   "id": "h7e808a",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Africa",
+   "q": "Which West African city was famous for its scholars and libraries of manuscripts?",
+   "answers": [
+    "Timbuktu",
+    "Lagos",
+    "Dakar",
+    "Accra"
+   ],
+   "fact": "Its Sankore mosque was a great center of learning.",
+   "source": {
+    "name": "Britannica: Timbuktu",
+    "url": "https://www.britannica.com/place/Timbuktu"
+   }
+  },
+  {
+   "id": "hb6af3d",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Africa",
+   "q": "Which southern African stone city gave its name to a modern country?",
+   "answers": [
+    "Great Zimbabwe",
+    "Great Kenya",
+    "Great Zambia",
+    "Great Benin"
+   ],
+   "fact": "It was built without mortar between the 1100s and 1400s.",
+   "source": {
+    "name": "Britannica: Great Zimbabwe",
+    "url": "https://www.britannica.com/place/Great-Zimbabwe"
+   }
+  },
+  {
+   "id": "h8e5359",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Africa",
+   "q": "Churches in Lalibela, Ethiopia, were made in an unusual way. How?",
+   "answers": [
+    "Carved down into solid rock",
+    "Built of ice",
+    "Floated on rafts",
+    "Made of woven reeds"
+   ],
+   "fact": "There are 11 of them, cut from the rock in the 1100s and 1200s.",
+   "source": {
+    "name": "Britannica: Lalibela",
+    "url": "https://www.britannica.com/place/Lalibela"
+   }
+  },
+  {
+   "id": "hbeb03c",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Africa",
+   "q": "Which Moroccan scholar traveled about 75,000 miles in the 1300s?",
+   "answers": [
+    "Ibn Battuta",
+    "Ibn Khaldun",
+    "Averroes",
+    "Leo Africanus"
+   ],
+   "fact": "He visited West Africa, India, China and more.",
+   "source": {
+    "name": "Britannica: Ibn Battuta",
+    "url": "https://www.britannica.com/biography/Ibn-Battuta"
+   }
+  },
+  {
+   "id": "h683489",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Middle East",
+   "q": "Which Muslim leader recaptured Jerusalem from the Crusaders in 1187?",
+   "answers": [
+    "Saladin",
+    "Suleiman",
+    "Harun al-Rashid",
+    "Mehmed II"
+   ],
+   "fact": "Even his Crusader enemies praised his chivalry.",
+   "source": {
+    "name": "Britannica: Saladin",
+    "url": "https://www.britannica.com/biography/Saladin"
+   }
+  },
+  {
+   "id": "ha9332b",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Middle East",
+   "q": "In which city was the House of Wisdom, a great center of learning under the Abbasid caliphs?",
+   "answers": [
+    "Baghdad",
+    "Cairo",
+    "Córdoba",
+    "Damascus"
+   ],
+   "fact": "Scholars there translated Greek works into Arabic.",
+   "source": {
+    "name": "Britannica: House of Wisdom",
+    "url": "https://www.britannica.com/topic/Bayt-al-Hikmah"
+   }
+  },
+  {
+   "id": "h8fe85e",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Middle East",
+   "q": "Which Persian mathematician's name gave us the word \"algorithm\"?",
+   "answers": [
+    "Al-Khwarizmi",
+    "Omar Khayyam",
+    "Avicenna",
+    "Al-Biruni"
+   ],
+   "fact": "His book title also gave us the word \"algebra.\"",
+   "source": {
+    "name": "Britannica: al-Khwarizmi",
+    "url": "https://www.britannica.com/biography/al-Khwarizmi"
+   }
+  },
+  {
+   "id": "hca54a0",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Middle East",
+   "q": "Which Persian poet and astronomer wrote the Rubaiyat?",
+   "answers": [
+    "Omar Khayyam",
+    "Rumi",
+    "Hafez",
+    "Ferdowsi"
+   ],
+   "fact": "He also helped reform the calendar.",
+   "source": {
+    "name": "Britannica: Omar Khayyam",
+    "url": "https://www.britannica.com/biography/Omar-Khayyam-Persian-poet-and-astronomer"
+   }
+  },
+  {
+   "id": "h5e8d85",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Americas",
+   "q": "On what island in a lake did the Aztecs found their capital Tenochtitlan?",
+   "answers": [
+    "An island in Lake Texcoco",
+    "An island in Lake Titicaca",
+    "An island in the Caribbean",
+    "An island in Lake Michigan"
+   ],
+   "fact": "Mexico City stands on the same spot today.",
+   "source": {
+    "name": "Britannica: Tenochtitlán",
+    "url": "https://www.britannica.com/place/Tenochtitlan"
+   }
+  },
+  {
+   "id": "h84a266",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Americas",
+   "q": "The Inca kept records with knotted cords. What were they called?",
+   "answers": [
+    "Quipu",
+    "Codex",
+    "Wampum",
+    "Glyphs"
+   ],
+   "fact": "The Inca did not use any written script.",
+   "source": {
+    "name": "Britannica: Quipu",
+    "url": "https://www.britannica.com/topic/quipu"
+   }
+  },
+  {
+   "id": "hf3d4f0",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Americas",
+   "q": "Which cliff dwellings in Colorado were built by Ancestral Puebloans?",
+   "answers": [
+    "Mesa Verde",
+    "Cahokia",
+    "Chaco Ridge",
+    "Serpent Mound"
+   ],
+   "fact": "Cliff Palace there has about 150 rooms.",
+   "source": {
+    "name": "Britannica: Mesa Verde National Park",
+    "url": "https://www.britannica.com/place/Mesa-Verde-National-Park"
+   }
+  },
+  {
+   "id": "hf9633b",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Oceania",
+   "q": "Which people navigated by stars and swells to settle New Zealand around 1300?",
+   "answers": [
+    "The Māori's Polynesian ancestors",
+    "The Vikings",
+    "The Portuguese",
+    "The Chinese"
+   ],
+   "fact": "New Zealand was one of the last large landmasses people settled.",
+   "source": {
+    "name": "Britannica: Maori",
+    "url": "https://www.britannica.com/topic/Maori"
+   }
+  },
+  {
+   "id": "hf05dc7",
+   "cat": "History",
+   "era": "Medieval",
+   "region": "Europe",
+   "q": "Which printing press inventor printed a famous Bible in Mainz around 1455?",
+   "answers": [
+    "Johannes Gutenberg",
+    "William Caxton",
+    "Martin Luther",
+    "Aldus Manutius"
+   ],
+   "fact": "Movable metal type made books far cheaper.",
+   "source": {
+    "name": "Britannica: Johannes Gutenberg",
+    "url": "https://www.britannica.com/biography/Johannes-Gutenberg"
+   }
+  },
+  {
+   "id": "h1ed8cc",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Americas",
+   "q": "In what year did Columbus first reach the Caribbean?",
+   "answers": [
+    "1492",
+    "1066",
+    "1607",
+    "1776"
+   ],
+   "fact": "He landed in the Bahamas thinking he had reached Asia.",
+   "source": {
+    "name": "Britannica: Christopher Columbus",
+    "url": "https://www.britannica.com/biography/Christopher-Columbus"
+   }
+  },
+  {
+   "id": "h26cfdb",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Europe",
+   "q": "Whose expedition was the first to sail all the way around the world (1519 to 1522)?",
+   "answers": [
+    "Ferdinand Magellan's",
+    "Francis Drake's",
+    "James Cook's",
+    "Vasco da Gama's"
+   ],
+   "fact": "Magellan himself was killed in the Philippines. Juan Sebastián Elcano finished the trip.",
+   "source": {
+    "name": "Britannica: Ferdinand Magellan",
+    "url": "https://www.britannica.com/biography/Ferdinand-Magellan"
+   }
+  },
+  {
+   "id": "h1ef38a",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Europe",
+   "q": "Which Portuguese explorer first sailed from Europe to India around Africa?",
+   "answers": [
+    "Vasco da Gama",
+    "Bartolomeu Dias",
+    "Henry the Navigator",
+    "Pedro Cabral"
+   ],
+   "fact": "He reached Calicut in 1498.",
+   "source": {
+    "name": "Britannica: Vasco da Gama",
+    "url": "https://www.britannica.com/biography/Vasco-da-Gama"
+   }
+  },
+  {
+   "id": "hdf2e02",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Europe",
+   "q": "Who painted the ceiling of the Sistine Chapel?",
+   "answers": [
+    "Michelangelo",
+    "Leonardo da Vinci",
+    "Raphael",
+    "Botticelli"
+   ],
+   "fact": "He painted it between 1508 and 1512.",
+   "source": {
+    "name": "Britannica: Michelangelo",
+    "url": "https://www.britannica.com/biography/Michelangelo"
+   }
+  },
+  {
+   "id": "h82562e",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Europe",
+   "q": "Which Renaissance artist filled notebooks with designs for flying machines?",
+   "answers": [
+    "Leonardo da Vinci",
+    "Titian",
+    "Donatello",
+    "Dürer"
+   ],
+   "fact": "He wrote many notes in mirror writing.",
+   "source": {
+    "name": "Britannica: Leonardo da Vinci",
+    "url": "https://www.britannica.com/biography/Leonardo-da-Vinci"
+   }
+  },
+  {
+   "id": "ha2f161",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Europe",
+   "q": "In 1517, Martin Luther's 95 Theses started which movement?",
+   "answers": [
+    "The Protestant Reformation",
+    "The Renaissance",
+    "The Enlightenment",
+    "The Crusades"
+   ],
+   "fact": "The printing press spread his ideas fast.",
+   "source": {
+    "name": "Britannica: Reformation",
+    "url": "https://www.britannica.com/event/Reformation"
+   }
+  },
+  {
+   "id": "hf02b1c",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Europe",
+   "q": "How many wives did Henry VIII have?",
+   "answers": [
+    "Six",
+    "Two",
+    "Four",
+    "Eight"
+   ],
+   "fact": "Divorced, beheaded, died, divorced, beheaded, survived.",
+   "source": {
+    "name": "Britannica: Henry VIII",
+    "url": "https://www.britannica.com/biography/Henry-VIII-king-of-England"
+   }
+  },
+  {
+   "id": "h716fc2",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Europe",
+   "q": "Which English queen's navy defeated the Spanish Armada in 1588?",
+   "answers": [
+    "Elizabeth I",
+    "Mary I",
+    "Victoria",
+    "Anne"
+   ],
+   "fact": "Storms wrecked many of the Spanish ships on the way home.",
+   "source": {
+    "name": "Britannica: Spanish Armada",
+    "url": "https://www.britannica.com/topic/Spanish-Armada"
+   }
+  },
+  {
+   "id": "h5c2278",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Europe",
+   "q": "Which astronomer put the Sun, not the Earth, at the center in a 1543 book?",
+   "answers": [
+    "Nicolaus Copernicus",
+    "Galileo Galilei",
+    "Johannes Kepler",
+    "Ptolemy"
+   ],
+   "fact": "He reportedly saw a printed copy on his deathbed.",
+   "source": {
+    "name": "Britannica: Nicolaus Copernicus",
+    "url": "https://www.britannica.com/biography/Nicolaus-Copernicus"
+   }
+  },
+  {
+   "id": "hbc8d45",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Europe",
+   "q": "Galileo used his telescope in 1610 to discover moons orbiting which planet?",
+   "answers": [
+    "Jupiter",
+    "Mars",
+    "Saturn",
+    "Venus"
+   ],
+   "fact": "The four largest are still called the Galilean moons.",
+   "source": {
+    "name": "Britannica: Galileo",
+    "url": "https://www.britannica.com/biography/Galileo-Galilei"
+   }
+  },
+  {
+   "id": "h18064f",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Europe",
+   "q": "Which scientist published laws of motion and gravity in his 1687 Principia?",
+   "answers": [
+    "Isaac Newton",
+    "Robert Hooke",
+    "Edmond Halley",
+    "René Descartes"
+   ],
+   "fact": "Edmond Halley paid to have it printed.",
+   "source": {
+    "name": "Britannica: Isaac Newton",
+    "url": "https://www.britannica.com/biography/Isaac-Newton"
+   }
+  },
+  {
+   "id": "hf78379",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Europe",
+   "q": "Which play by Shakespeare features the line \"To be, or not to be\"?",
+   "answers": [
+    "Hamlet",
+    "Macbeth",
+    "Othello",
+    "King Lear"
+   ],
+   "fact": "Hamlet is the longest of Shakespeare's plays.",
+   "source": {
+    "name": "Britannica: Hamlet",
+    "url": "https://www.britannica.com/topic/Hamlet-by-Shakespeare"
+   }
+  },
+  {
+   "id": "h0617f0",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Europe",
+   "q": "The Great Fire of London in 1666 started in what kind of shop?",
+   "answers": [
+    "A bakery",
+    "A tavern",
+    "A candle shop",
+    "A blacksmith's forge"
+   ],
+   "fact": "It began in Thomas Farriner's bakery on Pudding Lane.",
+   "source": {
+    "name": "Britannica: Great Fire of London",
+    "url": "https://www.britannica.com/event/Great-Fire-of-London"
+   }
+  },
+  {
+   "id": "h8f9d8e",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Europe",
+   "q": "Which French king called himself the Sun King and built Versailles?",
+   "answers": [
+    "Louis XIV",
+    "Louis XVI",
+    "Henry IV",
+    "Napoleon"
+   ],
+   "fact": "He reigned 72 years, a record for a European monarch.",
+   "source": {
+    "name": "Britannica: Louis XIV",
+    "url": "https://www.britannica.com/biography/Louis-XIV-king-of-France"
+   }
+  },
+  {
+   "id": "hc1542e",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Europe",
+   "q": "Which Russian tsar founded St. Petersburg in 1703?",
+   "answers": [
+    "Peter the Great",
+    "Ivan the Terrible",
+    "Catherine the Great",
+    "Nicholas II"
+   ],
+   "fact": "He even taxed beards to make nobles look more European.",
+   "source": {
+    "name": "Britannica: Peter I",
+    "url": "https://www.britannica.com/biography/Peter-I-emperor-of-Russia"
+   }
+  },
+  {
+   "id": "hdbc624",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Europe",
+   "q": "In which country did the 1630s \"Tulip Mania\" happen?",
+   "answers": [
+    "The Netherlands",
+    "Turkey",
+    "France",
+    "England"
+   ],
+   "fact": "Single bulbs reportedly traded for the price of a house.",
+   "source": {
+    "name": "Britannica: Tulip mania",
+    "url": "https://www.britannica.com/topic/tulip-mania"
+   }
+  },
+  {
+   "id": "h73eb5c",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Europe",
+   "q": "Which event on July 14, 1789 became France's national holiday?",
+   "answers": [
+    "The storming of the Bastille",
+    "The execution of Louis XVI",
+    "Napoleon's coronation",
+    "The Battle of Waterloo"
+   ],
+   "fact": "The Bastille fortress held only seven prisoners that day.",
+   "source": {
+    "name": "Britannica: Bastille",
+    "url": "https://www.britannica.com/topic/Bastille"
+   }
+  },
+  {
+   "id": "h7453b4",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Europe",
+   "q": "Where was Napoleon finally defeated in 1815?",
+   "answers": [
+    "Waterloo",
+    "Austerlitz",
+    "Trafalgar",
+    "Moscow"
+   ],
+   "fact": "Waterloo is in today's Belgium.",
+   "source": {
+    "name": "Britannica: Battle of Waterloo",
+    "url": "https://www.britannica.com/event/Battle-of-Waterloo"
+   }
+  },
+  {
+   "id": "hba4406",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "US",
+   "q": "Which English settlement, founded in 1607, was the first permanent one in North America?",
+   "answers": [
+    "Jamestown",
+    "Plymouth",
+    "Roanoke",
+    "Boston"
+   ],
+   "fact": "It was named for King James I.",
+   "source": {
+    "name": "Britannica: Jamestown Colony",
+    "url": "https://www.britannica.com/place/Jamestown-Colony-Virginia"
+   }
+  },
+  {
+   "id": "h902fb6",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "US",
+   "q": "What ship carried the Pilgrims to Plymouth in 1620?",
+   "answers": [
+    "The Mayflower",
+    "The Santa María",
+    "The Endeavour",
+    "The Half Moon"
+   ],
+   "fact": "The Mayflower Compact was signed on board.",
+   "source": {
+    "name": "Britannica: Mayflower",
+    "url": "https://www.britannica.com/topic/Mayflower-ship"
+   }
+  },
+  {
+   "id": "heba01b",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "US",
+   "q": "What was dumped into Boston Harbor in 1773 as a protest?",
+   "answers": [
+    "Tea",
+    "Coffee",
+    "Sugar",
+    "Gunpowder"
+   ],
+   "fact": "Protesters emptied 342 chests from three ships.",
+   "source": {
+    "name": "Britannica: Boston Tea Party",
+    "url": "https://www.britannica.com/event/Boston-Tea-Party"
+   }
+  },
+  {
+   "id": "h03ddbd",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "US",
+   "q": "Who was the main author of the Declaration of Independence?",
+   "answers": [
+    "Thomas Jefferson",
+    "Benjamin Franklin",
+    "John Adams",
+    "George Washington"
+   ],
+   "fact": "He was 33 when he drafted it.",
+   "source": {
+    "name": "National Archives: Declaration of Independence",
+    "url": "https://www.archives.gov/founding-docs/declaration"
+   }
+  },
+  {
+   "id": "h88a681",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "US",
+   "q": "Which city hosted the Constitutional Convention in 1787?",
+   "answers": [
+    "Philadelphia",
+    "Boston",
+    "New York",
+    "Washington, DC"
+   ],
+   "fact": "Delegates met in the building now called Independence Hall.",
+   "source": {
+    "name": "National Archives: The Constitution",
+    "url": "https://www.archives.gov/founding-docs/constitution"
+   }
+  },
+  {
+   "id": "h8e33c0",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "US",
+   "q": "Who was the first president of the United States?",
+   "answers": [
+    "George Washington",
+    "John Adams",
+    "Thomas Jefferson",
+    "Benjamin Franklin"
+   ],
+   "fact": "He took the oath in New York City in 1789.",
+   "source": {
+    "name": "Britannica: George Washington",
+    "url": "https://www.britannica.com/biography/George-Washington"
+   }
+  },
+  {
+   "id": "hd8111d",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "US",
+   "q": "In 1803 the US bought the Louisiana Territory from which country?",
+   "answers": [
+    "France",
+    "Spain",
+    "Britain",
+    "Mexico"
+   ],
+   "fact": "It roughly doubled the size of the country.",
+   "source": {
+    "name": "Britannica: Louisiana Purchase",
+    "url": "https://www.britannica.com/event/Louisiana-Purchase"
+   }
+  },
+  {
+   "id": "h1169df",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "US",
+   "q": "Which Shoshone woman helped guide the Lewis and Clark expedition?",
+   "answers": [
+    "Sacagawea",
+    "Pocahontas",
+    "La Malinche",
+    "Wilma Mankiller"
+   ],
+   "fact": "She made the journey carrying her infant son.",
+   "source": {
+    "name": "Britannica: Sacagawea",
+    "url": "https://www.britannica.com/biography/Sacagawea"
+   }
+  },
+  {
+   "id": "h6736cf",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Americas",
+   "q": "Which revolution created the first independent Black republic in 1804?",
+   "answers": [
+    "The Haitian Revolution",
+    "The Mexican Revolution",
+    "The Cuban Revolution",
+    "The Brazilian Revolution"
+   ],
+   "fact": "It was led at first by Toussaint Louverture.",
+   "source": {
+    "name": "Britannica: Haitian Revolution",
+    "url": "https://www.britannica.com/topic/Haitian-Revolution"
+   }
+  },
+  {
+   "id": "h47ab4a",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Americas",
+   "q": "Which leader, called \"the Liberator,\" helped free much of South America from Spain?",
+   "answers": [
+    "Simón Bolívar",
+    "Che Guevara",
+    "Pancho Villa",
+    "José Martí"
+   ],
+   "fact": "Bolivia is named after him.",
+   "source": {
+    "name": "Britannica: Simón Bolívar",
+    "url": "https://www.britannica.com/biography/Simon-Bolivar"
+   }
+  },
+  {
+   "id": "h8f7b0f",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Americas",
+   "q": "Which Spanish conquistador toppled the Aztec Empire in 1521?",
+   "answers": [
+    "Hernán Cortés",
+    "Francisco Pizarro",
+    "Ponce de León",
+    "Hernando de Soto"
+   ],
+   "fact": "The Aztec emperor at the time was Montezuma II.",
+   "source": {
+    "name": "Britannica: Hernán Cortés",
+    "url": "https://www.britannica.com/biography/Hernan-Cortes"
+   }
+  },
+  {
+   "id": "h5b1257",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Americas",
+   "q": "Which mountaintop Inca site was brought to world attention in 1911?",
+   "answers": [
+    "Machu Picchu",
+    "Cusco",
+    "Tikal",
+    "Chan Chan"
+   ],
+   "fact": "Hiram Bingham of Yale publicized it, though local farmers knew it well.",
+   "source": {
+    "name": "Britannica: Machu Picchu",
+    "url": "https://www.britannica.com/place/Machu-Picchu"
+   }
+  },
+  {
+   "id": "h051aeb",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Asia",
+   "q": "Which Mughal emperor built the Taj Mahal for his wife?",
+   "answers": [
+    "Shah Jahan",
+    "Akbar",
+    "Babur",
+    "Aurangzeb"
+   ],
+   "fact": "His wife was Mumtaz Mahal.",
+   "source": {
+    "name": "Britannica: Taj Mahal",
+    "url": "https://www.britannica.com/topic/Taj-Mahal"
+   }
+  },
+  {
+   "id": "h914318",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Asia",
+   "q": "Which Japanese era of peace under the Tokugawa shoguns lasted from 1603 to 1867?",
+   "answers": [
+    "The Edo period",
+    "The Meiji era",
+    "The Heian period",
+    "The Showa era"
+   ],
+   "fact": "Edo is the old name for Tokyo.",
+   "source": {
+    "name": "Britannica: Tokugawa period",
+    "url": "https://www.britannica.com/event/Tokugawa-period"
+   }
+  },
+  {
+   "id": "hc54053",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Asia",
+   "q": "Which complex in Beijing was the home of China's emperors for about 500 years?",
+   "answers": [
+    "The Forbidden City",
+    "The Summer Palace",
+    "Tiananmen Gate",
+    "The Temple of Heaven"
+   ],
+   "fact": "It was finished in 1420 under the Ming.",
+   "source": {
+    "name": "Britannica: Forbidden City",
+    "url": "https://www.britannica.com/place/Forbidden-City"
+   }
+  },
+  {
+   "id": "h07542b",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Asia",
+   "q": "Which navigator mapped Australia's east coast in 1770?",
+   "answers": [
+    "James Cook",
+    "Abel Tasman",
+    "William Bligh",
+    "Matthew Flinders"
+   ],
+   "fact": "He landed at Botany Bay.",
+   "source": {
+    "name": "Britannica: James Cook",
+    "url": "https://www.britannica.com/biography/James-Cook"
+   }
+  },
+  {
+   "id": "had0892",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Middle East",
+   "q": "Which Ottoman sultan was called \"the Magnificent\" in Europe and \"the Lawgiver\" at home?",
+   "answers": [
+    "Suleiman I",
+    "Mehmed II",
+    "Osman I",
+    "Selim II"
+   ],
+   "fact": "His armies besieged Vienna in 1529.",
+   "source": {
+    "name": "Britannica: Süleyman the Magnificent",
+    "url": "https://www.britannica.com/biography/Suleyman-the-Magnificent"
+   }
+  },
+  {
+   "id": "h162e64",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Africa",
+   "q": "Which Angolan queen fought Portuguese colonizers for decades in the 1600s?",
+   "answers": [
+    "Queen Nzinga",
+    "Queen Amina",
+    "Queen Nefertari",
+    "Queen Ranavalona"
+   ],
+   "fact": "She was a skilled diplomat as well as a war leader.",
+   "source": {
+    "name": "Britannica: Njinga",
+    "url": "https://www.britannica.com/biography/Njinga"
+   }
+  },
+  {
+   "id": "h808a82",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Africa",
+   "q": "Which West African kingdom was famous for its brass plaques and sculptures?",
+   "answers": [
+    "Benin",
+    "Ghana",
+    "Songhai",
+    "Ashanti"
+   ],
+   "fact": "Many were taken by British troops in 1897.",
+   "source": {
+    "name": "Britannica: Benin bronzes",
+    "url": "https://www.britannica.com/art/Benin-bronzes"
+   }
+  },
+  {
+   "id": "h9474b6",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Europe",
+   "q": "Which mathematician and inventor built one of the first mechanical calculators in 1642, as a teenager?",
+   "answers": [
+    "Blaise Pascal",
+    "Charles Babbage",
+    "Ada Lovelace",
+    "Gottfried Leibniz"
+   ],
+   "fact": "He made it to help his father, a tax official.",
+   "source": {
+    "name": "Britannica: Blaise Pascal",
+    "url": "https://www.britannica.com/biography/Blaise-Pascal"
+   }
+  },
+  {
+   "id": "h53219d",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Europe",
+   "q": "Which Scottish economist wrote The Wealth of Nations in 1776?",
+   "answers": [
+    "Adam Smith",
+    "John Maynard Keynes",
+    "Karl Marx",
+    "David Hume"
+   ],
+   "fact": "He described the \"invisible hand\" of the market.",
+   "source": {
+    "name": "Britannica: Adam Smith",
+    "url": "https://www.britannica.com/biography/Adam-Smith"
+   }
+  },
+  {
+   "id": "hd3fba6",
+   "cat": "History",
+   "era": "Early modern",
+   "region": "Europe",
+   "q": "Which composer kept writing music after going almost completely deaf?",
+   "answers": [
+    "Ludwig van Beethoven",
+    "Mozart",
+    "Bach",
+    "Vivaldi"
+   ],
+   "fact": "He wrote his Ninth Symphony while deaf.",
+   "source": {
+    "name": "Britannica: Ludwig van Beethoven",
+    "url": "https://www.britannica.com/biography/Ludwig-van-Beethoven"
+   }
+  },
+  {
+   "id": "h1537a4",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Which document did Abraham Lincoln issue on January 1, 1863?",
+   "answers": [
+    "The Emancipation Proclamation",
+    "The Gettysburg Address",
+    "The Bill of Rights",
+    "The Monroe Doctrine"
+   ],
+   "fact": "It declared enslaved people in rebelling states to be free.",
+   "source": {
+    "name": "National Archives: Emancipation Proclamation",
+    "url": "https://www.archives.gov/exhibits/featured-documents/emancipation-proclamation"
+   }
+  },
+  {
+   "id": "he9ea56",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "About how long is Lincoln's Gettysburg Address?",
+   "answers": [
+    "About 270 words",
+    "About 2,700 words",
+    "About 27 words",
+    "About 10,000 words"
+   ],
+   "fact": "The main speaker that day talked for two hours. Lincoln spoke for about two minutes.",
+   "source": {
+    "name": "Britannica: Gettysburg Address",
+    "url": "https://www.britannica.com/event/Gettysburg-Address"
+   }
+  },
+  {
+   "id": "h3c2fa4",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Which woman escaped slavery and led others north on the Underground Railroad?",
+   "answers": [
+    "Harriet Tubman",
+    "Sojourner Truth",
+    "Rosa Parks",
+    "Phillis Wheatley"
+   ],
+   "fact": "She later served as a Union scout and spy.",
+   "source": {
+    "name": "Britannica: Harriet Tubman",
+    "url": "https://www.britannica.com/biography/Harriet-Tubman"
+   }
+  },
+  {
+   "id": "h2dba87",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Which discovery in 1848 set off the California Gold Rush?",
+   "answers": [
+    "Gold at Sutter's Mill",
+    "Gold in the Yukon",
+    "Silver in Nevada",
+    "Oil in Texas"
+   ],
+   "fact": "The 1849 arrivals gave us the name \"forty-niners.\"",
+   "source": {
+    "name": "Britannica: California Gold Rush",
+    "url": "https://www.britannica.com/topic/California-Gold-Rush"
+   }
+  },
+  {
+   "id": "h17ea53",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "In 1867 the US bought Alaska from which country?",
+   "answers": [
+    "Russia",
+    "Canada",
+    "Britain",
+    "Japan"
+   ],
+   "fact": "Critics called it \"Seward's Folly.\"",
+   "source": {
+    "name": "Britannica: Alaska Purchase",
+    "url": "https://www.britannica.com/event/Alaska-Purchase"
+   }
+  },
+  {
+   "id": "h55fcea",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "At which Utah spot was the golden spike driven to finish the first transcontinental railroad in 1869?",
+   "answers": [
+    "Promontory Summit",
+    "Salt Lake City",
+    "Ogden Pass",
+    "Golden Gate"
+   ],
+   "fact": "Telegraph lines flashed the news across the country.",
+   "source": {
+    "name": "Britannica: Transcontinental railroad",
+    "url": "https://www.britannica.com/topic/transcontinental-railroad"
+   }
+  },
+  {
+   "id": "hd7cf50",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Which country gave the US the Statue of Liberty?",
+   "answers": [
+    "France",
+    "Britain",
+    "Italy",
+    "Spain"
+   ],
+   "fact": "It was dedicated in 1886.",
+   "source": {
+    "name": "Britannica: Statue of Liberty",
+    "url": "https://www.britannica.com/topic/Statue-of-Liberty"
+   }
+  },
+  {
+   "id": "he0e959",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Which New York island was the main entry point for immigrants from 1892 to 1954?",
+   "answers": [
+    "Ellis Island",
+    "Staten Island",
+    "Long Island",
+    "Roosevelt Island"
+   ],
+   "fact": "About 12 million people passed through it.",
+   "source": {
+    "name": "Britannica: Ellis Island",
+    "url": "https://www.britannica.com/place/Ellis-Island"
+   }
+  },
+  {
+   "id": "h553fa7",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Where did the Wright brothers make the first powered airplane flight in 1903?",
+   "answers": [
+    "Kitty Hawk, North Carolina",
+    "Dayton, Ohio",
+    "Cape Canaveral, Florida",
+    "Detroit, Michigan"
+   ],
+   "fact": "The first flight lasted 12 seconds.",
+   "source": {
+    "name": "Britannica: Wright brothers",
+    "url": "https://www.britannica.com/biography/Wright-brothers"
+   }
+  },
+  {
+   "id": "h42e5a1",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Which Ford car rolled off the first moving assembly line?",
+   "answers": [
+    "The Model T",
+    "The Mustang",
+    "The Model A",
+    "The Thunderbird"
+   ],
+   "fact": "The line cut assembly time from about 12 hours to about 90 minutes.",
+   "source": {
+    "name": "Britannica: Model T",
+    "url": "https://www.britannica.com/technology/Model-T"
+   }
+  },
+  {
+   "id": "h4cd26a",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Which amendment gave American women the right to vote in 1920?",
+   "answers": [
+    "The 19th Amendment",
+    "The 1st Amendment",
+    "The 13th Amendment",
+    "The 26th Amendment"
+   ],
+   "fact": "It was ratified on August 18, 1920.",
+   "source": {
+    "name": "National Archives: 19th Amendment",
+    "url": "https://www.archives.gov/milestone-documents/19th-amendment"
+   }
+  },
+  {
+   "id": "h27040a",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Which 1929 event started the Great Depression?",
+   "answers": [
+    "The stock market crash",
+    "The Dust Bowl",
+    "Prohibition",
+    "World War I"
+   ],
+   "fact": "October 29, 1929 is remembered as Black Tuesday.",
+   "source": {
+    "name": "Britannica: Stock market crash of 1929",
+    "url": "https://www.britannica.com/event/stock-market-crash-of-1929"
+   }
+  },
+  {
+   "id": "h241018",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "On what date did Japan attack Pearl Harbor?",
+   "answers": [
+    "December 7, 1941",
+    "June 6, 1944",
+    "November 11, 1918",
+    "July 4, 1942"
+   ],
+   "fact": "President Roosevelt called it \"a date which will live in infamy.\"",
+   "source": {
+    "name": "Britannica: Pearl Harbor attack",
+    "url": "https://www.britannica.com/event/Pearl-Harbor-attack"
+   }
+  },
+  {
+   "id": "h611c8f",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Who refused to give up her bus seat in Montgomery, Alabama, in 1955?",
+   "answers": [
+    "Rosa Parks",
+    "Harriet Tubman",
+    "Coretta Scott King",
+    "Ruby Bridges"
+   ],
+   "fact": "Her arrest sparked the Montgomery bus boycott.",
+   "source": {
+    "name": "Britannica: Rosa Parks",
+    "url": "https://www.britannica.com/biography/Rosa-Parks"
+   }
+  },
+  {
+   "id": "h999bab",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Where did Martin Luther King Jr. give his \"I Have a Dream\" speech in 1963?",
+   "answers": [
+    "The Lincoln Memorial",
+    "The White House",
+    "Selma, Alabama",
+    "Atlanta's Ebenezer Church"
+   ],
+   "fact": "About 250,000 people attended the March on Washington.",
+   "source": {
+    "name": "Britannica: March on Washington",
+    "url": "https://www.britannica.com/event/March-on-Washington"
+   }
+  },
+  {
+   "id": "h4a5042",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Who was the first person to walk on the Moon?",
+   "answers": [
+    "Neil Armstrong",
+    "Buzz Aldrin",
+    "Yuri Gagarin",
+    "John Glenn"
+   ],
+   "fact": "Apollo 11 landed on July 20, 1969.",
+   "source": {
+    "name": "NASA: Apollo 11",
+    "url": "https://www.nasa.gov/mission/apollo-11/"
+   }
+  },
+  {
+   "id": "heb9fbc",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Which music festival drew about 400,000 people to a New York farm in 1969?",
+   "answers": [
+    "Woodstock",
+    "Monterey Pop",
+    "Lollapalooza",
+    "Coachella"
+   ],
+   "fact": "It happened on Max Yasgur's dairy farm.",
+   "source": {
+    "name": "Britannica: Woodstock",
+    "url": "https://www.britannica.com/event/Woodstock"
+   }
+  },
+  {
+   "id": "h1e3dc2",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Which Native American athlete won Olympic gold in both the pentathlon and decathlon in 1912?",
+   "answers": [
+    "Jim Thorpe",
+    "Jesse Owens",
+    "Billy Mills",
+    "Carl Lewis"
+   ],
+   "fact": "He also played pro football and baseball.",
+   "source": {
+    "name": "Britannica: Jim Thorpe",
+    "url": "https://www.britannica.com/biography/Jim-Thorpe"
+   }
+  },
+  {
+   "id": "hac0d8e",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Which athlete won four gold medals at the 1936 Berlin Olympics?",
+   "answers": [
+    "Jesse Owens",
+    "Jim Thorpe",
+    "Carl Lewis",
+    "Joe Louis"
+   ],
+   "fact": "He won the 100 m, 200 m, long jump and relay.",
+   "source": {
+    "name": "Britannica: Jesse Owens",
+    "url": "https://www.britannica.com/biography/Jesse-Owens"
+   }
+  },
+  {
+   "id": "h712258",
+   "cat": "History",
+   "era": "Modern",
+   "region": "US",
+   "q": "Who broke Major League Baseball's color line in 1947?",
+   "answers": [
+    "Jackie Robinson",
+    "Willie Mays",
+    "Satchel Paige",
+    "Hank Aaron"
+   ],
+   "fact": "Every MLB player now wears his number 42 on April 15.",
+   "source": {
+    "name": "Britannica: Jackie Robinson",
+    "url": "https://www.britannica.com/biography/Jackie-Robinson"
+   }
+  },
+  {
+   "id": "h47a8b2",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "Whose assassination in 1914 triggered World War I?",
+   "answers": [
+    "Archduke Franz Ferdinand",
+    "Kaiser Wilhelm II",
+    "Tsar Nicholas II",
+    "King George V"
+   ],
+   "fact": "He was shot in Sarajevo.",
+   "source": {
+    "name": "Britannica: Franz Ferdinand",
+    "url": "https://www.britannica.com/biography/Francis-Ferdinand-Archduke-of-Austria-Este"
+   }
+  },
+  {
+   "id": "h4737f2",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "What happened at 11 a.m. on November 11, 1918?",
+   "answers": [
+    "World War I fighting stopped",
+    "The Titanic sank",
+    "Russia's revolution began",
+    "The League of Nations met"
+   ],
+   "fact": "It is marked as Armistice Day, Remembrance Day and Veterans Day.",
+   "source": {
+    "name": "Britannica: Armistice Day",
+    "url": "https://www.britannica.com/topic/Armistice-Day"
+   }
+  },
+  {
+   "id": "h7c3332",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "The Titanic sank in 1912 on its first voyage to which city?",
+   "answers": [
+    "New York",
+    "Boston",
+    "Halifax",
+    "Southampton"
+   ],
+   "fact": "It struck an iceberg on the night of April 14.",
+   "source": {
+    "name": "Britannica: Titanic",
+    "url": "https://www.britannica.com/topic/Titanic"
+   }
+  },
+  {
+   "id": "h201a59",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "On what date did the D-Day landings in Normandy happen?",
+   "answers": [
+    "June 6, 1944",
+    "December 7, 1941",
+    "May 8, 1945",
+    "September 1, 1939"
+   ],
+   "fact": "It was the largest seaborne invasion in history.",
+   "source": {
+    "name": "Britannica: Normandy Invasion",
+    "url": "https://www.britannica.com/event/Normandy-Invasion"
+   }
+  },
+  {
+   "id": "hdf9bf4",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "Which British prime minister promised \"blood, toil, tears and sweat\" in 1940?",
+   "answers": [
+    "Winston Churchill",
+    "Neville Chamberlain",
+    "Clement Attlee",
+    "Margaret Thatcher"
+   ],
+   "fact": "He said it in his first speech as prime minister.",
+   "source": {
+    "name": "Britannica: Winston Churchill",
+    "url": "https://www.britannica.com/biography/Winston-Churchill"
+   }
+  },
+  {
+   "id": "h68be42",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "In what year did the Berlin Wall fall?",
+   "answers": [
+    "1989",
+    "1961",
+    "1975",
+    "1991"
+   ],
+   "fact": "East Germany opened the border crossings on the night of November 9.",
+   "source": {
+    "name": "Britannica: Berlin Wall",
+    "url": "https://www.britannica.com/topic/Berlin-Wall"
+   }
+  },
+  {
+   "id": "h9e4350",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "Which scientist was the first person to win Nobel Prizes in two different sciences?",
+   "answers": [
+    "Marie Curie",
+    "Albert Einstein",
+    "Niels Bohr",
+    "Linus Pauling"
+   ],
+   "fact": "Physics in 1903, chemistry in 1911.",
+   "source": {
+    "name": "Britannica: Marie Curie",
+    "url": "https://www.britannica.com/biography/Marie-Curie"
+   }
+  },
+  {
+   "id": "h34eb37",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "Which naturalist's 1859 book On the Origin of Species explained natural selection?",
+   "answers": [
+    "Charles Darwin",
+    "Alfred Wallace",
+    "Gregor Mendel",
+    "Louis Agassiz"
+   ],
+   "fact": "His voyage on HMS Beagle took nearly five years.",
+   "source": {
+    "name": "Britannica: Charles Darwin",
+    "url": "https://www.britannica.com/biography/Charles-Darwin"
+   }
+  },
+  {
+   "id": "h045550",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "Which nurse became famous as \"the Lady with the Lamp\" in the Crimean War?",
+   "answers": [
+    "Florence Nightingale",
+    "Clara Barton",
+    "Mary Seacole",
+    "Edith Cavell"
+   ],
+   "fact": "She was also a pioneer of medical statistics.",
+   "source": {
+    "name": "Britannica: Florence Nightingale",
+    "url": "https://www.britannica.com/biography/Florence-Nightingale"
+   }
+  },
+  {
+   "id": "h573671",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "Which queen reigned over Britain for almost 64 years in the 1800s?",
+   "answers": [
+    "Queen Victoria",
+    "Queen Anne",
+    "Queen Mary",
+    "Queen Elizabeth I"
+   ],
+   "fact": "Her reign gave its name to the Victorian era.",
+   "source": {
+    "name": "Britannica: Victoria",
+    "url": "https://www.britannica.com/biography/Victoria-queen-of-the-United-Kingdom"
+   }
+  },
+  {
+   "id": "h14c938",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "In 1922, Irish author James Joyce published which novel, set on a single day in Dublin?",
+   "answers": [
+    "Ulysses",
+    "Dracula",
+    "Dubliners Night",
+    "The Hobbit"
+   ],
+   "fact": "The day, June 16, is celebrated as Bloomsday.",
+   "source": {
+    "name": "Britannica: Ulysses",
+    "url": "https://www.britannica.com/topic/Ulysses-novel-by-Joyce"
+   }
+  },
+  {
+   "id": "ha087b4",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Asia",
+   "q": "Which leader led India's nonviolent independence movement?",
+   "answers": [
+    "Mahatma Gandhi",
+    "Jawaharlal Nehru",
+    "Indira Gandhi",
+    "B.R. Ambedkar"
+   ],
+   "fact": "His 1930 Salt March covered about 240 miles.",
+   "source": {
+    "name": "Britannica: Mahatma Gandhi",
+    "url": "https://www.britannica.com/biography/Mahatma-Gandhi"
+   }
+  },
+  {
+   "id": "hb90690",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Asia",
+   "q": "In what year did India gain independence from Britain?",
+   "answers": [
+    "1947",
+    "1857",
+    "1919",
+    "1960"
+   ],
+   "fact": "Independence Day is August 15.",
+   "source": {
+    "name": "Britannica: India",
+    "url": "https://www.britannica.com/place/India"
+   }
+  },
+  {
+   "id": "hf8a2e8",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Asia",
+   "q": "Which period of rapid modernization began in Japan in 1868?",
+   "answers": [
+    "The Meiji Restoration",
+    "The Edo period",
+    "The Taisho era",
+    "The Showa era"
+   ],
+   "fact": "It ended the rule of the shoguns.",
+   "source": {
+    "name": "Britannica: Meiji Restoration",
+    "url": "https://www.britannica.com/event/Meiji-Restoration"
+   }
+  },
+  {
+   "id": "hd3fad8",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Asia",
+   "q": "Who was the last emperor of China?",
+   "answers": [
+    "Puyi",
+    "Cixi",
+    "Sun Yat-sen",
+    "Guangxu"
+   ],
+   "fact": "He took the throne in 1908 at age two.",
+   "source": {
+    "name": "Britannica: Puyi",
+    "url": "https://www.britannica.com/biography/Puyi"
+   }
+  },
+  {
+   "id": "hd38d1e",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Asia",
+   "q": "The 1883 eruption of which Indonesian volcano was heard about 3,000 miles away?",
+   "answers": [
+    "Krakatoa",
+    "Mount Fuji",
+    "Pinatubo",
+    "Tambora"
+   ],
+   "fact": "Its ash turned sunsets red around the world.",
+   "source": {
+    "name": "Britannica: Krakatoa",
+    "url": "https://www.britannica.com/place/Krakatoa"
+   }
+  },
+  {
+   "id": "h4e01ca",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Africa",
+   "q": "Which canal, opened in 1869, links the Mediterranean and the Red Sea?",
+   "answers": [
+    "The Suez Canal",
+    "The Panama Canal",
+    "The Kiel Canal",
+    "The Corinth Canal"
+   ],
+   "fact": "It cut thousands of miles off the trip from Europe to Asia.",
+   "source": {
+    "name": "Britannica: Suez Canal",
+    "url": "https://www.britannica.com/topic/Suez-Canal"
+   }
+  },
+  {
+   "id": "h8c5970",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Africa",
+   "q": "In 1957, which country became the first in sub-Saharan Africa to win independence from colonial rule?",
+   "answers": [
+    "Ghana",
+    "Kenya",
+    "Nigeria",
+    "South Africa"
+   ],
+   "fact": "Its first leader was Kwame Nkrumah.",
+   "source": {
+    "name": "Britannica: Ghana",
+    "url": "https://www.britannica.com/place/Ghana"
+   }
+  },
+  {
+   "id": "hbe5bb3",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Africa",
+   "q": "Which Ethiopian army defeated an Italian invasion at the Battle of Adwa in 1896?",
+   "answers": [
+    "Emperor Menelik II's",
+    "Haile Selassie's",
+    "Shaka Zulu's",
+    "Mansa Musa's"
+   ],
+   "fact": "Ethiopia kept its independence through the colonial era, apart from a brief Italian occupation.",
+   "source": {
+    "name": "Britannica: Battle of Adwa",
+    "url": "https://www.britannica.com/event/Battle-of-Adwa"
+   }
+  },
+  {
+   "id": "h7c24ad",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Americas",
+   "q": "Which canal opened in 1914 to connect the Atlantic and Pacific?",
+   "answers": [
+    "The Panama Canal",
+    "The Suez Canal",
+    "The Erie Canal",
+    "The Nicaragua Canal"
+   ],
+   "fact": "Ships climb and descend through locks along the way.",
+   "source": {
+    "name": "Britannica: Panama Canal",
+    "url": "https://www.britannica.com/topic/Panama-Canal"
+   }
+  },
+  {
+   "id": "h3a6a45",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Americas",
+   "q": "Which revolution began in 1910 and included leaders Pancho Villa and Emiliano Zapata?",
+   "answers": [
+    "The Mexican Revolution",
+    "The Cuban Revolution",
+    "The Haitian Revolution",
+    "The Texas Revolution"
+   ],
+   "fact": "It lasted about a decade.",
+   "source": {
+    "name": "Britannica: Mexican Revolution",
+    "url": "https://www.britannica.com/event/Mexican-Revolution"
+   }
+  },
+  {
+   "id": "h475925",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Oceania",
+   "q": "In 1893, which country became the first to give women the vote in national elections?",
+   "answers": [
+    "New Zealand",
+    "United States",
+    "Britain",
+    "Australia"
+   ],
+   "fact": "Kate Sheppard led the campaign.",
+   "source": {
+    "name": "Britannica: Kate Sheppard",
+    "url": "https://www.britannica.com/biography/Kate-Sheppard"
+   }
+  },
+  {
+   "id": "hd63161",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Oceania",
+   "q": "Which iconic building opened in Australia in 1973?",
+   "answers": [
+    "The Sydney Opera House",
+    "The Sydney Harbour Bridge",
+    "Uluru Visitor Centre",
+    "Parliament House"
+   ],
+   "fact": "Its Danish architect, Jørn Utzon, never saw it finished.",
+   "source": {
+    "name": "Britannica: Sydney Opera House",
+    "url": "https://www.britannica.com/topic/Sydney-Opera-House"
+   }
+  },
+  {
+   "id": "h1c7bd1",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "Who was the first human in space, in 1961?",
+   "answers": [
+    "Yuri Gagarin",
+    "Neil Armstrong",
+    "Alan Shepard",
+    "Valentina Tereshkova"
+   ],
+   "fact": "His flight orbited Earth once, in 108 minutes.",
+   "source": {
+    "name": "Britannica: Yuri Gagarin",
+    "url": "https://www.britannica.com/biography/Yuri-Alekseyevich-Gagarin"
+   }
+  },
+  {
+   "id": "h58d26d",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "Which satellite, launched in 1957, was the first in orbit?",
+   "answers": [
+    "Sputnik 1",
+    "Explorer 1",
+    "Telstar",
+    "Vanguard"
+   ],
+   "fact": "It was about the size of a beach ball.",
+   "source": {
+    "name": "NASA: Sputnik",
+    "url": "https://www.nasa.gov/history/sputnik/"
+   }
+  },
+  {
+   "id": "h4864cc",
+   "cat": "History",
+   "era": "Modern",
+   "region": "Europe",
+   "q": "Who invented the World Wide Web in 1989?",
+   "answers": [
+    "Tim Berners-Lee",
+    "Bill Gates",
+    "Steve Jobs",
+    "Vint Cerf"
+   ],
+   "fact": "He worked at CERN, near Geneva.",
+   "source": {
+    "name": "Britannica: Tim Berners-Lee",
+    "url": "https://www.britannica.com/biography/Tim-Berners-Lee"
+   }
+  },
+  {
+   "id": "he561e2",
+   "cat": "Headlines",
+   "region": "Europe",
+   "q": "In 1994, which tunnel opened to link Britain and France under the sea?",
+   "answers": [
+    "The Channel Tunnel",
+    "The Gotthard Tunnel",
+    "The Seikan Tunnel",
+    "The Øresund Tunnel"
+   ],
+   "fact": "Its undersea section is the longest in the world.",
+   "source": {
+    "name": "Britannica: Channel Tunnel",
+    "url": "https://www.britannica.com/topic/Channel-Tunnel"
+   }
+  },
+  {
+   "id": "hfa6d29",
+   "cat": "Headlines",
+   "region": "Africa",
+   "q": "In 1994, who became South Africa's first Black president?",
+   "answers": [
+    "Nelson Mandela",
+    "Desmond Tutu",
+    "Thabo Mbeki",
+    "Jacob Zuma"
+   ],
+   "fact": "He had spent 27 years in prison.",
+   "source": {
+    "name": "Britannica: Nelson Mandela",
+    "url": "https://www.britannica.com/biography/Nelson-Mandela"
+   }
+  },
+  {
+   "id": "h470969",
+   "cat": "Headlines",
+   "region": "Europe",
+   "q": "In 1990, which country reunified after 45 years apart?",
+   "answers": [
+    "Germany",
+    "Korea",
+    "Vietnam",
+    "Yemen"
+   ],
+   "fact": "Reunification day was October 3, 1990.",
+   "source": {
+    "name": "Britannica: Germany",
+    "url": "https://www.britannica.com/place/Germany"
+   }
+  },
+  {
+   "id": "h44b0a6",
+   "cat": "Headlines",
+   "region": "Europe",
+   "q": "In which year did the Soviet Union officially dissolve?",
+   "answers": [
+    "1991",
+    "1989",
+    "1985",
+    "1999"
+   ],
+   "fact": "It split into 15 independent countries.",
+   "source": {
+    "name": "Britannica: Soviet Union",
+    "url": "https://www.britannica.com/place/Soviet-Union"
+   }
+  },
+  {
+   "id": "h813943",
+   "cat": "Headlines",
+   "region": "Space",
+   "q": "Which space telescope launched in 1990 and later needed glasses, in the form of a 1993 repair mission?",
+   "answers": [
+    "Hubble",
+    "James Webb",
+    "Kepler",
+    "Spitzer"
+   ],
+   "fact": "Astronauts installed corrective optics for its flawed mirror.",
+   "source": {
+    "name": "NASA: Hubble",
+    "url": "https://science.nasa.gov/mission/hubble/"
+   }
+  },
+  {
+   "id": "hc0512c",
+   "cat": "Headlines",
+   "region": "Europe",
+   "q": "What was the name of the sheep cloned in Scotland and announced in 1997?",
+   "answers": [
+    "Dolly",
+    "Polly",
+    "Molly",
+    "Daisy"
+   ],
+   "fact": "She was cloned from an adult cell.",
+   "source": {
+    "name": "Britannica: Dolly",
+    "url": "https://www.britannica.com/topic/Dolly-cloned-sheep"
+   }
+  },
+  {
+   "id": "h880b0a",
+   "cat": "Headlines",
+   "region": "Asia",
+   "q": "In 1997, Britain handed which city back to China?",
+   "answers": [
+    "Hong Kong",
+    "Macau",
+    "Singapore",
+    "Shanghai"
+   ],
+   "fact": "Portugal handed Macau to China two years later.",
+   "source": {
+    "name": "Britannica: Hong Kong",
+    "url": "https://www.britannica.com/place/Hong-Kong"
+   }
+  },
+  {
+   "id": "h97116d",
+   "cat": "Headlines",
+   "region": "Europe",
+   "q": "Which currency went into everyday circulation as notes and coins on January 1, 2002?",
+   "answers": [
+    "The euro",
+    "The pound",
+    "The franc",
+    "The Deutsche Mark"
+   ],
+   "fact": "It started as a currency for banks and markets in 1999.",
+   "source": {
+    "name": "European Central Bank: Euro banknotes",
+    "url": "https://www.ecb.europa.eu/euro/banknotes/html/index.en.html"
+   }
+  },
+  {
+   "id": "h1b32b7",
+   "cat": "Headlines",
+   "region": "World",
+   "q": "In which year did scientists announce they had finished the Human Genome Project?",
+   "answers": [
+    "2003",
+    "1990",
+    "1995",
+    "2015"
+   ],
+   "fact": "It mapped about 20,000 human genes.",
+   "source": {
+    "name": "NIH: Human Genome Project",
+    "url": "https://www.genome.gov/human-genome-project"
+   }
+  },
+  {
+   "id": "h6bfdb6",
+   "cat": "Headlines",
+   "region": "Space",
+   "q": "Which planet was reclassified as a dwarf planet in 2006?",
+   "answers": [
+    "Pluto",
+    "Mercury",
+    "Ceres",
+    "Neptune"
+   ],
+   "fact": "The International Astronomical Union made the call.",
+   "source": {
+    "name": "NASA: Pluto",
+    "url": "https://science.nasa.gov/dwarf-planets/pluto/"
+   }
+  },
+  {
+   "id": "h8ff957",
+   "cat": "Headlines",
+   "region": "US",
+   "q": "Which phone did Apple introduce in January 2007?",
+   "answers": [
+    "The iPhone",
+    "The iPod",
+    "The iPad",
+    "The Apple Watch"
+   ],
+   "fact": "Steve Jobs called it three devices in one.",
+   "source": {
+    "name": "Britannica: iPhone",
+    "url": "https://www.britannica.com/technology/iPhone"
+   }
+  },
+  {
+   "id": "hcc44c1",
+   "cat": "Headlines",
+   "region": "Asia",
+   "q": "Which city hosted the 2008 Summer Olympics?",
+   "answers": [
+    "Beijing",
+    "Tokyo",
+    "Seoul",
+    "Shanghai"
+   ],
+   "fact": "The opening ceremony began at 8:08 p.m. on 8/8/08.",
+   "source": {
+    "name": "Britannica: Beijing 2008 Olympic Games",
+    "url": "https://www.britannica.com/event/Beijing-2008-Olympic-Games"
+   }
+  },
+  {
+   "id": "h6ae3f3",
+   "cat": "Headlines",
+   "region": "Asia",
+   "q": "Which swimmer won a record eight gold medals at a single Olympics in 2008?",
+   "answers": [
+    "Michael Phelps",
+    "Mark Spitz",
+    "Ryan Lochte",
+    "Ian Thorpe"
+   ],
+   "fact": "He beat Mark Spitz's record of seven, set in 1972.",
+   "source": {
+    "name": "Britannica: Michael Phelps",
+    "url": "https://www.britannica.com/biography/Michael-Phelps"
+   }
+  },
+  {
+   "id": "hf15928",
+   "cat": "Headlines",
+   "region": "Middle East",
+   "q": "Which building in Dubai became the world's tallest in 2010?",
+   "answers": [
+    "The Burj Khalifa",
+    "Taipei 101",
+    "Shanghai Tower",
+    "Petronas Towers"
+   ],
+   "fact": "It stands about 2,717 feet tall.",
+   "source": {
+    "name": "Britannica: Burj Khalifa",
+    "url": "https://www.britannica.com/topic/Burj-Khalifa"
+   }
+  },
+  {
+   "id": "hb8382b",
+   "cat": "Headlines",
+   "region": "Americas",
+   "q": "In 2010, 33 trapped miners were rescued after 69 days underground in which country?",
+   "answers": [
+    "Chile",
+    "Peru",
+    "Bolivia",
+    "China"
+   ],
+   "fact": "They were lifted out one by one in a capsule called Phoenix.",
+   "source": {
+    "name": "Britannica: Chile",
+    "url": "https://www.britannica.com/place/Chile"
+   }
+  },
+  {
+   "id": "h4602e2",
+   "cat": "Headlines",
+   "region": "Space",
+   "q": "Which NASA rover landed on Mars in August 2012 using a \"sky crane\"?",
+   "answers": [
+    "Curiosity",
+    "Spirit",
+    "Sojourner",
+    "Pathfinder"
+   ],
+   "fact": "Engineers called the landing \"seven minutes of terror.\"",
+   "source": {
+    "name": "NASA: Curiosity",
+    "url": "https://science.nasa.gov/mission/msl-curiosity/"
+   }
+  },
+  {
+   "id": "h68ab4a",
+   "cat": "Headlines",
+   "region": "Europe",
+   "q": "Which particle did CERN scientists announce they had found in 2012?",
+   "answers": [
+    "The Higgs boson",
+    "The neutrino",
+    "The quark",
+    "The graviton"
+   ],
+   "fact": "It was predicted almost 50 years earlier.",
+   "source": {
+    "name": "CERN: The Higgs boson",
+    "url": "https://home.cern/science/physics/higgs-boson"
+   }
+  },
+  {
+   "id": "h32f1b5",
+   "cat": "Headlines",
+   "region": "Europe",
+   "q": "In 2014, which spacecraft's lander, Philae, touched down on a comet?",
+   "answers": [
+    "Rosetta",
+    "Voyager",
+    "Cassini",
+    "Juno"
+   ],
+   "fact": "It was the first landing on a comet.",
+   "source": {
+    "name": "ESA: Rosetta",
+    "url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta"
+   }
+  },
+  {
+   "id": "h85d3d1",
+   "cat": "Headlines",
+   "region": "Space",
+   "q": "Which NASA spacecraft flew past Pluto in July 2015?",
+   "answers": [
+    "New Horizons",
+    "Voyager 2",
+    "Galileo",
+    "Pioneer 10"
+   ],
+   "fact": "It found a giant heart-shaped plain on Pluto.",
+   "source": {
+    "name": "NASA: New Horizons",
+    "url": "https://science.nasa.gov/mission/new-horizons/"
+   }
+  },
+  {
+   "id": "hf74bc2",
+   "cat": "Headlines",
+   "region": "US",
+   "q": "In 2016, scientists announced the first direct detection of what, predicted by Einstein?",
+   "answers": [
+    "Gravitational waves",
+    "Dark matter",
+    "Black holes",
+    "Antimatter"
+   ],
+   "fact": "The waves came from two black holes colliding.",
+   "source": {
+    "name": "Caltech LIGO: Gravitational waves detected",
+    "url": "https://www.ligo.caltech.edu/news/ligo20160211"
+   }
+  },
+  {
+   "id": "h38996e",
+   "cat": "Headlines",
+   "region": "US",
+   "q": "Which baseball team won the 2016 World Series, ending a 108-year drought?",
+   "answers": [
+    "The Chicago Cubs",
+    "The Boston Red Sox",
+    "The Cleveland Indians",
+    "The New York Mets"
+   ],
+   "fact": "Their previous title came in 1908.",
+   "source": {
+    "name": "Britannica: Chicago Cubs",
+    "url": "https://www.britannica.com/topic/Chicago-Cubs"
+   }
+  },
+  {
+   "id": "h58620f",
+   "cat": "Headlines",
+   "region": "US",
+   "q": "Which coast-to-coast event in August 2017 was the first of its kind across the US since 1918?",
+   "answers": [
+    "A total solar eclipse",
+    "A blizzard",
+    "A meteor shower",
+    "A heat wave"
+   ],
+   "fact": "It was nicknamed the Great American Eclipse.",
+   "source": {
+    "name": "NASA: 2017 eclipse",
+    "url": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2017/"
+   }
+  },
+  {
+   "id": "h06bcd5",
+   "cat": "Headlines",
+   "region": "World",
+   "q": "In 2019, astronomers released the first-ever image of what?",
+   "answers": [
+    "A black hole",
+    "A new planet",
+    "The Big Bang",
+    "A neutron star"
+   ],
+   "fact": "It was the black hole at the center of galaxy M87.",
+   "source": {
+    "name": "Event Horizon Telescope: First image",
+    "url": "https://eventhorizontelescope.org/press-release-april-10-2019-astronomers-capture-first-image-black-hole"
+   }
+  },
+  {
+   "id": "h123578",
+   "cat": "Headlines",
+   "region": "Europe",
+   "q": "Which Paris cathedral was badly damaged by fire in April 2019?",
+   "answers": [
+    "Notre-Dame",
+    "Sacré-Cœur",
+    "Sainte-Chapelle",
+    "Chartres"
+   ],
+   "fact": "It reopened in December 2024.",
+   "source": {
+    "name": "Britannica: Notre-Dame de Paris",
+    "url": "https://www.britannica.com/topic/Notre-Dame-de-Paris"
+   }
+  },
+  {
+   "id": "h9b1b8e",
+   "cat": "Headlines",
+   "region": "Space",
+   "q": "Which tiny NASA helicopter made the first powered flight on another planet in 2021?",
+   "answers": [
+    "Ingenuity",
+    "Perseverance",
+    "Dragonfly",
+    "Wright Flyer II"
+   ],
+   "fact": "It carried a small piece of the Wright brothers' 1903 airplane.",
+   "source": {
+    "name": "NASA: Ingenuity",
+    "url": "https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/"
+   }
+  },
+  {
+   "id": "hab18ea",
+   "cat": "Headlines",
+   "region": "Space",
+   "q": "Which space telescope launched on Christmas Day 2021?",
+   "answers": [
+    "James Webb",
+    "Hubble",
+    "Chandra",
+    "Kepler"
+   ],
+   "fact": "Its gold-coated mirror is about 21 feet across.",
+   "source": {
+    "name": "NASA: Webb",
+    "url": "https://science.nasa.gov/mission/webb/"
+   }
+  },
+  {
+   "id": "h0eb8e2",
+   "cat": "Headlines",
+   "region": "Asia",
+   "q": "The 2020 Tokyo Summer Olympics were actually held in which year?",
+   "answers": [
+    "2021",
+    "2020",
+    "2019",
+    "2022"
+   ],
+   "fact": "They kept the 2020 name after the pandemic delay.",
+   "source": {
+    "name": "Britannica: Tokyo 2020 Olympic Games",
+    "url": "https://www.britannica.com/event/Tokyo-2020-Olympic-Games"
+   }
+  },
+  {
+   "id": "h730d04",
+   "cat": "Headlines",
+   "region": "Europe",
+   "q": "In 2022, which British monarch died after 70 years on the throne?",
+   "answers": [
+    "Queen Elizabeth II",
+    "Queen Victoria",
+    "King George VI",
+    "Queen Mary"
+   ],
+   "fact": "She was the longest-reigning British monarch.",
+   "source": {
+    "name": "Britannica: Elizabeth II",
+    "url": "https://www.britannica.com/biography/Elizabeth-II"
+   }
+  },
+  {
+   "id": "h977dec",
+   "cat": "Headlines",
+   "region": "Space",
+   "q": "In 2022, NASA's DART mission deliberately crashed into what?",
+   "answers": [
+    "An asteroid moon called Dimorphos",
+    "The Moon",
+    "A comet's tail",
+    "An old satellite"
+   ],
+   "fact": "It changed the asteroid's orbit, a first test of planetary defense.",
+   "source": {
+    "name": "NASA: DART",
+    "url": "https://science.nasa.gov/mission/dart/"
+   }
+  },
+  {
+   "id": "h6b9232",
+   "cat": "Headlines",
+   "region": "Americas",
+   "q": "Which country won the 2022 FIFA World Cup in Qatar?",
+   "answers": [
+    "Argentina",
+    "France",
+    "Brazil",
+    "Croatia"
+   ],
+   "fact": "It beat France on penalties after a 3-3 draw.",
+   "source": {
+    "name": "Britannica: Lionel Messi",
+    "url": "https://www.britannica.com/biography/Lionel-Messi"
+   }
+  },
+  {
+   "id": "h7be095",
+   "cat": "Headlines",
+   "region": "Asia",
+   "q": "In 2023, which country's lander became the first to touch down near the Moon's south pole?",
+   "answers": [
+    "India's",
+    "China's",
+    "Japan's",
+    "Russia's"
+   ],
+   "fact": "The mission was called Chandrayaan-3.",
+   "source": {
+    "name": "ISRO: Chandrayaan-3",
+    "url": "https://www.isro.gov.in/Chandrayaan3_New.html"
+   }
+  },
+  {
+   "id": "hf8b6a5",
+   "cat": "Headlines",
+   "region": "US",
+   "q": "In April 2024, a total solar eclipse crossed which three countries in North America?",
+   "answers": [
+    "Mexico, the US and Canada",
+    "The US, Cuba and Canada",
+    "Mexico, Guatemala and the US",
+    "Only the US"
+   ],
+   "fact": "Next total eclipse visible from the lower 48 US states: 2044.",
+   "source": {
+    "name": "NASA: 2024 total solar eclipse",
+    "url": "https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/"
+   }
+  },
+  {
+   "id": "hc07fa4",
+   "cat": "Headlines",
+   "region": "Europe",
+   "q": "Which city hosted the 2024 Summer Olympics?",
+   "answers": [
+    "Paris",
+    "Los Angeles",
+    "London",
+    "Rome"
+   ],
+   "fact": "It was Paris's third time, 100 years after its 1924 Games.",
+   "source": {
+    "name": "Britannica: Paris 2024 Olympic Games",
+    "url": "https://www.britannica.com/event/Paris-2024-Olympic-Games"
+   }
+  },
+  {
+   "id": "h75ebcf",
+   "cat": "Headlines",
+   "region": "Europe",
+   "q": "Which new event made its Olympic debut at Paris 2024?",
+   "answers": [
+    "Breaking",
+    "Skateboarding",
+    "Surfing",
+    "Rock climbing"
+   ],
+   "fact": "Breaking is the dance sport better known as breakdancing.",
+   "source": {
+    "name": "Olympics.com: Breaking",
+    "url": "https://www.olympics.com/en/sports/breaking/"
+   }
+  },
+  {
+   "id": "h23d4aa",
+   "cat": "Headlines",
+   "region": "US",
+   "q": "Which pop star's Eras Tour became the first concert tour to gross over $1 billion?",
+   "answers": [
+    "Taylor Swift",
+    "Beyoncé",
+    "Elton John",
+    "Ed Sheeran"
+   ],
+   "fact": "It ran from March 2023 to December 2024.",
+   "source": {
+    "name": "Britannica: Taylor Swift",
+    "url": "https://www.britannica.com/biography/Taylor-Swift"
+   }
+  },
+  {
+   "id": "h0f8b11",
+   "cat": "Headlines",
+   "region": "US",
+   "q": "In 2024, SpaceX first caught a returning Starship booster with what?",
+   "answers": [
+    "Giant mechanical arms on the launch tower",
+    "A huge net",
+    "A ship's deck",
+    "A parachute and balloon"
+   ],
+   "fact": "People nicknamed the arms \"chopsticks.\"",
+   "source": {
+    "name": "Britannica: SpaceX",
+    "url": "https://www.britannica.com/topic/SpaceX"
+   }
+  },
+  {
+   "id": "h7673a4",
+   "cat": "Headlines",
+   "region": "World",
+   "q": "What was 2024 in the global temperature record?",
+   "answers": [
+    "The warmest year on record",
+    "The coldest year in a century",
+    "An average year",
+    "The wettest year ever"
+   ],
+   "fact": "Major science agencies agreed on the ranking.",
+   "source": {
+    "name": "NASA: 2024 temperatures",
+    "url": "https://www.nasa.gov/news-release/temperatures-rising-nasa-confirms-2024-warmest-year-on-record/"
+   }
+  },
+  {
+   "id": "hf26490",
+   "cat": "Headlines",
+   "region": "Europe",
+   "q": "In 2025, the Vatican's cardinals elected a pope born in which country?",
+   "answers": [
+    "The United States",
+    "Italy",
+    "Argentina",
+    "Brazil"
+   ],
+   "fact": "Pope Leo XIV was born in Chicago.",
+   "source": {
+    "name": "Vatican: Pope Leo XIV",
+    "url": "https://www.vatican.va/content/leo-xiv/en.html"
+   }
+  },
+  {
+   "id": "hfde52a",
+   "cat": "Headlines",
+   "region": "Space",
+   "q": "In November 2000, what began that has continued without a break ever since?",
+   "answers": [
+    "People living on the International Space Station",
+    "Mars rover driving",
+    "Moon landings",
+    "Daily rocket launches"
+   ],
+   "fact": "The first crew was one American and two Russians.",
+   "source": {
+    "name": "NASA: International Space Station",
+    "url": "https://www.nasa.gov/international-space-station/"
+   }
+  },
+  {
+   "id": "h91eeb5",
+   "cat": "Headlines",
+   "region": "Asia",
+   "q": "In 2018, divers rescued 12 boys and their soccer coach from a flooded cave in which country?",
+   "answers": [
+    "Thailand",
+    "Vietnam",
+    "Laos",
+    "Philippines"
+   ],
+   "fact": "The team was called the Wild Boars.",
+   "source": {
+    "name": "Britannica: Tham Luang cave rescue",
+    "url": "https://www.britannica.com/event/Tham-Luang-cave-rescue"
+   }
+  },
+  {
+   "id": "h179d84",
+   "cat": "Headlines",
+   "region": "US",
+   "q": "In 2012, Felix Baumgartner jumped from a balloon about how high above New Mexico?",
+   "answers": [
+    "About 24 miles",
+    "About 2 miles",
+    "About 240 miles",
+    "About 4 miles"
+   ],
+   "fact": "He broke the sound barrier in free fall.",
+   "source": {
+    "name": "Britannica: Felix Baumgartner",
+    "url": "https://www.britannica.com/biography/Felix-Baumgartner"
+   }
+  },
+  {
+   "id": "hfbfb35",
+   "cat": "Headlines",
+   "region": "Space",
+   "q": "In 2020, which company flew NASA astronauts to the space station, a first for a private company?",
+   "answers": [
+    "SpaceX",
+    "Boeing",
+    "Blue Origin",
+    "Virgin Galactic"
+   ],
+   "fact": "The capsule was named Endeavour.",
+   "source": {
+    "name": "NASA: Demo-2",
+    "url": "https://www.nasa.gov/mission/nasas-spacex-demo-2/"
+   }
+  },
+  {
+   "id": "h5ffefa",
+   "cat": "Headlines",
+   "region": "US",
+   "q": "Which AI chatbot, launched in November 2022, became one of the fastest-growing apps ever?",
+   "answers": [
+    "ChatGPT",
+    "Siri",
+    "Alexa",
+    "Clippy"
+   ],
+   "fact": "It was made by OpenAI.",
+   "source": {
+    "name": "Britannica: ChatGPT",
+    "url": "https://www.britannica.com/technology/ChatGPT"
+   }
+  }
+ ]
+}

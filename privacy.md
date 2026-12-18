@@ -7,7 +7,7 @@ permalink: /privacy/
 
 # Privacy policy
 
-*Last updated December 17, 2026*
+*Last updated December 18, 2026*
 
 This policy covers the Brunchlore website and the apps published under Brunchlore: the Brunchlore app, Bloomlore, Bowerlore and Bonelore.
 
@@ -24,6 +24,14 @@ Brunchlore changes colors with the time of day. Your browser reads its own clock
 ## The Brunchlore iPhone app
 
 The Brunchlore app works the same way: it does not need an account, show ads, use analytics or track you. It downloads cards from brunchlore.com. Your likes, saved cards, theme and reminder time are stored only on your phone and are erased when you delete the app. The daily reminder is scheduled by your phone itself; a server does not send it. The Home Screen widget downloads today's card from brunchlore.com and nothing else.
+
+## Brunchlore Trivia
+
+Trivia lives inside the Brunchlore app and at [brunchlore.com/trivia](/trivia/). The app downloads its questions from brunchlore.com. Your scores, streak, recent questions and any player names you type for "Pass the phone" stay on your phone.
+
+- **Bottomless Trivia** is a one-time purchase handled entirely by Apple. Brunchlore does not see your name, Apple Account or payment details; the app only asks Apple whether this device has the unlock.
+- **Playing friends on their own phones** uses Apple's Game Center. Apple handles the sign-in, friend invitations and the connection between phones, under [Apple's privacy policy](https://www.apple.com/legal/privacy/). During a game, the phones send each other the questions, each player's points and their Game Center nickname. Brunchlore does not run a server for this and does not store any of it.
+- **"Challenge a friend" links** carry the question numbers, your score and, only if you type one, a first name or nickname. They go wherever you choose to send them. Opening one at brunchlore.com/trivia/play plays the questions in your browser and sends nothing back.
 
 ## Bloomlore, the plant app
 
