@@ -26,6 +26,13 @@ a { color: var(--num); }
 .spread-menu b { font-size: 15px; }
 .spread-menu span { font-size: 13px; color: var(--muted); }
 .spread-menu .soon { opacity: .7; }
+/* Each sister site gets its own accent: tinted row, colored icon tile and name. All four themes have dark grounds, so these bright accents stay readable at any hour. */
+.top .spread-menu a.lore, .spread-menu .lore { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; align-items: center; margin: 4px 0; background: rgba(255,255,255,.04); background: color-mix(in srgb, var(--c) 13%, transparent); border-left: 4px solid var(--c); }
+.spread-menu .lore i { grid-row: 1 / span 2; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-style: normal; font-size: 22px; background: var(--c); }
+.spread-menu .lore b { color: var(--c); }
+.spread-menu .lore span { color: var(--text); opacity: .8; }
+.top .spread-menu a.lore:hover, .spread-menu a.lore:focus-visible { background: color-mix(in srgb, var(--c) 26%, transparent); }
+.spread-menu .lore.soon { opacity: .75; border-left-style: dashed; }
 /* On phones and small tablets the pill can sit anywhere in the wrapped nav, so the menu hangs full width under the header and always stays on screen. */
 @media (max-width: 720px) { .top { position: relative; } .spread { position: static; } .spread-menu { top: calc(100% - 4px); left: 20px; right: 20px; width: auto; max-width: none; } }
 .top nav a { color: var(--text); text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 12px; border-radius: 99px; border: 1.5px solid var(--line); min-height: 44px; display: inline-flex; align-items: center; }

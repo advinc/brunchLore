@@ -31,9 +31,9 @@
 {% endif %}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#121417">
-<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
-<script src="{{ '/assets/theme.js' | relative_url }}"></script>
+<script src="{{ '/assets/theme.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the card</a>
@@ -49,12 +49,12 @@
       <summary>The Spread</summary>
       <div class="spread-menu">
         <p class="spread-note">More from the Brunchlore kitchen</p>
-        <a href="{{ '/bloomlore/' | relative_url }}"><b>Bloomlore</b><span>Plant guide: grow, harvest, sell</span></a>
-        <a href="{{ '/bonelore/' | relative_url }}"><b>Bonelore</b><span>Step-by-step math helper</span></a>
-        <a href="{{ '/bowerlore/' | relative_url }}"><b>Bowerlore</b><span>Family learning passport</span></a>
-        <div class="soon"><b>Butterlore</b><span>Still in the oven. Coming soon.</span></div>
-        <a href="https://apps.apple.com/us/app/brunchlore/id6847823691"><b>Brunchlore for iPhone</b><span>A card a day, free on the App Store</span></a>
-        <a href="{{ '/app/' | relative_url }}"><b>Brunchlore for Android</b><span>Install it free from Chrome</span></a>
+        <a class="lore" style="--c:#6BCB77" href="{{ '/bloomlore/' | relative_url }}"><i aria-hidden="true">🌱</i><b>Bloomlore</b><span>Plant guide: grow, harvest, sell</span></a>
+        <a class="lore" style="--c:#5FB4FF" href="{{ '/bonelore/' | relative_url }}"><i aria-hidden="true">🧮</i><b>Bonelore</b><span>Step-by-step math helper</span></a>
+        <a class="lore" style="--c:#C49BFF" href="{{ '/bowerlore/' | relative_url }}"><i aria-hidden="true">🪺</i><b>Bowerlore</b><span>Family learning passport</span></a>
+        <div class="lore soon" style="--c:#FFD166"><i aria-hidden="true">🧈</i><b>Butterlore</b><span>Still in the oven. Coming soon.</span></div>
+        <a class="lore" style="--c:#FF8C69" href="https://apps.apple.com/us/app/brunchlore/id6847823691"><i aria-hidden="true">📱</i><b>Brunchlore for iPhone</b><span>A card a day, free on the App Store</span></a>
+        <a class="lore" style="--c:#4FD1C5" href="{{ '/app/' | relative_url }}"><i aria-hidden="true">🤖</i><b>Brunchlore for Android</b><span>Install it free from Chrome</span></a>
       </div>
     </details>
   </nav>
@@ -67,7 +67,7 @@
   <p><a href="{{ '/privacy/' | relative_url }}">Privacy</a> · <a href="{{ '/about/' | relative_url }}">About</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a> · <a href="{{ '/widget/' | relative_url }}">Free widget</a> · <a href="{{ '/license/' | relative_url }}">For creators</a></p>
   <p class="shop-wink">Still hungry? The <a href="https://shop.brunchlore.com">gift shop</a> is just past the dessert tray.</p>
 </footer>
-<script src="{{ '/assets/share.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/share.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script>
 document.addEventListener("click", function (e) { var d = document.querySelector(".spread"); if (d && d.open && !d.contains(e.target)) d.open = false; });
 document.addEventListener("keydown", function (e) { var d = document.querySelector(".spread"); if (e.key === "Escape" && d && d.open) { d.open = false; d.querySelector("summary").focus(); } });
