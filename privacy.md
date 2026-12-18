@@ -7,9 +7,9 @@ permalink: /privacy/
 
 # Privacy policy
 
-*Last updated December 17, 2026*
+*Last updated December 18, 2026*
 
-This policy covers the Brunchlore website and the apps published under Brunchlore: the Brunchlore app, Bloomlore, Bowerlore and Bonelore.
+This policy covers the Brunchlore website and the apps published under Brunchlore: the Brunchlore app, Bloomlore, Bowerlore, Bonelore and Burrowlore.
 
 The short version: Brunchlore and its apps don't collect anything about you. The one exception is Bloomlore Pro, an optional paid feature you have to turn on yourself, explained below.
 
@@ -51,6 +51,10 @@ Bowerlore keeps everything you write on your iPhone: children's first names or n
 
 Bonelore solves math problems step by step on your device, on the web at [brunchlore.com/bonelore](/bonelore/) and in the iPhone app. The problems you type, your practice work and the numbers you put into its formula tools are never sent anywhere. It does not need an account, show ads, use analytics or track you. Your last few problems are kept in your browser or on your phone so you can tap them again, and you can clear them at any time. Photos of homework are read on your device (Apple Vision on iPhone, a built-in reader on the web) and are never uploaded or saved. Links to free textbooks, videos and research sites are plain links that load nothing until you tap them, and videos never play inside Bonelore. The [Bonelore privacy policy](/bonelore/privacy/) has the full details.
 
+## Burrowlore, the game for ages 3 to 5
+
+Burrowlore is a read-aloud game of letters, numbers, shapes and guess-first experiments. It does not need an account, show ads, use analytics or track anyone, and it never connects to the internet. It does not contain links or anything to buy. The only things it saves are the number of stars earned and whether the voice is on, and both stay on the iPhone. The [Burrowlore privacy policy](/burrowlore/privacy/) has the full details.
+
 ## Sharing
 
 The "Share this card" button opens your device's own share menu or copies the link. The WhatsApp, Facebook, X, Pinterest, text and email buttons are plain links: nothing from those companies loads on Brunchlore, so they learn nothing about your visit unless you tap one, and then only what their own site collects.
@@ -65,7 +69,7 @@ Cards link to their sources, such as Wikipedia or dictionaries. Those sites have
 
 ## Children
 
-Brunchlore, Bloomlore, Bowerlore and Bonelore are written for a general audience and do not collect personal information from anyone, including children under 13. Bowerlore is used by parents; any children's names a parent types stay on the device.
+Brunchlore, Bloomlore, Bowerlore, Bonelore and Burrowlore do not collect personal information from anyone, including children under 13. Bowerlore is used by parents; any children's names a parent types stay on the device.
 
 ## Changes
 
