@@ -26,6 +26,10 @@ The one exception is BloomLore Pro, an optional paid feature you have to turn on
 
 Nothing. This site does not have accounts, comments, sign-up forms, ads, analytics, tracking pixels or cookies. The fonts are stored on this site, so loading a page doesn't contact a font service either.
 
+### The weather on the BowerLore page
+
+The [BowerLore page](/bowerlore/) can show today's weather, but only if you ask for it. When you choose a city, or tap "Use where I am" and allow it, your browser sends that place to the U.S. National Weather Service (weather.gov) to get the forecast. Your own location is rounded to about 7 miles (11 km) first. Like any web server, theirs also sees your IP address. We never receive or keep your location.
+
 ### The color theme
 
 BrunchLore changes colors with the time of day. Your browser reads its own clock to pick the colors. That happens entirely on your device and is never sent anywhere.
