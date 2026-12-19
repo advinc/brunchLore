@@ -1,0 +1,50 @@
+:root{--paper:#F6F3EC;--card:#FFFDF8;--ink:#161412;--muted:#5E584E;--accent:#94691C;--gold:#C9A04A;--deep:#141311;--soft:#EFE6D2;--line:#E2D8C2;--sand:#E8CFA0;--warn:#D9442B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent);font-weight:600}
+main,footer,.cover .in{max-width:980px;margin:0 auto}
+h1,h2,h3{font-family:ui-serif,"New York",Georgia,serif}
+
+/* Cover: the app icon's beach sand under Panther black, with hunting gold */
+.cover{position:relative;overflow:hidden;background:var(--deep) url(img/sand.jpg) center/cover;padding:46px 18px 52px;text-align:center;color:#fff}
+.cover:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,19,17,.86),rgba(20,19,17,.62) 55%,rgba(20,19,17,.9))}
+.cover .in{position:relative}
+.appicon{width:112px;height:112px;border-radius:25px;box-shadow:0 10px 30px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.85)}
+.cover h1{font-size:60px;line-height:1.05;margin:14px 0 4px;font-weight:800;letter-spacing:-.01em}
+.cover .line{color:var(--gold);font-family:ui-serif,"New York",Georgia,serif;font-size:30px;font-weight:700;margin:0}
+.tag{margin:12px auto 0;max-width:32em;font-size:19px;opacity:.95}
+.badge{display:inline-block;margin-top:18px;padding:8px 18px;border-radius:999px;background:var(--gold);color:var(--deep);font-weight:700;font-size:15px}
+
+main{padding:8px 18px 10px}
+h2{font-size:28px;margin:44px 0 12px}
+.lead{font-size:19px;max-width:40em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1.5px solid var(--line);border-top:5px solid var(--deep);border-radius:18px;padding:16px 18px;scroll-margin-top:16px}
+.card h3{margin:0 0 6px;font-size:21px;display:flex;align-items:center;gap:10px}
+.card h3 .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:var(--soft);flex:none}
+.card p{margin:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.shots a{display:block;text-decoration:none;color:var(--muted)}
+.shots img{width:100%;height:auto;border-radius:22px;border:1.5px solid var(--line);display:block;transition:transform .15s}
+.shots a:hover img{transform:scale(1.03)}
+.shots span{display:block;text-align:center;font-size:14px;margin-top:6px}
+.plain{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:8px 0}
+.chips a{display:inline-block;padding:7px 14px;border-radius:999px;background:#fff;border:2px solid var(--line);text-decoration:none;color:var(--ink)}
+.chips a:hover{border-color:var(--accent)}
+.tales{columns:2 260px;gap:16px}
+.tales p{break-inside:avoid;margin:0 0 12px}
+ul{padding-left:20px;margin:8px 0}
+.safe{border-left:5px solid var(--warn)}
+footer{padding:26px 18px 48px;font-size:13px;color:var(--muted)}
+footer p{margin:6px 0}
+
+/* Privacy and help pages */
+.eyebrow{font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.page{max-width:720px;margin:0 auto;padding:36px 20px 10px}
+.page h1{font-size:38px;line-height:1.15;margin:6px 0 8px}
+.page h2{font-size:22px;margin-top:28px}
+.page .plain{border-color:var(--accent);border-width:3px;border-radius:22px}
+
+@media (max-width:560px){.cover h1{font-size:46px}.cover .line{color:var(--gold);font-size:24px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

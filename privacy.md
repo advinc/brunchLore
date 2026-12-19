@@ -12,7 +12,7 @@ description: "Brunchlore privacy policy: the site does not use cookies, analytic
 
 This one policy covers the Brunchlore website and every app published under Brunchlore. Each app has its own section, so you can go straight to the one you use.
 
-**Jump to:** [Website](#website) · [Brunchlore app](#brunchlore-app) · [Bloomlore](#bloomlore) · [Bowerlore](#bowerlore) · [Bonelore](#bonelore) · [Butterlore](#butterlore) · [Burrowlore](#burrowlore) · [BodyLore](#bodylore) · [Children](#children) · [Contact](#contact)
+**Jump to:** [Website](#website) · [Brunchlore app](#brunchlore-app) · [Bloomlore](#bloomlore) · [Bowerlore](#bowerlore) · [Bonelore](#bonelore) · [Butterlore](#butterlore) · [Burrowlore](#burrowlore) · [Beastlore](#beastlore) · [BodyLore](#bodylore) · [Children](#children) · [Contact](#contact)
 
 ## The short version {#short-version}
 
@@ -196,13 +196,17 @@ In BodyLore, tap the gear and choose Erase my story and start over. Deleting the
 
 BodyLore is for general fitness. It is not medical advice.
 
+## Beastlore, the animal field guide {#beastlore}
+
+Beastlore is a field guide and sighting log. It does not need an account, show ads, use analytics or track anyone, and it does not connect to the internet on its own. Your sightings (the animal, date, place you type, notes, weather and any photo you pick) stay on your iPhone. A sighting leaves your phone only when you share it through your iPhone's share menu or open a reporting site such as iNaturalist, eBird or the Florida Fish and Wildlife Conservation Commission; those sites have their own privacy policies. Beastlore does not use your location or camera. The [Beastlore privacy policy](/beastlore/privacy/) has the full details.
+
 ## Links to other sites {#links}
 
 Our cards and apps link to sources such as Wikipedia, dictionaries, textbooks and official sites. Those sites have their own privacy policies. Links open without telling the other site which Brunchlore page you came from.
 
 ## Children {#children}
 
-Brunchlore, Bowerlore, Bonelore, Butterlore, Burrowlore and BodyLore do not collect personal information from anyone, including children under 13. Bowerlore is used by parents; a child's real name is never needed, and whatever a parent types stays on the device. Bloomlore is not directed to children under 13 and does not knowingly collect information from them.
+Brunchlore, Bowerlore, Bonelore, Butterlore, Burrowlore, Beastlore and BodyLore do not collect personal information from anyone, including children under 13. Bowerlore is used by parents; a child's real name is never needed, and whatever a parent types stays on the device. Bloomlore is not directed to children under 13 and does not knowingly collect information from them.
 
 ## Changes {#changes}
 
