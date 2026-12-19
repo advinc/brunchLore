@@ -4,7 +4,7 @@ layout: default
 <article class="card">
   <div class="card-top">
     <span class="chip">{{ page.lane }}</span>
-    <span class="num">{{ page.series | default: "Daily Inquiry" }}{% if page.number %} #{{ page.number }}{% endif %}</span>
+    <span class="num">{{ page.series | default: "Daily Inquiry" }}{% if page.countdown %} · {{ page.countdown }}{% elsif page.number %} #{{ page.number }}{% endif %}</span>
   </div>
   <h1>{{ page.title }}</h1>
   <p class="byline">{{ page.date | date: "%B %-d, %Y" }} · {{ page.author | default: site.pen_name }}</p>

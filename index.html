@@ -16,6 +16,7 @@ layout: default
   </aside>
   <a class="read" href="{{ today.url | relative_url }}">Read the whole card</a>
 </article>
+{% include countdown.html %}
 {% assign crumb = site.data.crumbs | sample %}
 <aside class="crumb" aria-labelledby="crumb-h">
   <h2 id="crumb-h">Overheard at brunch</h2>

@@ -1,0 +1,30 @@
+{%- comment -%} Christmas Countdown box on the home page. Lists every card with series "Christmas Countdown".
+The browser marks today's card and hides the box after December 26; nothing is sent anywhere. {%- endcomment -%}
+{%- assign cd = site.posts | where: "series", "Christmas Countdown" | sort: "date" -%}
+{%- if cd.size > 0 -%}
+<section class="countdown" aria-labelledby="cd-h" data-countdown>
+  <h2 id="cd-h">The Christmas Countdown</h2>
+  <p class="cd-lede" data-cd-lede>Scandalous, hilarious and heartwarming Christmas tales, one a day until the big one.</p>
+  <ol>
+  {%- for p in cd %}
+    <li data-day="{{ p.date | date: '%Y-%m-%d' }}"><a href="{{ p.url | relative_url }}"><span class="cd-day">{{ p.countdown }}</span>{{ p.title }}</a></li>
+  {%- endfor %}
+  </ol>
+</section>
+<script>
+(function () {
+  var box = document.currentScript.previousElementSibling, items = box.querySelectorAll("li[data-day]");
+  var d = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
+  var today = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  var last = items[items.length - 1].getAttribute("data-day");
+  var end = new Date(last + "T00:00:00"); end.setDate(end.getDate() + 2);
+  if (d >= end) { box.hidden = true; return; }
+  var xmas = new Date(last + "T00:00:00"), left = Math.ceil((xmas - new Date(today + "T00:00:00")) / 864e5);
+  var lede = box.querySelector("[data-cd-lede]");
+  if (left > 1) lede.textContent = left + " days to Christmas. Scandalous, hilarious and heartwarming tales, one a day until the big one.";
+  else if (left === 1) lede.textContent = "Christmas Eve! One more sleep. Here are the tales so far.";
+  else if (left === 0) lede.textContent = "Merry Christmas! Today's tale is the real Saint Nick.";
+  for (var i = 0; i < items.length; i++) if (items[i].getAttribute("data-day") === today) items[i].className = "today";
+})();
+</script>
+{%- endif -%}

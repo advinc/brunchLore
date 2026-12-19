@@ -136,3 +136,13 @@ a { color: var(--num); }
 .more-list[open] summary::after { transform: rotate(180deg); }
 .more-list[open] summary { font-size: 0; }
 .more-list[open] summary::before { content: "Show fewer"; font-size: 14px; }
+/* Christmas Countdown box (home page) */
+.countdown { border: 2px solid #c0392b; border-radius: 18px; padding: 16px 18px 6px; margin: 26px 0 8px; background-image: repeating-linear-gradient(135deg, rgba(192,57,43,.07) 0 10px, rgba(39,174,96,.07) 10px 20px); }
+.countdown h2 { font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--num); margin: 0 0 6px; }
+.countdown h2::before { content: "🎄 "; }
+.countdown .cd-lede { margin: 0 0 6px; }
+.countdown ol { list-style: none; padding: 0; margin: 0; }
+.countdown li a { display: flex; gap: 12px; align-items: baseline; padding: 10px 0; min-height: 44px; border-top: 1px solid var(--line); color: var(--text); text-decoration: none; font-weight: 500; }
+.countdown .cd-day { font-family: "Space Grotesk", sans-serif; font-weight: 700; color: var(--num); flex-shrink: 0; font-size: 13px; min-width: 7.5em; }
+.countdown li.today a { font-weight: 700; }
+.countdown li.today .cd-day::after { content: " · today"; }
