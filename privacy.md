@@ -156,7 +156,7 @@ Buttons for Google Maps, Google reviews, Yelp, Tripadvisor, the Better Business 
 
 ## Burrowlore, the game for ages 3 to 5 {#burrowlore}
 
-Burrowlore is a read-together game of letters, numbers, shapes and guess-first experiments. It does not need an account, show ads, use analytics or track anyone, and it never connects to the internet. It does not contain anything to buy, and its only links are on the grown-ups page, to its sibling apps on this site. The only things it saves are the number of stars earned, which experiments you have marked as done and whether the voice is on, and all of them stay on your device. The [Burrowlore privacy policy](/burrowlore/privacy/) has the full details.
+Burrowlore is a read-together game of letters, numbers, shapes and guess-first experiments. It does not need an account, show ads, use analytics or track anyone, and it never connects to the internet. It does not contain anything to buy, and its only links are on the grown-ups page, to its sibling apps on this site. It saves the stars earned, the experiments marked done, its settings, and any Family voice recordings and spoken game ideas, and all of them stay on your device. The microphone is used only after someone taps a microphone button, and speech is turned into words on the device itself. The [Burrowlore privacy policy](/burrowlore/privacy/) has the full details.
 
 ## Links to other sites {#links}
 
