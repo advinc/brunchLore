@@ -1,0 +1,366 @@
+{
+ "intro": "Lore is checked against the sources named on each card. Tell us if something needs fixing.",
+ "naturalists": [
+  {
+   "id": "merian",
+   "name": "Maria Sibylla Merian",
+   "years": "1647–1717",
+   "place": "Germany, Netherlands and Suriname",
+   "headline": "Showed the world that caterpillars become butterflies.",
+   "story": "At a time when many thought insects grew from mud, she raised caterpillars and painted every stage. At 52 she sailed to Suriname with her daughter to study tropical insects.",
+   "legacy": "Her book Metamorphosis of the Insects of Suriname (1705) is still admired by scientists and artists.",
+   "animals": [
+    "monarch"
+   ],
+   "source": "Metamorphosis insectorum Surinamensium, 1705"
+  },
+  {
+   "id": "bartram",
+   "name": "William Bartram",
+   "years": "1739–1823",
+   "place": "Pennsylvania and Florida",
+   "headline": "Wrote the first great travel book about Florida's wildlife.",
+   "story": "He walked and paddled through Florida in the 1770s, drawing plants and animals and recording the Seminole and Muscogee people he met.",
+   "legacy": "His Travels (1791) inspired poets and naturalists for a century.",
+   "animals": [
+    "american-alligator",
+    "gopher-tortoise"
+   ],
+   "source": "Bartram, Travels, 1791"
+  },
+  {
+   "id": "audubon",
+   "name": "John James Audubon",
+   "years": "1785–1851",
+   "place": "Haiti, France and the United States",
+   "headline": "Painted every American bird he could find, life size.",
+   "story": "He travelled the frontier and the Florida Keys painting birds for The Birds of America, 435 hand-coloured plates.",
+   "legacy": "The Audubon societies, founded after his death to stop the plume trade, carry his name.",
+   "animals": [
+    "great-blue-heron"
+   ],
+   "source": "The Birds of America, 1827–1838"
+  },
+  {
+   "id": "darwin",
+   "name": "Charles Darwin",
+   "years": "1809–1882",
+   "place": "England and the voyage of the Beagle",
+   "headline": "Explained how living things change over time.",
+   "story": "Five years at sea gave him notebooks full of finches, tortoises and fossils, and the idea of natural selection.",
+   "legacy": "On the Origin of Species (1859) is the foundation of modern biology.",
+   "animals": [
+    "green-anole"
+   ],
+   "source": "On the Origin of Species, 1859"
+  },
+  {
+   "id": "goodall",
+   "name": "Jane Goodall",
+   "years": "1934–2025",
+   "place": "England and Gombe, Tanzania",
+   "headline": "Watched chimpanzees until they let her into their world.",
+   "story": "With no degree, she began studying wild chimpanzees in 1960 and saw them make and use tools.",
+   "legacy": "Her Roots & Shoots program gets young people doing projects for animals and people in over 60 countries.",
+   "animals": [],
+   "source": "Jane Goodall Institute"
+  },
+  {
+   "id": "carr",
+   "name": "Archie Carr",
+   "years": "1909–1987",
+   "place": "Florida and the Caribbean",
+   "headline": "Florida's sea turtle scientist.",
+   "story": "A University of Florida professor who tagged turtles in Costa Rica to find out where they travel, and wrote warm, funny books about animals.",
+   "legacy": "The Archie Carr National Wildlife Refuge on Florida's east coast protects nesting beaches.",
+   "animals": [
+    "gopher-tortoise",
+    "american-alligator"
+   ],
+   "source": "U.S. Fish and Wildlife Service"
+  }
+ ],
+ "skills": [
+  {
+   "id": "journal",
+   "title": "Keep a field journal",
+   "paragraphs": [
+    "Field scientists have long used the Grinnell method: a daily notebook with date, place, weather and a list of everything seen, plus separate pages of detailed notes on one species.",
+    "Write what you saw, not what you think it was. A sketch with arrows pointing at the field marks is better than a guess."
+   ],
+   "animals": [
+    "great-blue-heron",
+    "monarch"
+   ]
+  },
+  {
+   "id": "tracks",
+   "title": "Read tracks and signs",
+   "paragraphs": [
+    "Most animals hide from you, but they leave tracks, burrows, nests, droppings, chewed leaves and shed skin.",
+    "Count toes, measure the print and note where it leads. Mud and sand after rain are the best pages to read."
+   ],
+   "animals": [
+    "gopher-tortoise",
+    "american-alligator"
+   ]
+  },
+  {
+   "id": "ethics",
+   "title": "Watch without disturbing",
+   "paragraphs": [
+    "If an animal changes what it is doing because of you, you are too close. Back away slowly.",
+    "Never feed wildlife, never chase it for a photo, and leave nests, eggs and burrows alone."
+   ],
+   "animals": [
+    "american-alligator",
+    "great-blue-heron"
+   ]
+  },
+  {
+   "id": "science",
+   "title": "Your sighting is science",
+   "paragraphs": [
+    "A good record answers four questions: what, where, when and how many. A photo makes it checkable.",
+    "Records from families and classes now fill most of the world's biodiversity maps."
+   ],
+   "animals": []
+  }
+ ],
+ "origins": [
+  {
+   "id": "cbc",
+   "name": "The first Christmas Bird Count",
+   "place": "United States and Canada",
+   "when": "25 December 1900",
+   "story": "Ornithologist Frank Chapman suggested counting birds on Christmas Day instead of the old holiday custom of shooting them. 27 people took part. Now tens of thousands do, every year.",
+   "animals": [
+    "great-blue-heron"
+   ],
+   "source": "National Audubon Society"
+  },
+  {
+   "id": "tagging",
+   "name": "Tiny tags, big journeys",
+   "place": "Canada to Mexico",
+   "when": "1952 to today",
+   "story": "Volunteers have stuck small round tags on monarch wings for decades. A tag found in Mexico proves where that butterfly came from.",
+   "animals": [
+    "monarch"
+   ],
+   "source": "Monarch Watch"
+  },
+  {
+   "id": "invasive",
+   "name": "Stowaways",
+   "place": "Florida",
+   "when": "1920s to today",
+   "story": "Ships, plants and the pet trade carried brown anoles, Cuban treefrogs and many others to Florida. Today Florida has more established non-native reptiles and amphibians than anywhere else in the world.",
+   "animals": [
+    "cuban-treefrog",
+    "green-anole"
+   ],
+   "source": "Florida Museum of Natural History"
+  }
+ ],
+ "why": [
+  {
+   "id": "count",
+   "title": "Why count animals?",
+   "body": "You cannot protect what you cannot measure. Counts show which species are rising and which are falling, early enough to help.",
+   "examples": [
+    "The alligator's recovery was tracked by counts.",
+    "Monarch winter counts show how much forest the colonies cover."
+   ],
+   "animals": [
+    "american-alligator",
+    "monarch"
+   ]
+  },
+  {
+   "id": "laws",
+   "title": "Why some animals are protected",
+   "body": "Laws stepped in when hunting, trade or building took too many. Most began because ordinary people noticed and spoke up.",
+   "examples": [
+    "The plume trade led to the Lacey Act (1900).",
+    "Gopher tortoise permits protect burrows in Florida."
+   ],
+   "animals": [
+    "great-blue-heron",
+    "gopher-tortoise"
+   ]
+  }
+ ],
+ "tales": [
+  {
+   "id": "tortoise-hare",
+   "title": "The Tortoise and the Hare",
+   "teller": "Aesop",
+   "place": "Ancient Greece",
+   "when": "About 2,500 years ago",
+   "story": "A boastful hare races a tortoise, runs far ahead and naps by the road. The tortoise never stops walking and crosses the line first.",
+   "real": "Real tortoises really are slow and steady. A gopher tortoise can live for decades, and its burrow shelters hundreds of other kinds of animals.",
+   "animals": [
+    "gopher-tortoise"
+   ],
+   "link": "https://en.wikipedia.org/wiki/The_Tortoise_and_the_Hare"
+  },
+  {
+   "id": "heron",
+   "title": "The Heron",
+   "teller": "Jean de La Fontaine",
+   "place": "France",
+   "when": "1678",
+   "story": "A heron strolls along a river and turns up its beak at every fish as not good enough. By evening the fish are gone, and it is glad to eat a snail.",
+   "real": "Real great blue herons are patient, not picky. They stand still for minutes, then strike at whatever fits in the bill: fish, frogs, even small snakes.",
+   "animals": [
+    "great-blue-heron"
+   ],
+   "link": "https://en.wikipedia.org/wiki/Jean_de_La_Fontaine"
+  },
+  {
+   "id": "monkey-crocodile",
+   "title": "The Monkey and the Crocodile",
+   "teller": "The Panchatantra",
+   "place": "India",
+   "when": "About 2,000 years ago",
+   "story": "A crocodile carries his monkey friend across the river, planning to take its heart. Halfway over, the clever monkey says it left its heart up in the fig tree, and escapes.",
+   "real": "The Panchatantra travelled into Persian and Arabic as Kalila and Dimna, then into Europe. Florida is the only place where alligators and crocodiles live side by side.",
+   "animals": [
+    "american-alligator"
+   ],
+   "link": "https://en.wikipedia.org/wiki/Panchatantra"
+  },
+  {
+   "id": "elephants-child",
+   "title": "The Elephant's Child",
+   "teller": "Rudyard Kipling, Just So Stories",
+   "place": "England and India",
+   "when": "1902",
+   "story": "A young elephant full of questions asks a crocodile what it eats for dinner. The crocodile grabs his short nose and pulls until it stretches into a trunk.",
+   "real": "Crocodilians really do grab and hold. An alligator's bite is one of the strongest of any animal, so keep your distance and never feed one.",
+   "animals": [
+    "american-alligator"
+   ],
+   "link": "https://en.wikipedia.org/wiki/Just_So_Stories"
+  },
+  {
+   "id": "butterfly-dream",
+   "title": "The Butterfly Dream",
+   "teller": "Zhuangzi",
+   "place": "China",
+   "when": "About 2,300 years ago",
+   "story": "The thinker Zhuang Zhou dreams he is a butterfly, happily flitting about. He wakes and wonders: is he a man who dreamed of a butterfly, or a butterfly dreaming it is a man?",
+   "real": "A caterpillar really does turn into something new. Inside the chrysalis, a monarch rebuilds its body in one to two weeks.",
+   "animals": [
+    "monarch"
+   ],
+   "link": "https://en.wikipedia.org/wiki/Zhuangzi_(book)"
+  },
+  {
+   "id": "frog-prince",
+   "title": "The Frog Prince",
+   "teller": "The Brothers Grimm",
+   "place": "Germany",
+   "when": "1812",
+   "story": "A princess drops her golden ball in a well, and a frog fetches it for a promise of friendship. In the oldest version there is no kiss: she throws the frog at the wall and he becomes a prince.",
+   "real": "Don't kiss a real frog. The Cuban treefrog's slimy skin can burn your eyes or a cut, so wash your hands after touching one.",
+   "animals": [
+    "cuban-treefrog"
+   ],
+   "link": "https://en.wikipedia.org/wiki/The_Frog_Prince"
+  },
+  {
+   "id": "anansi",
+   "title": "Anansi and the Pot of Wisdom",
+   "teller": "Akan storytellers",
+   "place": "Ghana, West Africa, and the Caribbean",
+   "when": "Told for centuries",
+   "story": "Anansi the spider gathers all the world's wisdom in a pot and tries to hide it at the top of a tree. His small son shows him a smarter way to climb, the pot falls, and wisdom spreads to everyone.",
+   "real": "Anansi stories crossed the Atlantic with enslaved Africans and are still told in Jamaica and across the Caribbean.",
+   "animals": [],
+   "link": "https://en.wikipedia.org/wiki/Anansi"
+  },
+  {
+   "id": "urashima",
+   "title": "Urashima Taro",
+   "teller": "Japanese folk tale",
+   "place": "Japan",
+   "when": "Written down over 1,200 years ago",
+   "story": "A young fisherman saves a turtle, which carries him to a palace under the sea. When he comes home, hundreds of years have passed on land.",
+   "real": "Turtles and tortoises are among the longest-lived animals with backbones, which may be why so many stories make them wise and timeless.",
+   "animals": [
+    "gopher-tortoise"
+   ],
+   "link": "https://en.wikipedia.org/wiki/Urashima_Tar%C5%8D"
+  },
+  {
+   "id": "moon-hare",
+   "title": "The Hare in the Moon",
+   "teller": "The Jataka tales",
+   "place": "India, and told across Asia and Mexico",
+   "when": "About 2,000 years ago",
+   "story": "A hare has no food to give a hungry traveller, so it offers itself. The traveller is a god in disguise, who paints the hare on the moon so everyone remembers its kindness.",
+   "real": "Look at a full moon. Many people in China, Japan, Korea and Mexico see a rabbit there, not a face.",
+   "animals": [],
+   "link": "https://en.wikipedia.org/wiki/Moon_rabbit"
+  },
+  {
+   "id": "jungle-book",
+   "title": "The Jungle Book",
+   "teller": "Rudyard Kipling",
+   "place": "India",
+   "when": "1894",
+   "story": "Mowgli, a boy raised by wolves, learns the Law of the Jungle from Baloo the bear and Bagheera the panther, and outwits the tiger Shere Khan.",
+   "real": "Our icon is a bear track. Florida's own black bear leaves five toes, a wide heel pad and claw marks, just like Baloo would.",
+   "animals": [],
+   "link": "https://en.wikipedia.org/wiki/The_Jungle_Book"
+  },
+  {
+   "id": "ugly-duckling",
+   "title": "The Ugly Duckling",
+   "teller": "Hans Christian Andersen",
+   "place": "Denmark",
+   "when": "1843",
+   "story": "One chick in the nest is big, grey and teased by everyone. After a hard winter it sees its reflection and finds it has grown into a swan.",
+   "real": "Many young birds look nothing like their parents. Young great blue herons have a dark cap and duller feathers before they grow their adult plumes.",
+   "animals": [
+    "great-blue-heron"
+   ],
+   "link": "https://en.wikipedia.org/wiki/The_Ugly_Duckling"
+  },
+  {
+   "id": "black-beauty",
+   "title": "Black Beauty",
+   "teller": "Anna Sewell",
+   "place": "England",
+   "when": "1877",
+   "story": "A horse tells his own life story, from a kind farm to cruel owners in London and back to a gentle home.",
+   "real": "The book changed how people treated horses and helped the early animal welfare movement. Stories can change laws.",
+   "animals": [],
+   "link": "https://en.wikipedia.org/wiki/Black_Beauty"
+  },
+  {
+   "id": "moby-dick",
+   "title": "Moby-Dick",
+   "teller": "Herman Melville",
+   "place": "United States",
+   "when": "1851",
+   "story": "Captain Ahab chases the great white whale that took his leg, around the world and to his doom.",
+   "real": "It was inspired by a real ship, the Essex, sunk by a sperm whale in 1820. Today people count whales instead of hunting them.",
+   "animals": [],
+   "link": "https://en.wikipedia.org/wiki/Moby-Dick"
+  },
+  {
+   "id": "raven-light",
+   "title": "Raven Steals the Light",
+   "teller": "Haida, Tlingit and other Northwest Coast peoples",
+   "place": "Pacific Northwest of North America",
+   "when": "Told for generations",
+   "story": "The world is dark because a chief keeps the light in a box. Clever Raven tricks his way into the house and sets the sun, moon and stars free.",
+   "real": "Real ravens solve puzzles, use tools and remember faces for years.",
+   "animals": [],
+   "link": "https://en.wikipedia.org/wiki/Ravens_in_Native_American_mythology"
+  }
+ ]
+}

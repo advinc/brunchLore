@@ -1,99 +1,42 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BeastLore: animal field guide and sighting log</title>
-<meta name="description" content="BeastLore is a pocket field guide to Florida animals and a sighting log that stays on your phone. Send what you saw to iNaturalist, eBird and Florida wildlife scientists. No ads, no accounts, no tracking.">
-<meta name="referrer" content="no-referrer">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BeastLore · Field notes, Beast mode.</title>
 <link rel="canonical" href="https://brunchlore.com/beastlore/">
 <meta property="og:title" content="BeastLore: animal field guide and sighting log">
 <meta property="og:description" content="BeastLore is a pocket field guide to Florida animals and a sighting log that stays on your phone. Send what you saw to iNaturalist, eBird and Florida wildlife scientists. No ads, no accounts, no tracking.">
 <meta property="og:image" content="https://brunchlore.com/beastlore/img/icon.png">
 <meta property="og:url" content="https://brunchlore.com/beastlore/">
-<meta name="theme-color" content="#141311">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BrunchLore">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
-<meta name="robots" content="index, follow, max-image-preview:large">
-</head><body>
-<header class="cover"><div class="in">
-<img class="appicon" src="img/icon.png" alt="BeastLore app icon: a bear track pressed into beach sand" width="112" height="112">
-<h1>BeastLore</h1>
-<p class="line">Beast mode.</p>
-<p class="tag">A pocket field guide to Florida animals and a sighting log that stays on your phone. Spot it, learn its story, log what you saw, and send it to the scientists who count.</p>
-<span class="badge">iPhone · coming soon to the App Store · Free</span>
-</div></header>
-
-<main>
-<p class="lead" style="margin-top:28px">Every animal gets its own page of folding cards: how to spot it, look-alikes, tracks and signs, life cycle, history and the people who studied it. When you see one, log it in seconds, then pass it on to the people who keep count.</p>
-
-<h2>What is in it</h2>
-<div class="grid">
-<div class="card" id="guide"><h3><span class="dot">🐢</span>The field guide</h3><p>Six Florida animals to start: gopher tortoise, American alligator, great blue heron, green anole, monarch and Cuban treefrog. Search or filter by group.</p></div>
-<div class="card" id="who"><h3><span class="dot">🔍</span>Who did I see?</h3><p>Three quick questions narrow the guide to the animals it could be.</p></div>
-<div class="card" id="log"><h3><span class="dot">📓</span>My sightings</h3><p>The animal, date, place, how many, what it was doing, the weather and a photo. Your log stays on your phone.</p></div>
-<div class="card" id="report"><h3><span class="dot">📮</span>Report it</h3><p>Send a sighting to iNaturalist, eBird, Florida Fish and Wildlife, EDDMapS, Journey North and more. BeastLore writes the record and opens the society's own page. Tick each one off.</p></div>
-<div class="card" id="lore"><h3><span class="dot">📜</span>Animal lore</h3><p>Famous naturalists, field skills, how wildlife counting began, why some animals are protected, and famous animal tales from around the world.</p></div>
-<div class="card" id="lessons"><h3><span class="dot">🎒</span>Lessons</h3><p>Every animal links to lessons for each grade from the Wide World curriculum, written in our own words.</p></div>
+<meta name="description" content="BeastLore, the animal field guide from the BrunchLore family. Look up Florida animals, play the tracks game, keep a sighting log and send what you saw to the scientists who count.">
+<meta name="theme-color" content="#141311">
+<link rel="icon" href="img/icon-256.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <aside class="side" aria-label="BeastLore">
+    <a class="brand" href="#/"><img src="img/icon-256.png" alt=""><span><b>BeastLore</b><small>Field notes, Beast mode.</small></span></a>
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+    <div class="side-foot">
+      <p class="soon">iPhone and iPad app coming soon to the App Store.</p>
+      <a href="support/">Support</a> · <a href="privacy/">Privacy</a> · <a href="/">BrunchLore</a>
+    </div>
+  </aside>
+  <div class="main-col">
+    <header class="nb" id="nb"></header>
+    <main id="main" tabindex="-1"></main>
+  </div>
 </div>
-
-<h2>Famous animal tales</h2>
-<div class="plain tales">
-<p><b>The Tortoise and the Hare</b><br>Aesop, Ancient Greece</p>
-<p><b>The Monkey and the Crocodile</b><br>The Panchatantra, India</p>
-<p><b>The Butterfly Dream</b><br>Zhuangzi, China</p>
-<p><b>Urashima Taro</b><br>Japanese folk tale</p>
-<p><b>Anansi and the Pot of Wisdom</b><br>Akan storytellers, Ghana</p>
-<p><b>The Heron</b><br>Jean de La Fontaine, France</p>
-<p><b>The Frog Prince</b><br>The Brothers Grimm, Germany</p>
-<p><b>The Jungle Book</b><br>Rudyard Kipling</p>
-<p>…and six more, each with what the real animal is like.</p>
-</div>
-
-<h2>See it</h2>
-<div class="shots">
-<a href="img/shots/iphone-home.jpg"><img src="img/shots/iphone-home.jpg" alt="BeastLore on iPhone: Home" loading="lazy" width="603" height="1310"><span>Home</span></a>
-<a href="img/shots/iphone-field-guide.jpg"><img src="img/shots/iphone-field-guide.jpg" alt="BeastLore on iPhone: Field guide" loading="lazy" width="603" height="1310"><span>Field guide</span></a>
-<a href="img/shots/iphone-animal-page.jpg"><img src="img/shots/iphone-animal-page.jpg" alt="BeastLore on iPhone: An animal page" loading="lazy" width="603" height="1310"><span>An animal page</span></a>
-<a href="img/shots/iphone-log-a-sighting.jpg"><img src="img/shots/iphone-log-a-sighting.jpg" alt="BeastLore on iPhone: Log a sighting" loading="lazy" width="603" height="1310"><span>Log a sighting</span></a>
-<a href="img/shots/iphone-send-to-society.jpg"><img src="img/shots/iphone-send-to-society.jpg" alt="BeastLore on iPhone: Send it to a society" loading="lazy" width="603" height="1310"><span>Send it to a society</span></a>
-<a href="img/shots/iphone-lore-tales.jpg"><img src="img/shots/iphone-lore-tales.jpg" alt="BeastLore on iPhone: Famous animal tales" loading="lazy" width="603" height="1310"><span>Animal tales</span></a>
-</div>
-
-<h2>Watch safely</h2>
-<div class="plain safe"><p>Watch wildlife from a safe distance. Never feed, touch or move wild animals, and follow your state wildlife agency's rules. Some animals in the guide are protected, venomous or invasive.</p></div>
-
-<h2>Private by design</h2>
-<div class="plain">
-<p>BeastLore does not have accounts, ads, analytics or purchases, and it never sends anything on its own. Your sightings and photos stay on your phone until you choose to share one.</p>
-<ul class="chips"><li><a href="privacy/">🔒 Privacy policy</a></li><li><a href="support/">💬 Help and contact</a></li></ul>
-</div>
-
-<h2>The Spread</h2>
-<div class="plain">
-<p>BeastLore is one dish on a bigger table. The rest of the BrunchLore family:</p>
-<ul class="chips">
-<li><a href="/">🥞 BrunchLore</a></li>
-<li><a href="/bloomlore/">🌱 BloomLore, the plant guide: grow the milkweed, then watch for monarchs</a></li>
-<li><a href="/bowerlore/">🪺 BowerLore</a></li>
-<li><a href="/burrowlore/">🐇 BurrowLore</a></li>
-<li><a href="/bonelore/">🧮 BoneLore</a></li>
-<li><a href="/butterlore/">🧈 ButterLore</a></li>
-<li><a href="https://www.instagram.com/thebrunchloredesk/" rel="noopener">📸 @thebrunchloredesk</a></li>
-</ul>
-</div>
-
-<h2>Where it comes from</h2>
-<div class="plain">
-<p>BeastLore's lessons come from the Wide World Curriculum, one family's homeschool curriculum. Science lessons are for use with the Next Generation Science Standards*. It is a field guide and learning aid, not an official curriculum.</p>
-</div>
-</main>
-
-<footer>
-<p>*NGSS is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this app, and they do not endorse it.</p>
-<p>Animal photos in the app are from Wikimedia Commons, credited inside the app. App Store is a service mark of Apple Inc.</p>
-<p>BeastLore is part of <a href="/">BrunchLore</a>. This page does not use ads, trackers or cookies.</p>
-</footer>
-</body></html>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="dh"><b id="dlgT"></b><button data-close>Close</button></div><div class="dialog-body" id="dlgB"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

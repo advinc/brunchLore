@@ -198,7 +198,7 @@ BodyLore is for general fitness. It is not medical advice.
 
 ## BeastLore, the animal field guide {#beastlore}
 
-BeastLore is a field guide and sighting log. It does not need an account, show ads, use analytics or track anyone, and it does not connect to the internet on its own. Your sightings (the animal, date, place you type, notes, weather and any photo you pick) stay on your iPhone. A sighting leaves your phone only when you share it through your iPhone's share menu or open a reporting site such as iNaturalist, eBird or the Florida Fish and Wildlife Conservation Commission; those sites have their own privacy policies. BeastLore does not use your location or camera. The [BeastLore privacy policy](/beastlore/privacy/) has the full details.
+BeastLore is a field guide and sighting log. It does not need an account, show ads, use analytics or track anyone. Your sightings, field notes and weather log stay on your iPhone or iPad, or in your own browser on the website. The one online feature is optional weather: once you set a place, BeastLore asks Open-Meteo for the forecast using the town you typed or a rounded location, with no name or account. A sighting leaves your phone only when you share it through your iPhone's share menu or open a reporting site such as iNaturalist, eBird or the Florida Fish and Wildlife Conservation Commission; those sites have their own privacy policies. BeastLore does not use the camera, and uses your location only if you tap Use my location for the weather. The [BeastLore privacy policy](/beastlore/privacy/) has the full details.
 
 ## Links to other sites {#links}
 

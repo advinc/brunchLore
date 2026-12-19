@@ -1,0 +1,44 @@
+[
+ {
+  "id": "great-blue-heron",
+  "animal": "Great Blue Heron",
+  "artist": "DallasPenner",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:GreatBlueHeronInARiver.jpg"
+ },
+ {
+  "id": "green-anole",
+  "animal": "Green Anole",
+  "artist": "Paul Hirst",
+  "license": "CC BY-SA 2.5",
+  "url": "https://commons.wikimedia.org/wiki/File:Anole_Lizard_Hilo_Hawaii_edit.jpg"
+ },
+ {
+  "id": "gopher-tortoise",
+  "animal": "Gopher Tortoise",
+  "artist": "Judy Gallagher",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Gopher_Tortoise_-_Gopherus_polyphemus,_Lake_June-in-Winter_Scrub_State_Park,_Lake_Placid,_Florida_-_31527638716.jpg"
+ },
+ {
+  "id": "american-alligator",
+  "animal": "American Alligator",
+  "artist": "Postdlf",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:American_Alligator.jpg"
+ },
+ {
+  "id": "cuban-treefrog",
+  "animal": "Cuban Treefrog",
+  "artist": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cuban_tree_frog_(Osteopilus_septentrionalis)_5.jpg"
+ },
+ {
+  "id": "monarch",
+  "animal": "Monarch",
+  "artist": "Thomas Bresson",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Danaus_plexippus_(7).jpg"
+ }
+]

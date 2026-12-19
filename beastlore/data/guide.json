@@ -1,0 +1,1389 @@
+{
+ "animals": [
+  {
+   "id": "gopher-tortoise",
+   "common": "Gopher Tortoise",
+   "scientific": "Gopherus polyphemus",
+   "category": "reptile",
+   "aliases": [
+    "gopher",
+    "tortoise",
+    "landlord of the sandhills"
+   ],
+   "origin": "native",
+   "photo": "026_Gopher_Tortoise.jpg",
+   "lessons": [
+    {
+     "grade": "K",
+     "quarter": 2,
+     "code": "K-LS1-1",
+     "discipline": "Life science",
+     "activity": "Walk to a burrow and list what a tortoise needs: food it can reach, sand to dig, sun to warm up. Draw it."
+    },
+    {
+     "grade": "2",
+     "quarter": 3,
+     "code": "2-LS4-1",
+     "discipline": "Life science",
+     "activity": "Count the different animals that use one burrow (from the FWC list) and compare with a wet habitat you know.",
+     "useWith": "Specimen Field Journal"
+    },
+    {
+     "grade": "4",
+     "quarter": 3,
+     "code": "4-LS1-1",
+     "discipline": "Life science",
+     "activity": "Compare the tortoise's front and back legs. What is each shape good for? Build a clay model."
+    },
+    {
+     "grade": "7",
+     "quarter": 3,
+     "code": "MS-LS2-4",
+     "discipline": "Ecology",
+     "activity": "Map the burrows on a patch of land before and after building. What happens to the other 350 species?"
+    },
+    {
+     "grade": "10",
+     "quarter": 3,
+     "code": "HS-LS2-7",
+     "discipline": "Ecology",
+     "activity": "Read how FWC relocation permits work and judge whether they protect the species. Write your argument."
+    }
+   ],
+   "history": {
+    "grades": "Modern era (grades 4, 8, 12), Quarter 2",
+    "link": "Hoover chickens: what people ate in the Great Depression."
+   },
+   "report": {
+    "tips": [
+     "Note the date, time, exact place and whether you saw a tortoise, a burrow or both.",
+     "Photograph from a distance; a burrow photo with something for scale helps."
+    ],
+    "societies": [
+     "fwcgt",
+     "gtc",
+     "inat",
+     "herpmapper"
+    ],
+    "rules": "Florida law protects gopher tortoises and their burrows. Do not touch, move or keep one. If one is in danger on a road, you may move it across in the direction it was heading."
+   },
+   "sections": {
+    "idr": {
+     "family": "Testudinidae · tortoises",
+     "otherNames": [
+      "Gopher",
+      "Florida gopher tortoise"
+     ],
+     "traits": {
+      "group": "Reptile · turtles and tortoises",
+      "nativeRange": "Southeastern United States, from Louisiana to South Carolina and all of Florida",
+      "size": "Shell usually 9 to 11 in long, up to about 15 in",
+      "lifespan": "40 to 60 years in the wild",
+      "diet": "Herbivore: grasses, broadleaf plants, wildflowers, fallen fruit",
+      "status": "State-threatened in Florida. The tortoise and its burrow are protected by law."
+     }
+    },
+    "spot": {
+     "fieldMarks": [
+      "High, domed brown to grey shell with no hinge",
+      "Front legs flattened like shovels, covered in thick scales",
+      "Back legs round and elephant-like, ending in stubby feet",
+      "Grey to brown skin; never seen swimming"
+     ],
+     "voice": "Silent. You may hear a hiss as it pulls into its shell.",
+     "signs": [
+      "A half-moon burrow mouth, flat on the bottom and domed on top, the same shape as the shell",
+      "A fan-shaped apron of loose bare sand in front of the burrow",
+      "Slide marks and five-toed prints in the apron",
+      "Grazed patches of grass near the burrow"
+     ],
+     "habitat": "Dry, sandy uplands: longleaf pine sandhills, scrub, coastal dunes, old fields and the edges of roads and yards",
+     "when": "Warm sunny days from spring to fall, mostly mid-morning and late afternoon. They stay in the burrow on cold days.",
+     "behavior": "Each tortoise digs several burrows, on average about 15 ft long and 6.5 ft deep. More than 350 other species shelter in them, which is why it is called a keystone species.",
+     "similar": [
+      {
+       "name": "Box turtle",
+       "how": "Smaller, with a hinged lower shell and yellow or orange markings."
+      },
+      {
+       "name": "Florida softshell and pond turtles",
+       "how": "Live in water, with flatter shells and webbed feet."
+      }
+     ],
+     "months": [
+      1,
+      1,
+      2,
+      3,
+      3,
+      3,
+      2,
+      2,
+      3,
+      2,
+      1,
+      1
+     ],
+     "etiquette": "Watch from at least 25 ft. Never block, fill or dig near a burrow. Do not put a tortoise in water: it cannot swim."
+    },
+    "learn": {
+     "adaptations": [
+      {
+       "title": "Built to dig",
+       "text": "Shovel front legs and a flat shell edge let it dig through sand. The burrow holds steady temperature and humidity when it is freezing or very hot outside."
+      },
+      {
+       "title": "A home for hundreds",
+       "text": "Gopher frogs, indigo snakes, burrowing owls, mice and hundreds of insects use the burrows, especially during fires and cold snaps."
+      }
+     ],
+     "lifeCycle": [
+      {
+       "stage": "Eggs",
+       "text": "Females lay about 5 to 9 eggs in the burrow apron in late spring."
+      },
+      {
+       "stage": "Hatchlings",
+       "text": "Hatch after 80 to 110 days. Most are eaten by predators in their first years."
+      },
+      {
+       "stage": "Adult",
+       "text": "Ready to breed at about 10 to 20 years old."
+      }
+     ],
+     "ecology": "A keystone species of fire-maintained pine uplands. Without regular fire, the open grassy ground it eats from closes over.",
+     "history": {
+      "overview": "Native peoples of Florida ate gopher tortoises, and during the Great Depression they were so commonly eaten they were called Hoover chickens. Habitat loss to building and farming is now the main threat.",
+      "entries": [
+       {
+        "people": "Florida settlers and families",
+        "region": "Florida and Georgia",
+        "era": "1930s",
+        "text": "Eaten widely during the Depression, earning the nickname Hoover chicken.",
+        "source": "Florida Fish and Wildlife Conservation Commission"
+       }
+      ],
+      "timeline": [
+       {
+        "year": "2007",
+        "event": "Listed as threatened by the State of Florida."
+       },
+       {
+        "year": "Today",
+        "event": "Anyone building on tortoise land in Florida must get an FWC permit and relocate the tortoises."
+       }
+      ]
+     },
+     "sources": [
+      {
+       "title": "Gopher tortoise",
+       "publisher": "Florida Fish and Wildlife Conservation Commission",
+       "url": "https://myfwc.com/wildlifehabitats/wildlife/gopher-tortoise/"
+      },
+      {
+       "title": "What should I do if I see a tortoise?",
+       "publisher": "FWC",
+       "url": "https://myfwc.com/education/wildlife/gopher-tortoise/tortoise-sightings/"
+      },
+      {
+       "title": "Education resources",
+       "publisher": "FWC",
+       "url": "https://myfwc.com/education/wildlife/gopher-tortoise/education-resources/"
+      }
+     ]
+    }
+   },
+   "key": {
+    "where": [
+     "ground"
+    ],
+    "size": [
+     "medium"
+    ]
+   }
+  },
+  {
+   "id": "american-alligator",
+   "common": "American Alligator",
+   "scientific": "Alligator mississippiensis",
+   "category": "reptile",
+   "aliases": [
+    "gator",
+    "alligator"
+   ],
+   "origin": "native",
+   "photo": "027_American_Alligator.jpg",
+   "lessons": [
+    {
+     "grade": "1",
+     "quarter": 3,
+     "code": "1-LS1-2",
+     "discipline": "Life science",
+     "activity": "Read how a mother alligator guards her nest and carries her young. Compare with a bird you have seen."
+    },
+    {
+     "grade": "3",
+     "quarter": 1,
+     "code": "3-LS1-1",
+     "discipline": "Life science",
+     "activity": "Draw the alligator life cycle: egg, hatchling, juvenile, adult. Add how long each stage lasts."
+    },
+    {
+     "grade": "5",
+     "quarter": 2,
+     "code": "5-LS2-1",
+     "discipline": "Life science",
+     "activity": "Build a food web around a gator hole in the dry season."
+    },
+    {
+     "grade": "7",
+     "quarter": 3,
+     "code": "MS-LS2-5",
+     "discipline": "Ecology",
+     "activity": "The alligator recovered after hunting was stopped. List three other species that could recover the same way and why."
+    },
+    {
+     "grade": "10",
+     "quarter": 4,
+     "code": "HS-LS4-5",
+     "discipline": "Evolution",
+     "activity": "Research temperature-dependent sex. What could warmer summers do to the ratio of males and females?"
+    }
+   ],
+   "history": {
+    "grades": "Early Modern era (grades 3, 7, 11), Quarter 3",
+    "link": "William Bartram's Travels and the naturalists of the Enlightenment."
+   },
+   "report": {
+    "tips": [
+     "For ordinary sightings, log a photo on iNaturalist; that is enough.",
+     "Call the FWC hotline only if an alligator is a danger to people, pets or property."
+    ],
+    "societies": [
+     "snap",
+     "inat",
+     "herpmapper",
+     "fwcsightings"
+    ],
+    "rules": "It is illegal in Florida to feed, harass or kill a wild alligator. Only FWC contracted trappers may remove nuisance alligators."
+   },
+   "sections": {
+    "idr": {
+     "family": "Alligatoridae · alligators and caimans",
+     "otherNames": [
+      "Gator"
+     ],
+     "traits": {
+      "group": "Reptile · crocodilians",
+      "nativeRange": "Southeastern United States, North Carolina to Texas; all 67 Florida counties",
+      "size": "Males often 11 ft, up to about 14 ft; females usually under 10 ft",
+      "lifespan": "35 to 50 years or more",
+      "diet": "Carnivore: fish, turtles, snakes, birds, small mammals; young eat insects and snails",
+      "status": "Recovered. Removed from the endangered list in 1987; still federally listed as similar in appearance to the American crocodile."
+     }
+    },
+    "spot": {
+     "fieldMarks": [
+      "Broad, rounded U-shaped snout",
+      "Dark black-grey back; young have bright yellow crossbands",
+      "With mouth closed, only upper teeth show",
+      "Eyes and nostrils on top of the head, so it can lie almost hidden"
+     ],
+     "voice": "Deep booming bellows in spring; the water over a bellowing male dances. Young chirp from the nest.",
+     "signs": [
+      "Slides: flattened trails of mud between water and bank",
+      "Tracks with a tail drag line down the middle",
+      "Nest mounds of piled plants on the bank in summer",
+      "Gator holes: deep pools that hold water in the dry season"
+     ],
+     "habitat": "Freshwater lakes, rivers, swamps, marshes, canals, retention ponds and golf course ponds",
+     "when": "All year in Florida. Most active and easiest to see basking on warm sunny days from April to September.",
+     "behavior": "Basks to warm up, then cools in water. Females guard the nest and carry hatchlings to the water in their mouths.",
+     "similar": [
+      {
+       "name": "American crocodile",
+       "how": "Narrow pointed snout, grey-green, lower teeth show when mouth is closed; only in far south Florida, often in salty water."
+      },
+      {
+       "name": "Spectacled caiman",
+       "how": "Smaller, non-native, with a bony ridge between the eyes. Report it."
+      }
+     ],
+     "months": [
+      1,
+      1,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1
+     ],
+     "etiquette": "Stay at least 60 ft away. Never feed an alligator: it is illegal and teaches it to come to people. Keep pets on a short leash near water."
+    },
+    "learn": {
+     "adaptations": [
+      {
+       "title": "Temperature decides boy or girl",
+       "text": "Nest temperature during development sets the sex of each hatchling. Warmer nests produce more males."
+      },
+      {
+       "title": "Ecosystem engineer",
+       "text": "In the dry season, gator holes are the last water in the marsh, keeping fish, turtles and wading birds alive."
+      }
+     ],
+     "lifeCycle": [
+      {
+       "stage": "Eggs",
+       "text": "About 30 to 50 eggs in a mound nest, June and July."
+      },
+      {
+       "stage": "Hatchlings",
+       "text": "About 9 in long in late summer. They stay near mother for a year or more."
+      },
+      {
+       "stage": "Adult",
+       "text": "Mature at about 6 ft long."
+      }
+     ],
+     "ecology": "A top predator. Florida has about 1.3 million alligators, according to the FWC.",
+     "history": {
+      "overview": "Alligators were hunted heavily for their hides until the 1960s. Protection let them recover, one of the great conservation success stories.",
+      "entries": [
+       {
+        "people": "William Bartram",
+        "region": "Florida's St. Johns River",
+        "era": "1770s",
+        "text": "Described roaring alligators fighting on the river in his book Travels (1791), one of the first written portraits of the animal.",
+        "source": "Bartram, Travels (1791)"
+       }
+      ],
+      "timeline": [
+       {
+        "year": "1967",
+        "event": "Listed as endangered."
+       },
+       {
+        "year": "1987",
+        "event": "Declared fully recovered by the U.S. Fish and Wildlife Service."
+       },
+       {
+        "year": "1987",
+        "event": "Named Florida's official state reptile."
+       }
+      ]
+     },
+     "sources": [
+      {
+       "title": "Alligator Management Program",
+       "publisher": "FWC",
+       "url": "https://myfwc.com/wildlifehabitats/wildlife/alligator/"
+      },
+      {
+       "title": "Living with alligators",
+       "publisher": "FWC",
+       "url": "https://myfwc.com/conservation/you-conserve/wildlife/alligators/"
+      }
+     ]
+    }
+   },
+   "key": {
+    "where": [
+     "water"
+    ],
+    "size": [
+     "large"
+    ]
+   }
+  },
+  {
+   "id": "great-blue-heron",
+   "common": "Great Blue Heron",
+   "scientific": "Ardea herodias",
+   "category": "bird",
+   "aliases": [
+    "heron",
+    "blue crane",
+    "great white heron"
+   ],
+   "origin": "native",
+   "photo": "012_Great_Blue_Heron.jpg",
+   "lessons": [
+    {
+     "grade": "1",
+     "quarter": 2,
+     "code": "1-LS1-1",
+     "discipline": "Life science",
+     "activity": "Watch a heron fish. Design a tool that copies its bill and neck to grab something from a bowl of water.",
+     "useWith": "Field Ornithologist's Journal"
+    },
+    {
+     "grade": "3",
+     "quarter": 2,
+     "code": "3-LS2-1",
+     "discipline": "Life science",
+     "activity": "Why do herons nest together in rookeries? List the ways a group helps them survive."
+    },
+    {
+     "grade": "4",
+     "quarter": 3,
+     "code": "4-LS1-2",
+     "discipline": "Life science",
+     "activity": "How does a heron find fish it cannot hear? Test how water bends light with a pencil in a glass."
+    },
+    {
+     "grade": "7",
+     "quarter": 1,
+     "code": "MS-LS1-4",
+     "discipline": "Life science",
+     "activity": "Explain how breeding plumes and nest displays help herons raise young."
+    },
+    {
+     "grade": "10",
+     "quarter": 3,
+     "code": "HS-LS2-8",
+     "discipline": "Ecology",
+     "activity": "Compare herons nesting in colonies with those nesting alone. What does the group gain and lose?"
+    }
+   ],
+   "history": {
+    "grades": "Modern era (grades 4, 8, 12), Quarter 1",
+    "link": "The plume trade, the first Audubon societies and the first wildlife laws."
+   },
+   "report": {
+    "tips": [
+     "Count every heron you see, not just the first one; eBird wants numbers.",
+     "Note any colour bands on legs: they can be reported to the USGS Bird Banding Lab."
+    ],
+    "societies": [
+     "ebird",
+     "cbc",
+     "gbbc",
+     "inat"
+    ],
+    "rules": "All herons, their nests and eggs are protected by federal law. Do not collect feathers."
+   },
+   "sections": {
+    "idr": {
+     "family": "Ardeidae · herons, egrets and bitterns",
+     "otherNames": [
+      "Great white heron (white form in the Florida Keys)"
+     ],
+     "traits": {
+      "group": "Bird · wading birds",
+      "nativeRange": "North and Central America, the Caribbean and the Galápagos",
+      "size": "About 4 ft tall, wingspan about 6 ft",
+      "lifespan": "About 15 years; the oldest known was over 24",
+      "diet": "Carnivore: fish mostly, also frogs, snakes, small mammals and even other birds",
+      "status": "Least concern. Protected by the Migratory Bird Treaty Act."
+     }
+    },
+    "spot": {
+     "fieldMarks": [
+      "Largest heron in North America",
+      "Blue-grey body, white face with a black stripe over the eye",
+      "Long yellow dagger bill",
+      "Flies with neck folded in an S and long legs trailing"
+     ],
+     "voice": "A deep, harsh croak, often when startled into flight.",
+     "signs": [
+      "Large stick nests high in trees, often in groups called rookeries",
+      "White droppings under the rookery",
+      "Long three-toed tracks in mud at the water's edge"
+     ],
+     "habitat": "Any shallow water: marshes, ponds, lake shores, mangroves, beaches, canals, even backyard fish ponds",
+     "when": "All year in Florida, at dawn and dusk especially. Winter brings extra birds from the north.",
+     "behavior": "Stands motionless in shallow water, then strikes with lightning speed. Nests in colonies with other wading birds.",
+     "similar": [
+      {
+       "name": "Sandhill crane",
+       "how": "Grey with a red cap, flies with neck straight out, and walks in fields in pairs or groups."
+      },
+      {
+       "name": "Little blue heron and tricolored heron",
+       "how": "Much smaller, about half the height."
+      }
+     ],
+     "months": [
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3
+     ],
+     "etiquette": "Keep back from rookeries, especially from January to June. If birds stand up, call or fly, you are too close."
+    },
+    "learn": {
+     "adaptations": [
+      {
+       "title": "Spear-fishing neck",
+       "text": "Special neck bones let it fold the neck into an S and strike forward fast enough to catch fish."
+      },
+      {
+       "title": "Powder down",
+       "text": "Special feathers crumble into a powder the heron uses to clean fish slime from its feathers."
+      }
+     ],
+     "lifeCycle": [
+      {
+       "stage": "Eggs",
+       "text": "3 to 6 pale blue eggs; both parents incubate for about 4 weeks."
+      },
+      {
+       "stage": "Nestlings",
+       "text": "Fed by both parents; they leave the nest at about 2 months."
+      },
+      {
+       "stage": "Adult",
+       "text": "Breeding plumes grow on head, neck and back in spring."
+      }
+     ],
+     "ecology": "A top predator in wetlands and a sign of healthy fish populations.",
+     "history": {
+      "overview": "In the late 1800s, millions of herons and egrets were killed for plumes to decorate ladies' hats. The outrage started the Audubon movement and America's first bird protection laws.",
+      "entries": [
+       {
+        "people": "Harriet Hemenway and Minna Hall",
+        "region": "Boston, USA",
+        "era": "1896",
+        "text": "Held tea parties to persuade women to stop wearing feathered hats and founded the Massachusetts Audubon Society.",
+        "source": "Mass Audubon"
+       },
+       {
+        "people": "John James Audubon",
+        "region": "Florida and the US",
+        "era": "1830s",
+        "text": "Painted the great blue heron life size for The Birds of America.",
+        "source": "Audubon, The Birds of America"
+       }
+      ],
+      "timeline": [
+       {
+        "year": "1900",
+        "event": "Lacey Act bans moving illegally killed wildlife across state lines."
+       },
+       {
+        "year": "1903",
+        "event": "Pelican Island, Florida, becomes the first national wildlife refuge."
+       },
+       {
+        "year": "1918",
+        "event": "Migratory Bird Treaty Act protects herons."
+       }
+      ]
+     },
+     "sources": [
+      {
+       "title": "Great Blue Heron",
+       "publisher": "All About Birds, Cornell Lab of Ornithology",
+       "url": "https://www.allaboutbirds.org/guide/Great_Blue_Heron/"
+      },
+      {
+       "title": "Join the Christmas Bird Count",
+       "publisher": "National Audubon Society",
+       "url": "https://www.audubon.org/conservation/join-christmas-bird-count"
+      }
+     ]
+    }
+   },
+   "key": {
+    "where": [
+     "water",
+     "air"
+    ],
+    "size": [
+     "large"
+    ]
+   }
+  },
+  {
+   "id": "green-anole",
+   "common": "Green Anole",
+   "scientific": "Anolis carolinensis",
+   "category": "reptile",
+   "aliases": [
+    "anole",
+    "chameleon",
+    "Carolina anole",
+    "American chameleon"
+   ],
+   "origin": "native",
+   "photo": "019_Green_Anole.jpg",
+   "lessons": [
+    {
+     "grade": "1",
+     "quarter": 3,
+     "code": "1-LS3-1",
+     "discipline": "Life science",
+     "activity": "Find young and adult anoles. Which features look the same? Which are different?"
+    },
+    {
+     "grade": "3",
+     "quarter": 3,
+     "code": "3-LS4-3",
+     "discipline": "Life science",
+     "activity": "Count green and brown anoles in your yard, low and high. Which lives where, and why?",
+     "useWith": "Specimen Field Journal"
+    },
+    {
+     "grade": "3",
+     "quarter": 3,
+     "code": "3-LS4-4",
+     "discipline": "Life science",
+     "activity": "Brown anoles moved in. Suggest a way to give green anoles more room in your yard."
+    },
+    {
+     "grade": "7",
+     "quarter": 2,
+     "code": "MS-LS2-2",
+     "discipline": "Ecology",
+     "activity": "Green and brown anoles compete for the same insects. Describe the pattern and predict who wins where."
+    },
+    {
+     "grade": "10",
+     "quarter": 4,
+     "code": "HS-LS4-5",
+     "discipline": "Evolution",
+     "activity": "Read the 2014 toe-pad study. Explain how competition caused the change in 20 generations."
+    }
+   ],
+   "history": {
+    "grades": "Our Global Age (grades 4, 8, 12), Quarter 4",
+    "link": "How people moving goods around the world moved lizards too."
+   },
+   "report": {
+    "tips": [
+     "Report green and brown anoles separately; the difference matters to scientists.",
+     "Close-up photos of the dewlap help identification."
+    ],
+    "societies": [
+     "inat",
+     "herpmapper",
+     "cnc"
+    ],
+    "rules": "No permit is needed to watch or photograph. Do not release pet anoles outside."
+   },
+   "sections": {
+    "idr": {
+     "family": "Dactyloidae · anoles",
+     "otherNames": [
+      "Carolina anole",
+      "American chameleon"
+     ],
+     "traits": {
+      "group": "Reptile · lizards",
+      "nativeRange": "Southeastern United States, North Carolina to Texas",
+      "size": "5 to 8 in including the long tail",
+      "lifespan": "About 4 years in the wild",
+      "diet": "Insectivore: crickets, flies, spiders, moths",
+      "status": "Least concern, but pushed out of many yards by the brown anole."
+     }
+    },
+    "spot": {
+     "fieldMarks": [
+      "Bright green that can change to brown in minutes",
+      "Long pointed snout",
+      "Males flash a pink dewlap (throat fan)",
+      "Toe pads that grip leaves and glass"
+     ],
+     "voice": "Silent.",
+     "signs": [
+      "Head-bobbing displays on fences and shrubs",
+      "Shed skin in thin pieces on leaves"
+     ],
+     "habitat": "Shrubs, vines, palms, fences and walls; higher in plants than brown anoles",
+     "when": "Warm days all year in central and south Florida; spring and summer further north",
+     "behavior": "Males defend territories by bobbing their heads, doing push-ups and flashing the dewlap.",
+     "similar": [
+      {
+       "name": "Brown anole",
+       "how": "Always brown, often with a pale line down the back and an orange-red dewlap. Non-native, from Cuba and the Bahamas."
+      },
+      {
+       "name": "Knight anole",
+       "how": "Huge (up to 20 in), with a white stripe under the eye and on the shoulder. Non-native."
+      }
+     ],
+     "months": [
+      1,
+      1,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      1
+     ],
+     "etiquette": "Never pick one up by the tail; it can drop it. Look, photograph and let it be."
+    },
+    "learn": {
+     "adaptations": [
+      {
+       "title": "Colour change",
+       "text": "Green when warm, active or calm; brown when cool or stressed. The change is controlled by hormones and temperature, not by matching the background."
+      },
+      {
+       "title": "Evolution you can watch",
+       "text": "When brown anoles moved onto islands in Florida, green anoles moved higher into trees, and within about 15 years their toe pads became bigger and stickier."
+      }
+     ],
+     "lifeCycle": [
+      {
+       "stage": "Eggs",
+       "text": "A female lays a single egg every week or two from spring to late summer, in moist soil or leaf litter."
+      },
+      {
+       "stage": "Hatchlings",
+       "text": "Hatch after 5 to 7 weeks, fully independent."
+      },
+      {
+       "stage": "Adult",
+       "text": "Breed by their first spring."
+      }
+     ],
+     "ecology": "Eats many garden insects and is food for birds, snakes and cats.",
+     "history": {
+      "overview": "Once sold at fairs and circuses as chameleons, green anoles are now one of the best-studied lizards in science. Their genome was the first reptile genome sequenced, in 2011.",
+      "entries": [
+       {
+        "people": "Stuart and colleagues",
+        "region": "Islands near Mosquito Lagoon, Florida",
+        "era": "2014",
+        "text": "Showed green anoles evolved larger toe pads in about 20 generations after brown anoles arrived.",
+        "source": "Science, 2014"
+       }
+      ],
+      "timeline": [
+       {
+        "year": "1940s onward",
+        "event": "Brown anoles spread through Florida."
+       },
+       {
+        "year": "2011",
+        "event": "Green anole genome published, the first for a reptile."
+       }
+      ]
+     },
+     "sources": [
+      {
+       "title": "Green anole",
+       "publisher": "Florida Museum of Natural History",
+       "url": "https://www.floridamuseum.ufl.edu/herpetology/"
+      }
+     ]
+    }
+   },
+   "key": {
+    "where": [
+     "plants"
+    ],
+    "size": [
+     "tiny",
+     "medium"
+    ]
+   }
+  },
+  {
+   "id": "monarch",
+   "common": "Monarch",
+   "scientific": "Danaus plexippus",
+   "category": "insect",
+   "aliases": [
+    "monarch butterfly",
+    "milkweed butterfly",
+    "wanderer"
+   ],
+   "origin": "native",
+   "photo": "036_Monarch.jpg",
+   "lessons": [
+    {
+     "grade": "2",
+     "quarter": 2,
+     "code": "2-LS2-2",
+     "discipline": "Life science",
+     "activity": "Make a paper model of a monarch carrying pollen from flower to flower.",
+     "useWith": "Naturalist's Botany Journal"
+    },
+    {
+     "grade": "3",
+     "quarter": 1,
+     "code": "3-LS1-1",
+     "discipline": "Life science",
+     "activity": "Raise a caterpillar on milkweed and draw each stage of its life cycle with the date.",
+     "useWith": "Specimen Field Journal"
+    },
+    {
+     "grade": "4",
+     "quarter": 3,
+     "code": "4-LS1-1",
+     "discipline": "Life science",
+     "activity": "Look closely at the wing scales, antennae and proboscis. What job does each do?"
+    },
+    {
+     "grade": "5",
+     "quarter": 2,
+     "code": "5-LS2-1",
+     "discipline": "Life science",
+     "activity": "Trace the energy from the sun, to milkweed, to monarch, to a bird that tries to eat it."
+    },
+    {
+     "grade": "7",
+     "quarter": 4,
+     "code": "MS-LS4-4",
+     "discipline": "Evolution",
+     "activity": "Explain how the viceroy and monarch's similar colours help both survive."
+    }
+   ],
+   "history": {
+    "grades": "Our Global Age (grades 4, 8, 12), Quarter 4",
+    "link": "Citizen science across three countries: Canada, the US and Mexico."
+   },
+   "report": {
+    "tips": [
+     "Report the first monarch you see each spring and fall to Journey North.",
+     "Look for eggs and caterpillars on milkweed and count them too."
+    ],
+    "societies": [
+     "journeynorth",
+     "monarchwatch",
+     "mjv",
+     "inat"
+    ],
+    "rules": "Tag only with an official Monarch Watch kit. Raising a few at home is fine; mass rearing can spread disease."
+   },
+   "sections": {
+    "idr": {
+     "family": "Nymphalidae · brush-footed butterflies",
+     "otherNames": [
+      "Milkweed butterfly",
+      "Wanderer"
+     ],
+     "traits": {
+      "group": "Insect · butterflies and moths",
+      "nativeRange": "North, Central and South America; now also Pacific islands, Australia and parts of Europe",
+      "size": "Wingspan 3.5 to 4 in",
+      "lifespan": "2 to 6 weeks in summer; up to 8 or 9 months for the fall migrants",
+      "diet": "Caterpillars eat only milkweed; adults sip flower nectar",
+      "status": "Proposed as threatened under the U.S. Endangered Species Act in December 2024; the final decision was delayed. Check the Monarch Joint Venture for the current status."
+     }
+    },
+    "spot": {
+     "fieldMarks": [
+      "Bright orange wings with thick black veins",
+      "Black wing edges with two rows of white dots",
+      "Males have a small black spot on a vein of each hind wing",
+      "Caterpillar striped yellow, black and white with black tentacles at both ends"
+     ],
+     "voice": "Silent.",
+     "signs": [
+      "Tiny cream eggs, one per leaf, under milkweed leaves",
+      "Chewed milkweed leaves and dark green frass (droppings)",
+      "Jade-green chrysalis with a gold dotted band"
+     ],
+     "habitat": "Gardens, fields, roadsides and anywhere milkweed and nectar flowers grow",
+     "when": "Spring and fall migrants pass through Florida; some stay all year in south Florida where tropical milkweed grows",
+     "behavior": "Eastern monarchs fly up to about 3,000 miles to winter in fir forests in the mountains of central Mexico.",
+     "similar": [
+      {
+       "name": "Viceroy",
+       "how": "A black line crosses the hind wing. A mimic of the monarch."
+      },
+      {
+       "name": "Queen",
+       "how": "Darker brown-orange, without thick black veins on the upper wings. Common in Florida."
+      },
+      {
+       "name": "Gulf fritillary",
+       "how": "Orange with black spots and silver spots underneath."
+      }
+     ],
+     "months": [
+      2,
+      2,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      2
+     ],
+     "etiquette": "Handle only for tagging, by the closed wings, gently. Plant native milkweed rather than tropical milkweed in Florida."
+    },
+    "learn": {
+     "adaptations": [
+      {
+       "title": "Poison from milkweed",
+       "text": "Caterpillars store bitter chemicals called cardenolides from milkweed. Birds that eat a monarch get sick and learn to leave orange and black alone."
+      },
+      {
+       "title": "A sun compass",
+       "text": "Fall migrants use the sun's position and an internal clock in their antennae to keep heading south-west."
+      }
+     ],
+     "lifeCycle": [
+      {
+       "stage": "Egg",
+       "text": "3 to 5 days."
+      },
+      {
+       "stage": "Caterpillar",
+       "text": "About 2 weeks, moulting five times."
+      },
+      {
+       "stage": "Chrysalis",
+       "text": "About 10 to 14 days."
+      },
+      {
+       "stage": "Butterfly",
+       "text": "Four generations a year; the last one migrates."
+      }
+     ],
+     "ecology": "A pollinator and a symbol of healthy meadows. Loss of milkweed is its biggest threat.",
+     "history": {
+      "overview": "Where the eastern monarchs spent the winter was a mystery to scientists until 1975, though people in the Mexican mountains had always known.",
+      "entries": [
+       {
+        "people": "Fred Urquhart, Norah Urquhart, Ken Brugger and Catalina Aguado",
+        "region": "Canada and Michoacán, Mexico",
+        "era": "1975",
+        "text": "After decades of tagging by volunteers, Brugger and Aguado found the winter colonies; the find was announced in 1976.",
+        "source": "National Geographic, August 1976"
+       },
+       {
+        "people": "Purépecha and Mazahua communities",
+        "region": "Central Mexico",
+        "era": "Long before 1975",
+        "text": "The arrival of the butterflies around the Day of the Dead in early November was linked with the souls of ancestors returning.",
+        "source": "Monarch Butterfly Biosphere Reserve, UNESCO"
+       }
+      ],
+      "timeline": [
+       {
+        "year": "1952",
+        "event": "Fred Urquhart starts asking volunteers to tag monarchs."
+       },
+       {
+        "year": "2008",
+        "event": "Monarch Butterfly Biosphere Reserve becomes a UNESCO World Heritage Site."
+       },
+       {
+        "year": "2024",
+        "event": "U.S. Fish and Wildlife Service proposes listing it as threatened."
+       }
+      ]
+     },
+     "sources": [
+      {
+       "title": "Monarch Watch",
+       "publisher": "University of Kansas",
+       "url": "https://monarchwatch.org/"
+      },
+      {
+       "title": "Monarch ESA listing",
+       "publisher": "Monarch Joint Venture",
+       "url": "https://monarchjointventure.org/esa"
+      }
+     ]
+    }
+   },
+   "key": {
+    "where": [
+     "air",
+     "plants"
+    ],
+    "size": [
+     "tiny"
+    ]
+   }
+  },
+  {
+   "id": "cuban-treefrog",
+   "common": "Cuban Treefrog",
+   "scientific": "Osteopilus septentrionalis",
+   "category": "amphibian",
+   "aliases": [
+    "treefrog",
+    "tree frog",
+    "giant treefrog"
+   ],
+   "origin": "invasive",
+   "photo": "033_Cuban_Treefrog.jpg",
+   "lessons": [
+    {
+     "grade": "2",
+     "quarter": 3,
+     "code": "2-LS4-1",
+     "discipline": "Life science",
+     "activity": "Shine a torch on a window at night. Count native and Cuban treefrogs.",
+     "useWith": "Naturalist Monthly Journal"
+    },
+    {
+     "grade": "3",
+     "quarter": 3,
+     "code": "3-LS4-4",
+     "discipline": "Life science",
+     "activity": "What can a family do about an invasive frog? Judge three ideas: leave it, report it, remove it."
+    },
+    {
+     "grade": "5",
+     "quarter": 2,
+     "code": "5-LS2-1",
+     "discipline": "Life science",
+     "activity": "Add the Cuban treefrog to a food web. Which native animals lose food or become food?"
+    },
+    {
+     "grade": "7",
+     "quarter": 3,
+     "code": "MS-LS2-4",
+     "discipline": "Ecology",
+     "activity": "Graph the spread of Cuban treefrogs up Florida using EDDMapS records."
+    },
+    {
+     "grade": "10",
+     "quarter": 3,
+     "code": "HS-LS2-7",
+     "discipline": "Ecology",
+     "activity": "Design a neighbourhood plan to slow invasive species, with costs and benefits."
+    }
+   ],
+   "history": {
+    "grades": "Modern era (grades 4, 8, 12), Quarter 1",
+    "link": "Trade and shipping in the age of industry, and the animals that rode along."
+   },
+   "report": {
+    "tips": [
+     "Check the identification first: any treefrog over 3 inches in Florida is almost certainly a Cuban treefrog.",
+     "A clear photo from above showing the toe pads and head is best."
+    ],
+    "societies": [
+     "eddmaps",
+     "inat",
+     "herpmapper"
+    ],
+    "rules": "Not protected. UF/IFAS explains how to remove one humanely; never release it again elsewhere."
+   },
+   "sections": {
+    "idr": {
+     "family": "Hylidae · treefrogs",
+     "otherNames": [
+      "Giant treefrog"
+     ],
+     "traits": {
+      "group": "Amphibian · frogs and toads",
+      "nativeRange": "Cuba, the Bahamas and the Cayman Islands. Invasive in Florida since the 1920s.",
+      "size": "Usually 1.5 to 2.5 in; females can pass 6 in",
+      "lifespan": "5 to 10 years",
+      "diet": "Insects, spiders, snails and other frogs, including native treefrogs",
+      "status": "Invasive in Florida. Not protected."
+     }
+    },
+    "spot": {
+     "fieldMarks": [
+      "Very large toe pads, much bigger than native treefrogs'",
+      "Big bulging eyes",
+      "Warty skin on the back, but skin on top of the head is smooth and fused to the skull",
+      "Colour from white to brown to green; yellow wash in the armpits and groin"
+     ],
+     "voice": "A raspy snore or squeak, mostly after summer rains.",
+     "signs": [
+      "Frogs on windows, walls, lights and in downspouts at night",
+      "Clumps of eggs floating on still water, including buckets and pools"
+     ],
+     "habitat": "Houses, gardens, trees, swamps, anywhere near water and light",
+     "when": "All year in south and central Florida; most active on warm wet nights",
+     "behavior": "Eats native treefrogs, short-circuits electrical boxes and clogs pipes.",
+     "similar": [
+      {
+       "name": "Squirrel treefrog and green treefrog",
+       "how": "Smaller, with smaller eyes and toe pads; native, leave them alone."
+      },
+      {
+       "name": "Barking treefrog",
+       "how": "Plump, with round spots on the back; native."
+      }
+     ],
+     "months": [
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2
+     ],
+     "etiquette": "Wash your hands after touching one: its skin slime stings eyes and cuts."
+    },
+    "learn": {
+     "adaptations": [
+      {
+       "title": "A fast spreader",
+       "text": "A single female can lay thousands of eggs, and tadpoles grow in any still water, even a bird bath."
+      },
+      {
+       "title": "Sticky slime",
+       "text": "Skin secretions taste bad to predators and burn if they reach your eyes."
+      }
+     ],
+     "lifeCycle": [
+      {
+       "stage": "Eggs",
+       "text": "Hatch in about 1 day."
+      },
+      {
+       "stage": "Tadpole",
+       "text": "Turn into frogs in about 3 to 5 weeks."
+      },
+      {
+       "stage": "Adult",
+       "text": "Can breed within a year."
+      }
+     ],
+     "ecology": "An invasive predator that lowers numbers of native treefrogs in Florida.",
+     "history": {
+      "overview": "Probably arrived in Key West in the 1920s as stowaways in produce and cargo from Cuba, and has spread north up the peninsula ever since.",
+      "entries": [
+       {
+        "people": "UF/IFAS Wildlife Ecology",
+        "region": "Florida",
+        "era": "2000s to today",
+        "text": "Runs public surveys and teaches Floridians to tell Cuban treefrogs from natives.",
+        "source": "UF/IFAS publication UW259"
+       }
+      ],
+      "timeline": [
+       {
+        "year": "1920s",
+        "event": "First recorded in Key West."
+       },
+       {
+        "year": "1950s",
+        "event": "Established in Miami area."
+       },
+       {
+        "year": "Today",
+        "event": "Found across much of peninsular Florida and spreading."
+       }
+      ]
+     },
+     "sources": [
+      {
+       "title": "The Cuban Treefrog in Florida",
+       "publisher": "UF/IFAS Extension",
+       "url": "https://ask.ifas.ufl.edu/publication/uw259"
+      },
+      {
+       "title": "EDDMapS Florida",
+       "publisher": "Florida Invasive Species Partnership",
+       "url": "https://www.eddmaps.org/florida/"
+      }
+     ]
+    }
+   },
+   "key": {
+    "where": [
+     "plants",
+     "water"
+    ],
+    "size": [
+     "tiny"
+    ]
+   }
+  }
+ ],
+ "societies": {
+  "inat": {
+   "name": "iNaturalist",
+   "url": "https://www.inaturalist.org/",
+   "scope": "Worldwide",
+   "what": "Photograph any animal, anywhere. The community helps name it, and research-grade records go to GBIF for scientists."
+  },
+  "ebird": {
+   "name": "eBird (Cornell Lab of Ornithology)",
+   "url": "https://ebird.org/",
+   "scope": "Worldwide",
+   "what": "Bird checklists from every country. Your list adds to the world's largest bird database."
+  },
+  "gbif": {
+   "name": "GBIF, Global Biodiversity Information Facility",
+   "url": "https://www.gbif.org/",
+   "scope": "Worldwide",
+   "what": "Where sightings from iNaturalist, eBird and museums end up. Look up any species' world map."
+  },
+  "cnc": {
+   "name": "City Nature Challenge",
+   "url": "https://www.citynaturechallenge.org/",
+   "scope": "Worldwide",
+   "what": "Each spring, cities around the world race to log the most wildlife in four days, through iNaturalist."
+  },
+  "herpmapper": {
+   "name": "HerpMapper",
+   "url": "https://www.herpmapper.org/",
+   "scope": "Worldwide",
+   "what": "Reptile and amphibian records shared with researchers. Exact locations of sensitive species are hidden."
+  },
+  "cbc": {
+   "name": "Audubon Christmas Bird Count",
+   "url": "https://www.audubon.org/conservation/join-christmas-bird-count",
+   "scope": "Americas",
+   "what": "Every year from 14 December to 5 January, volunteers count every bird in a 15-mile circle. Running since 1900."
+  },
+  "gbbc": {
+   "name": "Great Backyard Bird Count",
+   "url": "https://www.birdcount.org/",
+   "scope": "Worldwide",
+   "what": "Four days each February. Watch birds for 15 minutes or more and report what you see."
+  },
+  "feederwatch": {
+   "name": "Project FeederWatch",
+   "url": "https://feederwatch.org/",
+   "scope": "North America",
+   "what": "Count the birds at your feeder on chosen days from November to April."
+  },
+  "journeynorth": {
+   "name": "Journey North",
+   "url": "https://journeynorth.org/",
+   "scope": "North America",
+   "what": "Report monarchs, milkweed and other signs of the seasons. Maps of the migration update as reports come in."
+  },
+  "monarchwatch": {
+   "name": "Monarch Watch",
+   "url": "https://monarchwatch.org/",
+   "scope": "North America",
+   "what": "Tag monarchs in the fall migration and plant Monarch Waystations."
+  },
+  "fwcgt": {
+   "name": "FWC Gopher Tortoise Sightings",
+   "url": "https://app.myfwc.com/HSC/GopherTortoise",
+   "scope": "Florida",
+   "what": "The Florida Fish and Wildlife Conservation Commission's own form for tortoise and burrow sightings."
+  },
+  "fwcsightings": {
+   "name": "FWC wildlife sightings (all forms)",
+   "url": "https://myfwc.com/get-involved/citizen-science/sightings/",
+   "scope": "Florida",
+   "what": "Every Florida reporting form in one place: bears, panthers, sandhill cranes, rare snakes, shorebirds and more."
+  },
+  "snap": {
+   "name": "FWC Statewide Nuisance Alligator Program",
+   "url": "https://myfwc.com/wildlifehabitats/wildlife/alligator/snap/",
+   "scope": "Florida",
+   "what": "Call 866-FWC-GATOR (866-392-4286) about an alligator that threatens people, pets or property."
+  },
+  "eddmaps": {
+   "name": "EDDMapS Florida (invasive species)",
+   "url": "https://www.eddmaps.org/florida/",
+   "scope": "Florida",
+   "what": "Report non-native animals and plants for the Florida Invasive Species Partnership. Use the Report Sightings tab."
+  },
+  "gtc": {
+   "name": "Gopher Tortoise Council",
+   "url": "https://gophertortoisecouncil.org/",
+   "scope": "Southeast US",
+   "what": "Scientists and volunteers working to protect gopher tortoises and the longleaf pine uplands they live in."
+  },
+  "mjv": {
+   "name": "Monarch Joint Venture",
+   "url": "https://monarchjointventure.org/",
+   "scope": "North America",
+   "what": "Partners for monarch conservation, with community science projects and the latest on the monarch's legal status."
+  }
+ },
+ "idkey": [
+  {
+   "q": "What kind of animal?",
+   "key": "category",
+   "opts": [
+    [
+     "bird",
+     "Feathers, it flies"
+    ],
+    [
+     "reptile",
+     "Scales, dry skin"
+    ],
+    [
+     "amphibian",
+     "Smooth or warty wet skin"
+    ],
+    [
+     "insect",
+     "Six legs, maybe wings"
+    ]
+   ]
+  },
+  {
+   "q": "Where did you see it?",
+   "key": "where",
+   "opts": [
+    [
+     "water",
+     "In or beside water"
+    ],
+    [
+     "ground",
+     "On dry, sandy ground"
+    ],
+    [
+     "plants",
+     "In plants, trees or on walls"
+    ],
+    [
+     "air",
+     "Flying or on flowers"
+    ]
+   ]
+  },
+  {
+   "q": "How big was it?",
+   "key": "size",
+   "opts": [
+    [
+     "tiny",
+     "Smaller than your hand"
+    ],
+    [
+     "medium",
+     "Shoe to forearm size"
+    ],
+    [
+     "large",
+     "Bigger than a dog"
+    ]
+   ]
+  }
+ ],
+ "grades": {
+  "K": "Kindergarten",
+  "1": "Grade 1",
+  "2": "Grade 2",
+  "3": "Grade 3",
+  "4": "Grade 4",
+  "5": "Grade 5",
+  "7": "Grade 7",
+  "10": "Grade 10"
+ }
+}
