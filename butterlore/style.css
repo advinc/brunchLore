@@ -1,38 +1,131 @@
-:root{--paper:#fff8e6;--card:#fffdf6;--ink:#2b1d0e;--muted:#5f4a2e;--red:#b5541c;--teal:#3fa34d;--gold:#ffc93c;--line:#efdcb0}
+/* Butterlore pages: the same look as the app. Golden butter with bright food colors,
+   a slowly drifting pastel glow (butter, peach, blush, mint, sky), kitchen doodles,
+   glossy rounded cards and big rounded type. */
+@font-face{font-family:"Nunito";font-style:normal;font-weight:500 900;font-display:swap;src:url(/butterlore/fonts/nunito-latin.woff2) format("woff2")}
+:root{
+  --butter:#ffc93c;--butter-deep:#e08a00;--cream:#fff6dd;--tomato:#e5533d;--herb:#3fa34d;--berry:#d6336c;
+  --plum:#7b4bc4;--sky:#2f9bd8;--tangerine:#ff8a1e;--teal:#14a098;--ink:#2b1d0e;--muted:#5f4a2e;
+  --p-butter:#fff3c4;--p-peach:#ffdcc2;--p-blush:#ffd9e4;--p-mint:#ddf4e4;--p-sky:#dceeff;
+  --round:"Nunito",ui-rounded,"SF Pro Rounded",-apple-system,"Segoe UI",system-ui,sans-serif;
+  /* kept for older markup */
+  --paper:var(--cream);--card:#fff;--red:var(--tomato);--gold:var(--butter);--line:#f3dca6
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
-a{color:var(--red)}
-.cover{background:var(--ink);color:var(--paper);padding:44px 20px 40px}
+html{background:var(--cream)}
+body{margin:0;color:var(--ink);font:500 17px/1.6 var(--round);position:relative;min-height:100vh;overflow-x:hidden}
+/* The pastel glow */
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;
+  background:
+    radial-gradient(38% 34% at 18% 16%,var(--p-butter),transparent 70%),
+    radial-gradient(34% 30% at 82% 12%,var(--p-blush),transparent 70%),
+    radial-gradient(40% 36% at 74% 62%,var(--p-sky),transparent 70%),
+    radial-gradient(36% 34% at 22% 72%,var(--p-mint),transparent 70%),
+    radial-gradient(30% 28% at 52% 42%,var(--p-peach),transparent 70%),
+    var(--cream);
+  animation:drift 38s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(3%,-2%) rotate(4deg)}100%{transform:translate(-3%,3%) rotate(-3deg)}}
+/* The kitchen doodles */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.17;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' font-size='26' font-family='Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif'%3E%3Ctext x='14' y='44' transform='rotate(-14 30 34)'%3E%F0%9F%A5%95%3C/text%3E%3Ctext x='150' y='34' transform='rotate(12 160 26)'%3E%F0%9F%8D%B3%3C/text%3E%3Ctext x='86' y='112' transform='rotate(-8 96 100)'%3E%F0%9F%A7%81%3C/text%3E%3Ctext x='212' y='118' transform='rotate(16 222 108)'%3E%F0%9F%8D%8B%3C/text%3E%3Ctext x='20' y='176' transform='rotate(10 30 166)'%3E%E2%98%95%3C/text%3E%3Ctext x='150' y='190' transform='rotate(-16 160 180)'%3E%F0%9F%8C%BF%3C/text%3E%3Ctext x='84' y='254' transform='rotate(6 94 244)'%3E%F0%9F%A5%90%3C/text%3E%3Ctext x='218' y='252' transform='rotate(-10 228 242)'%3E%F0%9F%8D%93%3C/text%3E%3C/svg%3E");
+  background-size:280px 280px}
+@media (prefers-reduced-motion:reduce){body::before,.cover,.tile,.sky{animation:none!important}}
+
+a{color:var(--berry);font-weight:800;text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--tomato)}
 .cover .in,main,footer{max-width:960px;margin:0 auto}
-.cover .in{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.cover img{width:104px;height:104px;border-radius:23px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.eyebrow{font:12px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-h1{font:800 44px/1.1 -apple-system,"Helvetica Neue",Arial,sans-serif;margin:8px 0 6px}
-.cover p{margin:0;font-size:19px;max-width:34em}
-.badge{display:inline-block;margin-top:16px;padding:9px 16px;border:2px dashed var(--gold);border-radius:10px;font:600 14px/1.2 -apple-system,Arial,sans-serif;color:var(--paper)}
-main{padding:28px 20px 10px}
-h2{font:700 12px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:36px 0 10px}
-.lead{font-size:20px;max-width:38em}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
-.visa{background:var(--card);border:1.5px dashed var(--ink);border-radius:12px;padding:16px 18px}
-.visa h3{margin:0 0 6px;font:700 19px/1.25 -apple-system,Arial,sans-serif}
+
+/* The butter sky at the top, like Home in the app */
+.cover{padding:22px 16px 0}
+.cover .in{position:relative;display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:30px 28px;border-radius:30px;color:#fff;overflow:hidden;
+  background:linear-gradient(125deg,var(--butter),var(--tangerine) 40%,var(--berry) 75%,var(--butter-deep));background-size:300% 300%;
+  animation:sky 16s ease-in-out infinite alternate;box-shadow:0 14px 34px -10px rgba(255,138,30,.6)}
+@keyframes sky{0%{background-position:0% 30%}100%{background-position:100% 70%}}
+.cover .in::after,.gloss::after,.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 46%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.25)}
+.cover img{position:relative;z-index:1;width:104px;height:104px;border-radius:24px;box-shadow:0 8px 20px rgba(80,30,0,.35);transition:transform .2s}
+.cover a:hover img{transform:rotate(-6deg) scale(1.05)}
+.cover .in>div{position:relative;z-index:1}
+.eyebrow{font:900 13px/1 var(--round);letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.92}
+.mood{font-size:34px;line-height:1;margin-bottom:6px}
+h1{font:900 46px/1.05 var(--round);margin:8px 0 6px;letter-spacing:-.01em}
+.cover h1{text-shadow:0 2px 8px rgba(0,0,0,.18)}
+.cover p{margin:0;font:700 19px/1.4 var(--round);max-width:32em}
+.badge,.chip{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.26);
+  font:800 14px/1.2 var(--round);color:#fff;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+a.chip:hover{background:rgba(255,255,255,.38);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+
+main{padding:20px 16px 10px}
+h2{font:900 26px/1.2 var(--round);color:var(--ink);margin:34px 0 12px;letter-spacing:-.01em}
+.lead{font:700 20px/1.5 var(--round);max-width:36em}
+
+/* Colorful glossy tiles that open, like the app's cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;align-items:start}
+@media (min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:14px}}
+.tile{--c:var(--butter-deep);position:relative;overflow:hidden;border-radius:22px;color:#fff;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--c) 96%,#fff),color-mix(in srgb,var(--c) 72%,#fff));
+  box-shadow:0 10px 22px -8px color-mix(in srgb,var(--c) 70%,transparent);transition:transform .18s cubic-bezier(.3,1.6,.6,1),box-shadow .18s}
+.tile:hover{transform:translateY(-3px) rotate(-.4deg)}
+.tile:active{transform:scale(.97)}
+.tile summary,.tile>a{display:block;list-style:none;cursor:pointer;padding:16px 16px 14px;min-height:104px;color:#fff;text-decoration:none;position:relative;z-index:1}
+.tile summary::-webkit-details-marker{display:none}
+.tile .em{display:block;font-size:32px;line-height:1.1}
+.tile .art{position:absolute;right:-16px;bottom:-24px;font-size:90px;opacity:.22;transform:rotate(-14deg);pointer-events:none}
+.tile b{display:block;font:900 18px/1.2 var(--round);margin-top:10px}
+.tile small{display:block;font:800 13px/1.3 var(--round);opacity:.9}
+.tile summary::after{content:"+";position:absolute;top:12px;right:14px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.3);
+  font:900 18px/26px var(--round);text-align:center;transition:transform .2s}
+.tile[open] summary::after{transform:rotate(45deg)}
+.tile .more-txt{position:relative;z-index:1;padding:0 16px 16px;font:700 15px/1.45 var(--round)}
+.tile .more-txt p{margin:0}
+.tile .more-txt a{color:#fff}
+
+/* Frosted glossy cards for reading */
+.visa,.plain{position:relative;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:16px 18px;box-shadow:0 8px 24px -12px rgba(120,70,0,.35),inset 0 1px 0 #fff}
+.visa h3{margin:0 0 6px;font:900 20px/1.25 var(--round)}
 .visa p{margin:0}
-.shots{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory}
-.shots figure{margin:0;flex:0 0 230px;scroll-snap-align:start}
-.shots img{width:230px;height:auto;border-radius:22px;border:1px solid var(--line);display:block}
-.shots figcaption{font:13px/1.35 -apple-system,Arial,sans-serif;color:var(--muted);margin-top:6px;text-align:center}
-.plain{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.plain p{margin:.3em 0}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card-link{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);transition:transform .18s}
+.card-link:hover{transform:translateY(-2px);color:var(--ink)}
+.card-link .em{font-size:40px}
+.card-link b{display:block;font:900 19px/1.2 var(--round)}
+.card-link span{font:700 14px/1.35 var(--round);color:var(--muted)}
+
 ul{padding-left:20px;margin:8px 0}
-footer{padding:26px 20px 48px;font:13px/1.55 -apple-system,Arial,sans-serif;color:var(--muted)}
+footer{padding:26px 16px 48px;font:700 13px/1.55 var(--round);color:var(--muted)}
 footer p{margin:6px 0}
-.page{max-width:720px;margin:0 auto;padding:36px 20px 10px}
-.page h1{font-size:34px;color:var(--ink)}
-.page h2{margin-top:28px}
-@media (max-width:520px){h1{font-size:36px}.cover{padding:32px 18px}}
+footer nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+footer nav a{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.7);text-decoration:none;color:var(--ink);box-shadow:inset 0 1px 0 #fff}
+footer nav a:hover{background:#fff}
+.page{max-width:760px;margin:0 auto;padding:10px 16px 10px}
+
+/* Help questions open with a tap */
+.faq{display:grid;gap:10px}
+.faq details{padding:0;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:14px 48px 14px 18px;font:900 17px/1.35 var(--round);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .em{margin-right:8px}
+.faq summary::after{content:"+";position:absolute;right:14px;top:50%;margin-top:-13px;width:26px;height:26px;border-radius:50%;
+  background:var(--butter);color:var(--ink);font:900 18px/26px var(--round);text-align:center;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details>div{padding:0 18px 16px;font-weight:600}
+.faq details>div p{margin:0}
+
+/* Food history moments */
 .moment .mtop{display:flex;align-items:center;gap:8px;margin-bottom:6px}
-.moment .era{font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.moment .newdot{font:700 11px/1 -apple-system,Arial,sans-serif;color:var(--ink);background:var(--gold);border-radius:999px;padding:3px 7px}
+.moment .era{font:900 12px/1 var(--round);letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--p-butter);color:var(--butter-deep)}
+.stack .moment:nth-child(5n+2) .era{background:var(--p-blush);color:var(--berry)}
+.stack .moment:nth-child(5n+3) .era{background:var(--p-mint);color:var(--herb)}
+.stack .moment:nth-child(5n+4) .era{background:var(--p-sky);color:var(--sky)}
+.stack .moment:nth-child(5n+5) .era{background:var(--p-peach);color:var(--tangerine)}
+.moment .newdot{font:900 11px/1 var(--round);color:var(--ink);background:var(--butter);border-radius:999px;padding:4px 8px;box-shadow:0 0 0 3px rgba(255,201,60,.3)}
+.moment h3{font:900 19px/1.25 var(--round)}
 .moment .src{font-size:14px;color:var(--muted);margin-top:8px}
-.moment.big h3{font-size:22px}
+.moment.big{background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,243,196,.85))}
+.moment.big h3{font-size:23px}
 .stack{display:grid;gap:14px}
-.more{font:600 15px/1.4 -apple-system,Arial,sans-serif}
+.more{font:800 15px/1.4 var(--round)}
+
+@media (max-width:520px){h1{font-size:38px}h2{font-size:23px}.cover .in{padding:24px 20px}.cover img{width:84px;height:84px}}
