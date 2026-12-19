@@ -162,7 +162,7 @@ Burrowlore is a read-together game of letters, numbers, shapes and guess-first e
 
 ### What stays on your device
 
-Everything. The guide you choose, your answers about old injuries and past training, your finished Trials, your statue, your Book and your step goal are saved only in the app on your iPhone. BodyLore does not send them to us or to anyone else. The app's only connections to the internet are the links you tap.
+Everything. The guide you choose, your answers about old injuries and past training, your finished Trials, your statue, your Book, your night log and your step goal are saved only in the app on your iPhone. BodyLore does not send them to us or to anyone else. The app's only connections to the internet are the links you tap.
 
 ### Apple Health
 
