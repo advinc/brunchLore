@@ -127,13 +127,17 @@ Bonelore links to free textbooks (OpenStax), videos (YouTube, Khan Academy, MIT 
 
 ### What stays on your device
 
-Everything you add to Butterlore: your pantry and use-by dates, your shopping list, saved recipes and recipes you add, restaurant ratings and reviews, and your chef portfolio videos and notes. It is stored only in the app on your iPhone, and deleting the app deletes it. The recipes, guides and food history come with the app.
+Everything you add to Butterlore: your pantry and use-by dates, your shopping list, saved recipes and recipes you add, restaurant ratings and reviews, and your chef portfolio videos and notes. It is stored only in the app on your iPhone, and deleting the app deletes it. The recipes, guides and a starting set of food history come with the app. "Ask the chef" runs on your iPhone with Apple Intelligence's on-device model; Butterlore does not send your questions to a server or save the chat.
 
 ### What leaves your device, and why
 
-Only when you use these features:
+- **Daily food history:** when you open it, the app downloads a public list of food-history moments from brunchlore.com/butterlore/history.json. Nothing about you is sent with it; like any website, the server (GitHub Pages) may briefly log the request's IP address.
+
+The rest happens only when you use these features:
 
 - **Apple Maps:** when you look for restaurants, your search words and your approximate location (or the part of the map you're looking at) go to Apple to find places nearby. Butterlore asks for your location only while you use the app and does not store or share it. Handled by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
+- **Apple Weather (WeatherKit):** when you check the weather for going out, the spot you're looking at on the map, or your approximate location, goes to Apple to get the forecast. Butterlore doesn't save it.
+- **City health inspection records:** when you look at inspections for a restaurant in New York City, Chicago or Austin, the restaurant's name and ZIP code go to that city's public data website to find its records. Nothing else about you is sent, though that site can see your IP address, like any website.
 - **A recipe site you choose:** when you add a recipe from a link, Butterlore loads that one page to read the recipe, the same as opening it in a browser.
 
 ### Camera, microphone and photos
