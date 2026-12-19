@@ -168,6 +168,10 @@ Everything. The guide you choose, your answers about old injuries and past train
 
 If you allow it, BodyLore reads your steps, to move you along Hermes' Road, and your sleep, to show the night's omen. It shows them on your phone and does not save a copy, write to Apple Health, or share this data with anyone. It never uses Health data for advertising. You can turn this off at any time in the Health app: tap your picture, then Apps, then BodyLore.
 
+### The camera coach
+
+The camera coach is optional, and it works only if you allow the camera. While it is open, your iPhone looks at each video frame to find your joints, compare your angles and count your reps. The frames are read on the phone and then dropped. BodyLore does not save photos or video, does not recognize faces, and does not send anything from the camera to us or to anyone else. The coach does not use the microphone. You can turn the camera off at any time in Settings, under Apps, then BodyLore.
+
 ### Links
 
 The guided practices link to their sources, such as the US Department of Veterans Affairs, the National Institutes of Health and the NHS. These are plain links that open in your browser, and nothing about you is put into them.
