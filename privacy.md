@@ -54,7 +54,7 @@ Bonelore solves math problems step by step on your device, on the web at [brunch
 
 ## Burrowlore, the game for ages 3 to 5
 
-Burrowlore is a read-aloud game of letters, numbers, shapes and guess-first experiments. It does not need an account, show ads, use analytics or track anyone, and it never connects to the internet. It does not contain anything to buy, and its only links are on the grown-ups page, to its sibling apps on this site. The only things it saves are the number of stars earned and whether the voice is on, and both stay on the iPhone. The [Burrowlore privacy policy](/burrowlore/privacy/) has the full details.
+Burrowlore is a read-together game of letters, numbers, shapes and guess-first experiments. It does not need an account, show ads, use analytics or track anyone, and it never connects to the internet. It does not contain anything to buy, and its only links are on the grown-ups page, to its sibling apps on this site. The only things it saves are the number of stars earned and whether the voice is on, and both stay on the iPhone. The [Burrowlore privacy policy](/burrowlore/privacy/) has the full details.
 
 ## Sharing
 
