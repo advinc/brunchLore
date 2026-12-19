@@ -1,31 +1,60 @@
-:root{--paper:#EEF5F7;--card:#FAFCFD;--ink:#0B3A47;--brand:#0B5C70;--muted:#3E5560;--red:#8e2c22;--teal:#1f5c5a;--gold:#F2C27E;--line:#C9DCE2}
+/* BowerLore website: matches the app's look (navy header, cream paper, dashed passport cards, typewriter labels). */
+:root{--navy:#1F2B45;--navy2:#2A3A5E;--paper:#F2EAD8;--card:#F7F1E3;--field:#FFFFFF;--ink:#1F2B45;--text:#2B2A28;--muted:#5C5A55;
+--gold:#D9A066;--cream:#F3EAD7;--red:#9A3A2E;--brown:#8A5A1F;--teal:#2F6B66;--blue:#3B4C9B;--line:rgba(31,43,69,.14)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
-a{color:var(--brand)}
-.cover{background:var(--brand);color:var(--paper);padding:44px 20px 40px}
-.cover .in,main,footer{max-width:960px;margin:0 auto}
-.cover .in{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.cover img{width:104px;height:104px;border-radius:23px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-.eyebrow{font:12px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
-h1{font:800 44px/1.1 -apple-system,"Helvetica Neue",Arial,sans-serif;margin:8px 0 6px}
-.cover p{margin:0;font-size:19px;max-width:34em}
-.badge{display:inline-block;margin-top:16px;padding:9px 16px;border:2px dashed var(--gold);border-radius:10px;font:600 14px/1.2 -apple-system,Arial,sans-serif;color:var(--paper)}
-main{padding:28px 20px 10px}
-h2{font:700 12px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:36px 0 10px}
-.lead{font-size:20px;max-width:38em}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;padding-bottom:96px}
+a{color:var(--blue);font-weight:600}
+.cover .in,main,footer{max-width:980px;margin:0 auto}
+.mono,.eyebrow,h2,.badge{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+
+/* Header: the app's navy Today bar */
+.cover{background:var(--navy);color:var(--cream);padding:46px 20px 40px;position:relative;overflow:hidden}
+.cover:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(rgba(59,76,155,.55),transparent 70%)}
+.cover .in{display:flex;gap:24px;align-items:center;flex-wrap:wrap;position:relative;z-index:1}
+.cover img{width:116px;height:116px;border-radius:26px;box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 2px rgba(243,234,215,.25)}
+.eyebrow{font-size:13px;line-height:1;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+h1{font:800 50px/1.05 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;margin:10px 0 8px;color:var(--cream);letter-spacing:-.01em}
+.cover p{margin:0;font-size:19px;max-width:34em;color:#E4DCC8}
+.cover .date{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:15px;color:#C9C1AE;margin-top:6px}
+.badge{display:inline-block;margin-top:18px;padding:9px 16px;border:1.5px dashed var(--gold);border-radius:12px;font-size:13px;letter-spacing:.04em;color:var(--cream);background:rgba(217,160,102,.1)}
+
+main{padding:30px 20px 10px}
+h2{font-size:13px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:40px 0 12px}
+.lead{font:21px/1.5 ui-serif,"New York",Georgia,serif;color:var(--ink);max-width:36em;margin:0}
+
+/* Passport cards: dashed borders in the app's three inks */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
-.visa{background:var(--card);border:1.5px dashed var(--ink);border-radius:12px;padding:16px 18px}
-.visa h3{margin:0 0 6px;font:700 19px/1.25 -apple-system,Arial,sans-serif}
-.visa p{margin:0}
-.shots{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory}
+.visa,.plain{background:var(--card);border:1.5px dashed var(--c,var(--red));border-radius:16px;padding:16px 18px}
+.grid .visa:nth-child(3n+1){--c:var(--red)}.grid .visa:nth-child(3n+2){--c:var(--brown)}.grid .visa:nth-child(3n){--c:var(--teal)}
+.visa h3{margin:0 0 6px;font:600 21px/1.25 ui-serif,"New York",Georgia,serif;color:var(--ink)}
+.visa h3:before{content:attr(data-tag);display:block;font:500 11.5px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--c);margin-bottom:8px}
+.visa p,.plain p{margin:0}
+.plain{--c:var(--teal)}
+.plain p+p{margin-top:10px}
+
+/* Screens */
+.shots{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory}
 .shots figure{margin:0;flex:0 0 230px;scroll-snap-align:start}
-.shots img{width:230px;height:auto;border-radius:22px;border:1px solid var(--line);display:block}
-.shots figcaption{font:13px/1.35 -apple-system,Arial,sans-serif;color:var(--muted);margin-top:6px;text-align:center}
-.plain{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.shots img{width:230px;height:auto;border-radius:28px;border:6px solid var(--navy);display:block;box-shadow:0 10px 24px rgba(31,43,69,.22)}
+.shots figcaption{font-size:13.5px;line-height:1.35;color:var(--muted);margin-top:8px;text-align:center}
+
+/* Floating tab bar, like the app's */
+.tabs{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;display:flex;gap:2px;padding:6px;border-radius:999px;background:rgba(248,242,226,.94);box-shadow:0 8px 24px rgba(31,43,69,.25);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);max-width:calc(100vw - 20px)}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 12px;border-radius:999px;color:var(--navy);text-decoration:none;font-size:11.5px;font-weight:600;white-space:nowrap}
+.tabs a span{font-size:19px;line-height:1.1}
+.tabs a:hover,.tabs a:focus-visible{background:#E9DFC6;color:var(--red)}
+
 ul{padding-left:20px;margin:8px 0}
-footer{padding:26px 20px 48px;font:13px/1.55 -apple-system,Arial,sans-serif;color:var(--muted)}
+footer{padding:30px 20px 30px;font-size:13px;line-height:1.55;color:var(--muted)}
 footer p{margin:6px 0}
-.page{max-width:720px;margin:0 auto;padding:36px 20px 10px}
-.page h1{font-size:34px;color:var(--ink)}
-.page h2{margin-top:28px}
-@media (max-width:520px){h1{font-size:36px}.cover{padding:32px 18px}}
+
+/* Inner pages (states, privacy, support) */
+.page{max-width:760px;margin:0 auto;padding:36px 20px 10px}
+.page h1{font:600 36px/1.15 ui-serif,"New York",Georgia,serif;color:var(--ink)}
+.page h2{margin-top:30px}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{border-bottom:1px dashed var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font:500 12px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+
+@media (max-width:560px){h1{font-size:40px}.cover{padding:36px 18px 32px}.cover img{width:92px;height:92px;border-radius:21px}.tabs a{padding:6px 8px}}
