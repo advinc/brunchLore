@@ -57,12 +57,26 @@
     if (v === 'practice' && arg && E.GEN[arg]) { showSeg($('.seg[data-group=practice]'), 'pt-side'); $('#ptopic').value = arg; newPractice(); }
     if (v === 'watch') showWatch(arg);
     if (v === 'subjects' && arg) { arg.split(',').forEach((id) => picked.add(id)); renderSubjects(); }
-    if (v === 'wonders' && window.BoneloreWonders) window.BoneloreWonders.show(arg);
-    if (v === 'game' && window.BoneloreGame) window.BoneloreGame.show(arg);
+    if (v === 'wonders') loadExtras().then(() => { if (curView() === 'wonders' && window.BoneloreWonders) window.BoneloreWonders.show(arg); });
+    if (v === 'game') loadExtras().then(() => { if (curView() === 'game' && window.BoneloreGame) window.BoneloreGame.show(arg); });
+    if (v === 'practice' && !sheetMade) makeSheet();
     if (v === 'calculators' && !gDrawn) { gDrawn = true; setTimeout(drawGraph, 30); }
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
+  const curView = () => { const v = decodeURIComponent(location.hash.slice(1)).split('=')[0]; return views.includes(v) ? v : 'solve'; };
+
+  /* ---------------- Wonders and Games load after the first page has drawn ---------------- */
+  // They are not needed to solve, so they wait. Opening either tab loads them right away.
+  const EXTRAS = ['data-wonders.js', 'img/people/list.js', 'wonders.js?v=13', 'data-game.js?v=14', 'game.js?v=14'];
+  let extrasP = null;
+  function loadExtras() {
+    if (!extrasP) extrasP = EXTRAS.reduce((p, src) => p.then(() => new Promise((ok) => {
+      const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = ok; document.body.append(sc);
+    })), Promise.resolve());
+    return extrasP;
+  }
+  const whenIdle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 300));
 
   /* ---------------- solve ---------------- */
   const KEYS = ['x', 'y', '^', '√', '/', '(', ')', '=', '<', '>', 'π', '%', ','];
@@ -707,7 +721,9 @@
   const wsPicked = new Set(['linear', 'quadratic']);
   Object.entries(GEN_NAMES).forEach(([k, n]) => $('#wsTopics').append(h('button', { class: 'chip', type: 'button', 'data-k': k, onclick: (e) => { wsPicked.has(k) ? wsPicked.delete(k) : wsPicked.add(k); e.currentTarget.classList.toggle('on', wsPicked.has(k)); } }, n)));
   document.querySelectorAll('#wsTopics .chip').forEach((b) => b.classList.toggle('on', wsPicked.has(b.dataset.k)));
+  let sheetMade = false;
   function makeSheet() {
+    sheetMade = true;
     const sheet = $('#sheet'); sheet.innerHTML = '';
     const topics = [...wsPicked]; if (!topics.length) { sheet.append(h('p', { class: 'no' }, 'Pick at least one topic.')); return; }
     const n = +$('#wsCount').value, key = $('#wsKey').value, seen = new Set(), probs = [];
@@ -765,6 +781,11 @@
   try { if (!localStorage.getItem(WKEY) && !location.hash.startsWith('#welcome')) openWelcome(); } catch (e) { /* private mode */ }
 
   /* start */
-  showRecent(); newPractice(); renderSubjects(); makeSheet(); route();
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  showRecent(); newPractice(); renderSubjects(); route();
+  // The sample worksheet (10 solved problems) and the Wonders and Games files are made once the page is idle.
+  whenIdle(() => { if (!sheetMade) makeSheet(); loadExtras(); });
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    const reg = () => navigator.serviceWorker.register('sw.js').catch(() => {});
+    if (document.readyState === 'complete') whenIdle(reg); else window.addEventListener('load', () => whenIdle(reg));
+  }
 })();

@@ -1,10 +1,31 @@
 /* BoneLore offline cache. Stores the app's own files on this device so it works without a connection. */
-const CACHE = 'bonelore-v15';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'engine.js', 'data-books.js', 'data-content.js', 'data-wonders.js', 'img/people/list.js', 'wonders.js', 'data-game.js', 'game.js', 'lib/math.js', 'lib/katex.min.js', 'lib/katex.min.css', 'icon-192.png', 'manifest.webmanifest'];
+const CACHE = 'bonelore-v16';
+const FILES = ['./', 'index.html', 'style.css?v=14', 'app.js?v=15', 'engine.js', 'data-books.js', 'data-content.js', 'data-wonders.js', 'img/people/list.js', 'wonders.js?v=13', 'data-game.js?v=14', 'game.js?v=14', 'lib/math.js', 'lib/katex.min.js', 'lib/katex.min.css', 'icon-192.png', 'manifest.webmanifest'];
+// On a slow or patchy connection, wait this long for the network before using the copy saved on this device.
+const WAIT_MS = 2500;
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
-self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('bonelore-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
+
+function save(req, res) { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; }
+const saved = (req) => caches.match(req).then((r) => r || caches.match(req, { ignoreSearch: true }));
+
 self.addEventListener('fetch', (e) => {
-  const u = new URL(e.request.url);
-  if (u.origin !== location.origin || !u.pathname.startsWith('/bonelore/')) return;
-  e.respondWith(fetch(e.request).then((r) => { const copy = r.clone(); if (r.ok) caches.open(CACHE).then((c) => c.put(e.request, copy)); return r; }).catch(() => caches.match(e.request, { ignoreSearch: true })));
+  const req = e.request;
+  const u = new URL(req.url);
+  if (req.method !== 'GET' || u.origin !== location.origin || !u.pathname.startsWith('/bonelore/')) return;
+  // The vendored libraries (math.js, KaTeX and its fonts, the photo reader) only change with a new CACHE name above, so a saved copy is used at once.
+  if (u.pathname.startsWith('/bonelore/lib/')) {
+    e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((r) => save(req, r))));
+    return;
+  }
+  const net = fetch(req).then((r) => save(req, r));
+  e.waitUntil(net.catch(() => {}));
+  // Everything else: the newest copy from the network, unless it is slow or offline, then the saved copy.
+  e.respondWith(new Promise((done) => {
+    let settled = false;
+    const finish = (r) => { if (!settled && r) { settled = true; done(r); } };
+    const timer = setTimeout(() => saved(req).then(finish), WAIT_MS);
+    net.then((r) => { clearTimeout(timer); finish(r); })
+      .catch(() => { clearTimeout(timer); saved(req).then((r) => { if (r) finish(r); else if (!settled) { settled = true; done(Response.error()); } }); });
+  }));
 });
