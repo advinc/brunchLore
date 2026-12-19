@@ -4,7 +4,7 @@ permalink: /spread.json
 ---
 {% assign shown = site.data.spread | where_exp: "s", "s.hidden != true" %}{
   "schema": 1,
-  "note": "The Brunchlore family. Edit _data/spread.yml on the site to change this list.",
+  "note": "The BrunchLore family. Edit _data/spread.yml on the site to change this list.",
   "items": [{% for s in shown %}
     {
       "id": {{ s.id | jsonify }},

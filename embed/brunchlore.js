@@ -1,4 +1,4 @@
-/* Brunchlore free widget loader. Paste this on your page:
+/* BrunchLore free widget loader. Paste this on your page:
    <div class="brunchlore-card"></div>
    <script src="https://brunchlore.com/embed/brunchlore.js" async></script>
    Options on the div: data-pick="random", data-lane="History", data-size="compact", data-colors="yolk|blue|berry|owl".
@@ -15,7 +15,7 @@
       ["pick", "lane", "size", "colors"].forEach(function (k) { var v = d.getAttribute("data-" + k); if (v) p.set(k, v); });
       var f = document.createElement("iframe");
       f.src = base + "?" + p.toString();
-      f.title = "Brunchlore card of the day";
+      f.title = "BrunchLore card of the day";
       f.loading = "lazy";
       f.referrerPolicy = "no-referrer";
       f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");

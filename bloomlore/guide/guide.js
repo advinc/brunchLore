@@ -1,4 +1,4 @@
-// Bloomlore web plant guide. Uses the same guide.json as the iPhone and iPad app. It does not track you or set cookies;
+// BloomLore web plant guide. Uses the same guide.json as the iPhone and iPad app. It does not track you or set cookies;
 // the only thing stored is the state you pick for buyer leads (in your own browser).
 (function () {
   const app = document.getElementById('app');
@@ -34,13 +34,13 @@
   const howList = (a, plantName) => (a && a.length) ? '<ul class="howlist">' + a.map(x => `<li>${howto(x, plantName)}</li>`).join('') + '</ul>' : '';
 
   function cta(text) {
-    return `<div class="cta">${esc(text)} <b>Bloomlore for iPhone and iPad is in App Review now and coming soon to the App Store.</b></div>`;
+    return `<div class="cta">${esc(text)} <b>BloomLore for iPhone and iPad is in App Review now and coming soon to the App Store.</b></div>`;
   }
 
   // ---------- Home: search and browse ----------
   let filter = '', cat = '', shown = 24;
   function home() {
-    document.title = 'Bloomlore plant guide';
+    document.title = 'BloomLore plant guide';
     app.innerHTML = `
       <h1>Know every plant.</h1>
       <p class="muted">Care, harvest, chemistry, medicinal history and how to sell it, for ${G.plants.length} plants. Free.</p>
@@ -58,8 +58,8 @@
         <li><b>Home Screen widgets</b> &ndash; Plant of the day, Lore of the day and the daily riddle, in English, Spanish, French and Portuguese.</li>
       </ul></div>
       <div class="card widgetcard"><div class="wmock" style="background-image:url('${BASE}photos/photo-${G.plants[Math.floor(Date.now()/864e5) % G.plants.length].id}.jpg')"><small>PLANT OF THE DAY</small><b>${esc(G.plants[Math.floor(Date.now()/864e5) % G.plants.length].common)}</b></div>
-        <div><h2>Bloomlore on your Home Screen</h2><p>Three widgets: Plant of the day, Lore of the day and the daily riddle. They follow your phone&rsquo;s language: English, Spanish, French or Portuguese.</p><p class="muted">Touch and hold your Home Screen &rsaquo; Edit &rsaquo; Add Widget &rsaquo; Bloomlore</p></div></div>
-      <div class="card"><h2>From the Brunchlore family</h2><p><b>&#x1F9C8; <a href="/butterlore/">Butterlore</a></b> <span class="soonpill">coming soon</span><br>Cook, keep your pantry, eat out and learn food history, all in one private food app. Grow it with Bloomlore, then cook it with Butterlore.</p><p>Bloomlore is one of the Brunchlore apps. Open <a href="/">The Spread</a> on brunchlore.com to see them all. More are coming soon.</p></div>
+        <div><h2>BloomLore on your Home Screen</h2><p>Three widgets: Plant of the day, Lore of the day and the daily riddle. They follow your phone&rsquo;s language: English, Spanish, French or Portuguese.</p><p class="muted">Touch and hold your Home Screen &rsaquo; Edit &rsaquo; Add Widget &rsaquo; BloomLore</p></div></div>
+      <div class="card"><h2>From the BrunchLore family</h2><p><b>&#x1F9C8; <a href="/butterlore/">ButterLore</a></b> <span class="soonpill">coming soon</span><br>Cook, keep your pantry, eat out and learn food history, all in one private food app. Grow it with BloomLore, then cook it with ButterLore.</p><p>BloomLore is one of the BrunchLore apps. Open <a href="/">The Spread</a> on brunchlore.com to see them all. More are coming soon.</p></div>
       ${cta('Track your own plants, log water, sun and rain, get reminders and automatic weather.')}`;
     const q = document.getElementById('q');
     q.addEventListener('input', () => { filter = q.value; shown = 24; draw(); });
@@ -86,7 +86,7 @@
     const p = G.plants.find(x => x.id === id);
     if (!p) { app.innerHTML = '<p>Plant not found. <a href="#/">Back to the guide</a></p>'; return; }
     tab = tab || 'overview';
-    document.title = `${p.common} (${p.scientific}) · Bloomlore`;
+    document.title = `${p.common} (${p.scientific}) · BloomLore`;
     const s = p.sections;
     app.innerHTML = `
       <p><a href="#/">&larr; All plants</a></p>
@@ -96,7 +96,7 @@
       <p class="muted" style="margin-top:0"><i>${esc(p.scientific)}</i></p>
       <div class="tabs">${TABS.map(([k, l]) => `<a class="tab ${k === tab ? 'on' : ''}" href="#/plant/${p.id}/${k}">${l}</a>`).join('')}</div>
       <div id="body"></div>
-      ${cta(`Growing ${p.common.toLowerCase()}? Bloomlore tracks yours: watering reminders, harvest alerts and automatic weather logs.`)}`;
+      ${cta(`Growing ${p.common.toLowerCase()}? BloomLore tracks yours: watering reminders, harvest alerts and automatic weather logs.`)}`;
     document.getElementById('body').innerHTML = ({ overview, care, learn, market })[tab](p);
     if (tab === 'market') wireMarket(p);
     window.scrollTo(0, 0);
@@ -171,7 +171,7 @@
   function lore(sec) {
     if (!L) { app.innerHTML = '<p>Couldn’t load the lore. Please refresh.</p>'; return; }
     const cur = LORE.find(x => x[0] === sec) || LORE[0];
-    document.title = `${cur[2]} · Bloomlore`;
+    document.title = `${cur[2]} · BloomLore`;
     const body = {
       botanists: () => L.botanists.map(b => `<div class="card" id="${b.id}">${eyebrow(b.years + ' · ' + b.place)}<h2>${esc(b.name)}</h2>
         <p><b>${esc(b.headline)}</b></p><p>${esc(b.story)}</p><p class="muted">${esc(b.legacy)}</p>${chips(b.plants)}<p class="muted"><small>Known for: ${esc(b.source)}</small></p></div>`).join(''),
@@ -232,7 +232,7 @@
   function grade(s) { return s >= 90 ? 'Thriving' : s >= 75 ? 'Healthy' : s >= 60 ? 'Fair' : s >= 40 ? 'Stressed' : 'Critical'; }
   function health(id) {
     const p = id && G.plants.find(x => x.id === id);
-    document.title = 'Plant health check · Bloomlore';
+    document.title = 'Plant health check · BloomLore';
     app.innerHTML = `<p><a href="${p ? '#/plant/' + p.id : '#/'}">&larr; Back</a></p>
       <h1>Health check${p ? ': ' + esc(p.common) : ''}</h1>
       <p class="muted">Look at the whole plant, both sides of a few leaves, the stem at the soil, and feel the soil an inch down. Tick everything you see.</p>
@@ -257,7 +257,7 @@
   }
 
   function credits() {
-    document.title = 'Photo credits · Bloomlore';
+    document.title = 'Photo credits · BloomLore';
     app.innerHTML = `<p><a href="#/">&larr; All plants</a></p><h1>Photo credits</h1>
       <p class="muted">Plant photos are free-licensed images from Wikimedia Commons, resized for this guide. Thank you to every photographer.</p>
       <div class="card">${Object.values(CRED).sort((a, b) => a.plant.localeCompare(b.plant)).map(c => `<p><b>${esc(c.plant)}</b><br><a href="${esc(c.url)}" rel="noopener">${esc(c.artist)}</a> · ${esc(c.license)}</p>`).join('')}</div>`;

@@ -1,16 +1,16 @@
 ---
 layout: default
-title: Brunchlore for creators
+title: BrunchLore for creators
 permalink: /license/
-description: "A creator plan for newsletters, trivia nights, classes and shows: reuse fact-checked Brunchlore history cards in your own work, with credit."
+description: "A creator plan for newsletters, trivia nights, classes and shows: reuse fact-checked BrunchLore history cards in your own work, with credit."
 ---
 <section class="page plug" markdown="1">
 
-# Brunchlore for creators
+# BrunchLore for creators
 
-You write a newsletter, host a trivia night, teach a class or run a show. You need good material every week. Brunchlore makes a fact-checked history card every day, with real quotes from the period and the sources listed on each one.
+You write a newsletter, host a trivia night, teach a class or run a show. You need good material every week. BrunchLore makes a fact-checked history card every day, with real quotes from the period and the sources listed on each one.
 
-A creator plan lets you reuse those cards in your own work, with credit to Brunchlore. Think of it like a radio station paying to play a song.
+A creator plan lets you reuse those cards in your own work, with credit to BrunchLore. Think of it like a radio station paying to play a song.
 
 <p class="soon-banner"><b>Opening soon.</b> Plans are not on sale yet. Email <a href="mailto:hello@brunchlore.com?subject=Creator%20plan%20early%20list">hello@brunchlore.com</a> to join the early list, and you will hear first when they open.</p>
 
@@ -23,7 +23,7 @@ A creator plan lets you reuse those cards in your own work, with credit to Brunc
 
 - Reuse up to 8 cards a month in your newsletter, blog or podcast notes
 - Full archive and sources
-- Credit line: "From Brunchlore"
+- Credit line: "From BrunchLore"
 </div>
 <div class="plan" markdown="1">
 ### Trivia night

@@ -1,4 +1,4 @@
-/* Bonelore step-by-step engine. Runs entirely in the browser with math.js; nothing is sent anywhere. */
+/* BoneLore step-by-step engine. Runs entirely in the browser with math.js; nothing is sent anywhere. */
 (function (root) {
   'use strict';
   const M = root.math || (typeof require !== 'undefined' ? require('./lib/math.js') : null);
@@ -525,7 +525,7 @@
       roots.push(-cc[0] / cc[1]);
     } else if (cc.length > 3) {
       const num = realRootsNumeric((x) => polyEval(cc, x));
-      step(r, 'The rational roots are used up: find the rest numerically', num.length ? num.map((x) => `${v} \\approx ${fmtDec(x)}`).join(',\\ ') : '\\text{does not have more real roots}', 'Bonelore looks for sign changes and zooms in with Newton\'s method.');
+      step(r, 'The rational roots are used up: find the rest numerically', num.length ? num.map((x) => `${v} \\approx ${fmtDec(x)}`).join(',\\ ') : '\\text{does not have more real roots}', 'BoneLore looks for sign changes and zooms in with Newton\'s method.');
       roots.push(...num);
     }
     const uniq = roots.filter((x, i) => roots.findIndex((y) => near(x, y)) === i).sort((a, b) => a - b);
@@ -559,13 +559,13 @@
     const r = R('numeric', 'equations-other', input);
     const f = f1(diff, v);
     step(r, 'Start', startTex);
-    step(r, 'Rewrite as one function equal to zero', `f(${v}) = ${tex(diff)} ${OPTEX[eq.op]} 0`, 'This equation isn\'t a polynomial, so Bonelore finds the answer numerically, the same way a graphing calculator\'s "zero" tool does.');
+    step(r, 'Rewrite as one function equal to zero', `f(${v}) = ${tex(diff)} ${OPTEX[eq.op]} 0`, 'This equation isn\'t a polynomial, so BoneLore finds the answer numerically, the same way a graphing calculator\'s "zero" tool does.');
     const trig = /\b(sin|cos|tan|sec|csc|cot)\(/.test(diff.toString());
     const roots = trig ? realRootsNumeric(f, 0, 2 * Math.PI - 1e-9, 2000) : realRootsNumeric(f).slice(0, 10);
     if (trig) step(r, 'Trig functions repeat, so look at one full turn: 0 ≤ ' + v + ' < 2π', `0 \\le ${v} < 2\\pi`, 'Every other answer is one of these plus a multiple of 2π.');
     if (eq.op === '=') {
       step(r, 'Look for where the graph crosses zero, then zoom in', roots.length ? roots.map((x) => `${v} \\approx ${fmtDec(x)}`).join(',\\ ') : '\\text{Does not have real solutions between -100 and 100}', 'Each answer is accurate to about 8 digits. Graph both sides to see the crossing points.');
-      r.answer = roots.length ? roots.map((x) => `${v} \\approx ${fmtDec(x)}`).join(',\\ ') + (trig ? ' \\ (+2\\pi k)' : '') : '\\text{Bonelore did not find a real solution}';
+      r.answer = roots.length ? roots.map((x) => `${v} \\approx ${fmtDec(x)}`).join(',\\ ') + (trig ? ' \\ (+2\\pi k)' : '') : '\\text{BoneLore did not find a real solution}';
       r.answerText = roots.map((x) => `${v} ≈ ${fmtDec(x)}`).join(', ') + (trig ? ' (+ 2πk)' : '');
       r.periodic = trig;
       r.check = { type: 'roots', v, roots };
@@ -676,7 +676,7 @@
       step(r, `Divide both sides by ${tex(pretty(a))}`, `${v} = ${tex(sol)}`);
       r.answer = `${v} = ${tex(sol)}`; r.answerText = `${v} = ${sol.toString()}`;
     } catch (e) {
-      r.note = `Bonelore can rearrange formulas where ${v} appears to the first power. Try a numeric value for the other letters.`;
+      r.note = `BoneLore can rearrange formulas where ${v} appears to the first power. Try a numeric value for the other letters.`;
     }
     return r;
   }
@@ -916,7 +916,7 @@
       const k = c * t.k;
       if (!f) { texParts.push(term(k, v, !texParts.length)); strParts.push(`${ns(k)}*${v}`); step(r, 'Constant rule', `\\int ${nt(k)}\\,d${v} = ${term(k, v, true)}`); continue; }
       const a = antiTerm(f, v);
-      if (!a) { r.note = `Bonelore can't integrate ${f.toString()} step by step yet. Try integration by parts or substitution (see the textbook links below).`; r.topic = 'integration-techniques'; return r; }
+      if (!a) { r.note = `BoneLore can't integrate ${f.toString()} step by step yet. Try integration by parts or substitution (see the textbook links below).`; r.topic = 'integration-techniques'; return r; }
       let one; try { one = pretty(M.simplify(M.parse(`(${ns(k)})*(${a.str})`))); } catch (e) { one = null; }
       step(r, a.rule, `\\int ${near(k, 1) ? '' : near(k, -1) ? '-' : nt(k)}${tex(f)}\\,d${v} = ${one ? tex(one) : a.tex}`);
       texParts.push(`${texParts.length ? (k < 0 ? '-' : '+') : (k < 0 ? '-' : '')}${near(Math.abs(k), 1) ? '' : nt(Math.abs(k))}${a.tex.startsWith('-') && !near(Math.abs(k),1) ? '\\left(' + a.tex + '\\right)' : a.tex}`);
@@ -1020,7 +1020,7 @@
     const parts = s.split(/\s*(?:;|\n|,(?![^(]*\))|\band\b)\s*/).filter(Boolean);
     if (parts.length >= 2 && parts.every((p) => /=/.test(p))) {
       try { const r = system(raw, parts); if (r) return r; } catch (e) { /* fall through */ }
-      throw new Error('Bonelore solves systems of 2 to 4 linear equations with the same number of variables.');
+      throw new Error('BoneLore solves systems of 2 to 4 linear equations with the same number of variables.');
     }
     const eq = splitEq(s);
     if (eq) {
@@ -1108,7 +1108,7 @@
         out.msg = ok ? (/\+\s*C\s*$/i.test(s) ? 'Correct! Its derivative is the original function.' : 'Correct! Don\'t forget + C.') : 'Differentiate your answer: it should give back the original function.';
         return out;
       }
-    } catch (e) { out.msg = 'Bonelore couldn\'t read that. Use * for times, ^ for powers, sqrt() for roots.'; return out; }
+    } catch (e) { out.msg = 'BoneLore couldn\'t read that. Use * for times, ^ for powers, sqrt() for roots.'; return out; }
     out.msg = 'Compare your step with the worked example.';
     return out;
   }

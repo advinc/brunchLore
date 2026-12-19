@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<title>Brunchlore card of the day</title>
-<!-- Free Brunchlore widget. It reads brunchlore.com/feed.json and nothing else. It does not use cookies, trackers or ads. -->
+<title>BrunchLore card of the day</title>
+<!-- Free BrunchLore widget. It reads brunchlore.com/feed.json and nothing else. It does not use cookies, trackers or ads. -->
 <style>
 @font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url("../assets/fonts/inter-latin.woff2") format("woff2"); }
 @font-face { font-family: "Space Grotesk"; font-weight: 700; font-display: swap; src: url("../assets/fonts/space-grotesk-700-latin.woff2") format("woff2"); }
@@ -75,7 +75,7 @@ h1 a { color: inherit; text-decoration: none; }
     var url = it.url + "?ref=widget";
     box.textContent = "";
     var top = el("div", "top");
-    top.appendChild(el("span", "chip", b.lane || "Brunchlore"));
+    top.appendChild(el("span", "chip", b.lane || "BrunchLore"));
     top.appendChild(el("span", "", "Card No. " + b.number));
     box.appendChild(top);
     var h1 = el("h1"); h1.appendChild(link(url, it.title)); box.appendChild(h1);
@@ -87,13 +87,13 @@ h1 a { color: inherit; text-decoration: none; }
     f.appendChild(link(url, "Read the full card →"));
     var r = el("span", "right");
     r.appendChild(link("https://brunchlore.com/widget/?ref=widget", "Add to your site", "add"));
-    r.appendChild(link("https://brunchlore.com/?ref=widget", "Brunchlore", "brand"));
+    r.appendChild(link("https://brunchlore.com/?ref=widget", "BrunchLore", "brand"));
     f.appendChild(r);
     box.appendChild(f);
     tell();
   }).catch(function () {
     box.textContent = "";
-    var p = el("p", "msg"); p.appendChild(link("https://brunchlore.com/?ref=widget", "Today's card is on Brunchlore →")); box.appendChild(p);
+    var p = el("p", "msg"); p.appendChild(link("https://brunchlore.com/?ref=widget", "Today's card is on BrunchLore →")); box.appendChild(p);
     tell();
   });
   window.addEventListener("resize", tell);

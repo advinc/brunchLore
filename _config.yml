@@ -1,7 +1,7 @@
-# Brunchlore site settings
-title: Brunchlore
+# BrunchLore site settings
+title: BrunchLore
 tagline: One small, curious question a day, served with history and a side of wit.
-pen_name: The Brunchlore Desk     # byline shown on posts. Never put a real name here.
+pen_name: The BrunchLore Desk     # byline shown on posts. Never put a real name here.
 description: A daily card of history, science, words and DIY curiosities. Read in two minutes, repeat at dinner.
 url: "https://brunchlore.com"
 baseurl: ""

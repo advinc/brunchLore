@@ -1,4 +1,4 @@
-/* Bonelore app. Everything runs in this page; nothing you type is sent anywhere. */
+/* BoneLore app. Everything runs in this page; nothing you type is sent anywhere. */
 (function () {
   'use strict';
   const E = window.BoneloreEngine, C = window.ML_CONTENT, BOOKS = window.ML_BOOKS, TOPICS = window.ML_TOPICS;
@@ -92,7 +92,7 @@
     ch.forEach((c) => ul.append(h('li', {}, ext(C.YT(C.CHANNELS[c].handle, name), `${C.CHANNELS[c].name}: ${name}`))));
     ul.append(h('li', {}, ext(`https://www.khanacademy.org/search?page_search_query=${encodeURIComponent(name)}`, `Khan Academy lessons: ${name}`)));
     ul.append(h('li', {}, h('a', { href: `#watch=${(C.SUBJECTS.find((s) => s.topics.includes(topicKey)) || C.SUBJECTS[1]).id}` }, 'Keep watching: a feed of lessons on this subject')));
-    return h('div', { class: 'card noprint' }, h('h3', { style: 'margin-top:0' }, 'Watch it explained'), ul, h('p', { class: 'small muted' }, 'These open YouTube or Khan Academy in a new tab. Nothing from those sites loads inside Bonelore.'));
+    return h('div', { class: 'card noprint' }, h('h3', { style: 'margin-top:0' }, 'Watch it explained'), ul, h('p', { class: 'small muted' }, 'These open YouTube or Khan Academy in a new tab. Nothing from those sites loads inside BoneLore.'));
   }
 
   function renderSteps(list, steps, oneByOne) {
@@ -118,12 +118,12 @@
     if (!q) return;
     let r;
     try { r = E.solve(q); } catch (e) {
-      out.append(h('div', { class: 'card' }, h('p', { class: 'err' }, 'Bonelore couldn\'t read that problem.'), h('p', { class: 'muted' }, cleanErr(e.message)), h('p', { class: 'small muted' }, 'Tip: use * for times (2*x or 2x), ^ for powers, and sqrt() for square roots. Check that every ( has a ).')));
+      out.append(h('div', { class: 'card' }, h('p', { class: 'err' }, 'BoneLore couldn\'t read that problem.'), h('p', { class: 'muted' }, cleanErr(e.message)), h('p', { class: 'small muted' }, 'Tip: use * for times (2*x or 2x), ^ for powers, and sqrt() for square roots. Check that every ( has a ).')));
       return;
     }
     saveRecent(q);
     const one = $('#onebyone').checked;
-    out.append(h('div', { class: 'printhead' }, h('div', { class: 'small muted' }, 'Bonelore · brunchlore.com/bonelore'), h('h2', {}, 'Problem'), h('div', { class: 'v' }, h('code', {}, q))));
+    out.append(h('div', { class: 'printhead' }, h('div', { class: 'small muted' }, 'BoneLore · brunchlore.com/bonelore'), h('h2', {}, 'Problem'), h('div', { class: 'v' }, h('code', {}, q))));
     if (r.answer) out.append(h('div', { class: 'card answer' }, h('div', { class: 'k' }, 'Answer'), h('div', { class: 'v' }, math(r.answer, true)),
       h('div', { class: 'row noprint', style: 'margin-top:8px' }, h('button', { class: 'btn sm ghost', onclick: () => printNow('solve') }, '🖨️ Print solution'))));
     if (r.note) out.append(h('div', { class: 'card' }, h('p', { style: 'margin:0' }, r.note)));
@@ -157,9 +157,9 @@
   }
   function reportCard(q, r) {
     const body = `Problem: ${q}\nBonelore's answer: ${r.answerText || r.answer || '(none)'}\n\nWhat looks wrong:\n`;
-    const mail = `mailto:hello@brunchlore.com?subject=${encodeURIComponent('Bonelore mistake report')}&body=${encodeURIComponent(body)}`;
+    const mail = `mailto:hello@brunchlore.com?subject=${encodeURIComponent('BoneLore mistake report')}&body=${encodeURIComponent(body)}`;
     return h('div', { class: 'card noprint' }, h('h3', { style: 'margin-top:0' }, 'Spot a mistake? Tell us'),
-      h('p', { class: 'small' }, 'Bonelore checks its own answers above, but it can still make mistakes. If something looks wrong, let us know and we\'ll fix it.'),
+      h('p', { class: 'small' }, 'BoneLore checks its own answers above, but it can still make mistakes. If something looks wrong, let us know and we\'ll fix it.'),
       h('p', {}, h('a', { class: 'btn sm', href: mail }, '✉️ Report a mistake')),
       h('p', { class: 'small muted' }, 'This opens your own email app with the problem filled in. Nothing is sent unless you send it.'));
   }
@@ -610,7 +610,7 @@
     document.querySelectorAll('#out details:not([open]), #sheet details.keypage:not([open])').forEach((d) => { d.open = true; opened.push(d); });
     const done = () => { document.body.classList.remove('print-' + what); opened.forEach((d) => { d.open = false; }); };
     const bridge = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.bonelore;
-    if (bridge) { window.BonelorePrintDone = done; bridge.postMessage({ action: 'print', title: what === 'sheet' ? ($('#wsTitle').value || 'Worksheet') : 'Bonelore solution' }); return; } // the iPhone app calls BonelorePrintDone when the print sheet closes
+    if (bridge) { window.BonelorePrintDone = done; bridge.postMessage({ action: 'print', title: what === 'sheet' ? ($('#wsTitle').value || 'Worksheet') : 'BoneLore solution' }); return; } // the iPhone app calls BonelorePrintDone when the print sheet closes
     window.addEventListener('afterprint', done, { once: true });
     window.print();
   }
@@ -628,8 +628,8 @@
   }
   function showPhotoText(lines, how) {
     const box = $('#photoOut'); box.innerHTML = '';
-    if (!lines.length) { box.append(h('p', { class: 'small no' }, 'Bonelore couldn\'t find any math in that photo. Try a closer, well-lit photo of one problem, or type it in.')); return; }
-    const card = h('div', { class: 'photo' }, h('p', { class: 'small' }, h('b', {}, `Bonelore read ${lines.length} line${lines.length > 1 ? 's' : ''} ${how}. `), 'Check each one, fix anything it misread (photos of powers and fractions are tricky), then tap Solve.'));
+    if (!lines.length) { box.append(h('p', { class: 'small no' }, 'BoneLore couldn\'t find any math in that photo. Try a closer, well-lit photo of one problem, or type it in.')); return; }
+    const card = h('div', { class: 'photo' }, h('p', { class: 'small' }, h('b', {}, `BoneLore read ${lines.length} line${lines.length > 1 ? 's' : ''} ${how}. `), 'Check each one, fix anything it misread (photos of powers and fractions are tricky), then tap Solve.'));
     lines.slice(0, 20).forEach((l) => {
       const inp = h('input', { class: 'f', value: l, autocapitalize: 'off', spellcheck: 'false' });
       card.append(h('div', { class: 'line' }, inp, h('button', { class: 'btn sm', type: 'button', onclick: () => { $('#q').value = inp.value; solve(); $('#out').scrollIntoView({ behavior: 'smooth' }); } }, 'Solve')));
@@ -686,9 +686,9 @@
     const own = $('#watchOwn'); own.innerHTML = '';
     const names = C.SUBJECTS.filter((s) => watchPicked.has(s.id)).map((s) => s.name).join(', ');
     $('#watchPicked').textContent = names ? `(${names})` : '';
-    // Bonelore's own videos appear only once the channel is live (set C.BONELORE_CHANNEL).
-    if (C.BONELORE_CHANNEL) own.append(h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, '🦴 Bonelore\'s own solved-and-checked videos'),
-      h('p', {}, ext(C.YTS(`@${C.BONELORE_CHANNEL} ${names}`), `Watch Bonelore videos on ${names || 'every subject'}`), h('span', { class: 'small muted' }, ' · every answer checked against a free answer key and a calculator'))));
+    // BoneLore's own videos appear only once the channel is live (set C.BONELORE_CHANNEL).
+    if (C.BONELORE_CHANNEL) own.append(h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, '🦴 BoneLore\'s own solved-and-checked videos'),
+      h('p', {}, ext(C.YTS(`@${C.BONELORE_CHANNEL} ${names}`), `Watch BoneLore videos on ${names || 'every subject'}`), h('span', { class: 'small muted' }, ' · every answer checked against a free answer key and a calculator'))));
     $('#watchFeed').innerHTML = ''; buildQueue(); moreWatch(12);
   }
   C.SUBJECTS.forEach((s) => $('#watchChips').append(h('button', { class: 'chip', type: 'button', 'data-id': s.id, onclick: () => { watchPicked.has(s.id) ? watchPicked.delete(s.id) : watchPicked.add(s.id); renderWatch(); } }, `${s.emoji} ${s.name}`)));
@@ -720,7 +720,7 @@
       $('#wsName').checked ? h('div', { class: 'namelines' }, h('span', {}, 'Name ____________________'), h('span', {}, 'Date __________')) : null);
     const ol = h('ol', { class: 'sheetlist' + ($('#wsCols').value === '2' ? ' two' : '') + ($('#wsSpace').checked ? ' space' : '') });
     probs.forEach((x) => ol.append(h('li', {}, math(x.r.steps[0].tex))));
-    page.append(ol, h('p', { class: 'small muted' }, 'Made with Bonelore · brunchlore.com/bonelore'));
+    page.append(ol, h('p', { class: 'small muted' }, 'Made with BoneLore · brunchlore.com/bonelore'));
     sheet.append(page);
     if (key !== 'none') {
       const kp = h('div', { class: 'card sheetpage keypage' }, h('h2', { style: 'margin-top:0' }, `Answer key: ${$('#wsTitle').value || 'Practice worksheet'}`));

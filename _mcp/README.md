@@ -1,4 +1,4 @@
-# Brunchlore app for Claude and ChatGPT (MCP server)
+# BrunchLore app for Claude and ChatGPT (MCP server)
 
 This folder starts with an underscore, so the website never publishes it.
 

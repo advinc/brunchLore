@@ -1,5 +1,5 @@
-/* Bonelore content: subjects, videos, open books, research sites, calculator guides, science tools.
-   Every link is a plain link. Nothing from these sites loads inside Bonelore. */
+/* BoneLore content: subjects, videos, open books, research sites, calculator guides, science tools.
+   Every link is a plain link. Nothing from these sites loads inside BoneLore. */
 (function () {
   const KA = (p) => `https://www.khanacademy.org/${p}`;
   const YT = (handle, q) => `https://www.youtube.com/@${handle}/search?query=${encodeURIComponent(q)}`;
@@ -138,7 +138,7 @@
       ['Library of Congress', 'https://www.loc.gov/', 'Free primary sources, books, maps and research guides.'],
     ] },
     { group: 'Math', items: [
-      ['OpenStax', 'https://openstax.org/subjects/math', 'Free, peer-reviewed textbooks from Rice University. Bonelore links to these.'],
+      ['OpenStax', 'https://openstax.org/subjects/math', 'Free, peer-reviewed textbooks from Rice University. BoneLore links to these.'],
       ['LibreTexts Math', 'https://math.libretexts.org/', 'Open textbooks for every course.'],
       ['MIT OpenCourseWare', 'https://ocw.mit.edu/', 'Free MIT course materials, lecture videos, problem sets and exams with solutions.'],
       ['Khan Academy', 'https://www.khanacademy.org/math', 'Free lessons and practice from arithmetic to calculus.'],
@@ -192,7 +192,7 @@
         'Zero (x-intercept): choose 2:zero. Move the cursor left of the crossing and press [ENTER] (Left Bound), then right of it and [ENTER] (Right Bound), then [ENTER] again (Guess).',
         'Minimum or maximum: choose 3:minimum or 4:maximum and set the bounds the same way.',
         'Intersection of two graphs: put them in Y1 and Y2, choose 5:intersect, press [ENTER] for the first curve, [ENTER] for the second, then move near the crossing and press [ENTER].',
-        'This is how you check any equation from Bonelore: put the left side in Y1, the right side in Y2, and find where they intersect.',
+        'This is how you check any equation from BoneLore: put the left side in Y1, the right side in Y2, and find where they intersect.',
       ]],
       ['Tables', [
         'Press [2nd] [WINDOW] (TBLSET) to choose the starting x value and step size.',
@@ -319,7 +319,7 @@
 
   /* Watch feed: channels that teachers, education departments and math societies have recognised.
      Each entry says why it is on the list and links to the source. Videos open on YouTube; nothing is embedded. */
-  const BONELORE_CHANNEL = ''; // set to the YouTube handle (without @) once Bonelore's channel is live
+  const BONELORE_CHANNEL = ''; // set to the YouTube handle (without @) once BoneLore's channel is live
   const WATCH = [
     { id: 'khan', name: 'Khan Academy', groups: ['math', 'science'],
       why: 'Free lessons on every school math and science subject. Founder Sal Khan was named to the TIME 100 in 2012.',

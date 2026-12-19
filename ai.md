@@ -1,22 +1,22 @@
 ---
 layout: default
-title: Brunchlore in Claude and ChatGPT
+title: BrunchLore in Claude and ChatGPT
 permalink: /ai/
-description: "Brunchlore in Claude and ChatGPT, coming soon: ask your AI assistant for a fun fact and get a real, fact-checked Brunchlore card right in the chat."
+description: "BrunchLore in Claude and ChatGPT, coming soon: ask your AI assistant for a fun fact and get a real, fact-checked BrunchLore card right in the chat."
 ---
 <section class="page plug" markdown="1">
 
-# Brunchlore in Claude and ChatGPT
+# BrunchLore in Claude and ChatGPT
 
-Ask your AI assistant for a fun fact, and Brunchlore can answer with a real, fact-checked card, right inside the chat.
+Ask your AI assistant for a fun fact, and BrunchLore can answer with a real, fact-checked card, right inside the chat.
 
-<p class="soon-banner"><b>Coming soon.</b> The Brunchlore app is built and waiting for its listing in the Claude and ChatGPT app directories.</p>
+<p class="soon-banner"><b>Coming soon.</b> The BrunchLore app is built and waiting for its listing in the Claude and ChatGPT app directories.</p>
 
 ## What it does
 
-- **"What's today's Brunchlore?"** shows today's card, with its conversation starter.
+- **"What's today's BrunchLore?"** shows today's card, with its conversation starter.
 - **"Give me a random history card"** pulls one from the archive, or from one lane like Words or Food.
-- **"Does Brunchlore have anything on ketchup?"** searches every card and shows the best match.
+- **"Does BrunchLore have anything on ketchup?"** searches every card and shows the best match.
 
 Each card opens inside the chat, and one tap takes you to the full card with every source.
 

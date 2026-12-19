@@ -1,8 +1,8 @@
-# Brunchlore
+# BrunchLore
 
 One small, curious question a day, served with history and a side of wit.
 
-This is the source for the Brunchlore blog, a static site built by GitHub Pages with Jekyll. It does not use analytics or cookies, and the fonts are hosted locally.
+This is the source for the BrunchLore blog, a static site built by GitHub Pages with Jekyll. It does not use analytics or cookies, and the fonts are hosted locally.
 
 - New card: add a Markdown file to `_posts/` named `YYYY-MM-DD-short-title.md` with `title`, `number`, `lane`, `dek`, `starter` and `sources` in the front matter.
 - Optional front matter: `topic` (History, Food, DIY, Science, Words, Parents' Corner or After Hours; defaults to `lane`) and `after_hours: true` for cheeky cards.

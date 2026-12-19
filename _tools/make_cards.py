@@ -49,7 +49,7 @@ def card(meta, dest):
     d.text((110, y), "CONVERSATION STARTER", font=small, fill=NAVY); y += 40
     for line in wrap(d, meta.get("starter", ""), body, 960)[:4]:
         d.text((110, y), line, font=body, fill=NAVY); y += 46
-    d.text((110, 592), "Brunchlore", font=font("space-grotesk-700-latin.woff2", 30), fill=WHITE)
+    d.text((110, 592), "BrunchLore", font=font("space-grotesk-700-latin.woff2", 30), fill=WHITE)
     d.text((300, 598), "one small, curious question a day", font=font("inter-latin.woff2", 22, 400), fill=MUTED)
     img.save(dest)
 

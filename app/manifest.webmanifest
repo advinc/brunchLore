@@ -1,6 +1,6 @@
 {
-  "name": "Brunchlore",
-  "short_name": "Brunchlore",
+  "name": "BrunchLore",
+  "short_name": "BrunchLore",
   "description": "A card a day of history, food, words and clever fixes.",
   "id": "/app/",
   "start_url": "/app/",

@@ -2,7 +2,7 @@
 # weight = how often it shows compared with the others. Only list things that are live.
 - id: widget
   weight: 3
-  title: Put Brunchlore on your site
+  title: Put BrunchLore on your site
   text: Have a blog, newsletter or class page? Add today's card for free with two lines of code.
   button: Get the free widget
   url: /widget/
@@ -15,24 +15,24 @@
 - id: iphone
   weight: 2
   title: A card a day on your iPhone
-  text: Brunchlore is free on the App Store, with a Home Screen widget.
+  text: BrunchLore is free on the App Store, with a Home Screen widget.
   button: Get the app
   url: https://apps.apple.com/us/app/brunchlore/id6847823691
 - id: bloomlore
   weight: 1
-  title: Bloomlore, the plant guide
+  title: BloomLore, the plant guide
   text: Grow it, harvest it, even sell it. Our sister site for plant people.
-  button: Visit Bloomlore
+  button: Visit BloomLore
   url: /bloomlore/
 - id: bonelore
   weight: 1
-  title: Bonelore, the math helper
+  title: BoneLore, the math helper
   text: Step-by-step help for the math homework at your kitchen table.
-  button: Visit Bonelore
+  button: Visit BoneLore
   url: /bonelore/
 - id: bowerlore
   weight: 1
-  title: Bowerlore, the family learning passport
+  title: BowerLore, the family learning passport
   text: A family learning passport. Learn something new together.
-  button: Visit Bowerlore
+  button: Visit BowerLore
   url: /bowerlore/

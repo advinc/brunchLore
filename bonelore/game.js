@@ -1,4 +1,4 @@
-/* Bonelore Game: game night trivia for 1 to 99 players, plus solo games that grow with a child.
+/* BoneLore Game: game night trivia for 1 to 99 players, plus solo games that grow with a child.
    Scores and progress stay in this browser or on this iPhone. Nothing is sent anywhere. */
 (function () {
   'use strict';
@@ -39,11 +39,11 @@
   function passCard() {
     const ios = !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.bonelore);
     return h('div', { class: 'card gpass' }, h('h2', { style: 'margin-top:0' }, '🎟️ Game Night Pass'),
-      h('p', {}, `You've played your ${PASS.freePerDay} free games today. The Daily challenge is always free, and so is everything else in Bonelore: solving, practice, worksheets, videos and Wonders.`),
+      h('p', {}, `You've played your ${PASS.freePerDay} free games today. The Daily challenge is always free, and so is everything else in BoneLore: solving, practice, worksheets, videos and Wonders.`),
       h('p', {}, 'The pass unlocks unlimited game nights, Climb, Sprint and Target games for your whole family.'),
       h('p', {}, 'Share it with your family through Apple Family Sharing. Cancel any time in Settings.'),
       ios ? h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: () => window.webkit.messageHandlers.bonelore.postMessage({ action: 'pass' }) }, 'See the pass'), h('button', { class: 'btn ghost', type: 'button', onclick: () => window.webkit.messageHandlers.bonelore.postMessage({ action: 'restore' }) }, 'Restore'))
-        : h('p', { class: 'small muted' }, 'The pass comes with the Bonelore iPhone app, which is in publishing now and coming soon to the App Store.'),
+        : h('p', { class: 'small muted' }, 'The pass comes with the BoneLore iPhone app, which is in publishing now and coming soon to the App Store.'),
       h('button', { class: 'btn sm ghost', type: 'button', onclick: home }, '← Back'));
   }
 
@@ -287,11 +287,11 @@
       save(); result(res);
     }
     function result(res) {
-      b.innerHTML = ''; const text = `Bonelore daily ${d} · ${L[lv].name}\n${res.marks} ${res.right}/5`;
+      b.innerHTML = ''; const text = `BoneLore daily ${d} · ${L[lv].name}\n${res.marks} ${res.right}/5`;
       b.append(h('div', { class: 'card ghand' }, h('h2', {}, `${res.right} of 5`), h('div', { class: 'gbig' }, res.marks), h('p', {}, `🔥 Streak: ${S.daily.streak || 1} day${(S.daily.streak || 1) > 1 ? 's' : ''}. Come back tomorrow for five new questions.`),
         h('div', { class: 'row', style: 'justify-content:center' }, h('button', { class: 'btn sm', type: 'button', onclick: (e) => { const btn = e.currentTarget; (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => { btn.textContent = 'Copied ✓'; }, () => { btn.textContent = 'Copy failed'; }); } }, 'Copy my result'),
           h('button', { class: 'btn sm ghost', type: 'button', onclick: home }, 'Games')),
-        h('p', { class: 'small muted' }, 'Copying puts the squares on your clipboard so you can paste them to family or friends. Bonelore does not send them anywhere.')));
+        h('p', { class: 'small muted' }, 'Copying puts the squares on your clipboard so you can paste them to family or friends. BoneLore does not send them anywhere.')));
     }
     one();
   }

@@ -1,5 +1,5 @@
-/* Bonelore Wonders: famous patterns, beautiful equations, mathematicians and the history of math.
-   Free for everyone. Every picture here is drawn on your device; portraits are files that ship with Bonelore. */
+/* BoneLore Wonders: famous patterns, beautiful equations, mathematicians and the history of math.
+   Free for everyone. Every picture here is drawn on your device; portraits are files that ship with BoneLore. */
 (function () {
   'use strict';
   const wp = (t) => 'https://en.wikipedia.org/wiki/' + t;
@@ -88,9 +88,9 @@
     { name: 'The wave equation', tex: '\\frac{\\partial^2 u}{\\partial t^2} = c^2\\,\\frac{\\partial^2 u}{\\partial x^2}', who: 'Jean le Rond d\'Alembert, 1747', why: 'One equation describes a guitar string, ocean waves, sound and light.' },
   ];
 
-  // Mathematicians. `photo` is a file in img/people/ when Bonelore ships one; otherwise the card shows initials.
+  // Mathematicians. `photo` is a file in img/people/ when BoneLore ships one; otherwise the card shows initials.
   const PEOPLE = [
-    { id: 'ishango', name: 'The Ishango bone', years: 'about 20,000 years ago', place: 'Congo (Central Africa)', era: 'Ancient', did: 'A baboon bone with notches cut in groups. It may be the oldest known record of counting, and Bonelore is named after it.', eq: '11,\\ 13,\\ 17,\\ 19', links: [['Ishango bone', wp('Ishango_bone')], ['Royal Belgian Institute of Natural Sciences (keeps the bone)', 'https://www.naturalsciences.be/']] },
+    { id: 'ishango', name: 'The Ishango bone', years: 'about 20,000 years ago', place: 'Congo (Central Africa)', era: 'Ancient', did: 'A baboon bone with notches cut in groups. It may be the oldest known record of counting, and BoneLore is named after it.', eq: '11,\\ 13,\\ 17,\\ 19', links: [['Ishango bone', wp('Ishango_bone')], ['Royal Belgian Institute of Natural Sciences (keeps the bone)', 'https://www.naturalsciences.be/']] },
     { id: 'euclid', name: 'Euclid', years: 'about 300 BCE', place: 'Alexandria, Egypt', era: 'Ancient', did: 'Wrote the Elements, the most used math book in history. He proved there are infinitely many primes.', eq: 'p_1 p_2 \\cdots p_n + 1', links: [['Wikipedia', wp('Euclid')], ['MacTutor', mt('Euclid')]] },
     { id: 'archimedes', name: 'Archimedes', years: 'about 287 to 212 BCE', place: 'Syracuse, Sicily', era: 'Ancient', did: 'Trapped π between 3 10⁄71 and 3 1⁄7, found the volume of a sphere, and explained levers and floating.', eq: 'V = \\tfrac{4}{3}\\pi r^3', links: [['Wikipedia', wp('Archimedes')], ['MacTutor', mt('Archimedes')]] },
     { id: 'hypatia', name: 'Hypatia', years: 'about 355 to 415', place: 'Alexandria, Egypt', era: 'Ancient', did: 'Taught math, astronomy and philosophy, and wrote commentaries on Diophantus and Apollonius. The first woman mathematician whose life is well recorded.', eq: '\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1', links: [['Wikipedia', wp('Hypatia')], ['MacTutor', mt('Hypatia')]] },

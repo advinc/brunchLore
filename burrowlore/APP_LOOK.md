@@ -1,4 +1,4 @@
-# Burrowlore app look
+# BurrowLore app look
 
 Taken from the app's code (version 1.0, build 2), for matching the website to the app.
 

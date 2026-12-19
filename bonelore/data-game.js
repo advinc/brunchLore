@@ -1,4 +1,4 @@
-/* Bonelore Game: question makers from kindergarten to calculus, plus math trivia.
+/* BoneLore Game: question makers from kindergarten to calculus, plus math trivia.
    Every question is made on your device. Nothing is sent anywhere. */
 (function () {
   'use strict';
@@ -112,7 +112,7 @@
     { lv: 1, q: 'A stop sign has how many sides?', a: '8', w: ['6', '5', '10'] },
     { lv: 2, q: 'Honeybees build their honeycomb out of which shape?', a: 'Hexagons', w: ['Squares', 'Triangles', 'Circles'], why: 'Hexagons fit together without gaps and use the least wax for the space they hold.' },
     { lv: 2, q: 'What is the only even prime number?', a: '2', w: ['4', '0', '8'] },
-    { lv: 2, q: 'Bonelore is named after the Ishango bone. What might its notches be?', a: 'One of the oldest records of counting', w: ['A map of a river', 'A music score', 'A calendar of birthdays'], why: 'The bone is about 20,000 years old and is kept in Brussels.' },
+    { lv: 2, q: 'BoneLore is named after the Ishango bone. What might its notches be?', a: 'One of the oldest records of counting', w: ['A map of a river', 'A music score', 'A calendar of birthdays'], why: 'The bone is about 20,000 years old and is kept in Brussels.' },
     { lv: 2, q: 'The Roman numeral X stands for what number?', a: '10', w: ['5', '50', '100'] },
     { lv: 2, q: 'What number did ancient Babylonians count in groups of, giving us 60 minutes in an hour?', a: '60', w: ['10', '12', '100'] },
     { lv: 3, q: 'Who wrote the first rules for computing with zero?', a: 'Brahmagupta', w: ['Isaac Newton', 'Euclid', 'Archimedes'], why: 'In India, in the year 628.' },

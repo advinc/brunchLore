@@ -1,4 +1,4 @@
-/* Bonelore — shared by the app, privacy and support pages. System fonts only; nothing loads from other sites. */
+/* BoneLore — shared by the app, privacy and support pages. System fonts only; nothing loads from other sites. */
 :root{--bg:#F4F1EA;--card:#FFFDF8;--ink:#1B2333;--muted:#5D6577;--accent:#2E4FA3;--accent-ink:#fff;--warm:#E39B2D;--good:#1F7A4D;--bad:#B23A3A;--line:#DED8CB;--chip:#ECE6D8;--code:#F1ECE1;--shadow:0 1px 2px rgba(27,35,51,.06),0 6px 20px rgba(27,35,51,.06)}
 @media (prefers-color-scheme:dark){:root{--bg:#10151F;--card:#171E2B;--ink:#E8ECF3;--muted:#9AA4B6;--accent:#8EA8F0;--accent-ink:#10151F;--warm:#F2B457;--good:#5CC98E;--bad:#F07C7C;--line:#283247;--chip:#202A3B;--code:#1D2535;--shadow:none}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}

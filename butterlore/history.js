@@ -1,4 +1,4 @@
-// Butterlore food history: one new moment unlocks each day (reader's local date). Old ones stay.
+// ButterLore food history: one new moment unlocks each day (reader's local date). Old ones stay.
 (function () {
   var NEW_DAYS = 3;
   function key(d) {

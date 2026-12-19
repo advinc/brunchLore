@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Download public-domain portraits for the Bonelore Mathematicians page and store them in bonelore/img/people/.
+"""Download public-domain portraits for the BoneLore Mathematicians page and store them in bonelore/img/people/.
 
-Bonelore loads nothing from other sites, so the portraits ship with the app. For each person this asks Wikipedia
+BoneLore loads nothing from other sites, so the portraits ship with the app. For each person this asks Wikipedia
 for the page's lead image, asks Wikimedia Commons for that file's license, and keeps it when Commons marks it
 public domain, CC0, CC BY or CC BY-SA. The page shows each portrait's credit and license. It writes a small JPEG (240 px wide) and records the credit in bonelore/img/people/list.js.
 
@@ -85,7 +85,7 @@ def main():
         except Exception as e:  # keep going; a missing portrait just shows initials
             print(f'! {name}: {e}', file=sys.stderr)
         time.sleep(1.5)
-    (OUT / 'list.js').write_text('/* Portraits that ship with Bonelore, with their credits. Made by _tools/bonelore_portraits.py. */\nwindow.BL_PORTRAITS = ' + json.dumps(credits, ensure_ascii=False, indent=1) + ';\n')
+    (OUT / 'list.js').write_text('/* Portraits that ship with BoneLore, with their credits. Made by _tools/bonelore_portraits.py. */\nwindow.BL_PORTRAITS = ' + json.dumps(credits, ensure_ascii=False, indent=1) + ';\n')
     print(f'{len(credits)} portraits saved in {OUT}')
 
 if __name__ == '__main__':

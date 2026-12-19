@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bonelore: step-by-step math, free and private</title>
+<title>BoneLore: step-by-step math, free and private</title>
 <meta name="description" content="Type any math problem and see it solved step by step, with links to matching problems in free OpenStax textbooks. Practice side by side, watch free videos, and learn your graphing calculator.">
 <link rel="canonical" href="https://brunchlore.com/bonelore/">
 <meta name="theme-color" content="#1B2333">
-<meta property="og:title" content="Bonelore: step-by-step math">
-<meta property="og:description" content="Type a problem, see every step, practice side by side. Free textbooks, videos and graphing calculator guides. Bonelore does not need an account or track you.">
+<meta property="og:title" content="BoneLore: step-by-step math">
+<meta property="og:description" content="Type a problem, see every step, practice side by side. Free textbooks, videos and graphing calculator guides. BoneLore does not need an account or track you.">
 <meta property="og:image" content="https://brunchlore.com/bonelore/icon-512.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Bonelore">
+<meta name="apple-mobile-web-app-title" content="BoneLore">
 <link rel="stylesheet" href="lib/katex.min.css">
 <link rel="stylesheet" href="style.css?v=14">
 <meta property="og:url" content="https://brunchlore.com/bonelore/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Brunchlore">
+<meta property="og:site_name" content="BrunchLore">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -28,7 +28,7 @@
 <header class="top"><div class="in">
   <a class="logo" href="#solve">Bone<b>lore</b></a>
   <span class="tag">Math, one step at a time.</span>
-  <button class="helpbtn" id="helpBtn" type="button" aria-label="How to use Bonelore">?</button>
+  <button class="helpbtn" id="helpBtn" type="button" aria-label="How to use BoneLore">?</button>
 </div></header>
 <nav class="tabs" id="tabs">
   <a href="#solve" data-v="solve"><span>✏️</span>Solve</a>
@@ -43,7 +43,7 @@
 <main>
   <section class="view" id="v-solve">
     <div class="hero"><h1>Solve it step by step</h1></div>
-    <p class="muted">Type a problem. Bonelore shows every step, links you to matching problems in free textbooks, and lets you practice one like it.</p>
+    <p class="muted">Type a problem. BoneLore shows every step, links you to matching problems in free textbooks, and lets you practice one like it.</p>
     <div class="ask card">
       <label for="q" class="small muted">Your problem</label>
       <textarea id="q" rows="2" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="2(x - 3) = 4x + 10"></textarea>
@@ -76,7 +76,7 @@
     <p class="muted">Work a problem side by side with an example, or make a printable worksheet.</p>
     <div class="seg" role="tablist" data-group="practice"><button type="button" role="tab" data-t="pt-side" class="on">🧩 Side by side</button><button type="button" role="tab" data-t="pt-sheet">🖨️ Worksheets</button></div>
     <div class="segpane on" id="pt-side">
-    <p class="small muted">On the left, a worked example you reveal one step at a time. On the right, a problem just like it for you. Type each step and Bonelore checks it.</p>
+    <p class="small muted">On the left, a worked example you reveal one step at a time. On the right, a problem just like it for you. Type each step and BoneLore checks it.</p>
     <div class="card"><label class="small muted" for="ptopic">Topic</label><select id="ptopic"></select>
       <div class="row" style="margin-top:10px"><button class="btn sm" id="pnew">New problems</button></div></div>
     <div class="split" id="practiceSplit">
@@ -92,7 +92,7 @@
     <div class="segpane" id="pt-sheet">
     <h2 id="worksheet">Printable worksheet maker</h2>
     <div class="card" id="wsForm">
-      <p class="small muted" style="margin-top:0">Pick topics and how many problems. Bonelore makes new random problems each time and solves every one, so the answer key is ready to print too.</p>
+      <p class="small muted" style="margin-top:0">Pick topics and how many problems. BoneLore makes new random problems each time and solves every one, so the answer key is ready to print too.</p>
       <label class="small muted" for="wsTitle">Title</label><input class="f" id="wsTitle" value="Practice worksheet">
       <details class="sub" style="margin-top:12px" open><summary>Topics</summary><div class="chips" id="wsTopics"></div></details>
       <details class="sub"><summary>Length, answer key and layout</summary>
@@ -128,7 +128,7 @@
     <details class="card fold" id="subjPick" open><summary>Subjects <span class="small muted" id="subjPicked"></span></summary><div class="grid" id="subjGrid"></div></details>
     <div class="row foldall"><button class="btn sm ghost" type="button" data-fold="#subjOut" data-open="1">Open all</button><button class="btn sm ghost" type="button" data-fold="#subjOut" data-open="0">Close all</button></div>
     <div id="subjOut"></div>
-    <details class="card fold"><summary>Every free textbook in Bonelore</summary><div id="library"></div></details>
+    <details class="card fold"><summary>Every free textbook in BoneLore</summary><div id="library"></div></details>
   </section>
 
   <section class="view" id="v-calculators">
@@ -168,32 +168,32 @@
 
   <section class="view" id="v-research">
     <h1>Free research library</h1>
-    <p class="muted">Tutors and homework help, plus free, trusted sites for writing, citing, finding papers, and math, physics, chemistry and biology. Links open the site itself; Bonelore doesn't track what you click.</p>
+    <p class="muted">Tutors and homework help, plus free, trusted sites for writing, citing, finding papers, and math, physics, chemistry and biology. Links open the site itself; BoneLore doesn't track what you click.</p>
     <div class="row foldall"><button class="btn sm ghost" type="button" data-fold="#researchOut" data-open="1">Open all</button><button class="btn sm ghost" type="button" data-fold="#researchOut" data-open="0">Close all</button></div>
     <div id="researchOut"></div>
   </section>
 
-  <p class="foot">Bonelore is part of <a href="https://brunchlore.com/">Brunchlore</a>. <a href="privacy/">Privacy</a> · <a href="support/">Help</a> · <a href="#welcome">How to use</a> · Textbook links go to <a href="https://openstax.org/" rel="noreferrer">OpenStax</a>, free books from Rice University.</p>
+  <p class="foot">BoneLore is part of <a href="https://brunchlore.com/">BrunchLore</a>. <a href="privacy/">Privacy</a> · <a href="support/">Help</a> · <a href="#welcome">How to use</a> · Textbook links go to <a href="https://openstax.org/" rel="noreferrer">OpenStax</a>, free books from Rice University.</p>
 </main>
 <button class="totop" id="toTop" type="button" aria-label="Back to top" hidden>↑</button>
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden>
   <div class="wbox">
     <div class="wpage on">
       <div class="wemoji">✏️</div><h2 id="wTitle">Solve any problem</h2>
-      <p>Type a problem, or tap <b>📷 Photo of homework</b> and Bonelore reads it on your device.</p>
+      <p>Type a problem, or tap <b>📷 Photo of homework</b> and BoneLore reads it on your device.</p>
       <p>Each step hides behind a <b>Show step</b> link, so you can try the next move first. The <b>Proof</b> puts the answer back into the problem to show it's right.</p>
       <p>Print any solution, or tap <b>Report a mistake</b> if something looks wrong.</p>
     </div>
     <div class="wpage">
       <div class="wemoji">🧩</div><h2>Practice until it clicks</h2>
-      <p><b>Side by side</b>: a worked example on one side, your own problem on the other. Bonelore checks each line you type. Stuck? Use <b>Hint</b>, <b>Show answer</b> or <b>Show solution</b>.</p>
+      <p><b>Side by side</b>: a worked example on one side, your own problem on the other. BoneLore checks each line you type. Stuck? Use <b>Hint</b>, <b>Show answer</b> or <b>Show solution</b>.</p>
       <p><b>Worksheets</b>: pick topics and get a fresh printable worksheet with an answer key, worked out step by step.</p>
     </div>
     <div class="wpage">
       <div class="wemoji">📺</div><h2>Learn more, your way</h2>
       <p><b>Watch</b> lessons from channels teachers trust. <b>Subjects</b> has free textbooks and formula tools. <b>Calculator</b> shows your graphing calculator key by key. <b>Wonders</b> has famous patterns, beautiful equations and the mathematicians behind them. <b>Games</b> has family game night trivia and quick solo games. <b>Research</b> lists free academic sites.</p>
       <p>Tap any heading with a ▸ to open or close it, and tap <b>↑</b> to jump back to the top.</p>
-      <p class="small muted">Everything you type stays on your device. Bonelore does not need an account and does not track you.</p>
+      <p class="small muted">Everything you type stays on your device. BoneLore does not need an account and does not track you.</p>
     </div>
     <div class="wdots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
     <div class="row wbtns"><button class="btn sm ghost" type="button" id="wSkip">Skip</button><span style="flex:1"></span><button class="btn sm ghost" type="button" id="wBack" hidden>Back</button><button class="btn sm" type="button" id="wNext">Next</button></div>

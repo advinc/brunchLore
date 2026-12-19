@@ -1,4 +1,4 @@
-/* Bonelore Wonders page: patterns you can play with, beautiful equations, mathematicians and history.
+/* BoneLore Wonders page: patterns you can play with, beautiful equations, mathematicians and history.
    Every picture is drawn here on your device. Free for everyone. */
 (function () {
   'use strict';

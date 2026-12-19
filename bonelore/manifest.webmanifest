@@ -1,6 +1,6 @@
 {
-  "name": "Bonelore",
-  "short_name": "Bonelore",
+  "name": "BoneLore",
+  "short_name": "BoneLore",
   "description": "Step-by-step math with free textbooks, videos and graphing calculator guides.",
   "start_url": "/bonelore/",
   "scope": "/bonelore/",

@@ -1,4 +1,4 @@
-// Brunchlore app for Claude, ChatGPT and other MCP hosts.
+// BrunchLore app for Claude, ChatGPT and other MCP hosts.
 // A small, stateless MCP server (Streamable HTTP, JSON responses) that runs on Cloudflare Workers.
 // It reads the public brunchlore.com/feed.json and shows each card in an MCP Apps card view.
 // It keeps nothing: there is not any database, any login or any log of what people ask.
@@ -6,7 +6,7 @@
 const FEED = "https://brunchlore.com/feed.json";
 const UI_URI = "ui://brunchlore/card.html";
 const UI_MIME = "text/html;profile=mcp-app";
-const SERVER = { name: "brunchlore", title: "Brunchlore", version: "1.0.0" };
+const SERVER = { name: "brunchlore", title: "BrunchLore", version: "1.0.0" };
 const PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 
 const CARD_UI = `<!doctype html>
@@ -40,12 +40,12 @@ button{font-family:inherit;font-weight:700;font-size:13px;color:#FFC300;backgrou
   function show(c){
     if(!c||!c.title){return;}
     cardUrl=c.url||cardUrl;box.textContent="";
-    var top=el("div","top");top.appendChild(el("span","chip",c.lane||"Brunchlore"));if(c.number)top.appendChild(el("span","","Card No. "+c.number));box.appendChild(top);
+    var top=el("div","top");top.appendChild(el("span","chip",c.lane||"BrunchLore"));if(c.number)top.appendChild(el("span","","Card No. "+c.number));box.appendChild(top);
     box.appendChild(el("h1","",c.title));box.appendChild(el("p","dek",c.summary||""));
     if(c.starter){var s=el("div","starter");s.appendChild(el("b","","Conversation starter"));s.appendChild(el("p","",c.starter));box.appendChild(s);}
     if(c.sources&&c.sources.length)box.appendChild(el("p","src","Fact-checked against "+c.sources.length+" source"+(c.sources.length>1?"s":"")+", listed on the full card."));
     var f=el("div","foot"),b=el("button","","Read the full card");b.addEventListener("click",function(){request("ui/open-link",{url:cardUrl}).catch(function(){});});
-    f.appendChild(b);f.appendChild(el("span","brand","Brunchlore"));box.appendChild(f);size();
+    f.appendChild(b);f.appendChild(el("span","brand","BrunchLore"));box.appendChild(f);size();
   }
   window.addEventListener("message",function(e){
     if(e.source!==window.parent)return;var m=e.data;if(!m||m.jsonrpc!=="2.0")return;
@@ -56,7 +56,7 @@ button{font-family:inherit;font-weight:700;font-size:13px;color:#FFC300;backgrou
     else if(m.method==="ping"&&m.id!=null){send({jsonrpc:"2.0",id:m.id,result:{}});}
   });
   function theme(t){if(t)document.body.classList.toggle("dark",t==="dark");}
-  request("ui/initialize",{appInfo:{name:"Brunchlore card",version:"1.0.0"},appCapabilities:{},protocolVersion:"2026-01-26"})
+  request("ui/initialize",{appInfo:{name:"BrunchLore card",version:"1.0.0"},appCapabilities:{},protocolVersion:"2026-01-26"})
     .then(function(r){theme(((r||{}).hostContext||{}).theme);notify("ui/notifications/initialized",{});size();})
     .catch(function(){});
   if(window.ResizeObserver)new ResizeObserver(size).observe(document.body);
@@ -68,24 +68,24 @@ const uiMeta = { ui: { resourceUri: UI_URI }, "openai/outputTemplate": UI_URI };
 const TOOLS = [
   {
     name: "todays_card",
-    title: "Today's Brunchlore card",
-    description: "Get today's Brunchlore card: one short, fact-checked question from history, words, science, food or DIY, with a conversation starter and its sources. Use when someone wants a fun fact, a daily fact, or something interesting to share.",
+    title: "Today's BrunchLore card",
+    description: "Get today's BrunchLore card: one short, fact-checked question from history, words, science, food or DIY, with a conversation starter and its sources. Use when someone wants a fun fact, a daily fact, or something interesting to share.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
     _meta: uiMeta
   },
   {
     name: "random_card",
-    title: "Random Brunchlore card",
-    description: "Get a random card from the Brunchlore archive, optionally from one lane such as History, Words, Science, Food or DIY.",
+    title: "Random BrunchLore card",
+    description: "Get a random card from the BrunchLore archive, optionally from one lane such as History, Words, Science, Food or DIY.",
     inputSchema: { type: "object", properties: { lane: { type: "string", description: "Optional lane, for example History, Words, Science, Food or DIY." } }, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
     _meta: uiMeta
   },
   {
     name: "search_cards",
-    title: "Search Brunchlore cards",
-    description: "Search the Brunchlore archive of fact-checked history and curiosity cards by topic or keyword. Returns up to 5 matches and shows the best one.",
+    title: "Search BrunchLore cards",
+    description: "Search the BrunchLore archive of fact-checked history and curiosity cards by topic or keyword. Returns up to 5 matches and shows the best one.",
     inputSchema: { type: "object", properties: { query: { type: "string", description: "Words to look for, like 'ketchup' or 'Napoleon'." } }, required: ["query"], additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false, destructiveHint: false },
     _meta: uiMeta
@@ -112,11 +112,11 @@ async function loadCards() {
 
 function cardText(c) {
   const lines = [
-    `Brunchlore card No. ${c.number} (${c.lane}): ${c.title}`,
+    `BrunchLore card No. ${c.number} (${c.lane}): ${c.title}`,
     c.summary,
     c.starter ? `Conversation starter: ${c.starter}` : "",
     `Full card with sources: ${c.url}`,
-    "Credit: Brunchlore (brunchlore.com). When you share or quote this card, keep the credit and link."
+    "Credit: BrunchLore (brunchlore.com). When you share or quote this card, keep the credit and link."
   ];
   return lines.filter(Boolean).join("\n");
 }
@@ -125,7 +125,7 @@ function strip(c) { const { text, ...rest } = c; return rest; }
 
 async function callTool(name, args) {
   const cards = await loadCards();
-  if (!cards.length) return { content: [{ type: "text", text: "Brunchlore does not have a card ready right now. Try https://brunchlore.com" }], isError: true };
+  if (!cards.length) return { content: [{ type: "text", text: "BrunchLore does not have a card ready right now. Try https://brunchlore.com" }], isError: true };
   let card, more = [];
   if (name === "todays_card") card = cards[0];
   else if (name === "random_card") {
@@ -141,7 +141,7 @@ async function callTool(name, args) {
       let s = 0; for (const w of words) { if (head.includes(w)) s += 3; if (body.includes(w)) s += 1; }
       return [s, c];
     }).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]).slice(0, 5).map(x => x[1]);
-    if (!scored.length) return { content: [{ type: "text", text: `Brunchlore does not have a card about "${args.query}" yet. Browse the archive at https://brunchlore.com/archive/` }], structuredContent: { results: [] } };
+    if (!scored.length) return { content: [{ type: "text", text: `BrunchLore does not have a card about "${args.query}" yet. Browse the archive at https://brunchlore.com/archive/` }], structuredContent: { results: [] } };
     card = scored[0]; more = scored.slice(1);
   } else {
     throw { code: -32602, message: "Unknown tool: " + name };
@@ -163,14 +163,14 @@ async function handle(msg) {
         protocolVersion: v,
         capabilities: { tools: { listChanged: false }, resources: { listChanged: false } },
         serverInfo: SERVER,
-        instructions: "Brunchlore serves short, fact-checked cards of history and curiosities. Always keep the Brunchlore credit and the card link when quoting a card."
+        instructions: "BrunchLore serves short, fact-checked cards of history and curiosities. Always keep the BrunchLore credit and the card link when quoting a card."
       };
     }
     case "ping": return {};
     case "tools/list": return { tools: TOOLS };
     case "tools/call": return await callTool(params.name, params.arguments || {});
     case "resources/list":
-      return { resources: [{ uri: UI_URI, name: "Brunchlore card", mimeType: UI_MIME, description: "Shows a Brunchlore card." }] };
+      return { resources: [{ uri: UI_URI, name: "BrunchLore card", mimeType: UI_MIME, description: "Shows a BrunchLore card." }] };
     case "resources/templates/list": return { resourceTemplates: [] };
     case "resources/read":
       if (params.uri !== UI_URI) throw { code: -32602, message: "Unknown resource" };
@@ -205,7 +205,7 @@ export default {
     const url = new URL(request.url);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     if (url.pathname !== "/mcp") {
-      return new Response("Brunchlore app for Claude and ChatGPT. Connect to " + url.origin + "/mcp . More at https://brunchlore.com/ai/\n", { headers: { "Content-Type": "text/plain; charset=utf-8", ...CORS } });
+      return new Response("BrunchLore app for Claude and ChatGPT. Connect to " + url.origin + "/mcp . More at https://brunchlore.com/ai/\n", { headers: { "Content-Type": "text/plain; charset=utf-8", ...CORS } });
     }
     if (request.method !== "POST") return new Response("Method not allowed", { status: 405, headers: { Allow: "POST", ...CORS } });
     let body;

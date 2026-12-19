@@ -2,7 +2,7 @@
 layout: default
 title: Help
 permalink: /support/
-description: "Help and contact for Brunchlore, the daily history, science and word-lore card, and its free iPhone app."
+description: "Help and contact for BrunchLore, the daily history, science and word-lore card, and its free iPhone app."
 ---
 <section class="page" markdown="1">
 
@@ -14,7 +14,7 @@ description: "Help and contact for Brunchlore, the daily history, science and wo
 
 **How do I change the colors?** In the app, open Settings > Theme. Brunch o'clock changes colors with the time of day; you can also pick one palette to keep.
 
-**How do I add the widget?** Press and hold an empty spot on your Home Screen, tap Edit > Add Widget, and search for Brunchlore.
+**How do I add the widget?** Press and hold an empty spot on your Home Screen, tap Edit > Add Widget, and search for BrunchLore.
 
 **How do I turn off the daily reminder?** Settings > Daily reminder in the app, or Notifications in your iPhone's Settings app.
 

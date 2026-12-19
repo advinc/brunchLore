@@ -20,7 +20,7 @@
 <meta property="og:image" content="{{ img }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{% if page.title %}{{ page.title | escape }}: a Brunchlore card{% else %}Brunchlore{% endif %}">
+<meta property="og:image:alt" content="{% if page.title %}{{ page.title | escape }}: a BrunchLore card{% else %}BrunchLore{% endif %}">
 <meta name="twitter:title" content="{{ page.title | default: site.title | escape }}">
 <meta name="twitter:description" content="{{ page.starter | default: seo_desc | strip_html | escape }}">
 <meta name="twitter:image" content="{{ img }}">
@@ -48,7 +48,7 @@
     <details class="spread">
       <summary>The Spread</summary>
       <div class="spread-menu">
-        <p class="spread-note">More from the Brunchlore kitchen</p>
+        <p class="spread-note">More from the BrunchLore kitchen</p>
         {%- assign spread = site.data.spread | where_exp: "s", "s.hidden != true" -%}
         {%- for s in spread -%}
         {%- capture note -%}{{ s.blurb }}{% if s.status == "app_soon" %}. App coming soon{% elsif s.status == "soon" %}. Coming soon{% endif %}{%- endcapture -%}

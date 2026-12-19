@@ -1,4 +1,4 @@
-/* Brunchlore search. Runs entirely in your browser: the card list is downloaded once
+/* BrunchLore search. Runs entirely in your browser: the card list is downloaded once
    and searched on your device. Nothing you type is sent anywhere or saved. */
 (function () {
   var q = document.getElementById("q"), out = document.getElementById("results"),

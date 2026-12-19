@@ -1,4 +1,4 @@
-// Butterlore pages: the time-of-day hello, the same as Home in the app.
+// ButterLore pages: the time-of-day hello, the same as Home in the app.
 (function () {
   var h = new Date().getHours();
   var hello, mood;

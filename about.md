@@ -2,13 +2,13 @@
 layout: default
 title: About
 permalink: /about/
-description: "Who writes Brunchlore, how each daily card is fact-checked against trusted sources, and why every card ends with a conversation starter."
+description: "Who writes BrunchLore, how each daily card is fact-checked against trusted sources, and why every card ends with a conversation starter."
 ---
 <section class="page" markdown="1">
 
-# About Brunchlore
+# About BrunchLore
 
-Brunchlore is a daily card of small, curious questions: why an ant shrugs off a skyscraper, how a room full of rejected paintings started modern art, where our most dramatic insults came from. Each one takes about two minutes to read.
+BrunchLore is a daily card of small, curious questions: why an ant shrugs off a skyscraper, how a room full of rejected paintings started modern art, where our most dramatic insults came from. Each one takes about two minutes to read.
 
 Every card ends with a **conversation starter**, one line you can bring to the table, the group chat or the long car ride.
 
@@ -20,7 +20,7 @@ Every card ends with a **conversation starter**, one line you can bring to the t
 
 ## Who writes it
 
-Brunchlore is written under the pen name {{ site.pen_name }}. The cards are about the questions, not the person asking them, so that's all the biography there is.
+BrunchLore is written under the pen name {{ site.pen_name }}. The cards are about the questions, not the person asking them, so that's all the biography there is.
 
 Spot a mistake? Corrections are welcome and get fixed on the card itself.
 

@@ -1,15 +1,15 @@
-# The Spread: the Brunchlore family. One list feeds the website menu, brunchlore.com/spread.json
-# and The Spread in the Brunchlore apps (iPhone, iPad, Android), so a new -lore shows up everywhere
+# The Spread: the BrunchLore family. One list feeds the website menu, brunchlore.com/spread.json
+# and The Spread in the BrunchLore apps (iPhone, iPad, Android), so a new -lore shows up everywhere
 # without an app update.
 #
 # To add a new -lore: copy a block, give it a new id, and push.
 #   status: live (page is up), app_soon (page is up, app is in publishing), soon (no page yet: shown, not linked)
 #   url: leave empty until the page exists. Paths starting with / are on brunchlore.com.
-#   kind: lore (a sister site) or brunchlore (Brunchlore's own app or social links; apps show only lore + instagram)
+#   kind: lore (a sister site) or brunchlore (BrunchLore's own app or social links; apps show only lore + instagram)
 #   hidden: true keeps it off every list (for names that are still a secret)
 - id: bloomlore
   kind: lore
-  name: Bloomlore
+  name: BloomLore
   emoji: "🌱"
   color: "#6BCB77"
   blurb: "Plant guide: grow, harvest, sell"
@@ -17,7 +17,7 @@
   status: app_soon
 - id: bonelore
   kind: lore
-  name: Bonelore
+  name: BoneLore
   emoji: "🧮"
   color: "#5FB4FF"
   blurb: "Step-by-step math helper"
@@ -25,7 +25,7 @@
   status: app_soon
 - id: bowerlore
   kind: lore
-  name: Bowerlore
+  name: BowerLore
   emoji: "🪺"
   color: "#C49BFF"
   blurb: "Family learning passport"
@@ -33,7 +33,7 @@
   status: app_soon
 - id: burrowlore
   kind: lore
-  name: Burrowlore
+  name: BurrowLore
   emoji: "🐇"
   color: "#E8A87C"
   blurb: "First letters and numbers, ages 3 to 5"
@@ -41,7 +41,7 @@
   status: app_soon
 - id: butterlore
   kind: lore
-  name: Butterlore
+  name: ButterLore
   emoji: "🧈"
   color: "#FFD166"
   blurb: "Cook, stock, eat out, learn food"
@@ -57,7 +57,7 @@
   status: app_soon
 - id: beastlore
   kind: lore
-  name: Beastlore
+  name: BeastLore
   emoji: "🐾"
   color: "#C9A04A"
   blurb: "Animal field guide and sighting log"
@@ -65,7 +65,7 @@
   status: app_soon
 - id: bricolore
   kind: lore
-  name: Bricolore
+  name: BricoLore
   emoji: "🧰"
   color: "#9AA5B1"
   blurb: "Remake from what you have"
@@ -74,7 +74,7 @@
   hidden: true
 - id: brunchlore-iphone
   kind: brunchlore
-  name: Brunchlore for iPhone
+  name: BrunchLore for iPhone
   emoji: "📱"
   color: "#FF8C69"
   blurb: "A card a day, free on the App Store"
@@ -82,7 +82,7 @@
   status: live
 - id: brunchlore-android
   kind: brunchlore
-  name: Brunchlore for Android
+  name: BrunchLore for Android
   emoji: "🤖"
   color: "#4FD1C5"
   blurb: "Install it free from Chrome"

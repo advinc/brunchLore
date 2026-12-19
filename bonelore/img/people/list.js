@@ -1,4 +1,4 @@
-/* Portraits that ship with Bonelore, with their credits. Made by _tools/bonelore_portraits.py. */
+/* Portraits that ship with BoneLore, with their credits. Made by _tools/bonelore_portraits.py. */
 window.BL_PORTRAITS = {
  "fermat": "Unknown artist · Public domain · Wikimedia Commons: Pierre_de_Fermat.jpg",
  "agnesi": "Unknown artist · Public domain · Wikimedia Commons: Maria_Gaetana_Agnesi.jpg",

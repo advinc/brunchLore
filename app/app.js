@@ -1,4 +1,4 @@
-/* Brunchlore for Android (and any browser). Reads the same cards as the iPhone app from /feed.json.
+/* BrunchLore for Android (and any browser). Reads the same cards as the iPhone app from /feed.json.
    Likes, saves and settings stay in this browser (localStorage). Nothing is sent anywhere. */
 (function () {
   "use strict";
@@ -66,7 +66,7 @@
       posts.forEach(function (p) { p.body = textOf(p.html); p.index = norm([p.title, p.summary, p.starter, p.lane, p.topic, p.body].join(" ")); });
       favorites = ((feed._brunchlore || {}).favorites) || [];
       loadError = null;
-    }).catch(function () { loadError = "Brunchlore could not reach the kitchen. Check your connection and pull down or reopen the app."; })
+    }).catch(function () { loadError = "BrunchLore could not reach the kitchen. Check your connection and pull down or reopen the app."; })
       .then(function () { loaded = true; render(); });
   }
   function visible() { return settings.afterHours ? posts : posts.filter(function (p) { return !p.afterHours; }); }
@@ -161,7 +161,7 @@
       '<button class="like" data-like="' + esc(p.id) + '" aria-pressed="' + isLiked(p) + '" aria-label="Like">' + (isLiked(p) ? "\u2665" : "\u2661") + '</button></div>' +
       '<h2>' + esc(p.title) + '</h2></div>' +
       '<p class="date">' + esc(p.date.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })) + '</p>' +
-      '<div class="body">' + p.html + '</div>' +   // content_html is the post body built by the Brunchlore site itself.
+      '<div class="body">' + p.html + '</div>' +   // content_html is the post body built by the BrunchLore site itself.
       (p.starter ? '<div class="starterbox"><p class="kicker">Conversation starter</p><p style="margin:0;font-weight:500">' + esc(p.starter) + '</p></div>' : "") +
       actionsHTML(p) +
       (src.length ? '<div class="sources"><p class="kicker">Fact-checked against</p><ul>' + src.map(function (s) { return '<li><a href="' + esc(safeUrl(s.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(s.name) + '</a></li>'; }).join("") + '</ul></div>' : "") +
@@ -180,23 +180,23 @@
       }).join("") + '</div>' +
       '<div class="set"><h3>Cards</h3><label class="opt"><input type="checkbox" id="ah"' + (settings.afterHours ? " checked" : "") + '><span>Show After Hours</span></label>' +
       '<p>After Hours is the cheeky side of history: royal affairs and Victorian scandals. Never explicit.</p></div>' +
-      '<div class="set"><h3>Your privacy</h3><p>You do not need an account. Likes, saves and settings stay in this browser on this device, and Brunchlore does not use trackers, ads or cookies.</p>' +
-      '<p><a href="/privacy/">Privacy policy</a> \u00B7 <a href="/support/">Help</a> \u00B7 <a href="/">Brunchlore.com</a></p></div>' +
-      '<div class="set"><h3>On an iPhone or iPad?</h3><p><a href="https://apps.apple.com/us/app/brunchlore/id6847823691">Get Brunchlore free on the App Store</a>.</p></div>';
+      '<div class="set"><h3>Your privacy</h3><p>You do not need an account. Likes, saves and settings stay in this browser on this device, and BrunchLore does not use trackers, ads or cookies.</p>' +
+      '<p><a href="/privacy/">Privacy policy</a> \u00B7 <a href="/support/">Help</a> \u00B7 <a href="/">BrunchLore.com</a></p></div>' +
+      '<div class="set"><h3>On an iPhone or iPad?</h3><p><a href="https://apps.apple.com/us/app/brunchlore/id6847823691">Get BrunchLore free on the App Store</a>.</p></div>';
   }
 
   // ---------- Install to Home screen (Android Chrome) ----------
   var deferredInstall = null;
   var standalone = window.matchMedia && matchMedia("(display-mode: standalone)").matches;
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredInstall = e; if (route().name === "today" || route().name === "settings") render(); });
-  window.addEventListener("appinstalled", function () { deferredInstall = null; standalone = true; toast("Brunchlore is on your Home screen"); render(); });
+  window.addEventListener("appinstalled", function () { deferredInstall = null; standalone = true; toast("BrunchLore is on your Home screen"); render(); });
   function installHTML(always) {
     if (standalone) return "";
-    if (deferredInstall) return '<div class="install"><b>Put Brunchlore on your Home screen</b><p>It opens like an app, works offline and is free.</p><button class="btn primary" id="install">Install app</button></div>';
+    if (deferredInstall) return '<div class="install"><b>Put BrunchLore on your Home screen</b><p>It opens like an app, works offline and is free.</p><button class="btn primary" id="install">Install app</button></div>';
     if (!always) return "";
     var android = /Android/i.test(navigator.userAgent), ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     if (ios) return '<div class="install"><b>On an iPhone or iPad</b><p>The App Store version has widgets and reminders.</p><a class="btn primary" style="display:inline-flex;align-items:center;text-decoration:none" href="https://apps.apple.com/us/app/brunchlore/id6847823691">Open the App Store</a></div>';
-    return '<div class="install"><b>Put Brunchlore on your Home screen</b><p>' + (android ? "In Chrome, tap the \u22EE menu at the top right, then Add to Home screen or Install app." : "In Chrome, open the \u22EE menu, then Cast, save and share, then Install page as app.") + '</p></div>';
+    return '<div class="install"><b>Put BrunchLore on your Home screen</b><p>' + (android ? "In Chrome, tap the \u22EE menu at the top right, then Add to Home screen or Install app." : "In Chrome, open the \u22EE menu, then Cast, save and share, then Install page as app.") + '</p></div>';
   }
 
   // ---------- Router ----------
@@ -205,7 +205,7 @@
     var i = h.indexOf("/"), name = i < 0 ? h : h.slice(0, i), arg = i < 0 ? "" : h.slice(i + 1);
     return { name: name, arg: arg };
   }
-  var TITLES = { today: "Brunchlore", topics: "Topics", all: "All past cards", saved: "Saved", settings: "Settings", search: "Search", card: "Brunchlore" };
+  var TITLES = { today: "BrunchLore", topics: "Topics", all: "All past cards", saved: "Saved", settings: "Settings", search: "Search", card: "BrunchLore" };
   var TAB_OF = { today: "today", card: "today", topics: "topics", topic: "topics", all: "topics", search: "topics", saved: "saved", settings: "settings" };
   function render() {
     var r = route(), html;
@@ -221,7 +221,7 @@
       default: html = today();
     }
     if (html !== undefined) view.innerHTML = html;
-    document.getElementById("title").textContent = r.name === "topic" ? r.arg : (TITLES[r.name] || "Brunchlore");
+    document.getElementById("title").textContent = r.name === "topic" ? r.arg : (TITLES[r.name] || "BrunchLore");
     document.getElementById("back").hidden = ["card", "topic", "all", "search"].indexOf(r.name) < 0;
     var tab = TAB_OF[r.name] || "today";
     document.querySelectorAll(".tabs a").forEach(function (a) { if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
