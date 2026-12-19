@@ -210,12 +210,13 @@ BodyLore is for general fitness. It is not medical advice.
 
 ## BricoLore, the paper doll, sewing and crafts app {#bricolore}
 
-BricoLore is a paper doll, sewing and crafts app for kids. It does not need an account, show ads, use analytics or track anyone, and it does not contain anything to buy. The iPhone and iPad app does not send anything to us; it has no server of its own.
+BricoLore is a paper doll, sewing and crafts app for kids and families. It does not need an account of its own, show ads, use analytics or track anyone, and it does not contain anything to buy. The iPhone and iPad app does not send anything to us; it has no server of its own.
 
 - **Designs** you make, your saved songs and your settings stay on your device. Deleting the app deletes them.
 - **Photos** you choose, for example a drawing for a "My own" character, are used on screen and stay on your device. BricoLore uses the camera or your photo library only when you pick a picture, and saves to Photos only when you ask.
 - **Files** you print, save or share, such as pattern PDFs, doll pictures and songs, go only where you send them with your device's share menu.
 - **Speech:** if you turn on the voice in the music studio, your device reads the words aloud itself. BricoLore does not use the microphone.
+- **Runway contest with friends (optional):** if you choose to play with friends, BricoLore uses Apple's Game Center. Game Center shows your Game Center nickname to the friends you invite, or to people nearby you choose to play with. Only the outfits travel between players (which doll, clothes and colors), plus the stars each player gives. Photos, drawings and typed words are never sent. There is no chat. Your wins can appear on a Game Center leaderboard. Game Center is run by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/), and grown-ups can limit or turn off multiplayer games for a child in Screen Time. Playing on the same phone does not use Game Center at all.
 - **The widget** shows a daily idea, fact or tip that is built into the app. It does not go online.
 - **Links** to other websites, such as free sewing guides, museums, thrift stores and eBay searches, open in Safari only after a grown-up answers a question. Those sites have their own privacy policies.
 
@@ -229,7 +230,7 @@ Our cards and apps link to sources such as Wikipedia, dictionaries, textbooks an
 
 ## Children {#children}
 
-BrunchLore, BowerLore, BoneLore, ButterLore, BurrowLore, BeastLore, BodyLore and BricoLore do not collect personal information from anyone, including children under 13. BricoLore is made for kids, and asks a grown-up before any link leaves the app. BowerLore is used by parents; a child's real name is never needed, and whatever a parent types stays on the device. BloomLore is not directed to children under 13 and does not knowingly collect information from them.
+BrunchLore, BowerLore, BoneLore, ButterLore, BurrowLore, BeastLore, BodyLore and BricoLore do not collect personal information from anyone, including children under 13. BricoLore is made for kids, and asks a grown-up before any link leaves the app. Its optional online runway contest uses Apple's Game Center, which follows the Screen Time limits a grown-up sets. BowerLore is used by parents; a child's real name is never needed, and whatever a parent types stays on the device. BloomLore is not directed to children under 13 and does not knowingly collect information from them.
 
 ## Changes {#changes}
 
