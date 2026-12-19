@@ -1,4 +1,4 @@
-:root{--paper:#faf3e2;--card:#fffcf4;--ink:#34261c;--muted:#5a4a3c;--leaf:#4a7c59;--red:#4a7c59;--sky:#568cb2;--berry:#b04048;--sun:#ecb040;--deep:#2e2018;--soil:#7a5436;--line:rgba(52,38,28,.15)}
+:root{--paper:#F2F4F6;--card:#FFFFFF;--ink:#2B3540;--muted:#4A5A6A;--leaf:#4a7c59;--red:#4a7c59;--sky:#568cb2;--berry:#b04048;--sun:#ecb040;--deep:#1F2830;--soil:#7a5436;--line:rgba(43,53,64,.15)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,-apple-system,sans-serif}
 a{color:var(--leaf);font-weight:600}
@@ -11,7 +11,7 @@ main,footer,.cover .in{max-width:980px;margin:0 auto}
 .cloud{position:absolute;top:30px;right:7%;width:120px;height:38px;border-radius:30px;background:#fff;opacity:.92}
 .cloud:before{content:"";position:absolute;left:24px;top:-20px;width:56px;height:48px;border-radius:50%;background:#fff}
 .cover .in{position:relative}
-.appicon{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 0 rgba(46,32,24,.25);border:3px solid rgba(255,255,255,.8)}
+.appicon{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 0 rgba(31,40,48,.25);border:3px solid rgba(255,255,255,.8)}
 h1.rainbow{font-weight:800;font-size:64px;line-height:1.05;margin:10px 0 8px;letter-spacing:.01em}
 .rainbow span{text-shadow:0 3px 0 #fff,0 0 14px rgba(255,255,255,.8)}
 .rainbow span:nth-child(6n+1){color:#e8545c}.rainbow span:nth-child(6n+2){color:#f07830}.rainbow span:nth-child(6n+3){color:#d69614}
