@@ -22,7 +22,7 @@
   name: BoneLore
   emoji: "🧮"
   color: "#5FB4FF"
-  accent: "#E29B2E"   # main color of the app icon (website menu)
+  accent: "#E3D2B3"   # main color of the app icon (website menu)
   icon: /assets/spread/bonelore.png
   blurb: "Step-by-step math helper"
   url: /bonelore/
@@ -42,7 +42,7 @@
   name: BurrowLore
   emoji: "🐇"
   color: "#E8A87C"
-  accent: "#DA9D51"   # main color of the app icon (website menu)
+  accent: "#4A5A6A"   # main color of the app icon (website menu)
   icon: /assets/spread/burrowlore.png
   blurb: "First letters and numbers, ages 3 to 5"
   url: /burrowlore/
