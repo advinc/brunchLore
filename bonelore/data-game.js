@@ -103,14 +103,14 @@
   // Trivia: true stories and facts. lv is the lowest level it suits.
   const TRIVIA = [
     { lv: 0, q: 'How many sides does a triangle have?', a: '3', w: ['4', '5', '6'] },
-    { lv: 0, q: 'Which shape has no corners at all?', a: 'Circle', w: ['Square', 'Triangle', 'Rectangle'] },
+    { lv: 0, q: 'Which shape does not have any corners?', a: 'Circle', w: ['Square', 'Triangle', 'Rectangle'] },
     { lv: 0, q: 'How many legs does a spider have?', a: '8', w: ['6', '4', '10'] },
     { lv: 0, q: 'How many days are in a week?', a: '7', w: ['5', '6', '10'] },
     { lv: 1, q: 'How many cents make one dollar?', a: '100', w: ['10', '50', '1,000'] },
     { lv: 1, q: 'How many minutes are in one hour?', a: '60', w: ['100', '30', '24'] },
     { lv: 1, q: 'What do we call a shape with 6 sides?', a: 'Hexagon', w: ['Pentagon', 'Octagon', 'Heptagon'] },
     { lv: 1, q: 'A stop sign has how many sides?', a: '8', w: ['6', '5', '10'] },
-    { lv: 2, q: 'Honeybees build their honeycomb out of which shape?', a: 'Hexagons', w: ['Squares', 'Triangles', 'Circles'], why: 'Hexagons tile with no gaps and use the least wax for the space they hold.' },
+    { lv: 2, q: 'Honeybees build their honeycomb out of which shape?', a: 'Hexagons', w: ['Squares', 'Triangles', 'Circles'], why: 'Hexagons fit together without gaps and use the least wax for the space they hold.' },
     { lv: 2, q: 'What is the only even prime number?', a: '2', w: ['4', '0', '8'] },
     { lv: 2, q: 'Bonelore is named after the Ishango bone. What might its notches be?', a: 'One of the oldest records of counting', w: ['A map of a river', 'A music score', 'A calendar of birthdays'], why: 'The bone is about 20,000 years old and is kept in Brussels.' },
     { lv: 2, q: 'The Roman numeral X stands for what number?', a: '10', w: ['5', '50', '100'] },
