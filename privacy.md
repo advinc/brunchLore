@@ -127,7 +127,7 @@ Bonelore links to free textbooks (OpenStax), videos (YouTube, Khan Academy, MIT 
 
 ### What stays on your device
 
-Everything you add to Butterlore: your pantry and use-by dates, your shopping list, saved recipes and recipes you add, restaurant ratings and reviews, and your chef portfolio videos and notes. It is stored only in the app on your iPhone, and deleting the app deletes it. The recipes, guides and a starting set of food history come with the app. "Ask the chef" runs on your iPhone with Apple Intelligence's on-device model; Butterlore does not send your questions to a server or save the chat.
+Everything you add to Butterlore: your pantry and use-by dates, your shopping list, saved recipes and recipes you add, restaurant ratings and reviews, and your chef portfolio videos and notes. It is stored only in the app on your iPhone or iPad, and deleting the app deletes it. The recipes, guides and a starting set of food history come with the app. "Ask the chef" runs on your iPhone or iPad with Apple Intelligence's on-device model; Butterlore does not send your questions to a server or save the chat.
 
 ### What leaves your device, and why
 
@@ -142,7 +142,9 @@ The rest happens only when you use these features:
 
 ### Camera, microphone and photos
 
-Butterlore asks for these only when you record or pick a video for your chef portfolio. Videos are saved inside the app on your phone and leave it only when you tap Share.
+Butterlore asks for these only when you record or pick a photo or video for your chef portfolio. They are saved inside the app on your device and leave it only when you tap Share.
+
+Butterlore also uses the microphone, with Apple's speech recognition, when you talk to "Ask the chef". Your speech is turned into text on your iPhone or iPad and is never sent anywhere.
 
 ### Reminders
 
