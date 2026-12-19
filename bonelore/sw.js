@@ -1,5 +1,5 @@
 /* BoneLore offline cache. Stores the app's own files on this device so it works without a connection. */
-const CACHE = 'bonelore-v16';
+const CACHE = 'bonelore-v17';
 const FILES = ['./', 'index.html', 'style.css?v=14', 'app.js?v=15', 'engine.js', 'data-books.js', 'data-content.js', 'data-wonders.js', 'img/people/list.js', 'wonders.js?v=13', 'data-game.js?v=14', 'game.js?v=14', 'lib/math.js', 'lib/katex.min.js', 'lib/katex.min.css', 'icon-192.png', 'manifest.webmanifest'];
 // On a slow or patchy connection, wait this long for the network before using the copy saved on this device.
 const WAIT_MS = 2500;
