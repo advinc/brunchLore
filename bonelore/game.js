@@ -91,7 +91,7 @@
     b.append(fold('level', `Your level: ${lv.emoji} ${lv.name}`, h('label', { class: 'small muted', for: 'gLevel' }, 'Your level (grows with you, from kindergarten to calculus)'),
       levelSelect(S.level, (v) => { S.level = v; save(); home(); }, 'gLevel'),
       h('div', { class: 'gladder', 'aria-label': 'Levels' }, ...L.map((l) => h('span', { class: 'rung' + (l.id === S.level ? ' on' : '') + ((S.best[l.id] || 0) >= 10 ? ' done' : ''), title: l.name }, l.short))),
-      h('p', { class: 'small muted', style: 'margin:6px 0 0' }, `${lv.emoji} ${lv.name} · ${lv.who}. Best Climb streak here: ${S.best[S.level] || 0}. Best sprint: ${S.sprint[S.level] || 0}.`)));
+      h('p', { class: 'small muted', style: 'margin-top:6px;margin-bottom:0' }, `${lv.emoji} ${lv.name} · ${lv.who}. Best Climb streak here: ${S.best[S.level] || 0}. Best sprint: ${S.sprint[S.level] || 0}.`)));
     const modes = h('div', { class: 'gmodes' }), g = fold('games', '🎲 Pick a game', modes);
     MODES.forEach((m) => modes.append(h('button', { class: 'gmode', type: 'button', onclick: () => start(m.id) }, h('span', { class: 'ge' }, m.emoji), h('b', {}, m.name), h('span', { class: 'small muted' }, m.d))));
     b.append(g);
@@ -103,7 +103,7 @@
       else {
         const left = Math.max(0, PASS.freePerDay - (S.plays[today()] || 0));
         const pass = fold('pass', `🎟️ ${left} of ${PASS.freePerDay} free games left today`,
-          h('p', { class: 'small', style: 'margin:0 0 8px' }, `The Daily challenge is always free. The Game Night Pass unlocks unlimited games for your whole family.`),
+          h('p', { class: 'small', style: 'margin-top:0;margin-bottom:8px' }, `The Daily challenge is always free. The Game Night Pass unlocks unlimited games for your whole family.`),
           h('div', { class: 'row' }, h('button', { class: 'btn sm', type: 'button', onclick: () => post('pass') }, '🎟️ Game Night Pass'), h('button', { class: 'btn sm ghost', type: 'button', onclick: () => post('restore') }, 'Restore purchases')));
         pass.classList.add('gpassline'); b.insertBefore(pass, g);
       }
