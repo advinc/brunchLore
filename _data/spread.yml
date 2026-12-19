@@ -32,7 +32,7 @@
   name: BowerLore
   emoji: "🪺"
   color: "#C49BFF"
-  accent: "#8E2C22"   # main color of the app icon (website menu)
+  accent: "#3B4C9B"   # main color of the app icon (website menu)
   icon: /assets/spread/bowerlore.png
   blurb: "Family learning passport"
   url: /bowerlore/
@@ -42,7 +42,7 @@
   name: BurrowLore
   emoji: "🐇"
   color: "#E8A87C"
-  accent: "#4A5A6A"   # main color of the app icon (website menu)
+  accent: "#DA9D51"   # main color of the app icon (website menu)
   icon: /assets/spread/burrowlore.png
   blurb: "First letters and numbers, ages 3 to 5"
   url: /burrowlore/
@@ -52,7 +52,7 @@
   name: ButterLore
   emoji: "🧈"
   color: "#FFD166"
-  accent: "#432365"   # main color of the app icon (website menu)
+  accent: "#C8564A"   # main color of the app icon (website menu)
   icon: /assets/spread/butterlore.png
   blurb: "Cook, stock, eat out, learn food"
   url: /butterlore/
