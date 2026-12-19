@@ -59,7 +59,7 @@
   kind: lore
   name: Beastlore
   emoji: "🐾"
-  color: "#4FB8E0"
+  color: "#C9A04A"
   blurb: "Animal field guide and sighting log"
   url: /beastlore/
   status: app_soon
