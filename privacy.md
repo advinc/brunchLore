@@ -12,7 +12,7 @@ description: "BrunchLore privacy policy: the site does not use cookies, analytic
 
 This one policy covers the BrunchLore website and every app published under BrunchLore. Each app has its own section, so you can go straight to the one you use.
 
-**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BeastLore](#beastlore) · [BodyLore](#bodylore) · [Children](#children) · [Contact](#contact)
+**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [Trivia](#trivia) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BeastLore](#beastlore) · [BodyLore](#bodylore) · [Children](#children) · [Contact](#contact)
 
 ## The short version {#short-version}
 
@@ -41,6 +41,14 @@ The site, including the web versions of our apps, is hosted on GitHub Pages. Lik
 ## The BrunchLore iPhone app {#brunchlore-app}
 
 The BrunchLore app does not need an account, show ads, use analytics or track you. It downloads cards from brunchlore.com. Your likes, saved cards, theme and reminder time are stored only on your phone and are erased when you delete the app. The daily reminder is scheduled by your phone itself; a server does not send it. The Home Screen widget downloads today's card from brunchlore.com and nothing else.
+
+## BrunchLore Trivia {#trivia}
+
+Trivia lives inside the BrunchLore app and at [brunchlore.com/trivia](/trivia/). The app downloads its questions from brunchlore.com. Your scores, streak, recent questions and any player names you type for "Pass the phone" stay on your phone.
+
+- **Bottomless Trivia** is a one-time purchase handled entirely by Apple. BrunchLore does not see your name, Apple Account or payment details; the app only asks Apple whether this device has the unlock.
+- **Playing friends on their own phones** uses Apple's Game Center. Apple handles the sign-in, friend invitations and the connection between phones, under [Apple's privacy policy](https://www.apple.com/legal/privacy/). During a game, the phones send each other the questions, each player's points and their Game Center nickname. BrunchLore does not run a server for this and does not store any of it.
+- **"Challenge a friend" links** carry the question numbers, your score and, only if you type one, a first name or nickname. They go wherever you choose to send them. Opening one at brunchlore.com/trivia/play plays the questions in your browser and sends nothing back.
 
 ## The free website widget {#widget}
 
