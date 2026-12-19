@@ -362,5 +362,437 @@
    "animals": [],
    "link": "https://en.wikipedia.org/wiki/Ravens_in_Native_American_mythology"
   }
- ]
+ ],
+ "humans": [
+  {
+   "id": "whole",
+   "em": "🦌",
+   "title": "Using the whole animal",
+   "lead": "For most of human history, a hunt fed a family, clothed it and stocked its toolbox.",
+   "body": [
+    "Many Indigenous nations across North America made a point of using nearly every part of the animals they hunted, out of respect and because nothing could be wasted. A white-tailed deer, the most important game animal in the Southeast, became food, clothing, thread, tools and glue.",
+    "Here is how one deer could be used, based on what archaeologists and Native historians describe for Southeastern peoples like the Muscogee (Creek), Timucua, Apalachee and later the Seminole."
+   ],
+   "parts": [
+    [
+     "Meat",
+     "Eaten fresh, or sliced thin and dried or smoked over a slow fire so it kept for months."
+    ],
+    [
+     "Hide",
+     "Scraped, soaked and worked soft with the animal's own brains, then smoked. Buckskin became shirts, leggings, moccasins and bags."
+    ],
+    [
+     "Hair",
+     "Stuffing for pads, and woven or twisted into cord."
+    ],
+    [
+     "Sinew",
+     "Back and leg tendons dried and split into strong thread for sewing and bowstrings."
+    ],
+    [
+     "Bones and antlers",
+     "Awls, needles, fishhooks, scrapers, flaking tools for stone points and handles."
+    ],
+    [
+     "Hooves",
+     "Boiled for glue, or strung as rattles."
+    ],
+    [
+     "Brains",
+     "Used to tan the hide. People say each animal has just enough brain to tan its own skin."
+    ],
+    [
+     "Fat",
+     "Rendered for cooking, waterproofing and skin care."
+    ]
+   ],
+   "animals": [
+    "white-tailed-deer"
+   ],
+   "more": [
+    [
+     "bricolore",
+     "Hide, cord and stitch: how fibers become clothes and rope"
+    ],
+    [
+     "butterlore",
+     "Smoke, dry and cure: food that keeps"
+    ]
+   ]
+  },
+  {
+   "id": "florida",
+   "em": "🐚",
+   "title": "Florida's first peoples and animals",
+   "lead": "Long before cattle and oranges, Florida ran on fish, shell, deer and turtles.",
+   "body": [
+    "The Calusa of southwest Florida built a powerful kingdom without farming. They fished with nets of palm fiber, made hammers and cups from whelk and conch shells, and used shark teeth as knife blades. Their shell mounds still stand on islands like Mound Key.",
+    "The Timucua of northeast Florida hunted deer while wearing deerskin disguises, a scene drawn by the French artist Jacques Le Moyne in 1564.",
+    "Today the Seminole Tribe of Florida and the Miccosukee Tribe keep living traditions tied to the Everglades, including knowledge of alligators, deer, fish and birds."
+   ],
+   "animals": [
+    "white-tailed-deer",
+    "american-alligator",
+    "loggerhead-sea-turtle",
+    "bottlenose-dolphin"
+   ],
+   "links": [
+    [
+     "https://www.floridamuseum.ufl.edu/calusa/",
+     "Florida Museum: the Calusa"
+    ],
+    [
+     "https://www.semtribe.com/",
+     "Seminole Tribe of Florida"
+    ],
+    [
+     "https://www.miccosukee.com/",
+     "Miccosukee Tribe"
+    ]
+   ]
+  },
+  {
+   "id": "preserve",
+   "em": "🔥",
+   "title": "Keeping meat without a fridge",
+   "lead": "Salt, smoke, sun and fat were humanity's first refrigerators.",
+   "body": [
+    "Drying removes the water that germs need. Smoke adds chemicals that slow spoiling and keeps flies away. Salt pulls out water too. Fat seals air out.",
+    "Plains nations pounded dried bison meat with fat and berries into pemmican, which could last for years and fed fur traders on long trips. The word jerky comes from the Quechua word ch'arki, meaning dried meat, from the Andes.",
+    "In Florida, smoked mullet is still a coastal tradition, and Seminole cooks smoked and dried fish and game over open fires."
+   ],
+   "more": [
+    [
+     "butterlore",
+     "More on smoking, curing and food history"
+    ]
+   ]
+  },
+  {
+   "id": "fiber",
+   "em": "🧵",
+   "title": "Fur, feathers and fiber",
+   "lead": "Animals dressed the world long before cotton mills.",
+   "body": [
+    "Wool, silk, leather and fur were among the first materials people wore. Silk comes from the cocoons of silkworm moth caterpillars, first farmed in China about 5,000 years ago.",
+    "Feathers carry deep meaning in many Native cultures. Eagle feathers are sacred, and today US law lets only enrolled members of federally recognized tribes keep them, through a permit system.",
+    "Rope was once twisted from rawhide, hair and sinew as well as plants. Cowboys braided rawhide reatas up to 60 feet long."
+   ],
+   "more": [
+    [
+     "bricolore",
+     "Make, mend and remake: knots, cordage and clothes"
+    ]
+   ]
+  },
+  {
+   "id": "trade",
+   "em": "⚖️",
+   "title": "When trade nearly emptied the woods",
+   "lead": "Demand far away can wipe out animals close to home.",
+   "body": [
+    "In the 1700s, the deerskin trade shipped hundreds of thousands of skins from Southeastern nations through ports like Charleston and Pensacola to Europe, where they became gloves, bookbindings and breeches.",
+    "In the late 1800s, plume hunters shot egrets, spoonbills and herons by the hundreds of thousands for ladies' hats. Warden Guy Bradley was killed protecting a Florida bird colony in 1905.",
+    "Alligators were hunted for leather until they nearly vanished from many areas. Protection let them recover."
+   ],
+   "timeline": [
+    [
+     "1900",
+     "The Lacey Act bans moving illegally killed wildlife across state lines."
+    ],
+    [
+     "1903",
+     "Pelican Island becomes the first National Wildlife Refuge."
+    ],
+    [
+     "1918",
+     "The Migratory Bird Treaty Act protects most native birds."
+    ],
+    [
+     "1973",
+     "The Endangered Species Act becomes law."
+    ]
+   ],
+   "animals": [
+    "great-egret",
+    "roseate-spoonbill",
+    "american-alligator",
+    "snowy-egret"
+   ]
+  },
+  {
+   "id": "taxonomy",
+   "em": "🧬",
+   "title": "Naming every animal: taxonomy",
+   "lead": "Every animal has a two-part scientific name that works in every language.",
+   "body": [
+    "In 1758 the Swedish botanist Carl Linnaeus published the 10th edition of Systema Naturae, giving each animal a genus and species name, like Alligator mississippiensis. Scientists still use his system.",
+    "Animals are sorted into nested groups, from biggest to smallest: Kingdom, Phylum, Class, Order, Family, Genus, Species. A memory trick: King Philip Came Over For Good Soup.",
+    "DNA keeps redrawing the family tree. Birds turned out to be living dinosaurs, horseshoe crabs are closer to spiders than to crabs, and dolphins are cousins of hippos."
+   ],
+   "ranks": [
+    [
+     "Kingdom",
+     "Animalia",
+     "All animals"
+    ],
+    [
+     "Phylum",
+     "Chordata",
+     "Animals with a backbone or nerve cord"
+    ],
+    [
+     "Class",
+     "Reptilia",
+     "Reptiles"
+    ],
+    [
+     "Order",
+     "Crocodilia",
+     "Crocodilians"
+    ],
+    [
+     "Family",
+     "Alligatoridae",
+     "Alligators and caimans"
+    ],
+    [
+     "Genus",
+     "Alligator",
+     "Alligators"
+    ],
+    [
+     "Species",
+     "A. mississippiensis",
+     "American alligator"
+    ]
+   ],
+   "animals": [
+    "american-alligator",
+    "horseshoe-crab",
+    "bottlenose-dolphin"
+   ]
+  },
+  {
+   "id": "museum",
+   "em": "🏛️",
+   "title": "Animals on the wall: taxidermy and museums",
+   "lead": "Preserved animals let people study wildlife up close for centuries.",
+   "body": [
+    "Taxidermy means arranging skin in Greek. A taxidermist removes the skin, preserves it, and fits it over a sculpted form so the animal looks alive. Hunters' trophy mounts on the wall are one kind; museum dioramas are another.",
+    "In 1786 the painter Charles Willson Peale opened one of America's first museums in Philadelphia, with mounted animals in painted habitats. In the early 1900s Carl Akeley made realistic dioramas for the American Museum of Natural History that people still visit today.",
+    "Museum collections are libraries of life. Scientists use century-old specimens to measure how eggshells thinned from DDT, track diseases and pull DNA. The Florida Museum of Natural History in Gainesville holds millions of specimens.",
+    "Today many protected animals, including most native birds and their feathers, nests and eggs, cannot legally be kept or mounted without a permit."
+   ],
+   "links": [
+    [
+     "https://www.floridamuseum.ufl.edu/",
+     "Florida Museum of Natural History"
+    ],
+    [
+     "https://www.amnh.org/exhibitions/permanent/akeley-hall-of-african-mammals",
+     "Akeley Hall, American Museum of Natural History"
+    ]
+   ],
+   "animals": [
+    "bald-eagle",
+    "florida-panther"
+   ]
+  },
+  {
+   "id": "tame",
+   "em": "🐕",
+   "title": "Animals that moved in with us",
+   "lead": "Domestication changed animals and people together.",
+   "body": [
+    "Dogs were the first domestic animals, tamed from wolves more than 15,000 years ago. Sheep, goats, cattle and pigs followed when farming began about 10,000 years ago.",
+    "Honey bees have been kept for thousands of years; Egyptian paintings show beekeeping about 4,500 years ago. Spanish explorers brought pigs and cattle to Florida in the 1500s, and the wild hogs and cracker cattle of today descend from them."
+   ],
+   "animals": [
+    "honey-bee",
+    "wild-hog"
+   ]
+  }
+ ],
+ "insects": {
+  "intro": "Insects are the most successful animals on Earth. Scientists have named about a million kinds, more than all other animals put together, and Florida alone has more than 12,000.",
+  "anatomy": [
+   [
+    "Head",
+    "Eyes, antennae for smell and touch, and mouthparts shaped for chewing, sipping, sucking or piercing."
+   ],
+   [
+    "Thorax",
+    "The middle part, where all six legs and the wings attach."
+   ],
+   [
+    "Abdomen",
+    "The back part, holding the heart, gut, breathing holes called spiracles, and stingers or egg-layers."
+   ],
+   [
+    "Exoskeleton",
+    "A hard outer skeleton made of chitin. Insects shed it (molt) to grow."
+   ]
+  ],
+  "notinsects": "Spiders, ticks and scorpions have eight legs and two body parts, so they are arachnids, not insects. Centipedes and millipedes have many more legs.",
+  "cycles": [
+   [
+    "Complete metamorphosis",
+    "Egg, larva, pupa, adult. The larva looks nothing like the adult.",
+    "Butterflies, moths, beetles, bees, wasps, ants, flies, fireflies",
+    [
+     "monarch",
+     "firefly",
+     "lady-beetle"
+    ]
+   ],
+   [
+    "Incomplete metamorphosis",
+    "Egg, nymph, adult. Nymphs look like small adults without wings.",
+    "Grasshoppers, dragonflies, cicadas, mantises, true bugs",
+    [
+     "eastern-lubber-grasshopper",
+     "cicada",
+     "eastern-pondhawk"
+    ]
+   ]
+  ],
+  "orders": [
+   [
+    "Coleoptera",
+    "Beetles",
+    "Hard wing covers. One in four named animals is a beetle."
+   ],
+   [
+    "Lepidoptera",
+    "Butterflies and moths",
+    "Wings covered in tiny scales."
+   ],
+   [
+    "Hymenoptera",
+    "Bees, wasps and ants",
+    "Narrow waist; many live in colonies."
+   ],
+   [
+    "Diptera",
+    "True flies and mosquitoes",
+    "Only two wings."
+   ],
+   [
+    "Hemiptera",
+    "True bugs and cicadas",
+    "Straw-like mouthparts for sucking sap or blood."
+   ],
+   [
+    "Orthoptera",
+    "Grasshoppers and crickets",
+    "Jumping back legs; many sing."
+   ],
+   [
+    "Odonata",
+    "Dragonflies and damselflies",
+    "Huge eyes; young live underwater."
+   ],
+   [
+    "Mantodea",
+    "Mantises",
+    "Grasping front legs."
+   ]
+  ],
+  "calendar": [
+   [
+    "January",
+    "Lady beetles cluster; mosquitoes slow down. Look under bark for hibernating insects."
+   ],
+   [
+    "February",
+    "First butterflies on warm days; honey bees forage on maple and willow."
+   ],
+   [
+    "March",
+    "Zebra longwings and swallowtails fly; termite swarms after warm rain."
+   ],
+   [
+    "April",
+    "Fireflies begin; lubber nymphs (black with a red stripe) appear."
+   ],
+   [
+    "May",
+    "Lovebug flights; dragonflies over ponds; fireflies peak."
+   ],
+   [
+    "June",
+    "Cicadas start singing; mosquito season rises with the rains."
+   ],
+   [
+    "July",
+    "Peak insect month: cicadas, wasps, beetles at porch lights."
+   ],
+   [
+    "August",
+    "Golden silk orbweavers build big webs; puss caterpillars appear."
+   ],
+   [
+    "September",
+    "Second lovebug flight; monarchs start moving south."
+   ],
+   [
+    "October",
+    "Monarch migration along the Gulf coast; saddleback caterpillars."
+   ],
+   [
+    "November",
+    "Butterflies at the last flowers; fire ant mounds rise after rain."
+   ],
+   [
+    "December",
+    "Quiet but not empty: look for butterflies on warm afternoons in south Florida."
+   ]
+  ],
+  "stings": [
+   [
+    "Bee or wasp sting",
+    "Scrape the stinger out sideways, wash, and use a cold pack. Call 911 for trouble breathing or swelling of the face."
+   ],
+   [
+    "Fire ant stings",
+    "Wash with soap and water and do not pop the white blisters."
+   ],
+   [
+    "Stinging caterpillar",
+    "Press tape on the skin to lift spines, wash, then use a cold pack."
+   ],
+   [
+    "Tick bite",
+    "Grab the tick close to the skin with tweezers and pull straight up. Watch for a rash or fever."
+   ],
+   [
+    "Mosquito bite",
+    "Wash and do not scratch. Dump standing water to stop the next one."
+   ]
+  ],
+  "watch": [
+   "Walk slowly in sunshine between 10 am and 3 pm for butterflies and bees.",
+   "Put a white sheet behind a porch light at night to see moths and beetles.",
+   "Turn over logs gently and put them back the way they were.",
+   "Use a hand lens or your phone camera zoom.",
+   "Plant native flowers and skip pesticides to bring insects in."
+  ],
+  "pollinators": "About three out of four flowering plants, and about a third of the food crops people eat, depend on animals like bees, butterflies, moths, beetles and flies to move pollen.",
+  "links": [
+   [
+    "https://entnemdept.ufl.edu/creatures/",
+    "UF Featured Creatures"
+   ],
+   [
+    "https://bugguide.net/",
+    "BugGuide"
+   ],
+   [
+    "https://www.butterfliesandmoths.org/",
+    "Butterflies and Moths of North America"
+   ]
+  ]
+ }
 }

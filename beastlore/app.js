@@ -29,7 +29,7 @@ const best = { get: () => +(localStorage.getItem(BEST) || 0), set: v => { try { 
 /* ---------- small helpers ---------- */
 const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2000); };
 const card = (t, body, o = {}) => `<section class="card ${o.f ? 'f' : ''} ${o.w ? 'w' : ''}"><button class="h" aria-expanded="${!o.f}">${esc(t)}<span aria-hidden="true">⌄</span></button><div class="cb">${body}</div></section>`;
-const pill = a => a.origin === 'invasive' ? '<span class="pill inv">INVASIVE</span>' : '<span class="pill">NATIVE</span>';
+const pill = a => a.origin === 'invasive' ? '<span class="pill inv">INVASIVE</span>' : a.origin === 'introduced' ? '<span class="pill nn">NON-NATIVE</span>' : '<span class="pill">NATIVE</span>';
 const fact = (k, v) => `<div class="fact"><small>${esc(k)}</small>${esc(v)}</div>`;
 const ul = a => '<ul class="l">' + a.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>';
 const ext = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
@@ -116,7 +116,7 @@ V.home = () => {
   <div class="tiles">
     <a class="tl g" href="#/sightings/new"><i>＋</i><span><b>Log a sighting</b><br><span>Saw something? Save it now.</span></span></a>
     <a class="tl o" href="#/who"><i>🔎</i><span><b>Who did I see?</b><br><span>Three questions, one answer.</span></span></a>
-    <a class="tl e" href="#/tracks"><i>🐾</i><span><b>Whose track?</b><br><span>Best score ${best.get()} of 8</span></span></a>
+    <a class="tl e" href="#/tracks"><i>🐾</i><span><b>Tracks</b><br><span>Identify a photo or play. Best ${best.get()} of 8</span></span></a>
     <a class="tl f" href="#/notes/weather"><i>📓</i><span><b>Field notes</b><br><span>Weather log and journal</span></span></a>
   </div>
   <div class="rings">${ring(species, A.length, 'Species seen', `${species}/${A.length}`)}${ring(log.length, 10, 'Sightings')}${ring(best.get(), 8, 'Tracks best')}${ring(jget(WL, []).length, 10, 'Weather logs')}</div>
@@ -140,14 +140,16 @@ function logWx() { const w = jget(WK, null); if (!w) return; const l = jget(WL, 
 
 V.guide = (st) => {
   nb('Field guide');
-  return `<input class="search" id="q" type="search" placeholder="Search gator, monarch, Anolis…" value="${esc(st.q)}" aria-label="Search the field guide">
-  <div class="chips" role="group" aria-label="Filter">${[['', 'All'], ['bird', 'Birds'], ['reptile', 'Reptiles'], ['amphibian', 'Amphibians'], ['insect', 'Insects']].map(([k, l]) => `<button class="${st.cat === k ? 'on' : ''}" data-cat="${k}" aria-pressed="${st.cat === k}">${l}</button>`).join('')}</div>
-  <div id="hits"></div>
+  return `<input class="search" id="q" type="search" placeholder="Search bear, gator, monarch, Anolis…" value="${esc(st.q)}" aria-label="Search the field guide">
+  <div class="chips" role="group" aria-label="Filter">${[['', 'All'], ['mammal', 'Mammals'], ['bird', 'Birds'], ['reptile', 'Reptiles'], ['amphibian', 'Amphibians'], ['fish', 'Fish and sea'], ['insect', 'Insects'], ['spider', 'Spiders and kin']].map(([k, l]) => `<button class="${st.cat === k ? 'on' : ''}" data-cat="${k}" aria-pressed="${st.cat === k}">${l}</button>`).join('')}</div>
+  <div class="tiles" style="margin:0 0 12px"><a class="tl o" href="#/insects"><i>🐞</i><span><b>Insect almanac</b><br><span>Bodies, life cycles, month by month</span></span></a><a class="tl e" href="#/tracks"><i>🐾</i><span><b>Identify a track</b><br><span>Upload a photo, get matches</span></span></a></div>
+  <p class="mut" id="cnt" style="margin:0 0 8px"></p><div id="hits"></div>
   <p style="margin-top:14px"><a class="lnk" href="#/who">Not sure what it was? Who did I see?</a></p>${foot()}`;
 };
 function drawHits(st) {
   const f = st.q.trim().toLowerCase();
   const hits = A.filter(a => (!st.cat || a.category === st.cat) && (!f || [a.common, a.scientific, ...(a.aliases || [])].some(n => n.toLowerCase().includes(f))));
+  const ce = $('#cnt'); if (ce) ce.textContent = `${hits.length} of ${A.length} animals, all free`;
   $('#hits').innerHTML = hits.length
     ? `<div class="grid">${hits.map(a => `<a class="tile" href="#/animal/${a.id}"><img src="${photo(a.id)}" alt="" loading="lazy"><small>${a.category.toUpperCase()} ${pill(a)}</small><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i></a>`).join('')}</div>`
     : '<p class="mut">No animals match yet. Try another name.</p>';
@@ -169,9 +171,11 @@ V.animal = (st) => {
   ${card('Where and when', `<p>${esc(s.habitat)}</p><div class="months" aria-label="Months you are most likely to see it">${s.months.map((v, k) => `<span><i style="opacity:${[.1, .35, .65, 1][v]}"></i>${'JFMAMJJASOND'[k]}</span>`).join('')}</div>`, { f: 1 })}
   ${card('Look-alikes', s.similar.map(x => `<p><b>${esc(x.name)}:</b> ${esc(x.how)}</p>`).join(''), { f: 1 })}
   ${card('Watch safely', `<p>${esc(s.etiquette)}</p>`, { f: 1, w: 1 })}
+  ${moreSections(a)}
   <div class="eyb">Learn</div>
   ${card('How it survives', l.adaptations.map(x => `<p><b>${esc(x.title)}</b><br>${esc(x.text)}</p>`).join(''), { f: 1 })}
   ${card('History', `<p>${esc(l.history.overview)}</p>`, { f: 1 })}
+  ${learnMore(a)}
   ${talesFor(a.id)}
   <div class="eyb">Lessons</div>
   ${card('Wide World lessons', a.lessons.map(x => `<p><b style="color:var(--acc)">${esc(G.grades[x.grade] || 'Grade ' + x.grade)}</b> <span class="mut">Q${x.quarter} · ${esc(x.code)}</span><br>${esc(x.activity)}</p>`).join(''), { f: 1 })}
@@ -210,9 +214,9 @@ V.who = (st) => {
 
 /* Tracks game */
 const TRACKS = [
-  ['black-bear', 'Florida black bear', null, 'Five toes in an arc over a wide heel pad, with claw marks in front. The big toe is on the outside.', "Florida's only bear. A male can weigh more than 400 pounds, yet it mostly eats acorns, berries and insects."],
-  ['raccoon', 'Raccoon', null, 'Five long fingers like a tiny human hand. The hind foot is longer than the front.', 'Raccoons feel their food with their front paws, which have thousands of nerve endings.'],
-  ['white-tailed-deer', 'White-tailed deer', null, 'Two pointed halves that make an upside-down heart. The point shows which way it walked.', 'The tiny Key deer, found only in the Florida Keys, is a kind of white-tailed deer no bigger than a large dog.'],
+  ['black-bear', 'Florida black bear', 'florida-black-bear', 'Five toes in an arc over a wide heel pad, with claw marks in front. The big toe is on the outside.', "Florida's only bear. A male can weigh more than 400 pounds, yet it mostly eats acorns, berries and insects."],
+  ['raccoon', 'Raccoon', 'raccoon', 'Five long fingers like a tiny human hand. The hind foot is longer than the front.', 'Raccoons feel their food with their front paws, which have thousands of nerve endings.'],
+  ['white-tailed-deer', 'White-tailed deer', 'white-tailed-deer', 'Two pointed halves that make an upside-down heart. The point shows which way it walked.', 'The tiny Key deer, found only in the Florida Keys, is a kind of white-tailed deer no bigger than a large dog.'],
   ['great-blue-heron', 'Great blue heron', 'great-blue-heron', 'Three long, thin toes forward and one toe pointing back. The prints are in a nearly straight line.', "A heron's back toe lets it grip branches. It nests high in trees in big groups called rookeries."],
   ['american-alligator', 'American alligator', 'american-alligator', 'Five toes on the front foot, four long toes on the hind foot, and a wide groove where the tail drags.', "Alligators walk with their bellies off the ground in a 'high walk', but slide on them into the water."],
   ['gopher-tortoise', 'Gopher tortoise', 'gopher-tortoise', 'Round, flat prints with short claw scratches in front, in two rows close together.', 'Its front legs are shaped like shovels for digging burrows that can reach 40 feet long.'],
@@ -223,10 +227,10 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 let game = null;
 const newGame = () => { game = { order: shuffle(TRACKS), r: 0, score: 0, pick: null, choices: null }; };
 V.tracks = () => {
-  nb('Whose track?', '', game && game.r > 0 ? '<button data-newgame>Restart</button>' : '');
+  nb(game ? 'Whose track?' : 'Tracks', '', game && game.r > 0 ? '<button data-newgame>Restart</button>' : '');
   if (!game) {
-    return `<div class="gamecard"><div class="cover" style="background-image:url('${BASE}img/sand.jpg');min-height:220px"><div class="disp">Whose <em>track?</em></div><p>Eight tracks pressed into Florida sand. Read the clue, pick the animal.</p></div>
-    <p class="mut">Best score: <b>${best.get()} of 8</b></p><button class="bt w" data-newgame>Play</button>
+    return tidView() + `<div class="eyb">Game</div><div class="gamecard"><div class="cover" style="background-image:url('${BASE}img/sand.jpg');min-height:220px"><div class="disp">Whose <em>track?</em></div><p>Eight tracks pressed into Florida sand. Read the clue, pick the animal.</p></div>
+    <p class="mut">Best score: <b>${best.get()} of 8</b></p><button class="bt w" data-newgame>Play Whose track?</button>
     ${card('How to read tracks', ul(['Count the toes. Mammals usually show four or five, birds three or four.', 'Look for claw marks in front of the toes. Cats hide theirs, bears and raccoons do not.', 'Measure the gap between prints. A longer gap means the animal was moving faster.', 'Follow the line. A tail drag or belly slide tells you it was a reptile.']), { f: 1 })}</div>`;
   }
   if (game.r >= game.order.length) {
@@ -234,7 +238,7 @@ V.tracks = () => {
     const top = game.score >= 6;
     return `<div class="gamecard" style="text-align:center"><div class="big">${game.score}/8</div><div class="h2">${top ? 'Beast mode.' : 'Good tracking.'}</div>
     <p class="mut">${top ? 'You read the sand like a field biologist.' : 'Every track you miss is one you will spot next time.'} Best score: ${best.get()} of 8.</p>
-    <button class="bt w" data-newgame>Play again</button>
+    <button class="bt w" data-newgame>Play again</button> <button class="bt s" data-endgame>Identify a track photo</button>
     ${card('How to read tracks', ul(['Count the toes. Mammals usually show four or five, birds three or four.', 'Look for claw marks in front of the toes.', 'Measure the gap between prints. A longer gap means a faster animal.', 'Follow the line. A tail drag tells you it was a reptile.']), { f: 1 })}</div>`;
   }
   const t = game.order[game.r];
@@ -366,7 +370,7 @@ V.detail = (st) => {
 };
 
 /* Lore, interactive */
-const PARTS = [['people', '🧭', 'People'], ['skills', '🔭', 'Skills'], ['origins', '🌍', 'Origins'], ['tales', '📖', 'Tales'], ['why', '📊', 'Why'], ['game', '🎲', 'Fact or fable?']];
+const PARTS = [['people', '🧭', 'People'], ['humans', '🪶', 'People and animals'], ['skills', '🔭', 'Skills'], ['origins', '🌍', 'Origins'], ['tales', '📖', 'Tales'], ['why', '📊', 'Why'], ['game', '🎲', 'Fact or fable?']];
 const TALE_EMOJI = ['🐢', '🪶', '🐊', '🐘', '🦋', '🐸', '🕷️', '🐢', '🐇', '🐅', '🦢', '🐎', '🐋', '🐦‍⬛'];
 const FF = [
   ['A gopher tortoise burrow can give shelter to more than 350 other kinds of animals.', 1, 'Fact. Snakes, frogs, mice, owls and insects all use tortoise burrows, which is why the tortoise is called a keystone species.'],
@@ -387,7 +391,10 @@ V.lore = (st) => {
   const p = PARTS.some(x => x[0] === st.part) ? st.part : 'people';
   const nav = `<nav class="lore-nav" aria-label="Lore">${PARTS.map(([k, i, l]) => `<a href="#/lore/${k}" ${k === p ? 'aria-current="page"' : ''}><i aria-hidden="true">${i}</i>${l}</a>`).join('')}</nav>`;
   let body = '';
-  if (p === 'people') {
+  if (p === 'humans') {
+    if (st.sub) { const k = L.humans.findIndex(x => x.id === st.sub); if (k >= 0) humanIx = k; st.sub = ''; }
+    body = humansView();
+  } else if (p === 'people') {
     const n = L.naturalists[personIx] || L.naturalists[0];
     body = `<p class="mut">Tap a dot to meet the people who taught the world to watch animals.</p>
     <div class="tline" role="tablist">${L.naturalists.map((x, i) => `<button role="tab" aria-selected="${i === personIx}" class="${i === personIx ? 'on' : ''}" data-person="${i}"><i></i><b>${esc(String(x.years).split(/[–-]/)[0])}</b>${esc(x.name.split(' ').slice(-1)[0])}</button>`).join('')}</div>
@@ -420,6 +427,181 @@ function openTale(i) {
   $('#dlg').showModal();
 }
 
+/* ---------- Track ID: upload a photo of a track, get percentage matches ----------
+   Everything runs in this browser. The photo is never uploaded anywhere. */
+const TQ = [
+  { k: 'shape', w: 4, q: 'What does one print look like?', opts: [['paw', '🐾 Round pad with toes in an arc'], ['hand', '✋ Little hand with long fingers'], ['hoof', '🦌 Two pointed halves (a hoof)'], ['bird', '🐦 Thin toes from one point'], ['web', '🦆 Toes joined by webbing'], ['hop', '🐇 Groups of four, two long and two small'], ['lizard', '🦎 Tiny spread toes with a tail line'], ['frog', '🐸 Small starry prints in pairs'], ['slide', '〰️ No feet, just a slide or crawl']] },
+  { k: 'toes', w: 2, q: 'How many toes can you count on the clearest print?', opts: [['2', '2'], ['3', '3'], ['4', '4'], ['5', '5'], ['0', 'No toes']] },
+  { k: 'claws', w: 1, q: 'Are there claw marks in front of the toes?', opts: [['y', 'Yes, little dots or scratches'], ['n', 'No claw marks']] },
+  { k: 'size', w: 2, q: 'How long is one print?', opts: [['T', 'Under 1 in (smaller than a quarter)'], ['S', '1 to 2.5 in (quarter to half a card)'], ['M', '2.5 to 4 in (about a credit card)'], ['L', 'Over 4 in (bigger than a credit card)']] },
+  { k: 'drag', w: 1, q: 'Is there a line dragged between the prints?', opts: [['y', 'Yes, a tail or belly line'], ['n', 'No line']] },
+];
+const NEAR = { 'lizard|frog': .5, 'bird|web': .5, 'paw|hand': .4, 'hand|lizard': .35, 'paw|hop': .3, 'hoof|paw': .15, 'slide|lizard': .3 };
+const near = (a, b) => NEAR[a + '|' + b] ?? NEAR[b + '|' + a] ?? 0;
+const SZ = 'TSML';
+const prof = a => { const [shape, toes, claws, size, drag] = a.track.p.split(' '); return { shape, toes: toes.split('/'), claws, size, drag }; };
+function keyScore(a, ans) {
+  const p = prof(a); let got = 0, max = 0;
+  for (const q of TQ) {
+    const v = ans[q.k]; if (!v) continue; max += q.w;
+    if (q.k === 'shape') got += q.w * (p.shape === v ? 1 : near(p.shape, v));
+    else if (q.k === 'toes') got += q.w * (p.toes.includes(v) ? 1 : p.toes.some(t => Math.abs(+t - +v) === 1 && +t && +v) ? .5 : 0);
+    else if (q.k === 'size') { const d = Math.abs(SZ.indexOf(p.size) - SZ.indexOf(v)); got += q.w * (d === 0 ? 1 : d === 1 ? .45 : 0); }
+    else got += q.w * (p[q.k] === v ? 1 : 0);
+  }
+  return max ? got / max : null;
+}
+/* Picture features: a small edge-direction map (like a HOG descriptor), compared
+   with the sample prints in every turn and mirror. A best guess, not a lab test. */
+const DS = 96, CELL = 12, NB = 9;
+function grayOf(src, rot, flip) {
+  const c = document.createElement('canvas'); c.width = c.height = DS; const x = c.getContext('2d', { willReadFrequently: true });
+  const s = Math.min(src.width || src.naturalWidth, src.height || src.naturalHeight), w = src.width || src.naturalWidth, h = src.height || src.naturalHeight;
+  x.translate(DS / 2, DS / 2); x.rotate(rot * Math.PI / 2); if (flip) x.scale(-1, 1);
+  x.filter = 'blur(1px)';
+  x.drawImage(src, (w - s) / 2 + s * .08, (h - s) / 2 + s * .08, s * .84, s * .84, -DS / 2, -DS / 2, DS, DS);
+  const d = x.getImageData(0, 0, DS, DS).data, g = new Float32Array(DS * DS);
+  let m = 0; for (let i = 0; i < g.length; i++) { g[i] = .3 * d[i * 4] + .59 * d[i * 4 + 1] + .11 * d[i * 4 + 2]; m += g[i]; }
+  m /= g.length; let v = 0; for (let i = 0; i < g.length; i++) { g[i] -= m; v += g[i] * g[i]; }
+  v = Math.sqrt(v / g.length) || 1; for (let i = 0; i < g.length; i++) g[i] /= v;
+  return g;
+}
+function hog(g) {
+  const n = DS / CELL, H = new Float32Array(n * n * NB + n * n);
+  for (let y = 1; y < DS - 1; y++) for (let x = 1; x < DS - 1; x++) {
+    const i = y * DS + x, gx = g[i + 1] - g[i - 1], gy = g[i + DS] - g[i - DS], mg = Math.hypot(gx, gy);
+    let a = Math.atan2(gy, gx); if (a < 0) a += Math.PI; const b = Math.min(NB - 1, Math.floor(a / Math.PI * NB));
+    const c = (Math.floor(y / CELL) * n + Math.floor(x / CELL)); H[c * NB + b] += mg;
+  }
+  // add a coarse dark-blob map: pressed-in toes read as shadows
+  const off = n * n * NB;
+  for (let y = 0; y < DS; y++) for (let x = 0; x < DS; x++) { const v = g[y * DS + x]; if (v < -.6) H[off + Math.floor(y / CELL) * n + Math.floor(x / CELL)] += -v * 2; }
+  let s = 0; for (const v of H) s += v * v; s = Math.sqrt(s) || 1; for (let i = 0; i < H.length; i++) H[i] /= s;
+  return H;
+}
+const cos = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
+const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+let REF = null;
+async function refs() {
+  if (REF) return REF;
+  REF = await Promise.all(TRACKS.map(async t => ({ t, h: hog(grayOf(await loadImg(trackImg(t.id)), 0, 0)) })));
+  return REF;
+}
+async function photoMatch(dataUrl) {
+  const im = await loadImg(dataUrl), R = await refs();
+  const vars = []; for (let r = 0; r < 4; r++) for (let f = 0; f < 2; f++) vars.push(hog(grayOf(im, r, f)));
+  const sims = R.map(({ t, h }) => ({ gid: t.gid, s: Math.max(...vars.map(v => cos(v, h))) }));
+  const ex = sims.map(x => Math.exp(14 * x.s)), sum = ex.reduce((a, b) => a + b, 0);
+  const out = {}; sims.forEach((x, i) => { out[x.gid] = ex[i] / sum; });
+  return out;
+}
+let tid = { img: null, ans: {}, photo: null, busy: false };
+function tidResults() {
+  const answered = TQ.filter(q => tid.ans[q.k]).length;
+  const pool = A.filter(a => a.track);
+  let rows = [];
+  if (answered) {
+    rows = pool.map(a => { let k = keyScore(a, tid.ans), p = tid.photo && tid.photo[a.id];
+      const s = p != null ? k * .85 + Math.min(1, p * 2.5) * .15 : k * .92;
+      return [s, a]; });
+  } else if (tid.photo) {
+    rows = Object.entries(tid.photo).map(([id, p]) => [p, animal(id)]).filter(r => r[1]);
+  }
+  rows = rows.filter(r => r[0] >= .25).sort((x, y) => y[0] - x[0]).slice(0, 8);
+  if (!rows.length) return answered || tid.photo ? '<p class="mut">No close matches yet. Try answering more questions, or check “Not sure” answers.</p>' : '';
+  return `<div class="eyb">${answered ? 'Best matches' : 'Photo match against our sample prints'}</div>
+  <div class="mlist">${rows.map(([s, a]) => { const pc = Math.round(s * 100); return `<button class="match" data-card="${a.id}"><img src="${photo(a.id)}" alt=""><span class="mi"><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i><span class="bar"><i style="width:${pc}%"></i></span><small>${esc(a.track.text)}</small></span><span class="pc">${pc}%</span></button>`; }).join('')}</div>
+  ${answered ? '' : '<p class="mut" style="font-size:14px">Answer the questions below to match against every animal in the guide, not only our eight sample prints.</p>'}`;
+}
+function tidView() {
+  return `<div class="gamecard tid" id="tid"><div class="h2">Identify a track</div>
+  <p class="mut" style="margin-top:2px">Upload or take a photo of a track. We compare it with our sample prints and the track of every animal in the guide, then show the closest matches. Your photo stays on this device.</p>
+  <label class="bt w upl"><input type="file" accept="image/*" capture="environment" id="tfile" hidden>📷 ${tid.img ? 'Use a different photo' : 'Upload a track photo'}</label>
+  ${tid.img ? `<div class="track"><img src="${tid.img}" alt="Your track photo">${tid.busy ? '<span class="n">Reading…</span>' : ''}</div>` : ''}
+  <p class="mut" style="font-size:13px">Tip: shoot straight down, in low side light, with a coin or key beside the print for size.</p>
+  ${tidResults()}
+  <div class="eyb">Look at your track</div>
+  ${TQ.map(q => `<div class="tq"><b>${esc(q.q)}</b><div class="opts sm">${q.opts.map(([v, l]) => `<button data-tq="${q.k}" data-v="${v}" aria-pressed="${tid.ans[q.k] === v}" class="${tid.ans[q.k] === v ? 'on' : ''}">${esc(l)}</button>`).join('')}</div></div>`).join('')}
+  <div class="btns"><button class="bt s" data-tidreset>Start over</button>${tid.img ? '<a class="bt" href="#/sightings/new">Log it as a sighting</a>' : ''}</div>
+  <p class="mut" style="font-size:13px">Percentages show how closely your track fits each animal. It is a best guess, not a scientific ID. For an expert opinion, post your photo on ${ext('https://www.inaturalist.org/', 'iNaturalist')}.</p></div>`;
+}
+async function tidFile(f) {
+  try { tid.img = await shrink(f); } catch { return toast('That photo could not be read'); }
+  tid.busy = true; tid.photo = null; render(true);
+  try { tid.photo = await photoMatch(tid.img); } catch { toast('Could not compare the photo. Answer the questions instead.'); }
+  tid.busy = false; render(true);
+  const r = document.querySelector('.mlist'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+/* Gallery card: the quick card, with the way into the full almanac page */
+function openCard(id) {
+  const a = animal(id); if (!a) return; const i = a.sections.idr;
+  $('#dlgT').textContent = a.common;
+  $('#dlgB').innerHTML = `<div class="gcard"><img src="${photo(a.id)}" alt="${esc(a.common)}"><div class="gbody"><small>${a.category.toUpperCase()} ${pill(a)}</small><div class="h2">${esc(a.common)}</div><i class="mut">${esc(a.scientific)}</i>
+    <div class="facts">${fact('Size', i.traits.size)}${fact('Eats', i.traits.diet)}${fact('Lives', i.traits.lifespan)}${fact('Range', i.traits.nativeRange)}</div>
+    ${a.track ? `<p><b>Its track:</b> ${esc(a.track.text)}</p>` : ''}
+    <p><b>Spot it:</b> ${esc(a.sections.spot.fieldMarks[0])}</p>
+    <div class="btns"><a class="bt w" href="#/animal/${a.id}" data-close>Open the full almanac page ›</a><a class="bt s" href="#/guide" data-close>Gallery</a></div></div></div>`;
+  $('#dlg').showModal();
+}
+
+/* ---------- Insect almanac ---------- */
+V.insects = () => {
+  nb('Insect almanac', back('#/guide', 'Guide'));
+  const I = L.insects, bugs = A.filter(a => a.category === 'insect' || a.category === 'spider');
+  const mo = new Date().getMonth();
+  const out = bugs.filter(a => a.sections.spot.months[mo] >= 2);
+  return `<div class="cover" style="background-image:url('${photo('zebra-longwing')}');min-height:200px"><div class="disp">Insect <em>almanac</em></div><p>${esc(I.intro)}</p></div>
+  <div class="eyb">Out this month · ${new Date().toLocaleString([], { month: 'long' })}</div>
+  <div class="strip">${out.map(a => `<a class="spot" href="#/animal/${a.id}"><img src="${photo(a.id)}" alt=""><div><b>${esc(a.common)}</b><span>${esc(a.sections.spot.fieldMarks[0])}</span></div></a>`).join('') || '<p class="mut">A quiet month. Check warm afternoons.</p>'}</div>
+  <div class="eyb">All ${bugs.length} insects and spiders in the guide</div>
+  <div class="grid">${bugs.map(a => `<a class="tile" href="#/animal/${a.id}"><img src="${photo(a.id)}" alt="" loading="lazy"><small>${a.category === 'spider' ? 'ARACHNID' : 'INSECT'} ${pill(a)}</small><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i></a>`).join('')}</div>
+  ${card('An insect\'s body', `<div class="facts">${I.anatomy.map(([k, v]) => fact(k, v)).join('')}</div><p class="mut">${esc(I.notinsects)}</p>`)}
+  ${card('Life cycles', I.cycles.map(([t, s, who, ids]) => `<p><b>${esc(t)}</b><br>${esc(s)}<br><span class="mut">${esc(who)}</span><br>${ids.filter(animal).map(id => `<a class="lnk" href="#/animal/${id}">${esc(animal(id).common)}</a>`).join(' · ')}</p>`).join(''))}
+  ${card('The big insect orders', I.orders.map(([o, n, t]) => `<p><b>${esc(n)}</b> <span class="mut">${esc(o)}</span><br>${esc(t)}</p>`).join(''), { f: 1 })}
+  ${card('Month by month', I.calendar.map(([m, t], k) => `<p ${k === mo ? 'style="background:var(--chip);border-radius:10px;padding:6px 8px"' : ''}><b>${esc(m)}</b><br>${esc(t)}</p>`).join(''), { f: 1 })}
+  ${card('Pollinators', `<p>${esc(I.pollinators)}</p>`, { f: 1 })}
+  ${card('How to watch insects', ul(I.watch), { f: 1 })}
+  ${card('Stings and bites: first aid', I.stings.map(([k, v]) => `<p><b>${esc(k)}</b><br>${esc(v)}</p>`).join('') + '<p class="mut">For allergic reactions, call 911.</p>', { f: 1, w: 1 })}
+  ${card('Keep exploring', I.links.map(([u, l]) => `<p>${ext(u, l)}</p>`).join(''), { f: 1 })}
+  ${foot()}`;
+};
+/* ---------- People and animals (Lore) ---------- */
+const SIB = { bricolore: ['/bricolore/', 'BricoLore'], butterlore: ['/butterlore/', 'ButterLore'] };
+let humanIx = 0;
+function humansView() {
+  const H = L.humans, h = H[humanIx] || H[0];
+  return `<p class="mut">How people have lived with animals: food, clothing, tools, trade, names and museums.</p>
+  <div class="hchips" role="tablist">${H.map((x, i) => `<button role="tab" aria-selected="${i === humanIx}" class="${i === humanIx ? 'on' : ''}" data-human="${i}"><i aria-hidden="true">${x.em}</i>${esc(x.title)}</button>`).join('')}</div>
+  <div class="card"><div class="h2">${esc(h.title)}</div><p><b>${esc(h.lead)}</b></p>${h.body.map(t => `<p>${esc(t)}</p>`).join('')}
+  ${h.parts ? `<div class="parts">${h.parts.map(([k, v]) => `<div class="part"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>` : ''}
+  ${h.ranks ? `<div class="ranks">${h.ranks.map(([r, n, m], i) => `<div style="margin-left:${i * 10}px"><small>${esc(r)}</small><b>${esc(n)}</b><span class="mut">${esc(m)}</span></div>`).join('')}</div>` : ''}
+  ${h.timeline ? `<div class="tl2">${h.timeline.map(([y, e]) => `<p><b>${esc(y)}</b> ${esc(e)}</p>`).join('')}</div>` : ''}
+  ${(h.animals || []).filter(animal).length ? `<p>${h.animals.filter(animal).map(id => `<a class="lnk" href="#/animal/${id}">${esc(animal(id).common)}</a>`).join(' · ')}</p>` : ''}
+  ${(h.links || []).map(([u, l]) => `<p>${ext(u, l)}</p>`).join('')}
+  ${(h.more || []).map(([k, l]) => `<p class="sib">${esc(l)} <a href="${SIB[k][0]}">in ${SIB[k][1]}</a></p>`).join('')}
+  <div class="stepnav"><button class="bt s" data-human="${Math.max(0, humanIx - 1)}" ${humanIx ? '' : 'disabled'}>‹ Back</button><span class="mut">${humanIx + 1} of ${H.length}</span><button class="bt s" data-human="${Math.min(H.length - 1, humanIx + 1)}" ${humanIx < H.length - 1 ? '' : 'disabled'}>Next ›</button></div></div>`;
+}
+/* ---------- extra almanac sections on each animal page ---------- */
+function moreSections(a) {
+  const l = a.sections.learn, s = a.sections.spot, t = a.taxonomy, q = encodeURIComponent(a.scientific.replace(/ spp\.$/, ''));
+  let h = '';
+  if (s.behavior || s.when) h += card('Behavior and timing', (s.behavior ? `<p>${esc(s.behavior)}</p>` : '') + (s.when ? `<p><b>When:</b> ${esc(s.when)}</p>` : ''), { f: 1 });
+  if (a.track) h += card('Its track', `<p>${esc(a.track.text)}</p><a class="lnk" href="#/tracks">Identify a track photo</a>`, { f: 1 });
+  return h;
+}
+function learnMore(a) {
+  const l = a.sections.learn, t = a.taxonomy, q = encodeURIComponent(a.scientific.replace(/ spp\.$/, ''));
+  let h = '';
+  if (l.lifeCycle) h += card('Life cycle', `<ol class="lc">${l.lifeCycle.map(x => `<li><b>${esc(x.stage)}</b> ${esc(x.text)}</li>`).join('')}</ol>`, { f: 1 });
+  if (l.ecology) h += card('Food web', `<p>${esc(l.ecology)}</p>`, { f: 1 });
+  if (l.people) h += card('People and this animal', `<p>${esc(l.people)}</p><a class="lnk" href="#/lore/humans">People and animals in Lore</a>`, { f: 1 });
+  if (l.history && l.history.timeline) h += card('Timeline', l.history.timeline.map(x => `<p><b>${esc(x.year)}</b> ${esc(x.event)}</p>`).join(''), { f: 1 });
+  if (t) h += card('Taxonomy', `<div class="ranks">${[['Kingdom', t.kingdom], ['Phylum', t.phylum], ['Class', t.class], ['Order', t.order], ['Family', t.family], ['Genus', t.genus], ['Species', t.species]].map(([r, n], i) => `<div style="margin-left:${i * 8}px"><small>${r}</small><b>${esc(n)}</b></div>`).join('')}</div><a class="lnk" href="#/lore/humans/taxonomy">How naming works</a>`, { f: 1 });
+  const src = (l.sources || []).map(x => `<p>${ext(x.url, x.title)} <span class="mut">${esc(x.publisher || '')}</span></p>`).join('');
+  h += card('Sources and further reading', src + `<p>${ext('https://www.inaturalist.org/taxa/search?q=' + q, 'iNaturalist: photos and map')}</p><p>${ext('https://www.gbif.org/species/search?q=' + q, 'GBIF: world records')}</p><p>${ext('https://en.wikipedia.org/w/index.php?search=' + q, 'Wikipedia')}</p><p>${ext('https://animaldiversity.org/search/?q=' + q, 'Animal Diversity Web, University of Michigan')}</p>`, { f: 1 });
+  return h;
+}
+
 /* ---------- router ---------- */
 const st = { q: '', cat: '', ans: [] };
 function route() {
@@ -436,7 +618,8 @@ function route() {
   else if (a === 'notes' && b === 'journal' && c === 'new') { tab = 'sight'; view = 'jform'; }
   else if (a === 'notes' && b === 'journal' && c) { tab = 'sight'; view = 'jdetail'; st.jid = c; }
   else if (a === 'notes') { tab = 'sight'; view = 'notes'; st.seg = b === 'weather' ? 'weather' : 'journal'; }
-  else if (a === 'lore') { tab = 'lore'; view = 'lore'; st.part = b; }
+  else if (a === 'lore') { tab = 'lore'; view = 'lore'; st.part = b; st.sub = c || ''; }
+  else if (a === 'insects') { tab = 'guide'; view = 'insects'; }
   st.view = view;
   tabsEl.innerHTML = TABS.map(([k, i, l, h]) => `<a href="${h}" ${k === tab ? 'aria-current="page"' : ''}><i aria-hidden="true">${i}</i>${l}</a>`).join('');
   render();
@@ -451,6 +634,7 @@ function render(keepScroll) {
   }
   if ((st.view === 'home' || (st.view === 'notes' && st.seg === 'weather')) && jget(PK, null) && !freshWx()) refreshWx();
   const tw = $('#town'); if (tw) tw.closest('form').addEventListener('submit', e => { e.preventDefault(); findPlace(tw.value.trim()); });
+  const tf = $('#tfile'); if (tf) tf.addEventListener('change', e => { const f = e.target.files[0]; if (f) tidFile(f); });
   if (st.view === 'form') {
     $('#fi').addEventListener('change', async e => {
       const f = e.target.files[0]; if (!f) return;
@@ -465,9 +649,14 @@ function render(keepScroll) {
 
 /* ---------- clicks ---------- */
 document.addEventListener('click', async e => {
-  const b = e.target.closest('button,a[data-open],[data-tale],[data-close],[data-flip]'); if (!b) return;
+  const b = e.target.closest('button,a[data-open],[data-tale],[data-close],[data-flip],[data-card]'); if (!b) return;
   const d = b.dataset;
   if (d.close !== undefined) { $('#dlg').close(); return; }
+  if (d.card) return openCard(d.card);
+  if (d.tq) { tid.ans[d.tq] = tid.ans[d.tq] === d.v ? undefined : d.v; return render(true); }
+  if (d.tidreset !== undefined) { tid = { img: null, ans: {}, photo: null, busy: false }; return render(); }
+  if (d.endgame !== undefined) { game = null; return render(); }
+  if (d.human !== undefined) { humanIx = +d.human; return render(true); }
   if (d.tale !== undefined) { e.stopPropagation(); return openTale(+d.tale); }
   if (d.flip !== undefined) { if (e.target.closest('a')) return; b.classList.toggle('on'); return; }
   if (d.find !== undefined) return findPlace(($('#town') || {}).value?.trim());

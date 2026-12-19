@@ -235,3 +235,28 @@ dialog::backdrop{background:rgba(8,16,24,.6);backdrop-filter:blur(3px)}
 dialog .dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--deep);color:var(--gold)}
 dialog .dh b{font:900 20px Fraunces,serif}.dialog-body{padding:18px}
 dialog .dh button{border:0;background:none;color:var(--gold);font:700 16px Inter;cursor:pointer;min-height:40px}
+/* track ID, gallery card, insect almanac, people and animals */
+.pill.nn{background:#EDE3C9;color:#6B5418}
+.tid .upl{display:inline-flex;cursor:pointer;margin:6px 0 10px}
+.tq{margin:12px 0}.tq b{display:block;margin-bottom:6px}
+.opts.sm{display:flex;flex-wrap:wrap;gap:8px}.opts.sm button{flex:0 1 auto;padding:9px 12px;font-size:14px;text-align:left}
+.opts.sm button.on{background:var(--deep);color:var(--gold);border-color:var(--deep)}
+.mlist{display:grid;gap:10px;margin:6px 0 14px}
+.match{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;font:inherit;color:inherit}
+.match:hover{border-color:var(--gold)}
+.match img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none}
+.match .mi{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.match .mi i{color:var(--muted);font-size:13px}
+.match .mi small{color:var(--muted);font-size:12px;line-height:1.35}
+.match .bar{display:block;height:7px;background:var(--soft);border-radius:9px;overflow:hidden;margin:3px 0}.match .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--gold));border-radius:9px}
+.match .pc{font:900 22px Fraunces,Georgia,serif;color:var(--acc);flex:none;min-width:58px;text-align:right}
+.gcard img{width:100%;max-height:300px;object-fit:cover;border-radius:14px}.gcard .gbody{padding:8px 2px}.gcard small{font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--muted)}
+.hchips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:thin}
+.hchips button{flex:none;display:flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font:600 14px Inter,sans-serif;cursor:pointer;color:var(--ink)}
+.hchips button.on{background:var(--deep);color:var(--gold);border-color:var(--deep)}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:10px 0}
+.part{background:var(--chip);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:14px}.part b{color:var(--acc)}
+.ranks{display:grid;gap:4px;margin:8px 0}.ranks div{display:flex;gap:10px;align-items:baseline;border-left:3px solid var(--gold);padding:3px 10px;background:var(--chip);border-radius:0 8px 8px 0}
+.ranks small{width:62px;flex:none;font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}.ranks b{font-style:italic}
+.tl2 p{border-left:3px solid var(--gold);padding-left:10px}
+.sib{font-size:14px;color:var(--muted);margin:6px 0}.sib a{color:var(--muted);text-decoration:underline}
+ol.lc{padding-left:20px}ol.lc li{margin:4px 0}
