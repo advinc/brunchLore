@@ -14,6 +14,7 @@
   color: "#6BCB77"
   accent: "#285C40"   # main color of the app icon (website menu)
   icon: /assets/spread/bloomlore.png
+  icon_dark: /assets/spread/bloomlore-dark.png   # shown when the reader's device is in dark mode
   blurb: "Plant guide: grow, harvest, sell"
   url: /bloomlore/guide/
   status: app_soon
@@ -42,8 +43,9 @@
   name: BurrowLore
   emoji: "🐇"
   color: "#E8A87C"
-  accent: "#4A5A6A"   # main color of the app icon (website menu)
+  accent: "#C9822E"   # main color of the app icon (website menu)
   icon: /assets/spread/burrowlore.png
+  icon_dark: /assets/spread/burrowlore-dark.png   # shown when the reader's device is in dark mode
   blurb: "First letters and numbers, ages 3 to 5"
   url: /burrowlore/
   status: app_soon

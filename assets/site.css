@@ -34,6 +34,7 @@ a { color: var(--num); }
 .top .spread-menu a.lore:hover, .spread-menu a.lore:focus-visible { background: color-mix(in srgb, var(--c) 36%, transparent); }
 /* Real app icons in the tiles; each row takes its accent from its own icon. */
 .spread-menu .lore i img { width: 40px; height: 40px; border-radius: 10px; display: block; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c) 60%, #fff); }
+.spread-menu .lore i picture { display: block; }
 .spread-menu .lore.soon { opacity: .75; border-left-style: dashed; }
 /* On phones and small tablets the pill can sit anywhere in the wrapped nav, so the menu hangs full width under the header and always stays on screen. */
 @media (max-width: 720px) { .top { position: relative; } .spread { position: static; } .spread-menu { top: calc(100% - 4px); left: 20px; right: 20px; width: auto; max-width: none; } }
