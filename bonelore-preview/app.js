@@ -36,13 +36,13 @@
     return box;
   }
   document.querySelectorAll('.foldall button').forEach((b) => b.addEventListener('click', () => document.querySelectorAll(`${b.dataset.fold} details`).forEach((d) => { d.open = b.dataset.open === '1'; })));
-  // Sections inside a page fold open and closed; this opens one and brings it into view.
-  function openGroup(id, scroll) {
-    const d = document.getElementById(id); if (!d) return; d.open = true;
-    if (scroll) setTimeout(() => d.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+  // Tabs inside a page
+  document.querySelectorAll('.seg').forEach((seg) => seg.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-t]'); if (!b) return; showSeg(seg, b.dataset.t);
+  }));
+  function showSeg(seg, id) {
+    seg.querySelectorAll('button[data-t]').forEach((x) => { x.classList.toggle('on', x.dataset.t === id); x.setAttribute('aria-selected', x.dataset.t === id); document.getElementById(x.dataset.t).classList.toggle('on', x.dataset.t === id); });
   }
-  window.BoneloreOpenGroup = openGroup;
-
 
   /* ---------------- routing ---------------- */
   const views = ['solve', 'practice', 'watch', 'subjects', 'calculators', 'wonders', 'game', 'research'];
@@ -54,7 +54,7 @@
     views.forEach((x) => { $('#v-' + x).classList.toggle('on', x === v); });
     document.querySelectorAll('#tabs a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
     if (v === 'solve' && arg) { $('#q').value = arg; solve(); }
-    if (v === 'practice' && arg && E.GEN[arg]) { openGroup('pt-side'); $('#ptopic').value = arg; newPractice(); }
+    if (v === 'practice' && arg && E.GEN[arg]) { showSeg($('.seg[data-group=practice]'), 'pt-side'); $('#ptopic').value = arg; newPractice(); }
     if (v === 'watch') showWatch(arg);
     if (v === 'subjects' && arg) { arg.split(',').forEach((id) => picked.add(id)); renderSubjects(); }
     if (v === 'wonders' && window.BoneloreWonders) window.BoneloreWonders.show(arg);
@@ -313,17 +313,18 @@
   C.SUBJECTS.forEach((s) => $('#subjGrid').append(h('button', { class: 'subj', type: 'button', 'data-id': s.id, onclick: () => { picked.has(s.id) ? picked.delete(s.id) : picked.add(s.id); renderSubjects(); } }, h('span', { class: 'e' }, s.emoji), h('span', { class: 'nm' }, s.name), h('span', { class: 'small muted' }, s.group === 'science' ? 'Science' : 'Math'))));
   function renderSubjects() {
     document.querySelectorAll('.subj').forEach((b) => b.classList.toggle('on', picked.has(b.dataset.id)));
-    const out = $('#subjOut'); out.innerHTML = '';
+    const out = $('#subjOut');
+    const was = {}; out.querySelectorAll('details[data-subject]').forEach((d) => { was[d.dataset.subject] = d.open; }); // adding a subject keeps the others as they were
+    out.innerHTML = '';
     C.SUBJECTS.filter((s) => picked.has(s.id)).forEach((s) => {
       const card = h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, `${s.emoji} ${s.name}`), h('p', { class: 'muted' }, s.blurb));
-      card.dataset.subject = s.id;
       if (s.practice && s.practice.length) {
         card.append(h('h3', {}, 'Practice side by side'));
         const chips = h('div', { class: 'chips' }); s.practice.forEach((g) => chips.append(h('a', { class: 'chip', href: `#practice=${g}` }, GEN_NAMES[g]))); card.append(chips);
       }
       if (s.tools && s.tools.length) {
         card.append(h('h3', {}, 'Formula tools (with steps)'));
-        s.tools.forEach((t) => card.append(toolCard(t)));
+        s.tools.forEach((t) => card.append(foldCard(toolCard(t), false)));
       }
       card.append(h('h3', {}, 'Videos'));
       const vl = h('ul', { class: 'links' });
@@ -350,7 +351,7 @@
           d.append(ul); card.append(d);
         });
       }
-      out.append(foldCard(sectionize(card, true), true));
+      const d = foldCard(sectionize(card, false), was[s.id] !== false); d.dataset.subject = s.id; out.append(d);
     });
     if (!picked.size) out.append(h('p', { class: 'muted' }, 'Tap one or more subjects above.'));
     $('#subjPicked').textContent = picked.size ? `(${C.SUBJECTS.filter((s) => picked.has(s.id)).map((s) => s.name).join(', ')})` : '';
@@ -515,7 +516,7 @@
     const out = $('#calcOut'); out.innerHTML = '';
     const card = h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, c.name), h('p', { class: 'muted' }, c.note));
     c.sections.forEach(([title, steps]) => { card.append(h('h3', {}, title)); card.append(h('ol', {}, ...steps.map((s) => h('li', {}, ...keyify(s))))); });
-    out.append(sectionize(card, true));
+    out.append(foldCard(sectionize(card, false), true));
   }
   renderCalc();
 
@@ -523,7 +524,7 @@
   C.RESEARCH.forEach((g) => {
     const ul = h('ul', { class: 'links' });
     g.items.forEach(([n, u, d]) => ul.append(h('li', {}, ext(u, n), h('div', { class: 'd' }, d))));
-    $('#researchOut').append(foldCard(h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, g.group), ul), !$('#researchOut').children.length));
+    $('#researchOut').append(foldCard(h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, g.group), ul), false));
   });
 
   /* ---------------- proof: put the answer back in ---------------- */
@@ -606,7 +607,7 @@
   function printNow(what) {
     document.body.classList.add('print-' + what);
     const opened = [];
-    document.querySelectorAll('#out details:not([open])').forEach((d) => { d.open = true; opened.push(d); });
+    document.querySelectorAll('#out details:not([open]), #sheet details.keypage:not([open])').forEach((d) => { d.open = true; opened.push(d); });
     const done = () => { document.body.classList.remove('print-' + what); opened.forEach((d) => { d.open = false; }); };
     const bridge = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.bonelore;
     if (bridge) { window.BonelorePrintDone = done; bridge.postMessage({ action: 'print', title: what === 'sheet' ? ($('#wsTitle').value || 'Worksheet') : 'Bonelore solution' }); return; } // the iPhone app calls BonelorePrintDone when the print sheet closes
@@ -731,7 +732,7 @@
         kl.append(li);
       });
       if (key === 'answers') kp.append(h('div', { class: 'row noprint', style: 'margin-bottom:8px' }, h('button', { class: 'btn sm ghost', type: 'button', onclick: () => kl.querySelectorAll('details.wsol').forEach((d) => { d.open = true; }) }, 'Show all worked solutions')));
-      kp.append(kl); sheet.append(kp);
+      kp.append(kl); sheet.append(foldCard(kp, true));
     }
   }
   $('#wsMake').addEventListener('click', makeSheet);

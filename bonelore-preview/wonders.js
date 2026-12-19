@@ -194,7 +194,7 @@
     }
     live.push(draw);
     const links = h('div', { class: 'small wlinks' }, 'Read more: ', ...p.links.flatMap(([t, u], i) => [i ? ' · ' : '', ext(u, t)]));
-    return h('details', { class: 'card fold wonder' }, h('summary', {}, h('span', { class: 'wemj' }, p.emoji), p.name),
+    return h('details', { class: 'sub wonder' }, h('summary', {}, h('span', { class: 'wemj' }, p.emoji), p.name),
       h('div', { class: 'wgrid' },
         h('div', {}, cv, cap, h('label', { class: 'small muted wknob' }, p.knob.label, ' ', out, slider)),
         h('div', {}, h('div', { class: 'weq' }, tex(p.tex, true)), h('p', {}, p.text), h('p', { class: 'small wlook' }, '👀 ', p.look), links)));
@@ -216,20 +216,20 @@
   }
   function build() {
     if (built) return; built = true;
-    const ph = $('#wPhen'); W.PHENOMENA.forEach((p) => ph.append(phenCard(p))); ph.firstElementChild.open = true;
+    const ph = $('#wPhen'); W.PHENOMENA.forEach((p) => ph.append(phenCard(p)));
+    $('#wn-patterns').addEventListener('toggle', (e) => { if (e.target.id === 'wn-patterns' && e.target.open) setTimeout(redraw, 20); });
     ph.addEventListener('toggle', (e) => { if (e.target.open) { const i = [...ph.children].indexOf(e.target); setTimeout(() => live[i] && live[i](), 20); } }, true);
-    const eq = $('#wEq'); W.EQUATIONS.forEach((e, i) => eq.append(h('figure', { class: 'eqcard', style: `--eh:${(i * 37 + 200) % 360}` }, h('div', { class: 'eqbig' }, tex(e.tex, true)), h('figcaption', {}, h('b', {}, e.name), h('span', { class: 'small' }, e.who), h('span', { class: 'small' }, e.why)))));
+    const eq = $('#wEq'); W.EQUATIONS.forEach((e, i) => eq.append(h('details', { class: 'sub' }, h('summary', {}, h('span', {}, e.name, h('span', { class: 'small muted' }, ` · ${e.who}`))), h('figure', { class: 'eqcard', style: `--eh:${(i * 37 + 200) % 360}` }, h('div', { class: 'eqbig' }, tex(e.tex, true)), h('figcaption', {}, h('b', {}, e.name), h('span', { class: 'small' }, e.who), h('span', { class: 'small' }, e.why))))));
     const pe = $('#wPeople'); const eras = [...new Set(W.PEOPLE.map((p) => p.era))];
-    const chips = h('div', { class: 'chips', style: 'margin-bottom:10px' }); let on = 'All';
-    const grid = h('div', { class: 'people' });
-    const show = () => { grid.innerHTML = ''; W.PEOPLE.filter((p) => on === 'All' || p.era === on).forEach((p) => grid.append(personCard(p, W.PEOPLE.indexOf(p)))); chips.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', c.textContent === on)); };
-    ['All', ...eras].forEach((e) => chips.append(h('button', { class: 'chip', type: 'button', onclick: () => { on = e; show(); } }, e)));
-    pe.append(chips, grid); show();
+    eras.forEach((era) => {
+      const folk = W.PEOPLE.filter((p) => p.era === era);
+      pe.append(h('details', { class: 'sub' }, h('summary', {}, h('span', {}, era, h('span', { class: 'small muted' }, ` · ${folk.length} people`))), h('div', { class: 'people' }, folk.map((p) => personCard(p, W.PEOPLE.indexOf(p))))));
+    });
     const tl = $('#wTimeline'); W.TIMELINE.forEach(([when, what, u]) => tl.append(h('li', {}, h('b', {}, when), h('span', {}, what, ' ', ext(u, 'Read')))));
-    const so = $('#wSources'); W.SOURCES.forEach((g) => { const ul = h('ul', { class: 'links' }); g.items.forEach(([n, u, d]) => ul.append(h('li', {}, ext(u, n), h('div', { class: 'd' }, d)))); so.append(h('h3', {}, g.group), ul); });
-    // draw the first open pattern
-    setTimeout(() => live[0] && live[0](), 30);
+    const so = $('#wSources'); W.SOURCES.forEach((g) => { const ul = h('ul', { class: 'links' }); g.items.forEach(([n, u, d]) => ul.append(h('li', {}, ext(u, n), h('div', { class: 'd' }, d)))); so.append(h('details', { class: 'sub' }, h('summary', {}, g.group), ul)); });
   }
-  let redrawT; window.addEventListener('resize', () => { clearTimeout(redrawT); redrawT = setTimeout(() => { if (!built) return; document.querySelectorAll('#wPhen details[open]').forEach((d) => { const i = [...d.parentNode.children].indexOf(d); live[i] && live[i](); }); }, 200); });
-  window.BoneloreWonders = { show(arg) { build(); if (arg && document.getElementById('wn-' + arg)) { document.querySelectorAll('#v-wonders details.group').forEach((d) => { d.open = d.id === 'wn-' + arg; }); window.BoneloreOpenGroup('wn-' + arg, true); } } };
+  // Open patterns are drawn again when the screen turns or the Patterns section opens, since a closed canvas does not have a width.
+  function redraw() { document.querySelectorAll('#wPhen details[open]').forEach((d) => { const i = [...d.parentNode.children].indexOf(d); live[i] && live[i](); }); }
+  let redrawT; window.addEventListener('resize', () => { clearTimeout(redrawT); redrawT = setTimeout(() => { if (built) redraw(); }, 200); });
+  window.BoneloreWonders = { show(arg) { build(); if (arg) { const d = document.getElementById('wn-' + arg); if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ block: 'center' }), 30); } } } };
 })();

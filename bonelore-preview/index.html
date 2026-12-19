@@ -6,7 +6,6 @@
 <title>Bonelore: step-by-step math, free and private</title>
 <meta name="description" content="Type any math problem and see it solved step by step, with links to matching problems in free OpenStax textbooks. Practice side by side, watch free videos, and learn your graphing calculator.">
 <link rel="canonical" href="https://brunchlore.com/bonelore/">
-<!-- Preview copy of /bonelore/ for review. Remove after publishing. -->
 <meta name="theme-color" content="#1B2333">
 <meta property="og:title" content="Bonelore: step-by-step math">
 <meta property="og:description" content="Type a problem, see every step, practice side by side. Free textbooks, videos and graphing calculator guides. Bonelore does not need an account or track you.">
@@ -24,6 +23,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
 <meta name="robots" content="noindex, nofollow">
+<!-- Preview copy of /bonelore/ for review. Remove after publishing. -->
 </head>
 <body>
 <header class="top"><div class="in">
@@ -52,11 +52,10 @@
       <div class="row"><button class="btn" id="go">Solve step by step</button><button class="btn ghost" id="photoBtn" type="button">📷 Photo of homework</button><input type="file" id="photoIn" accept="image/*" capture="environment" hidden></div>
       <label class="small muted" style="display:block;margin-top:8px"><input type="checkbox" id="onebyone" checked> Hide each step until I tap it</label>
       <div id="photoOut"></div>
-      <p class="small muted" style="margin:10px 0 0">Try:</p>
-      <div class="chips" id="examples"></div>
+      <details class="sub"><summary>Try an example</summary><div class="chips" id="examples"></div></details>
     </div>
     <div id="out"></div>
-    <div class="card" id="recentCard" hidden><h3 style="margin-top:0">Recent</h3><div class="chips" id="recent"></div><p class="small muted">Recent problems stay in this browser only. <a href="#" id="clearRecent">Clear</a></p></div>
+    <details class="card fold" id="recentCard" hidden><summary>Recent problems</summary><div class="chips" id="recent"></div><p class="small muted">Recent problems stay in this browser only. <a href="#" id="clearRecent">Clear</a></p></details>
     <details class="card small fold"><summary>What you can type</summary>
       <table>
         <tr><td>Arithmetic</td><td><code>3 + 4*(2 - 5)^2</code>, <code>2/3 + 1/6</code></td></tr>
@@ -76,25 +75,28 @@
   <section class="view" id="v-practice">
     <h1>Practice side by side</h1>
     <p class="muted">Work a problem side by side with an example, or make a printable worksheet.</p>
-    <details class="group" id="pt-side" open><summary>🧩 Side by side</summary>
+    <div class="seg" role="tablist" data-group="practice"><button type="button" role="tab" data-t="pt-side" class="on">🧩 Side by side</button><button type="button" role="tab" data-t="pt-sheet">🖨️ Worksheets</button></div>
+    <div class="segpane on" id="pt-side">
     <p class="small muted">On the left, a worked example you reveal one step at a time. On the right, a problem just like it for you. Type each step and Bonelore checks it.</p>
     <div class="card"><label class="small muted" for="ptopic">Topic</label><select id="ptopic"></select>
       <div class="row" style="margin-top:10px"><button class="btn sm" id="pnew">New problems</button></div></div>
     <div class="split" id="practiceSplit">
-      <div class="card pane"><h3>Worked example</h3><div class="prob" id="exProb"></div><ol class="steps" id="exSteps"></ol>
-        <div class="row"><button class="btn sm" id="exNext">Show next step</button><button class="btn sm ghost" id="exAll">Show all</button></div></div>
-      <div class="card pane"><h3>Your turn</h3><div class="prob" id="myProb"></div>
+      <details class="card pane fold" open><summary>Worked example</summary><div class="prob" id="exProb"></div><ol class="steps" id="exSteps"></ol>
+        <div class="row"><button class="btn sm" id="exNext">Show next step</button><button class="btn sm ghost" id="exAll">Show all</button></div></details>
+      <details class="card pane fold" open><summary>Your turn</summary><div class="prob" id="myProb"></div>
         <ul class="tries" id="tries"></ul>
         <div class="line"><input id="myLine" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Type your next step"><button class="btn sm" id="myCheck">Check</button></div>
         <div class="row"><button class="btn sm ghost" id="myHint">Hint</button><button class="btn sm ghost" id="myAnswer">Show answer</button><button class="btn sm ghost" id="mySolve">Show solution</button></div>
-        <ol class="steps" id="mySteps" style="margin-top:10px"></ol></div>
+        <ol class="steps" id="mySteps" style="margin-top:10px"></ol></details>
     </div>
-    </details>
-    <details class="group" id="pt-sheet"><summary>🖨️ Printable worksheets</summary>
+    </div>
+    <div class="segpane" id="pt-sheet">
+    <h2 id="worksheet">Printable worksheet maker</h2>
     <div class="card" id="wsForm">
       <p class="small muted" style="margin-top:0">Pick topics and how many problems. Bonelore makes new random problems each time and solves every one, so the answer key is ready to print too.</p>
       <label class="small muted" for="wsTitle">Title</label><input class="f" id="wsTitle" value="Practice worksheet">
-      <p class="small muted" style="margin:12px 0 4px">Topics</p><div class="chips" id="wsTopics"></div>
+      <details class="sub" style="margin-top:12px" open><summary>Topics</summary><div class="chips" id="wsTopics"></div></details>
+      <details class="sub"><summary>Length, answer key and layout</summary>
       <div class="vars" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:12px">
         <div><label class="small muted" for="wsCount">Problems</label><select id="wsCount"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div>
         <div><label class="small muted" for="wsKey">Answer key</label><select id="wsKey"><option value="full" selected>Full worked solutions</option><option value="answers">Answers only</option><option value="none">Leave out the answer key</option></select></div>
@@ -102,25 +104,22 @@
       </div>
       <label class="small muted" style="display:block;margin-top:10px"><input type="checkbox" id="wsName" checked> Name and date lines</label>
       <label class="small muted" style="display:block"><input type="checkbox" id="wsSpace" checked> Room to work under each problem</label>
+      </details>
       <div class="row" style="margin-top:12px"><button class="btn sm" id="wsMake">Make a new worksheet</button><button class="btn sm ghost" id="wsPrint">🖨️ Print</button></div>
     </div>
     <div id="sheet"></div>
-    </details>
+    </div>
   </section>
 
   <section class="view" id="v-watch">
     <h1>Watch and learn</h1>
     <p class="muted">An endless feed of lessons from math channels teachers trust. Videos open on YouTube.</p>
-    <details class="group" id="wt-feed" open><summary>▶ Video feed</summary>
-    <details class="card fold" id="watchPick" open><summary>Subjects <span class="small muted" id="watchPicked"></span></summary><div class="chips" id="watchChips"></div></details>
+    <details class="card fold" id="watchPick"><summary>Subjects <span class="small muted" id="watchPicked"></span></summary><div class="chips" id="watchChips"></div></details>
+    <details class="card fold"><summary>⭐ The channels, and why teachers trust them</summary><div id="watchWhy"></div></details>
     <div id="watchOwn"></div>
     <details class="card fold" open><summary>Videos</summary>
     <div id="watchFeed"></div>
     <div class="row" style="margin:10px 0 0"><button class="btn sm" id="watchMore">Keep watching: load more</button><button class="btn sm ghost" id="watchShuffle">Shuffle</button></div>
-    </details>
-    </details>
-    <details class="group" id="wt-why"><summary>⭐ Why these channels</summary>
-    <div class="card" id="watchWhy"></div>
     </details>
   </section>
 
@@ -145,14 +144,21 @@
   <section class="view" id="v-wonders">
     <h1>Wonders of math</h1>
     <p class="muted">Famous patterns you can play with, the most beautiful equations, the people who found them, and where to read more. Free for everyone, always.</p>
-    <details class="group" id="wn-patterns" open><summary>🌀 Patterns</summary><p class="small muted">Tap a pattern to open it, then move the slider. Every picture is drawn on your device.</p><div id="wPhen"></div></details>
-    <details class="group" id="wn-equations"><summary>✨ Beautiful equations</summary><p class="small muted">Equations mathematicians call beautiful, and what each one says in plain words.</p><div class="eqgrid" id="wEq"></div></details>
-    <details class="group" id="wn-people"><summary>🧑‍🏫 Mathematicians</summary><p class="small muted">Mathematicians from every part of the world and every age, with the equation each is known for. Tap a name's links to read their full story.</p><div id="wPeople"></div></details>
-    <details class="group" id="wn-history"><summary>📜 History and where to read more</summary>
-      <details class="card fold" open><summary>Timeline: 20,000 years of math</summary><ol class="timeline" id="wTimeline"></ol></details>
-      <details class="card fold" open><summary>Encyclopedias, national archives and history organizations</summary><div id="wSources"></div></details>
-      <p class="card small">🧑‍🏫 Want a person to explain it? See <a href="#research">tutors and homework help</a>: free volunteer tutors, library tutors and paid tutoring sites.</p>
-    </details>
+    <details class="card fold big" id="wn-patterns"><summary><span class="wemj">🌀</span><span><b>Patterns</b><span class="small muted">12 famous patterns to play with</span></span></summary>
+      <p class="small muted">Tap a pattern to open it, then move the slider. Every picture is drawn on your device.</p>
+      <div class="row foldall"><button class="btn sm ghost" type="button" data-fold="#wPhen" data-open="1">Open all</button><button class="btn sm ghost" type="button" data-fold="#wPhen" data-open="0">Close all</button></div><div id="wPhen"></div></details>
+    <details class="card fold big" id="wn-equations"><summary><span class="wemj">✨</span><span><b>Equations</b><span class="small muted">14 beautiful equations in plain words</span></span></summary>
+      <p class="small muted">Equations mathematicians call beautiful, and what each one says in plain words.</p>
+      <div class="row foldall"><button class="btn sm ghost" type="button" data-fold="#wEq" data-open="1">Open all</button><button class="btn sm ghost" type="button" data-fold="#wEq" data-open="0">Close all</button></div><div id="wEq"></div></details>
+    <details class="card fold big" id="wn-people"><summary><span class="wemj">🧑‍🏫</span><span><b>People</b><span class="small muted">31 mathematicians, from ancient times to today</span></span></summary>
+      <p class="small muted">Mathematicians from every part of the world and every age, with the equation each is known for. Tap a name's links to read their full story.</p>
+      <div class="row foldall"><button class="btn sm ghost" type="button" data-fold="#wPeople" data-open="1">Open all</button><button class="btn sm ghost" type="button" data-fold="#wPeople" data-open="0">Close all</button></div><div id="wPeople"></div></details>
+    <details class="card fold big" id="wn-history"><summary><span class="wemj">📜</span><span><b>History</b><span class="small muted">A 20,000-year timeline, archives and encyclopedias</span></span></summary>
+      <div id="wHist">
+      <details class="sub"><summary>Timeline: 20,000 years of math</summary><ol class="timeline" id="wTimeline"></ol></details>
+      <div id="wSources"></div>
+      </div>
+      <p class="small">🧑‍🏫 Want a person to explain it? See <a href="#research">tutors and homework help</a>: free volunteer tutors, library tutors and paid tutoring sites.</p></details>
   </section>
 
   <section class="view" id="v-game">
@@ -203,7 +209,7 @@
 <script src="../bonelore/img/people/list.js"></script>
 <script src="wonders.js"></script>
 <script src="data-game.js"></script>
-<script src="../bonelore/game.js"></script>
+<script src="game.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
