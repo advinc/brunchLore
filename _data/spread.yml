@@ -12,8 +12,8 @@
   name: BloomLore
   emoji: "🌱"
   color: "#6BCB77"
-  accent: "#2D6446"   # main color of the app icon (website menu)
-  icon: /bloomlore/apple-touch-icon.png
+  accent: "#285C40"   # main color of the app icon (website menu)
+  icon: /assets/spread/bloomlore.png
   blurb: "Plant guide: grow, harvest, sell"
   url: /bloomlore/guide/
   status: app_soon
@@ -22,8 +22,8 @@
   name: BoneLore
   emoji: "🧮"
   color: "#5FB4FF"
-  accent: "#E3D2B3"   # main color of the app icon (website menu)
-  icon: /bonelore/apple-touch-icon.png
+  accent: "#E29B2E"   # main color of the app icon (website menu)
+  icon: /assets/spread/bonelore.png
   blurb: "Step-by-step math helper"
   url: /bonelore/
   status: app_soon
@@ -32,8 +32,8 @@
   name: BowerLore
   emoji: "🪺"
   color: "#C49BFF"
-  accent: "#0F6E86"   # main color of the app icon (website menu)
-  icon: /bowerlore/apple-touch-icon.png
+  accent: "#8E2C22"   # main color of the app icon (website menu)
+  icon: /assets/spread/bowerlore.png
   blurb: "Family learning passport"
   url: /bowerlore/
   status: app_soon
@@ -43,7 +43,7 @@
   emoji: "🐇"
   color: "#E8A87C"
   accent: "#4A5A6A"   # main color of the app icon (website menu)
-  icon: /burrowlore/apple-touch-icon.png
+  icon: /assets/spread/burrowlore.png
   blurb: "First letters and numbers, ages 3 to 5"
   url: /burrowlore/
   status: app_soon
@@ -52,8 +52,8 @@
   name: ButterLore
   emoji: "🧈"
   color: "#FFD166"
-  accent: "#C9581A"   # main color of the app icon (website menu)
-  icon: /butterlore/apple-touch-icon.png
+  accent: "#432365"   # main color of the app icon (website menu)
+  icon: /assets/spread/butterlore.png
   blurb: "Cook, stock, eat out, learn food"
   url: /butterlore/
   status: app_soon
@@ -62,8 +62,8 @@
   name: BodyLore
   emoji: "💪"
   color: "#FF7A7A"
-  accent: "#8D1D33"   # main color of the app icon (website menu)
-  icon: /bodylore/apple-touch-icon.png
+  accent: "#901F34"   # main color of the app icon (website menu)
+  icon: /assets/spread/bodylore.png
   blurb: "A workout coach that counts with you"
   url: /bodylore/
   status: app_soon
@@ -72,8 +72,8 @@
   name: BeastLore
   emoji: "🐾"
   color: "#C9A04A"
-  accent: "#B4996E"   # main color of the app icon (website menu)
-  icon: /beastlore/apple-touch-icon.png
+  accent: "#BB9E72"   # main color of the app icon (website menu)
+  icon: /assets/spread/beastlore.png
   blurb: "Animal field guide and sighting log"
   url: /beastlore/
   status: app_soon
@@ -92,7 +92,7 @@
   emoji: "📱"
   color: "#FF8C69"
   accent: "#FFC300"   # main color of the app icon (website menu)
-  icon: /app/apple-touch-icon.png
+  icon: /assets/spread/brunchlore.png
   blurb: "A card a day, free on the App Store"
   url: https://apps.apple.com/us/app/brunchlore/id6847823691
   status: live
@@ -102,7 +102,7 @@
   emoji: "🤖"
   color: "#4FD1C5"
   accent: "#FFC300"   # main color of the app icon (website menu)
-  icon: /app/apple-touch-icon.png
+  icon: /assets/spread/brunchlore.png
   blurb: "Install it free from Chrome"
   url: /app/
   status: live
