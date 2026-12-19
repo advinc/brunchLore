@@ -12,13 +12,13 @@ description: "Brunchlore privacy policy: the site does not use cookies, analytic
 
 This one policy covers the Brunchlore website and every app published under Brunchlore. Each app has its own section, so you can go straight to the one you use.
 
-**Jump to:** [Website](#website) · [Brunchlore app](#brunchlore-app) · [Bloomlore](#bloomlore) · [Bowerlore](#bowerlore) · [Bonelore](#bonelore) · [Butterlore](#butterlore) · [Burrowlore](#burrowlore) · [Beastlore](#beastlore) · [Children](#children) · [Contact](#contact)
+**Jump to:** [Website](#website) · [Brunchlore app](#brunchlore-app) · [Bloomlore](#bloomlore) · [Bowerlore](#bowerlore) · [Bonelore](#bonelore) · [Butterlore](#butterlore) · [Burrowlore](#burrowlore) · [Beastlore](#beastlore) · [BodyLore](#bodylore) · [Children](#children) · [Contact](#contact)
 
 ## The short version {#short-version}
 
 Brunchlore and its apps do not collect anything about you. They do not need an account, show ads, use analytics or track you, and we never sell data. What you put into an app stays on your device, and deleting the app deletes it.
 
-The one exception is Bloomlore Pro, an optional paid feature you have to turn on yourself. It is explained in the [Bloomlore section](#bloomlore-pro).
+The one exception is Bloomlore Pro, an optional paid feature you have to turn on yourself. It is explained in the [Bloomlore section](#bloomlore-pro). BodyLore also has a workout for two, where your name and progress go straight to the phone you pair with. It is explained in the [BodyLore section](#bodylore-pair).
 
 ## The Brunchlore website {#website}
 
@@ -158,6 +158,44 @@ Buttons for Google Maps, Google reviews, Yelp, Tripadvisor, the Better Business 
 
 Burrowlore is a read-together game of letters, numbers, shapes and guess-first experiments. It does not need an account, show ads, use analytics or track anyone, and it never connects to the internet. It does not contain anything to buy, and its only links are on the grown-ups page, to its sibling apps on this site. It saves the stars earned, the experiments marked done, its settings, and any Family voice recordings and spoken game ideas, and all of them stay on your device. The microphone is used only after someone taps a microphone button, and speech is turned into words on the device itself. The [Burrowlore privacy policy](/burrowlore/privacy/) has the full details.
 
+## BodyLore, the workout app {#bodylore}
+
+### What stays on your device
+
+Your guide, your answers about old injuries and past training, your finished Trials, your statue, your Book, your night log, your step goal, and anything you put in the Body Log, such as weight, height, birth year, food and calories, are saved only in the app on your iPhone. The BodyLore widget shows your next Trial and, if you train with someone, their name and progress. BodyLore does not have a server, and does not send anything to us. The app goes online only for the links you tap and for the App Store, if you look at or buy a subscription.
+
+### Apple Health
+
+If you allow it, BodyLore reads your steps, to move you along Hermes' Road, and your sleep, to show the night's omen. If you connect the Body Log, it also reads your weight, height and active energy, to fill in your numbers. It shows them on your phone, and does not write to Apple Health or share this data with anyone. It never uses Health data for advertising. You can turn this off at any time in the Health app: tap your picture, then Apps, then BodyLore.
+
+### The camera coach
+
+The camera coach is optional, and it works only if you allow the camera. While it is open, your iPhone looks at each video frame to find your joints, compare your angles and count your reps. The frames are read on the phone and then dropped. BodyLore does not save photos or video, does not recognize faces, and does not send anything from the camera to us or to anyone else. You can turn the camera off at any time in Settings, under Apps, then BodyLore.
+
+### Ask your coach and the microphone
+
+You can type to the coach or talk. The microphone is used only while its button is on. Your iPhone turns the speech into text on the phone itself, and the sound is not saved or sent. On iPhones with Apple Intelligence, Apple's model on the phone reads your message to understand your goal. Your messages are not sent to us or to an outside AI service.
+
+### Training with someone {#bodylore-pair}
+
+Eros & Psyche is optional. When you look for a partner, your iPhone shows your chosen name and guide to other iPhones nearby that are looking in BodyLore at the same time. After you both agree, the two phones send each other your name, your guide, your workout progress, playful messages, workout dates, and whether you have BodyLore Plus. This goes straight from phone to phone, encrypted, and does not pass through us. Distance between the phones is measured only to pair them. Health data and the Body Log are never shared. You can tap Disconnect or Forget at any time.
+
+### BodyLore Plus
+
+Apple handles subscriptions. We never see your name, card or Apple account. The app only learns from Apple whether a subscription is active on your phone. Apple gives us sales reports that do not say who you are. You can cancel in your Apple account settings.
+
+### Links
+
+The guided practices link to their sources, such as the US Department of Veterans Affairs, the National Institutes of Health and the NHS. These are plain links that open in your browser, and nothing about you is put into them.
+
+### Erasing your data
+
+In BodyLore, tap the gear and choose Erase my story and start over. Deleting the app does the same.
+
+### Health information
+
+BodyLore is for general fitness. It is not medical advice.
+
 ## Beastlore, the animal field guide {#beastlore}
 
 Beastlore is a field guide and sighting log. It does not need an account, show ads, use analytics or track anyone, and it does not connect to the internet on its own. Your sightings (the animal, date, place you type, notes, weather and any photo you pick) stay on your iPhone. A sighting leaves your phone only when you share it through your iPhone's share menu or open a reporting site such as iNaturalist, eBird or the Florida Fish and Wildlife Conservation Commission; those sites have their own privacy policies. Beastlore does not use your location or camera. The [Beastlore privacy policy](/beastlore/privacy/) has the full details.
@@ -168,7 +206,7 @@ Our cards and apps link to sources such as Wikipedia, dictionaries, textbooks an
 
 ## Children {#children}
 
-Brunchlore, Bowerlore, Bonelore, Butterlore, Burrowlore and Beastlore do not collect personal information from anyone, including children under 13. Bowerlore is used by parents; a child's real name is never needed, and whatever a parent types stays on the device. Bloomlore is not directed to children under 13 and does not knowingly collect information from them.
+Brunchlore, Bowerlore, Bonelore, Butterlore, Burrowlore, Beastlore and BodyLore do not collect personal information from anyone, including children under 13. Bowerlore is used by parents; a child's real name is never needed, and whatever a parent types stays on the device. Bloomlore is not directed to children under 13 and does not knowingly collect information from them.
 
 ## Changes {#changes}
 

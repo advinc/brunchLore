@@ -49,12 +49,12 @@
   status: app_soon
 - id: bodylore
   kind: lore
-  name: Bodylore
+  name: BodyLore
   emoji: "💪"
   color: "#FF7A7A"
   blurb: "A workout coach that counts with you"
-  url:
-  status: soon
+  url: /bodylore/
+  status: app_soon
 - id: beastlore
   kind: lore
   name: Beastlore
