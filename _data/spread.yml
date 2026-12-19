@@ -58,11 +58,11 @@
 - id: beastlore
   kind: lore
   name: Beastlore
-  emoji: "🦉"
-  color: "#B5A36B"
-  blurb: "Wild, true stories from the animal kingdom"
-  url:
-  status: soon
+  emoji: "🐾"
+  color: "#4FB8E0"
+  blurb: "Animal field guide and sighting log"
+  url: /beastlore/
+  status: app_soon
 - id: bricolore
   kind: lore
   name: Bricolore
