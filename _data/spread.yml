@@ -1,0 +1,98 @@
+# The Spread: the Brunchlore family. One list feeds the website menu, brunchlore.com/spread.json
+# and The Spread in the Brunchlore apps (iPhone, iPad, Android), so a new -lore shows up everywhere
+# without an app update.
+#
+# To add a new -lore: copy a block, give it a new id, and push.
+#   status: live (page is up), app_soon (page is up, app is in publishing), soon (no page yet: shown, not linked)
+#   url: leave empty until the page exists. Paths starting with / are on brunchlore.com.
+#   kind: lore (a sister site) or brunchlore (Brunchlore's own app or social links; apps show only lore + instagram)
+#   hidden: true keeps it off every list (for names that are still a secret)
+- id: bloomlore
+  kind: lore
+  name: Bloomlore
+  emoji: "🌱"
+  color: "#6BCB77"
+  blurb: "Plant guide: grow, harvest, sell"
+  url: /bloomlore/guide/
+  status: app_soon
+- id: bonelore
+  kind: lore
+  name: Bonelore
+  emoji: "🧮"
+  color: "#5FB4FF"
+  blurb: "Step-by-step math helper"
+  url: /bonelore/
+  status: app_soon
+- id: bowerlore
+  kind: lore
+  name: Bowerlore
+  emoji: "🪺"
+  color: "#C49BFF"
+  blurb: "Family learning passport"
+  url: /bowerlore/
+  status: app_soon
+- id: burrowlore
+  kind: lore
+  name: Burrowlore
+  emoji: "🐇"
+  color: "#E8A87C"
+  blurb: "First letters and numbers, ages 3 to 5"
+  url: /burrowlore/
+  status: app_soon
+- id: butterlore
+  kind: lore
+  name: Butterlore
+  emoji: "🧈"
+  color: "#FFD166"
+  blurb: "Cook, stock, eat out, learn food"
+  url: /butterlore/
+  status: app_soon
+- id: bodylore
+  kind: lore
+  name: Bodylore
+  emoji: "💪"
+  color: "#FF7A7A"
+  blurb: "A workout coach that counts with you"
+  url:
+  status: soon
+- id: beastlore
+  kind: lore
+  name: Beastlore
+  emoji: "🦉"
+  color: "#B5A36B"
+  blurb: "Wild, true stories from the animal kingdom"
+  url:
+  status: soon
+- id: bricolore
+  kind: lore
+  name: Bricolore
+  emoji: "🧰"
+  color: "#9AA5B1"
+  blurb: "Remake from what you have"
+  url:
+  status: soon
+  hidden: true
+- id: brunchlore-iphone
+  kind: brunchlore
+  name: Brunchlore for iPhone
+  emoji: "📱"
+  color: "#FF8C69"
+  blurb: "A card a day, free on the App Store"
+  url: https://apps.apple.com/us/app/brunchlore/id6847823691
+  status: live
+- id: brunchlore-android
+  kind: brunchlore
+  name: Brunchlore for Android
+  emoji: "🤖"
+  color: "#4FD1C5"
+  blurb: "Install it free from Chrome"
+  url: /app/
+  status: live
+- id: instagram
+  kind: brunchlore
+  name: Instagram
+  emoji: "📸"
+  color: "#F28CB1"
+  blurb: "@thebrunchloredesk"
+  url: https://www.instagram.com/thebrunchloredesk/
+  status: live

@@ -49,14 +49,15 @@
       <summary>The Spread</summary>
       <div class="spread-menu">
         <p class="spread-note">More from the Brunchlore kitchen</p>
-        <a class="lore" style="--c:#6BCB77" href="{{ '/bloomlore/' | relative_url }}"><i aria-hidden="true">🌱</i><b>Bloomlore</b><span>Plant guide: grow, harvest, sell</span></a>
-        <a class="lore" style="--c:#5FB4FF" href="{{ '/bonelore/' | relative_url }}"><i aria-hidden="true">🧮</i><b>Bonelore</b><span>Step-by-step math helper</span></a>
-        <a class="lore" style="--c:#C49BFF" href="{{ '/bowerlore/' | relative_url }}"><i aria-hidden="true">🪺</i><b>Bowerlore</b><span>Family learning passport</span></a>
-        <a class="lore" style="--c:#E8A87C" href="{{ '/burrowlore/' | relative_url }}"><i aria-hidden="true">🐇</i><b>Burrowlore</b><span>First letters and numbers, ages 3 to 5</span></a>
-        <a class="lore soon" style="--c:#FFD166" href="{{ '/butterlore/' | relative_url }}"><i aria-hidden="true">🧈</i><b>Butterlore</b><span>Cook, stock, eat out, learn food. App coming soon</span></a>
-        <a class="lore" style="--c:#FF8C69" href="https://apps.apple.com/us/app/brunchlore/id6847823691"><i aria-hidden="true">📱</i><b>Brunchlore for iPhone</b><span>A card a day, free on the App Store</span></a>
-        <a class="lore" style="--c:#4FD1C5" href="{{ '/app/' | relative_url }}"><i aria-hidden="true">🤖</i><b>Brunchlore for Android</b><span>Install it free from Chrome</span></a>
-        <a class="lore" style="--c:#F28CB1" href="https://www.instagram.com/thebrunchloredesk/" rel="noopener"><i aria-hidden="true">📸</i><b>Instagram</b><span>@thebrunchloredesk</span></a>
+        {%- assign spread = site.data.spread | where_exp: "s", "s.hidden != true" -%}
+        {%- for s in spread -%}
+        {%- capture note -%}{{ s.blurb }}{% if s.status == "app_soon" %}. App coming soon{% elsif s.status == "soon" %}. Coming soon{% endif %}{%- endcapture -%}
+        {%- if s.url and s.url != "" -%}{%- if s.url contains "://" -%}{%- assign href = s.url -%}{%- else -%}{%- assign href = s.url | relative_url -%}{%- endif %}
+        <a class="lore{% if s.status == 'soon' %} soon{% endif %}" style="--c:{{ s.color }}" href="{{ href }}"{% if s.url contains "://" %} rel="noopener"{% endif %}><i aria-hidden="true">{{ s.emoji }}</i><b>{{ s.name }}</b><span>{{ note }}</span></a>
+        {%- else %}
+        <div class="lore soon" style="--c:{{ s.color }}"><i aria-hidden="true">{{ s.emoji }}</i><b>{{ s.name }}</b><span>{{ note }}</span></div>
+        {%- endif -%}
+        {%- endfor %}
       </div>
     </details>
   </nav>
