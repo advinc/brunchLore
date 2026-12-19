@@ -52,7 +52,10 @@
         {%- assign spread = site.data.spread | where_exp: "s", "s.hidden != true" -%}
         {%- for s in spread -%}
         {%- capture note -%}{{ s.blurb }}{% if s.status == "app_soon" %}. App coming soon{% elsif s.status == "soon" %}. Coming soon{% endif %}{%- endcapture -%}
-        {%- if s.url and s.url != "" -%}{%- if s.url contains "://" -%}{%- assign href = s.url -%}{%- else -%}{%- assign href = s.url | relative_url -%}{%- endif %}
+        {%- if s.in_menu == false -%}{%- continue -%}{%- endif -%}
+        {%- if s.buttons %}
+        <div class="lore duo" style="--c:{{ s.accent | default: s.color }}"><i aria-hidden="true">{% if s.icon %}<picture>{% if s.icon_dark %}<source srcset="{{ s.icon_dark | relative_url }}" media="(prefers-color-scheme: dark)">{% endif %}<img src="{{ s.icon | relative_url }}" alt="" width="40" height="40" loading="lazy"></picture>{% else %}{{ s.emoji }}{% endif %}</i><b>{{ s.name }}</b><span>{{ note }}</span><span class="btns">{% for btn in s.buttons %}{% if btn.url contains "://" %}<a href="{{ btn.url }}" rel="noopener">{% else %}<a href="{{ btn.url | relative_url }}">{% endif %}{{ btn.label }}</a>{% endfor %}</span></div>
+        {%- elsif s.url and s.url != "" -%}{%- if s.url contains "://" -%}{%- assign href = s.url -%}{%- else -%}{%- assign href = s.url | relative_url -%}{%- endif %}
         <a class="lore{% if s.status == 'soon' %} soon{% endif %}" style="--c:{{ s.accent | default: s.color }}" href="{{ href }}"{% if s.url contains "://" %} rel="noopener"{% endif %}><i aria-hidden="true">{% if s.icon %}<picture>{% if s.icon_dark %}<source srcset="{{ s.icon_dark | relative_url }}" media="(prefers-color-scheme: dark)">{% endif %}<img src="{{ s.icon | relative_url }}" alt="" width="40" height="40" loading="lazy"></picture>{% else %}{{ s.emoji }}{% endif %}</i><b>{{ s.name }}</b><span>{{ note }}</span></a>
         {%- else %}
         <div class="lore soon" style="--c:{{ s.accent | default: s.color }}"><i aria-hidden="true">{% if s.icon %}<picture>{% if s.icon_dark %}<source srcset="{{ s.icon_dark | relative_url }}" media="(prefers-color-scheme: dark)">{% endif %}<img src="{{ s.icon | relative_url }}" alt="" width="40" height="40" loading="lazy"></picture>{% else %}{{ s.emoji }}{% endif %}</i><b>{{ s.name }}</b><span>{{ note }}</span></div>

@@ -90,14 +90,19 @@
   hidden: true
 - id: brunchlore-iphone
   kind: brunchlore
-  name: BrunchLore for iPhone
+  name: BrunchLore
   emoji: "📱"
   color: "#FF8C69"
   accent: "#FFC300"   # main color of the app icon (website menu)
   icon: /assets/spread/brunchlore.png
-  blurb: "A card a day, free on the App Store"
+  blurb: "A card a day, free"
   url: https://apps.apple.com/us/app/brunchlore/id6847823691
   status: live
+  buttons:            # website menu shows one BrunchLore row with these two buttons
+    - label: App Store
+      url: https://apps.apple.com/us/app/brunchlore/id6847823691
+    - label: Android
+      url: /app/
 - id: brunchlore-android
   kind: brunchlore
   name: BrunchLore for Android
@@ -108,6 +113,7 @@
   blurb: "Install it free from Chrome"
   url: /app/
   status: live
+  in_menu: false     # folded into the BrunchLore row's Android button
 - id: instagram
   kind: brunchlore
   name: Instagram
