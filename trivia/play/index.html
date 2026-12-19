@@ -1,12 +1,12 @@
 ---
 layout: default
-title: Brunchlore Trivia challenge
+title: BrunchLore Trivia challenge
 permalink: /trivia/play/
 ---
 <section class="page tv" id="tv" aria-live="polite">
-  <h1 id="tv-title">Brunchlore Trivia</h1>
+  <h1 id="tv-title">BrunchLore Trivia</h1>
   <p id="tv-intro">Setting the table&hellip;</p>
-  <noscript><p>Trivia needs JavaScript in this browser. The Brunchlore iPhone app plays it too.</p></noscript>
+  <noscript><p>Trivia needs JavaScript in this browser. The BrunchLore iPhone app plays it too.</p></noscript>
 </section>
 <style>
 .tv { max-width: 40rem; }
@@ -57,14 +57,14 @@ permalink: /trivia/play/
     round = round.map(function (q) { return { q: q, order: shuffle(q.answers.map(function (_, k) { return k; })) }; });
     intro();
   }).catch(function () {
-    clear(); root.appendChild(el("h1", null, "Brunchlore Trivia"));
+    clear(); root.appendChild(el("h1", null, "BrunchLore Trivia"));
     root.appendChild(el("p", null, "The questions did not load. Check your connection and refresh."));
   });
 
   function intro() {
     clear();
     var challenged = ids.length && !isNaN(theirScore);
-    root.appendChild(el("h1", null, challenged ? (theirName || "A friend") + " challenged you" : ids.length ? "Brunchlore Trivia" : "Today\u2019s trivia sampler"));
+    root.appendChild(el("h1", null, challenged ? (theirName || "A friend") + " challenged you" : ids.length ? "BrunchLore Trivia" : "Today\u2019s trivia sampler"));
     if (challenged) {
       var p = el("p", null, (theirName || "Your friend") + " scored " + theirScore + " points" + (isNaN(theirRight) ? "" : " (" + theirRight + " of " + round.length + " right)") + ". Same questions, your turn.");
       root.appendChild(p);
@@ -138,15 +138,15 @@ permalink: /trivia/play/
       root.appendChild(el("p", null, score > theirScore ? "You beat " + who + "! Send it back and gloat politely." : score === theirScore ? "A dead heat with " + who + "." : who + " wins this one. Rematch?"));
     }
     var link = location.origin + "/trivia/play/?q=" + round.map(function (r) { return r.q.id; }).join(".") + "&s=" + score + "&c=" + right;
-    var text = "I got " + right + " of " + round.length + " right on Brunchlore Trivia (" + score + " points). Think you can beat that?";
+    var text = "I got " + right + " of " + round.length + " right on BrunchLore Trivia (" + score + " points). Think you can beat that?";
     var share = el("button", "tv-btn", "Challenge a friend");
     share.addEventListener("click", function () {
-      if (navigator.share) { navigator.share({ title: "Brunchlore Trivia", text: text, url: link }).catch(function () {}); }
+      if (navigator.share) { navigator.share({ title: "BrunchLore Trivia", text: text, url: link }).catch(function () {}); }
       else if (navigator.clipboard) { navigator.clipboard.writeText(text + " " + link).then(function () { share.textContent = "Link copied"; }); }
     });
     root.appendChild(share);
     if (ids.length) { var again = el("a", "tv-btn ghost", "Try today\u2019s sampler"); again.href = "/trivia/play/"; root.appendChild(again); }
-    var app = el("p"); var a = el("a", null, "Get the free daily round and Bottomless Trivia in the Brunchlore iPhone app"); a.href = appURL; app.appendChild(a); root.appendChild(app);
+    var app = el("p"); var a = el("a", null, "Get the free daily round and Bottomless Trivia in the BrunchLore iPhone app"); a.href = appURL; app.appendChild(a); root.appendChild(app);
   }
 })();
 </script>
