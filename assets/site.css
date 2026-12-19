@@ -35,6 +35,11 @@ a { color: var(--num); }
 /* Real app icons in the tiles; each row takes its accent from its own icon. */
 .spread-menu .lore i img { width: 40px; height: 40px; border-radius: 10px; display: block; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c) 60%, #fff); }
 .spread-menu .lore i picture { display: block; }
+.spread-menu .lore i { grid-row: 1 / span 3; }
+.spread-menu .spread-sub { margin: 0 4px 6px; font-size: 13px; color: var(--text); opacity: .85; }
+.top .spread-menu .lore .go { font-style: normal; font-size: 12.5px; font-weight: 700; margin-top: 6px; justify-self: start; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c) 35%, transparent); color: color-mix(in srgb, var(--c) 45%, #fff); opacity: 1; }
+.top .spread-menu .lore .go span { color: inherit; opacity: 1; font-size: inherit; }
+.top .spread-menu a.lore:hover .go { background: var(--c); color: #14213D; }
 .spread-menu .lore.duo { padding: 10px 12px; border-radius: 12px; }
 .spread-menu .lore.duo i { grid-row: 1 / span 3; }
 .spread-menu .lore .btns { display: flex; gap: 8px; margin-top: 8px; opacity: 1; }
