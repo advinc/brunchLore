@@ -115,3 +115,11 @@ a { color: var(--num); }
 .promo .promo-title { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 19px; margin: 0 0 2px; }
 .promo p { margin: 0; }
 .promo-go { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; padding: 0 16px; border-radius: 99px; background: var(--card); color: var(--ink); font-weight: 700; font-size: 14px; text-decoration: none; }
+
+/* "More from the table": three cards, the rest folded away */
+.more-list summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 6px; font-size: 14px; font-weight: 700; color: var(--num); }
+.more-list summary::-webkit-details-marker { display: none; }
+.more-list summary::after { content: "\25BE"; font-size: 12px; transition: transform .15s; }
+.more-list[open] summary::after { transform: rotate(180deg); }
+.more-list[open] summary { font-size: 0; }
+.more-list[open] summary::before { content: "Show fewer"; font-size: 14px; }

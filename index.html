@@ -26,8 +26,16 @@ layout: default
 <section class="list" aria-labelledby="more">
   <h2 id="more">More from the table</h2>
   <ol>
-  {% for p in site.posts offset: 1 limit: 10 %}
+  {% for p in site.posts offset: 1 limit: 3 %}
     <li><a href="{{ p.url | relative_url }}"><span class="n">{{ forloop.index }}</span>{{ p.title }}</a></li>
   {% endfor %}
   </ol>
+  <details class="more-list">
+    <summary>Show 7 more</summary>
+    <ol start="4">
+    {% for p in site.posts offset: 4 limit: 7 %}
+      <li><a href="{{ p.url | relative_url }}"><span class="n">{{ forloop.index | plus: 3 }}</span>{{ p.title }}</a></li>
+    {% endfor %}
+    </ol>
+  </details>
 </section>
