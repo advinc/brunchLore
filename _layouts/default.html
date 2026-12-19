@@ -53,9 +53,9 @@
         {%- for s in spread -%}
         {%- capture note -%}{{ s.blurb }}{% if s.status == "app_soon" %}. App coming soon{% elsif s.status == "soon" %}. Coming soon{% endif %}{%- endcapture -%}
         {%- if s.url and s.url != "" -%}{%- if s.url contains "://" -%}{%- assign href = s.url -%}{%- else -%}{%- assign href = s.url | relative_url -%}{%- endif %}
-        <a class="lore{% if s.status == 'soon' %} soon{% endif %}" style="--c:{{ s.color }}" href="{{ href }}"{% if s.url contains "://" %} rel="noopener"{% endif %}><i aria-hidden="true">{{ s.emoji }}</i><b>{{ s.name }}</b><span>{{ note }}</span></a>
+        <a class="lore{% if s.status == 'soon' %} soon{% endif %}" style="--c:{{ s.accent | default: s.color }}" href="{{ href }}"{% if s.url contains "://" %} rel="noopener"{% endif %}><i aria-hidden="true">{% if s.icon %}<img src="{{ s.icon | relative_url }}" alt="" width="40" height="40" loading="lazy">{% else %}{{ s.emoji }}{% endif %}</i><b>{{ s.name }}</b><span>{{ note }}</span></a>
         {%- else %}
-        <div class="lore soon" style="--c:{{ s.color }}"><i aria-hidden="true">{{ s.emoji }}</i><b>{{ s.name }}</b><span>{{ note }}</span></div>
+        <div class="lore soon" style="--c:{{ s.accent | default: s.color }}"><i aria-hidden="true">{% if s.icon %}<img src="{{ s.icon | relative_url }}" alt="" width="40" height="40" loading="lazy">{% else %}{{ s.emoji }}{% endif %}</i><b>{{ s.name }}</b><span>{{ note }}</span></div>
         {%- endif -%}
         {%- endfor %}
       </div>
