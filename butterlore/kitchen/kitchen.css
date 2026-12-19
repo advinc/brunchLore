@@ -1,0 +1,118 @@
+/* ButterLore kitchen (the web app). Builds on /butterlore/style.css, the same look as the iPhone app:
+   pastel glow, kitchen doodles, glossy colorful tiles and rounded Nunito type. */
+.view h1{font:900 34px/1.1 var(--round);margin:22px 0 8px}
+.view h2{font:900 24px/1.2 var(--round)}
+h3{font:900 19px/1.25 var(--round);margin:0 0 6px}
+.small{font:700 14px/1.45 var(--round);color:var(--muted)}
+.big{font:900 22px/1.3 var(--round);color:var(--ink)}
+
+/* Section tabs: glossy colored pills, like the app's tab tiles */
+.tabs{position:sticky;top:0;z-index:10;display:flex;gap:8px;overflow-x:auto;max-width:960px;margin:14px auto 0;padding:10px 16px;scrollbar-width:none;background:rgba(255,246,221,.82);border-radius:0 0 24px 24px;
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{--c:var(--butter-deep);position:relative;flex:0 0 auto;display:flex;align-items:center;gap:6px;min-height:46px;padding:10px 16px;border-radius:999px;
+  font:900 15px/1 var(--round);text-decoration:none;color:var(--ink);background:rgba(255,255,255,.78);
+  box-shadow:0 6px 16px -8px color-mix(in srgb,var(--c) 70%,transparent),inset 0 1px 0 #fff;transition:transform .18s cubic-bezier(.3,1.6,.6,1)}
+.tabs a span{font-size:20px}
+.tabs a:hover{transform:translateY(-2px);color:var(--ink)}
+.tabs a[aria-current="page"]{color:#fff;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 96%,#fff),color-mix(in srgb,var(--c) 72%,#fff));
+  box-shadow:0 10px 22px -8px color-mix(in srgb,var(--c) 75%,transparent)}
+.tabs a[aria-current="page"]::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 50%);pointer-events:none}
+
+/* Inputs and buttons */
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.row.wrap{gap:10px}
+.row label{display:flex;flex-direction:column;font:800 14px var(--round);color:var(--muted)}
+input,textarea{font:700 16px var(--round);color:var(--ink);background:rgba(255,255,255,.9);border:2px solid #f3dca6;border-radius:16px;padding:10px 14px;min-height:46px}
+input[type=text]{flex:1 1 220px}
+input[type=number]{width:130px}
+textarea{width:100%}
+input:focus,textarea:focus{outline:3px solid var(--butter);border-color:var(--butter-deep)}
+.btn{--c:var(--butter-deep);position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:10px 18px;border:0;border-radius:999px;cursor:pointer;
+  font:900 15px/1 var(--round);color:#fff;text-decoration:none;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--c) 96%,#fff),color-mix(in srgb,var(--c) 70%,#fff));
+  box-shadow:0 8px 18px -8px color-mix(in srgb,var(--c) 75%,transparent),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .15s cubic-bezier(.3,1.6,.6,1)}
+.btn:hover{transform:translateY(-2px);color:#fff}
+.btn:active{transform:scale(.96)}
+.btn.ghost{color:var(--ink);background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 45%,#fff),0 6px 14px -10px rgba(120,70,0,.5)}
+.btn.ghost:hover{color:var(--ink)}
+.btn.sm{min-height:40px;padding:8px 14px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn.rec{--c:var(--tomato)}
+.btn.rec.on{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.6}}
+
+/* Pantry ingredients: tap to light up */
+.group{border:0;padding:0;margin:16px 0}
+.group legend{font:900 15px var(--round);color:var(--muted);margin-bottom:8px}
+.group:nth-of-type(6n+1){--c:var(--butter-deep)}.group:nth-of-type(6n+2){--c:var(--tomato)}.group:nth-of-type(6n+3){--c:var(--herb)}
+.group:nth-of-type(6n+4){--c:var(--tangerine)}.group:nth-of-type(6n+5){--c:var(--berry)}.group:nth-of-type(6n+6){--c:var(--plum)}
+.ing{display:inline-flex;align-items:center;margin:4px;padding:8px 14px;min-height:42px;border-radius:999px;cursor:pointer;user-select:none;
+  font:800 15px var(--round);background:rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff,0 4px 12px -8px rgba(120,70,0,.5);transition:transform .15s cubic-bezier(.3,1.6,.6,1)}
+.ing:active{transform:scale(.94)}
+.ing input{position:absolute;opacity:0;width:1px;height:1px}
+.ing.on{color:#fff;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 96%,#fff),color-mix(in srgb,var(--c) 72%,#fff));box-shadow:0 6px 14px -6px color-mix(in srgb,var(--c) 70%,transparent)}
+.ing.on::before{content:"✓ ";white-space:pre}
+.ing:focus-within{outline:3px solid var(--berry)}
+
+/* Cards: frosted glass, with a color stripe of glow */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card,.box,.clip{position:relative;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:16px 18px;box-shadow:0 8px 24px -12px rgba(120,70,0,.35),inset 0 1px 0 #fff}
+.card p{margin:6px 0}
+.cards .card{--c:var(--butter);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,#fff),rgba(255,255,255,.78) 70px)}
+.cards .card:nth-child(5n+2){--c:var(--tomato)}.cards .card:nth-child(5n+3){--c:var(--herb)}.cards .card:nth-child(5n+4){--c:var(--sky)}.cards .card:nth-child(5n+5){--c:var(--berry)}
+.card.link{color:var(--ink);text-decoration:none;transition:transform .18s}
+.card.link:hover{transform:translateY(-3px) rotate(-.4deg);color:var(--ink)}
+.tagline{font:900 12px/1 var(--round);letter-spacing:.06em;text-transform:uppercase;display:inline-block;padding:5px 10px;border-radius:999px;background:var(--p-blush);color:var(--berry)}
+.miss{color:var(--tomato);font-weight:800;font-size:14px}
+.ok{color:var(--herb);font-weight:900;font-size:14px}
+.box{margin:18px 0}
+.box label{display:block;margin-bottom:10px;font:800 14px var(--round);color:var(--muted)}
+.box.ai{background:linear-gradient(135deg,rgba(255,243,196,.92),rgba(255,217,228,.9))}
+.box.ai h3::before{content:"✨ "}
+.box.alert{background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,220,194,.9));box-shadow:0 0 0 2px var(--tomato),0 10px 26px -12px rgba(229,83,61,.6)}
+.box.picks{background:linear-gradient(135deg,rgba(221,244,228,.9),rgba(220,238,255,.9))}
+.box.picks h3::before{content:"🛍️ "}
+
+/* Lists, tables, timeline */
+.checklist{list-style:none;padding:0;margin:8px 0}
+.checklist li{padding:8px 14px;margin:6px 0;border-radius:16px;background:rgba(255,255,255,.75);box-shadow:inset 0 1px 0 #fff}
+.checklist label{display:flex;gap:10px;align-items:center;min-height:34px;cursor:pointer;font-weight:800}
+.checklist input{width:24px;height:24px;min-height:0;accent-color:var(--herb)}
+.done{text-decoration:line-through;color:var(--muted)}
+.tips{padding-left:22px}
+.tips li{margin:10px 0;font-weight:600}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:rgba(255,255,255,.8);border-radius:20px;overflow:hidden;box-shadow:0 8px 24px -12px rgba(120,70,0,.35)}
+.tbl th,.tbl td{text-align:left;padding:11px 14px;border-bottom:1px solid #f6e6bf;vertical-align:top;font-weight:700}
+.tbl th{background:linear-gradient(135deg,var(--butter),var(--tangerine));color:#fff;font-weight:900}
+.tbl tr:last-child td{border-bottom:0}
+.timeline{list-style:none;padding:0;margin-left:8px;border-left:4px solid var(--butter)}
+.timeline li{position:relative;padding:0 0 16px 20px}
+.timeline li::before{content:"";position:absolute;left:-12px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 4px var(--cream)}
+.timeline li:nth-child(4n+2)::before{background:var(--tomato)}.timeline li:nth-child(4n+3)::before{background:var(--herb)}.timeline li:nth-child(4n+4)::before{background:var(--sky)}
+.timeline .yr{display:inline-block;font:900 13px/1 var(--round);padding:5px 10px;border-radius:999px;background:var(--p-butter);color:var(--butter-deep)}
+.timeline p{margin:6px 0 0;font-weight:600}
+.src{font-size:12px;color:var(--muted);text-decoration:underline dotted}
+.linklist li{margin:8px 0}
+
+/* Kitchen cam */
+.cam video{width:100%;max-width:540px;aspect-ratio:4/3;background:linear-gradient(135deg,#3a2a14,#6b3b1a);border-radius:26px;display:block;object-fit:cover;box-shadow:0 14px 30px -12px rgba(120,50,0,.6)}
+.clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+.clip{margin:0;padding:10px}
+.clip video{width:100%;border-radius:14px}
+.clip figcaption{font:700 13px var(--round);color:var(--muted)}
+.pre{white-space:pre-wrap}
+
+/* Recipe sheet */
+dialog{border:0;border-radius:28px;padding:20px 22px;max-width:min(560px,94vw);max-height:86vh;background:#fffdf6;color:var(--ink);box-shadow:0 30px 60px -20px rgba(80,40,0,.5)}
+dialog::backdrop{background:rgba(43,29,14,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.dlgh{font:900 28px/1.15 var(--round);margin:0}
+.ings li.ok{font-weight:700;color:var(--ink)}
+.ings li.ok::marker{content:"✓ ";color:var(--herb)}
+.ings li.miss::marker{content:"+ ";color:var(--tomato)}
+.ings li.opt{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);margin:0;z-index:50;max-width:90vw;padding:12px 18px;border-radius:999px;
+  font:900 15px var(--round);color:#fff;background:linear-gradient(135deg,var(--tangerine),var(--berry));box-shadow:0 10px 24px -8px rgba(214,51,108,.6)}
+@media (max-width:520px){.view h1{font-size:29px}.cards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.btn.rec.on{animation:none}}

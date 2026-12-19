@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ButterLore: cook, dine out and know the story behind the plate</title>
+<meta name="description" content="ButterLore is a free kitchen companion from BrunchLore: recipes from what is in your pantry, shopping lists, a private kitchen camera, tipping and dress-code guides, how to complain the right way, and the history and science of food.">
+<link rel="canonical" href="https://brunchlore.com/butterlore/kitchen/">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffc93c">
+<meta property="og:title" content="ButterLore: the BrunchLore kitchen">
+<meta property="og:description" content="Cook from your pantry, dine out with grace, and learn the story behind the plate. Everything you save stays on your device.">
+<meta property="og:image" content="https://brunchlore.com/butterlore/img/icon.png">
+<meta property="og:url" content="https://brunchlore.com/butterlore/kitchen/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="/butterlore/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ButterLore">
+<link rel="preload" href="/butterlore/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/butterlore/style.css?v=2">
+<link rel="stylesheet" href="kitchen.css?v=1">
+</head>
+<body>
+<header class="cover"><div class="in">
+  <a href="/butterlore/"><img src="/butterlore/img/icon.png" alt="ButterLore app icon" width="104" height="104"></a>
+  <div>
+    <div class="mood" id="mood" aria-hidden="true">🍝🍷🔥</div>
+    <div class="eyebrow">ButterLore kitchen</div>
+    <h1 id="hello">Hello, chef</h1>
+    <p>Cook from your pantry, dine out with grace, and know the story behind the plate.</p>
+  </div>
+</div></header>
+
+<nav class="tabs" id="tabs" aria-label="Sections">
+  <a href="#pantry" data-v="pantry" style="--c:var(--herb)"><span aria-hidden="true">🧺</span>Pantry</a>
+  <a href="#kitchen" data-v="kitchen" style="--c:var(--berry)"><span aria-hidden="true">🎬</span>My kitchen</a>
+  <a href="#dine" data-v="dine" style="--c:var(--sky)"><span aria-hidden="true">🍽️</span>Dine out</a>
+  <a href="#speak" data-v="speak" style="--c:var(--tomato)"><span aria-hidden="true">📣</span>Speak up</a>
+  <a href="#lore" data-v="lore" style="--c:var(--plum)"><span aria-hidden="true">📜</span>Lore</a>
+  <a href="#shop" data-v="shop" style="--c:var(--tangerine)"><span aria-hidden="true">🛒</span>Shop</a>
+</nav>
+
+<main id="main">
+
+<!-- PANTRY -->
+<section id="v-pantry" class="view">
+  <h1>What's in your pantry? 🧺</h1>
+  <p class="lead">Tick what you have. ButterLore finds recipes that fit and builds a shopping list for anything missing. Salt, pepper, oil and water are assumed.</p>
+  <div class="row">
+    <input id="addIng" type="text" placeholder="Add something else, like saffron" aria-label="Add an ingredient">
+    <button id="addIngBtn" class="btn">Add</button>
+    <button id="clearPantry" class="btn ghost">Clear all</button>
+  </div>
+  <div id="pantryGroups"></div>
+
+  <h2>Recipes you can make</h2>
+  <p class="small" id="matchNote"></p>
+  <div id="matches" class="cards"></div>
+
+  <div class="box ai">
+    <h3>Want more ideas?</h3>
+    <p>Copy a ready-made prompt with your pantry list and paste it into any AI assistant you already use. ButterLore does not send your list anywhere.</p>
+    <button id="copyPrompt" class="btn">Copy AI prompt</button> <span id="copied" class="small" role="status"></span>
+  </div>
+
+  <h2>Shopping list</h2>
+  <div class="row">
+    <input id="addShop" type="text" placeholder="Add an item" aria-label="Add a shopping item">
+    <button id="addShopBtn" class="btn">Add</button>
+  </div>
+  <ul id="shopList" class="checklist"></ul>
+  <div class="row">
+    <button id="shareShop" class="btn">Share or copy list</button>
+    <button id="clearDone" class="btn ghost">Remove ticked items</button>
+  </div>
+  <p class="small">Need a store? See the <a href="#shop">Shop</a> tab for grocery, warehouse and restaurant-supply stores near you.</p>
+</section>
+
+<!-- MY KITCHEN -->
+<section id="v-kitchen" class="view" hidden>
+  <h1>My kitchen 🎬</h1>
+  <p class="lead">Your own cooking portfolio: film yourself at the stove and keep your recipe cards. Everything here is saved only on this device. ButterLore never uploads it.</p>
+
+  <h2>Kitchen cam</h2>
+  <div class="cam">
+    <video id="camPreview" playsinline muted></video>
+    <div class="row">
+      <button id="camStart" class="btn">Turn on camera</button>
+      <button id="recBtn" class="btn rec" disabled>● Record</button>
+      <button id="camFlip" class="btn ghost" disabled>Flip camera</button>
+    </div>
+    <p class="small" id="camNote">Your browser will ask for camera and microphone permission. The video is stored in this browser only.</p>
+  </div>
+  <div id="clips" class="clips"></div>
+
+  <h2>My recipe cards</h2>
+  <form id="myRecipeForm" class="box">
+    <label>Dish name <input id="myName" required maxlength="80"></label>
+    <label>Ingredients, one per line <textarea id="myIngs" rows="4"></textarea></label>
+    <label>Steps and notes <textarea id="mySteps" rows="5"></textarea></label>
+    <button class="btn" type="submit">Save recipe card</button>
+  </form>
+  <div id="myRecipes" class="cards"></div>
+  <div class="row">
+    <button id="exportMine" class="btn ghost">Export my recipes as text</button>
+  </div>
+</section>
+
+<!-- DINE OUT -->
+<section id="v-dine" class="view" hidden>
+  <h1>Dine out with grace 🍽️</h1>
+  <p class="lead">From the taco truck to the tasting menu, a little know-how makes every meal go smoother.</p>
+
+  <h2>How much to tip</h2>
+  <table class="tbl" id="tipTable"></table>
+  <p class="small">Source: <a href="https://emilypost.com/advice/general-tipping-guide">Emily Post Institute tipping guide</a>. Check the bill first: some restaurants already add a service charge.</p>
+
+  <div class="box">
+    <h3>Tip calculator</h3>
+    <div class="row">
+      <label>Bill before tax $ <input id="bill" type="number" min="0" step="0.01" inputmode="decimal"></label>
+      <label>Tip % <input id="pct" type="number" min="0" max="50" value="20" inputmode="numeric"></label>
+      <label>People <input id="people" type="number" min="1" value="1" inputmode="numeric"></label>
+    </div>
+    <p id="tipOut" class="big"></p>
+  </div>
+
+  <h2>Paying with polish</h2>
+  <ul class="tips">
+    <li><b>Let the check presenter do the work.</b> Tuck your card or cash inside the folder, close it and set it at the edge of the table. Your server will collect it.</li>
+    <li><b>Paying cash?</b> Put it in the folder and say "all set" if you do not need change. It is quieter and more gracious than counting bills into someone's hand.</li>
+    <li><b>Splitting the bill?</b> Tell your server at the start of the meal, not when the check arrives.</li>
+    <li><b>At a bar or counter,</b> leave the tip on the bar with your receipt, or in the tip jar.</li>
+    <li><b>Tip on the service.</b> A kitchen problem is the manager's to fix, so speak up rather than shrinking the tip.</li>
+  </ul>
+
+  <h2>Table manners in one minute</h2>
+  <ul class="tips">
+    <li><b>B-M-W:</b> bread plate on your left, meal in the middle, water on your right.</li>
+    <li>Napkin goes on your lap when the host's does, and back on the table when you leave.</li>
+    <li>Wait for the host to start. Pass dishes to the right, and salt and pepper always travel together.</li>
+    <li>Keep your phone off the table.</li>
+    <li>A hair in the soup or a dropped fork? Quietly catch your server's eye and ask for a replacement. You do not need to announce it to the table.</li>
+  </ul>
+  <p class="small">Sources: <a href="https://www.depts.ttu.edu/rawlsbusiness/about/cmc/resources/success/DiningEtiquette.pdf">Texas Tech University dining etiquette</a>, <a href="https://emilypost.com/advice/top-questions-for-dining-out">Emily Post Institute</a>.</p>
+
+  <h2>What to wear, by where you eat</h2>
+  <div id="venues" class="cards"></div>
+  <h2>Dress codes, decoded</h2>
+  <div id="codes" class="cards"></div>
+  <p class="small">Source: <a href="https://emilypost.com/advice/attire-guide-dress-codes-from-casual-to-white-tie">Emily Post Institute attire guide</a>.</p>
+
+  <div class="box picks">
+    <h3>Desk picks: where to shop the look</h3>
+    <p>Hand-picked shops for every dress code, chosen by the BrunchLore Desk. Coming soon.</p>
+  </div>
+</section>
+
+<!-- SPEAK UP -->
+<section id="v-speak" class="view" hidden>
+  <h1>Speak up, the right way 📣</h1>
+  <p class="lead">Good restaurants want to know when something is off. Here is how to say it so it gets fixed, and where to go when it is a safety issue.</p>
+
+  <h2>At the table</h2>
+  <ol class="tips">
+    <li><b>Speak early.</b> Mention it when the dish arrives, not when the check does. A fix is easy at minute two and impossible at minute forty.</li>
+    <li><b>Be specific and calm.</b> "The steak is well done and I ordered medium-rare" gets results. "This is awful" does not.</li>
+    <li><b>Say what would make it right:</b> a remake, a swap, or taking it off the bill.</li>
+    <li><b>Still unhappy?</b> Ask for the manager, quietly, away from other diners if you can.</li>
+    <li><b>Follow up in writing</b> afterward if it was not resolved: a short email to the restaurant with the date, time and what happened.</li>
+  </ol>
+
+  <h2>Is it a food safety problem?</h2>
+  <div class="box alert">
+    <p><b>If someone is seriously ill, call 911.</b> If you think you have food poisoning, call your doctor first.</p>
+    <p>For a restaurant problem, like illness after a meal, pests, or food held at unsafe temperatures, <b>call the health department in your city, county or state.</b></p>
+    <div class="row">
+      <a class="btn" href="https://www.cdc.gov/public-health-gateway/php/communications-resources/health-department-directories.html">Find your health department (CDC)</a>
+      <a class="btn ghost" href="https://www.foodsafety.gov/report/problem/">Who to contact (FoodSafety.gov)</a>
+    </div>
+    <p class="small">For a packaged product: meat, poultry and egg products go to the USDA Meat and Poultry Hotline, <a href="tel:18886746854">1-888-674-6854</a>. Other foods go to the FDA at <a href="tel:18887233366">1-888-723-3366</a> (1-888-SAFEFOOD). Source: <a href="https://www.foodsafety.gov/report/problem/">FoodSafety.gov</a>.</p>
+    <p class="small">Many health departments post restaurant inspection scores online. Search for your county's name with "restaurant inspections."</p>
+  </div>
+
+  <h2>Leave a review that helps</h2>
+  <ul class="tips">
+    <li>Say when you went, what you ordered and what happened. Details make a review useful.</li>
+    <li>Be fair: name what was good too, and whether the staff fixed the problem.</li>
+    <li>Only review places you actually visited. The FTC's 2024 rule bans fake reviews and buying or selling them. <a href="https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials">Read the FTC announcement</a>.</li>
+  </ul>
+  <p>Read and write reviews where diners already look:</p>
+  <div class="row" id="reviewSites"></div>
+  <p class="small">ButterLore does not host or store reviews. These links open each site, where its own rules and privacy policy apply.</p>
+</section>
+
+<!-- LORE -->
+<section id="v-lore" class="view" hidden>
+  <h1>The story behind the plate 📜</h1>
+  <p class="lead">How people learned to keep food from spoiling, and the science that explains why it works. Every date is checked against a trusted source.</p>
+
+  <h2>From sun-drying to the microwave</h2>
+  <p class="small">Want more? <a href="/butterlore/history/">Today in food history</a> adds a sourced moment every day.</p>
+  <ol id="timeline" class="timeline"></ol>
+
+  <h2>Preserve it yourself</h2>
+  <div class="cards">
+    <div class="card"><h3>Smoke meat safely</h3><p>Keep the smoker between 225 and 300°F the whole time and use two thermometers: one for the smoker, one for the meat. Hickory, apple and maple give the classic flavor. Marinate in the fridge, never on the counter.</p><p class="small"><a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/smoking-meat-and-poultry">USDA FSIS</a> · <a href="#" data-recipe="pulledpork">Recipe: smoked pulled pork</a></p></div>
+    <div class="card"><h3>Make ginger soda</h3><p>Yeast eats sugar and breathes out carbon dioxide, which is what puts the fizz in. Use a plastic soda bottle, never glass, and chill it once it is firm.</p><p class="small"><a href="https://extension.illinois.edu/sites/default/files/sauerkraut_and_ginger_ale_recipes.pdf">University of Illinois Extension</a> · <a href="#" data-recipe="gingerale">Recipe: homemade ginger ale</a></p></div>
+    <div class="card"><h3>Pickle and can</h3><p>Fridge pickles are an easy start. For anything shelf-stable, follow a tested recipe. Low-acid foods like beans and stock need a pressure canner.</p><p class="small"><a href="https://nchfp.uga.edu/">National Center for Home Food Preservation</a> · <a href="#" data-recipe="fridgepickles">Recipe: fridge dill pickles</a></p></div>
+  </div>
+
+  <h2>Chef tips</h2>
+  <div id="chefTips" class="cards"></div>
+
+  <h2>Food cards on BrunchLore</h2>
+  <ul id="foodCards" class="linklist"></ul>
+</section>
+
+<!-- SHOP -->
+<section id="v-shop" class="view" hidden>
+  <h1>Shop and keep up 🛒</h1>
+  <p class="lead">Where to buy, what to buy it with, and who to follow.</p>
+
+  <h2>Find a store near you</h2>
+  <p class="small">These open a map search on your phone. ButterLore does not see your location.</p>
+  <div id="storeBtns" class="row wrap"></div>
+
+  <h2>Warehouse and restaurant supply</h2>
+  <div class="cards">
+    <div class="card"><h3>Warehouse clubs</h3><p>Costco, Sam's Club and BJ's sell in bulk with a paid membership. Good for staples, meat for the freezer and big parties.</p></div>
+    <div class="card"><h3>CHEF'STORE</h3><p>A restaurant-supply warehouse from US Foods that welcomes the public and does not require a membership.</p><p class="small"><a href="https://www.usfoods.com/why-us-foods/chef-store">US Foods</a></p></div>
+    <div class="card"><h3>Restaurant Depot</h3><p>A wholesale club built for food businesses. Membership is for businesses; check its membership page for what you need to join.</p><p class="small"><a href="https://www.restaurantdepot.com/membership">Restaurant Depot membership</a></p></div>
+    <div class="card"><h3>Restaurant-supply shops</h3><p>The best place for sheet pans, hotel pans, squeeze bottles and sharp knives at fair prices. Search "restaurant supply" on the map above.</p></div>
+  </div>
+
+  <h2>High-end appliances worth knowing</h2>
+  <div id="gear" class="cards"></div>
+  <div class="box picks">
+    <h3>Desk picks: kitchen gear</h3>
+    <p>Hand-picked appliances and tools, chosen by the BrunchLore Desk. Coming soon.</p>
+  </div>
+
+  <h2>Keep up with chefs around the world</h2>
+  <div id="watch" class="cards"></div>
+</section>
+
+</main>
+
+<footer>
+  <nav aria-label="ButterLore"><a href="/butterlore/">🧈 ButterLore app</a><a href="/butterlore/history/">📜 Food history</a><a href="support/">🙋 Help</a><a href="privacy/">🔒 Privacy</a><a href="#" id="installTip">📲 Add to Home Screen</a><a href="/">🥞 BrunchLore</a></nav>
+  <p>ButterLore is part of <a href="/">BrunchLore</a>. This page does not use ads, trackers or cookies. Your pantry, lists, recipes and videos stay on this device.</p>
+</footer>
+
+<dialog id="recipeDlg"><div id="recipeBody"></div><form method="dialog"><button class="btn">Close</button></form></dialog>
+
+<script src="data.js?v=2"></script>
+<script src="app.js?v=2"></script>
+<script src="/butterlore/site.js?v=2" defer></script>
+</body>
+</html>
