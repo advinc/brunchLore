@@ -69,6 +69,16 @@
   blurb: "A workout coach that counts with you"
   url: /bodylore/
   status: app_soon
+- id: bricolore
+  kind: lore
+  name: BricoLore
+  emoji: "🧵"
+  color: "#F2C14E"
+  accent: "#7B4FBF"   # main color of the app icon (website menu)
+  icon: /assets/spread/bricolore.png
+  blurb: "Paper dolls, real patterns and crafts"
+  url: /bricolore/
+  status: app_soon
 - id: beastlore
   kind: lore
   name: BeastLore

@@ -12,7 +12,7 @@ description: "BrunchLore privacy policy: the site does not use cookies, analytic
 
 This one policy covers the BrunchLore website and every app published under BrunchLore. Each app has its own section, so you can go straight to the one you use.
 
-**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [Trivia](#trivia) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BeastLore](#beastlore) · [BodyLore](#bodylore) · [Children](#children) · [Contact](#contact)
+**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [Trivia](#trivia) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BeastLore](#beastlore) · [BodyLore](#bodylore) · [BricoLore](#bricolore) · [Children](#children) · [Contact](#contact)
 
 ## The short version {#short-version}
 
@@ -204,6 +204,17 @@ In BodyLore, tap the gear and choose Erase my story and start over. Deleting the
 
 BodyLore is for general fitness. It is not medical advice.
 
+## BricoLore, the paper doll, sewing and crafts app {#bricolore}
+
+BricoLore is a paper doll, sewing and crafts app for kids. It does not need an account, show ads, use analytics or track anyone, and it does not contain anything to buy. The iPhone and iPad app does not send anything to us; it has no server of its own.
+
+- **Designs** you make, your saved songs and your settings stay on your device. Deleting the app deletes them.
+- **Photos** you choose, for example a drawing for a "My own" character, are used on screen and stay on your device. BricoLore uses the camera or your photo library only when you pick a picture, and saves to Photos only when you ask.
+- **Files** you print, save or share, such as pattern PDFs, doll pictures and songs, go only where you send them with your device's share menu.
+- **Speech:** if you turn on the voice in the music studio, your device reads the words aloud itself. BricoLore does not use the microphone.
+- **The widget** shows a daily idea, fact or tip that is built into the app. It does not go online.
+- **Links** to other websites, such as free sewing guides, museums, thrift stores and eBay searches, open in Safari only after a grown-up answers a question. Those sites have their own privacy policies.
+
 ## BeastLore, the animal field guide {#beastlore}
 
 BeastLore is a field guide and sighting log. It does not need an account, show ads, use analytics or track anyone. Your sightings, field notes and weather log stay on your iPhone or iPad, or in your own browser on the website. The one online feature is optional weather: once you set a place, BeastLore asks Open-Meteo for the forecast using the town you typed or a rounded location, with no name or account. A sighting leaves your phone only when you share it through your iPhone's share menu or open a reporting site such as iNaturalist, eBird or the Florida Fish and Wildlife Conservation Commission; those sites have their own privacy policies. BeastLore does not use the camera, and uses your location only if you tap Use my location for the weather. The [BeastLore privacy policy](/beastlore/privacy/) has the full details.
@@ -214,7 +225,7 @@ Our cards and apps link to sources such as Wikipedia, dictionaries, textbooks an
 
 ## Children {#children}
 
-BrunchLore, BowerLore, BoneLore, ButterLore, BurrowLore, BeastLore and BodyLore do not collect personal information from anyone, including children under 13. BowerLore is used by parents; a child's real name is never needed, and whatever a parent types stays on the device. BloomLore is not directed to children under 13 and does not knowingly collect information from them.
+BrunchLore, BowerLore, BoneLore, ButterLore, BurrowLore, BeastLore, BodyLore and BricoLore do not collect personal information from anyone, including children under 13. BricoLore is made for kids, and asks a grown-up before any link leaves the app. BowerLore is used by parents; a child's real name is never needed, and whatever a parent types stays on the device. BloomLore is not directed to children under 13 and does not knowingly collect information from them.
 
 ## Changes {#changes}
 
