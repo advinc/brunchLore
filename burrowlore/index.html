@@ -2,14 +2,14 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Burrowlore: first letters, numbers and wonders</title>
-<meta name="description" content="Burrowlore is a gentle read-together game for ages 3 to 5: letters with Florida animals, numbers to 20, shapes, colours and guess-first experiments. It does not have ads or accounts.">
+<meta name="description" content="Burrowlore is a gentle read-together game for ages 3 to 5: letters with Florida animals, numbers to 20, shapes, tracing, guess-first experiments, music and a family voice. No ads, no accounts, nothing leaves the device.">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://brunchlore.com/burrowlore/">
 <meta property="og:title" content="Burrowlore: first letters, numbers and wonders">
 <meta property="og:description" content="A gentle read-together game for ages 3 to 5.">
 <meta property="og:image" content="https://brunchlore.com/burrowlore/img/icon.png">
 <meta property="og:url" content="https://brunchlore.com/burrowlore/">
-<meta name="theme-color" content="#34261c">
+<meta name="theme-color" content="#68baec">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 <meta property="og:type" content="website">
@@ -18,54 +18,78 @@
 <meta name="twitter:card" content="summary">
 <meta name="robots" content="index, follow, max-image-preview:large">
 </head><body>
-<header class="cover"><div class="in">
-<img src="img/icon.png" alt="Burrowlore app icon: a rabbit peeking out of a burrow" width="104" height="104">
-<div>
-<div class="eyebrow">Burrowlore</div>
-<h1>Burrowlore</h1>
-<p>First letters, numbers and wonders. A gentle read-together game for ages 3 to 5, to play beside a grown-up.</p>
-<span class="badge">iPhone and iPad app in publishing · coming soon to the App Store · Free</span>
-</div></div></header>
+<header class="cover"><span class="sun" aria-hidden="true"></span><span class="cloud" aria-hidden="true"></span><div class="in">
+<img class="appicon" src="img/icon.png" alt="Burrowlore app icon: a rabbit peeking out of a burrow" width="96" height="96">
+<h1 class="rainbow" aria-label="Burrowlore"><span>B</span><span>u</span><span>r</span><span>r</span><span>o</span><span>w</span><span>l</span><span>o</span><span>r</span><span>e</span></h1>
+<span class="pill">Tap a burrow!</span>
+<p class="tag">First letters, numbers and wonders. A gentle read-together game for ages 3 to 5, to play beside a grown-up.</p>
+<span class="badge">iPhone and iPad · coming soon to the App Store · Free</span>
+<nav class="doors" aria-label="The burrows">
+<a class="door" href="#letters" style="--c:#3aaa60"><span class="ring">🐊<i>Aa</i></span><b>Letters</b></a>
+<a class="door" href="#numbers" style="--c:#e8545c"><span class="ring">🐦<i>123</i></span><b>Numbers</b></a>
+<a class="door" href="#shapes" style="--c:#3498de"><span class="ring">🦋<i>★</i></span><b>Shapes</b></a>
+<a class="door" href="#guess" style="--c:#f5a623"><span class="ring">🦉<i>?</i></span><b>Guess first</b></a>
+<a class="door" href="#trace" style="--c:#f07830"><span class="ring">🐢<i>✎</i></span><b>Trace</b></a>
+<a class="door" href="#experiments" style="--c:#8e62d0"><span class="ring">🐸<i>⚗</i></span><b>Experiments</b></a>
+</nav>
+</div></header>
 
 <main>
-<p class="lead">Four burrows to play in and twenty real experiments to try. Read each question aloud and let your child do the tapping; a built-in voice can read instead if you switch it on. A wrong tap just fades away, and five right answers earn a star.</p>
+<p class="lead" style="margin-top:28px">Read each question aloud and let your child do the tapping. A wrong tap just fades away, and five right answers earn a star. A built-in voice, or your own Family voice, can read instead.</p>
 
 <h2>What is in it</h2>
 <div class="grid">
-<div class="visa"><h3>Letters</h3><p>A to Z, each with a Florida animal or plant: alligator, bee, cardinal, dove. Then matching big letters to small ones.</p></div>
-<div class="visa"><h3>Numbers</h3><p>Counting to 20, which group has more or fewer, and one more.</p></div>
-<div class="visa"><h3>Shapes and colours</h3><p>Eight shapes, ten colours, and what-comes-next patterns.</p></div>
-<div class="visa"><h3>Little Experimenter</h3><p>Guess first, then find out: float or sink, what a magnet sticks to, mixing colours, where ice melts fastest. Every one can be tried for real at the kitchen table.</p></div>
-<div class="visa"><h3>Science experiments</h3><p>All twenty experiments from the Little Experimenter book, written out to do for real: what you need, a guess, three steps, and the reason why for the grown-up.</p></div>
-<div class="visa"><h3>Letter of the day widget</h3><p>A Home Screen widget with a new letter and its animal every day.</p></div>
+<div class="card" id="letters" style="--c:#3aaa60"><h3><span class="dot">🐊</span>Letters</h3><p>A to Z, each with a Florida animal or plant: alligator, bee, cardinal, dove. Then match big letters to small ones.</p></div>
+<div class="card" id="numbers" style="--c:#e8545c"><h3><span class="dot">🐦</span>Numbers</h3><p>Count to 20, find the group with more or fewer, and work out one more.</p></div>
+<div class="card" id="shapes" style="--c:#3498de"><h3><span class="dot">🦋</span>Shapes and colours</h3><p>Eight shapes, ten colours, and what-comes-next patterns.</p></div>
+<div class="card" id="guess" style="--c:#f5a623"><h3><span class="dot">🦉</span>Guess first</h3><p>Will it float or sink? What will a magnet stick to? What do red and yellow make? Guess, then find out.</p></div>
+<div class="card" id="trace" style="--c:#f07830"><h3><span class="dot">🐢</span>Trace</h3><p>Little fingers follow the lines, one stroke at a time.</p></div>
+<div class="card" id="experiments" style="--c:#8e62d0"><h3><span class="dot">🐸</span>Science experiments</h3><p>Twenty experiments to do for real at the kitchen table, each with what you need, a guess, three steps and the reason why for the grown-up.</p></div>
+<div class="card" id="music" style="--c:#b04048"><h3><span class="dot">🎵</span>Music</h3><p>Real recordings of Chopin, Brahms and Beethoven, classical themes on ten instruments, and room for your own music.</p></div>
+<div class="card" id="voice" style="--c:#568cb2"><h3><span class="dot">🎙️</span>Family voice</h3><p>Record yourself reading the words, or bring in a recording from someone far away, and Burrowlore plays it in place of the phone’s voice.</p></div>
+<div class="card" id="widget" style="--c:#ecb040"><h3><span class="dot">☀️</span>Letter of the day</h3><p>A Home Screen widget with a new letter and its animal every day.</p></div>
+</div>
+
+<h2>I have an idea!</h2>
+<div class="idea"><p>Children can tap the microphone and say what game they want next, or a grown-up can type it. The idea is turned into words on the device and kept there, in the child’s own idea shelf.</p></div>
+
+<h2>See it</h2>
+<div class="shots">
+<a href="img/shots/iphone-game.png"><img src="img/shots/iphone-game.png" alt="Burrowlore on iPhone: A game" loading="lazy" width="603" height="1311"><span>A game</span></a>
+<a href="img/shots/iphone-music.png"><img src="img/shots/iphone-music.png" alt="Burrowlore on iPhone: Music" loading="lazy" width="603" height="1311"><span>Music</span></a>
+<a href="img/shots/iphone-family-voice.png"><img src="img/shots/iphone-family-voice.png" alt="Burrowlore on iPhone: Family voice" loading="lazy" width="603" height="1311"><span>Family voice</span></a>
+<a href="img/shots/iphone-idea.png"><img src="img/shots/iphone-idea.png" alt="Burrowlore on iPhone: I have an idea!" loading="lazy" width="603" height="1311"><span>I have an idea!</span></a>
+<a href="img/shots/ipad-game.png"><img src="img/shots/ipad-game.png" alt="Burrowlore on iPad: A game" loading="lazy"><span>A game on iPad</span></a>
+<a href="img/shots/ipad-music.png"><img src="img/shots/ipad-music.png" alt="Burrowlore on iPad: Music" loading="lazy"><span>Music on iPad</span></a>
 </div>
 
 <h2>Private by design</h2>
 <div class="plain">
-<p>Burrowlore does not have accounts, ads, analytics or purchases, and it never connects to the internet. The only links are on the grown-ups page, to its sibling apps. The only thing it saves is the number of stars, on your device.</p>
-<p><a href="privacy/">Read the privacy policy</a> · <a href="support/">Help and contact</a></p>
+<p>Burrowlore does not have accounts, ads, analytics or purchases, and it never connects to the internet. The microphone turns on only when someone taps it, and recordings and ideas stay on your device.</p>
+<ul class="chips"><li><a href="privacy/">🔒 Privacy policy</a></li><li><a href="support/">💬 Help and contact</a></li></ul>
 </div>
 
 <h2>The Spread</h2>
 <div class="plain">
 <p>Burrowlore is one dish on a bigger table. The rest of the Brunchlore family:</p>
-<ul>
-<li><a href="/">Brunchlore</a>: one curious, true story a day to talk about at brunch.</li>
-<li><a href="/bowerlore/">Bowerlore</a>: a family learning passport from kindergarten to grade 12, for when your little one outgrows the burrow.</li>
-<li><a href="/bonelore/">Bonelore</a>: maths worked out step by step.</li>
-<li><a href="/bloomlore/">Bloomlore</a>: a plant guide to grow, harvest and sell.</li>
-<li><a href="https://www.instagram.com/thebrunchloredesk/" rel="noopener">Instagram</a>: @thebrunchloredesk, the Brunchlore Desk.</li>
+<ul class="chips">
+<li><a href="/">🥞 Brunchlore</a></li>
+<li><a href="/bowerlore/">🪺 Bowerlore, for when your little one outgrows the burrow</a></li>
+<li><a href="/bonelore/">🦴 Bonelore</a></li>
+<li><a href="/bloomlore/">🌸 Bloomlore</a></li>
+<li><a href="/butterlore/">🧈 Butterlore</a></li>
+<li><a href="https://www.instagram.com/thebrunchloredesk/" rel="noopener">📸 @thebrunchloredesk</a></li>
 </ul>
 </div>
 
 <h2>Where it comes from</h2>
 <div class="plain">
-<p>Burrowlore is built from the Pre-Kindergarten books of the Wide World Curriculum, one family's free homeschool curriculum. It is a practice game, not an official curriculum, and it does not measure school readiness. Its bigger sibling for kindergarten to grade 12 is <a href="/bowerlore/">Bowerlore</a>.</p>
+<p>Burrowlore is built from the Pre-Kindergarten books of the Wide World Curriculum, one family’s free homeschool curriculum. It is a practice game, not an official curriculum, and it does not measure school readiness. Its bigger sibling for kindergarten to grade 12 is <a href="/bowerlore/">Bowerlore</a>.</p>
 </div>
 </main>
 
 <footer>
-<p>App Store is a service mark of Apple Inc.</p>
+<p>App Store is a service mark of Apple Inc. Music credits are listed inside the app.</p>
 <p>Burrowlore is part of <a href="/">Brunchlore</a>. This page does not use ads, trackers or cookies.</p>
 </footer>
 </body></html>
