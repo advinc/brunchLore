@@ -76,7 +76,7 @@
   color: "#C9A04A"
   accent: "#BB9E72"   # main color of the app icon (website menu)
   icon: /assets/spread/beastlore.png
-  blurb: "Animal field guide and sighting log"
+  blurb: "Field notes, Beast mode"
   url: /beastlore/
   status: app_soon
 - id: mystery-lore   # BricoLore: name stays secret until launch (Yessi). Real name: set name/id when revealed.
