@@ -1,0 +1,15 @@
+Real recordings for the lore apps (downloaded from Wikimedia Commons, 18 December 2026)
+
+chopin-nocturne-op9-no2.mp3
+  Chopin, Nocturne in E-flat major, Op. 9 No. 2. Recording from Musopen. Licence: CC0 (public domain dedication).
+  https://commons.wikimedia.org/wiki/File:Nocturne_Op._9_no._2_in_E_flat_major.mp3
+
+beethoven-moonlight-sonata-1.mp3
+  Beethoven, Piano Sonata No. 14 "Moonlight", Op. 27 No. 2, I. Adagio sostenuto. Performed by Paul Pitman for Musopen. Public domain.
+  https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_sonata_no._14_in_c_sharp_minor_%27moonlight%27,_op._27_no._2_-_i._adagio_sostenuto.ogg
+
+brahms-lullaby-op49-no4.mp3
+  Brahms, Wiegenlied, Op. 49 No. 4. Recording by Wikimedia Commons user Pracchia-78 (own work), released into the public domain.
+  https://commons.wikimedia.org/wiki/File:Johannes_Brahms_ninna_nanna_op_49_n_4.ogg
+
+The Moonlight and Brahms files are the MP3 versions Wikimedia Commons makes from the original Ogg files.

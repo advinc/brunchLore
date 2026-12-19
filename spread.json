@@ -1,0 +1,20 @@
+---
+layout: null
+permalink: /spread.json
+---
+{% assign shown = site.data.spread | where_exp: "s", "s.hidden != true" %}{
+  "schema": 1,
+  "note": "The Brunchlore family. Edit _data/spread.yml on the site to change this list.",
+  "items": [{% for s in shown %}
+    {
+      "id": {{ s.id | jsonify }},
+      "kind": {{ s.kind | jsonify }},
+      "name": {{ s.name | jsonify }},
+      "emoji": {{ s.emoji | jsonify }},
+      "color": {{ s.color | jsonify }},
+      "blurb": {{ s.blurb | jsonify }},
+      "url": {% if s.url and s.url != "" %}{% if s.url contains "://" %}{{ s.url | jsonify }}{% else %}{{ s.url | absolute_url | jsonify }}{% endif %}{% else %}null{% endif %},
+      "status": {{ s.status | jsonify }}
+    }{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]
+}

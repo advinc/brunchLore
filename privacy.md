@@ -8,7 +8,7 @@ description: "Brunchlore privacy policy: the site does not use cookies, analytic
 
 # Privacy policy
 
-*Last updated December 18, 2026*
+*Last updated December 19, 2026*
 
 This one policy covers the Brunchlore website and every app published under Brunchlore. Each app has its own section, so you can go straight to the one you use.
 
@@ -18,7 +18,7 @@ This one policy covers the Brunchlore website and every app published under Brun
 
 Brunchlore and its apps do not collect anything about you. They do not need an account, show ads, use analytics or track you, and we never sell data. What you put into an app stays on your device, and deleting the app deletes it.
 
-The one exception is Bloomlore Pro, an optional paid feature you have to turn on yourself. It is explained in the [Bloomlore section](#bloomlore-pro).
+The one exception is Bloomlore Pro, an optional paid feature you have to turn on yourself. It is explained in the [Bloomlore section](#bloomlore-pro). BodyLore also has a workout for two, where your name and progress go straight to the phone you pair with. It is explained in the [BodyLore section](#bodylore-pair).
 
 ## The Brunchlore website {#website}
 
@@ -156,21 +156,33 @@ Buttons for Google Maps, Google reviews, Yelp, Tripadvisor, the Better Business 
 
 ## Burrowlore, the game for ages 3 to 5 {#burrowlore}
 
-Burrowlore is a read-together game of letters, numbers, shapes and guess-first experiments. It does not need an account, show ads, use analytics or track anyone, and it never connects to the internet. It does not contain anything to buy, and its only links are on the grown-ups page, to its sibling apps on this site. The only things it saves are the number of stars earned, which experiments you have marked as done and whether the voice is on, and all of them stay on your device. The [Burrowlore privacy policy](/burrowlore/privacy/) has the full details.
+Burrowlore is a read-together game of letters, numbers, shapes and guess-first experiments. It does not need an account, show ads, use analytics or track anyone, and it never connects to the internet. It does not contain anything to buy, and its only links are on the grown-ups page, to its sibling apps on this site. It saves the stars earned, the experiments marked done, its settings, and any Family voice recordings and spoken game ideas, and all of them stay on your device. The microphone is used only after someone taps a microphone button, and speech is turned into words on the device itself. The [Burrowlore privacy policy](/burrowlore/privacy/) has the full details.
 
 ## BodyLore, the workout app {#bodylore}
 
 ### What stays on your device
 
-Everything. The guide you choose, your answers about old injuries and past training, your finished Trials, your statue, your Book, your night log and your step goal are saved only in the app on your iPhone. BodyLore does not send them to us or to anyone else. The app's only connections to the internet are the links you tap.
+Your guide, your answers about old injuries and past training, your finished Trials, your statue, your Book, your night log, your step goal, and anything you put in the Body Log, such as weight, height, birth year, food and calories, are saved only in the app on your iPhone. The BodyLore widget shows your next Trial and, if you train with someone, their name and progress. BodyLore does not have a server, and does not send anything to us. The app goes online only for the links you tap and for the App Store, if you look at or buy a subscription.
 
 ### Apple Health
 
-If you allow it, BodyLore reads your steps, to move you along Hermes' Road, and your sleep, to show the night's omen. It shows them on your phone and does not save a copy, write to Apple Health, or share this data with anyone. It never uses Health data for advertising. You can turn this off at any time in the Health app: tap your picture, then Apps, then BodyLore.
+If you allow it, BodyLore reads your steps, to move you along Hermes' Road, and your sleep, to show the night's omen. If you connect the Body Log, it also reads your weight, height and active energy, to fill in your numbers. It shows them on your phone, and does not write to Apple Health or share this data with anyone. It never uses Health data for advertising. You can turn this off at any time in the Health app: tap your picture, then Apps, then BodyLore.
 
 ### The camera coach
 
-The camera coach is optional, and it works only if you allow the camera. While it is open, your iPhone looks at each video frame to find your joints, compare your angles and count your reps. The frames are read on the phone and then dropped. BodyLore does not save photos or video, does not recognize faces, and does not send anything from the camera to us or to anyone else. The coach does not use the microphone. You can turn the camera off at any time in Settings, under Apps, then BodyLore.
+The camera coach is optional, and it works only if you allow the camera. While it is open, your iPhone looks at each video frame to find your joints, compare your angles and count your reps. The frames are read on the phone and then dropped. BodyLore does not save photos or video, does not recognize faces, and does not send anything from the camera to us or to anyone else. You can turn the camera off at any time in Settings, under Apps, then BodyLore.
+
+### Ask your coach and the microphone
+
+You can type to the coach or talk. The microphone is used only while its button is on. Your iPhone turns the speech into text on the phone itself, and the sound is not saved or sent. On iPhones with Apple Intelligence, Apple's model on the phone reads your message to understand your goal. Your messages are not sent to us or to an outside AI service.
+
+### Training with someone {#bodylore-pair}
+
+Eros & Psyche is optional. When you look for a partner, your iPhone shows your chosen name and guide to other iPhones nearby that are looking in BodyLore at the same time. After you both agree, the two phones send each other your name, your guide, your workout progress, playful messages, workout dates, and whether you have BodyLore Plus. This goes straight from phone to phone, encrypted, and does not pass through us. Distance between the phones is measured only to pair them. Health data and the Body Log are never shared. You can tap Disconnect or Forget at any time.
+
+### BodyLore Plus
+
+Apple handles subscriptions. We never see your name, card or Apple account. The app only learns from Apple whether a subscription is active on your phone. Apple gives us sales reports that do not say who you are. You can cancel in your Apple account settings.
 
 ### Links
 
