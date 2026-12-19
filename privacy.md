@@ -12,7 +12,7 @@ description: "Brunchlore privacy policy: the site does not use cookies, analytic
 
 This one policy covers the Brunchlore website and every app published under Brunchlore. Each app has its own section, so you can go straight to the one you use.
 
-**Jump to:** [Website](#website) · [Brunchlore app](#brunchlore-app) · [Bloomlore](#bloomlore) · [Bowerlore](#bowerlore) · [Bonelore](#bonelore) · [Butterlore](#butterlore) · [Burrowlore](#burrowlore) · [Children](#children) · [Contact](#contact)
+**Jump to:** [Website](#website) · [Brunchlore app](#brunchlore-app) · [Bloomlore](#bloomlore) · [Bowerlore](#bowerlore) · [Bonelore](#bonelore) · [Butterlore](#butterlore) · [Burrowlore](#burrowlore) · [BodyLore](#bodylore) · [Children](#children) · [Contact](#contact)
 
 ## The short version {#short-version}
 
@@ -158,13 +158,35 @@ Buttons for Google Maps, Google reviews, Yelp, Tripadvisor, the Better Business 
 
 Burrowlore is a read-together game of letters, numbers, shapes and guess-first experiments. It does not need an account, show ads, use analytics or track anyone, and it never connects to the internet. It does not contain anything to buy, and its only links are on the grown-ups page, to its sibling apps on this site. The only things it saves are the number of stars earned, which experiments you have marked as done and whether the voice is on, and all of them stay on your device. The [Burrowlore privacy policy](/burrowlore/privacy/) has the full details.
 
+## BodyLore, the workout app {#bodylore}
+
+### What stays on your device
+
+Everything. The guide you choose, your answers about old injuries and past training, your finished Trials, your statue, your Book and your step goal are saved only in the app on your iPhone. BodyLore does not send them to us or to anyone else. The app's only connections to the internet are the links you tap.
+
+### Apple Health
+
+If you allow it, BodyLore reads your steps, to move you along Hermes' Road, and your sleep, to show the night's omen. It shows them on your phone and does not save a copy, write to Apple Health, or share this data with anyone. It never uses Health data for advertising. You can turn this off at any time in the Health app: tap your picture, then Apps, then BodyLore.
+
+### Links
+
+The guided practices link to their sources, such as the US Department of Veterans Affairs, the National Institutes of Health and the NHS. These are plain links that open in your browser, and nothing about you is put into them.
+
+### Erasing your data
+
+In BodyLore, tap the gear and choose Erase my story and start over. Deleting the app does the same.
+
+### Health information
+
+BodyLore is for general fitness. It is not medical advice.
+
 ## Links to other sites {#links}
 
 Our cards and apps link to sources such as Wikipedia, dictionaries, textbooks and official sites. Those sites have their own privacy policies. Links open without telling the other site which Brunchlore page you came from.
 
 ## Children {#children}
 
-Brunchlore, Bowerlore, Bonelore, Butterlore and Burrowlore do not collect personal information from anyone, including children under 13. Bowerlore is used by parents; a child's real name is never needed, and whatever a parent types stays on the device. Bloomlore is not directed to children under 13 and does not knowingly collect information from them.
+Brunchlore, Bowerlore, Bonelore, Butterlore, Burrowlore and BodyLore do not collect personal information from anyone, including children under 13. Bowerlore is used by parents; a child's real name is never needed, and whatever a parent types stays on the device. Bloomlore is not directed to children under 13 and does not knowingly collect information from them.
 
 ## Changes {#changes}
 
