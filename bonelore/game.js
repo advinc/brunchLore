@@ -82,16 +82,18 @@
     { id: 'daily', emoji: '📅', name: 'Daily challenge', d: 'Five questions, the same for everyone today. Keep your streak going. Always free.' },
     { id: 'target', emoji: '🎯', name: 'Target number', d: 'Use every number once with + − × ÷ to hit the target.' },
   ];
+  const open = { level: false, games: true, pass: true }; // sections stay as you left them when this page is drawn again
+  const fold = (key, title, ...kids) => h('details', { class: 'card fold', open: open[key], ontoggle: (e) => { if (e.target === e.currentTarget) open[key] = e.target.open; } }, h('summary', {}, title), ...kids);
   function home() {
     stopTimer();
     const b = box(); b.innerHTML = '';
     const lv = L[S.level];
-    b.append(h('div', { class: 'card glevel' }, h('label', { class: 'small muted', for: 'gLevel' }, 'Your level (grows with you, from kindergarten to calculus)'),
+    b.append(fold('level', `Your level: ${lv.emoji} ${lv.name}`, h('label', { class: 'small muted', for: 'gLevel' }, 'Your level (grows with you, from kindergarten to calculus)'),
       levelSelect(S.level, (v) => { S.level = v; save(); home(); }, 'gLevel'),
       h('div', { class: 'gladder', 'aria-label': 'Levels' }, ...L.map((l) => h('span', { class: 'rung' + (l.id === S.level ? ' on' : '') + ((S.best[l.id] || 0) >= 10 ? ' done' : ''), title: l.name }, l.short))),
       h('p', { class: 'small muted', style: 'margin:6px 0 0' }, `${lv.emoji} ${lv.name} · ${lv.who}. Best Climb streak here: ${S.best[S.level] || 0}. Best sprint: ${S.sprint[S.level] || 0}.`)));
-    const g = h('div', { class: 'gmodes' });
-    MODES.forEach((m) => g.append(h('button', { class: 'gmode card', type: 'button', onclick: () => start(m.id) }, h('span', { class: 'ge' }, m.emoji), h('b', {}, m.name), h('span', { class: 'small muted' }, m.d))));
+    const modes = h('div', { class: 'gmodes' }), g = fold('games', '🎲 Pick a game', modes);
+    MODES.forEach((m) => modes.append(h('button', { class: 'gmode', type: 'button', onclick: () => start(m.id) }, h('span', { class: 'ge' }, m.emoji), h('b', {}, m.name), h('span', { class: 'small muted' }, m.d))));
     b.append(g);
     const ds = S.daily.streak || 0;
     if (ds) b.append(h('p', { class: 'small muted' }, `🔥 Daily streak: ${ds} day${ds > 1 ? 's' : ''}.`));
@@ -100,9 +102,10 @@
       if (hasPass()) b.insertBefore(h('p', { class: 'small muted gpassline' }, '🎟️ Game Night Pass is on: unlimited games. Thank you!'), g);
       else {
         const left = Math.max(0, PASS.freePerDay - (S.plays[today()] || 0));
-        b.insertBefore(h('div', { class: 'card gpassline' },
-          h('p', { class: 'small', style: 'margin:0 0 8px' }, `${left} of ${PASS.freePerDay} free games left today. The Daily challenge is always free. The Game Night Pass unlocks unlimited games for your whole family.`),
-          h('div', { class: 'row' }, h('button', { class: 'btn sm', type: 'button', onclick: () => post('pass') }, '🎟️ Game Night Pass'), h('button', { class: 'btn sm ghost', type: 'button', onclick: () => post('restore') }, 'Restore purchases'))), g);
+        const pass = fold('pass', `🎟️ ${left} of ${PASS.freePerDay} free games left today`,
+          h('p', { class: 'small', style: 'margin:0 0 8px' }, `The Daily challenge is always free. The Game Night Pass unlocks unlimited games for your whole family.`),
+          h('div', { class: 'row' }, h('button', { class: 'btn sm', type: 'button', onclick: () => post('pass') }, '🎟️ Game Night Pass'), h('button', { class: 'btn sm ghost', type: 'button', onclick: () => post('restore') }, 'Restore purchases')));
+        pass.classList.add('gpassline'); b.insertBefore(pass, g);
       }
     }
   }

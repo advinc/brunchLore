@@ -1,5 +1,5 @@
 /* Bonelore offline cache. Stores the app's own files on this device so it works without a connection. */
-const CACHE = 'bonelore-v12';
+const CACHE = 'bonelore-v13';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'engine.js', 'data-books.js', 'data-content.js', 'data-wonders.js', 'img/people/list.js', 'wonders.js', 'data-game.js', 'game.js', 'lib/math.js', 'lib/katex.min.js', 'lib/katex.min.css', 'icon-192.png', 'manifest.webmanifest'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
