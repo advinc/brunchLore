@@ -1,0 +1,500 @@
+{
+ "version": 1,
+ "title": "Butterlore: food through time",
+ "home_page_url": "https://brunchlore.com/butterlore/history/",
+ "note": "One new food-history moment unlocks each day (date, local time). Old ones stay.",
+ "items": [
+  {
+   "date": "2026-12-19",
+   "year": -1750,
+   "era": "About 3,750 years ago",
+   "age": "Ancient world",
+   "title": "The world's oldest written recipes",
+   "detail": "Clay tablets in the Yale Babylonian Collection, almost 4,000 years old, hold some of the oldest recipes we know: lamb stews with beets or with milk and grain cakes, and a leek and onion stew. In 2018 a Yale and Harvard team cooked three of them.",
+   "sources": [
+    {
+     "title": "What did ancient Babylonians eat? A Yale-Harvard team tested their recipes",
+     "publisher": "Yale News (2018)",
+     "url": "https://news.yale.edu/2018/06/14/what-did-ancient-babylonians-eat-yale-harvard-team-tested-their-recipes",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "year": 79,
+   "era": "AD 79",
+   "age": "Ancient world",
+   "title": "A loaf left in the oven",
+   "detail": "When Vesuvius erupted in AD 79, a baker in Herculaneum had just put a loaf in the oven. It was found there, burned to charcoal, during excavations in 1930. The British Museum later had a chef bake a version of it.",
+   "sources": [
+    {
+     "title": "Making 2,000-year-old Roman bread",
+     "publisher": "British Museum",
+     "url": "https://www.britishmuseum.org/blog/making-2000-year-old-roman-bread",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "year": 2013,
+   "era": "2013",
+   "age": "Modern times",
+   "title": "Washoku joins world heritage",
+   "detail": "UNESCO listed washoku, the food culture of Japan, especially its New Year meals: symbolic dishes, rice cakes and local seasonal ingredients, with cooking know-how handed down in families.",
+   "sources": [
+    {
+     "title": "Decision 8.COM 8.17: Washoku, traditional dietary cultures of the Japanese",
+     "publisher": "UNESCO Intangible Cultural Heritage",
+     "url": "https://ich.unesco.org/en/decisions/8.COM/8.17",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "year": -7000,
+   "era": "About 9,000 years ago",
+   "age": "Ancient world",
+   "title": "Corn is born",
+   "detail": "People in the tropical lowlands of what is now southern Mexico began turning a wild grass, teosinte, into maize about 9,000 years ago. Early corn reached South America more than 6,500 years ago.",
+   "sources": [
+    {
+     "title": "Scientists overhaul corn domestication story with multidisciplinary analysis",
+     "publisher": "Smithsonian Institution (2018)",
+     "url": "https://www.si.edu/newsdesk/releases/scientists-overhaul-corn-domestication-story-multidisciplinary-analysis",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "year": 1747,
+   "era": "1747",
+   "age": "The 1700s",
+   "title": "Six cures for scurvy, tested",
+   "detail": "On HMS Salisbury, naval surgeon James Lind gave 12 sailors with scurvy six different treatments, two men each: cider, vinegar, sea water and more. The pair who got two oranges and a lemon a day got better fastest. It was one of the first controlled trials in medicine.",
+   "sources": [
+    {
+     "title": "Who was James Lind, and what exactly did he achieve?",
+     "publisher": "Journal of the Royal Society of Medicine (2012), via PubMed Central",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3536506/",
+     "checked": "2026-12-19"
+    },
+    {
+     "title": "Lind J (1753). A treatise of the scurvy",
+     "publisher": "The James Lind Library",
+     "url": "https://www.jameslindlibrary.org/?p=48",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "year": 1796,
+   "era": "1796",
+   "age": "The 1700s",
+   "title": "The first American cookbook",
+   "detail": "Amelia Simmons's American Cookery, printed in Hartford, was the first cookbook by an American printed in the United States. It used corn, squash and pumpkin, baked a 'Pompkin Pudding' in a crust (hello, pumpkin pie), and was the first to raise gingerbread with pearl ash, the ancestor of baking powder.",
+   "sources": [
+    {
+     "title": "Books That Shaped America: 1750 to 1800",
+     "publisher": "Library of Congress",
+     "url": "https://www.loc.gov/exhibits/books-that-shaped-america/1750-to-1800.html",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "year": -7000,
+   "era": "About 9,000 years ago",
+   "age": "Ancient world",
+   "title": "A 9,000-year-old party drink",
+   "detail": "Chemists tested pottery from the village of Jiahu in northern China and found a fermented drink of rice, honey and hawthorn or wild grape, about 9,000 years old: among the oldest known.",
+   "sources": [
+    {
+     "title": "Penn Museum archaeochemist and international scholars confirm 9,000-year history of Chinese fermented beverages",
+     "publisher": "Penn Today, University of Pennsylvania (2004)",
+     "url": "https://penntoday.upenn.edu/news/penn-museum-archaeochemist-and-international-scholars-confirm-9000-year-history-chinese-ferment",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "year": 2013,
+   "era": "2013",
+   "age": "Modern times",
+   "title": "Kimjang: kimchi for the whole winter",
+   "detail": "UNESCO listed Kimjang, the late-autumn tradition in Korea of making huge batches of kimchi together so every household has enough for winter. Seafood is bought in spring, sea salt in summer, and chilies are dried in late summer.",
+   "sources": [
+    {
+     "title": "Kimjang, making and sharing kimchi in the Republic of Korea",
+     "publisher": "UNESCO Intangible Cultural Heritage",
+     "url": "https://ich.unesco.org/en/RL/kimjang-making-and-sharing-kimchi-in-the-republic-of-korea-00881",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "year": 1864,
+   "era": "1864",
+   "age": "The 1800s",
+   "title": "Heat kills the spoilers",
+   "detail": "Louis Pasteur showed that gently heating wine to about 50 to 60 °C killed the microbes that spoil it. The trick, pasteurization, went on to protect beer and, later, milk.",
+   "sources": [
+    {
+     "title": "Louis Pasteur",
+     "publisher": "Science History Institute",
+     "url": "https://www.sciencehistory.org/education/scientific-biographies/louis-pasteur/",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "year": 1810,
+   "era": "1810",
+   "age": "The 1800s",
+   "title": "Napoleon's prize for canned food",
+   "detail": "France offered 12,000 francs in 1795 for a way to keep food. Nicolas Appert sealed food in bottles and heated it, published his method in 1810, and collected the prize. Canning was born before anyone knew why it worked.",
+   "sources": [
+    {
+     "title": "Processed: food science and the modern meal",
+     "publisher": "Science History Institute (Distillations)",
+     "url": "https://www.sciencehistory.org/stories/magazine/processed-food-science-and-the-modern-meal/",
+     "checked": "2026-12-19"
+    },
+    {
+     "title": "Historical origins of food preservation",
+     "publisher": "National Center for Home Food Preservation, University of Georgia",
+     "url": "https://nchfp.uga.edu/resources/entry/historical-origins-of-food-preservation",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "year": -12000,
+   "era": "About 14,000 years ago",
+   "age": "Before farming",
+   "title": "The oldest way to keep food",
+   "detail": "People in the Middle East and Asia were drying food in the sun as early as 12,000 BC. Drying, along with salting and smoking, kept food long before cans or fridges.",
+   "sources": [
+    {
+     "title": "Historical origins of food preservation",
+     "publisher": "National Center for Home Food Preservation, University of Georgia",
+     "url": "https://nchfp.uga.edu/resources/entry/historical-origins-of-food-preservation",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "year": 2017,
+   "era": "2017",
+   "age": "Modern times",
+   "title": "The art of the Neapolitan pizza maker",
+   "detail": "UNESCO listed the craft of the Neapolitan pizzaiuolo: dough made in four stages, spun by hand and baked in a wood-fired oven. About 3,000 pizza makers work in Naples, learning by watching masters in the bottega.",
+   "sources": [
+    {
+     "title": "Art of Neapolitan 'Pizzaiuolo'",
+     "publisher": "UNESCO Intangible Cultural Heritage",
+     "url": "https://ich.unesco.org/en/RL/art-of-neapolitan-pizzaiuolo-00722",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "year": 1908,
+   "era": "1908",
+   "age": "The 1900s",
+   "title": "Umami gets a name",
+   "detail": "Chemist Kikunae Ikeda noticed a taste in dashi that wasn't sweet, salty, sour or bitter. In 1908 he isolated glutamate from kelp, named the taste umami, and patented a seasoning made from it.",
+   "sources": [
+    {
+     "title": "Who knew history could be so delicious?",
+     "publisher": "Science History Institute",
+     "url": "https://www.sciencehistory.org/collections-blog/umami",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "year": 1863,
+   "era": "1863",
+   "age": "The 1800s",
+   "title": "Thanksgiving goes national",
+   "detail": "After years of letters from writer Sarah Josepha Hale, President Lincoln proclaimed on October 3, 1863 a national day of thanksgiving on the last Thursday of November.",
+   "sources": [
+    {
+     "title": "President Abraham Lincoln's Thanksgiving Day Proclamation",
+     "publisher": "National Archives",
+     "url": "https://visit.archives.gov/whats-on/explore-exhibits/president-abraham-lincolns-thanksgiving-day-proclamation",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "year": 2010,
+   "era": "2010",
+   "age": "Modern times",
+   "title": "Mexico's kitchen, a world treasure",
+   "detail": "UNESCO listed traditional Mexican cuisine: corn, beans and chili, milpa fields and chinampa islands, grinding stones, and nixtamalization, cooking corn with lime, which makes it more nutritious.",
+   "sources": [
+    {
+     "title": "Traditional Mexican cuisine, the Michoacán paradigm",
+     "publisher": "UNESCO Intangible Cultural Heritage",
+     "url": "https://ich.unesco.org/en/RL/traditional-mexican-cuisine-ancestral-ongoing-community-culture-the-michoacan-paradigm-00400",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-03",
+   "year": -2500,
+   "era": "About 4,500 years ago",
+   "age": "Ancient world",
+   "title": "Beer for the gods (and the workers)",
+   "detail": "Sumerian tablets hold the world's oldest beer recipes, including a hymn to Ninkasi, goddess of brewing. Temple and palace workers got about a liter of beer a day as part of their pay.",
+   "sources": [
+    {
+     "title": "Bread and Beer: The Early Use of Cereals in the Human Diet",
+     "publisher": "Penn Museum, Expedition Magazine (1986)",
+     "url": "https://www.penn.museum/sites/expedition/bread-and-beer/",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-04",
+   "year": 1896,
+   "era": "1896",
+   "age": "The 1800s",
+   "title": "A cookbook that explained the science",
+   "detail": "Fannie Farmer's Boston Cooking-School Cook Book gave more precise measurements than most cookbooks before it, explained the science behind cooking, and stayed a kitchen staple for over a hundred years.",
+   "sources": [
+    {
+     "title": "Fannie Farmer knew her pies",
+     "publisher": "Smithsonian Libraries and Archives",
+     "url": "https://library.si.edu/finding-aid/fannie-farmer-knew-her-pies",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-05",
+   "year": 1914,
+   "era": "1914",
+   "age": "The 1900s",
+   "title": "Pellagra was the diet, not a germ",
+   "detail": "Pellagra sickened thousands in the American South. Starting in 1914, Dr. Joseph Goldberger showed that a better diet prevented it. In 1937 scientists found the missing piece: the B vitamin niacin.",
+   "sources": [
+    {
+     "title": "Joseph Goldberger's research on the prevention of pellagra",
+     "publisher": "Journal of the Royal Society of Medicine, via PubMed Central",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2586852/",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-06",
+   "year": 2021,
+   "era": "2021",
+   "age": "Modern times",
+   "title": "Ceebu jën, Senegal's national dish",
+   "detail": "UNESCO listed ceebu jën, fish with broken rice and vegetables, born in the fishing communities of Saint-Louis, Senegal. Families often eat it by hand from a shared bowl, careful not to drop a grain.",
+   "sources": [
+    {
+     "title": "Ceebu Jën, a culinary art of Senegal",
+     "publisher": "UNESCO Intangible Cultural Heritage",
+     "url": "https://ich.unesco.org/en/RL/ceebu-jen-a-culinary-art-of-senegal-01748",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-07",
+   "year": 1912,
+   "era": "1912",
+   "age": "The 1900s",
+   "title": "The browning reaction",
+   "detail": "French chemist Louis-Camille Maillard described how sugars and amino acids react under heat. The Maillard reaction is why toast, seared steak and coffee taste so good.",
+   "sources": [
+    {
+     "title": "Processed: food science and the modern meal",
+     "publisher": "Science History Institute (Distillations)",
+     "url": "https://www.sciencehistory.org/stories/magazine/processed-food-science-and-the-modern-meal/",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-08",
+   "year": 1961,
+   "era": "1961",
+   "age": "The 1900s",
+   "title": "The first meal in space",
+   "detail": "Yuri Gagarin was the first person to eat in space, squeezing beef and liver paste from a tube. John Glenn, the first American, had applesauce. Later Apollo crews got about 70 foods, and no sandwiches: the crumbs floated.",
+   "sources": [
+    {
+     "title": "Food on the International Space Station",
+     "publisher": "NASA",
+     "url": "https://www.nasa.gov/history/space-station-20th-food-on-iss/",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-09",
+   "year": 1925,
+   "era": "1920s",
+   "age": "The 1900s",
+   "title": "Frozen, fast",
+   "detail": "Clarence Birdseye found that freezing food very fast kept its texture. Early frozen food still turned to mush in wax paper, so he rebranded it 'frosted food'.",
+   "sources": [
+    {
+     "title": "Processed: food science and the modern meal",
+     "publisher": "Science History Institute (Distillations)",
+     "url": "https://www.sciencehistory.org/stories/magazine/processed-food-science-and-the-modern-meal/",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-10",
+   "year": 2020,
+   "era": "2020",
+   "age": "Modern times",
+   "title": "Couscous, shared across four countries",
+   "detail": "Algeria, Mauritania, Morocco and Tunisia together got couscous onto UNESCO's list: semolina rolled by hand, steamed, and shared, with clay and wooden tools made by local craftspeople.",
+   "sources": [
+    {
+     "title": "Knowledge, know-how and practices pertaining to couscous",
+     "publisher": "UNESCO Intangible Cultural Heritage",
+     "url": "https://ich.unesco.org/en/RL/knowledge-know-how-and-practices-pertaining-to-the-production-and-consumption-of-couscous-01602",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-11",
+   "year": 1946,
+   "era": "1946",
+   "age": "The 1900s",
+   "title": "Lunch at school becomes law",
+   "detail": "Penny lunches started in Philadelphia schools in 1894. In 1946 Congress passed the National School Lunch Act, making school lunch programs permanent.",
+   "sources": [
+    {
+     "title": "The intersection of women's history and school meal programs",
+     "publisher": "USDA Food and Nutrition Service",
+     "url": "https://www.fns.usda.gov/blog/whm-school-meals",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-12",
+   "year": 1963,
+   "era": "1963",
+   "age": "The 1900s",
+   "title": "The French Chef goes on air",
+   "detail": "Julia Child's The French Chef first aired on WGBH Boston on February 11, 1963, after an omelette she made on a book show the year before drew fans.",
+   "sources": [
+    {
+     "title": "Celebrating the 50th anniversary of Julia Child's The French Chef",
+     "publisher": "Smithsonian National Museum of American History",
+     "url": "https://americanhistory.si.edu/explore/stories/celebrating-50th-anniversary-julia-childs-french-chef",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-13",
+   "year": 2020,
+   "era": "2020",
+   "age": "Modern times",
+   "title": "Hawker centers, a world treasure",
+   "detail": "UNESCO listed Singapore's hawker culture: open food centers where Chinese, Malay, Indian and other cooking sit side by side, and hawkers pass recipes to family and apprentices.",
+   "sources": [
+    {
+     "title": "Hawker culture in Singapore",
+     "publisher": "UNESCO Intangible Cultural Heritage",
+     "url": "https://ich.unesco.org/en/RL/hawker-culture-in-singapore-community-dining-and-culinary-practices-in-a-multicultural-urban-context-01568",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-14",
+   "year": 1985,
+   "era": "1985",
+   "age": "The 1900s",
+   "title": "Tortillas in orbit",
+   "detail": "After a 1985 shuttle flight, tortillas became standard space food because they don't make crumbs. Astronauts use them for burritos, burgers and sandwiches.",
+   "sources": [
+    {
+     "title": "Food on the International Space Station",
+     "publisher": "NASA",
+     "url": "https://www.nasa.gov/history/space-station-20th-food-on-iss/",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-15",
+   "year": 2022,
+   "era": "2022",
+   "age": "Modern times",
+   "title": "Four ingredients, world heritage",
+   "detail": "UNESCO listed the French baguette: flour, water, salt and yeast or leaven, shaped by hand, scored with the baker's signature cuts, and baked in small batches all day.",
+   "sources": [
+    {
+     "title": "Artisanal know-how and culture of baguette bread",
+     "publisher": "UNESCO Intangible Cultural Heritage",
+     "url": "https://ich.unesco.org/en/RL/artisanal-know-how-and-culture-of-baguette-bread-01883",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-16",
+   "year": 1933,
+   "era": "1933",
+   "age": "The 1900s",
+   "title": "Prohibition ends",
+   "detail": "The 21st Amendment was ratified on December 5, 1933, repealing Prohibition. Earlier that year a change to the law had already let some beer and wine be made again.",
+   "sources": [
+    {
+     "title": "Prohibition begins: This Month in Business History",
+     "publisher": "Library of Congress",
+     "url": "https://guides.loc.gov/this-month-in-business-history/january/prohibition",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-17",
+   "year": 1920,
+   "era": "1920",
+   "age": "The 1900s",
+   "title": "The country goes dry",
+   "detail": "At midnight on January 17, 1920, Prohibition began in the United States. The 18th Amendment had been ratified a year earlier, and the Volstead Act set the rules.",
+   "sources": [
+    {
+     "title": "Prohibition begins: This Month in Business History",
+     "publisher": "Library of Congress",
+     "url": "https://guides.loc.gov/this-month-in-business-history/january/prohibition",
+     "checked": "2026-12-19"
+    }
+   ]
+  }
+ ]
+}
