@@ -115,7 +115,7 @@ Everything you type into BoneLore: problems, practice steps, formula-tool number
 
 ### What leaves your device
 
-Only the normal request that loads BoneLore's own files from brunchlore.com on the web. Nothing you type is included, and the iPhone app carries its files inside the app. Fonts, math rendering (KaTeX) and the math engine (math.js) are stored with BoneLore, so loading it does not contact any other company.
+Only the normal request that loads BoneLore's own files from brunchlore.com on the web. Nothing you type is included. The iPhone app carries its files inside the app, and checks at most every 6 hours for updated wonders and lessons in public files at brunchlore.com/bonelore/data/; nothing about you is sent with that request. Fonts, math rendering (KaTeX) and the math engine (math.js) are stored with BoneLore, so loading it does not contact any other company.
 
 ### Photos of homework
 
@@ -168,13 +168,13 @@ Buttons for Google Maps, Google reviews, Yelp, Tripadvisor, the Better Business 
 
 ## BurrowLore, the game for ages 3 to 5 {#burrowlore}
 
-BurrowLore is a read-together game of letters, numbers, shapes and guess-first experiments. It does not need an account, show ads, use analytics or track anyone, and it never connects to the internet. It does not contain anything to buy, and its only links are on the grown-ups page, to its sibling apps on this site. It saves the stars earned, the experiments marked done, its settings, and any Family voice recordings and spoken game ideas, and all of them stay on your device. The microphone is used only after someone taps a microphone button, and speech is turned into words on the device itself. The [BurrowLore privacy policy](/burrowlore/privacy/) has the full details.
+BurrowLore is a read-together game of letters, numbers, shapes and guess-first experiments. It does not need an account, show ads, use analytics or track anyone. The only time it goes online is to check, at most every 6 hours, for new stories in a public file at brunchlore.com/burrowlore/data/; nothing about the child or family is sent, and without internet it uses the stories it already has. It does not contain anything to buy, and its only links are on the grown-ups page, to its sibling apps on this site. It saves the stars earned, the experiments marked done, its settings, and any Family voice recordings and spoken game ideas, and all of them stay on your device. The microphone is used only after someone taps a microphone button, and speech is turned into words on the device itself. The [BurrowLore privacy policy](/burrowlore/privacy/) has the full details.
 
 ## BodyLore, the workout app {#bodylore}
 
 ### What stays on your device
 
-Your guide, your answers about old injuries and past training, your finished Trials, your statue, your Book, your night log, your step goal, and anything you put in the Body Log, such as weight, height, birth year, food and calories, are saved only in the app on your iPhone. The BodyLore widget shows your next Trial and, if you train with someone, their name and progress. BodyLore does not have a server, and does not send anything to us. The app goes online only for the links you tap and for the App Store, if you look at or buy a subscription.
+Your guide, your answers about old injuries and past training, your finished Trials, your statue, your Book, your night log, your step goal, and anything you put in the Body Log, such as weight, height, birth year, food and calories, are saved only in the app on your iPhone. The BodyLore widget shows your next Trial and, if you train with someone, their name and progress. BodyLore does not have a server, and does not send anything to us. The app goes online only to check, at most every 6 hours, for an updated Lore Library in a public file at brunchlore.com/bodylore/data/ (nothing about you is sent), for the links you tap, and for the App Store, if you look at or buy a subscription.
 
 ### Apple Health
 
@@ -210,7 +210,7 @@ BodyLore is for general fitness. It is not medical advice.
 
 ## BricoLore, the paper doll, sewing and crafts app {#bricolore}
 
-BricoLore is a paper doll, sewing and crafts app for kids and families. It does not need an account of its own, show ads, use analytics or track anyone, and it does not contain anything to buy. The iPhone and iPad app does not send anything to us; it has no server of its own.
+BricoLore is a paper doll, sewing and crafts app for kids and families. It does not need an account of its own, show ads, use analytics or track anyone, and it does not contain anything to buy. The iPhone and iPad app does not send anything to us; it has no server of its own. It checks at most every 6 hours for new lore in a public file at brunchlore.com/bricolore/data/, sending nothing about you.
 
 - **Designs** you make, your saved songs and your settings stay on your device. Deleting the app deletes them.
 - **Photos** you choose, for example a drawing for a "My own" character, are used on screen and stay on your device. BricoLore uses the camera or your photo library only when you pick a picture, and saves to Photos only when you ask.
