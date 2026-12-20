@@ -495,6 +495,470 @@
      "checked": "2026-12-19"
     }
    ]
+  },
+  {
+   "date": "2027-01-18",
+   "year": -1700,
+   "era": "About 3,700 years ago",
+   "age": "Ancient world",
+   "title": "Butter buried in bogs",
+   "detail": "In Ireland, people sank butter into peat bogs for at least 3,500 years, from about 1700 BC to the 1600s. The cool, airless bog kept it, maybe as storage, maybe as an offering. Lumps still turn up today.",
+   "sources": [
+    {
+     "title": "Irish bog butter proven to be '3500 years' past its best before date",
+     "publisher": "University College Dublin",
+     "url": "https://www.ucd.ie/newsandopinion/news/2019/march/14/irishbogbutterproventobe3500yearspastitsbestbeforedate",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-19",
+   "year": 1869,
+   "era": "1869",
+   "age": "The 1800s",
+   "title": "Margarine wins a prize",
+   "detail": "Napoleon III offered a prize for a cheaper butter that would keep, to feed his troops. French chemist Hippolyte Mège-Mouriès won it in 1869 with oleomargarine, the first margarine.",
+   "sources": [
+    {
+     "title": "Butter vs. Margarine",
+     "publisher": "Science History Institute",
+     "url": "https://www.sciencehistory.org/stories/distillations-pod/butter-vs-margarine/",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-20",
+   "year": 1928,
+   "era": "1928",
+   "age": "The 1900s",
+   "title": "The greatest thing since sliced bread",
+   "detail": "Otto Rohwedder's bread-slicing machine went to work in 1928. By 1930, sliced bread was sold across the country. One of his early machines is in the Smithsonian.",
+   "sources": [
+    {
+     "title": "Bread-slicing Machine",
+     "publisher": "Smithsonian Institution",
+     "url": "https://www.si.edu/object/nmah_1317263",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-21",
+   "year": -4700,
+   "era": "About 6,700 years ago",
+   "age": "Ancient world",
+   "title": "Popcorn, 6,700 years old",
+   "detail": "Corncobs found at sites on Peru's dry northern coast show people were popping corn as long as 6,700 years ago, well before pottery reached the area.",
+   "sources": [
+    {
+     "title": "Ancient popcorn discovered in Peru",
+     "publisher": "Smithsonian Insider",
+     "url": "https://insider.si.edu/2012/01/ancient-popcorn-discovered-in-peru",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-22",
+   "year": -5000,
+   "era": "About 7,000 years ago",
+   "age": "Ancient world",
+   "title": "The first cheese strainers",
+   "detail": "Clay sieves from Kuyavia in Poland still held traces of milk fat. They show farmers were making cheese there about 7,000 years ago, turning milk into something that kept.",
+   "sources": [
+    {
+     "title": "Chemical analysis of sieve vessels reveals first cheese making in Northern Europe",
+     "publisher": "University of Bristol",
+     "url": "https://www.bristol.ac.uk/news/2012/9008.html",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-23",
+   "year": 2013,
+   "era": "2013",
+   "age": "Modern times",
+   "title": "Wine in buried clay jars",
+   "detail": "In Georgia, grapes ferment and age in a qvevri, a big egg-shaped clay jar buried in the ground. UNESCO added the qvevri method to its heritage list in 2013.",
+   "sources": [
+    {
+     "title": "Ancient Georgian traditional Qvevri wine-making method",
+     "publisher": "UNESCO Intangible Cultural Heritage",
+     "url": "https://ich.unesco.org/en/RL/ancient-georgian-traditional-qvevri-wine-making-method-00870",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-24",
+   "year": 2022,
+   "era": "2022",
+   "age": "Modern times",
+   "title": "The baguette joins world heritage",
+   "detail": "France's everyday bread, made with just flour, water, salt and yeast, was added to UNESCO's heritage list in 2022, along with the bakery culture around it.",
+   "sources": [
+    {
+     "title": "Artisanal know-how and culture of baguette bread",
+     "publisher": "UNESCO Intangible Cultural Heritage",
+     "url": "https://ich.unesco.org/en/RL/artisanal-know-how-and-culture-of-baguette-bread-01883",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-25",
+   "year": 2013,
+   "era": "2013",
+   "age": "Modern times",
+   "title": "Turkish coffee, made to share",
+   "detail": "Finely ground coffee is simmered in a small pot and served with its foam, a glass of water and conversation. UNESCO listed Turkish coffee culture in 2013.",
+   "sources": [
+    {
+     "title": "Turkish coffee culture and tradition",
+     "publisher": "UNESCO Intangible Cultural Heritage",
+     "url": "https://ich.unesco.org/en/RL/turkish-coffee-culture-and-tradition-00645",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-26",
+   "year": 2014,
+   "era": "2014",
+   "age": "Modern times",
+   "title": "Lavash, Armenia's thin bread",
+   "detail": "Lavash is rolled paper-thin and slapped onto the hot wall of a clay oven, often by a group of women working together. UNESCO listed it in 2014.",
+   "sources": [
+    {
+     "title": "Lavash, the preparation, meaning and appearance of traditional bread as an expression of culture in Armenia",
+     "publisher": "UNESCO Intangible Cultural Heritage",
+     "url": "https://ich.unesco.org/en/RL/lavash-preparation-meaning-and-appearance-of-traditional-bread-as-an-expression-of-culture-in-armenia-00985",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-27",
+   "year": 1943,
+   "era": "1943",
+   "age": "The 1900s",
+   "title": "A moldy cantaloupe saves lives",
+   "detail": "Around 1943, a mold on a cantaloupe from a Peoria, Illinois market turned out to make far more penicillin than other strains. Its offspring helped mass-produce the drug during World War II.",
+   "sources": [
+    {
+     "title": "The Enduring Mystery of \"Moldy Mary\"",
+     "publisher": "USDA Agricultural Research Service",
+     "url": "https://scientificdiscoveries.ars.usda.gov/tellus/stories/articles/enduring-mystery-moldy-mary",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-28",
+   "year": 1884,
+   "era": "1884",
+   "age": "The 1800s",
+   "title": "A navy beats beriberi with food",
+   "detail": "Beriberi was sickening Japanese sailors who lived mostly on white rice. Navy doctor Kanehiro Takaki changed their meals in 1884, and within a few years the disease was nearly gone.",
+   "sources": [
+    {
+     "title": "Kanehiro Takaki and the control of beriberi in the Japanese Navy",
+     "publisher": "James Lind Library",
+     "url": "https://www.jameslindlibrary.org/articles/kanehiro-takaki-and-the-control-of-beriberi-in-the-japanese-navy/",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-29",
+   "year": 1912,
+   "era": "1912",
+   "age": "The 1900s",
+   "title": "The word \"vitamin\" is born",
+   "detail": "In 1912, biochemist Casimir Funk coined \"vitamine\" for the missing nutrient behind beriberi, found in rice bran but polished away from white rice. The \"e\" was later dropped.",
+   "sources": [
+    {
+     "title": "Vitamins Come to Dinner",
+     "publisher": "Science History Institute",
+     "url": "https://www.sciencehistory.org/stories/magazine/vitamins-come-to-dinner",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-30",
+   "year": 1945,
+   "era": "1945",
+   "age": "The 1900s",
+   "title": "A melted candy bar starts the microwave",
+   "detail": "Engineer Percy Spencer noticed a chocolate bar melting in his pocket near radar equipment, then tried popcorn. He filed a patent in 1945, and the first microwave oven, the Radarange, went on sale in 1947.",
+   "sources": [
+    {
+     "title": "Percy Spencer",
+     "publisher": "Lemelson-MIT",
+     "url": "https://lemelson.mit.edu/resources/percy-spencer",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-31",
+   "year": 1916,
+   "era": "Early 1900s",
+   "age": "The 1900s",
+   "title": "300 uses for the peanut",
+   "detail": "At Tuskegee, George Washington Carver found more than 300 uses for the peanut and over 100 for the sweet potato, and taught crop rotation to help farmers' worn-out soil recover from cotton.",
+   "sources": [
+    {
+     "title": "George Washington Carver National Monument",
+     "publisher": "National Park Service",
+     "url": "https://www.nps.gov/articles/gwcarver.htm",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-01",
+   "year": 1960,
+   "era": "1960",
+   "age": "The 1900s",
+   "title": "Four students sit down for lunch",
+   "detail": "On February 1, 1960, four Black college students sat at the whites-only Woolworth's lunch counter in Greensboro, North Carolina, and stayed. Six months of sit-ins later, the counter was desegregated. Part of it is now in the Smithsonian.",
+   "sources": [
+    {
+     "title": "Courage at the Greensboro Lunch Counter",
+     "publisher": "Smithsonian Magazine",
+     "url": "https://www.smithsonianmag.com/smithsonian-institution/courage-at-the-greensboro-lunch-counter-4507661/",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-02",
+   "year": 1943,
+   "era": "1943",
+   "age": "The 1900s",
+   "title": "Victory gardens",
+   "detail": "During World War II, Americans planted more than 20 million victory gardens. In 1943 they grew 42 percent of all the fresh produce in the country.",
+   "sources": [
+    {
+     "title": "Victory Gardens: Food for the Fight",
+     "publisher": "The National WWII Museum",
+     "url": "https://www.nationalww2museum.org/war/articles/victory-gardens-world-war-ii",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-03",
+   "year": 1942,
+   "era": "1942",
+   "age": "The 1900s",
+   "title": "Sugar goes on ration",
+   "detail": "U.S. food rationing began with sugar in May 1942. Later, families spent blue points on canned food and red points on meat, cheese and fats from their ration books.",
+   "sources": [
+    {
+     "title": "Food Rationing on the World War II Home Front",
+     "publisher": "National Park Service",
+     "url": "https://www.nps.gov/articles/000/food-rationing-on-the-world-war-ii-home-front.htm",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-04",
+   "year": 2022,
+   "era": "2022",
+   "age": "Modern times",
+   "title": "Tea, from leaf to cup",
+   "detail": "China's ways of picking, withering, rolling and firing tea, and of serving it to guests, joined UNESCO's heritage list in 2022.",
+   "sources": [
+    {
+     "title": "Traditional tea processing techniques and associated social practices in China",
+     "publisher": "UNESCO Intangible Cultural Heritage",
+     "url": "https://ich.unesco.org/en/RL/traditional-tea-processing-techniques-and-associated-social-practices-in-china-01884",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-05",
+   "year": 1896,
+   "era": "1896",
+   "age": "The 1800s",
+   "title": "The mother of level measurements",
+   "detail": "Fannie Farmer's 1896 Boston Cooking-School Cook Book told cooks to use standard cups and spoons, leveled off. Recipes finally came out the same in every kitchen.",
+   "sources": [
+    {
+     "title": "Fannie Farmer Cookbook",
+     "publisher": "University of Washington Information School",
+     "url": "https://ischool.uw.edu/documents-that-changed-world/fannie-farmer-cookbook",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-06",
+   "year": 2024,
+   "era": "2024",
+   "age": "Modern times",
+   "title": "Spring Festival feasts",
+   "detail": "Lunar New Year, the Spring Festival, brings families home for a big reunion dinner. UNESCO added its traditions to the heritage list in 2024. This year it falls on February 6.",
+   "sources": [
+    {
+     "title": "Spring festival, social practices of the Chinese people in celebration of traditional new year",
+     "publisher": "UNESCO Intangible Cultural Heritage",
+     "url": "https://ich.unesco.org/en/RL/02126",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-07",
+   "year": 2013,
+   "era": "2013",
+   "age": "Modern times",
+   "title": "The Mediterranean diet",
+   "detail": "Seven countries, from Morocco to Croatia, share a way of eating built on olive oil, grains, vegetables and long shared meals. UNESCO listed it in 2013.",
+   "sources": [
+    {
+     "title": "Mediterranean diet",
+     "publisher": "UNESCO Intangible Cultural Heritage",
+     "url": "https://ich.unesco.org/en/RL/00884",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-08",
+   "year": 2010,
+   "era": "2010",
+   "age": "Modern times",
+   "title": "The French meal, a world treasure",
+   "detail": "An aperitif, a starter, a main, cheese and dessert, with the right wine and good talk: UNESCO listed the gastronomic meal of the French in 2010.",
+   "sources": [
+    {
+     "title": "Gastronomic meal of the French",
+     "publisher": "UNESCO Intangible Cultural Heritage",
+     "url": "https://ich.unesco.org/en/RL/gastronomic-meal-of-the-french-00437",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-09",
+   "year": 2022,
+   "era": "2022",
+   "age": "Modern times",
+   "title": "Harissa, Tunisia's red paste",
+   "detail": "Dried chiles pounded with garlic, spices and olive oil, often made by families together. UNESCO listed Tunisia's harissa traditions in 2022.",
+   "sources": [
+    {
+     "title": "Harissa, knowledge, skills and culinary and social practices",
+     "publisher": "UNESCO Intangible Cultural Heritage",
+     "url": "https://ich.unesco.org/en/RL/harissa-knowledge-skills-and-culinary-and-social-practices-01710",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-10",
+   "year": 2023,
+   "era": "2023",
+   "age": "Modern times",
+   "title": "Ceviche, Peru's pride",
+   "detail": "Raw fish \"cooked\" in lime juice with chile and onion. UNESCO added the ways Peruvians make and share ceviche to its heritage list in 2023.",
+   "sources": [
+    {
+     "title": "Practices and meanings associated with the preparation and consumption of ceviche",
+     "publisher": "UNESCO Intangible Cultural Heritage",
+     "url": "https://ich.unesco.org/en/RL/practices-and-meanings-associated-with-the-preparation-and-consumption-of-ceviche-an-expression-of-traditional-peruvian-cuisine-01952",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-11",
+   "year": 2024,
+   "era": "2024",
+   "age": "Modern times",
+   "title": "Arabic coffee, a welcome",
+   "detail": "Lightly roasted coffee with cardamom, poured in small cups for every guest. Five countries share it on UNESCO's heritage list, most recently in 2024.",
+   "sources": [
+    {
+     "title": "Arabic coffee, a symbol of generosity",
+     "publisher": "UNESCO Intangible Cultural Heritage",
+     "url": "https://ich.unesco.org/en/RL/arabic-coffee-a-symbol-of-generosity-02111",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-12",
+   "year": 2022,
+   "era": "2022",
+   "age": "Modern times",
+   "title": "Borscht in need of saving",
+   "detail": "In 2022, UNESCO put Ukrainian borscht cooking on its list of heritage in urgent need of safeguarding, because the war threatens the people and places that keep it alive.",
+   "sources": [
+    {
+     "title": "Culture of Ukrainian borscht cooking",
+     "publisher": "UNESCO Intangible Cultural Heritage",
+     "url": "https://ich.unesco.org/en/USL/culture-of-ukrainian-borscht-cooking-01852",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-13",
+   "year": 2016,
+   "era": "2016",
+   "age": "Modern times",
+   "title": "Belgium's beer culture",
+   "detail": "Belgium brews hundreds of styles of beer and cooks with it too, in stews and sauces. UNESCO listed Belgian beer culture in 2016.",
+   "sources": [
+    {
+     "title": "Beer culture in Belgium",
+     "publisher": "UNESCO Intangible Cultural Heritage",
+     "url": "https://ich.unesco.org/en/RL/beer-culture-in-belgium-01062",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-14",
+   "year": -3300,
+   "era": "About 5,300 years ago",
+   "age": "Ancient world",
+   "title": "The first chocolate lovers",
+   "detail": "Traces in pots from Santa Ana-La Florida in Ecuador show the Mayo-Chinchipe people were using cacao about 5,300 years ago, 1,500 years earlier than anyone knew.",
+   "sources": [
+    {
+     "title": "Ancient South Americans tasted chocolate 1,500 years before anyone else",
+     "publisher": "Science News",
+     "url": "https://www.sciencenews.org/article/ancient-south-americans-tasted-chocolate-1500-years-anyone-else",
+     "checked": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-15",
+   "year": 1841,
+   "era": "1841",
+   "age": "The 1800s",
+   "title": "A 12-year-old saves vanilla",
+   "detail": "In 1841 on Réunion, Edmond Albius, an enslaved boy of about 12, worked out how to pollinate vanilla flowers by hand. His method made vanilla farming possible around the world.",
+   "sources": [
+    {
+     "title": "Edmond Albius: the boy who revolutionised the vanilla industry",
+     "publisher": "The Linnean Society",
+     "url": "https://linnean.org/news/2019/10/16/edmond-albius",
+     "checked": "2026-12-19"
+    }
+   ]
   }
  ]
 }
