@@ -150,7 +150,7 @@ pre.rec{white-space:pre-wrap;font:14px/1.5 Inter;margin:0;background:var(--chip)
 @media (max-width:859px){.toast{bottom:96px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* ---------- planet Beastlore additions ---------- */
+/* ---------- planet BeastLore additions ---------- */
 .planet{position:relative;border-radius:24px;overflow:hidden;background:#0B2238 center/cover;color:#fff;padding:26px 22px;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;margin:0 0 14px}
 .planet::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,30,0) 30%,rgba(10,16,20,.82))}
 .planet>*{position:relative}.planet small{color:var(--gold);font-weight:700;letter-spacing:.14em;font-size:12px}

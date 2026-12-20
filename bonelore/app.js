@@ -170,7 +170,7 @@
     if (plot) plot.draw();
   }
   function reportCard(q, r) {
-    const body = `Problem: ${q}\nBonelore's answer: ${r.answerText || r.answer || '(none)'}\n\nWhat looks wrong:\n`;
+    const body = `Problem: ${q}\nBoneLore's answer: ${r.answerText || r.answer || '(none)'}\n\nWhat looks wrong:\n`;
     const mail = `mailto:hello@brunchlore.com?subject=${encodeURIComponent('BoneLore mistake report')}&body=${encodeURIComponent(body)}`;
     return h('div', { class: 'card noprint' }, h('h3', { style: 'margin-top:0' }, 'Spot a mistake? Tell us'),
       h('p', { class: 'small' }, 'BoneLore checks its own answers above, but it can still make mistakes. If something looks wrong, let us know and we\'ll fix it.'),

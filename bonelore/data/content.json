@@ -368,7 +368,7 @@
     [
      "OpenStax",
      "https://openstax.org/subjects/math",
-     "Free, peer-reviewed textbooks from Rice University. Bonelore links to these."
+     "Free, peer-reviewed textbooks from Rice University. BoneLore links to these."
     ],
     [
      "LibreTexts Math",
@@ -535,7 +535,7 @@
       "Zero (x-intercept): choose 2:zero. Move the cursor left of the crossing and press [ENTER] (Left Bound), then right of it and [ENTER] (Right Bound), then [ENTER] again (Guess).",
       "Minimum or maximum: choose 3:minimum or 4:maximum and set the bounds the same way.",
       "Intersection of two graphs: put them in Y1 and Y2, choose 5:intersect, press [ENTER] for the first curve, [ENTER] for the second, then move near the crossing and press [ENTER].",
-      "This is how you check any equation from Bonelore: put the left side in Y1, the right side in Y2, and find where they intersect."
+      "This is how you check any equation from BoneLore: put the left side in Y1, the right side in Y2, and find where they intersect."
      ]
     ],
     [

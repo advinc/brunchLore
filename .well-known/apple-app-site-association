@@ -4,7 +4,7 @@
       {
         "appIDs": ["6733D3393S.com.brunchlore.app"],
         "components": [
-          { "/": "/trivia/play/*", "comment": "Trivia challenge links open in the Brunchlore app" }
+          { "/": "/trivia/play/*", "comment": "Trivia challenge links open in the BrunchLore app" }
         ]
       }
     ]
