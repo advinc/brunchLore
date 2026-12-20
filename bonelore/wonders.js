@@ -78,7 +78,7 @@
       }
       const tmp = document.createElement('canvas'); tmp.width = W2; tmp.height = H2; tmp.getContext('2d').putImageData(img, 0, 0);
       g.imageSmoothingEnabled = true; g.drawImage(tmp, 0, 0, w, H);
-      return `Zoom ×${(3 / span).toFixed(span < 0.03 ? 0 : 1)}. Tap to zoom in, double-tap to start over.`;
+      return `Zoom ×${(3 / span).toFixed(span < 0.03 ? 0 : 1)}. Click to zoom in, double-click to start over. Keys: + and 0.`;
     },
     koch(cv, n) {
       const { g, w, h: H } = setup(cv); const s = Math.min(w, H * 1.0) * 0.72, cx = w / 2, cy = H / 2 + s * 0.08;
@@ -190,6 +190,16 @@
         const r = cv.getBoundingClientRect(), v = view || { cx: -0.6, cy: 0, span: 3 }, aspect = r.height / r.width;
         view = { cx: v.cx + ((e.clientX - r.left) / r.width - 0.5) * v.span, cy: v.cy + ((e.clientY - r.top) / r.height - 0.5) * v.span * aspect, span: v.span / 3 };
         draw();
+      });
+      cv.tabIndex = 0;
+      cv.addEventListener('keydown', (e) => { // keyboard: + and - zoom, arrows move, 0 starts over
+        const v = view || { cx: -0.6, cy: 0, span: 3 }, d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (d) view = { cx: v.cx + d[0] * v.span / 5, cy: v.cy + d[1] * v.span / 5, span: v.span };
+        else if (e.key === '+' || e.key === '=') view = Object.assign({}, v, { span: v.span / 2 });
+        else if (e.key === '-') view = Object.assign({}, v, { span: Math.min(3, v.span * 2) });
+        else if (e.key === '0') view = null; else return;
+        e.preventDefault(); draw();
       });
     }
     live.push(draw);

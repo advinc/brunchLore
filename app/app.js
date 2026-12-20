@@ -168,7 +168,7 @@
       '</div>';
   }
   function savedPage() {
-    if (!saved.length) return emptyState("Tap Save under any card to keep it here, even offline.");
+    if (!saved.length) return emptyState("Choose Save under any card to keep it here, even offline.");
     return '<p class="muted">Saved cards stay on this device and work offline.</p><section class="list">' + saved.map(function (p) { return rowHTML(p); }).join("") + '</section>';
   }
   function settingsPage() {
@@ -189,14 +189,16 @@
   var deferredInstall = null;
   var standalone = window.matchMedia && matchMedia("(display-mode: standalone)").matches;
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredInstall = e; if (route().name === "today" || route().name === "settings") render(); });
-  window.addEventListener("appinstalled", function () { deferredInstall = null; standalone = true; toast("BrunchLore is on your Home screen"); render(); });
+  window.addEventListener("appinstalled", function () { deferredInstall = null; standalone = true; toast("BrunchLore is installed"); render(); });
+  // Chromebooks and computers do not have a Home screen, so the wording follows the device.
+  var installTitle = /Android/i.test(navigator.userAgent) ? "Put BrunchLore on your Home screen" : "Install BrunchLore on this " + (/CrOS/.test(navigator.userAgent) ? "Chromebook" : "computer");
   function installHTML(always) {
     if (standalone) return "";
-    if (deferredInstall) return '<div class="install"><b>Put BrunchLore on your Home screen</b><p>It opens like an app, works offline and is free.</p><button class="btn primary" id="install">Install app</button></div>';
+    if (deferredInstall) return '<div class="install"><b>' + installTitle + '</b><p>It opens like an app, works offline and is free.</p><button class="btn primary" id="install">Install app</button></div>';
     if (!always) return "";
     var android = /Android/i.test(navigator.userAgent), ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     if (ios) return '<div class="install"><b>On an iPhone or iPad</b><p>The App Store version has widgets and reminders.</p><a class="btn primary" style="display:inline-flex;align-items:center;text-decoration:none" href="https://apps.apple.com/us/app/brunchlore/id6847823691">Open the App Store</a></div>';
-    return '<div class="install"><b>Put BrunchLore on your Home screen</b><p>' + (android ? "In Chrome, tap the \u22EE menu at the top right, then Add to Home screen or Install app." : "In Chrome, open the \u22EE menu, then Cast, save and share, then Install page as app.") + '</p></div>';
+    return '<div class="install"><b>' + installTitle + '</b><p>' + (android ? "In Chrome, tap the \u22EE menu at the top right, then Add to Home screen or Install app." : "In Chrome, open the \u22EE menu, then Cast, save and share, then Install page as app.") + '</p></div>';
   }
 
   // ---------- Router ----------
@@ -232,7 +234,7 @@
     }
   }
   var lastHash = location.hash;
-  window.addEventListener("hashchange", function () { render(); var r = route(); if (r.name !== "search") window.scrollTo(0, 0); lastHash = location.hash; });
+  window.addEventListener("hashchange", function () { render(); var r = route(); if (r.name !== "search") { window.scrollTo(0, 0); view.focus({ preventScroll: true }); } lastHash = location.hash; });
 
   // ---------- Taps ----------
   document.getElementById("back").addEventListener("click", function () { if (history.length > 1) history.back(); else location.hash = "#today"; });
@@ -254,7 +256,7 @@
       if (navigator.share) navigator.share(data).catch(function () {});
       else if (navigator.clipboard) navigator.clipboard.writeText(s.url).then(function () { toast("Link copied"); });
     } else if (b.dataset.filter !== undefined) {
-      history.replaceState(null, "", "#all/" + encodeURIComponent(b.dataset.filter)); render();
+      history.replaceState(null, "", "#all/" + encodeURIComponent(b.dataset.filter)); render(); var on = view.querySelector('.chip[aria-pressed="true"]'); if (on) on.focus();
     } else if (b.id === "install" && deferredInstall) {
       deferredInstall.prompt(); deferredInstall.userChoice.then(function () { deferredInstall = null; render(); });
     }

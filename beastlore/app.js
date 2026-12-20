@@ -107,8 +107,8 @@ V.home = () => {
   return `<div class="planet" style="background-image:url('${BASE}img/planet.jpg')"><small>PLANET BEASTLORE</small>
     <div class="disp">Field notes,<br><em>Beast mode.</em></div><p>Spot it, learn its story, log what you saw and send it to the people who count animals.</p></div>
   <div class="duo">${wxCard()}
-    <div class="flip" role="button" tabindex="0" data-flip aria-label="Animal of the day: ${esc(t.common)}. Tap to flip."><div class="in">
-      <div class="fa"><img src="${photo(t.id)}" alt=""><span class="hint">Tap to flip</span><div><small>ANIMAL OF THE DAY</small><b>${esc(t.common)}</b><i>${esc(t.scientific)}</i></div></div>
+    <div class="flip" role="button" tabindex="0" data-flip aria-label="Animal of the day: ${esc(t.common)}. Select to flip."><div class="in">
+      <div class="fa"><img src="${photo(t.id)}" alt=""><span class="hint">Flip card</span><div><small>ANIMAL OF THE DAY</small><b>${esc(t.common)}</b><i>${esc(t.scientific)}</i></div></div>
       <div class="ba"><small>QUICK FACTS</small><div class="h2" style="font-size:22px">${esc(t.common)}</div>
         <p style="margin:4px 0"><b>Size:</b> ${esc(i.traits.size)}</p><p style="margin:4px 0"><b>Eats:</b> ${esc(i.traits.diet)}</p><p style="margin:4px 0"><b>Lives:</b> ${esc(i.traits.lifespan)}</p>
         <a class="lnk" href="#/animal/${t.id}">Open the full page ›</a></div></div></div></div>
@@ -294,7 +294,7 @@ function weatherView() {
   <div class="stat3"><div><b>${l.length}</b><span>Weather logs</span></div><div><b>${avg}</b><span>Average temp</span></div><div><b>${top ? WMO(l.find(e => WMO(e.code)[1] === top[0]).code)[0] : '–'}</b><span>${top ? esc(top[0]) : 'Most common sky'}</span></div></div>
   ${card('Temperature track', chart(l))}
   ${card('Sightings by weather', Object.keys(by).length ? `<div class="bars">${Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div><span>${esc(k)}</span><i style="width:${v / bmax * 100}%"></i><b>${v}</b></div>`).join('')}</div><p class="mut" style="font-size:13px">New sightings pick up the weather on their own once your place is set.</p>` : '<p class="mut">Log a sighting with your place set, and you will see which weather brings out which animals.</p>')}
-  ${card('Weather log', l.length ? l.map(e => `<div class="wxrow"><span class="e" aria-hidden="true">${WMO(e.code)[0]}</span><span style="flex:1"><b>${Math.round(e.temp)}°F ${esc(WMO(e.code)[1])}</b><br><span class="mut" style="font-size:13px">${esc(fmtDate(e.t))} · ${esc(e.place)} · wind ${Math.round(e.wind)} mph · ${Math.round(e.hum)}% humid</span></span><button class="xbtn" data-delwx="${e.id}">Delete</button></div>`).join('') : '<p class="mut">Nothing logged yet. Tap Log weather above each time you go out.</p>')}
+  ${card('Weather log', l.length ? l.map(e => `<div class="wxrow"><span class="e" aria-hidden="true">${WMO(e.code)[0]}</span><span style="flex:1"><b>${Math.round(e.temp)}°F ${esc(WMO(e.code)[1])}</b><br><span class="mut" style="font-size:13px">${esc(fmtDate(e.t))} · ${esc(e.place)} · wind ${Math.round(e.wind)} mph · ${Math.round(e.hum)}% humid</span></span><button class="xbtn" data-delwx="${e.id}">Delete</button></div>`).join('') : '<p class="mut">Nothing logged yet. Choose Log weather above each time you go out.</p>')}
   ${foot()}`;
 }
 function journalList() {
@@ -396,7 +396,7 @@ V.lore = (st) => {
     body = humansView();
   } else if (p === 'people') {
     const n = L.naturalists[personIx] || L.naturalists[0];
-    body = `<p class="mut">Tap a dot to meet the people who taught the world to watch animals.</p>
+    body = `<p class="mut">Choose a dot to meet the people who taught the world to watch animals.</p>
     <div class="tline" role="tablist">${L.naturalists.map((x, i) => `<button role="tab" aria-selected="${i === personIx}" class="${i === personIx ? 'on' : ''}" data-person="${i}"><i></i><b>${esc(String(x.years).split(/[–-]/)[0])}</b>${esc(x.name.split(' ').slice(-1)[0])}</button>`).join('')}</div>
     <div class="card"><div class="eyb" style="margin-top:0">${esc(n.years)} · ${esc(n.place)}</div><div class="h2">${esc(n.name)}</div><p><b>${esc(n.headline)}</b></p><p>${esc(n.story)}</p>${n.legacy ? `<p class="mut">${esc(n.legacy)}</p>` : ''}${(n.animals || []).filter(animal).map(id => `<a class="lnk" href="#/animal/${id}">${esc(animal(id).common)}</a> `).join('')}${n.source ? `<p>${ext(n.source, 'Source')}</p>` : ''}</div>`;
   } else if (p === 'skills') {
@@ -405,10 +405,10 @@ V.lore = (st) => {
       <button class="bt w ${done.includes(x.id) ? 'done' : ''}" data-practised="${esc(x.id)}">${done.includes(x.id) ? '✓ Practised' : 'I practised this'}</button>
       <div class="stepnav"><button class="bt s" data-skill="-1" ${skillIx ? '' : 'disabled'}>‹ Back</button><span class="mut">${done.length} of ${L.skills.length} practised</span><button class="bt s" data-skill="1" ${skillIx < L.skills.length - 1 ? '' : 'disabled'}>Next ›</button></div></div>`;
   } else if (p === 'origins') {
-    body = `<p class="mut">Tap a card to flip it.</p><div class="fgrid">${L.origins.map((o, i) => `<div class="flip" role="button" tabindex="0" data-flip><div class="in"><div class="fa"><div class="tf c${i % 4 + 1}"><span class="em" aria-hidden="true">${['🐦', '🏷️', '🚢'][i] || '🌍'}</span><b>${esc(o.name)}</b><span>${esc(o.place)} · ${esc(o.when)}</span></div></div><div class="ba"><small>${esc(o.when)}</small><p>${esc(o.story)}</p></div></div></div>`).join('')}</div>`;
+    body = `<p class="mut">Choose a card to flip it.</p><div class="fgrid">${L.origins.map((o, i) => `<div class="flip" role="button" tabindex="0" data-flip><div class="in"><div class="fa"><div class="tf c${i % 4 + 1}"><span class="em" aria-hidden="true">${['🐦', '🏷️', '🚢'][i] || '🌍'}</span><b>${esc(o.name)}</b><span>${esc(o.place)} · ${esc(o.when)}</span></div></div><div class="ba"><small>${esc(o.when)}</small><p>${esc(o.story)}</p></div></div></div>`).join('')}</div>`;
   } else if (p === 'tales') {
     body = `<p class="mut">Famous animals from stories told around the world. Flip a card to meet the real animal.</p><div class="fgrid">${L.tales.map((t, i) => `<div class="flip" role="button" tabindex="0" data-flip><div class="in"><div class="fa"><div class="tf c${i % 4 + 1}"><span class="em" aria-hidden="true">${TALE_EMOJI[i] || '📖'}</span><b>${esc(t.title)}</b><span>${esc(t.teller)} · ${esc(t.place)}</span></div></div>
-      <div class="ba"><small>THE REAL ANIMAL</small><p style="font-size:14px">${esc(t.real)}</p><span class="lnk" role="link" data-tale="${i}">Read the tale ›</span></div></div></div>`).join('')}</div>`;
+      <div class="ba"><small>THE REAL ANIMAL</small><p style="font-size:14px">${esc(t.real)}</p><span class="lnk" role="link" tabindex="0" data-tale="${i}">Read the tale ›</span></div></div></div>`).join('')}</div>`;
   } else if (p === 'why') {
     body = L.why.map(w => `<div class="why"><b>${esc(w.title)}</b><p>${esc(w.body)}</p>${w.examples ? '<ul>' + w.examples.map(e => `<li>${esc(e)}</li>`).join('') + '</ul>' : ''}</div>`).join('');
   } else {
@@ -627,6 +627,7 @@ function route() {
 function render(keepScroll) {
   const tv = $('#town') && $('#town').value;
   const y = scrollY;
+  const was = main.contains(document.activeElement) ? document.activeElement : null;
   main.innerHTML = V[st.view](st);
   if (st.view === 'guide') {
     drawHits(st);
@@ -644,6 +645,8 @@ function render(keepScroll) {
   if (tv && $('#town')) $('#town').value = tv;
   const lbl = st.view === 'animal' ? (animal(st.id) || {}).common : nbEl.querySelector('.t').textContent;
   document.title = (lbl && lbl !== 'BeastLore' ? lbl + ' · ' : '') + 'BeastLore';
+  // Redrawing removes the pressed button; give the keyboard the same button back, or the page.
+  if (was && !main.contains(document.activeElement)) { const k = JSON.stringify(was.dataset); (k !== '{}' && [...main.querySelectorAll(was.tagName)].find(x => JSON.stringify(x.dataset) === k && !x.disabled) || main).focus({ preventScroll: true }); }
   if (keepScroll) scrollTo(0, y); else scrollTo(0, 0);
 }
 
@@ -664,7 +667,7 @@ document.addEventListener('click', async e => {
   if (d.locate !== undefined) { if (!navigator.geolocation) return toast('Location is not available here'); navigator.geolocation.getCurrentPosition(p => setPlace({ name: 'My location', lat: Math.round(p.coords.latitude * 100) / 100, lon: Math.round(p.coords.longitude * 100) / 100 }), () => toast('Location was not shared. Type a town instead.'), { maximumAge: 6e5, timeout: 1e4 }); return; }
   if (d.chplace !== undefined) { wxPlaces = []; return render(true); }
   if (d.logwx !== undefined) return logWx();
-  if (d.delwx) { if (b.dataset.armed) { jset(WL, jget(WL, []).filter(x => x.id !== +d.delwx)); return render(true); } b.dataset.armed = 1; b.textContent = 'Tap to delete'; return; }
+  if (d.delwx) { if (b.dataset.armed) { jset(WL, jget(WL, []).filter(x => x.id !== +d.delwx)); return render(true); } b.dataset.armed = 1; b.textContent = 'Press again to delete'; return; }
   if (d.person !== undefined) { personIx = +d.person; return render(true); }
   if (d.skill) { skillIx = Math.max(0, Math.min(L.skills.length - 1, skillIx + +d.skill)); return render(true); }
   if (d.practised) { const s = jget(SK, []); jset(SK, s.includes(d.practised) ? s.filter(x => x !== d.practised) : [...s, d.practised]); return render(true); }
@@ -674,7 +677,7 @@ document.addEventListener('click', async e => {
   if (d.jsave !== undefined) { const t = $('#jt').value.trim(), body = $('#jb').value.trim(); if (!t && !body) return toast('Write a title or a note first');
     const w = $('#jw') && $('#jw').checked ? freshWx() : null; const n = { id: Date.now(), t: Date.now(), title: t || 'Field note', body, aid: $('#ja').value, wx: w && { place: w.place, temp: w.temp, code: w.code, wind: w.wind, hum: w.hum } };
     const l = jget(JK, []); l.unshift(n); if (jset(JK, l)) { toast('Note saved'); location.hash = '#/notes/journal/' + n.id; } return; }
-  if (d.jdel !== undefined) { if (b.dataset.armed) { jset(JK, jget(JK, []).filter(x => x.id !== +st.jid)); toast('Note deleted'); location.hash = '#/notes/journal'; return; } b.dataset.armed = 1; b.textContent = 'Tap to delete'; return; }
+  if (d.jdel !== undefined) { if (b.dataset.armed) { jset(JK, jget(JK, []).filter(x => x.id !== +st.jid)); toast('Note deleted'); location.hash = '#/notes/journal'; return; } b.dataset.armed = 1; b.textContent = 'Press again to delete'; return; }
   if (b.classList.contains('h')) { const c = b.parentElement; c.classList.toggle('f'); b.setAttribute('aria-expanded', !c.classList.contains('f')); return; }
   if (d.cat !== undefined) { st.cat = d.cat; document.querySelectorAll('[data-cat]').forEach(x => { x.classList.toggle('on', x.dataset.cat === st.cat); x.setAttribute('aria-pressed', x.dataset.cat === st.cat); }); drawHits(st); return; }
   if (d.who !== undefined) { st.ans.push(d.who); return render(); }
@@ -701,12 +704,16 @@ document.addEventListener('click', async e => {
     }
     if (d.del !== undefined) {
       if (b.dataset.armed) { store.set(store.get().filter(x => x.id !== s.id)); toast('Sighting deleted'); location.hash = '#/notes'; }
-      else { b.dataset.armed = '1'; b.textContent = 'Tap to delete'; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = 'Delete'; } }, 4000); }
+      else { b.dataset.armed = '1'; b.textContent = 'Press again to delete'; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = 'Delete'; } }, 4000); }
       return;
     }
   }
 });
-document.addEventListener('keydown', e => { const f = e.target.closest && e.target.closest('[data-flip]'); if (f && e.target === f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); f.classList.toggle('on'); } });
+document.addEventListener('keydown', e => { const t = e.target.closest && e.target.closest('[data-tale]'); if (t && e.key === 'Enter') { e.preventDefault(); openTale(+t.dataset.tale); return; } const f = e.target.closest && e.target.closest('[data-flip]'); if (f && e.target === f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); f.classList.toggle('on'); } });
+// A card turns over when the keyboard reaches the link on its back.
+document.addEventListener('focusin', e => { if (e.target.matches('[data-tale]:focus-visible')) e.target.closest('[data-flip]').classList.add('on'); });
+// The address hash picks the page, so the skip link moves focus itself.
+$('.skip').addEventListener('click', e => { e.preventDefault(); main.focus(); });
 window.addEventListener('hashchange', () => { const d = $('#dlg'); if (d.open) d.close(); route(); });
 
 /* ---------- boot ---------- */

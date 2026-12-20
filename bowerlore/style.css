@@ -90,3 +90,6 @@ main h2{color:var(--navy);font:800 27px/1.2 -apple-system,BlinkMacSystemFont,"SF
 @media (min-width:820px){.hero .in{padding-bottom:56px;min-height:600px;box-sizing:border-box}.hero::before{background-position:50% 78%}.wx{max-width:470px}.grid{grid-template-columns:repeat(4,1fr)}.grid .visa{font-size:16px}.art{aspect-ratio:1.5}}
 @media (max-width:560px){.hero h1{font-size:46px}.hero .in{padding:40px 18px 320px}.hero{background:#0B3A5E}.hero::before{background-position:94% 100%;background-size:auto 400px;background-repeat:no-repeat}.hero::after{background:linear-gradient(#0B3A5E calc(100% - 400px),transparent calc(100% - 250px))}.wx{max-width:none}}
 @media (prefers-reduced-motion:reduce){.fall{animation:none!important}html{scroll-behavior:auto}}
+
+/* Wide, short laptop windows: the tab bar stands in the right margin instead of covering the page */
+@media (min-width:1180px){body{padding-bottom:24px}.tabs{left:auto;right:14px;bottom:auto;top:50%;transform:translateY(-50%);flex-direction:column;border-radius:26px}.tabs a{border-radius:20px}}

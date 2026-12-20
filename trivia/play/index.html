@@ -23,6 +23,9 @@ permalink: /trivia/play/
 .tv .tv-btn.ghost { background: transparent; color: var(--text); border:1px solid var(--line); }
 .tv .tv-big { font-size: 3rem; font-weight: 800; margin: .2rem 0; }
 .tv .tv-src { font-size:.85rem; color: var(--muted); }
+.tv .tv-q:focus { outline: none; }
+/* Short laptop windows: answers sit two by two, so the question and all answers fit. */
+@media (min-width: 600px) and (max-height: 760px) { .tv .tv-choices { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; } .tv button.tv-choice { margin: 0; } }
 </style>
 <script>
 (function () {
@@ -86,7 +89,7 @@ permalink: /trivia/play/
     meta.appendChild(clock);
     root.appendChild(meta);
     var bar = el("div", "tv-bar"), fill = el("i"); bar.appendChild(fill); root.appendChild(bar);
-    root.appendChild(el("div", "tv-q", q.q));
+    var ask1 = el("div", "tv-q", q.q); ask1.tabIndex = -1; root.appendChild(ask1);
     var box = el("div", "tv-choices"), buttons = [];
     item.order.forEach(function (k, pos) {
       var b = el("button", "tv-choice", "ABCDEF"[pos] + ".  " + q.answers[k]);
@@ -94,6 +97,7 @@ permalink: /trivia/play/
       buttons.push(b); box.appendChild(b);
     });
     root.appendChild(box);
+    ask1.focus({ preventScroll: true }); // keeps the keyboard in the question; Tab goes to the first answer
     askedAt = Date.now();
     clearInterval(timer);
     timer = setInterval(function () {
@@ -103,6 +107,14 @@ permalink: /trivia/play/
       if (left <= 0) choose(null, buttons, item);
     }, 100);
   }
+
+  // Keyboard: A to F, or 1 to 6, picks an answer.
+  document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+    var n = "abcdef".indexOf(e.key.toLowerCase()); if (n < 0) n = "123456".indexOf(e.key);
+    var b = n < 0 ? null : root.querySelectorAll(".tv-choice")[n];
+    if (b && !b.disabled) b.click();
+  });
 
   function choose(k, buttons, item) {
     if (answered) return;

@@ -63,7 +63,7 @@
       ${cta('Track your own plants, log water, sun and rain, get reminders and automatic weather.')}`;
     const q = document.getElementById('q');
     q.addEventListener('input', () => { filter = q.value; shown = 24; draw(); });
-    document.getElementById('cats').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.c; shown = 24; home(); });
+    document.getElementById('cats').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.c; shown = 24; home(); const on = document.querySelector('#cats .on'); if (on) on.focus(); });
     draw();
     function draw() {
       const f = norm(filter);
@@ -272,6 +272,11 @@
     h.setAttribute('aria-expanded', String(!folded));
   });
 
+  // Keyboard: Enter or Space folds too.
+  app.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.card > h2')) { e.preventDefault(); e.target.click(); }
+  });
+
   // ---------- Router ----------
   function route() {
     const parts = location.hash.replace(/^#\/?/, '').split('/');
@@ -281,6 +286,7 @@
     else if (parts[0] === 'lore') lore(parts[1]);
     else home();
     foldForSmallScreens(parts[0]);
+    app.querySelectorAll('.card > h2').forEach(h => { h.tabIndex = 0; });
   }
 
   // On phones, long pages open with every section folded except the first, so nobody scrolls forever.

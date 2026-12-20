@@ -146,3 +146,6 @@ a { color: var(--num); }
 .countdown .cd-day { font-family: "Space Grotesk", sans-serif; font-weight: 700; color: var(--num); flex-shrink: 0; font-size: 13px; min-width: 7.5em; }
 .countdown li.today a { font-weight: 700; }
 .countdown li.today .cd-day::after { content: " · today"; }
+/* Laptops and Chromebooks: The Spread stays inside a short window and scrolls on its own. */
+@media (min-width: 600px) { .spread-menu { max-height: calc(100vh - 140px); min-height: 220px; overflow-y: auto; overscroll-behavior: contain; } }
+@media (min-width: 1000px) { .spread-menu { width: 560px; max-width: none; } .spread[open] .spread-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; } .spread-note, .spread-menu .spread-sub { grid-column: 1 / -1; } }

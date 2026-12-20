@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BoneLore">
 <link rel="stylesheet" href="lib/katex.min.css">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 <meta property="og:url" content="https://brunchlore.com/bonelore/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BrunchLore">
@@ -49,7 +49,7 @@
       <textarea id="q" rows="2" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="2(x - 3) = 4x + 10"></textarea>
       <div class="keys" id="keys"></div>
       <div class="row"><button class="btn" id="go">Solve step by step</button><button class="btn ghost" id="photoBtn" type="button">📷 Photo of homework</button><input type="file" id="photoIn" accept="image/*" capture="environment" hidden></div>
-      <label class="small muted" style="display:block;margin-top:8px"><input type="checkbox" id="onebyone" checked> Hide each step until I tap it</label>
+      <label class="small muted" style="display:block;margin-top:8px"><input type="checkbox" id="onebyone" checked> Hide each step until I open it</label>
       <div id="photoOut"></div>
       <details class="sub"><summary>Try an example</summary><div class="chips" id="examples"></div></details>
     </div>
@@ -137,20 +137,20 @@
     <div class="chips" id="calcChips"></div>
     <div id="calcOut"></div>
     <details class="card fold" open><summary>Quick grapher</summary><div class="line"><input id="gExpr" value="x^2 - 5x + 6; 2x - 3" autocapitalize="off" spellcheck="false"><button class="btn sm" id="gGo">Graph</button></div>
-      <p class="small muted">Separate functions with a semicolon. Drag to move, pinch or scroll to zoom.</p><canvas class="plot" id="gCanvas"></canvas></details>
+      <p class="small muted">Separate functions with a semicolon. Drag to move, pinch to zoom. On a keyboard, use the arrow keys, + and -, and 0 to start over.</p><canvas class="plot" id="gCanvas" role="img" aria-label="Graph"></canvas></details>
   </section>
 
   <section class="view" id="v-wonders">
     <h1>Wonders of math</h1>
     <p class="muted">Famous patterns you can play with, the most beautiful equations, the people who found them, and where to read more. Free for everyone, always.</p>
     <details class="card fold big" id="wn-patterns"><summary><span class="wemj">🌀</span><span><b>Patterns</b><span class="small muted">12 famous patterns to play with</span></span></summary>
-      <p class="small muted">Tap a pattern to open it, then move the slider. Every picture is drawn on your device.</p>
+      <p class="small muted">Choose a pattern to open it, then move the slider. Every picture is drawn on your device.</p>
       <div class="row foldall"><button class="btn sm ghost" type="button" data-fold="#wPhen" data-open="1">Open all</button><button class="btn sm ghost" type="button" data-fold="#wPhen" data-open="0">Close all</button></div><div id="wPhen"></div></details>
     <details class="card fold big" id="wn-equations"><summary><span class="wemj">✨</span><span><b>Equations</b><span class="small muted">14 beautiful equations in plain words</span></span></summary>
       <p class="small muted">Equations mathematicians call beautiful, and what each one says in plain words.</p>
       <div class="row foldall"><button class="btn sm ghost" type="button" data-fold="#wEq" data-open="1">Open all</button><button class="btn sm ghost" type="button" data-fold="#wEq" data-open="0">Close all</button></div><div id="wEq"></div></details>
     <details class="card fold big" id="wn-people"><summary><span class="wemj">🧑‍🏫</span><span><b>People</b><span class="small muted">31 mathematicians, from ancient times to today</span></span></summary>
-      <p class="small muted">Mathematicians from every part of the world and every age, with the equation each is known for. Tap a name's links to read their full story.</p>
+      <p class="small muted">Mathematicians from every part of the world and every age, with the equation each is known for. Use a name's links to read their full story.</p>
       <div class="row foldall"><button class="btn sm ghost" type="button" data-fold="#wPeople" data-open="1">Open all</button><button class="btn sm ghost" type="button" data-fold="#wPeople" data-open="0">Close all</button></div><div id="wPeople"></div></details>
     <details class="card fold big" id="wn-history"><summary><span class="wemj">📜</span><span><b>History</b><span class="small muted">A 20,000-year timeline, archives and encyclopedias</span></span></summary>
       <div id="wHist">
@@ -180,9 +180,9 @@
   <div class="wbox">
     <div class="wpage on">
       <div class="wemoji">✏️</div><h2 id="wTitle">Solve any problem</h2>
-      <p>Type a problem, or tap <b>📷 Photo of homework</b> and BoneLore reads it on your device.</p>
+      <p>Type a problem, or choose <b>📷 Photo of homework</b> and BoneLore reads it on your device.</p>
       <p>Each step hides behind a <b>Show step</b> link, so you can try the next move first. The <b>Proof</b> puts the answer back into the problem to show it's right.</p>
-      <p>Print any solution, or tap <b>Report a mistake</b> if something looks wrong.</p>
+      <p>Print any solution, or choose <b>Report a mistake</b> if something looks wrong.</p>
     </div>
     <div class="wpage">
       <div class="wemoji">🧩</div><h2>Practice until it clicks</h2>
@@ -192,7 +192,7 @@
     <div class="wpage">
       <div class="wemoji">📺</div><h2>Learn more, your way</h2>
       <p><b>Watch</b> lessons from channels teachers trust. <b>Subjects</b> has free textbooks and formula tools. <b>Calculator</b> shows your graphing calculator key by key. <b>Wonders</b> has famous patterns, beautiful equations and the mathematicians behind them. <b>Games</b> has family game night trivia and quick solo games. <b>Research</b> lists free academic sites.</p>
-      <p>Tap any heading with a ▸ to open or close it, and tap <b>↑</b> to jump back to the top.</p>
+      <p>Choose any heading with a ▸ to open or close it, and <b>↑</b> to jump back to the top.</p>
       <p class="small muted">Everything you type stays on your device. BoneLore does not need an account and does not track you.</p>
     </div>
     <div class="wdots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
@@ -205,6 +205,6 @@
 <script defer src="engine.js"></script>
 <script defer src="data-books.js"></script>
 <script defer src="data-content.js"></script>
-<script defer src="app.js?v=15"></script>
+<script defer src="app.js?v=16"></script>
 </body>
 </html>

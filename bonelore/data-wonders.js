@@ -26,7 +26,7 @@
     { id: 'mandelbrot', name: 'The Mandelbrot set', emoji: '🌀', draw: 'mandelbrot', knob: { label: 'Detail', min: 20, max: 200, value: 60 },
       tex: 'z_{n+1} = z_n^2 + c',
       text: 'Start at z = 0, square it and add c, again and again. If the numbers stay small forever, c is in the set (black). The colors show how fast the rest run away. One tiny rule makes an endless coastline: zoom in anywhere on the edge and you find new spirals and tiny copies of the whole set.',
-      look: 'Tap the picture to zoom in where you tap. Double-tap to start over.',
+      look: 'Click the picture to zoom in where you click. Double-click to start over.',
       links: [['Mandelbrot set', wp('Mandelbrot_set')], ['Benoit Mandelbrot', mt('Mandelbrot')]] },
     { id: 'koch', name: 'The Koch snowflake', emoji: '❄️', draw: 'koch', knob: { label: 'Steps', min: 0, max: 6, value: 3 },
       tex: 'P_n = 3\\left(\\tfrac43\\right)^n \\to \\infty, \\quad A \\to \\tfrac85 A_0',

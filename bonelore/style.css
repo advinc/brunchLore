@@ -240,3 +240,12 @@ input.f,select,.line input,.ask textarea{border-width:1px;background:var(--bg)}
 
 /* the longest tab name gets a little more room on a phone */
 @media (max-width:759px){.tabs a{padding-left:0;padding-right:0}.tabs a[data-v=calculators]{flex:1.25}}
+
+/* Chromebooks and short or half-width windows */
+.ask textarea:focus-visible,.line input:focus-visible,input.f:focus-visible,select:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent)}
+:focus-visible{outline-color:var(--accent)}
+html{scroll-padding:70px 0 80px}
+details.fold>canvas.plot,details.fold>table{width:calc(100% - 40px)}
+@media (min-width:480px) and (max-width:759px){.tabs a{font-size:.75rem}}
+@media (min-width:760px){html{scroll-padding:120px 0 16px}}
+@media (min-width:760px) and (max-width:1040px){.tabs{gap:0;padding:6px 4px}.tabs a{font-size:.8rem;min-width:0;padding:8px 2px;gap:4px}}

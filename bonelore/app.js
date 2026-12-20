@@ -68,7 +68,7 @@
 
   /* ---------------- Wonders and Games load after the first page has drawn ---------------- */
   // They are not needed to solve, so they wait. Opening either tab loads them right away.
-  const EXTRAS = ['data-wonders.js', 'img/people/list.js', 'wonders.js?v=13', 'data-game.js?v=14', 'game.js?v=14'];
+  const EXTRAS = ['data-wonders.js', 'img/people/list.js', 'wonders.js?v=14', 'data-game.js?v=14', 'game.js?v=14'];
   let extrasP = null;
   function loadExtras() {
     if (!extrasP) extrasP = EXTRAS.reduce((p, src) => p.then(() => new Promise((ok) => {
@@ -233,7 +233,20 @@
     });
     const up = (e) => { pts.delete(e.pointerId); drag = pts.size ? drag : null; };
     canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
-    canvas.addEventListener('wheel', (e) => { e.preventDefault(); const k = Math.exp(e.deltaY * 0.0015); v.sx *= k; if (v.sy) v.sy *= k; draw(); }, { passive: false });
+    const zoom = (k) => { v.sx *= k; if (v.sy) v.sy *= k; draw(); };
+    // A trackpad pinch arrives as Ctrl + wheel. A plain two-finger scroll is left alone so it keeps scrolling the page.
+    canvas.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom(Math.exp(e.deltaY * 0.01)); }, { passive: false });
+    const home = Object.assign({}, v);
+    canvas.tabIndex = 0;
+    canvas.setAttribute('aria-label', 'Graph. Arrow keys move it, plus and minus zoom, 0 starts over.');
+    canvas.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const sy = v.sy || v.sx * canvas.clientHeight / canvas.clientWidth, dx = { ArrowLeft: -1, ArrowRight: 1 }[e.key], dy = { ArrowDown: -1, ArrowUp: 1 }[e.key];
+      if (dx) { v.cx += dx * v.sx / 5; draw(); } else if (dy) { v.cy += dy * sy / 5; draw(); }
+      else if (e.key === '+' || e.key === '=') zoom(0.8); else if (e.key === '-') zoom(1.25);
+      else if (e.key === '0') { v = Object.assign({}, home); draw(); } else return;
+      e.preventDefault();
+    });
     function dist() { const [a, b] = [...pts.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; }
     window.addEventListener('resize', draw);
     return { draw };
@@ -263,7 +276,7 @@
         points = [r.check.values];
         cap = 'Each equation is a line. The answer is where they cross.';
       } else return null;
-      const canvas = h('canvas', { class: 'plot' });
+      const canvas = h('canvas', { class: 'plot', role: 'img', 'aria-label': 'Graph' });
       const xs = points.map((p) => p[0]).filter(isFinite);
       const cx = xs.length ? (Math.min(...xs) + Math.max(...xs)) / 2 : 0;
       const sx = xs.length ? Math.max(5, (Math.max(...xs) - Math.min(...xs)) * 0.8 + 3) : 8;
@@ -319,7 +332,7 @@
   $('#myCheck').addEventListener('click', check);
   $('#myLine').addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
   $('#myHint').addEventListener('click', () => { if (!mine) return; const s = mine.r.steps[hintAt]; if (!s) return; $('#mySteps').append(h('li', {}, h('div', { class: 't' }, 'Hint: ' + s.title), s.note ? h('div', { class: 'n' }, ...noteParts(s.note)) : null)); hintAt++; });
-  $('#myAnswer').addEventListener('click', () => { if (!mine || !mine.r.answer) return; $('#mySteps').append(h('li', {}, h('div', { class: 't' }, 'Answer'), h('div', { class: 'm' }, math(mine.r.answer, true)), h('div', { class: 'n' }, 'Want to see how? Tap Show solution.'))); });
+  $('#myAnswer').addEventListener('click', () => { if (!mine || !mine.r.answer) return; $('#mySteps').append(h('li', {}, h('div', { class: 't' }, 'Answer'), h('div', { class: 'm' }, math(mine.r.answer, true)), h('div', { class: 'n' }, 'Want to see how? Choose Show solution.'))); });
   $('#mySolve').addEventListener('click', () => { if (!mine) return; $('#mySteps').innerHTML = ''; renderSteps($('#mySteps'), mine.r.steps.slice(1), false); if (mine.r.answer) $('#mySteps').append(h('li', {}, h('div', { class: 't' }, 'Answer'), h('div', { class: 'm' }, math(mine.r.answer, true)))); });
 
   /* ---------------- subjects ---------------- */
@@ -367,7 +380,7 @@
       }
       const d = foldCard(sectionize(card, false), was[s.id] !== false); d.dataset.subject = s.id; out.append(d);
     });
-    if (!picked.size) out.append(h('p', { class: 'muted' }, 'Tap one or more subjects above.'));
+    if (!picked.size) out.append(h('p', { class: 'muted' }, 'Choose one or more subjects above.'));
     $('#subjPicked').textContent = picked.size ? `(${C.SUBJECTS.filter((s) => picked.has(s.id)).map((s) => s.name).join(', ')})` : '';
   }
 
@@ -643,7 +656,7 @@
   function showPhotoText(lines, how) {
     const box = $('#photoOut'); box.innerHTML = '';
     if (!lines.length) { box.append(h('p', { class: 'small no' }, 'BoneLore couldn\'t find any math in that photo. Try a closer, well-lit photo of one problem, or type it in.')); return; }
-    const card = h('div', { class: 'photo' }, h('p', { class: 'small' }, h('b', {}, `BoneLore read ${lines.length} line${lines.length > 1 ? 's' : ''} ${how}. `), 'Check each one, fix anything it misread (photos of powers and fractions are tricky), then tap Solve.'));
+    const card = h('div', { class: 'photo' }, h('p', { class: 'small' }, h('b', {}, `BoneLore read ${lines.length} line${lines.length > 1 ? 's' : ''} ${how}. `), 'Check each one, fix anything it misread (photos of powers and fractions are tricky), then choose Solve.'));
     lines.slice(0, 20).forEach((l) => {
       const inp = h('input', { class: 'f', value: l, autocapitalize: 'off', spellcheck: 'false' });
       card.append(h('div', { class: 'line' }, inp, h('button', { class: 'btn sm', type: 'button', onclick: () => { $('#q').value = inp.value; solve(); $('#out').scrollIntoView({ behavior: 'smooth' }); } }, 'Solve')));
@@ -768,14 +781,20 @@
     document.querySelectorAll('.wdots span').forEach((d, j) => d.classList.toggle('on', j === wAt));
     $('#wBack').hidden = wAt === 0; $('#wNext').textContent = wAt === pages.length - 1 ? 'Start solving' : 'Next';
   }
-  function openWelcome() { showW(0); $('#welcome').hidden = false; document.body.classList.add('modal'); $('#wNext').focus(); }
-  function closeWelcome() { $('#welcome').hidden = true; document.body.classList.remove('modal'); try { localStorage.setItem(WKEY, '1'); } catch (e) { /* private mode */ } }
+  let wFrom = null;
+  function openWelcome() { wFrom = document.activeElement; showW(0); $('#welcome').hidden = false; document.body.classList.add('modal'); $('#wNext').focus(); }
+  function closeWelcome() { $('#welcome').hidden = true; document.body.classList.remove('modal'); if (wFrom && wFrom !== document.body) wFrom.focus(); else if (matchMedia('(hover: hover)').matches) $('#q').focus({ preventScroll: true }); try { localStorage.setItem(WKEY, '1'); } catch (e) { /* private mode */ } }
   $('#wNext').addEventListener('click', () => { if (wAt >= document.querySelectorAll('.wpage').length - 1) closeWelcome(); else showW(wAt + 1); });
   $('#wBack').addEventListener('click', () => showW(wAt - 1));
   $('#wSkip').addEventListener('click', closeWelcome);
   $('#helpBtn').addEventListener('click', openWelcome);
   $('#welcome').addEventListener('click', (e) => { if (e.target.id === 'welcome') closeWelcome(); });
-  document.addEventListener('keydown', (e) => { if ($('#welcome').hidden) return; if (e.key === 'Escape') closeWelcome(); if (e.key === 'ArrowRight') showW(wAt + 1); if (e.key === 'ArrowLeft') showW(wAt - 1); });
+  document.addEventListener('keydown', (e) => { if ($('#welcome').hidden) return; if (e.key === 'Escape') closeWelcome(); if (e.key === 'ArrowRight') showW(wAt + 1); if (e.key === 'ArrowLeft') showW(wAt - 1);
+    if (e.key === 'Tab') { // keep the keyboard inside the welcome pages
+      const b = [...document.querySelectorAll('.wbtns button')].filter((x) => !x.hidden), i = b.indexOf(document.activeElement);
+      e.preventDefault(); b[(i + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus();
+    }
+  });
   let wx = null; $('#welcome').addEventListener('touchstart', (e) => { wx = e.touches[0].clientX; }, { passive: true });
   $('#welcome').addEventListener('touchend', (e) => { if (wx == null) return; const dx = e.changedTouches[0].clientX - wx; if (Math.abs(dx) > 50) showW(wAt + (dx < 0 ? 1 : -1)); wx = null; });
   try { if (!localStorage.getItem(WKEY) && !location.hash.startsWith('#welcome')) openWelcome(); } catch (e) { /* private mode */ }

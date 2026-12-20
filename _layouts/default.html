@@ -49,7 +49,7 @@
       <summary>The Spread</summary>
       <div class="spread-menu">
         <p class="spread-note">More from the BrunchLore kitchen</p>
-        <p class="spread-sub">Every app has its own website. Tap one to visit.</p>
+        <p class="spread-sub">Every app has its own website. Pick one to visit.</p>
         {%- assign spread = site.data.spread | where_exp: "s", "s.hidden != true" -%}
         {%- for s in spread -%}
         {%- capture note -%}{{ s.blurb }}{% if s.status == "app_soon" %}. App coming soon{% elsif s.status == "soon" %}. Coming soon{% endif %}{%- endcapture -%}

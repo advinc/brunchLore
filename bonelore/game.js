@@ -144,7 +144,7 @@
       h('div', { class: 'gopts' },
         sel('Rounds', 'rounds', [[3, '3 rounds'], [5, '5 rounds'], [10, '10 rounds'], [20, '20 rounds'], [0, 'Keep going until we stop']]),
         sel('Questions', 'kind', [['both', 'Problems and trivia'], ['problems', 'Math problems only'], ['trivia', 'Trivia only']]),
-        sel('Answering', 'mode', [['tap', 'Tap one of four answers'], ['say', 'Say it out loud; the host judges']]),
+        sel('Answering', 'mode', [['tap', 'Pick one of four answers'], ['say', 'Say it out loud; the host judges']]),
         sel('Timer', 'timer', [[0, 'Off'], [15, '15 seconds'], [30, '30 seconds'], [60, '60 seconds']])),
       h('div', { class: 'row', style: 'margin-top:12px' }, h('button', { class: 'btn', type: 'button', onclick: () => {
         list.forEach((p, i) => { p.name = (p.name || '').trim() || `Player ${i + 1}`; });

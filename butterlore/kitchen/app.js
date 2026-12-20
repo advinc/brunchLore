@@ -250,8 +250,14 @@
     return '<a class="btn ghost" href="' + url + '">' + esc(s[0]) + '</a>';
   }).join('');
 
+  // Chrome on Android, Chromebooks and computers offers its own install box; use it when it is there.
+  var installer = null, cros = /CrOS/.test(navigator.userAgent);
+  if (!apple && !/Android/i.test(navigator.userAgent)) $('#installTip').textContent = '📲 Install ButterLore';
+  window.addEventListener('beforeinstallprompt', function (e) { installer = e; });
   $('#installTip').addEventListener('click', function (e) {
     e.preventDefault();
+    if (installer) { installer.prompt(); installer = null; return; }
+    if (cros) { alertSmall('Choose the install icon in the address bar, or open the Chrome menu and choose "Install page as app."'); return; }
     alertSmall(apple ? 'In Safari, tap the Share button, then "Add to Home Screen."' : 'In your browser menu, choose "Install app" or "Add to Home screen."');
   });
 

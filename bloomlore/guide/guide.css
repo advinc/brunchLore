@@ -20,10 +20,10 @@ h3{font-size:1rem;margin:16px 0 6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
 .plant{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink)}
 .plant b{display:block}.plant i{font-size:.82rem;color:var(--muted)}
-.plant .cat{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.plant .cat{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .fact{background:var(--soft);border-radius:10px;padding:8px 10px}
-.fact small{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.fact small{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0 4px;padding-bottom:2px}
 .tab{text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:.9rem;white-space:nowrap}
 .tab.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
@@ -45,7 +45,7 @@ footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:.82rem;color:
 select{font-size:.95rem;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .plant img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;margin-bottom:8px;background:var(--soft)}
 .hero{margin:0 0 12px}.hero img{width:100%;max-height:340px;object-fit:cover;border-radius:16px;background:var(--soft)}
-.hero figcaption{font-size:.72rem;color:var(--muted);margin-top:4px}.hero figcaption a{color:var(--muted)}
+.hero figcaption{font-size:.75rem;color:var(--muted);margin-top:4px}.hero figcaption a{color:var(--muted)}
 
 .howtext{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
 .howto{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
@@ -67,3 +67,5 @@ button.more[hidden]{display:none}
 .wmock small,.wmock b{position:relative}.wmock small{font:700 8px/1.2 -apple-system,sans-serif;letter-spacing:.04em;opacity:.85}.wmock b{font:700 15px/1.2 Georgia,serif}
 .soonpill{display:inline-block;font:700 10px/1 -apple-system,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px;background:var(--chip);border:1px solid var(--line);vertical-align:middle}
 @media (max-width:420px){.wmock{flex-basis:96px;height:96px}}
+/* Keyboard: focused items stop below the sticky header. */
+html{scroll-padding-top:76px}
