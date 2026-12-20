@@ -11,7 +11,7 @@ let G, L, CR, A, S;
 const TABS = [
   ['home', '⌂', 'Home', '#/'],
   ['guide', '▦', 'Field guide', '#/guide'],
-  ['tracks', '⁂', 'Tracks', '#/tracks'],
+  ['tracks', '⁂', 'Games', '#/tracks'],
   ['sight', '📓', 'Field notes', '#/notes'],
   ['lore', '❧', 'Lore', '#/lore'],
 ];
@@ -120,7 +120,7 @@ V.home = () => {
   <div class="tiles">
     <a class="tl g" href="#/sightings/new"><i>＋</i><span><b>Log a sighting</b><br><span>Saw something? Save it now.</span></span></a>
     <a class="tl o" href="#/who"><i>🔎</i><span><b>Who did I see?</b><br><span>Three questions, one answer.</span></span></a>
-    <a class="tl e" href="#/tracks"><i>🐾</i><span><b>Tracks</b><br><span>Identify a photo or play. Best ${best.get()} of 8</span></span></a>
+    <a class="tl e" href="#/tracks"><i>🐾</i><span><b>Games</b><br><span>Whose track? and more. Best ${best.get()} of 8</span></span></a>
     <a class="tl f" href="#/notes/weather"><i>📓</i><span><b>Field notes</b><br><span>Weather log and journal</span></span></a>
   </div>
   <div class="rings">${ring(species, A.length, 'Species seen', `${species}/${A.length}`)}${ring(log.length, 10, 'Sightings')}${ring(best.get(), 8, 'Tracks best')}${ring(jget(WL, []).length, 10, 'Weather logs')}</div>
@@ -231,9 +231,11 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 let game = null;
 const newGame = () => { game = { order: shuffle(TRACKS), r: 0, score: 0, pick: null, choices: null }; };
 V.tracks = () => {
-  nb(game ? 'Whose track?' : 'Tracks', '', game && game.r > 0 ? '<button data-newgame>Restart</button>' : '');
+  nb(game ? 'Whose track?' : 'Games', '', game && game.r > 0 ? '<button data-newgame>Restart</button>' : '');
   if (!game) {
-    return tidView() + `<div class="eyb">Game</div><div class="gamecard"><div class="cover" style="background-image:url('${BASE}img/sand.webp');min-height:220px"><div class="disp">Whose <em>track?</em></div><p>Eight tracks pressed into Florida sand. Read the clue, pick the animal.</p></div>
+    return `<div class="gamehub"><div class="eyb">Games</div><div class="tiles"><button class="tl e" data-newgame><i>🐾</i><span><b>Whose track?</b><br><span>Eight tracks in the sand. Best ${best.get()} of 8</span></span></button><a class="tl o" href="#/lore/game"><i>🎲</i><span><b>Fact or fable?</b><br><span>True, or made up?</span></span></a></div>
+    <p class="mut">Every game is free. The iPhone and iPad app also has Daily Track, Look-alike Showdown, Native or Invader?, Lore Match and Beast Cards.</p></div>
+    ` + tidView() + `<div class="eyb">Game</div><div class="gamecard"><div class="cover" style="background-image:url('${BASE}img/sand.webp');min-height:220px"><div class="disp">Whose <em>track?</em></div><p>Eight tracks pressed into Florida sand. Read the clue, pick the animal.</p></div>
     <p class="mut">Best score: <b>${best.get()} of 8</b></p><button class="bt w" data-newgame>Play Whose track?</button>
     ${card('How to read tracks', ul(['Count the toes. Mammals usually show four or five, birds three or four.', 'Look for claw marks in front of the toes. Cats hide theirs, bears and raccoons do not.', 'Measure the gap between prints. A longer gap means the animal was moving faster.', 'Follow the line. A tail drag or belly slide tells you it was a reptile.']), { f: 1 })}</div>`;
   }

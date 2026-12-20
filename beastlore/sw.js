@@ -1,6 +1,6 @@
 /* BeastLore offline cache. Stores the guide's own files on this device so it works without a connection.
    It only manages its own caches. Anything the visitor saves lives in the browser's localStorage, which this file never touches. */
-const PREFIX = 'beastlore-web-', CACHE = PREFIX + 'v2', PHOTOS = PREFIX + 'photos'; // bump v1 when the files change; the photo cache stays across versions
+const PREFIX = 'beastlore-web-', CACHE = PREFIX + 'v3', PHOTOS = PREFIX + 'photos'; // bump v1 when the files change; the photo cache stays across versions
 const FILES = ['./', 'app.css', 'app.js', 'manifest.webmanifest', 'data/guide.json', 'data/lore.json', 'data/credits.json', 'fonts/fraunces-latin.woff2', '/assets/fonts/inter-latin.woff2', 'img/icon-104.webp', 'img/icon-48.png', 'img/icon-192.png', 'img/planet.webp', 'img/ocean.webp', 'img/sand.webp', 'style.css', 'support/', 'privacy/'];
 const WAIT_MS = 2500; // on a slow connection, wait this long before using the saved copy
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
