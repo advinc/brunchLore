@@ -89,16 +89,6 @@
   blurb: "Field notes, Beast mode"
   url: /beastlore/
   status: app_soon
-- id: mystery-lore   # BricoLore: name stays secret until launch (Yessi). Real name: set name/id when revealed.
-  kind: lore
-  name: "B _ _ _ _ Lore"
-  emoji: "🧰"
-  color: "#9B59D0"
-  accent: "#9B59D0"   # rainbow bucket hat icon (website menu)
-  icon: /assets/spread/mystery.png
-  blurb: "Something new from the kitchen"
-  url:
-  status: soon
 - id: brunchlore-iphone
   kind: brunchlore
   name: BrunchLore
