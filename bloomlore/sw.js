@@ -1,6 +1,6 @@
 /* BloomLore offline cache. Stores the guide's own files on this device so it works without a connection.
    It only manages its own caches. Anything the visitor saves lives in the browser's localStorage, which this file never touches. */
-const PREFIX = 'bloomlore-web-', CACHE = PREFIX + 'v1', PHOTOS = PREFIX + 'photos'; // bump v1 when the files change; the photo cache stays across versions
+const PREFIX = 'bloomlore-web-', CACHE = PREFIX + 'v2', PHOTOS = PREFIX + 'photos'; // bump v1 when the files change; the photo cache stays across versions
 const FILES = ['./', 'guide/guide.css', 'guide/guide.js', 'guide/guide.json', 'guide/credits.json', 'guide/lore.json', 'manifest.webmanifest', 'icon-192.png', 'style.css', 'support/'];
 const WAIT_MS = 2500; // on a slow connection, wait this long before using the saved copy
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
@@ -9,7 +9,7 @@ const save = (name, req, res) => { if (res.ok) { const copy = res.clone(); cache
 self.addEventListener('fetch', (e) => {
   const req = e.request, u = new URL(req.url);
   if (req.method !== 'GET' || u.origin !== location.origin || !(u.pathname.startsWith('/bloomlore/'))) return;
-  if (/\/guide\/(?:thumbs|photos)\//.test(u.pathname)) {
+  if (/\/guide\/(?:thumbs|photos|shots)\//.test(u.pathname)) {
     // Photos: the saved copy at once, refreshed in the background; offline, a large photo falls back to its small copy.
     const net = fetch(req).then((r) => save(PHOTOS, req, r));
     e.waitUntil(net.catch(() => {}));
