@@ -178,7 +178,7 @@ BurrowLore is a read-together game of letters, numbers, shapes and guess-first e
 
 ### What stays on your device
 
-Your guide, your answers about old injuries and past training, your finished Trials, your statue, your Book, your night log, your step goal, and anything you put in the Body Log, such as weight, height, birth year, food and calories, are saved only in the app on your iPhone. The BodyLore widget shows your next Trial and, if you train with someone, their name and progress. BodyLore does not have a server, and does not send anything to us. The app goes online only to check, at most every 6 hours, for an updated Lore Library in a public file at brunchlore.com/bodylore/data/ (nothing about you is sent), for the links you tap, and for the App Store, if you look at or buy a subscription.
+Your guide, your answers about old injuries and past training, your finished Trials, your statue, your Book, your night log, your step goal, and anything you put in the Body Log, such as weight, height, birth year, food and calories, are saved only in the app on your iPhone. The BodyLore widget shows your next Trial and, if you train with someone, their name and progress. BodyLore does not have a server, and does not send anything to us. The app goes online only to check, at most every 6 hours, for an updated Lore Library in a public file at brunchlore.com/bodylore/data/ (nothing about you is sent), for the links you tap, and for the App Store, if you look at or buy a subscription. If you are signed in to Game Center, your Trial totals, streak, best coach reps and achievements also go to Apple Game Center, as [explained below](#bodylore-game-center).
 
 ### Apple Health
 
@@ -198,7 +198,7 @@ Eros & Psyche is optional. When you look for a partner, your iPhone shows your c
 
 ### Game Center (optional) {#bodylore-game-center}
 
-BodyLore has leaderboards and achievements through Apple's Game Center. They work only if you are signed in to Game Center on your iPhone. Then your number of finished Trials, your longest training streak, your best rep count from the camera coach in one Trial, and the achievements you earn go to Game Center, with your Game Center nickname. Health data, such as steps, sleep and weight, and anything in the Body Log are never sent to Game Center. Game Center is run by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/), and you can sign out or hide your profile in Settings, under Game Center. We do not receive any of this.
+BodyLore has leaderboards and achievements through Apple's Game Center. They work only if you are signed in to Game Center on your iPhone. Then your number of finished Trials, your longest training streak, your best rep count from the camera coach in one Trial, and the achievements you earn go to Game Center, with your Game Center nickname, where other players can see them on the leaderboards. Health data, such as steps, sleep and weight, and anything in the Body Log are never sent to Game Center. Game Center is run by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/), and you can sign out or hide your profile in Settings, under Game Center. We do not receive any of this.
 
 ### BodyLore Plus
 
