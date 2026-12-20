@@ -107,7 +107,7 @@ Tap the info button on the Bower tab and choose Erase everything we have written
 
 ## BoneLore, the math app {#bonelore}
 
-BoneLore works on the web at [brunchlore.com/bonelore](/bonelore/) and as an iPhone app.
+BoneLore works on the web at [brunchlore.com/bonelore](/bonelore/) and as an iPhone and iPad app with tools for Apple Watch.
 
 ### What stays on your device
 
@@ -120,6 +120,10 @@ Only the normal request that loads BoneLore's own files from brunchlore.com on t
 ### Photos of homework
 
 When you use "Photo of homework", the text is read on your device and the photo never leaves it. In the iPhone app, Apple's built-in Vision text recognition reads it, and BoneLore asks for camera access only when you choose to take a photo. On the web, a text reader stored with BoneLore (Tesseract) runs in your browser. BoneLore doesn't save the photo.
+
+### Apple Watch tools {#bonelore-watch}
+
+The calculator, ruler, compass, sundial, level and angle tool run on the watch. The sundial and true north use your location only if you allow it, and the level and angle tool use the motion sensor. Those readings stay on your watch and are never sent to us or anyone else.
 
 ### Printing and mistake reports
 
@@ -234,7 +238,7 @@ BrunchLore, BowerLore, BoneLore, ButterLore, BurrowLore, BeastLore, BodyLore and
 
 ## Changes {#changes}
 
-If this policy ever changes, for example if an optional online feature is added, this page will say so and the date above will change. Any such feature would be off until you turn it on.
+If this policy ever changes, for example if an optional online feature is added, this page will say so and the date above will change. Any feature that would send something you type, or anything about you, would be off until you turn it on.
 
 ## Contact {#contact}
 
