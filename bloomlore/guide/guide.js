@@ -4,6 +4,8 @@
   const app = document.getElementById('app');
   // Data and photos live next to this script (bloomlore/guide/), wherever the page itself is served.
   const BASE = new URL('.', document.currentScript.src).href;
+  // thumbs/ holds 320 px copies of photos/ for the plant list. A new plant without one yet shows its full photo.
+  document.addEventListener('error', e => { const i = e.target; if (i.tagName === 'IMG' && /\/thumbs\/[^/]+\.webp$/.test(i.src)) i.src = i.src.replace('/thumbs/', '/photos/').replace('.webp', '.jpg'); }, true);
   const APP_URL = 'https://apps.apple.com/app/id6848423836';
   let G = null, CRED = {}, L = null;
 
@@ -57,7 +59,7 @@
         <li><b>Mimi vs. the Garden</b> &ndash; a daily mystery-plant riddle with five clues. Share your score.</li>
         <li><b>Home Screen widgets</b> &ndash; Plant of the day, Lore of the day and the daily riddle, in English, Spanish, French and Portuguese.</li>
       </ul></div>
-      <div class="card widgetcard"><div class="wmock" style="background-image:url('${BASE}photos/photo-${G.plants[Math.floor(Date.now()/864e5) % G.plants.length].id}.jpg')"><small>PLANT OF THE DAY</small><b>${esc(G.plants[Math.floor(Date.now()/864e5) % G.plants.length].common)}</b></div>
+      <div class="card widgetcard"><div class="wmock" style="background-image:url('${BASE}thumbs/photo-${G.plants[Math.floor(Date.now()/864e5) % G.plants.length].id}.webp')"><small>PLANT OF THE DAY</small><b>${esc(G.plants[Math.floor(Date.now()/864e5) % G.plants.length].common)}</b></div>
         <div><h2>BloomLore on your Home Screen</h2><p>Three widgets: Plant of the day, Lore of the day and the daily riddle. They follow your phone&rsquo;s language: English, Spanish, French or Portuguese.</p><p class="muted">Touch and hold your Home Screen &rsaquo; Edit &rsaquo; Add Widget &rsaquo; BloomLore</p></div></div>
       <div class="card"><h2>From the BrunchLore family</h2><p><b>&#x1F9C8; <a href="/butterlore/">ButterLore</a></b> <span class="soonpill">coming soon</span><br>Cook, keep your pantry, eat out and learn food history, all in one private food app. Grow it with BloomLore, then cook it with ButterLore.</p><p>BloomLore is one of the BrunchLore apps. Open <a href="/">The Spread</a> on brunchlore.com to see them all. More are coming soon.</p></div>
       ${cta('Track your own plants, log water, sun and rain, get reminders and automatic weather.')}`;
@@ -71,7 +73,7 @@
         (!f || [p.common, p.scientific, ...p.aliases].some(n => norm(n).includes(f))));
       const page = hits.slice(0, shown), more = hits.length - page.length;
       document.getElementById('grid').innerHTML = hits.length ? page.map(p =>
-        `<a class="plant" href="#/plant/${p.id}"><img src="${BASE}photos/photo-${p.id}.jpg" alt="" loading="lazy"><span class="cat">${esc(p.category)}</span><b>${esc(p.common)}</b><i>${esc(p.scientific)}</i></a>`).join('')
+        `<a class="plant" href="#/plant/${p.id}"><img src="${BASE}thumbs/photo-${p.id}.webp" alt="" loading="lazy"><span class="cat">${esc(p.category)}</span><b>${esc(p.common)}</b><i>${esc(p.scientific)}</i></a>`).join('')
         : `<p class="muted">“${esc(filter)}” isn’t in the free guide yet. New plants are added with every update.</p>`;
       const btn = document.getElementById('more');
       btn.hidden = more <= 0;

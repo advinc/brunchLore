@@ -6,7 +6,7 @@ main,footer,.cover .in{max-width:980px;margin:0 auto}
 h1,h2,h3{font-family:ui-serif,"New York",Georgia,serif}
 
 /* Cover: the app icon's beach sand under Panther black, with hunting gold */
-.cover{position:relative;overflow:hidden;background:var(--deep) url(img/sand.jpg) center/cover;padding:46px 18px 52px;text-align:center;color:#fff}
+.cover{position:relative;overflow:hidden;background:var(--deep) url(img/sand.webp) center/cover;padding:46px 18px 52px;text-align:center;color:#fff}
 .cover:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,19,17,.86),rgba(20,19,17,.62) 55%,rgba(20,19,17,.9))}
 .cover .in{position:relative}
 .appicon{width:112px;height:112px;border-radius:25px;box-shadow:0 10px 30px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.85)}

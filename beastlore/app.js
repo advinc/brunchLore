@@ -15,7 +15,11 @@ const TABS = [
   ['sight', '📓', 'Field notes', '#/notes'],
   ['lore', '❧', 'Lore', '#/lore'],
 ];
-const photo = id => `${BASE}img/photos/${id}.jpg`;
+// Lighter copies of img/photos: web/ at full size, thumbs/ 360 px wide for tiles and lists. The originals stay for the iPhone and iPad app.
+const photo = id => `${BASE}img/web/${id}.webp`;
+const thumb = id => `${BASE}img/thumbs/${id}.webp`;
+// A new animal without lighter copies yet still shows its original photo.
+document.addEventListener('error', e => { const i = e.target, m = i.tagName === 'IMG' && /\/img\/(?:web|thumbs)\/([^/]+)\.webp$/.exec(i.src); if (m) i.src = `${BASE}img/photos/${m[1]}.jpg`; }, true);
 const trackImg = id => `${BASE}img/tracks/${id}.jpg`;
 
 /* ---------- storage ---------- */
@@ -104,7 +108,7 @@ V.home = () => {
   const species = new Set(log.map(s => s.aid).filter(Boolean)).size;
   const spots = spotting(w);
   const i = t.sections.idr;
-  return `<div class="planet" style="background-image:url('${BASE}img/planet.jpg')"><small>PLANET BEASTLORE</small>
+  return `<div class="planet" style="background-image:url('${BASE}img/planet.webp')"><small>PLANET BEASTLORE</small>
     <div class="disp">Field notes,<br><em>Beast mode.</em></div><p>Spot it, learn its story, log what you saw and send it to the people who count animals.</p></div>
   <div class="duo">${wxCard()}
     <div class="flip" role="button" tabindex="0" data-flip aria-label="Animal of the day: ${esc(t.common)}. Select to flip."><div class="in">
@@ -112,7 +116,7 @@ V.home = () => {
       <div class="ba"><small>QUICK FACTS</small><div class="h2" style="font-size:22px">${esc(t.common)}</div>
         <p style="margin:4px 0"><b>Size:</b> ${esc(i.traits.size)}</p><p style="margin:4px 0"><b>Eats:</b> ${esc(i.traits.diet)}</p><p style="margin:4px 0"><b>Lives:</b> ${esc(i.traits.lifespan)}</p>
         <a class="lnk" href="#/animal/${t.id}">Open the full page ›</a></div></div></div></div>
-  ${w ? `<div class="eyb">Spotting forecast · ${esc(w.place)}</div><div class="strip">${spots.map(s => s.warn ? `<div class="spot warn"><b>⛈️ Stay safe</b><span>${esc(s.text)}</span></div>` : `<a class="spot" href="#/animal/${s.id}"><img src="${photo(s.id)}" alt=""><div><b>${esc(animal(s.id).common)}</b><span>${esc(s.why)}</span></div></a>`).join('') || '<p class="mut">A quiet day. Try a walk at dusk.</p>'}</div>` : ''}
+  ${w ? `<div class="eyb">Spotting forecast · ${esc(w.place)}</div><div class="strip">${spots.map(s => s.warn ? `<div class="spot warn"><b>⛈️ Stay safe</b><span>${esc(s.text)}</span></div>` : `<a class="spot" href="#/animal/${s.id}"><img src="${thumb(s.id)}" alt=""><div><b>${esc(animal(s.id).common)}</b><span>${esc(s.why)}</span></div></a>`).join('') || '<p class="mut">A quiet day. Try a walk at dusk.</p>'}</div>` : ''}
   <div class="tiles">
     <a class="tl g" href="#/sightings/new"><i>＋</i><span><b>Log a sighting</b><br><span>Saw something? Save it now.</span></span></a>
     <a class="tl o" href="#/who"><i>🔎</i><span><b>Who did I see?</b><br><span>Three questions, one answer.</span></span></a>
@@ -151,7 +155,7 @@ function drawHits(st) {
   const hits = A.filter(a => (!st.cat || a.category === st.cat) && (!f || [a.common, a.scientific, ...(a.aliases || [])].some(n => n.toLowerCase().includes(f))));
   const ce = $('#cnt'); if (ce) ce.textContent = `${hits.length} of ${A.length} animals, all free`;
   $('#hits').innerHTML = hits.length
-    ? `<div class="grid">${hits.map(a => `<a class="tile" href="#/animal/${a.id}"><img src="${photo(a.id)}" alt="" loading="lazy"><small>${a.category.toUpperCase()} ${pill(a)}</small><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i></a>`).join('')}</div>`
+    ? `<div class="grid">${hits.map(a => `<a class="tile" href="#/animal/${a.id}"><img src="${thumb(a.id)}" alt="" loading="lazy"><small>${a.category.toUpperCase()} ${pill(a)}</small><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i></a>`).join('')}</div>`
     : '<p class="mut">No animals match yet. Try another name.</p>';
 }
 
@@ -208,7 +212,7 @@ V.who = (st) => {
     });
     return [n, a];
   }).filter(([n]) => n > 0).sort((x, y) => y[0] - x[0]);
-  return `${dots}<div class="h2">Best matches</div>${scored.length ? `<div class="grid">${scored.map(([n, a]) => `<a class="tile" href="#/animal/${a.id}"><img src="${photo(a.id)}" alt=""><small>${n} OF ${K.length} MATCH</small><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i></a>`).join('')}</div>` : '<p class="mut">Nothing in the guide matches yet. Log it anyway as "Not sure" and ask iNaturalist to help name it.</p>'}
+  return `${dots}<div class="h2">Best matches</div>${scored.length ? `<div class="grid">${scored.map(([n, a]) => `<a class="tile" href="#/animal/${a.id}"><img src="${thumb(a.id)}" alt=""><small>${n} OF ${K.length} MATCH</small><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i></a>`).join('')}</div>` : '<p class="mut">Nothing in the guide matches yet. Log it anyway as "Not sure" and ask iNaturalist to help name it.</p>'}
   <div class="btns"><button class="bt s" data-whoreset>Start over</button><a class="bt" href="#/sightings/new">Log it anyway</a></div>`;
 };
 
@@ -229,7 +233,7 @@ const newGame = () => { game = { order: shuffle(TRACKS), r: 0, score: 0, pick: n
 V.tracks = () => {
   nb(game ? 'Whose track?' : 'Tracks', '', game && game.r > 0 ? '<button data-newgame>Restart</button>' : '');
   if (!game) {
-    return tidView() + `<div class="eyb">Game</div><div class="gamecard"><div class="cover" style="background-image:url('${BASE}img/sand.jpg');min-height:220px"><div class="disp">Whose <em>track?</em></div><p>Eight tracks pressed into Florida sand. Read the clue, pick the animal.</p></div>
+    return tidView() + `<div class="eyb">Game</div><div class="gamecard"><div class="cover" style="background-image:url('${BASE}img/sand.webp');min-height:220px"><div class="disp">Whose <em>track?</em></div><p>Eight tracks pressed into Florida sand. Read the clue, pick the animal.</p></div>
     <p class="mut">Best score: <b>${best.get()} of 8</b></p><button class="bt w" data-newgame>Play Whose track?</button>
     ${card('How to read tracks', ul(['Count the toes. Mammals usually show four or five, birds three or four.', 'Look for claw marks in front of the toes. Cats hide theirs, bears and raccoons do not.', 'Measure the gap between prints. A longer gap means the animal was moving faster.', 'Follow the line. A tail drag or belly slide tells you it was a reptile.']), { f: 1 })}</div>`;
   }
@@ -269,7 +273,7 @@ V.notes = (st) => {
 function sightList() {
   const log = store.get();
   if (!log.length) return `<div class="empty"><b>No sightings yet</b><p class="mut">Log what you see. It stays in this browser until you choose to send it.</p><a class="bt" href="#/sightings/new">＋ Log a sighting</a></div>${foot()}`;
-  return log.map(s => `<a class="row" href="#/sightings/${s.id}">${s.img ? `<img src="${s.img}" alt="">` : s.aid ? `<img src="${photo(s.aid)}" alt="">` : '<span class="ph0">?</span>'}<span><b>${esc(s.name)}</b><br><span class="mut" style="font-size:13px">${esc(fmtDate(s.t))} · ${esc(s.place)}</span>${s.wx ? `<br><span class="mut" style="font-size:12px">${WMO(s.wx.code)[0]} ${esc(wxLabel(s.wx))}</span>` : ''}${s.sent.length ? `<br><span class="sent">✓ Sent to ${s.sent.length}</span>` : ''}</span></a>`).join('') + `<p class="mut" style="font-size:13px;margin-top:14px">Saved only in this browser. Clearing your browser data removes them.</p>${foot()}`;
+  return log.map(s => `<a class="row" href="#/sightings/${s.id}">${s.img ? `<img src="${s.img}" alt="">` : s.aid ? `<img src="${thumb(s.aid)}" alt="">` : '<span class="ph0">?</span>'}<span><b>${esc(s.name)}</b><br><span class="mut" style="font-size:13px">${esc(fmtDate(s.t))} · ${esc(s.place)}</span>${s.wx ? `<br><span class="mut" style="font-size:12px">${WMO(s.wx.code)[0]} ${esc(wxLabel(s.wx))}</span>` : ''}${s.sent.length ? `<br><span class="sent">✓ Sent to ${s.sent.length}</span>` : ''}</span></a>`).join('') + `<p class="mut" style="font-size:13px;margin-top:14px">Saved only in this browser. Clearing your browser data removes them.</p>${foot()}`;
 }
 function chart(l) {
   const pts = l.slice(0, 20).reverse(); if (pts.length < 2) return '<p class="mut">Log the weather on two or more days to see your temperature line.</p>';
@@ -510,7 +514,7 @@ function tidResults() {
   rows = rows.filter(r => r[0] >= .25).sort((x, y) => y[0] - x[0]).slice(0, 8);
   if (!rows.length) return answered || tid.photo ? '<p class="mut">No close matches yet. Try answering more questions, or check “Not sure” answers.</p>' : '';
   return `<div class="eyb">${answered ? 'Best matches' : 'Photo match against our sample prints'}</div>
-  <div class="mlist">${rows.map(([s, a]) => { const pc = Math.round(s * 100); return `<button class="match" data-card="${a.id}"><img src="${photo(a.id)}" alt=""><span class="mi"><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i><span class="bar"><i style="width:${pc}%"></i></span><small>${esc(a.track.text)}</small></span><span class="pc">${pc}%</span></button>`; }).join('')}</div>
+  <div class="mlist">${rows.map(([s, a]) => { const pc = Math.round(s * 100); return `<button class="match" data-card="${a.id}"><img src="${thumb(a.id)}" alt=""><span class="mi"><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i><span class="bar"><i style="width:${pc}%"></i></span><small>${esc(a.track.text)}</small></span><span class="pc">${pc}%</span></button>`; }).join('')}</div>
   ${answered ? '' : '<p class="mut" style="font-size:14px">Answer the questions below to match against every animal in the guide, not only our eight sample prints.</p>'}`;
 }
 function tidView() {
@@ -552,9 +556,9 @@ V.insects = () => {
   const out = bugs.filter(a => a.sections.spot.months[mo] >= 2);
   return `<div class="cover" style="background-image:url('${photo('zebra-longwing')}');min-height:200px"><div class="disp">Insect <em>almanac</em></div><p>${esc(I.intro)}</p></div>
   <div class="eyb">Out this month · ${new Date().toLocaleString([], { month: 'long' })}</div>
-  <div class="strip">${out.map(a => `<a class="spot" href="#/animal/${a.id}"><img src="${photo(a.id)}" alt=""><div><b>${esc(a.common)}</b><span>${esc(a.sections.spot.fieldMarks[0])}</span></div></a>`).join('') || '<p class="mut">A quiet month. Check warm afternoons.</p>'}</div>
+  <div class="strip">${out.map(a => `<a class="spot" href="#/animal/${a.id}"><img src="${thumb(a.id)}" alt=""><div><b>${esc(a.common)}</b><span>${esc(a.sections.spot.fieldMarks[0])}</span></div></a>`).join('') || '<p class="mut">A quiet month. Check warm afternoons.</p>'}</div>
   <div class="eyb">All ${bugs.length} insects and spiders in the guide</div>
-  <div class="grid">${bugs.map(a => `<a class="tile" href="#/animal/${a.id}"><img src="${photo(a.id)}" alt="" loading="lazy"><small>${a.category === 'spider' ? 'ARACHNID' : 'INSECT'} ${pill(a)}</small><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i></a>`).join('')}</div>
+  <div class="grid">${bugs.map(a => `<a class="tile" href="#/animal/${a.id}"><img src="${thumb(a.id)}" alt="" loading="lazy"><small>${a.category === 'spider' ? 'ARACHNID' : 'INSECT'} ${pill(a)}</small><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i></a>`).join('')}</div>
   ${card('An insect\'s body', `<div class="facts">${I.anatomy.map(([k, v]) => fact(k, v)).join('')}</div><p class="mut">${esc(I.notinsects)}</p>`)}
   ${card('Life cycles', I.cycles.map(([t, s, who, ids]) => `<p><b>${esc(t)}</b><br>${esc(s)}<br><span class="mut">${esc(who)}</span><br>${ids.filter(animal).map(id => `<a class="lnk" href="#/animal/${id}">${esc(animal(id).common)}</a>`).join(' · ')}</p>`).join(''))}
   ${card('The big insect orders', I.orders.map(([o, n, t]) => `<p><b>${esc(n)}</b> <span class="mut">${esc(o)}</span><br>${esc(t)}</p>`).join(''), { f: 1 })}
