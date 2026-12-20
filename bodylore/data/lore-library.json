@@ -1,0 +1,5438 @@
+{
+ "version": 3,
+ "title": "The Lore Library",
+ "disclaimer": "These stories are history and myth, told for fun and curiosity. Nothing here is medical, nutrition or training advice.",
+ "kinds": {
+  "history": "History",
+  "legend": "Legend",
+  "myth": "Myth",
+  "mixed": "History and legend"
+ },
+ "deities": [
+  {
+   "id": "ares",
+   "name": "Ares",
+   "roman": "Mars",
+   "domain": "War, courage, combat sports",
+   "intro": "Ares' catalog covers fighters, soldiers and combat sports, plus his family: Fear, Dread, Strife and Victory.",
+   "entries": [
+    {
+     "id": "ares-diomedes",
+     "title": "The Day a Mortal Wounded Ares",
+     "era": "Myth, told from c. 750 to 700 BCE",
+     "kind": "myth",
+     "hook": "Speared by a human, the god of war screamed like ten thousand soldiers.",
+     "body": [
+      "At Troy, Athena rode in Diomedes' chariot and guided his spear into Ares' belly. Ares bellowed as loud as nine or ten thousand men and fled to Olympus.",
+      "Zeus called him the most hateful of all the gods, yet had him healed, because he was still his son."
+     ],
+     "verdict": "Myth. Our earliest source here is Homer, c. 750 to 700 BCE.",
+     "guruLine": "Homer says Ares' scream was as loud as ten thousand men.",
+     "sourceTexts": [
+      {
+       "author": "Homer",
+       "work": "Iliad",
+       "passage": "5.846 to 906",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Ares",
+       "url": "https://en.wikipedia.org/wiki/Ares"
+      }
+     ],
+     "figures": [
+      "Athena",
+      "Diomedes",
+      "Paean"
+     ],
+     "image": null
+    },
+    {
+     "id": "ares-jar",
+     "title": "Thirteen Months in a Bronze Jar",
+     "era": "Myth, told from c. 750 to 700 BCE",
+     "kind": "myth",
+     "hook": "Two giant brothers stuffed the war god into a jar.",
+     "body": [
+      "The Aloadae, Otus and Ephialtes, grew nine fathoms tall and tied Ares up in a bronze jar for thirteen months.",
+      "He might have died there, Homer says, if their stepmother had not told Hermes, who stole him out."
+     ],
+     "verdict": "Myth. Our earliest source here is Homer, c. 750 to 700 BCE.",
+     "guruLine": "Even Ares once needed Hermes to bail him out.",
+     "sourceTexts": [
+      {
+       "author": "Homer",
+       "work": "Iliad",
+       "passage": "5.385 to 391",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      },
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "1.7.4",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Aloadae",
+       "url": "https://en.wikipedia.org/wiki/Aloadae"
+      }
+     ],
+     "figures": [
+      "Hermes",
+      "Otus",
+      "Ephialtes"
+     ],
+     "image": null
+    },
+    {
+     "id": "ares-athena-boulder",
+     "title": "Ares Versus Athena",
+     "era": "Myth, told from c. 750 to 700 BCE",
+     "kind": "myth",
+     "hook": "War's fury against war's strategy. Strategy won.",
+     "body": [
+      "When the gods fought each other at Troy, Ares charged Athena with his spear. She picked up a huge boundary stone and struck him in the neck.",
+      "He fell and covered seven acres of ground. Athena laughed at him."
+     ],
+     "verdict": "Myth. Our earliest source here is Homer, c. 750 to 700 BCE.",
+     "guruLine": "Athena dropped Ares with one rock.",
+     "sourceTexts": [
+      {
+       "author": "Homer",
+       "work": "Iliad",
+       "passage": "21.391 to 414",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Theomachy",
+       "url": "https://en.wikipedia.org/wiki/Theomachy"
+      }
+     ],
+     "figures": [
+      "Athena",
+      "Aphrodite"
+     ],
+     "image": null
+    },
+    {
+     "id": "ares-net",
+     "title": "Caught in Hephaestus' Net",
+     "era": "Myth, told from c. 750 to 700 BCE",
+     "kind": "myth",
+     "hook": "The smith god built a trap so fine even gods couldn't see it.",
+     "body": [
+      "Ares and Aphrodite were lovers behind her husband Hephaestus' back. He forged invisible chains over the bed and caught them together, then called the gods to look.",
+      "The goddesses stayed away out of modesty; the gods laughed. The bard Demodocus sings the tale in the Odyssey."
+     ],
+     "verdict": "Myth. Our earliest source here is Homer, c. 750 to 700 BCE.",
+     "guruLine": "The oldest sitcom plot is a bard's song in the Odyssey.",
+     "sourceTexts": [
+      {
+       "author": "Homer",
+       "work": "Odyssey",
+       "passage": "8.266 to 366",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Ares",
+       "url": "https://en.wikipedia.org/wiki/Ares"
+      }
+     ],
+     "figures": [
+      "Aphrodite",
+      "Hephaestus",
+      "Helios"
+     ],
+     "image": null
+    },
+    {
+     "id": "ares-areopagus",
+     "title": "Ares on Trial",
+     "era": "Myth, told from 1st or 2nd century CE",
+     "kind": "myth",
+     "hook": "The first murder trial in Athens put a god in the dock.",
+     "body": [
+      "Poseidon's son Halirrhothius attacked Ares' daughter Alcippe, and Ares killed him. The gods tried Ares on a hill in Athens and acquitted him.",
+      "The hill was named the Areopagus, the rock of Ares, and Athens' real high court met there for centuries."
+     ],
+     "verdict": "Myth explaining a real place: the Areopagus court is historical.",
+     "guruLine": "Athens' top court met on Ares' hill.",
+     "sourceTexts": [
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "3.14.2",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      },
+      {
+       "author": "Pausanias",
+       "work": "Description of Greece",
+       "passage": "1.21.4",
+       "language": "Ancient Greek",
+       "date": "c. 150 to 175 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Areopagus",
+       "url": "https://en.wikipedia.org/wiki/Areopagus"
+      }
+     ],
+     "figures": [
+      "Poseidon",
+      "Alcippe"
+     ],
+     "image": null
+    },
+    {
+     "id": "phobos-deimos",
+     "title": "Fear and Terror, the Sons of Ares",
+     "era": "Myth, told from c. 700 BCE",
+     "kind": "myth",
+     "hook": "Ares' two sons drove his chariot. Their names were Fear and Dread.",
+     "body": [
+      "Hesiod says Aphrodite bore Ares two sons, Phobos (fear, panic) and Deimos (dread), and a daughter, Harmonia. The sons ride into battle with their father and rout armies.",
+      "We still use phobia from Phobos, and the two moons of Mars were named Phobos and Deimos in 1877."
+     ],
+     "verdict": "Myth. Our earliest source here is Hesiod, c. 700 BCE.",
+     "guruLine": "The moons of Mars are named after his sons.",
+     "sourceTexts": [
+      {
+       "author": "Hesiod",
+       "work": "Theogony",
+       "passage": "933 to 937",
+       "language": "Ancient Greek",
+       "date": "c. 700 BCE"
+      },
+      {
+       "author": "Homer",
+       "work": "Iliad",
+       "passage": "13.298 to 300",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Phobos (mythology)",
+       "url": "https://en.wikipedia.org/wiki/Phobos_(mythology)"
+      }
+     ],
+     "figures": [
+      "Phobos",
+      "Deimos",
+      "Harmonia",
+      "Aphrodite"
+     ],
+     "image": null
+    },
+    {
+     "id": "ares-cycnus",
+     "title": "Heracles Wounds Ares",
+     "era": "Myth, told from c. 6th century BCE",
+     "kind": "myth",
+     "hook": "Ares came to avenge his son and went home with a spear in his thigh.",
+     "body": [
+      "Ares' son Cycnus robbed travelers on the way to Delphi. Heracles killed him, and Ares attacked. With Athena's help, Heracles stabbed the god in the thigh.",
+      "The poem describing it, the Shield of Heracles, also describes Heracles' shield in vivid detail."
+     ],
+     "verdict": "Myth. Our earliest source here is Pseudo-Hesiod, c. 6th century BCE.",
+     "guruLine": "Heracles beat Ares in a straight fight, with Athena's help.",
+     "sourceTexts": [
+      {
+       "author": "Pseudo-Hesiod",
+       "work": "Shield of Heracles",
+       "passage": "57 to 470",
+       "language": "Ancient Greek",
+       "date": "c. 6th century BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Shield of Heracles",
+       "url": "https://en.wikipedia.org/wiki/Shield_of_Heracles"
+      }
+     ],
+     "figures": [
+      "Heracles",
+      "Cycnus",
+      "Athena"
+     ],
+     "image": null
+    },
+    {
+     "id": "ares-dragon-thebes",
+     "title": "The Dragon of Ares and the Sown Men",
+     "era": "Myth, told from 1st or 2nd century CE",
+     "kind": "myth",
+     "hook": "Plant a dragon's teeth, harvest an army.",
+     "body": [
+      "Cadmus killed a dragon sacred to Ares near the future Thebes. On Athena's advice he sowed its teeth, and armed men sprang up and fought each other until five were left: the Spartoi, the sown men.",
+      "To pay for the killing, Cadmus served Ares for eight years, then married Ares' daughter Harmonia."
+     ],
+     "verdict": "Myth. Our earliest source here is Apollodorus, 1st or 2nd century CE.",
+     "guruLine": "Thebes was said to be founded by warriors grown from teeth.",
+     "sourceTexts": [
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "3.4.1 to 2",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      },
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "3.1 to 137",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Spartoi",
+       "url": "https://en.wikipedia.org/wiki/Spartoi"
+      }
+     ],
+     "figures": [
+      "Cadmus",
+      "Athena",
+      "Harmonia"
+     ],
+     "image": null
+    },
+    {
+     "id": "amazons",
+     "title": "The Amazons, Daughters of Ares",
+     "era": "Myth, told from 1st or 2nd century CE",
+     "kind": "myth",
+     "hook": "A nation of warrior women, and a belt from the war god.",
+     "body": [
+      "Greek myth made the Amazons a people of women warriors descended from Ares. Their queen Hippolyta wore a war belt given by Ares, which Heracles was sent to take as his ninth labor.",
+      "Archaeologists have found Scythian graves of women buried with weapons, which may have fed the legend."
+     ],
+     "verdict": "Myth, with possible roots in real steppe peoples where women fought.",
+     "guruLine": "Warrior-women graves from the steppe may lie behind the Amazon myth.",
+     "sourceTexts": [
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "2.5.9",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      },
+      {
+       "author": "Herodotus",
+       "work": "Histories",
+       "passage": "4.110 to 117",
+       "language": "Ancient Greek",
+       "date": "c. 430 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Amazons",
+       "url": "https://en.wikipedia.org/wiki/Amazons"
+      }
+     ],
+     "figures": [
+      "Hippolyta",
+      "Heracles",
+      "Penthesilea"
+     ],
+     "image": null
+    },
+    {
+     "id": "enyalios-chained",
+     "title": "The Chained War God of Sparta",
+     "era": "Sparta",
+     "kind": "legend",
+     "hook": "Spartans kept a statue of the war god in chains, so victory could never leave.",
+     "body": [
+      "Pausanias saw an old statue of Enyalios, a war god closely tied to Ares, in Sparta with fetters on his feet. The idea was that he could never run away from the city.",
+      "Spartan youths also sacrificed puppies to Enyalios before their ritual team fights on an island called the Plane Tree Grove."
+     ],
+     "verdict": "Reported by an eyewitness traveler, so the statue and rites were real practice.",
+     "guruLine": "Sparta chained its war god so he'd stay.",
+     "sourceTexts": [
+      {
+       "author": "Pausanias",
+       "work": "Description of Greece",
+       "passage": "3.14.8 to 10, 3.15.7",
+       "language": "Ancient Greek",
+       "date": "c. 150 to 175 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Enyalios",
+       "url": "https://en.wikipedia.org/wiki/Enyalios"
+      }
+     ],
+     "figures": [
+      "Enyalios",
+      "Enyo"
+     ],
+     "image": null
+    },
+    {
+     "id": "enyo-eris",
+     "title": "Enyo and Eris, Sisters of Battle",
+     "era": "Myth, told from c. 750 to 700 BCE",
+     "kind": "myth",
+     "hook": "War's sisters: one sacks cities, one starts the fight.",
+     "body": [
+      "Enyo, sacker of cities, rides with Ares in Homer. Eris, Strife, is small at first, Homer says, but grows until her head hits heaven.",
+      "Eris is also the one who rolled the golden apple marked for the fairest, which started the Trojan War."
+     ],
+     "verdict": "Myth. Hesiod's good Strife, healthy competition, is an idea athletes still live by.",
+     "guruLine": "Hesiod says there are two Strifes: a bad one, and a good one that pushes rivals to work harder.",
+     "sourceTexts": [
+      {
+       "author": "Homer",
+       "work": "Iliad",
+       "passage": "4.440 to 445, 5.592 to 595",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      },
+      {
+       "author": "Hesiod",
+       "work": "Works and Days",
+       "passage": "11 to 26",
+       "language": "Ancient Greek",
+       "date": "c. 700 BCE"
+      },
+      {
+       "author": "The Suda",
+       "work": "Greek dictionary",
+       "passage": "entry \"Enyo\"",
+       "language": "Byzantine Greek",
+       "date": "10th century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Eris (mythology)",
+       "url": "https://en.wikipedia.org/wiki/Eris_(mythology)"
+      },
+      {
+       "label": "Theoi: Enyo",
+       "url": "https://www.theoi.com/Daimon/Enyo.html"
+      }
+     ],
+     "figures": [
+      "Enyo",
+      "Eris"
+     ],
+     "image": null
+    },
+    {
+     "id": "nike-kratos",
+     "title": "Nike and Her Siblings: Victory, Power, Force, Rivalry",
+     "era": "Myth, told from c. 700 BCE",
+     "kind": "myth",
+     "hook": "Victory had three siblings: Power, Force and Rivalry.",
+     "body": [
+      "Hesiod says the river goddess Styx had four children: Nike (Victory), Kratos (Power), Bia (Force) and Zelos (Rivalry). They sided with Zeus against the Titans and live beside him forever.",
+      "Nike is the winged goddess on countless trophies, and the sportswear brand took her name in 1971."
+     ],
+     "verdict": "Myth. Our earliest source here is Hesiod, c. 700 BCE.",
+     "guruLine": "Victory's siblings are Power, Force and Rivalry.",
+     "sourceTexts": [
+      {
+       "author": "Hesiod",
+       "work": "Theogony",
+       "passage": "383 to 403",
+       "language": "Ancient Greek",
+       "date": "c. 700 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Nike (mythology)",
+       "url": "https://en.wikipedia.org/wiki/Nike_(mythology)"
+      }
+     ],
+     "figures": [
+      "Nike",
+      "Kratos",
+      "Bia",
+      "Zelos",
+      "Styx",
+      "Zeus"
+     ],
+     "image": null
+    },
+    {
+     "id": "mars-romulus",
+     "title": "Mars, Father of Rome",
+     "era": "Myth told as early Roman history",
+     "kind": "myth",
+     "hook": "Rome's founders were said to be the war god's twins.",
+     "body": [
+      "Livy reports that the Vestal Rhea Silvia bore twins and named Mars as the father, though he hedges: perhaps she believed it, he says, or found a god a more honorable culprit.",
+      "The twins, Romulus and Remus, were nursed by a she-wolf, an animal sacred to Mars."
+     ],
+     "verdict": "Myth. Our earliest source here is Livy, c. 27 BCE to 9 CE.",
+     "guruLine": "Even Livy doubted Mars was really Romulus' father.",
+     "sourceTexts": [
+      {
+       "author": "Livy",
+       "work": "History of Rome",
+       "passage": "1.3 to 1.7",
+       "language": "Latin",
+       "date": "c. 27 BCE to 9 CE"
+      },
+      {
+       "author": "Ovid",
+       "work": "Fasti",
+       "passage": "3.11 to 70",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Romulus and Remus",
+       "url": "https://en.wikipedia.org/wiki/Romulus_and_Remus"
+      }
+     ],
+     "figures": [
+      "Mars",
+      "Romulus",
+      "Remus",
+      "Rhea Silvia"
+     ],
+     "image": null
+    },
+    {
+     "id": "salii",
+     "title": "The Leaping Priests of Mars",
+     "era": "Rome, from the regal period",
+     "kind": "history",
+     "hook": "Twelve priests in armor danced through Rome every March.",
+     "body": [
+      "The Salii were priests of Mars who wore armor and carried figure-eight shields called ancilia. Every March, the month of Mars, they leapt and danced through the city, beating their shields and singing a hymn so old that later Romans couldn't understand it.",
+      "Legend says one shield fell from the sky in King Numa's time, and he had eleven copies made so thieves couldn't tell which was the real one."
+     ],
+     "verdict": "History, with a legend about the first shield.",
+     "guruLine": "March is Mars' month, and his priests danced in armor all through it.",
+     "sourceTexts": [
+      {
+       "author": "Livy",
+       "work": "History of Rome",
+       "passage": "1.20",
+       "language": "Latin",
+       "date": "c. 27 BCE to 9 CE"
+      },
+      {
+       "author": "Ovid",
+       "work": "Fasti",
+       "passage": "3.259 to 392",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      },
+      {
+       "author": "Dionysius of Halicarnassus",
+       "work": "Roman Antiquities",
+       "passage": "2.70 to 71",
+       "language": "Ancient Greek",
+       "date": "c. 7 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Salii",
+       "url": "https://en.wikipedia.org/wiki/Salii"
+      }
+     ],
+     "figures": [
+      "Mars",
+      "Numa"
+     ],
+     "image": null
+    },
+    {
+     "id": "campus-martius",
+     "title": "The Field of Mars",
+     "era": "Rome, Republic and Empire",
+     "kind": "history",
+     "hook": "Rome's open-air gym was named after the war god.",
+     "body": [
+      "The Campus Martius was a big field outside early Rome where young men ran, wrestled, rode, threw the javelin and then swam in the Tiber to wash off.",
+      "Horace teases a young man for giving up the Field of Mars for love, and Vegetius says recruits swam there so they could cross rivers in war."
+     ],
+     "verdict": "History: documented.",
+     "guruLine": "Rome's outdoor gym was the Field of Mars.",
+     "sourceTexts": [
+      {
+       "author": "Horace",
+       "work": "Odes",
+       "passage": "1.8",
+       "language": "Latin",
+       "date": "c. 23 BCE"
+      },
+      {
+       "author": "Vegetius",
+       "work": "De Re Militari",
+       "passage": "1.10",
+       "language": "Latin",
+       "date": "c. 400 CE"
+      },
+      {
+       "author": "Strabo",
+       "work": "Geography",
+       "passage": "5.3.8",
+       "language": "Ancient Greek",
+       "date": "c. 20 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Campus Martius",
+       "url": "https://en.wikipedia.org/wiki/Campus_Martius"
+      }
+     ],
+     "figures": [
+      "Mars"
+     ],
+     "image": null
+    },
+    {
+     "id": "mars-ultor",
+     "title": "Mars the Avenger",
+     "era": "Rome, 2 BCE",
+     "kind": "history",
+     "hook": "Augustus built Mars a temple to celebrate revenge.",
+     "body": [
+      "Augustus vowed a temple to Mars Ultor, Mars the Avenger, before the battle of Philippi in 42 BCE, where he defeated Julius Caesar's assassins. It was finished in 2 BCE in his new forum.",
+      "Roman generals set out from it to war, and the Senate met there to discuss war and triumphs."
+     ],
+     "verdict": "History: documented.",
+     "guruLine": "Rome's war council met in the temple of Mars the Avenger.",
+     "sourceTexts": [
+      {
+       "author": "Ovid",
+       "work": "Fasti",
+       "passage": "5.545 to 598",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      },
+      {
+       "author": "Suetonius",
+       "work": "Life of Augustus",
+       "passage": "29",
+       "language": "Latin",
+       "date": "c. 121 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Temple of Mars Ultor",
+       "url": "https://en.wikipedia.org/wiki/Temple_of_Mars_Ultor"
+      }
+     ],
+     "figures": [
+      "Mars",
+      "Augustus"
+     ],
+     "image": null
+    },
+    {
+     "id": "pankration",
+     "title": "Pankration: All the Power",
+     "era": "Olympic event from 648 BCE",
+     "kind": "history",
+     "hook": "The ancient MMA. Only two moves were banned: biting and eye-gouging.",
+     "body": [
+      "Pankration means all power. It joined the Olympic Games in 648 BCE and mixed striking, wrestling, joint locks and chokes. Philostratus says the only banned moves were biting and gouging, and that the Spartans allowed even those in their own contests.",
+      "The most famous bout came in 564 BCE. Arrhichion of Phigalia was being choked from behind, but he dislocated his opponent's ankle. The opponent signaled surrender at the same moment Arrhichion died.",
+      "The judges crowned the dead man champion. Pausanias saw his statue in his hometown centuries later."
+     ],
+     "verdict": "History. The Olympic event is well recorded. Arrhichion's final match comes from Pausanias and Philostratus, writing centuries afterward.",
+     "guruLine": "An Olympic pankration title was once won by a man who had just died.",
+     "sources": [
+      {
+       "label": "Wikipedia: Pankration",
+       "url": "https://en.wikipedia.org/wiki/Pankration"
+      },
+      {
+       "label": "Pausanias, Description of Greece 8.40",
+       "url": "https://www.theoi.com/Text/Pausanias8C.html"
+      },
+      {
+       "label": "Wikipedia: Arrhichion",
+       "url": "https://en.wikipedia.org/wiki/Arrhichion"
+      }
+     ],
+     "image": null,
+     "sourceTexts": [
+      {
+       "author": "Pausanias",
+       "work": "Description of Greece",
+       "passage": "8.40.1 to 2",
+       "language": "Ancient Greek",
+       "date": "c. 150 to 175 CE"
+      },
+      {
+       "author": "Philostratus",
+       "work": "Imagines",
+       "passage": "2.6",
+       "language": "Ancient Greek",
+       "date": "3rd century CE"
+      }
+     ],
+     "figures": []
+    },
+    {
+     "id": "wrestling-boxing",
+     "title": "Greek Wrestling and Boxing",
+     "era": "Olympic events from 708 and 688 BCE",
+     "kind": "history",
+     "hook": "Fights without rounds or weight classes, and a boxer who won without throwing punches.",
+     "body": [
+      "Wrestling, pale, came to the Olympics in 708 BCE. Fighters stood up and tried to throw each other. Three falls won the bout.",
+      "Boxing, pygme, followed in 688 BCE. Boxers wrapped their hands in leather straps. There were not any rounds or weight classes: you fought until someone raised a finger to give up. The orator Dio Chrysostom praised a boxer named Melankomas who was said to win by outlasting opponents, barely hitting them and never being hit.",
+      "Diagoras of Rhodes won Olympic boxing in 464 BCE. When his two sons both won at a later Games, they carried him around the stadium on their shoulders, and a Spartan in the crowd called out: Die now, Diagoras, for you will not climb to Olympus."
+     ],
+     "verdict": "History, with some legend in the famous anecdotes.",
+     "guruLine": "Greek boxers fought without rounds until someone raised a finger.",
+     "sources": [
+      {
+       "label": "Wikipedia: Boxing in ancient Greece",
+       "url": "https://en.wikipedia.org/wiki/Ancient_Greek_boxing"
+      },
+      {
+       "label": "Wikipedia: Greek wrestling",
+       "url": "https://en.wikipedia.org/wiki/Greek_wrestling"
+      },
+      {
+       "label": "Wikipedia: Diagoras of Rhodes",
+       "url": "https://en.wikipedia.org/wiki/Diagoras_of_Rhodes"
+      },
+      {
+       "label": "Wikipedia: Melankomas of Caria",
+       "url": "https://en.wikipedia.org/wiki/Melankomas_of_Caria"
+      }
+     ],
+     "image": null,
+     "sourceTexts": [
+      {
+       "author": "Dio Chrysostom",
+       "work": "Orations",
+       "passage": "28 to 29",
+       "language": "Ancient Greek",
+       "date": "c. 100 CE"
+      }
+     ],
+     "figures": []
+    },
+    {
+     "id": "achilles",
+     "title": "Achilles, Raised by a Centaur",
+     "era": "Myth, told from about 700 BCE",
+     "kind": "myth",
+     "hook": "His childhood diet: lion innards and bear marrow.",
+     "body": [
+      "Achilles was raised by Chiron, the wise centaur who also taught heroes like Jason and Asclepius. Chiron trained him in hunting, running and healing.",
+      "Apollodorus says Chiron fed the boy the innards of lions and wild boars and the marrow of bears, to make him fierce. Homer's favorite word for Achilles is swift-footed.",
+      "The famous heel is not in Homer. The story that his mother dipped him in the river Styx, holding him by the heel, appears much later, in the Roman poet Statius around 95 CE."
+     ],
+     "verdict": "Myth. The heel story is a later addition, not part of the Iliad.",
+     "guruLine": "Achilles' heel is about 800 years younger than Achilles' story.",
+     "sources": [
+      {
+       "label": "Apollodorus, Library 3.13",
+       "url": "https://www.theoi.com/Text/Apollodorus3.html"
+      },
+      {
+       "label": "Wikipedia: Achilles' heel",
+       "url": "https://en.wikipedia.org/wiki/Achilles%27_heel"
+      }
+     ],
+     "image": "wrath-achilles",
+     "sourceTexts": [
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "3.13.6",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      }
+     ],
+     "figures": []
+    },
+    {
+     "id": "funeral-games",
+     "title": "The First Sports Report",
+     "era": "Homer's Iliad, about 750 to 700 BCE",
+     "kind": "myth",
+     "hook": "The oldest play-by-play in Western literature ends in a wrestling draw.",
+     "body": [
+      "In book 23 of the Iliad, Achilles holds funeral games for his friend Patroclus: a chariot race, boxing, wrestling, a foot race and more.",
+      "The giant Ajax wrestles the clever Odysseus. Ajax is stronger, but Odysseus kicks the back of his knee and drops him. After two falls, Achilles stops the match and calls it a draw. In the boxing, Epeius knocks out his opponent with one punch, then helps him up.",
+      "Historians read these scenes as a window on how real Greeks competed in Homer's time."
+     ],
+     "verdict": "A story about mythic heroes, but the sports in it match real early Greek competition.",
+     "guruLine": "Odysseus won a wrestling exchange with a kick to the back of the knee.",
+     "sources": [
+      {
+       "label": "Homer, Iliad book 23",
+       "url": "https://en.wikipedia.org/wiki/Iliad"
+      },
+      {
+       "label": "Wikipedia: Funeral games of Patroclus",
+       "url": "https://en.wikipedia.org/wiki/Funeral_games"
+      }
+     ],
+     "image": null,
+     "sourceTexts": [
+      {
+       "author": "Homer",
+       "work": "Iliad",
+       "passage": "23",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      }
+     ],
+     "figures": []
+    },
+    {
+     "id": "legion",
+     "title": "The Legion's Training Ground",
+     "era": "Roman Republic and Empire",
+     "kind": "history",
+     "hook": "Roman recruits practiced with wooden swords twice the weight of real ones.",
+     "body": [
+      "The Roman writer Vegetius, around 400 CE, set down how recruits were trained. They marched 20 Roman miles in five summer hours at the regular pace, carrying loads of up to 60 Roman pounds. They also ran, jumped, swam and dug.",
+      "Sword practice used a wooden post, the palus, about six feet tall. Recruits attacked it with a wicker shield and a wooden sword, each twice as heavy as the real thing, so the real ones felt light in battle.",
+      "The Jewish historian Josephus, who fought against Rome, summed it up: their drills were bloodless battles, and their battles bloody drills."
+     ],
+     "verdict": "Documented, though Vegetius was describing an ideal older army he admired, not always what every legion did.",
+     "guruLine": "Romans trained with double-weight swords so the real ones felt light.",
+     "sources": [
+      {
+       "label": "Vegetius, De Re Militari book 1",
+       "url": "https://en.wikipedia.org/wiki/De_re_militari"
+      },
+      {
+       "label": "Josephus, The Jewish War 3.5",
+       "url": "https://en.wikipedia.org/wiki/The_Jewish_War"
+      }
+     ],
+     "image": null,
+     "sourceTexts": [
+      {
+       "author": "Vegetius",
+       "work": "De Re Militari",
+       "passage": "1.9 to 1.19",
+       "language": "Latin",
+       "date": "c. 400 CE"
+      },
+      {
+       "author": "Josephus",
+       "work": "The Jewish War",
+       "passage": "3.5",
+       "language": "Ancient Greek",
+       "date": "c. 75 CE"
+      }
+     ],
+     "figures": []
+    },
+    {
+     "id": "ludus",
+     "title": "Inside the Gladiator School",
+     "era": "Roman Empire, 1st century BCE to 4th century CE",
+     "kind": "history",
+     "hook": "Galen, the most famous doctor of the ancient world, started out treating gladiators.",
+     "body": [
+      "Gladiators lived and trained in schools called ludi. The biggest, the Ludus Magnus, sat right next to the Colosseum and had its own small practice arena.",
+      "Trainers called doctores specialized in each fighting style. Like soldiers, recruits started on the wooden post with wooden weapons. Each fighter trained for one style, such as the net-and-trident retiarius or the heavily armored murmillo.",
+      "Around 157 CE, the young doctor Galen took a job caring for the gladiators of Pergamon. He later said that only a few died on his watch, and the work taught him a great deal about wounds and the body."
+     ],
+     "verdict": "Documented by writers, inscriptions and excavated schools. Hollywood exaggerates how often fights ended in death.",
+     "guruLine": "Ancient sports medicine began in a gladiator school.",
+     "sources": [
+      {
+       "label": "Wikipedia: Ludus Magnus",
+       "url": "https://en.wikipedia.org/wiki/Ludus_Magnus"
+      },
+      {
+       "label": "Wikipedia: Galen",
+       "url": "https://en.wikipedia.org/wiki/Galen"
+      },
+      {
+       "label": "Wikipedia: Gladiator",
+       "url": "https://en.wikipedia.org/wiki/Gladiator"
+      }
+     ],
+     "image": "pollice-verso",
+     "sourceTexts": [],
+     "figures": []
+    }
+   ]
+  },
+  {
+   "id": "athena",
+   "name": "Athena",
+   "roman": "Minerva",
+   "domain": "Strategy, skill, technique",
+   "intro": "Athena's catalog covers skill beating size: her heroes, her games and the craft of training.",
+   "entries": [
+    {
+     "id": "athena-birth",
+     "title": "Born Fully Armed",
+     "era": "Myth, told from c. 700 BCE",
+     "kind": "myth",
+     "hook": "Athena was born from Zeus' head, wearing armor and shouting a war cry.",
+     "body": [
+      "Zeus swallowed his pregnant first wife Metis, Wisdom, to stop a prophecy. Later his head ached terribly, and Hephaestus (or Prometheus, in some versions) split it with an axe.",
+      "Out leapt Athena, fully grown and armed, with a war cry that shook heaven and earth."
+     ],
+     "verdict": "Myth. Our earliest source here is Hesiod, c. 700 BCE.",
+     "guruLine": "Athena was born in full armor.",
+     "sourceTexts": [
+      {
+       "author": "Hesiod",
+       "work": "Theogony",
+       "passage": "886 to 900, 924 to 926",
+       "language": "Ancient Greek",
+       "date": "c. 700 BCE"
+      },
+      {
+       "author": "Homeric Hymns",
+       "work": "Hymn 28 to Athena",
+       "passage": "",
+       "language": "Ancient Greek",
+       "date": "c. 7th to 6th century BCE"
+      },
+      {
+       "author": "Pindar",
+       "work": "Olympian Ode 7",
+       "passage": "35 to 38",
+       "language": "Ancient Greek",
+       "date": "5th century BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Athena",
+       "url": "https://en.wikipedia.org/wiki/Athena"
+      }
+     ],
+     "figures": [
+      "Zeus",
+      "Metis",
+      "Hephaestus"
+     ],
+     "image": null
+    },
+    {
+     "id": "pallas-sparring",
+     "title": "Pallas, the Sparring Partner",
+     "era": "Myth, told from 1st or 2nd century CE",
+     "kind": "myth",
+     "hook": "Athena's childhood training partner died in a sparring match.",
+     "body": [
+      "Apollodorus says Athena was raised by the sea god Triton alongside his daughter Pallas, and the two girls trained at war together.",
+      "In one bout Zeus distracted Pallas with his aegis and Athena's blow killed her. In grief Athena made a wooden statue of her friend, the Palladium, and took her name as her own: Pallas Athena."
+     ],
+     "verdict": "Myth. Our earliest source here is Apollodorus, 1st or 2nd century CE.",
+     "guruLine": "Pallas Athena carries the name of her sparring partner.",
+     "sourceTexts": [
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "3.12.3",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Pallas (daughter of Triton)",
+       "url": "https://en.wikipedia.org/wiki/Pallas_(daughter_of_Triton)"
+      }
+     ],
+     "figures": [
+      "Pallas",
+      "Triton",
+      "Zeus"
+     ],
+     "image": null
+    },
+    {
+     "id": "athena-poseidon",
+     "title": "The Contest for Athens",
+     "era": "Myth, told from 1st or 2nd century CE",
+     "kind": "myth",
+     "hook": "Poseidon offered a salt spring. Athena offered an olive tree.",
+     "body": [
+      "Athena and Poseidon both claimed Attica. Poseidon struck the Acropolis rock with his trident and made a salt spring; Athena planted the first olive tree. The gods, or the king Cecrops, judged the olive the better gift.",
+      "Herodotus says Athenians still showed both the olive and the salt spring on the Acropolis in his day."
+     ],
+     "verdict": "Myth. Our earliest source here is Apollodorus, 1st or 2nd century CE.",
+     "guruLine": "Athens chose olive oil over seawater.",
+     "sourceTexts": [
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "3.14.1",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      },
+      {
+       "author": "Herodotus",
+       "work": "Histories",
+       "passage": "8.55",
+       "language": "Ancient Greek",
+       "date": "c. 430 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Athena",
+       "url": "https://en.wikipedia.org/wiki/Athena"
+      }
+     ],
+     "figures": [
+      "Poseidon",
+      "Cecrops"
+     ],
+     "image": null
+    },
+    {
+     "id": "pyrrhic-dance",
+     "title": "The Pyrrhic: Dancing in Armor",
+     "era": "Myth and Greek practice",
+     "kind": "mixed",
+     "hook": "Athena danced in armor to celebrate a victory. Greek boys learned the same dance.",
+     "body": [
+      "Myth said Athena danced a war dance in full armor after the gods beat the Titans or Giants. The pyrrhic was a real Greek dance of dodges, leaps, thrusts and throws, done in armor to music.",
+      "Plato thought it ideal training, and boys competed in it at Athena's own festival, the Panathenaea."
+     ],
+     "verdict": "The dance and its contests are history. Athena dancing it first is myth.",
+     "guruLine": "The ancient Greeks trained for war with a dance.",
+     "sourceTexts": [
+      {
+       "author": "Plato",
+       "work": "Laws",
+       "passage": "796b, 815a",
+       "language": "Ancient Greek",
+       "date": "4th century BCE"
+      },
+      {
+       "author": "Dionysius of Halicarnassus",
+       "work": "Roman Antiquities",
+       "passage": "7.72.7",
+       "language": "Ancient Greek",
+       "date": "c. 7 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Pyrrhichios",
+       "url": "https://en.wikipedia.org/wiki/Pyrrhichios"
+      }
+     ],
+     "figures": [
+      "Athena"
+     ],
+     "image": null
+    },
+    {
+     "id": "panathenaic-games",
+     "title": "The Panathenaic Games",
+     "era": "Athens, from 566 BCE",
+     "kind": "history",
+     "hook": "Win at Athena's games and your prize was a jar of her olive oil.",
+     "body": [
+      "Every four years Athens held the Great Panathenaea for Athena's birthday, with running, wrestling, boxing, pankration, chariot racing, the pyrrhic dance and even a contest of men's physique, the euandria.",
+      "Winners got painted amphoras full of oil from Athena's sacred olive trees. A surviving inscription lists the prizes: dozens of jars for a winner, and the most for chariot races."
+     ],
+     "verdict": "History: documented.",
+     "guruLine": "Athena's games paid winners in olive oil.",
+     "sourceTexts": [
+      {
+       "author": "Aristotle (school of)",
+       "work": "Constitution of the Athenians",
+       "passage": "60",
+       "language": "Ancient Greek",
+       "date": "c. 330 BCE"
+      },
+      {
+       "author": "Inscriptions",
+       "work": "Panathenaic prize list (IG II² 2311)",
+       "passage": "",
+       "language": "Ancient Greek",
+       "date": "4th century BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Panathenaic Games",
+       "url": "https://en.wikipedia.org/wiki/Panathenaic_Games"
+      }
+     ],
+     "figures": [
+      "Athena"
+     ],
+     "image": null
+    },
+    {
+     "id": "arachne",
+     "title": "Arachne's Contest",
+     "era": "Myth, Latin version",
+     "kind": "myth",
+     "hook": "A weaver challenged Athena. It did not go well.",
+     "body": [
+      "Arachne of Lydia boasted she wove better than Minerva (Athena). The goddess came disguised as an old woman, warned her, then took the challenge. Arachne's tapestry showed the gods' scandals, flawlessly.",
+      "Furious, Minerva tore it up, and Arachne despaired. The goddess turned her into a spider, still weaving."
+     ],
+     "verdict": "Myth, known mainly from Ovid's Latin poem.",
+     "guruLine": "Arachnids are named after Arachne.",
+     "sourceTexts": [
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "6.1 to 145",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Arachne",
+       "url": "https://en.wikipedia.org/wiki/Arachne"
+      }
+     ],
+     "figures": [
+      "Minerva",
+      "Arachne"
+     ],
+     "image": null
+    },
+    {
+     "id": "perseus-medusa",
+     "title": "Athena, Perseus and Medusa",
+     "era": "Myth, told from c. 700 BCE",
+     "kind": "myth",
+     "hook": "Athena guided the hand that beheaded Medusa, then wore the head on her shield.",
+     "body": [
+      "Perseus got winged sandals, a cap of invisibility and a bag from nymphs, and a curved sword from Hermes. Athena guided his hand as he looked at Medusa only in the reflection of a bronze shield.",
+      "He gave Medusa's head to Athena, who set it on her aegis. From Medusa's neck sprang Pegasus and Chrysaor."
+     ],
+     "verdict": "Myth. Our earliest source here is Hesiod, c. 700 BCE.",
+     "guruLine": "Athena's armor carries Medusa's face.",
+     "sourceTexts": [
+      {
+       "author": "Hesiod",
+       "work": "Theogony",
+       "passage": "270 to 283",
+       "language": "Ancient Greek",
+       "date": "c. 700 BCE"
+      },
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "2.4.2 to 3",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      },
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "4.604 to 803",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Perseus",
+       "url": "https://en.wikipedia.org/wiki/Perseus"
+      }
+     ],
+     "figures": [
+      "Perseus",
+      "Medusa",
+      "Hermes",
+      "Pegasus"
+     ],
+     "image": null
+    },
+    {
+     "id": "athena-heracles",
+     "title": "Athena, Heracles' Coach",
+     "era": "Myth, told from 1st or 2nd century CE",
+     "kind": "myth",
+     "hook": "Behind most of Heracles' labors stood Athena.",
+     "body": [
+      "Athena gave Heracles the bronze rattles that scared the Stymphalian birds into the air, and fought beside him against the Giants. Vase painters often show her standing at his shoulder.",
+      "When Heracles died, she drove the chariot that carried him to Olympus."
+     ],
+     "verdict": "Myth. Our earliest source here is Apollodorus, 1st or 2nd century CE.",
+     "guruLine": "Even Heracles had a coach.",
+     "sourceTexts": [
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "2.5.6",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      },
+      {
+       "author": "Homer",
+       "work": "Iliad",
+       "passage": "8.362 to 369",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Labours of Hercules",
+       "url": "https://en.wikipedia.org/wiki/Labours_of_Hercules"
+      }
+     ],
+     "figures": [
+      "Heracles",
+      "Hera"
+     ],
+     "image": null
+    },
+    {
+     "id": "marsyas",
+     "title": "The Flute Athena Threw Away",
+     "era": "Myth, told from 1st or 2nd century CE",
+     "kind": "myth",
+     "hook": "Athena invented the flute, saw her puffed cheeks, and threw it away.",
+     "body": [
+      "Athena made the double flute, the aulos, but when she saw her swollen cheeks while playing she threw it away and cursed whoever picked it up.",
+      "The satyr Marsyas found it, became a virtuoso and challenged Apollo to a music contest. He lost, and Apollo flayed him alive."
+     ],
+     "verdict": "Myth. Our earliest source here is Apollodorus, 1st or 2nd century CE.",
+     "guruLine": "Athena ditched the flute over how it made her face look.",
+     "sourceTexts": [
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "1.4.2",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      },
+      {
+       "author": "Ovid",
+       "work": "Fasti",
+       "passage": "6.697 to 710",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      },
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "6.382 to 400",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Marsyas",
+       "url": "https://en.wikipedia.org/wiki/Marsyas"
+      }
+     ],
+     "figures": [
+      "Apollo",
+      "Marsyas"
+     ],
+     "image": null
+    },
+    {
+     "id": "gigantomachy-athena",
+     "title": "Athena Against the Giants",
+     "era": "Myth, told from 1st or 2nd century CE",
+     "kind": "myth",
+     "hook": "She buried one giant under Sicily and wore another's skin.",
+     "body": [
+      "In the war of gods and Giants, Athena threw the island of Sicily onto the fleeing giant Enceladus. Apollodorus says she flayed another giant, Pallas, and used his skin to cover her body.",
+      "Greeks explained Mount Etna's eruptions as Enceladus stirring underneath."
+     ],
+     "verdict": "Myth. Our earliest source here is Apollodorus, 1st or 2nd century CE.",
+     "guruLine": "Etna's rumbling was a giant Athena buried.",
+     "sourceTexts": [
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "1.6.2",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      },
+      {
+       "author": "Virgil",
+       "work": "Aeneid",
+       "passage": "3.578 to 582",
+       "language": "Latin",
+       "date": "19 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Gigantomachy",
+       "url": "https://en.wikipedia.org/wiki/Gigantomachy"
+      }
+     ],
+     "figures": [
+      "Enceladus",
+      "Zeus",
+      "Heracles"
+     ],
+     "image": null
+    },
+    {
+     "id": "bellerophon-bridle",
+     "title": "The Golden Bridle",
+     "era": "Myth, told from 5th century BCE",
+     "kind": "myth",
+     "hook": "Athena gave a hero the gear to tame Pegasus.",
+     "body": [
+      "Bellerophon could not catch the winged horse Pegasus. Sleeping in Athena's temple, he dreamt she gave him a golden bridle, and woke up holding it.",
+      "He tamed Pegasus at a spring in Corinth and rode him to kill the fire-breathing Chimera."
+     ],
+     "verdict": "Myth. Our earliest source here is Pindar, 5th century BCE.",
+     "guruLine": "Athena Hippia means Athena of horses.",
+     "sourceTexts": [
+      {
+       "author": "Pindar",
+       "work": "Olympian Ode 13",
+       "passage": "63 to 92",
+       "language": "Ancient Greek",
+       "date": "5th century BCE"
+      },
+      {
+       "author": "Homer",
+       "work": "Iliad",
+       "passage": "6.155 to 195",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Bellerophon",
+       "url": "https://en.wikipedia.org/wiki/Bellerophon"
+      }
+     ],
+     "figures": [
+      "Bellerophon",
+      "Pegasus",
+      "Chimera"
+     ],
+     "image": null
+    },
+    {
+     "id": "tiresias-bath",
+     "title": "The Bath of Pallas",
+     "era": "Myth, told from 3rd century BCE",
+     "kind": "myth",
+     "hook": "A boy saw Athena bathing and lost his sight, but gained the gift of prophecy.",
+     "body": [
+      "Callimachus tells how young Tiresias, out hunting, came upon Athena bathing in a spring and was blinded. His mother was Athena's close friend, and the goddess could not undo it.",
+      "Instead she gave him the power to understand birds and see the future, and he became the most famous seer in Greek myth."
+     ],
+     "verdict": "Myth. Our earliest source here is Callimachus, 3rd century BCE.",
+     "guruLine": "Tiresias was blinded and made a prophet on the same day.",
+     "sourceTexts": [
+      {
+       "author": "Callimachus",
+       "work": "Hymn 5, The Bath of Pallas",
+       "passage": "57 to 136",
+       "language": "Ancient Greek",
+       "date": "3rd century BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Tiresias",
+       "url": "https://en.wikipedia.org/wiki/Tiresias"
+      }
+     ],
+     "figures": [
+      "Tiresias",
+      "Chariclo"
+     ],
+     "image": null
+    },
+    {
+     "id": "odysseus-athena",
+     "title": "Athena and Odysseus",
+     "era": "Myth, told from c. 750 to 700 BCE",
+     "kind": "myth",
+     "hook": "The goddess of strategy had a favorite mortal: the cleverest one.",
+     "body": [
+      "In the Odyssey, Athena disguises herself as a shepherd boy, then a tall woman, and tells Odysseus she loves him because he is never at a loss.",
+      "She disguises him as an old beggar so he can test his household before taking it back."
+     ],
+     "verdict": "Myth. Our earliest source here is Homer, c. 750 to 700 BCE.",
+     "guruLine": "Athena liked Odysseus because he was never out of ideas.",
+     "sourceTexts": [
+      {
+       "author": "Homer",
+       "work": "Odyssey",
+       "passage": "13.221 to 440",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Odysseus",
+       "url": "https://en.wikipedia.org/wiki/Odysseus"
+      }
+     ],
+     "figures": [
+      "Odysseus",
+      "Telemachus",
+      "Mentor"
+     ],
+     "image": null
+    },
+    {
+     "id": "quinquatrus",
+     "title": "Minerva's Five-Day Festival",
+     "era": "Rome",
+     "kind": "history",
+     "hook": "Rome's craftspeople, teachers and doctors all celebrated Minerva in March.",
+     "body": [
+      "The Quinquatrus, from March 19, honored Minerva, the Roman Athena. Ovid says the first day was free of bloodshed, and on the next four there were gladiator shows.",
+      "Weavers, shoemakers, painters, teachers and doctors all counted her as their patron."
+     ],
+     "verdict": "History: documented.",
+     "guruLine": "Minerva was the patron of doctors as well as soldiers.",
+     "sourceTexts": [
+      {
+       "author": "Ovid",
+       "work": "Fasti",
+       "passage": "3.809 to 848",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Quinquatria",
+       "url": "https://en.wikipedia.org/wiki/Quinquatria"
+      }
+     ],
+     "figures": [
+      "Minerva"
+     ],
+     "image": null
+    },
+    {
+     "id": "heracles",
+     "title": "Heracles, Founder of the Games",
+     "era": "Myth",
+     "kind": "myth",
+     "hook": "Weapons could not pierce the Nemean lion. So Heracles wrestled it.",
+     "body": [
+      "For his first labor, Heracles faced a lion whose hide weapons could not cut. In Apollodorus' telling, he drove it into its cave and choked it with his bare hands, then wore its skin as armor.",
+      "He later fought Antaeus, a giant who grew stronger every time he touched the earth. Heracles beat him by lifting him off the ground and crushing him in the air.",
+      "The poet Pindar says Heracles founded the Olympic Games. Another story says he paced out the stadium at Olympia, 600 of his own feet, which is why it was longer than other stadiums."
+     ],
+     "verdict": "Myth. Real Greek fighters looked up to him, and Milo of Croton dressed as him for battle.",
+     "guruLine": "The Olympic stadium was said to be 600 of Heracles' feet long.",
+     "sources": [
+      {
+       "label": "Apollodorus, Library 2.5",
+       "url": "https://www.theoi.com/Text/Apollodorus2.html"
+      },
+      {
+       "label": "Pindar, Olympian Ode 10",
+       "url": "https://en.wikipedia.org/wiki/Pindar"
+      },
+      {
+       "label": "Wikipedia: Labours of Hercules",
+       "url": "https://en.wikipedia.org/wiki/Labours_of_Hercules"
+      }
+     ],
+     "image": "hercules-lion",
+     "sourceTexts": [
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "2.5.1, 2.5.11",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      },
+      {
+       "author": "Pindar",
+       "work": "Olympian Ode 10",
+       "passage": "",
+       "language": "Ancient Greek",
+       "date": "5th century BCE"
+      }
+     ],
+     "figures": []
+    },
+    {
+     "id": "theseus",
+     "title": "Theseus, Inventor of Technique",
+     "era": "Myth",
+     "kind": "myth",
+     "hook": "Before Theseus, the Greeks said, wrestling was only about size.",
+     "body": [
+      "On the road to Athens, young Theseus met Cercyon, a king who forced travelers to wrestle him and killed the losers. Theseus beat him.",
+      "Pausanias records the belief that Theseus was the first to wrestle with skill instead of raw size and strength, and that wrestling was taught as an art from then on. In some versions he also invented the pankration.",
+      "In the Labyrinth on Crete he faced the Minotaur. Many vase painters show the fight with a sword, and some tellings say he won with his bare hands."
+     ],
+     "verdict": "Myth, but it shows what Greeks valued: technique beating size.",
+     "guruLine": "Greek myth credits Theseus with technique over size.",
+     "sources": [
+      {
+       "label": "Pausanias, Description of Greece 1.39.3",
+       "url": "https://www.theoi.com/Text/Pausanias1C.html"
+      },
+      {
+       "label": "Wikipedia: Theseus",
+       "url": "https://en.wikipedia.org/wiki/Theseus"
+      }
+     ],
+     "image": null,
+     "sourceTexts": [
+      {
+       "author": "Pausanias",
+       "work": "Description of Greece",
+       "passage": "1.39.3",
+       "language": "Ancient Greek",
+       "date": "c. 150 to 175 CE"
+      }
+     ],
+     "figures": []
+    },
+    {
+     "id": "physical-culture",
+     "title": "The Physical Culture Movement",
+     "era": "Europe and America, 1811 to 1950s",
+     "kind": "history",
+     "hook": "Modern fitness was invented by schoolteachers, soldiers and showmen in the 1800s.",
+     "body": [
+      "In 1811 a Berlin teacher, Friedrich Ludwig Jahn, opened an outdoor exercise ground and started the Turnen movement. He gave us the parallel bars and the horizontal bar. In 1813 Pehr Henrik Ling founded an institute in Stockholm that spread Swedish gymnastics around the world.",
+      "By the late 1800s, physical culture meant a whole lifestyle of exercise, diet and fresh air. Its loudest voice was Bernarr Macfadden, who launched Physical Culture magazine in 1899 and promoted everything from barbells to fasting.",
+      "This movement built the first public gyms and school gym classes, and set the template for every fitness influencer since."
+     ],
+     "verdict": "Documented history, though many physical-culture claims of the time were wild and unproven.",
+     "guruLine": "The parallel bars were invented by a Berlin schoolteacher in 1811.",
+     "sources": [
+      {
+       "label": "Wikipedia: Physical culture",
+       "url": "https://en.wikipedia.org/wiki/Physical_culture"
+      },
+      {
+       "label": "Wikipedia: Friedrich Ludwig Jahn",
+       "url": "https://en.wikipedia.org/wiki/Friedrich_Ludwig_Jahn"
+      },
+      {
+       "label": "Wikipedia: Pehr Henrik Ling",
+       "url": "https://en.wikipedia.org/wiki/Pehr_Henrik_Ling"
+      }
+     ],
+     "image": null,
+     "sourceTexts": [],
+     "figures": []
+    },
+    {
+     "id": "wingless-victory",
+     "title": "Wingless Victory",
+     "era": "From a 10th-century Greek dictionary",
+     "kind": "mixed",
+     "hook": "The Athenians prayed to a Victory who could not fly away with a win.",
+     "body": [
+      "The Suda, a huge Greek dictionary, describes an old wooden statue of Athena Nike, Athena as Victory, on the Acropolis. She did not have wings. She held a pomegranate in her right hand and a helmet in her left.",
+      "The dictionary also explains what she means: winning depends on thinking. Rush in without thought, it says, and you lose."
+     ],
+     "verdict": "The statue was real, and the Suda names a travel writer who described it. The lesson is the dictionary's own reading.",
+     "guruLine": "Athens had a statue of Victory without wings.",
+     "sourceTexts": [
+      {
+       "author": "The Suda",
+       "work": "Greek dictionary",
+       "passage": "entry \"Nike Athena\"",
+       "language": "Byzantine Greek",
+       "date": "10th century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Theoi: the cult of Athena",
+       "url": "https://www.theoi.com/Cult/AthenaCult.html"
+      }
+     ],
+     "figures": [
+      "Athena",
+      "Nike"
+     ],
+     "image": null
+    },
+    {
+     "id": "bronze-day",
+     "title": "The Day of the Bronze Workers",
+     "era": "From a 10th-century Greek dictionary",
+     "kind": "history",
+     "hook": "Once a year the craftspeople of Athens had a festival of their own.",
+     "body": [
+      "The Chalkeia, the festival of bronze, fell on the last day of the Athenian month Pyanepsion. The Suda says it was once for everybody, and later only for craftspeople, because Hephaestus worked bronze in Attica.",
+      "It links the same day to the peplos, the robe made for Athena, and the priestesses and girls who looked after it."
+     ],
+     "verdict": "History: a real Athenian festival, described by a later dictionary.",
+     "guruLine": "Ancient Athens had a holiday for craftspeople.",
+     "sourceTexts": [
+      {
+       "author": "The Suda",
+       "work": "Greek dictionary",
+       "passage": "entry \"Chalkeia\"",
+       "language": "Byzantine Greek",
+       "date": "10th century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Theoi: the cult of Athena",
+       "url": "https://www.theoi.com/Cult/AthenaCult.html"
+      }
+     ],
+     "figures": [
+      "Athena",
+      "Hephaestus"
+     ],
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "aphrodite",
+   "name": "Aphrodite",
+   "roman": "Venus",
+   "domain": "Beauty, the body, desire",
+   "intro": "Aphrodite's catalog covers beauty and the body: her myths, the Graces, and the Greek contests that judged physique.",
+   "entries": [
+    {
+     "id": "aphrodite-foam",
+     "title": "Born From the Sea Foam",
+     "era": "Myth, told from c. 700 BCE",
+     "kind": "myth",
+     "hook": "Hesiod's Aphrodite rose from foam off the coast of Cyprus.",
+     "body": [
+      "Hesiod tells a violent version: Cronus cut off his father Uranus' genitals and threw them into the sea. Foam (aphros) gathered around them and Aphrodite rose from it, stepping ashore at Cyprus.",
+      "Homer gives a gentler origin: she is the daughter of Zeus and the goddess Dione. Botticelli painted Hesiod's version."
+     ],
+     "verdict": "Myth, in two competing versions.",
+     "guruLine": "Two ancient poets give Aphrodite two different births.",
+     "sourceTexts": [
+      {
+       "author": "Hesiod",
+       "work": "Theogony",
+       "passage": "188 to 206",
+       "language": "Ancient Greek",
+       "date": "c. 700 BCE"
+      },
+      {
+       "author": "Homer",
+       "work": "Iliad",
+       "passage": "5.370 to 372",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Aphrodite",
+       "url": "https://en.wikipedia.org/wiki/Aphrodite"
+      }
+     ],
+     "figures": [
+      "Uranus",
+      "Cronus",
+      "Dione"
+     ],
+     "image": null
+    },
+    {
+     "id": "horai-dress",
+     "title": "The Hours Dress Aphrodite",
+     "era": "Myth, told from c. 7th to 6th century BCE",
+     "kind": "myth",
+     "hook": "Before her first entrance on Olympus, the Seasons did her look.",
+     "body": [
+      "A short Homeric Hymn says the West Wind carried Aphrodite over the waves to Cyprus, where the gold-crowned Horai, the Seasons, dressed her in divine clothes, a gold crown, earrings and necklaces.",
+      "Then they brought her to the gods, and every one of them wanted to marry her."
+     ],
+     "verdict": "Myth. Our earliest source here is Homeric Hymns, c. 7th to 6th century BCE.",
+     "guruLine": "The Seasons were Aphrodite's stylists.",
+     "sourceTexts": [
+      {
+       "author": "Homeric Hymns",
+       "work": "Hymn 6 to Aphrodite",
+       "passage": "",
+       "language": "Ancient Greek",
+       "date": "c. 7th to 6th century BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Horae",
+       "url": "https://en.wikipedia.org/wiki/Horae"
+      }
+     ],
+     "figures": [
+      "Horai",
+      "Zephyrus"
+     ],
+     "image": null
+    },
+    {
+     "id": "anchises",
+     "title": "Aphrodite and Anchises",
+     "era": "Myth, told from c. 7th to 6th century BCE",
+     "kind": "myth",
+     "hook": "Zeus made the goddess of love fall for a mortal herdsman.",
+     "body": [
+      "Tired of Aphrodite making gods fall for mortals, Zeus turned the trick on her. She fell for the Trojan herdsman Anchises on Mount Ida, disguised herself as a princess and seduced him.",
+      "Their son was Aeneas, whom Romans claimed as their ancestor."
+     ],
+     "verdict": "Myth. Our earliest source here is Homeric Hymns, c. 7th to 6th century BCE.",
+     "guruLine": "Rome traced its founders to Aphrodite's son Aeneas.",
+     "sourceTexts": [
+      {
+       "author": "Homeric Hymns",
+       "work": "Hymn 5 to Aphrodite",
+       "passage": "",
+       "language": "Ancient Greek",
+       "date": "c. 7th to 6th century BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Anchises",
+       "url": "https://en.wikipedia.org/wiki/Anchises"
+      }
+     ],
+     "figures": [
+      "Anchises",
+      "Aeneas",
+      "Zeus"
+     ],
+     "image": null
+    },
+    {
+     "id": "judgement-paris",
+     "title": "The Judgement of Paris",
+     "era": "Myth, told from c. 7th century BCE",
+     "kind": "myth",
+     "hook": "The first beauty contest started the Trojan War.",
+     "body": [
+      "Eris rolled a golden apple marked for the fairest among the gods at a wedding. Hera, Athena and Aphrodite all claimed it, and Zeus sent them to the Trojan prince Paris to judge.",
+      "Hera offered power, Athena victory, Aphrodite the most beautiful woman alive. Paris chose Aphrodite, took Helen, and the war began."
+     ],
+     "verdict": "Myth. Our earliest source here is Cypria (lost epic), c. 7th century BCE.",
+     "guruLine": "The Trojan War started with a beauty contest.",
+     "sourceTexts": [
+      {
+       "author": "Cypria (lost epic)",
+       "work": "Cypria, summary by Proclus",
+       "passage": "",
+       "language": "Ancient Greek",
+       "date": "c. 7th century BCE"
+      },
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "Epitome 3.2",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      },
+      {
+       "author": "Lucian",
+       "work": "Judgement of the Goddesses",
+       "passage": "",
+       "language": "Ancient Greek",
+       "date": "2nd century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Judgement of Paris",
+       "url": "https://en.wikipedia.org/wiki/Judgement_of_Paris"
+      }
+     ],
+     "figures": [
+      "Paris",
+      "Hera",
+      "Athena",
+      "Eris",
+      "Helen"
+     ],
+     "image": null
+    },
+    {
+     "id": "kestos",
+     "title": "The Embroidered Strap",
+     "era": "Myth, told from c. 750 to 700 BCE",
+     "kind": "myth",
+     "hook": "Aphrodite's secret weapon could make anyone irresistible.",
+     "body": [
+      "Hera wanted to distract Zeus from the war, so she borrowed Aphrodite's embroidered strap, the kestos himas. Woven into it were love, desire and persuasive talk that could steal the wits of even the wise.",
+      "It worked: Zeus fell asleep in Hera's arms and the Greeks rallied."
+     ],
+     "verdict": "Myth. Our earliest source here is Homer, c. 750 to 700 BCE.",
+     "guruLine": "Aphrodite's strap held love, desire and sweet talk.",
+     "sourceTexts": [
+      {
+       "author": "Homer",
+       "work": "Iliad",
+       "passage": "14.187 to 223",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Kestos himas",
+       "url": "https://en.wikipedia.org/wiki/Kestos_himas"
+      }
+     ],
+     "figures": [
+      "Hera",
+      "Zeus",
+      "Hypnos"
+     ],
+     "image": null
+    },
+    {
+     "id": "aeneas-rescue",
+     "title": "Aphrodite Goes to War",
+     "era": "Myth, told from c. 750 to 700 BCE",
+     "kind": "myth",
+     "hook": "She saved her son and got stabbed in the wrist for it.",
+     "body": [
+      "When Diomedes crushed Aeneas' hip with a boulder, Aphrodite swept her son up in her robe. Diomedes speared her wrist, and divine ichor flowed instead of blood.",
+      "Zeus told her gently to stick to weddings and leave war to Ares and Athena."
+     ],
+     "verdict": "Myth. Our earliest source here is Homer, c. 750 to 700 BCE.",
+     "guruLine": "Gods bleed ichor, not blood, in Homer.",
+     "sourceTexts": [
+      {
+       "author": "Homer",
+       "work": "Iliad",
+       "passage": "5.311 to 430",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Aeneas",
+       "url": "https://en.wikipedia.org/wiki/Aeneas"
+      }
+     ],
+     "figures": [
+      "Aeneas",
+      "Diomedes",
+      "Dione",
+      "Zeus"
+     ],
+     "image": null
+    },
+    {
+     "id": "adonis",
+     "title": "Adonis",
+     "era": "Myth, Latin and Greek versions",
+     "kind": "myth",
+     "hook": "The goddess of love fell for a hunter and lost him to a boar.",
+     "body": [
+      "Aphrodite loved the beautiful young hunter Adonis and begged him to avoid dangerous animals. He hunted a boar anyway and was gored.",
+      "Ovid says she sprinkled nectar on his blood and the anemone flower grew. Women of Athens mourned him every summer in the Adonia festival, growing quick-wilting gardens in pots."
+     ],
+     "verdict": "Myth. Our earliest source here is Ovid, c. 2 to 17 CE.",
+     "guruLine": "Adonis gardens were planted to bloom fast and wilt fast.",
+     "sourceTexts": [
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "10.519 to 559, 10.708 to 739",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      },
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "3.14.4",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Adonis",
+       "url": "https://en.wikipedia.org/wiki/Adonis"
+      }
+     ],
+     "figures": [
+      "Adonis",
+      "Persephone"
+     ],
+     "image": null
+    },
+    {
+     "id": "pygmalion",
+     "title": "Pygmalion's Statue",
+     "era": "Myth, Latin",
+     "kind": "myth",
+     "hook": "A sculptor carved a statue so perfect that Venus brought it to life.",
+     "body": [
+      "The Cypriot sculptor Pygmalion carved a woman in ivory and fell in love with her. At Venus' festival he prayed for a wife like his statue.",
+      "When he got home and kissed it, the ivory grew warm and soft. Venus had answered. This is the old myth behind BodyLore's statue that comes to life as you train."
+     ],
+     "verdict": "Myth. Our earliest source here is Ovid, c. 2 to 17 CE.",
+     "guruLine": "In Pygmalion's myth, Venus turned a statue into a living person.",
+     "sourceTexts": [
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "10.243 to 297",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Pygmalion (mythology)",
+       "url": "https://en.wikipedia.org/wiki/Pygmalion_(mythology)"
+      }
+     ],
+     "figures": [
+      "Venus",
+      "Pygmalion"
+     ],
+     "image": null
+    },
+    {
+     "id": "golden-apples",
+     "title": "Three Golden Apples",
+     "era": "Myth, Latin",
+     "kind": "myth",
+     "hook": "Aphrodite helped a runner beat Atalanta, the fastest woman alive.",
+     "body": [
+      "Atalanta would marry only the man who could outrun her, and losers died. Hippomenes prayed to Venus, who gave him three golden apples.",
+      "During the race he rolled them off the course one at a time. Atalanta stopped for each one, and he won by a step. They forgot to thank Venus, and she later had them turned into lions."
+     ],
+     "verdict": "Myth. Our earliest source here is Ovid, c. 2 to 17 CE.",
+     "guruLine": "Hippomenes won the race with three golden apples.",
+     "sourceTexts": [
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "10.560 to 707",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Atalanta",
+       "url": "https://en.wikipedia.org/wiki/Atalanta"
+      }
+     ],
+     "figures": [
+      "Atalanta",
+      "Hippomenes"
+     ],
+     "image": null
+    },
+    {
+     "id": "cupid-psyche",
+     "title": "Cupid and Psyche",
+     "era": "Latin novel, 2nd century CE",
+     "kind": "myth",
+     "hook": "Aphrodite's son fell for the one mortal she wanted punished.",
+     "body": [
+      "Venus was jealous of the princess Psyche and sent her son Cupid to make her love a monster. Instead he fell for her himself and visited her only in the dark.",
+      "When she broke his rule and looked, he fled. Venus set her impossible tasks, including a trip to the underworld, before the gods made her immortal. Psyche is Greek for soul."
+     ],
+     "verdict": "A literary myth: our only full version is Apuleius' Latin novel.",
+     "guruLine": "Psyche means soul.",
+     "sourceTexts": [
+      {
+       "author": "Apuleius",
+       "work": "Metamorphoses (The Golden Ass)",
+       "passage": "4.28 to 6.24",
+       "language": "Latin",
+       "date": "2nd century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Cupid and Psyche",
+       "url": "https://en.wikipedia.org/wiki/Cupid_and_Psyche"
+      }
+     ],
+     "figures": [
+      "Cupid",
+      "Eros",
+      "Psyche",
+      "Venus"
+     ],
+     "image": null
+    },
+    {
+     "id": "hermaphroditus",
+     "title": "Hermaphroditus and Salmacis",
+     "era": "Myth, Latin",
+     "kind": "myth",
+     "hook": "The son of Hermes and Aphrodite was fused with a water nymph.",
+     "body": [
+      "Hermaphroditus, son of Hermes and Aphrodite, bathed in the pool of the nymph Salmacis. She embraced him and prayed never to be parted, and the gods merged them into one body.",
+      "The pool was a real spring at Halicarnassus, in modern Turkey."
+     ],
+     "verdict": "Myth. Our earliest source here is Ovid, c. 2 to 17 CE.",
+     "guruLine": "Hermaphroditus' name joins his parents, Hermes and Aphrodite.",
+     "sourceTexts": [
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "4.285 to 388",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Hermaphroditus",
+       "url": "https://en.wikipedia.org/wiki/Hermaphroditus"
+      }
+     ],
+     "figures": [
+      "Hermes",
+      "Salmacis"
+     ],
+     "image": null
+    },
+    {
+     "id": "charites",
+     "title": "The Three Graces",
+     "era": "Myth, told from c. 700 BCE",
+     "kind": "myth",
+     "hook": "Splendor, Joy and Bloom: Aphrodite's companions.",
+     "body": [
+      "Hesiod names the Charites, the Graces, daughters of Zeus: Aglaea (splendor), Euphrosyne (joy) and Thalia (bloom). They attend Aphrodite and bathe and anoint her.",
+      "Pausanias notes that ancient statues showed them clothed, and only later artists showed them nude."
+     ],
+     "verdict": "Myth. Our earliest source here is Hesiod, c. 700 BCE.",
+     "guruLine": "The Graces are Splendor, Joy and Bloom.",
+     "sourceTexts": [
+      {
+       "author": "Hesiod",
+       "work": "Theogony",
+       "passage": "907 to 911",
+       "language": "Ancient Greek",
+       "date": "c. 700 BCE"
+      },
+      {
+       "author": "Pausanias",
+       "work": "Description of Greece",
+       "passage": "9.35",
+       "language": "Ancient Greek",
+       "date": "c. 150 to 175 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Charites",
+       "url": "https://en.wikipedia.org/wiki/Charites"
+      }
+     ],
+     "figures": [
+      "Aglaea",
+      "Euphrosyne",
+      "Thalia"
+     ],
+     "image": null
+    },
+    {
+     "id": "euandria",
+     "title": "The Euandria: Contests of the Body",
+     "era": "Athens, 5th to 4th century BCE",
+     "kind": "history",
+     "hook": "Athens held a contest of men's physique, by tribe.",
+     "body": [
+      "At the Panathenaea, each Athenian tribe entered a team in the euandria, a contest of manly excellence judged on size, strength and fitness. The winning tribe won an ox and shields.",
+      "Athenaeus also describes a male beauty contest at Elis, where winners carried the sacred vessels in procession."
+     ],
+     "verdict": "History, though we don't know exactly how it was judged.",
+     "guruLine": "Athens judged physique as a team event.",
+     "sourceTexts": [
+      {
+       "author": "Aristotle (school of)",
+       "work": "Constitution of the Athenians",
+       "passage": "60.3",
+       "language": "Ancient Greek",
+       "date": "c. 330 BCE"
+      },
+      {
+       "author": "Athenaeus",
+       "work": "Deipnosophistae",
+       "passage": "13.565f, 13.609f",
+       "language": "Ancient Greek",
+       "date": "c. 200 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Panathenaic Games",
+       "url": "https://en.wikipedia.org/wiki/Panathenaic_Games"
+      }
+     ],
+     "figures": [
+      "Athena"
+     ],
+     "image": null
+    },
+    {
+     "id": "phaon",
+     "title": "Phaon the Ferryman",
+     "era": "Legend, Lesbos",
+     "kind": "legend",
+     "hook": "A ferryman gave Aphrodite a free ride and got eternal good looks.",
+     "body": [
+      "Aelian tells of Phaon, an old ferryman on Lesbos who carried Aphrodite in disguise and refused payment. She gave him an ointment that made him young and beautiful.",
+      "Later legend said the poet Sappho loved him, which Ovid used in a poem. Scholars think that part was invented."
+     ],
+     "verdict": "Legend: told about real people or places, but not provable.",
+     "guruLine": "Phaon's beauty came from a tip-free ferry ride.",
+     "sourceTexts": [
+      {
+       "author": "Aelian",
+       "work": "Varied History",
+       "passage": "12.18",
+       "language": "Ancient Greek",
+       "date": "3rd century CE"
+      },
+      {
+       "author": "Ovid",
+       "work": "Heroides",
+       "passage": "15",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Phaon",
+       "url": "https://en.wikipedia.org/wiki/Phaon"
+      }
+     ],
+     "figures": [
+      "Sappho"
+     ],
+     "image": null
+    },
+    {
+     "id": "venus-genetrix",
+     "title": "Venus the Ancestor",
+     "era": "Rome, 46 BCE",
+     "kind": "history",
+     "hook": "Julius Caesar claimed Venus as his ancestor and built her a temple.",
+     "body": [
+      "Caesar's family, the Julii, said they descended from Aeneas' son Iulus, and so from Venus. At his aunt's funeral he boasted of it in a speech.",
+      "In 46 BCE he dedicated a temple to Venus Genetrix, Venus the Mother, in his new forum. Virgil's Aeneid made the family tree famous."
+     ],
+     "verdict": "The temple and the family claim are history. The ancestry is myth.",
+     "guruLine": "Julius Caesar claimed descent from Venus.",
+     "sourceTexts": [
+      {
+       "author": "Suetonius",
+       "work": "Life of Julius Caesar",
+       "passage": "6, 61, 78",
+       "language": "Latin",
+       "date": "c. 121 CE"
+      },
+      {
+       "author": "Virgil",
+       "work": "Aeneid",
+       "passage": "1.254 to 296",
+       "language": "Latin",
+       "date": "19 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Temple of Venus Genetrix",
+       "url": "https://en.wikipedia.org/wiki/Temple_of_Venus_Genetrix"
+      }
+     ],
+     "figures": [
+      "Venus",
+      "Aeneas",
+      "Julius Caesar"
+     ],
+     "image": null
+    },
+    {
+     "id": "sandow",
+     "title": "Sandow, the Living Statue",
+     "era": "Europe and America, 1889 to 1925",
+     "kind": "history",
+     "hook": "The father of bodybuilding posed as Greek statues, the way BodyLore carves yours.",
+     "body": [
+      "Eugen Sandow was born Friedrich Wilhelm Müller in Königsberg, Prussia, in 1867. He studied classical sculpture and shaped his body to match it, posing under lights in imitation of ancient statues.",
+      "Florenz Ziegfeld made him a star at the 1893 Chicago World's Fair. In 1894 Thomas Edison filmed him flexing, one of the first films ever made.",
+      "In 1901 Sandow staged the Great Competition at London's Royal Albert Hall, often called the first big bodybuilding contest. Arthur Conan Doyle, creator of Sherlock Holmes, was a judge. Today the winner of Mr. Olympia receives a bronze statuette of Sandow."
+     ],
+     "verdict": "Fully documented, with photos and film.",
+     "guruLine": "Sherlock Holmes' creator judged the first big bodybuilding contest.",
+     "sources": [
+      {
+       "label": "Wikipedia: Eugen Sandow",
+       "url": "https://en.wikipedia.org/wiki/Eugen_Sandow"
+      },
+      {
+       "label": "Library of Congress: Sandow (1894 Edison film)",
+       "url": "https://www.loc.gov/item/00694103/"
+      }
+     ],
+     "image": null,
+     "sourceTexts": [],
+     "figures": []
+    },
+    {
+     "id": "whispering-gods",
+     "title": "The Whispering Gods",
+     "era": "From a 10th-century Greek dictionary",
+     "kind": "history",
+     "hook": "Athens honored a Hermes, an Aphrodite and an Eros who whispered.",
+     "body": [
+      "One short entry in the Suda says there was a cult in Athens of Hermes Psithyristes, Hermes the Whisperer.",
+      "It adds that the Athenians also honored a Whispering Aphrodite and a Whispering Eros. It does not say what they whispered."
+     ],
+     "verdict": "A brief note in a later dictionary about real worship. The reason for the name is not explained.",
+     "guruLine": "Ancient Athens had a Whispering Aphrodite.",
+     "sourceTexts": [
+      {
+       "author": "The Suda",
+       "work": "Greek dictionary",
+       "passage": "entry \"Psithyristes\"",
+       "language": "Byzantine Greek",
+       "date": "10th century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Theoi: the cult of Aphrodite",
+       "url": "https://www.theoi.com/Cult/AphroditeCult.html"
+      }
+     ],
+     "figures": [
+      "Aphrodite",
+      "Hermes",
+      "Eros"
+     ],
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "hermes",
+   "name": "Hermes",
+   "roman": "Mercury",
+   "domain": "Speed, athletics, the gym",
+   "intro": "Hermes was the god of the gym. His catalog covers runners, wrestlers, gymnasia and the champions of Olympia.",
+   "entries": [
+    {
+     "id": "hermes-day-one",
+     "title": "Hermes' First Day",
+     "era": "Myth, told from c. 7th to 6th century BCE",
+     "kind": "myth",
+     "hook": "Born at dawn. Invented the lyre by noon. Stole fifty cows by night.",
+     "body": [
+      "The Homeric Hymn says Hermes was born at dawn in a cave on Mount Cyllene. By midday he had made the first lyre from a tortoise shell, and that evening he stole fifty of Apollo's cattle.",
+      "He drove them backward and wore brushwood sandals to confuse the tracks. Apollo caught him anyway, but was so charmed by the lyre he traded the cattle for it."
+     ],
+     "verdict": "Myth. Our earliest source here is Homeric Hymns, c. 7th to 6th century BCE.",
+     "guruLine": "Hermes was a thief and an inventor on his first day.",
+     "sourceTexts": [
+      {
+       "author": "Homeric Hymns",
+       "work": "Hymn 4 to Hermes",
+       "passage": "",
+       "language": "Ancient Greek",
+       "date": "c. 7th to 6th century BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Homeric Hymns",
+       "url": "https://en.wikipedia.org/wiki/Homeric_Hymns"
+      }
+     ],
+     "figures": [
+      "Apollo",
+      "Maia",
+      "Zeus"
+     ],
+     "image": null
+    },
+    {
+     "id": "argus",
+     "title": "Hermes Kills Argus",
+     "era": "Myth, told from c. 2 to 17 CE",
+     "kind": "myth",
+     "hook": "To defeat a guard with a hundred eyes, Hermes bored him to sleep.",
+     "body": [
+      "Hera set Argus, who had a hundred eyes, to guard Io. Zeus sent Hermes, who played pipes and told long stories until every eye closed, then killed him.",
+      "Hera set the eyes in the tail of her peacock. Hermes' title Argeiphontes means Argus-slayer."
+     ],
+     "verdict": "Myth. Our earliest source here is Ovid, c. 2 to 17 CE.",
+     "guruLine": "Peacock tails carry the eyes of Argus.",
+     "sourceTexts": [
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "1.668 to 723",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      },
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "2.1.3",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Argus Panoptes",
+       "url": "https://en.wikipedia.org/wiki/Argus_Panoptes"
+      }
+     ],
+     "figures": [
+      "Argus",
+      "Io",
+      "Hera",
+      "Zeus"
+     ],
+     "image": null
+    },
+    {
+     "id": "hermes-enagonios",
+     "title": "Hermes of the Games",
+     "era": "Greece, 5th century BCE onward",
+     "kind": "history",
+     "hook": "Every Greek gym had a statue of Hermes.",
+     "body": [
+      "Hermes Enagonios, Hermes of the contests, was patron of athletes and gymnasia, along with Heracles. Pillar statues called herms stood in gyms and wrestling schools.",
+      "Boys held a festival for him called the Hermaia. Plato sets a dialogue at one, and an Athenian law said who could attend."
+     ],
+     "verdict": "History: documented.",
+     "guruLine": "Hermes was the patron god of the gym.",
+     "sourceTexts": [
+      {
+       "author": "Plato",
+       "work": "Lysis",
+       "passage": "206d",
+       "language": "Ancient Greek",
+       "date": "4th century BCE"
+      },
+      {
+       "author": "Aeschines",
+       "work": "Against Timarchus",
+       "passage": "1.10",
+       "language": "Ancient Greek",
+       "date": "345 BCE"
+      },
+      {
+       "author": "Pausanias",
+       "work": "Description of Greece",
+       "passage": "5.14.9",
+       "language": "Ancient Greek",
+       "date": "c. 150 to 175 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Hermes",
+       "url": "https://en.wikipedia.org/wiki/Hermes"
+      }
+     ],
+     "figures": [
+      "Heracles"
+     ],
+     "image": null
+    },
+    {
+     "id": "palaestra-daughter",
+     "title": "Palaestra, Hermes' Daughter",
+     "era": "Late Greek myth",
+     "kind": "myth",
+     "hook": "A late Greek writer said wrestling was invented by Hermes' daughter.",
+     "body": [
+      "Philostratus describes a painting of Palaestra, a girl who personifies wrestling and is a daughter of Hermes. He says she invented the sport in Arcadia, Hermes' homeland.",
+      "Her name is the word for a wrestling school. Another late tale says Hermes taught wrestling to her sons."
+     ],
+     "verdict": "A late, literary myth about a minor goddess.",
+     "guruLine": "The word palaestra, wrestling school, was also a goddess.",
+     "sourceTexts": [
+      {
+       "author": "Philostratus",
+       "work": "Imagines",
+       "passage": "2.32",
+       "language": "Ancient Greek",
+       "date": "3rd century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Palaestra (mythology)",
+       "url": "https://en.wikipedia.org/wiki/Palaestra_(mythology)"
+      }
+     ],
+     "figures": [
+      "Palaestra"
+     ],
+     "image": null
+    },
+    {
+     "id": "agon",
+     "title": "Agon, Spirit of the Contest",
+     "era": "Olympia",
+     "kind": "mixed",
+     "hook": "At Olympia there was a statue of Contest itself.",
+     "body": [
+      "The Greeks made a minor god of the competition itself: Agon. Pausanias saw a statue of Agon holding jumping weights at Olympia.",
+      "Our word agony comes from it, along with antagonist and protagonist."
+     ],
+     "verdict": "A personification worshipped at a real site.",
+     "guruLine": "Agony comes from agon, the Greek for contest.",
+     "sourceTexts": [
+      {
+       "author": "Pausanias",
+       "work": "Description of Greece",
+       "passage": "5.20.3, 5.26.3",
+       "language": "Ancient Greek",
+       "date": "c. 150 to 175 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Agon",
+       "url": "https://en.wikipedia.org/wiki/Agon"
+      }
+     ],
+     "figures": [
+      "Agon"
+     ],
+     "image": null
+    },
+    {
+     "id": "autolycus",
+     "title": "Autolycus, Heracles' Wrestling Coach",
+     "era": "Myth, told from 1st or 2nd century CE",
+     "kind": "myth",
+     "hook": "Hermes' son, a master thief, taught Heracles to wrestle.",
+     "body": [
+      "Autolycus, son of Hermes, could steal anything and change how it looked. He was also Odysseus' grandfather.",
+      "Apollodorus lists Heracles' teachers: Castor for armed fighting, Eurytus for archery, Linus for the lyre and Autolycus for wrestling."
+     ],
+     "verdict": "Myth. Our earliest source here is Apollodorus, 1st or 2nd century CE.",
+     "guruLine": "Heracles learned to wrestle from a thief.",
+     "sourceTexts": [
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "2.4.9",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      },
+      {
+       "author": "Homer",
+       "work": "Odyssey",
+       "passage": "19.392 to 466",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Autolycus",
+       "url": "https://en.wikipedia.org/wiki/Autolycus"
+      }
+     ],
+     "figures": [
+      "Autolycus",
+      "Heracles",
+      "Odysseus"
+     ],
+     "image": null
+    },
+    {
+     "id": "pheidippides-pan",
+     "title": "Pheidippides Meets Pan",
+     "era": "Athens, 490 BCE",
+     "kind": "mixed",
+     "hook": "A long-distance runner met Hermes' son Pan on a mountain path.",
+     "body": [
+      "Herodotus says Athens sent the professional runner Pheidippides to Sparta to ask for help against Persia. He covered the 240 km in about two days, and claimed the god Pan, Hermes' son, called to him on the way.",
+      "The famous dash from Marathon to Athens comes from much later writers. It inspired the marathon at the 1896 Olympics."
+     ],
+     "verdict": "The run to Sparta is history from Herodotus. Meeting Pan is what the runner claimed. The Marathon-to-Athens death run is a later legend.",
+     "guruLine": "The original Pheidippides run was 240 km, to Sparta.",
+     "sourceTexts": [
+      {
+       "author": "Herodotus",
+       "work": "Histories",
+       "passage": "6.105 to 106",
+       "language": "Ancient Greek",
+       "date": "c. 430 BCE"
+      },
+      {
+       "author": "Plutarch",
+       "work": "On the Glory of the Athenians",
+       "passage": "347c",
+       "language": "Ancient Greek",
+       "date": "c. 100 CE"
+      },
+      {
+       "author": "Homeric Hymns",
+       "work": "Hymn 19 to Pan",
+       "passage": "",
+       "language": "Ancient Greek",
+       "date": "c. 7th to 6th century BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Pheidippides",
+       "url": "https://en.wikipedia.org/wiki/Pheidippides"
+      }
+     ],
+     "figures": [
+      "Pan"
+     ],
+     "image": null
+    },
+    {
+     "id": "moly",
+     "title": "Moly, the Herb Against Magic",
+     "era": "Myth, told from c. 750 to 700 BCE",
+     "kind": "myth",
+     "hook": "Hermes gave Odysseus a plant with a black root and a white flower.",
+     "body": [
+      "To protect Odysseus from Circe's spell that turned men into pigs, Hermes handed him moly, a herb only gods can dig up.",
+      "Odysseus ate it, drank Circe's potion unharmed and made her free his crew. People have guessed for centuries which real plant moly might be."
+     ],
+     "verdict": "Myth. Our earliest source here is Homer, c. 750 to 700 BCE.",
+     "guruLine": "Moly is the first magic herb in Greek literature.",
+     "sourceTexts": [
+      {
+       "author": "Homer",
+       "work": "Odyssey",
+       "passage": "10.275 to 347",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Moly (herb)",
+       "url": "https://en.wikipedia.org/wiki/Moly_(herb)"
+      }
+     ],
+     "figures": [
+      "Circe",
+      "Odysseus"
+     ],
+     "image": null
+    },
+    {
+     "id": "psychopomp",
+     "title": "Guide of Souls",
+     "era": "Myth, told from c. 750 to 700 BCE",
+     "kind": "myth",
+     "hook": "Hermes led the dead to the underworld.",
+     "body": [
+      "As psychopompos, guide of souls, Hermes led the dead with his golden wand. The Odyssey's last book opens with him herding the souls of the suitors, squeaking like bats.",
+      "He was the one god who could travel freely between Olympus, earth and the underworld, which is why he brought Persephone back."
+     ],
+     "verdict": "Myth. Our earliest source here is Homer, c. 750 to 700 BCE.",
+     "guruLine": "Hermes was the only commuter between three worlds.",
+     "sourceTexts": [
+      {
+       "author": "Homer",
+       "work": "Odyssey",
+       "passage": "24.1 to 14",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      },
+      {
+       "author": "Homeric Hymns",
+       "work": "Hymn 2 to Demeter",
+       "passage": "334 to 383",
+       "language": "Ancient Greek",
+       "date": "c. 7th to 6th century BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Psychopomp",
+       "url": "https://en.wikipedia.org/wiki/Psychopomp"
+      }
+     ],
+     "figures": [
+      "Persephone",
+      "Hades"
+     ],
+     "image": null
+    },
+    {
+     "id": "iris",
+     "title": "Iris, the Other Messenger",
+     "era": "Myth, told from c. 700 BCE",
+     "kind": "myth",
+     "hook": "Hermes shared the message job with the goddess of the rainbow.",
+     "body": [
+      "Iris, the rainbow, was messenger of the gods too, especially for Hera. In the Iliad she carries more messages than Hermes does.",
+      "Hesiod says Zeus sent her to fetch water from the Styx to test gods' oaths. Her name gives us iris, the colored part of the eye."
+     ],
+     "verdict": "Myth. Our earliest source here is Hesiod, c. 700 BCE.",
+     "guruLine": "The iris of your eye is named after a goddess.",
+     "sourceTexts": [
+      {
+       "author": "Hesiod",
+       "work": "Theogony",
+       "passage": "266, 780 to 787",
+       "language": "Ancient Greek",
+       "date": "c. 700 BCE"
+      },
+      {
+       "author": "Homer",
+       "work": "Iliad",
+       "passage": "8.397 to 425",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Iris (mythology)",
+       "url": "https://en.wikipedia.org/wiki/Iris_(mythology)"
+      }
+     ],
+     "figures": [
+      "Iris",
+      "Hera"
+     ],
+     "image": null
+    },
+    {
+     "id": "baucis-philemon",
+     "title": "Baucis and Philemon",
+     "era": "Myth, Latin",
+     "kind": "myth",
+     "hook": "Gods in disguise looked for one kind household.",
+     "body": [
+      "Jupiter and Mercury, dressed as poor travelers, were turned away from every door in a town in Phrygia, except one: an old couple, Baucis and Philemon, who served them all they had.",
+      "The gods flooded the town, turned the hut into a temple and, at the couple's request, let them die together. They became an oak and a linden."
+     ],
+     "verdict": "Myth. Our earliest source here is Ovid, c. 2 to 17 CE.",
+     "guruLine": "Mercury once tested humans' hospitality in disguise.",
+     "sourceTexts": [
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "8.611 to 724",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Baucis and Philemon",
+       "url": "https://en.wikipedia.org/wiki/Baucis_and_Philemon"
+      }
+     ],
+     "figures": [
+      "Jupiter",
+      "Mercury"
+     ],
+     "image": null
+    },
+    {
+     "id": "battus",
+     "title": "Battus Turned to Stone",
+     "era": "Myth, told from c. 2 to 17 CE",
+     "kind": "myth",
+     "hook": "Hermes tested a witness to his cattle theft. He failed.",
+     "body": [
+      "An old man named Battus saw Hermes stealing Apollo's cattle and promised to keep quiet for a cow. Hermes came back disguised and offered him more. Battus talked.",
+      "Hermes turned him to stone, a touchstone, still pointed out to travelers."
+     ],
+     "verdict": "Myth. Our earliest source here is Ovid, c. 2 to 17 CE.",
+     "guruLine": "Hermes punished a witness who could be bribed twice.",
+     "sourceTexts": [
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "2.676 to 707",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      },
+      {
+       "author": "Antoninus Liberalis",
+       "work": "Metamorphoses",
+       "passage": "23",
+       "language": "Ancient Greek",
+       "date": "2nd or 3rd century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Battus (mythology)",
+       "url": "https://en.wikipedia.org/wiki/Battus_(mythology)"
+      }
+     ],
+     "figures": [
+      "Apollo",
+      "Battus"
+     ],
+     "image": null
+    },
+    {
+     "id": "mercury-merchants",
+     "title": "Mercury of the Merchants",
+     "era": "Rome, 495 BCE",
+     "kind": "history",
+     "hook": "Rome's Mercury watched over trade, and his temple overlooked the Circus Maximus.",
+     "body": [
+      "Livy says the temple of Mercury near the Circus Maximus was dedicated in 495 BCE, and a guild of merchants was formed around it.",
+      "Ovid describes merchants dipping laurel in his sacred spring and sprinkling themselves to wash off the lies they had told customers."
+     ],
+     "verdict": "History: documented.",
+     "guruLine": "Roman merchants asked Mercury to forgive their sales lies.",
+     "sourceTexts": [
+      {
+       "author": "Livy",
+       "work": "History of Rome",
+       "passage": "2.21, 2.27",
+       "language": "Latin",
+       "date": "c. 27 BCE to 9 CE"
+      },
+      {
+       "author": "Ovid",
+       "work": "Fasti",
+       "passage": "5.663 to 692",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Mercury (mythology)",
+       "url": "https://en.wikipedia.org/wiki/Mercury_(mythology)"
+      }
+     ],
+     "figures": [
+      "Mercury",
+      "Maia"
+     ],
+     "image": null
+    },
+    {
+     "id": "gymnasium",
+     "title": "The Greek Gymnasium",
+     "era": "Greece, 6th century BCE onward",
+     "kind": "history",
+     "hook": "Gymnasium comes from gymnos, Greek for naked. That's how they trained.",
+     "body": [
+      "Greek cities built gymnasia: open training grounds with running tracks, and a palaestra, a courtyard for wrestling and boxing. Athens had three famous ones, the Academy, the Lyceum and the Cynosarges. Plato taught at the first and Aristotle at the second.",
+      "Athletes trained nude, rubbed their skin with olive oil, dusted it with fine sand, then scraped it all off afterward with a curved bronze tool called a strigil. Trainers called paidotribai ran the sessions.",
+      "Long jumpers swung stone or metal weights called halteres. Around 230 CE, Philostratus wrote a training manual that describes a four-day cycle, the tetrad: a short warm-up day, a hard day, a rest day and a moderate day. He also complained that trainers followed it too rigidly."
+     ],
+     "verdict": "Well documented by writers, inscriptions and the ruins themselves.",
+     "guruLine": "Gym literally means the naked place.",
+     "sources": [
+      {
+       "label": "Wikipedia: Gymnasium (ancient Greece)",
+       "url": "https://en.wikipedia.org/wiki/Gymnasium_(ancient_Greece)"
+      },
+      {
+       "label": "Philostratus, Gymnasticus",
+       "url": "https://en.wikipedia.org/wiki/Philostratus"
+      },
+      {
+       "label": "Wikipedia: Strigil",
+       "url": "https://en.wikipedia.org/wiki/Strigil"
+      }
+     ],
+     "image": null,
+     "sourceTexts": [
+      {
+       "author": "Philostratus",
+       "work": "Gymnasticus",
+       "passage": "",
+       "language": "Ancient Greek",
+       "date": "3rd century CE"
+      }
+     ],
+     "figures": []
+    },
+    {
+     "id": "milo",
+     "title": "Milo of Croton and the Growing Calf",
+     "era": "Croton, southern Italy, 6th century BCE",
+     "kind": "mixed",
+     "hook": "Carry a calf every day. Keep carrying it as it grows into a bull.",
+     "body": [
+      "Milo of Croton was the most famous wrestler of the ancient world: six Olympic wins, one as a boy and five as a man, plus many more at the other great games. He was linked to Pythagoras' community and is said to have led his city's army in 510 BCE wearing his Olympic crowns and a lion skin, dressed as Heracles.",
+      "The Roman teacher Quintilian tells the famous story: Milo lifted a calf every day, and because it grew a little at a time, he was still lifting it when it became a bull. Another tale says he carried a full-grown bull around the stadium at Olympia, then ate it in one day.",
+      "Legend says he died testing his strength on a split tree trunk. The wood snapped shut on his hands and wild animals got him. In 1945 the American doctor Thomas DeLorme gave Milo's idea its modern name: progressive resistance exercise."
+     ],
+     "verdict": "Milo was real and his victories are recorded. The calf, the bull and the tree are legends written down centuries later.",
+     "guruLine": "Progressive overload has a mascot: a calf.",
+     "sources": [
+      {
+       "label": "Wikipedia: Milo of Croton",
+       "url": "https://en.wikipedia.org/wiki/Milo_of_Croton"
+      },
+      {
+       "label": "Pausanias, Description of Greece 6.14",
+       "url": "https://www.theoi.com/Text/Pausanias6B.html"
+      },
+      {
+       "label": "Quintilian, Institutio Oratoria book 1",
+       "url": "https://en.wikipedia.org/wiki/Institutio_Oratoria"
+      }
+     ],
+     "image": "milo-meynier",
+     "sourceTexts": [
+      {
+       "author": "Pausanias",
+       "work": "Description of Greece",
+       "passage": "6.14.5 to 8",
+       "language": "Ancient Greek",
+       "date": "c. 150 to 175 CE"
+      },
+      {
+       "author": "Athenaeus",
+       "work": "Deipnosophistae",
+       "passage": "10.412",
+       "language": "Ancient Greek",
+       "date": "c. 200 CE"
+      }
+     ],
+     "figures": []
+    },
+    {
+     "id": "olympic-champions",
+     "title": "Champions of Olympia",
+     "era": "776 BCE to 152 BCE",
+     "kind": "mixed",
+     "hook": "A cook, a princess, a lion-fighter and a record that stood for over 2,100 years.",
+     "body": [
+      "Koroibos of Elis, said to be a cook, won the sprint in 776 BCE, the first Olympic victory on record. Cynisca, a Spartan princess, became the first woman to win at Olympia when her chariot team won in 396 BCE, and again in 392.",
+      "Polydamas, a giant pankratiast, was said to have killed a lion with his bare hands like Heracles and stopped a speeding chariot by grabbing it. Theagenes of Thasos was credited with around 1,300 to 1,400 wins across his career.",
+      "Leonidas of Rhodes won 12 individual Olympic running titles across four Games, from 164 to 152 BCE. That record stood until Michael Phelps won his 13th individual gold in 2016."
+     ],
+     "verdict": "The champions and their wins are recorded. The lion and the chariot are legends.",
+     "guruLine": "An ancient runner held an Olympic record until Michael Phelps broke it in 2016.",
+     "sources": [
+      {
+       "label": "Wikipedia: Ancient Olympic Games",
+       "url": "https://en.wikipedia.org/wiki/Ancient_Olympic_Games"
+      },
+      {
+       "label": "Wikipedia: Cynisca",
+       "url": "https://en.wikipedia.org/wiki/Cynisca"
+      },
+      {
+       "label": "Wikipedia: Leonidas of Rhodes",
+       "url": "https://en.wikipedia.org/wiki/Leonidas_of_Rhodes"
+      },
+      {
+       "label": "Pausanias, Description of Greece book 6",
+       "url": "https://www.theoi.com/Text/Pausanias6A.html"
+      }
+     ],
+     "image": null,
+     "sourceTexts": [
+      {
+       "author": "Pausanias",
+       "work": "Description of Greece",
+       "passage": "book 6",
+       "language": "Ancient Greek",
+       "date": "c. 150 to 175 CE"
+      }
+     ],
+     "figures": []
+    },
+    {
+     "id": "indian-clubs",
+     "title": "Indian Clubs",
+     "era": "India, then Britain and America, 1800s",
+     "kind": "history",
+     "hook": "Victorian Britain's biggest workout craze came from Indian wrestlers.",
+     "body": [
+      "Indian wrestlers trained with heavy wooden clubs called mugdar or jori, and a mace called the gada. British soldiers in India saw them and brought the idea home in the 1800s, renaming them Indian clubs.",
+      "Lighter clubs became a craze in Britain and America, in army drills, schools and women's exercise classes. In 1866 the American maker Sim Kehoe published The Indian Club Exercise.",
+      "Club swinging was even an Olympic event, at the 1904 and 1932 Games. The kettlebell and steel mace boom of recent years has brought the clubs back."
+     ],
+     "verdict": "Documented history.",
+     "guruLine": "Club swinging was an Olympic sport in 1904 and 1932.",
+     "sources": [
+      {
+       "label": "Wikipedia: Indian club",
+       "url": "https://en.wikipedia.org/wiki/Indian_club"
+      },
+      {
+       "label": "Wikipedia: Gymnastics at the 1904 Summer Olympics",
+       "url": "https://en.wikipedia.org/wiki/Gymnastics_at_the_1904_Summer_Olympics"
+      }
+     ],
+     "image": null,
+     "sourceTexts": [],
+     "figures": []
+    },
+    {
+     "id": "zurkhaneh",
+     "title": "The House of Strength",
+     "era": "Iran, centuries old to today",
+     "kind": "history",
+     "hook": "In Iran, athletes swing giant wooden clubs to drumbeats and poetry.",
+     "body": [
+      "The zurkhaneh, house of strength, is a traditional Iranian gym. Athletes train in a sunken octagonal pit while a leader called the morshed drums, rings a bell and chants verses, often from the Persian epic, the Shahnameh.",
+      "The signature tool is the meel, a heavy wooden club swung in pairs around the head and shoulders. Athletes also lift a wooden board called the sang, swing a bow strung with iron chains called the kabbadeh, and spin in place.",
+      "The practice, called varzesh-e pahlavani, the sport of heroes, joined UNESCO's Intangible Cultural Heritage list in 2010."
+     ],
+     "verdict": "A living tradition. Its exact origins are debated, and many claims of great antiquity are hard to prove.",
+     "guruLine": "Club swinging set to epic poetry is still practiced in Iran today.",
+     "sources": [
+      {
+       "label": "UNESCO: Pahlevani and zoorkhanei rituals",
+       "url": "https://ich.unesco.org/en/RL/pahlevani-and-zoorkhanei-rituals-00377"
+      },
+      {
+       "label": "Wikipedia: Zurkhaneh",
+       "url": "https://en.wikipedia.org/wiki/Zurkhaneh"
+      }
+     ],
+     "image": "zurkhaneh",
+     "sourceTexts": [
+      {
+       "author": "Ferdowsi",
+       "work": "Shahnameh (verses chanted in the zurkhaneh)",
+       "passage": "",
+       "language": "Persian",
+       "date": "1010 CE"
+      }
+     ],
+     "figures": []
+    },
+    {
+     "id": "three-headed-hermes",
+     "title": "The Three-Headed Signpost",
+     "era": "From a 10th-century Greek dictionary",
+     "kind": "history",
+     "hook": "At one Athenian crossroads, Hermes had a head for every road.",
+     "body": [
+      "The Suda describes Hermes Trikephalos, the three-headed Hermes. He stood where roads met and carried writing that said where each road led.",
+      "It credits the statue to a man named Prokleides, and quotes a speech that uses it as a landmark, the way you would give directions today."
+     ],
+     "verdict": "History: a real landmark, described by a dictionary that quotes older writers.",
+     "guruLine": "An Athenian road sign was a god with three heads.",
+     "sourceTexts": [
+      {
+       "author": "The Suda",
+       "work": "Greek dictionary",
+       "passage": "entry \"Trikephalos\"",
+       "language": "Byzantine Greek",
+       "date": "10th century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Theoi: the cult of Hermes",
+       "url": "https://www.theoi.com/Cult/HermesCult.html"
+      }
+     ],
+     "figures": [
+      "Hermes"
+     ],
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "artemis",
+   "name": "Artemis",
+   "roman": "Diana",
+   "domain": "The hunt, running, the wild",
+   "intro": "Artemis' catalog covers huntresses, runners and the girls' races held in her name.",
+   "entries": [
+    {
+     "id": "artemis-wishes",
+     "title": "The Girl Who Asked Zeus for Everything",
+     "era": "Myth, told from 3rd century BCE",
+     "kind": "myth",
+     "hook": "As a little girl, Artemis sat on Zeus' knee and made her list.",
+     "body": [
+      "Callimachus imagines little Artemis asking her father for eternal maidenhood, as many names as her brother Apollo, a bow and arrows, a short tunic for hunting, sixty Oceanid nymphs as her company and all the mountains.",
+      "Zeus laughed and gave her all of it, and thirty cities besides."
+     ],
+     "verdict": "Myth. Our earliest source here is Callimachus, 3rd century BCE.",
+     "guruLine": "Artemis chose a short tunic because it was better for hunting.",
+     "sourceTexts": [
+      {
+       "author": "Callimachus",
+       "work": "Hymn 3 to Artemis",
+       "passage": "1 to 40",
+       "language": "Ancient Greek",
+       "date": "3rd century BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Artemis",
+       "url": "https://en.wikipedia.org/wiki/Artemis"
+      }
+     ],
+     "figures": [
+      "Zeus",
+      "Apollo",
+      "Leto"
+     ],
+     "image": null
+    },
+    {
+     "id": "artemis-birth",
+     "title": "Born on Floating Delos",
+     "era": "Myth, told from c. 7th to 6th century BCE",
+     "kind": "myth",
+     "hook": "Every land turned Leto away, except a floating island.",
+     "body": [
+      "Hera forbade any land to receive the pregnant Leto. Only Delos, an island floating on the sea, agreed. Some versions say Artemis was born first and helped her mother deliver Apollo.",
+      "That is why Artemis was a goddess of childbirth as well as the hunt."
+     ],
+     "verdict": "Myth. Our earliest source here is Homeric Hymns, c. 7th to 6th century BCE.",
+     "guruLine": "In one version Artemis helped deliver her twin brother.",
+     "sourceTexts": [
+      {
+       "author": "Homeric Hymns",
+       "work": "Hymn 3 to Apollo",
+       "passage": "89 to 126",
+       "language": "Ancient Greek",
+       "date": "c. 7th to 6th century BCE"
+      },
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "1.4.1",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Delos",
+       "url": "https://en.wikipedia.org/wiki/Delos"
+      }
+     ],
+     "figures": [
+      "Leto",
+      "Apollo",
+      "Hera"
+     ],
+     "image": null
+    },
+    {
+     "id": "niobe",
+     "title": "Niobe's Children",
+     "era": "Myth, told from c. 750 to 700 BCE",
+     "kind": "myth",
+     "hook": "A queen bragged she had more children than Leto. The twins answered.",
+     "body": [
+      "Niobe of Thebes boasted that she had many children while Leto had only two. Apollo shot her sons and Artemis her daughters.",
+      "Niobe wept until she turned to stone on Mount Sipylus, where a rock face was said to still stream with tears."
+     ],
+     "verdict": "Myth. Our earliest source here is Homer, c. 750 to 700 BCE.",
+     "guruLine": "Niobe became a weeping rock on a real mountain.",
+     "sourceTexts": [
+      {
+       "author": "Homer",
+       "work": "Iliad",
+       "passage": "24.602 to 617",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      },
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "6.146 to 312",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Niobe",
+       "url": "https://en.wikipedia.org/wiki/Niobe"
+      }
+     ],
+     "figures": [
+      "Leto",
+      "Apollo"
+     ],
+     "image": null
+    },
+    {
+     "id": "actaeon",
+     "title": "Actaeon",
+     "era": "Myth, Latin",
+     "kind": "myth",
+     "hook": "A hunter saw the goddess bathing and was hunted by his own dogs.",
+     "body": [
+      "The hunter Actaeon stumbled on Diana bathing with her nymphs in a grotto. She splashed water in his face and he turned into a stag.",
+      "His own hounds, more than thirty of whom Ovid names, tore him apart."
+     ],
+     "verdict": "Myth. Our earliest source here is Ovid, c. 2 to 17 CE.",
+     "guruLine": "Ovid names more than thirty of Actaeon's hunting dogs.",
+     "sourceTexts": [
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "3.138 to 252",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      },
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "3.4.4",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Actaeon",
+       "url": "https://en.wikipedia.org/wiki/Actaeon"
+      }
+     ],
+     "figures": [
+      "Diana",
+      "Actaeon"
+     ],
+     "image": null
+    },
+    {
+     "id": "callisto",
+     "title": "Callisto, the Great Bear",
+     "era": "Myth, told from c. 2 to 17 CE",
+     "kind": "myth",
+     "hook": "Artemis' hunting companion ended up in the night sky.",
+     "body": [
+      "Callisto was one of Artemis' hunters, sworn to stay a maiden. Zeus seduced her, and when her pregnancy was discovered she was turned into a bear, by Artemis, Hera or Zeus depending on the teller.",
+      "Zeus placed her among the stars as the Great Bear, Ursa Major, with her son Arcas set close beside her."
+     ],
+     "verdict": "Myth. Our earliest source here is Ovid, c. 2 to 17 CE.",
+     "guruLine": "The Big Dipper is part of Callisto the bear.",
+     "sourceTexts": [
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "2.401 to 530",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      },
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "3.8.2",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Callisto (mythology)",
+       "url": "https://en.wikipedia.org/wiki/Callisto_(mythology)"
+      }
+     ],
+     "figures": [
+      "Zeus",
+      "Arcas",
+      "Hera"
+     ],
+     "image": null
+    },
+    {
+     "id": "orion",
+     "title": "Orion the Hunter",
+     "era": "Myth, told from 1st or 2nd century CE",
+     "kind": "myth",
+     "hook": "Artemis' great hunting partner died by her arrow or a scorpion's sting.",
+     "body": [
+      "Orion was a giant hunter who hunted with Artemis. Versions disagree on his death: Artemis shot him, or a scorpion sent by Earth stung him after he boasted he would kill every animal.",
+      "Both are now constellations, set on opposite sides of the sky so the scorpion never catches him."
+     ],
+     "verdict": "Myth. Our earliest source here is Apollodorus, 1st or 2nd century CE.",
+     "guruLine": "Orion and Scorpius never share the sky.",
+     "sourceTexts": [
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "1.4.3 to 5",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      },
+      {
+       "author": "Homer",
+       "work": "Odyssey",
+       "passage": "5.121 to 124, 11.572 to 575",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Orion (mythology)",
+       "url": "https://en.wikipedia.org/wiki/Orion_(mythology)"
+      }
+     ],
+     "figures": [
+      "Orion",
+      "Gaia",
+      "Eos"
+     ],
+     "image": null
+    },
+    {
+     "id": "calydonian-boar",
+     "title": "The Calydonian Boar Hunt",
+     "era": "Myth, told from c. 750 to 700 BCE",
+     "kind": "myth",
+     "hook": "A king forgot Artemis at harvest. She sent a monster boar.",
+     "body": [
+      "King Oeneus forgot Artemis in his harvest sacrifices, so she sent a huge boar to ravage Calydon. Greece's greatest heroes came to hunt it, along with the huntress Atalanta.",
+      "Atalanta drew first blood and Meleager made the kill, gave her the hide, and started a feud that killed him."
+     ],
+     "verdict": "Myth. Our earliest source here is Homer, c. 750 to 700 BCE.",
+     "guruLine": "A woman drew first blood in Greece's greatest hunt.",
+     "sourceTexts": [
+      {
+       "author": "Homer",
+       "work": "Iliad",
+       "passage": "9.529 to 599",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      },
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "8.260 to 444",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      },
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "1.8.2 to 3",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Calydonian boar",
+       "url": "https://en.wikipedia.org/wiki/Calydonian_boar"
+      }
+     ],
+     "figures": [
+      "Atalanta",
+      "Meleager",
+      "Oeneus"
+     ],
+     "image": null
+    },
+    {
+     "id": "arethusa",
+     "title": "Arethusa Outruns a River",
+     "era": "Myth, Latin",
+     "kind": "myth",
+     "hook": "A huntress ran until she became water.",
+     "body": [
+      "Arethusa, a nymph who hunted with Diana, was bathing in the river Alpheus when the river god chased her. She ran over plains and mountains until she was exhausted, and Diana turned her into a spring.",
+      "She flowed under the sea and came up at Syracuse in Sicily, where the Fountain of Arethusa still runs."
+     ],
+     "verdict": "Myth. Our earliest source here is Ovid, c. 2 to 17 CE.",
+     "guruLine": "The Fountain of Arethusa still flows in Sicily.",
+     "sourceTexts": [
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "5.572 to 641",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      },
+      {
+       "author": "Pausanias",
+       "work": "Description of Greece",
+       "passage": "5.7.2 to 3",
+       "language": "Ancient Greek",
+       "date": "c. 150 to 175 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Arethusa (mythology)",
+       "url": "https://en.wikipedia.org/wiki/Arethusa_(mythology)"
+      }
+     ],
+     "figures": [
+      "Alpheus",
+      "Diana"
+     ],
+     "image": null
+    },
+    {
+     "id": "hippolytus",
+     "title": "Hippolytus",
+     "era": "Athenian tragedy, 428 BCE",
+     "kind": "myth",
+     "hook": "A young athlete honored only Artemis, and Aphrodite took revenge.",
+     "body": [
+      "Euripides' Hippolytus is a hunter and charioteer devoted to Artemis who scorns Aphrodite. The love goddess makes his stepmother Phaedra fall in love with him, and the story ends in his death.",
+      "Artemis appears at the end to comfort him as he dies."
+     ],
+     "verdict": "Myth. Our earliest source here is Euripides, 5th century BCE.",
+     "guruLine": "Artemis versus Aphrodite is the conflict at the center of Hippolytus.",
+     "sourceTexts": [
+      {
+       "author": "Euripides",
+       "work": "Hippolytus",
+       "passage": "",
+       "language": "Ancient Greek",
+       "date": "5th century BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Hippolytus (play)",
+       "url": "https://en.wikipedia.org/wiki/Hippolytus_(play)"
+      }
+     ],
+     "figures": [
+      "Aphrodite",
+      "Phaedra",
+      "Theseus"
+     ],
+     "image": null
+    },
+    {
+     "id": "iphigenia",
+     "title": "Iphigenia at Aulis",
+     "era": "Myth, told from 5th century BCE",
+     "kind": "myth",
+     "hook": "A king offended Artemis, and the Greek fleet could not sail.",
+     "body": [
+      "Agamemnon killed a deer sacred to Artemis, or boasted he hunted better than her, and the winds stopped. A seer said he must sacrifice his daughter Iphigenia.",
+      "In some versions Artemis swapped in a deer at the last moment and carried Iphigenia off to be her priestess."
+     ],
+     "verdict": "Myth. Our earliest source here is Euripides, 5th century BCE.",
+     "guruLine": "Artemis held the Greek fleet in port.",
+     "sourceTexts": [
+      {
+       "author": "Euripides",
+       "work": "Iphigenia in Aulis",
+       "passage": "",
+       "language": "Ancient Greek",
+       "date": "5th century BCE"
+      },
+      {
+       "author": "Aeschylus",
+       "work": "Agamemnon",
+       "passage": "184 to 247",
+       "language": "Ancient Greek",
+       "date": "458 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Iphigenia",
+       "url": "https://en.wikipedia.org/wiki/Iphigenia"
+      }
+     ],
+     "figures": [
+      "Agamemnon",
+      "Iphigenia"
+     ],
+     "image": null
+    },
+    {
+     "id": "brauron-bears",
+     "title": "The Little Bears of Brauron",
+     "era": "Attica, 6th to 4th century BCE",
+     "kind": "history",
+     "hook": "Athenian girls served Artemis as little bears, and ran races for her.",
+     "body": [
+      "At Artemis' sanctuary at Brauron, near Athens, young girls served as arktoi, little bears. A chorus in Aristophanes recalls being a bear at Brauron. The Suda, an old dictionary, says they wore saffron robes and were five to ten years old.",
+      "Small vases found there show girls running races, rare evidence of Greek girls' athletics."
+     ],
+     "verdict": "History, from a play and excavated vases. What the rites meant is still debated.",
+     "guruLine": "Girls ran races for Artemis at Brauron.",
+     "sourceTexts": [
+      {
+       "author": "Aristophanes",
+       "work": "Lysistrata",
+       "passage": "641 to 647",
+       "language": "Ancient Greek",
+       "date": "411 BCE"
+      },
+      {
+       "author": "The Suda",
+       "work": "Greek dictionary",
+       "passage": "entry \"I was a bear at the Brauronia\"",
+       "language": "Byzantine Greek",
+       "date": "10th century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Brauron",
+       "url": "https://en.wikipedia.org/wiki/Brauron"
+      },
+      {
+       "label": "Theoi: the cult of Artemis",
+       "url": "https://www.theoi.com/Cult/ArtemisCult.html"
+      }
+     ],
+     "figures": [
+      "Callisto"
+     ],
+     "image": null
+    },
+    {
+     "id": "heraia-races",
+     "title": "The Heraia: Girls' Races at Olympia",
+     "era": "Olympia",
+     "kind": "history",
+     "hook": "Women had their own games at Olympia, with hair down and one shoulder bare.",
+     "body": [
+      "Pausanias describes the Heraia, games for Hera held by sixteen women every four years. Unmarried girls ran a footrace in age groups, on a track one-sixth shorter than the men's.",
+      "They ran with hair loose, a tunic above the knee and the right shoulder bare. Winners got olive crowns and could dedicate painted portraits of themselves."
+     ],
+     "verdict": "History, from an eyewitness description.",
+     "guruLine": "Olympia had a women's footrace with winners' portraits.",
+     "sourceTexts": [
+      {
+       "author": "Pausanias",
+       "work": "Description of Greece",
+       "passage": "5.16.2 to 4",
+       "language": "Ancient Greek",
+       "date": "c. 150 to 175 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Heraean Games",
+       "url": "https://en.wikipedia.org/wiki/Heraean_Games"
+      }
+     ],
+     "figures": [
+      "Hera",
+      "Hippodamia"
+     ],
+     "image": null
+    },
+    {
+     "id": "britomartis",
+     "title": "Britomartis, Lady of the Nets",
+     "era": "Myth, told from 3rd century BCE",
+     "kind": "myth",
+     "hook": "A Cretan huntress leapt into the sea to escape King Minos.",
+     "body": [
+      "Britomartis was a Cretan nymph and huntress, a companion of Artemis. Minos chased her for nine months until she jumped from a cliff into the sea and was caught in fishermen's nets.",
+      "Artemis made her a goddess, called Dictynna, from the Greek for net."
+     ],
+     "verdict": "Myth. Our earliest source here is Callimachus, 3rd century BCE.",
+     "guruLine": "A Cretan goddess got her name from the nets that caught her.",
+     "sourceTexts": [
+      {
+       "author": "Callimachus",
+       "work": "Hymn 3 to Artemis",
+       "passage": "189 to 205",
+       "language": "Ancient Greek",
+       "date": "3rd century BCE"
+      },
+      {
+       "author": "Pausanias",
+       "work": "Description of Greece",
+       "passage": "2.30.3",
+       "language": "Ancient Greek",
+       "date": "c. 150 to 175 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Britomartis",
+       "url": "https://en.wikipedia.org/wiki/Britomartis"
+      }
+     ],
+     "figures": [
+      "Minos",
+      "Dictynna"
+     ],
+     "image": null
+    },
+    {
+     "id": "rex-nemorensis",
+     "title": "The King of the Wood at Nemi",
+     "era": "Italy",
+     "kind": "legend",
+     "hook": "Diana's priest could only take the job by killing the last one.",
+     "body": [
+      "At Diana's sacred grove at Nemi, near Rome, the priest was called the King of the Wood. Strabo says he had to be a runaway slave who killed his predecessor, and kept a sword ready for the next challenger.",
+      "Suetonius says Caligula hired a challenger to kill a priest who had held the post too long."
+     ],
+     "verdict": "Reported by ancient writers as a real custom, though how often it happened is unknown.",
+     "guruLine": "Diana's priest at Nemi held his job until someone killed him.",
+     "sourceTexts": [
+      {
+       "author": "Strabo",
+       "work": "Geography",
+       "passage": "5.3.12",
+       "language": "Ancient Greek",
+       "date": "c. 20 CE"
+      },
+      {
+       "author": "Suetonius",
+       "work": "Life of Caligula",
+       "passage": "35",
+       "language": "Latin",
+       "date": "c. 121 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Rex Nemorensis",
+       "url": "https://en.wikipedia.org/wiki/Rex_Nemorensis"
+      }
+     ],
+     "figures": [
+      "Diana",
+      "Caligula"
+     ],
+     "image": null
+    },
+    {
+     "id": "endymion",
+     "title": "Selene and Endymion",
+     "era": "Myth, told from 1st or 2nd century CE",
+     "kind": "myth",
+     "hook": "The moon fell for a shepherd who sleeps forever.",
+     "body": [
+      "Selene, the moon, sister-figure of Artemis, loved the shepherd Endymion. Zeus granted him eternal sleep, ageless and deathless.",
+      "Later writers merged Selene with Artemis, and Diana became the moon goddess in Roman art."
+     ],
+     "verdict": "Myth. Our earliest source here is Apollodorus, 1st or 2nd century CE.",
+     "guruLine": "Artemis absorbed the moon goddess Selene.",
+     "sourceTexts": [
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "1.7.5",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Endymion (mythology)",
+       "url": "https://en.wikipedia.org/wiki/Endymion_(mythology)"
+      }
+     ],
+     "figures": [
+      "Selene",
+      "Endymion",
+      "Zeus"
+     ],
+     "image": null
+    },
+    {
+     "id": "polydeuces-atalanta",
+     "title": "Polydeuces and Atalanta",
+     "era": "Myth, the age of the Argonauts",
+     "kind": "myth",
+     "hook": "The divine boxer, and the huntress who pinned a hero.",
+     "body": [
+      "Polydeuces, called Pollux by the Romans, was the twin of Castor and the patron of boxers. When the Argonauts landed among the Bebryces, their king Amycus challenged anyone to box him. Polydeuces used speed and footwork to beat the bigger man, a fight told by Apollonius of Rhodes and by Theocritus.",
+      "Atalanta, the great huntress, sailed with the same crew in some versions. At the funeral games for King Pelias she wrestled the hero Peleus, Achilles' father, and won.",
+      "Her other famous contest was a foot race: she would only marry a man who could outrun her. Hippomenes won only by dropping golden apples to distract her."
+     ],
+     "verdict": "Myth.",
+     "guruLine": "In myth, Atalanta beat Achilles' father at wrestling.",
+     "sources": [
+      {
+       "label": "Apollonius of Rhodes, Argonautica book 2",
+       "url": "https://en.wikipedia.org/wiki/Argonautica"
+      },
+      {
+       "label": "Apollodorus, Library 3.9.2",
+       "url": "https://www.theoi.com/Text/Apollodorus3.html"
+      },
+      {
+       "label": "Wikipedia: Atalanta",
+       "url": "https://en.wikipedia.org/wiki/Atalanta"
+      }
+     ],
+     "image": null,
+     "sourceTexts": [
+      {
+       "author": "Apollonius of Rhodes",
+       "work": "Argonautica",
+       "passage": "2.1 to 97",
+       "language": "Ancient Greek",
+       "date": "3rd century BCE"
+      },
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "3.9.2",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      }
+     ],
+     "figures": []
+    },
+    {
+     "id": "agoge",
+     "title": "The Spartan Agoge",
+     "era": "Sparta, c. 650 to 200 BCE, revived under Rome",
+     "kind": "mixed",
+     "hook": "One cloak a year, bare feet, and a bed of reeds you picked by hand.",
+     "body": [
+      "Plutarch says Spartan boys left home at age seven for the agoge, the state training system. From twelve they got one cloak a year, went barefoot, and slept on reeds they pulled from the river Eurotas with their bare hands.",
+      "Boys were kept hungry on purpose and expected to steal food. Getting caught meant a beating, for clumsiness rather than theft. At the sanctuary of Artemis Orthia, boys endured ritual whipping, and under Roman rule it became a show with its own stands for tourists.",
+      "The story that Sparta threw weak babies into a ravine on Mount Taygetus is often told as fact. When anthropologists studied the bones found there in 2007, they found adults and teenagers, but did not find any infants."
+     ],
+     "verdict": "Mixed. The agoge existed, but most details come from Athenian and Roman writers who admired or mocked Sparta. The baby-ravine story is not backed by the bones.",
+     "guruLine": "The bones at Taygetus didn't back up the Spartan baby myth.",
+     "sources": [
+      {
+       "label": "Plutarch, Life of Lycurgus 16 to 18",
+       "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Lycurgus*.html"
+      },
+      {
+       "label": "Wikipedia: Agoge",
+       "url": "https://en.wikipedia.org/wiki/Agoge"
+      },
+      {
+       "label": "Wikipedia: Sanctuary of Artemis Orthia",
+       "url": "https://en.wikipedia.org/wiki/Sanctuary_of_Artemis_Orthia"
+      }
+     ],
+     "image": null,
+     "sourceTexts": [
+      {
+       "author": "Plutarch",
+       "work": "Life of Lycurgus",
+       "passage": "16 to 18",
+       "language": "Ancient Greek",
+       "date": "c. 100 CE"
+      }
+     ],
+     "figures": []
+    },
+    {
+     "id": "goat-in-a-dress",
+     "title": "The Goat in the Dress",
+     "era": "From a 10th-century Greek dictionary",
+     "kind": "legend",
+     "hook": "Artemis asked for a terrible price. One father found a way around it.",
+     "body": [
+      "A bear came into the shrine of Artemis at Munychia, the harbor hill of Athens, and the Athenians killed it. Famine followed. An oracle said it would end if someone sacrificed his daughter to the goddess.",
+      "A man named Baros agreed, in return for his family keeping the priesthood for life. He hid his daughter in the shrine, dressed a goat in her clothes and offered the goat instead."
+     ],
+     "verdict": "Legend, told to explain a real shrine and its customs.",
+     "guruLine": "In one legend, a goat in a dress saved a girl's life.",
+     "sourceTexts": [
+      {
+       "author": "The Suda",
+       "work": "Greek dictionary",
+       "passage": "entry \"Embaros eimi\"",
+       "language": "Byzantine Greek",
+       "date": "10th century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Theoi: the cult of Artemis",
+       "url": "https://www.theoi.com/Cult/ArtemisCult.html"
+      }
+     ],
+     "figures": [
+      "Artemis",
+      "Baros"
+     ],
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "hygieia",
+   "name": "Hygieia",
+   "roman": "Salus",
+   "domain": "Health, food, recovery",
+   "intro": "Hygieia's catalog covers the gods of healing and food, and the history of famous diets. It is history and myth, not advice.",
+   "entries": [
+    {
+     "id": "asclepius-family",
+     "title": "The Family of Healing",
+     "era": "Myth, told from c. 400 BCE",
+     "kind": "myth",
+     "hook": "Hygieia had sisters for every part of medicine.",
+     "body": [
+      "Hygieia, Health, was a daughter of the healer god Asclepius and Epione, Soother. Her sisters were Panacea (cure-all), Iaso (recovery), Aceso (healing) and Aegle (radiance). Her little brother Telesphorus, in a hooded cloak, stood for recovery.",
+      "The Hippocratic Oath, still the model for doctors' oaths, opens by swearing by Apollo, Asclepius, Hygieia and Panacea."
+     ],
+     "verdict": "Myth. Our earliest source here is Hippocratic writers, c. 400 BCE.",
+     "guruLine": "Hygiene comes from Hygieia.",
+     "sourceTexts": [
+      {
+       "author": "Hippocratic writers",
+       "work": "The Oath",
+       "passage": "",
+       "language": "Ancient Greek",
+       "date": "c. 400 BCE"
+      },
+      {
+       "author": "Pausanias",
+       "work": "Description of Greece",
+       "passage": "2.27.6, 1.34.3",
+       "language": "Ancient Greek",
+       "date": "c. 150 to 175 CE"
+      },
+      {
+       "author": "The Suda",
+       "work": "Greek dictionary",
+       "passage": "entry \"Epione\"",
+       "language": "Byzantine Greek",
+       "date": "10th century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Hygieia",
+       "url": "https://en.wikipedia.org/wiki/Hygieia"
+      },
+      {
+       "label": "Theoi: Aceso and her family",
+       "url": "https://www.theoi.com/Ouranios/AsklepiasAkeso.html"
+      }
+     ],
+     "figures": [
+      "Asclepius",
+      "Panacea",
+      "Iaso",
+      "Aceso",
+      "Aegle",
+      "Epione",
+      "Telesphorus"
+     ],
+     "image": null
+    },
+    {
+     "id": "asclepius-birth",
+     "title": "Asclepius, Raised by Chiron",
+     "era": "Myth, told from 5th century BCE",
+     "kind": "myth",
+     "hook": "The god of medicine was cut from his mother on her funeral pyre.",
+     "body": [
+      "Apollo's lover Coronis was unfaithful, and Artemis killed her. As Coronis burned on the pyre, Apollo cut the baby Asclepius from her womb.",
+      "He gave the boy to the centaur Chiron, who taught him healing with herbs, surgery and charms. Chiron also trained Achilles and Jason."
+     ],
+     "verdict": "Myth. Our earliest source here is Pindar, 5th century BCE.",
+     "guruLine": "Achilles and the god of medicine had the same teacher.",
+     "sourceTexts": [
+      {
+       "author": "Pindar",
+       "work": "Pythian Ode 3",
+       "passage": "8 to 58",
+       "language": "Ancient Greek",
+       "date": "5th century BCE"
+      },
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "2.542 to 648",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Asclepius",
+       "url": "https://en.wikipedia.org/wiki/Asclepius"
+      }
+     ],
+     "figures": [
+      "Apollo",
+      "Coronis",
+      "Chiron"
+     ],
+     "image": null
+    },
+    {
+     "id": "asclepius-thunderbolt",
+     "title": "Struck Down for Raising the Dead",
+     "era": "Myth, told from 1st or 2nd century CE",
+     "kind": "myth",
+     "hook": "Asclepius got so good at medicine that Zeus killed him.",
+     "body": [
+      "Asclepius began bringing the dead back to life, some say with Gorgon blood from Athena. Zeus, fearing for the order of things, struck him with a thunderbolt.",
+      "He was later made a god and placed among the stars as Ophiuchus, the serpent-bearer."
+     ],
+     "verdict": "Myth. Our earliest source here is Apollodorus, 1st or 2nd century CE.",
+     "guruLine": "The constellation Ophiuchus is Asclepius.",
+     "sourceTexts": [
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "3.10.3 to 4",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      },
+      {
+       "author": "Pindar",
+       "work": "Pythian Ode 3",
+       "passage": "54 to 58",
+       "language": "Ancient Greek",
+       "date": "5th century BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Asclepius",
+       "url": "https://en.wikipedia.org/wiki/Asclepius"
+      }
+     ],
+     "figures": [
+      "Zeus",
+      "Apollo",
+      "Hippolytus"
+     ],
+     "image": null
+    },
+    {
+     "id": "epidaurus",
+     "title": "The Healing Sanctuary of Epidaurus",
+     "era": "Epidaurus, 4th century BCE",
+     "kind": "history",
+     "hook": "Sick people slept in the temple and hoped the god would visit their dreams.",
+     "body": [
+      "At Asclepius' sanctuaries, patients bathed, sacrificed and slept in a hall called the abaton, hoping for a dream cure. Stone tablets at Epidaurus record cures the priests claimed, some plainly miraculous.",
+      "The site also had a stadium, a gymnasium and a theater, and held games. Rest, baths, exercise and diet were part of the stay."
+     ],
+     "verdict": "The sanctuary and its records are history. The cures they claim are not medical evidence.",
+     "guruLine": "Ancient Greek healing resorts had their own stadium.",
+     "sourceTexts": [
+      {
+       "author": "Inscriptions",
+       "work": "Epidaurus cure tablets (IG IV² 1.121 to 122)",
+       "passage": "",
+       "language": "Ancient Greek",
+       "date": "4th century BCE"
+      },
+      {
+       "author": "Pausanias",
+       "work": "Description of Greece",
+       "passage": "2.26 to 27",
+       "language": "Ancient Greek",
+       "date": "c. 150 to 175 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Sanctuary of Asklepios at Epidaurus",
+       "url": "https://en.wikipedia.org/wiki/Sanctuary_of_Asklepios_at_Epidaurus"
+      }
+     ],
+     "figures": [
+      "Asclepius"
+     ],
+     "image": null
+    },
+    {
+     "id": "hygieia-athens",
+     "title": "Health Comes to Athens",
+     "era": "Athens, 420 BCE",
+     "kind": "history",
+     "hook": "The playwright Sophocles hosted the god of healing in his house.",
+     "body": [
+      "During the Peloponnesian War, after a terrible plague, Asclepius and Hygieia were brought to Athens in 420 BCE. A monument by a man named Telemachus records it.",
+      "Later writers say Sophocles housed the god's sacred snake until the new shrine on the Acropolis slope was ready."
+     ],
+     "verdict": "History: documented.",
+     "guruLine": "Sophocles was remembered as the god of healing's host.",
+     "sourceTexts": [
+      {
+       "author": "Inscriptions",
+       "work": "Telemachus monument (IG II² 4960)",
+       "passage": "",
+       "language": "Ancient Greek",
+       "date": "4th century BCE"
+      },
+      {
+       "author": "Plutarch",
+       "work": "Life of Numa",
+       "passage": "4",
+       "language": "Ancient Greek",
+       "date": "c. 100 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Asclepieion of Athens",
+       "url": "https://en.wikipedia.org/wiki/Asclepieion_of_Athens"
+      }
+     ],
+     "figures": [
+      "Asclepius",
+      "Sophocles"
+     ],
+     "image": null
+    },
+    {
+     "id": "serpent-rome",
+     "title": "The Serpent Sails to Rome",
+     "era": "Rome, 293 to 291 BCE",
+     "kind": "mixed",
+     "hook": "A plague-struck Rome sent for the god, and he came as a snake.",
+     "body": [
+      "Livy says that in 293 BCE, during a plague, Rome sent envoys to Epidaurus to bring back Asclepius. Ovid tells how a sacred snake boarded their ship and slid ashore on the Tiber Island.",
+      "Rome built a temple to Aesculapius there. A hospital still stands on the island today."
+     ],
+     "verdict": "The embassy and temple are history. The snake's voyage is legend.",
+     "guruLine": "There has been healing on Rome's Tiber Island for over 2,000 years.",
+     "sourceTexts": [
+      {
+       "author": "Livy",
+       "work": "History of Rome",
+       "passage": "10.47, Periochae 11",
+       "language": "Latin",
+       "date": "c. 27 BCE to 9 CE"
+      },
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "15.622 to 744",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Tiber Island",
+       "url": "https://en.wikipedia.org/wiki/Tiber_Island"
+      }
+     ],
+     "figures": [
+      "Aesculapius"
+     ],
+     "image": null
+    },
+    {
+     "id": "salus",
+     "title": "Salus, Rome's Goddess of Safety",
+     "era": "Rome, 302 BCE",
+     "kind": "history",
+     "hook": "Rome's version of Hygieia guarded the health of the whole state.",
+     "body": [
+      "Salus meant safety and well-being. Her temple on the Quirinal Hill was dedicated in 302 BCE and decorated with famous paintings by Fabius Pictor.",
+      "Later Romans merged her with Hygieia. Salute, Italian for health and for cheers, comes from her name."
+     ],
+     "verdict": "History: documented.",
+     "guruLine": "Italians toast with Salus' name.",
+     "sourceTexts": [
+      {
+       "author": "Livy",
+       "work": "History of Rome",
+       "passage": "9.43, 10.1",
+       "language": "Latin",
+       "date": "c. 27 BCE to 9 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Salus",
+       "url": "https://en.wikipedia.org/wiki/Salus"
+      }
+     ],
+     "figures": [
+      "Hygieia"
+     ],
+     "image": null
+    },
+    {
+     "id": "ariphron-paean",
+     "title": "A Hymn to Health",
+     "era": "Greece, c. 400 BCE",
+     "kind": "history",
+     "hook": "One of the few complete Greek hymns we have is to Hygieia.",
+     "body": [
+      "Athenaeus preserves a short poem by Ariphron of Sicyon: Health, eldest of the blessed gods, may I live with you for the rest of my life. Without you, it says, wealth, power and love do not bring joy.",
+      "It was carved on stone and sung for centuries."
+     ],
+     "verdict": "History: documented.",
+     "guruLine": "Ariphron called Health the eldest of the gods.",
+     "sourceTexts": [
+      {
+       "author": "Athenaeus",
+       "work": "Deipnosophistae",
+       "passage": "15.702a",
+       "language": "Ancient Greek",
+       "date": "c. 200 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Hygieia",
+       "url": "https://en.wikipedia.org/wiki/Hygieia"
+      }
+     ],
+     "figures": [
+      "Hygieia"
+     ],
+     "image": null
+    },
+    {
+     "id": "regimen",
+     "title": "Regimen: The First Diet-and-Exercise Book",
+     "era": "Greece, c. 400 BCE",
+     "kind": "history",
+     "hook": "The Hippocratic writers wrote about balancing food and exercise 2,400 years ago.",
+     "body": [
+      "A Hippocratic book called Regimen (Peri diaites, the source of our word diet) argues that eating and exercising must balance each other, and that seasons and age matter. It lists foods, walks, runs and wrestling drills.",
+      "Its theories, built on four humors and the elements, are long outdated. This card is history, not advice."
+     ],
+     "verdict": "History of medicine. The theory is outdated.",
+     "guruLine": "Diet comes from diaita, Greek for way of life.",
+     "sourceTexts": [
+      {
+       "author": "Hippocratic writers",
+       "work": "Regimen",
+       "passage": "1.2",
+       "language": "Ancient Greek",
+       "date": "c. 400 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Hippocratic Corpus",
+       "url": "https://en.wikipedia.org/wiki/Hippocratic_Corpus"
+      }
+     ],
+     "figures": [],
+     "image": null
+    },
+    {
+     "id": "small-ball",
+     "title": "Galen's Small Ball Workout",
+     "era": "Rome, 2nd century CE",
+     "kind": "history",
+     "hook": "The greatest doctor of Rome wrote a whole essay praising a ball game.",
+     "body": [
+      "Galen's short essay On Exercise with the Small Ball praises a team ball game because it is cheap, needs little equipment, trains the whole body and is fun.",
+      "He contrasts it with the heavy training of professional athletes, which he thought made them sluggish."
+     ],
+     "verdict": "History: Galen's essay survives.",
+     "guruLine": "Rome's top doctor promoted a cheap team ball game.",
+     "sourceTexts": [
+      {
+       "author": "Galen",
+       "work": "On Exercise with the Small Ball",
+       "passage": "",
+       "language": "Ancient Greek",
+       "date": "2nd century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Galen",
+       "url": "https://en.wikipedia.org/wiki/Galen"
+      }
+     ],
+     "figures": [],
+     "image": null
+    },
+    {
+     "id": "demeter-persephone",
+     "title": "Demeter, Persephone and the Seasons",
+     "era": "Myth, told from c. 7th to 6th century BCE",
+     "kind": "myth",
+     "hook": "A taste of pomegranate gave us winter.",
+     "body": [
+      "Hades carried off Persephone, and her mother Demeter, goddess of grain, stopped all crops from growing. Zeus had Hermes bring Persephone back, but she had tasted pomegranate in the underworld. Apollodorus says one seed, and Ovid says seven.",
+      "So she spends part of each year below, and Demeter's grief brings winter. Demeter then taught Triptolemus to spread farming to all people."
+     ],
+     "verdict": "Myth. Our earliest source here is Homeric Hymns, c. 7th to 6th century BCE.",
+     "guruLine": "Greek myth blamed winter on a taste of pomegranate.",
+     "sourceTexts": [
+      {
+       "author": "Homeric Hymns",
+       "work": "Hymn 2 to Demeter",
+       "passage": "",
+       "language": "Ancient Greek",
+       "date": "c. 7th to 6th century BCE"
+      },
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "5.341 to 571",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      },
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "1.5.1 to 2",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Persephone",
+       "url": "https://en.wikipedia.org/wiki/Persephone"
+      }
+     ],
+     "figures": [
+      "Demeter",
+      "Persephone",
+      "Hades",
+      "Hermes",
+      "Triptolemus"
+     ],
+     "image": null
+    },
+    {
+     "id": "mecone",
+     "title": "Prometheus' Trick at Mecone",
+     "era": "Myth, told from c. 700 BCE",
+     "kind": "myth",
+     "hook": "Why do humans eat the meat and gods get the smoke?",
+     "body": [
+      "Hesiod says Prometheus divided an ox: the good meat hidden in the stomach, the bones wrapped in shiny fat. Zeus chose the fat-wrapped bones.",
+      "That's why Greeks burned bones and fat for the gods and ate the meat themselves. Zeus took revenge by hiding fire, which Prometheus then stole."
+     ],
+     "verdict": "Myth. Our earliest source here is Hesiod, c. 700 BCE.",
+     "guruLine": "Greek sacrifice: bones for the gods, meat for the people.",
+     "sourceTexts": [
+      {
+       "author": "Hesiod",
+       "work": "Theogony",
+       "passage": "535 to 616",
+       "language": "Ancient Greek",
+       "date": "c. 700 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Prometheus",
+       "url": "https://en.wikipedia.org/wiki/Prometheus"
+      }
+     ],
+     "figures": [
+      "Prometheus",
+      "Zeus"
+     ],
+     "image": null
+    },
+    {
+     "id": "ambrosia",
+     "title": "Ambrosia and Nectar",
+     "era": "Myth, told from c. 750 to 700 BCE",
+     "kind": "myth",
+     "hook": "The gods' diet made them immortal.",
+     "body": [
+      "Homer's gods eat ambrosia and drink nectar, and have ichor instead of blood. Ambrosia means not-mortal.",
+      "Thetis rubbed baby Achilles with ambrosia, and Calypso served Hermes nectar and ambrosia when he visited."
+     ],
+     "verdict": "Myth. Our earliest source here is Homer, c. 750 to 700 BCE.",
+     "guruLine": "Ambrosia literally means not-mortal.",
+     "sourceTexts": [
+      {
+       "author": "Homer",
+       "work": "Odyssey",
+       "passage": "5.92 to 94",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      },
+      {
+       "author": "Homer",
+       "work": "Iliad",
+       "passage": "5.339 to 342",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Ambrosia",
+       "url": "https://en.wikipedia.org/wiki/Ambrosia"
+      }
+     ],
+     "figures": [
+      "Calypso",
+      "Hermes",
+      "Thetis"
+     ],
+     "image": null
+    },
+    {
+     "id": "erysichthon",
+     "title": "Erysichthon's Endless Hunger",
+     "era": "Myth, told from 3rd century BCE",
+     "kind": "myth",
+     "hook": "He cut down Demeter's sacred tree and could never eat enough again.",
+     "body": [
+      "Erysichthon chopped down a sacred grove of Demeter to build a hall. She cursed him with a hunger nothing could fill.",
+      "In Ovid's version he sold his daughter for food, again and again, and finally ate himself."
+     ],
+     "verdict": "Myth. Our earliest source here is Callimachus, 3rd century BCE.",
+     "guruLine": "Greek myth had a story about hunger as punishment.",
+     "sourceTexts": [
+      {
+       "author": "Callimachus",
+       "work": "Hymn 6 to Demeter",
+       "passage": "24 to 117",
+       "language": "Ancient Greek",
+       "date": "3rd century BCE"
+      },
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "8.738 to 878",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Erysichthon of Thessaly",
+       "url": "https://en.wikipedia.org/wiki/Erysichthon_of_Thessaly"
+      }
+     ],
+     "figures": [
+      "Demeter",
+      "Mestra"
+     ],
+     "image": null
+    },
+    {
+     "id": "tantalus",
+     "title": "Tantalus",
+     "era": "Myth, told from c. 750 to 700 BCE",
+     "kind": "myth",
+     "hook": "Water to his chin, fruit over his head, and he could reach neither.",
+     "body": [
+      "In the underworld, Odysseus sees Tantalus standing in a pool. When he bends to drink, the water drains away; when he reaches for fruit, the wind lifts the branches.",
+      "His crime was serving the gods a forbidden meal, or stealing their nectar and ambrosia. Tantalize comes from his name."
+     ],
+     "verdict": "Myth. Our earliest source here is Homer, c. 750 to 700 BCE.",
+     "guruLine": "Tantalize comes from Tantalus.",
+     "sourceTexts": [
+      {
+       "author": "Homer",
+       "work": "Odyssey",
+       "passage": "11.582 to 592",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      },
+      {
+       "author": "Pindar",
+       "work": "Olympian Ode 1",
+       "passage": "36 to 64",
+       "language": "Ancient Greek",
+       "date": "5th century BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Tantalus",
+       "url": "https://en.wikipedia.org/wiki/Tantalus"
+      }
+     ],
+     "figures": [
+      "Pelops",
+      "Zeus"
+     ],
+     "image": null
+    },
+    {
+     "id": "spartan-black-broth",
+     "title": "Black Broth and the Spartan Mess",
+     "era": "Sparta, c. 600 to 300 BCE",
+     "kind": "mixed",
+     "hook": "A king bought a Spartan cook just to taste the famous broth. He hated it.",
+     "body": [
+      "Spartan men did not eat at home. Every citizen belonged to a common mess, the syssition, and paid in a fixed monthly share of barley meal, wine, cheese and figs. Missing your share could cost you your citizenship.",
+      "The mess was famous for melas zomos, black broth. Later Greek writers describe pork cooked in blood with salt and vinegar. Outsiders found it awful.",
+      "Plutarch tells of a king of Pontus who bought a Spartan cook to make it, tasted it and hated it. The cook's reply: to enjoy this broth, you must first have bathed in the river Eurotas. In other words, hunger and hard training were the seasoning."
+     ],
+     "verdict": "The common messes are well documented. The recipe and the jokes come from non-Spartan writers, some living centuries later, so treat the details as tradition.",
+     "guruLine": "Spartans said the best sauce for black broth was the training before it.",
+     "sources": [
+      {
+       "label": "Plutarch, Life of Lycurgus 10 to 12",
+       "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Lycurgus*.html"
+      },
+      {
+       "label": "Wikipedia: Black soup",
+       "url": "https://en.wikipedia.org/wiki/Black_soup"
+      },
+      {
+       "label": "Wikipedia: Syssitia",
+       "url": "https://en.wikipedia.org/wiki/Syssitia"
+      }
+     ],
+     "image": null,
+     "sourceTexts": [
+      {
+       "author": "Plutarch",
+       "work": "Life of Lycurgus",
+       "passage": "10 to 12",
+       "language": "Ancient Greek",
+       "date": "c. 100 CE"
+      }
+     ],
+     "figures": []
+    },
+    {
+     "id": "figs-to-meat",
+     "title": "From Figs to Meat: The First Athlete Diets",
+     "era": "Greece, c. 500 BCE to 200 CE",
+     "kind": "mixed",
+     "hook": "The first Olympians trained on dried figs and cheese. Then a runner changed the menu.",
+     "body": [
+      "Ancient writers say the earliest Greek athletes ate dried figs, soft cheese and wheat. The travel writer Pausanias names the man who broke with that: Dromeus of Stymphalus, a long-distance runner with two Olympic wins, who he says was the first to train on meat.",
+      "Diogenes Laertius gives the credit to a trainer named Pythagoras instead, and even ancient readers argued about whether that was the famous philosopher. Probably not, since the philosopher was linked to avoiding meat.",
+      "By Roman times, big eating was part of the athlete image. The doctor Galen mocked athletes for a life of eating, sleeping and training, and the wrestler Milo of Croton was said to eat about 20 pounds of meat and 20 of bread a day. That number is legend, not a logbook."
+     ],
+     "verdict": "Dromeus and the shift to meat are reported by ancient authors. Milo's daily menu is a tall tale told hundreds of years after his death.",
+     "guruLine": "The first sports-nutrition debate was figs versus meat, around 500 BCE.",
+     "sources": [
+      {
+       "label": "Pausanias, Description of Greece 6.7.10",
+       "url": "https://www.theoi.com/Text/Pausanias6A.html"
+      },
+      {
+       "label": "Diogenes Laertius, Lives 8.12 to 13",
+       "url": "https://en.wikipedia.org/wiki/Lives_and_Opinions_of_Eminent_Philosophers"
+      },
+      {
+       "label": "Athenaeus, Deipnosophistae 10.412",
+       "url": "https://en.wikipedia.org/wiki/Deipnosophistae"
+      }
+     ],
+     "image": null,
+     "sourceTexts": [
+      {
+       "author": "Pausanias",
+       "work": "Description of Greece",
+       "passage": "6.7.10",
+       "language": "Ancient Greek",
+       "date": "c. 150 to 175 CE"
+      },
+      {
+       "author": "Athenaeus",
+       "work": "Deipnosophistae",
+       "passage": "10.412",
+       "language": "Ancient Greek",
+       "date": "c. 200 CE"
+      }
+     ],
+     "figures": []
+    },
+    {
+     "id": "barley-men",
+     "title": "The Barley Men",
+     "era": "Roman Empire, 1st to 3rd century CE",
+     "kind": "history",
+     "hook": "Romans called gladiators hordearii: barley eaters.",
+     "body": [
+      "The Roman writer Pliny the Elder records the nickname hordearii, barley men, for gladiators. It was not a compliment. Barley was cheap food.",
+      "In 2014, scientists studied the bones of gladiators buried at Ephesus, in what is now Turkey. The chemistry showed a mostly plant-based diet much like ordinary locals of the time, with little sign of a special meat diet.",
+      "The bones also held unusually high levels of strontium. The researchers linked that to a drink of plant ash that Pliny mentions, though that link is a careful guess, not a proven recipe."
+     ],
+     "verdict": "This one is real archaeology: an ancient nickname plus a modern bone study that fits it.",
+     "guruLine": "The arena's fighters were known as the barley men.",
+     "sources": [
+      {
+       "label": "Lösch and others, PLOS ONE (2014): Stable isotope and trace element studies on gladiators from Ephesus",
+       "url": "https://doi.org/10.1371/journal.pone.0110489"
+      },
+      {
+       "label": "Pliny the Elder, Natural History 18.72",
+       "url": "https://en.wikipedia.org/wiki/Natural_History_(Pliny)"
+      },
+      {
+       "label": "Wikipedia: Gladiator, diet",
+       "url": "https://en.wikipedia.org/wiki/Gladiator"
+      }
+     ],
+     "image": "pollice-verso",
+     "sourceTexts": [
+      {
+       "author": "Pliny the Elder",
+       "work": "Natural History",
+       "passage": "18.72",
+       "language": "Latin",
+       "date": "77 CE"
+      }
+     ],
+     "figures": []
+    },
+    {
+     "id": "pythagorean-diet",
+     "title": "The Pythagorean Diet",
+     "era": "Greece and southern Italy, c. 530 BCE onward",
+     "kind": "mixed",
+     "hook": "Before the word vegetarian existed, people said they ate the Pythagorean way.",
+     "body": [
+      "Pythagoras of Samos, the triangle man, led a community at Croton in southern Italy. His followers believed souls could be reborn in animals, and many ancient sources say they avoided meat. They were also famous for refusing beans, for reasons nobody fully agrees on.",
+      "The Roman poet Ovid gave Pythagoras a long speech against eating animals in the Metamorphoses, and that speech kept the idea alive for centuries.",
+      "In English, a meatless diet was called Pythagorean until the 1840s, when the word vegetarian caught on. The Vegetarian Society was founded in England in 1847."
+     ],
+     "verdict": "Pythagoras wrote nothing down. Everything we know was written by others, often centuries later, and they disagree on how strict the rules were.",
+     "guruLine": "Vegetarians were called Pythagoreans until the 1840s.",
+     "sources": [
+      {
+       "label": "Stanford Encyclopedia of Philosophy: Pythagoras",
+       "url": "https://plato.stanford.edu/entries/pythagoras/"
+      },
+      {
+       "label": "Ovid, Metamorphoses book 15",
+       "url": "https://en.wikipedia.org/wiki/Metamorphoses"
+      },
+      {
+       "label": "Wikipedia: History of vegetarianism",
+       "url": "https://en.wikipedia.org/wiki/History_of_vegetarianism"
+      }
+     ],
+     "image": "pythagoreans-sunrise",
+     "sourceTexts": [
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "15.60 to 478",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      }
+     ],
+     "figures": []
+    },
+    {
+     "id": "banting",
+     "title": "Banting: The Undertaker's Diet",
+     "era": "London, 1863",
+     "kind": "history",
+     "hook": "The first diet bestseller was written by a coffin maker.",
+     "body": [
+      "William Banting was a well-known London undertaker who struggled with his weight. In 1862 his ear surgeon, William Harvey, suggested he cut out bread, sugar, beer and potatoes.",
+      "Banting wrote up his experience in a pamphlet, Letter on Corpulence, Addressed to the Public, in 1863. It sold so widely that to bant became a verb for dieting.",
+      "Swedish still uses banta to mean to diet. Modern low-carb writers often name Banting as their great-grandfather."
+     ],
+     "verdict": "Fully documented history. The pamphlet still exists and you can read it online.",
+     "guruLine": "In Swedish, to diet is still banta, after a Victorian undertaker.",
+     "sources": [
+      {
+       "label": "Wikipedia: William Banting",
+       "url": "https://en.wikipedia.org/wiki/William_Banting"
+      },
+      {
+       "label": "Banting, Letter on Corpulence (1863), full text",
+       "url": "https://archive.org/search?query=Letter+on+Corpulence"
+      }
+     ],
+     "image": "banting",
+     "sourceTexts": [
+      {
+       "author": "William Banting",
+       "work": "Letter on Corpulence",
+       "passage": "",
+       "language": "English",
+       "date": "1863"
+      }
+     ],
+     "figures": []
+    },
+    {
+     "id": "cereal-crusaders",
+     "title": "The Cereal Crusaders",
+     "era": "United States, 1830s to 1900s",
+     "kind": "history",
+     "hook": "Graham crackers and corn flakes both started as health crusades.",
+     "body": [
+      "In the 1830s a preacher named Sylvester Graham toured America preaching a plain diet of whole-wheat bread, vegetables and water. Graham flour, and later the graham cracker, carry his name.",
+      "At the Battle Creek Sanitarium in Michigan, Dr. John Harvey Kellogg and his brother Will Keith Kellogg developed flaked cereals in the 1890s as bland food for patients.",
+      "Will Keith added sugar and founded the company that sells Kellogg's Corn Flakes, which the brothers fought over for years."
+     ],
+     "verdict": "Documented history, with plenty of strange ideas from the time that nobody follows today.",
+     "guruLine": "Corn flakes were invented at a health spa.",
+     "sources": [
+      {
+       "label": "Wikipedia: Sylvester Graham",
+       "url": "https://en.wikipedia.org/wiki/Sylvester_Graham"
+      },
+      {
+       "label": "Wikipedia: John Harvey Kellogg",
+       "url": "https://en.wikipedia.org/wiki/John_Harvey_Kellogg"
+      }
+     ],
+     "image": null,
+     "sourceTexts": [],
+     "figures": []
+    },
+    {
+     "id": "mediterranean",
+     "title": "The Mediterranean Way",
+     "era": "Crete and southern Italy, 1948 to today",
+     "kind": "history",
+     "hook": "It started with a 1948 survey of what people in Crete ate after the war.",
+     "body": [
+      "In 1948 the Rockefeller Foundation sent researchers to Crete to study living conditions after World War II. Leland Allbaugh's report described a diet heavy in olive oil, bread, vegetables, beans and fruit.",
+      "The American scientist Ancel Keys was struck by heart-health patterns in southern Europe. In 1958 he launched the Seven Countries Study, and with his wife Margaret, a chemist, wrote popular cookbooks, including How to Eat Well and Stay Well the Mediterranean Way in 1975. The couple lived part of the year in Pioppi, Italy.",
+      "In 2010 UNESCO added the Mediterranean diet to its list of Intangible Cultural Heritage, as a way of life and not just a menu."
+     ],
+     "verdict": "Documented history. The science around it has been studied and argued over for decades, and this card does not make any health claim.",
+     "guruLine": "The Mediterranean diet is on UNESCO's heritage list, next to flamenco.",
+     "sources": [
+      {
+       "label": "Wikipedia: Mediterranean diet",
+       "url": "https://en.wikipedia.org/wiki/Mediterranean_diet"
+      },
+      {
+       "label": "Wikipedia: Ancel Keys",
+       "url": "https://en.wikipedia.org/wiki/Ancel_Keys"
+      },
+      {
+       "label": "UNESCO: Mediterranean diet",
+       "url": "https://ich.unesco.org/en/RL/mediterranean-diet-00884"
+      }
+     ],
+     "image": null,
+     "sourceTexts": [],
+     "figures": []
+    },
+    {
+     "id": "keto-origins",
+     "title": "Keto's Hospital Origins",
+     "era": "United States, 1921 onward",
+     "kind": "history",
+     "hook": "Keto was invented in a hospital, for children, a century before it hit the gym.",
+     "body": [
+      "Fasting was used against epilepsy as far back as the Hippocratic writings. In the 1910s an American osteopath, Hugh Conklin, reportedly a follower of the fitness showman Bernarr Macfadden, put patients on long water fasts.",
+      "In 1921 Dr. Russell Wilder of the Mayo Clinic proposed a high-fat, very low-carb diet that could mimic fasting without starving, and gave it the name ketogenic diet. It was used for epilepsy until new drugs took over.",
+      "It returned in 1994, when the film director Jim Abrahams told the story of his son Charlie on television. Low-carb eating for weight loss is a separate line, popularized by Robert Atkins' 1972 book."
+     ],
+     "verdict": "Documented medical history. It was a hospital treatment run by doctors, which is still the setting for its medical use.",
+     "guruLine": "The word ketogenic diet was coined at the Mayo Clinic in 1921.",
+     "sources": [
+      {
+       "label": "Wikipedia: Ketogenic diet, history",
+       "url": "https://en.wikipedia.org/wiki/Ketogenic_diet#History"
+      },
+      {
+       "label": "Wheless, History of the ketogenic diet, Epilepsia (2008)",
+       "url": "https://doi.org/10.1111/j.1528-1167.2008.01821.x"
+      }
+     ],
+     "image": null,
+     "sourceTexts": [],
+     "figures": []
+    },
+    {
+     "id": "fasting",
+     "title": "Fast Times: The Story of Intermittent Fasting",
+     "era": "Ancient to 2012",
+     "kind": "history",
+     "hook": "One of the oldest food rules there is got a modern name in 2012.",
+     "body": [
+      "Fasting runs through almost every faith: Ramadan, Yom Kippur, Lent, Orthodox fast days, Hindu and Buddhist observances. For most of history it was about the spirit, not the waistline.",
+      "Around 1900, physical-culture showmen turned it into a fitness idea. Bernarr Macfadden preached fasting in his magazines, and the novelist Upton Sinclair wrote The Fasting Cure in 1911.",
+      "The modern versions came from the internet and TV. Martin Berkhan's Leangains blog spread the 16:8 eating window in the 2000s, and Michael Mosley's 2012 BBC documentary Eat, Fast and Live Longer launched the 5:2 diet."
+     ],
+     "verdict": "Documented history. This card tells where the idea came from; it does not recommend it.",
+     "guruLine": "The 5:2 diet began as a BBC documentary in 2012.",
+     "sources": [
+      {
+       "label": "Wikipedia: Intermittent fasting",
+       "url": "https://en.wikipedia.org/wiki/Intermittent_fasting"
+      },
+      {
+       "label": "Wikipedia: Michael Mosley",
+       "url": "https://en.wikipedia.org/wiki/Michael_Mosley"
+      },
+      {
+       "label": "Wikipedia: Bernarr Macfadden",
+       "url": "https://en.wikipedia.org/wiki/Bernarr_Macfadden"
+      }
+     ],
+     "image": null,
+     "sourceTexts": [],
+     "figures": []
+    },
+    {
+     "id": "name-of-asclepius",
+     "title": "What Asclepius' Name Means",
+     "era": "From a 10th-century Greek dictionary",
+     "kind": "mixed",
+     "hook": "A Greek dictionary heard tough and gentle in the healer's name.",
+     "body": [
+      "The Suda explains the name Asclepius as a blend of two Greek words, one for tough and one for gentle, because he kept bodies strong and soothed them.",
+      "It adds that doctors were called Asklepiadai after him, as if they all belonged to his family."
+     ],
+     "verdict": "An ancient guess at a word's origin. Modern scholars do not agree on where the name comes from.",
+     "guruLine": "An old dictionary says the healer's name means tough and gentle.",
+     "sourceTexts": [
+      {
+       "author": "The Suda",
+       "work": "Greek dictionary",
+       "passage": "entry \"Asklepiades\"",
+       "language": "Byzantine Greek",
+       "date": "10th century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Theoi: Asclepius",
+       "url": "https://www.theoi.com/Ouranios/Asklepios.html"
+      }
+     ],
+     "figures": [
+      "Asclepius"
+     ],
+     "image": null
+    },
+    {
+     "id": "hypnos",
+     "title": "Hypnos, the God Who Put Zeus to Sleep",
+     "era": "Myth, told from c. 750 to 700 BCE",
+     "kind": "myth",
+     "hook": "Sleep is gentle. Even so, the king of the gods could not resist him.",
+     "body": [
+      "Hypnos is Sleep himself, the brother of Death. Hesiod says the two live together in the underworld, and that Sleep walks the earth calmly and is kind to people.",
+      "In the Iliad, Hera asks him to put Zeus to sleep so she can help the Greeks. He is afraid, because the last time he tried it Zeus wanted to throw him into the sea. She wins him over by promising him one of the Graces as his wife."
+     ],
+     "verdict": "Myth. Our word hypnosis comes from his name.",
+     "guruLine": "Hypnosis is named after the Greek god of sleep.",
+     "sourceTexts": [
+      {
+       "author": "Homer",
+       "work": "Iliad",
+       "passage": "14.231 to 291",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      },
+      {
+       "author": "Hesiod",
+       "work": "Theogony",
+       "passage": "755 to 766",
+       "language": "Ancient Greek",
+       "date": "c. 700 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Hypnos",
+       "url": "https://en.wikipedia.org/wiki/Hypnos"
+      }
+     ],
+     "figures": [
+      "Hypnos",
+      "Thanatos",
+      "Hera",
+      "Zeus",
+      "Pasithea"
+     ],
+     "image": null
+    },
+    {
+     "id": "nyx",
+     "title": "Nyx, the Night That Zeus Feared",
+     "era": "Myth, told from c. 700 BCE",
+     "kind": "myth",
+     "hook": "Zeus called off a chase so he would not upset Night.",
+     "body": [
+      "Hesiod says Nyx, Night, was one of the first beings, born from Chaos. Among her children are Sleep, Death and the whole tribe of Dreams.",
+      "Homer says that when Zeus chased Hypnos in a rage, Sleep ran to his mother. Zeus stopped, because he did not want to displease swift Night."
+     ],
+     "verdict": "Myth.",
+     "guruLine": "Zeus once gave up a chase because he did not want to upset Night.",
+     "sourceTexts": [
+      {
+       "author": "Hesiod",
+       "work": "Theogony",
+       "passage": "123 to 125, 211 to 225",
+       "language": "Ancient Greek",
+       "date": "c. 700 BCE"
+      },
+      {
+       "author": "Homer",
+       "work": "Iliad",
+       "passage": "14.256 to 261",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Nyx",
+       "url": "https://en.wikipedia.org/wiki/Nyx"
+      }
+     ],
+     "figures": [
+      "Nyx",
+      "Hypnos",
+      "Thanatos",
+      "Chaos",
+      "Zeus"
+     ],
+     "image": null
+    },
+    {
+     "id": "morpheus",
+     "title": "Morpheus, the Shape of Dreams",
+     "era": "Myth, told from c. 2 to 17 CE",
+     "kind": "myth",
+     "hook": "One of Sleep's thousand sons could look like anyone you love.",
+     "body": [
+      "Ovid describes the cave of Sleep: silent, dim, with poppies at the door and a slow stream that whispers you to rest. Sleep has a thousand sons.",
+      "Morpheus is the best at copying people: their walk, their voice, their clothes. He visits Alcyone in a dream, in the form of her husband Ceyx, to tell her he was lost at sea. His brothers take the shapes of animals and of things."
+     ],
+     "verdict": "Myth, known mainly from Ovid's Latin poem.",
+     "guruLine": "Morphine is named after Morpheus, who shapes dreams.",
+     "sourceTexts": [
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "11.592 to 709",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Morpheus",
+       "url": "https://en.wikipedia.org/wiki/Morpheus"
+      }
+     ],
+     "figures": [
+      "Morpheus",
+      "Somnus",
+      "Phobetor",
+      "Phantasos",
+      "Alcyone"
+     ],
+     "image": null
+    }
+   ]
+  },
+  {
+   "id": "siren",
+   "name": "The Siren",
+   "roman": "Siren",
+   "domain": "Sea, breath, swimming",
+   "intro": "The Siren's catalog covers sea gods, swimmers, divers and shape-shifting wrestlers of the deep.",
+   "entries": [
+    {
+     "id": "odysseus-sirens",
+     "title": "Odysseus and the Sirens",
+     "era": "Myth, told from c. 750 to 700 BCE",
+     "kind": "myth",
+     "hook": "Wax in the crew's ears, and the captain tied to the mast.",
+     "body": [
+      "Circe warned Odysseus about the Sirens, whose song lured sailors to die on their meadow of bones. He plugged his crew's ears with beeswax and had himself tied to the mast so he could hear it safely.",
+      "In Homer they sing that they know everything that happened at Troy and everything on earth. They promised knowledge, not romance."
+     ],
+     "verdict": "Myth. Our earliest source here is Homer, c. 750 to 700 BCE.",
+     "guruLine": "Homer's Sirens tempted sailors with knowledge.",
+     "sourceTexts": [
+      {
+       "author": "Homer",
+       "work": "Odyssey",
+       "passage": "12.37 to 54, 12.158 to 200",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Siren (mythology)",
+       "url": "https://en.wikipedia.org/wiki/Siren_(mythology)"
+      }
+     ],
+     "figures": [
+      "Odysseus",
+      "Circe"
+     ],
+     "image": null
+    },
+    {
+     "id": "orpheus-sirens",
+     "title": "Orpheus Outsings the Sirens",
+     "era": "Myth, told from 3rd century BCE",
+     "kind": "myth",
+     "hook": "The Argonauts beat the Sirens with a louder song.",
+     "body": [
+      "When the Argo passed the Sirens, Orpheus played his lyre so fast and loud that it drowned out their voices.",
+      "One sailor, Butes, jumped overboard anyway. Aphrodite rescued him and set him down in Sicily."
+     ],
+     "verdict": "Myth. Our earliest source here is Apollonius of Rhodes, 3rd century BCE.",
+     "guruLine": "Orpheus drowned out the Sirens with a louder song.",
+     "sourceTexts": [
+      {
+       "author": "Apollonius of Rhodes",
+       "work": "Argonautica",
+       "passage": "4.891 to 921",
+       "language": "Ancient Greek",
+       "date": "3rd century BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Butes",
+       "url": "https://en.wikipedia.org/wiki/Butes"
+      }
+     ],
+     "figures": [
+      "Orpheus",
+      "Butes",
+      "Aphrodite"
+     ],
+     "image": null
+    },
+    {
+     "id": "siren-origins",
+     "title": "Bird Women, Not Mermaids",
+     "era": "Myth, later changes",
+     "kind": "myth",
+     "hook": "The first Sirens had feathers, not tails.",
+     "body": [
+      "Greek art shows Sirens as birds with women's heads. Ovid says they were Persephone's companions, given wings to search for her after Hades took her. Their father was the river god Achelous and their mother a Muse.",
+      "The fish-tailed Siren shows up in the Latin Book of Monsters, around the 700s CE, and slowly replaced the bird version."
+     ],
+     "verdict": "Myth, which changed over 1,500 years.",
+     "guruLine": "Sirens grew tails only in the Middle Ages.",
+     "sourceTexts": [
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "5.551 to 563",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      },
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "Epitome 7.18",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      },
+      {
+       "author": "Liber Monstrorum",
+       "work": "Book of Monsters",
+       "passage": "1.6",
+       "language": "Latin",
+       "date": "8th century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Siren (mythology)",
+       "url": "https://en.wikipedia.org/wiki/Siren_(mythology)"
+      }
+     ],
+     "figures": [
+      "Achelous",
+      "Persephone",
+      "Muses"
+     ],
+     "image": null
+    },
+    {
+     "id": "sirens-muses",
+     "title": "The Sirens Against the Muses",
+     "era": "Myth, told from c. 150 to 175 CE",
+     "kind": "myth",
+     "hook": "A singing contest cost the Sirens their feathers.",
+     "body": [
+      "Hera persuaded the Sirens to challenge the Muses to a singing contest. The Muses won, plucked out the Sirens' feathers and made crowns of them.",
+      "Pausanias heard this story in Boeotia and saw a statue of Hera holding Sirens in her hand."
+     ],
+     "verdict": "Myth. Our earliest source here is Pausanias, c. 150 to 175 CE.",
+     "guruLine": "The Muses wore crowns of Siren feathers.",
+     "sourceTexts": [
+      {
+       "author": "Pausanias",
+       "work": "Description of Greece",
+       "passage": "9.34.3",
+       "language": "Ancient Greek",
+       "date": "c. 150 to 175 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Siren (mythology)",
+       "url": "https://en.wikipedia.org/wiki/Siren_(mythology)"
+      }
+     ],
+     "figures": [
+      "Muses",
+      "Hera"
+     ],
+     "image": null
+    },
+    {
+     "id": "parthenope",
+     "title": "Parthenope and the Torch Race",
+     "era": "Naples",
+     "kind": "mixed",
+     "hook": "A Siren washed ashore, and a city held races in her honor.",
+     "body": [
+      "After Odysseus sailed past, the Sirens threw themselves into the sea. The body of one, Parthenope, washed ashore where Naples now stands. The city's old name was Parthenope.",
+      "Lycophron and Strabo say the people of Naples honored her tomb with a yearly torch race."
+     ],
+     "verdict": "Myth tied to a real city cult and real torch races.",
+     "guruLine": "Naples was named after a Siren and honored her with a relay race.",
+     "sourceTexts": [
+      {
+       "author": "Lycophron",
+       "work": "Alexandra",
+       "passage": "717 to 737",
+       "language": "Ancient Greek",
+       "date": "3rd or 2nd century BCE"
+      },
+      {
+       "author": "Strabo",
+       "work": "Geography",
+       "passage": "5.4.7",
+       "language": "Ancient Greek",
+       "date": "c. 20 CE"
+      },
+      {
+       "author": "Hyginus",
+       "work": "Fabulae",
+       "passage": "141",
+       "language": "Latin",
+       "date": "1st or 2nd century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Parthenope (mythology)",
+       "url": "https://en.wikipedia.org/wiki/Parthenope_(mythology)"
+      }
+     ],
+     "figures": [
+      "Parthenope",
+      "Odysseus"
+     ],
+     "image": null
+    },
+    {
+     "id": "heracles-achelous",
+     "title": "Heracles Wrestles the River",
+     "era": "Myth, Latin and Greek",
+     "kind": "myth",
+     "hook": "The Sirens' father fought Heracles as a snake, then a bull.",
+     "body": [
+      "Heracles and the river god Achelous both wanted to marry Deianira. They wrestled, and Achelous turned into a snake, then a bull.",
+      "Heracles tore off one of his horns. Ovid says nymphs filled it with fruit and flowers, and it became the horn of plenty."
+     ],
+     "verdict": "Myth. Our earliest source here is Ovid, c. 2 to 17 CE.",
+     "guruLine": "The horn of plenty came from a wrestling match.",
+     "sourceTexts": [
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "9.1 to 97",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      },
+      {
+       "author": "Sophocles",
+       "work": "Women of Trachis",
+       "passage": "1 to 27",
+       "language": "Ancient Greek",
+       "date": "5th century BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Achelous",
+       "url": "https://en.wikipedia.org/wiki/Achelous"
+      }
+     ],
+     "figures": [
+      "Heracles",
+      "Achelous",
+      "Deianira"
+     ],
+     "image": null
+    },
+    {
+     "id": "leucothea",
+     "title": "Leucothea's Veil",
+     "era": "Myth, told from c. 750 to 700 BCE",
+     "kind": "myth",
+     "hook": "Shipwrecked, Odysseus swam for two days with a goddess' scarf.",
+     "body": [
+      "Poseidon smashed Odysseus' raft. The sea goddess Leucothea, once the mortal Ino, rose as a seabird and gave him her veil, telling him to strip, tie it on and swim.",
+      "He swam two days and nights before reaching Phaeacia, where he crawled under a bush and slept."
+     ],
+     "verdict": "Myth. Our earliest source here is Homer, c. 750 to 700 BCE.",
+     "guruLine": "Odysseus' longest swim lasted two days.",
+     "sourceTexts": [
+      {
+       "author": "Homer",
+       "work": "Odyssey",
+       "passage": "5.333 to 463",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Ino (Greek mythology)",
+       "url": "https://en.wikipedia.org/wiki/Ino_(Greek_mythology)"
+      }
+     ],
+     "figures": [
+      "Leucothea",
+      "Ino",
+      "Poseidon",
+      "Odysseus"
+     ],
+     "image": null
+    },
+    {
+     "id": "glaucus",
+     "title": "Glaucus, the Fisherman Who Became a Sea God",
+     "era": "Myth, Latin",
+     "kind": "myth",
+     "hook": "He tasted a strange grass, and the sea called him.",
+     "body": [
+      "Glaucus, a fisherman, saw his catch flop back to life on a patch of grass. He tasted it, felt an urge for the sea and dived in.",
+      "Ocean and Tethys made him a sea god with a fish tail and a green beard."
+     ],
+     "verdict": "Myth. Our earliest source here is Ovid, c. 2 to 17 CE.",
+     "guruLine": "Glaucus was a fisherman who grew a tail.",
+     "sourceTexts": [
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "13.898 to 968",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      },
+      {
+       "author": "Pausanias",
+       "work": "Description of Greece",
+       "passage": "9.22.7",
+       "language": "Ancient Greek",
+       "date": "c. 150 to 175 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Glaucus",
+       "url": "https://en.wikipedia.org/wiki/Glaucus"
+      }
+     ],
+     "figures": [
+      "Oceanus",
+      "Tethys",
+      "Scylla"
+     ],
+     "image": null
+    },
+    {
+     "id": "thetis-peleus",
+     "title": "Thetis Wrestles Peleus",
+     "era": "Myth, told from 1st or 2nd century CE",
+     "kind": "myth",
+     "hook": "To win a sea goddess, a hero had to hold on through every shape she took.",
+     "body": [
+      "The Nereid Thetis did not want to marry the mortal Peleus. The centaur Chiron told him to grab her and hold tight.",
+      "She turned into fire, then water, then a wild beast, but he didn't let go. Their son was Achilles."
+     ],
+     "verdict": "Myth. Our earliest source here is Apollodorus, 1st or 2nd century CE.",
+     "guruLine": "Achilles' parents met in a wrestling hold.",
+     "sourceTexts": [
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "3.13.5",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      },
+      {
+       "author": "Ovid",
+       "work": "Metamorphoses",
+       "passage": "11.221 to 265",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Thetis",
+       "url": "https://en.wikipedia.org/wiki/Thetis"
+      }
+     ],
+     "figures": [
+      "Thetis",
+      "Peleus",
+      "Chiron",
+      "Nereids"
+     ],
+     "image": null
+    },
+    {
+     "id": "proteus",
+     "title": "Holding Proteus",
+     "era": "Myth, told from c. 750 to 700 BCE",
+     "kind": "myth",
+     "hook": "To get answers from the Old Man of the Sea, you have to pin him.",
+     "body": [
+      "Stuck in Egypt, Menelaus hid under sealskins among Proteus' seals. When the old sea god napped, he grabbed him.",
+      "Proteus became a lion, a snake, a leopard, a boar, water and a tree, but Menelaus held on, and Proteus had to answer. Protean comes from his name."
+     ],
+     "verdict": "Myth. Our earliest source here is Homer, c. 750 to 700 BCE.",
+     "guruLine": "Protean, meaning changeable, comes from Proteus.",
+     "sourceTexts": [
+      {
+       "author": "Homer",
+       "work": "Odyssey",
+       "passage": "4.351 to 570",
+       "language": "Ancient Greek",
+       "date": "c. 750 to 700 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Proteus",
+       "url": "https://en.wikipedia.org/wiki/Proteus"
+      }
+     ],
+     "figures": [
+      "Menelaus",
+      "Eidothea"
+     ],
+     "image": null
+    },
+    {
+     "id": "hero-leander",
+     "title": "Hero and Leander",
+     "era": "Hellespont",
+     "kind": "mixed",
+     "hook": "Every night he swam the Hellespont to his love.",
+     "body": [
+      "Leander swam across the Hellespont each night to Hero, a priestess of Aphrodite, guided by her lamp. One stormy night the lamp blew out and he drowned.",
+      "In 1810 the poet Lord Byron swam the strait, about 6 km with the currents, to prove it could be done. People still race across it every year."
+     ],
+     "verdict": "Myth, though Byron's swim is history.",
+     "guruLine": "Lord Byron swam the Hellespont in 1810.",
+     "sourceTexts": [
+      {
+       "author": "Musaeus",
+       "work": "Hero and Leander",
+       "passage": "",
+       "language": "Ancient Greek",
+       "date": "5th or 6th century CE"
+      },
+      {
+       "author": "Ovid",
+       "work": "Heroides",
+       "passage": "18 to 19",
+       "language": "Latin",
+       "date": "c. 2 to 17 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Hero and Leander",
+       "url": "https://en.wikipedia.org/wiki/Hero_and_Leander"
+      }
+     ],
+     "figures": [
+      "Hero",
+      "Leander",
+      "Aphrodite"
+     ],
+     "image": null
+    },
+    {
+     "id": "scyllias",
+     "title": "Scyllias, the Diver",
+     "era": "Greece, 480 BCE",
+     "kind": "legend",
+     "hook": "A diver was said to have swum 15 km underwater. Herodotus didn't buy it.",
+     "body": [
+      "Scyllias of Scione was the best diver of his day. Herodotus says he deserted the Persian fleet to warn the Greeks, and people said he swam 80 stadia, about 15 km, underwater.",
+      "Herodotus' own opinion: he probably came by boat. Pausanias says Scyllias and his daughter Hydna cut Persian anchor ropes in a storm."
+     ],
+     "verdict": "Scyllias was real. The underwater swim is legend, and the ancient historian said so.",
+     "guruLine": "Herodotus himself fact-checked the diver legend.",
+     "sourceTexts": [
+      {
+       "author": "Herodotus",
+       "work": "Histories",
+       "passage": "8.8",
+       "language": "Ancient Greek",
+       "date": "c. 430 BCE"
+      },
+      {
+       "author": "Pausanias",
+       "work": "Description of Greece",
+       "passage": "10.19.1 to 2",
+       "language": "Ancient Greek",
+       "date": "c. 150 to 175 CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Pausanias, Description of Greece 10.19",
+       "url": "https://www.theoi.com/Text/Pausanias10B.html"
+      }
+     ],
+     "figures": [
+      "Hydna"
+     ],
+     "image": null
+    },
+    {
+     "id": "arion",
+     "title": "Arion and the Dolphin",
+     "era": "Greece, c. 600 BCE",
+     "kind": "legend",
+     "hook": "A singer jumped overboard and rode a dolphin to shore.",
+     "body": [
+      "Herodotus tells how sailors robbed the famous singer Arion. He asked to sing one last song in full costume, then jumped into the sea.",
+      "A dolphin carried him to shore at Taenarum, and a bronze statue of a man on a dolphin stood there."
+     ],
+     "verdict": "Legend about a real poet, told by a historian.",
+     "guruLine": "Herodotus records a singer saved by a dolphin.",
+     "sourceTexts": [
+      {
+       "author": "Herodotus",
+       "work": "Histories",
+       "passage": "1.23 to 24",
+       "language": "Ancient Greek",
+       "date": "c. 430 BCE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Arion",
+       "url": "https://en.wikipedia.org/wiki/Arion"
+      }
+     ],
+     "figures": [
+      "Arion",
+      "Periander"
+     ],
+     "image": null
+    },
+    {
+     "id": "melusine",
+     "title": "Melusine",
+     "era": "Medieval France, 1393",
+     "kind": "legend",
+     "hook": "A French noble family claimed a water spirit as its ancestor.",
+     "body": [
+      "Jean d'Arras wrote the story of Melusine for the Duke of Berry in 1393. She married a nobleman on condition that he never see her on Saturdays, when she became a serpent or fish from the waist down.",
+      "He looked, and she flew away. The Lusignan family, kings of Cyprus and Jerusalem, claimed her as their ancestor."
+     ],
+     "verdict": "Medieval legend, written in Old French, showing how Sirens became mermaids.",
+     "guruLine": "A medieval royal family claimed a mermaid ancestor.",
+     "sourceTexts": [
+      {
+       "author": "Jean d'Arras",
+       "work": "Roman de Mélusine",
+       "passage": "",
+       "language": "Old French",
+       "date": "1393"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Wikipedia: Melusine",
+       "url": "https://en.wikipedia.org/wiki/Melusine"
+      }
+     ],
+     "figures": [
+      "Melusine"
+     ],
+     "image": null
+    },
+    {
+     "id": "muscle-beach",
+     "title": "Muscle Beach",
+     "era": "Santa Monica and Venice, California, 1930s to today",
+     "kind": "history",
+     "hook": "Modern gym culture was born on a wooden platform by the sea.",
+     "body": [
+      "In the 1930s, gymnasts and acrobats began gathering on a platform on the sand south of the Santa Monica Pier. Crowds came to watch human pyramids, hand balancing and weightlifting.",
+      "Regulars included Jack LaLanne, Steve Reeves, Joe Gold and Abbye Pudgy Stockton, one of the first famous women lifters. The city shut the original site down in 1959.",
+      "The scene moved a few miles to Venice Beach, where Joe Gold opened Gold's Gym in 1965. The young Arnold Schwarzenegger trained there in the 1970s, and the Venice outdoor gym still runs today."
+     ],
+     "verdict": "Documented history.",
+     "guruLine": "Gold's Gym grew out of a beach where acrobats showed off in the 1930s.",
+     "sources": [
+      {
+       "label": "Wikipedia: Muscle Beach",
+       "url": "https://en.wikipedia.org/wiki/Muscle_Beach"
+      },
+      {
+       "label": "Wikipedia: Abbye Stockton",
+       "url": "https://en.wikipedia.org/wiki/Abbye_Stockton"
+      }
+     ],
+     "image": null,
+     "sourceTexts": [],
+     "figures": []
+    },
+    {
+     "id": "siren-names",
+     "title": "The Names of the Sirens",
+     "era": "From a 10th-century Greek dictionary",
+     "kind": "myth",
+     "hook": "One played the lyre, one sang, one played the flute.",
+     "body": [
+      "Homer does not name his Sirens. Later writers did. Apollodorus calls them Pisinoe, Aglaope and Thelxiepia, daughters of the river god Achelous and the Muse Melpomene, and makes them a trio with lyre, voice and flute.",
+      "The Suda, a 10th-century dictionary, gives a different list: Thelxiepeia, Peisinoe and Ligeia."
+     ],
+     "verdict": "Myth. The names change from one writer to the next.",
+     "guruLine": "In one telling the Sirens were a three-piece band.",
+     "sourceTexts": [
+      {
+       "author": "Apollodorus",
+       "work": "Library",
+       "passage": "Epitome 7.18",
+       "language": "Ancient Greek",
+       "date": "1st or 2nd century CE"
+      },
+      {
+       "author": "The Suda",
+       "work": "Greek dictionary",
+       "passage": "entry \"Seirenas\"",
+       "language": "Byzantine Greek",
+       "date": "10th century CE"
+      }
+     ],
+     "sources": [
+      {
+       "label": "Theoi: the Sirens",
+       "url": "https://www.theoi.com/Pontios/Seirenes.html"
+      }
+     ],
+     "figures": [
+      "Achelous",
+      "Melpomene"
+     ],
+     "image": null
+    }
+   ]
+  }
+ ],
+ "images": {
+  "milo-meynier": {
+   "title": "Milo of Croton Attacked by a Lion",
+   "artist": "Charles Meynier",
+   "date": "1795",
+   "where": "Private collection",
+   "commons": "https://commons.wikimedia.org/wiki/File:Charles_Meynier_-_Milo_of_Croton_Attacked_by_a_Lion,_1795.jpg",
+   "license": "Public domain (PD-Art; artist died 1832)",
+   "file": "milo-meynier.jpg"
+  },
+  "pollice-verso": {
+   "title": "Pollice Verso (Thumbs Down)",
+   "artist": "Jean-Léon Gérôme",
+   "date": "1872",
+   "where": "Phoenix Art Museum",
+   "commons": "https://commons.wikimedia.org/wiki/File:Jean-Leon_Gerome_Pollice_Verso.jpg",
+   "license": "Public domain (PD-Art; artist died 1904)",
+   "file": "pollice-verso.jpg"
+  },
+  "pythagoreans-sunrise": {
+   "title": "Pythagoreans Celebrate Sunrise",
+   "artist": "Fyodor Bronnikov",
+   "date": "1869",
+   "where": "State Tretyakov Gallery, Moscow",
+   "commons": "https://commons.wikimedia.org/wiki/File:Bronnikov_gimnpifagoreizev.jpg",
+   "license": "Public domain (PD-Art; artist died 1902)",
+   "file": "pythagoreans-sunrise.jpg"
+  },
+  "banting": {
+   "title": "Portrait of William Banting",
+   "artist": "Unknown, 19th century",
+   "date": "1860s",
+   "where": "",
+   "commons": "https://commons.wikimedia.org/wiki/File:William_Banting.jpg",
+   "license": "Public domain (PD-old)",
+   "file": "banting.jpg"
+  },
+  "hercules-lion": {
+   "title": "Hercules Fighting the Nemean Lion",
+   "artist": "Francisco de Zurbarán",
+   "date": "1634",
+   "where": "Museo del Prado, Madrid",
+   "commons": "https://commons.wikimedia.org/wiki/File:H%C3%A9rcules_lucha_con_el_le%C3%B3n_de_Nemea,_por_Zurbar%C3%A1n.jpg",
+   "license": "Public domain (PD-Art; artist died 1664)",
+   "file": "hercules-lion.jpg"
+  },
+  "wrath-achilles": {
+   "title": "The Anger of Achilles",
+   "artist": "Jacques-Louis David",
+   "date": "1819",
+   "where": "Kimbell Art Museum, Fort Worth",
+   "commons": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Anger_of_Achilles_-_Google_Art_Project.jpg",
+   "license": "Public domain (PD-Art; artist died 1825)",
+   "file": "wrath-achilles.jpg"
+  },
+  "zurkhaneh": {
+   "title": "Zurkhaneh athletes",
+   "artist": "Antoin Sevruguin (photograph)",
+   "date": "late 1800s",
+   "where": "Tehran",
+   "commons": "https://commons.wikimedia.org/wiki/File:Antoin_Sevruguin_zoorkhaneh2.jpg",
+   "license": "Public domain (PD-old; photographer died 1933)",
+   "file": "zurkhaneh.jpg"
+  }
+ }
+}

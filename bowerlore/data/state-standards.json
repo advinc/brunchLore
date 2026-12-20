@@ -1,0 +1,2527 @@
+[
+ {
+  "state": "Alabama",
+  "agency": "Alabama State Department of Education",
+  "standardsName": "Alabama Courses of Study",
+  "links": [
+   {
+    "title": "Alabama Courses of Study",
+    "url": "https://www.alabamaachieves.org/acad-stand/",
+    "note": "Courses of study for every subject."
+   }
+  ],
+  "history": "Alabama publishes its standards as the Alabama Courses of Study, one for each subject.",
+  "tests": {
+   "summary": "ACAP Summative: English language arts and maths in grades 2-8; science in grades 4, 6 and 8.",
+   "measures": "The Alabama Course of Study Standards.",
+   "url": "https://www.alabamaachieves.org/wp-content/uploads/2026/01/ASMT_20260109_ACAPSummativeParentGuide-English_v1.pdf",
+   "tested": {
+    "English language arts": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "maths": [
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "4",
+     "6",
+     "8"
+    ]
+   }
+  }
+ },
+ {
+  "state": "Alaska",
+  "agency": "Alaska Department of Education & Early Development",
+  "standardsName": "Alaska Content Standards",
+  "links": [
+   {
+    "title": "Alaska Content Standards",
+    "url": "https://education.alaska.gov/standards",
+    "note": "Alaska's standards for every subject."
+   }
+  ],
+  "history": "Alaska adopted its own English and math standards in June 2012.",
+  "tests": {
+   "summary": "AK STAR: English language arts and maths, grades 3-9. Alaska Science Assessment: grades 5, 8 and 10.",
+   "measures": "The Alaska English Language Arts and Mathematics Standards, and the K-12 Science Standards for Alaska.",
+   "url": "https://education.alaska.gov/assessments/Quick_Guide_to_Required_Statewide_Assessments.pdf",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9"
+    ],
+    "science": [
+     "5",
+     "8",
+     "10"
+    ]
+   }
+  }
+ },
+ {
+  "state": "Arizona",
+  "agency": "Arizona Department of Education",
+  "standardsName": "Arizona Academic Standards",
+  "links": [
+   {
+    "title": "All subjects: Arizona Academic Standards",
+    "url": "https://www.azed.gov/standards-practices",
+    "note": "The hub: every subject's standards."
+   },
+   {
+    "title": "Mathematics",
+    "url": "https://www.azed.gov/node/10495",
+    "note": "Maths standards only."
+   },
+   {
+    "title": "Science",
+    "url": "https://www.azed.gov/node/10497",
+    "note": "Science standards only."
+   }
+  ],
+  "history": "The State Board adopted Arizona's math standards in December 2016 and its science standards in October 2018.",
+  "tests": {
+   "summary": "AASA: English language arts and maths in grades 3-8. AzSCI: science in grades 5, 8 and 11. Also ACT Aspire, ACT, AZELLA (English proficiency) and MSAA (alternate).",
+   "measures": "The Arizona English Language Arts and Mathematics Standards (adopted 2016), and the Arizona Science Standards.",
+   "url": "https://cms.azed.gov/assessment/aasa",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "5",
+     "8",
+     "11"
+    ]
+   }
+  }
+ },
+ {
+  "state": "Arkansas",
+  "agency": "Arkansas Division of Elementary and Secondary Education",
+  "standardsName": "Arkansas Academic Standards",
+  "links": [
+   {
+    "title": "Arkansas Academic Standards",
+    "url": "https://dese.ade.arkansas.gov/Offices/learning-services/curriculum-support/arkansas-academic-standards",
+    "note": "Standards for every subject."
+   }
+  ],
+  "history": "Arkansas publishes the Arkansas Academic Standards. The English standards were revised in 2023.",
+  "tests": {
+   "summary": "ATLAS: English language arts in grades 3-10; maths and science in grades 3-8; end-of-course Algebra I, Geometry and Biology.",
+   "measures": "The Arkansas Academic Standards.",
+   "url": "https://dese.ade.arkansas.gov/Offices/public-school-accountability/assessment/3-hs-atlas-content-assessments",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ]
+   },
+   "highSchool": "High school: end-of-course tests, taken when the course is finished."
+  }
+ },
+ {
+  "state": "California",
+  "agency": "California Department of Education",
+  "standardsName": "California Content Standards",
+  "links": [
+   {
+    "title": "California Content Standards",
+    "url": "https://www.cde.ca.gov/be/st/ss/",
+    "note": "State Board page with the adopted standards for every subject."
+   },
+   {
+    "title": "California Assessment System",
+    "url": "https://www.cde.ca.gov/ta/tg/ai/caassessmentsystem.asp",
+    "note": "The state's own list of every required test, kindergarten to grade 12."
+   }
+  ],
+  "history": "California has adopted state content standards since 1997, including Common Core for English and math.",
+  "tests": {
+   "summary": "CAASPP: Smarter Balanced tests in English language arts and maths, grades 3-8 and 11; California Science Test (CAST) in grades 5, 8 and once in high school. Physical Fitness Test (FITNESSGRAM) in grades 5, 7 and 9. Screening for risk of reading difficulties in kindergarten to grade 2. ELPAC checks English proficiency, kindergarten to grade 12, for students whose first language is not English.",
+   "measures": "The Common Core State Standards (English, maths) and the California Next Generation Science Standards.",
+   "url": "https://www.cde.ca.gov/ta/tg/ca/",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ],
+    "science": [
+     "5",
+     "8"
+    ],
+    "physical fitness": [
+     "5",
+     "7",
+     "9"
+    ],
+    "reading screening": [
+     "k",
+     "1",
+     "2"
+    ]
+   },
+   "highSchool": "High school: science is tested once, in grade 10, 11 or 12. ELPAC applies in every grade for English learners."
+  }
+ },
+ {
+  "state": "Colorado",
+  "agency": "Colorado Department of Education",
+  "standardsName": "Colorado Academic Standards",
+  "links": [
+   {
+    "title": "All subjects: Colorado Academic Standards",
+    "url": "https://www.cde.state.co.us/node/42289",
+    "note": "One link per subject, from health and maths to world languages."
+   },
+   {
+    "title": "Standards browser",
+    "url": "https://www.cde.state.co.us/apps/standards/",
+    "note": "Interactive tool: pick a subject and grade to see the standards on screen."
+   }
+  ],
+  "history": "Adopted the Colorado Academic Standards in December 2009, then built Common Core into math and reading in August 2010. All subjects were revised in 2022.",
+  "tests": {
+   "summary": "CMAS: English language arts and maths; science in grades 5, 8 and 11; social studies in grades 4 and 7 at a sample of schools. CoAlt is the alternate. PSAT and SAT in high school.",
+   "measures": "The Colorado Academic Standards.",
+   "url": "https://www.cde.state.co.us/assessment/cmas_coalt_interpretiveguide"
+  }
+ },
+ {
+  "state": "Connecticut",
+  "agency": "Connecticut State Department of Education",
+  "standardsName": "Connecticut Core Standards",
+  "links": [
+   {
+    "title": "Connecticut Core Standards",
+    "url": "https://portal.ct.gov/sde/ct-core-standards",
+    "note": "Overview and parent guides; the standards text is on the national site it links to."
+   }
+  ],
+  "history": "Adopted Common Core in 2010 as the Connecticut Core Standards.",
+  "tests": {
+   "summary": "Connecticut Smarter Balanced: English language arts and maths, grades 3-8. NGSS Assessment: science in grades 5, 8 and 11. Connecticut SAT School Day: grade 11.",
+   "measures": "The Connecticut Core Standards (English, maths) and the Next Generation Science Standards.",
+   "url": "https://portal.ct.gov/sde/student-assessment/main-assessment/student-assessment/summative-assessment---end-of-year",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ],
+    "science": [
+     "5",
+     "8",
+     "11"
+    ]
+   }
+  }
+ },
+ {
+  "state": "Delaware",
+  "agency": "Delaware Department of Education",
+  "standardsName": "Delaware Content Standards",
+  "links": [
+   {
+    "title": "All subjects: Delaware Content Standards",
+    "url": "https://education.delaware.gov/educators/academic-support/standards-and-assessments",
+    "note": "The hub: standards and state tests for every subject."
+   },
+   {
+    "title": "English Language Arts",
+    "url": "https://education.delaware.gov/educators/academic-support/standards-and-assessments/english-and-language-arts/standards/",
+    "note": "Explains the English standards in plain words."
+   }
+  ],
+  "history": "Adopted Common Core for English and math in August 2010 and the Next Generation Science Standards in 2013.",
+  "tests": {
+   "summary": "DeSSA: English language arts and maths in grades 3-8; science in grades 5, 8 and high school Biology; social studies in grades 4-8 and 11. SAT in high school.",
+   "measures": "Delaware's state content standards.",
+   "url": "https://education.delaware.gov/educators/academic-support/standards-and-assessments/testing_calendar/",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "5",
+     "8"
+    ],
+    "social studies": [
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ]
+   },
+   "highSchool": "High school: SAT, and a science test with Biology."
+  }
+ },
+ {
+  "state": "District of Columbia",
+  "agency": "Office of the State Superintendent of Education",
+  "standardsName": "DC Standards of Learning",
+  "links": [
+   {
+    "title": "DC Standards of Learning",
+    "url": "https://osse.dc.gov/service/dc-standards-learning",
+    "note": "DC's standards for every subject."
+   }
+  ],
+  "history": "Adopted Common Core for English and math in July 2010 and uses the Next Generation Science Standards. New social studies standards came in 2023.",
+  "tests": {
+   "summary": "DC CAPE: English language arts in grades 3-8 plus ELA I and II; maths in grades 3-8 plus Algebra I and Geometry; science in grades 5, 8 and high school Biology. From spring 2027 it uses Smarter Balanced content.",
+   "measures": "DC's standards: the Common Core State Standards (English, maths) and the Next Generation Science Standards.",
+   "url": "https://osse.dc.gov/dccape",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "5",
+     "8"
+    ]
+   },
+   "highSchool": "High school: end-of-course tests, taken when the course is finished."
+  }
+ },
+ {
+  "state": "Florida",
+  "agency": "Florida Department of Education",
+  "standardsName": "Florida's State Academic Standards (B.E.S.T.)",
+  "links": [
+   {
+    "title": "CPALMS: browse and search Florida's standards",
+    "url": "https://www.cpalms.org/public/search/standard",
+    "note": "Search any Florida standard by grade, subject or code."
+   },
+   {
+    "title": "Florida Department of Education: standards",
+    "url": "https://fldoe.org/academics/standards",
+    "note": "The department's own standards page, covering every subject."
+   }
+  ],
+  "history": "Florida replaced Common Core with the B.E.S.T. Standards. The math standards were adopted in February 2020.",
+  "tests": {
+   "summary": "FAST: reading in kindergarten to grade 10 and maths in kindergarten to grade 8, three times a year. Writing in grades 4-10. End-of-course Algebra 1, Geometry, Biology 1, Civics and U.S. History. Science in grades 5 and 8.",
+   "measures": "The B.E.S.T. Standards (reading, writing, maths). Science and social studies tests follow Florida's State Academic Standards.",
+   "url": "https://www.fldoe.org/file/20102/2526FASTGrd310FS.pdf",
+   "tested": {
+    "English language arts": [
+     "k",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "maths": [
+     "k",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "5",
+     "8"
+    ]
+   },
+   "highSchool": "High school: end-of-course tests, taken when the course is finished."
+  }
+ },
+ {
+  "state": "Georgia",
+  "agency": "Georgia Department of Education",
+  "standardsName": "Georgia's K-12 Standards",
+  "links": [
+   {
+    "title": "All subjects: course standards by grade",
+    "url": "https://inspire.gadoe.org/courses",
+    "note": "Every subject listed grade by grade and course by course, each with its learning standards."
+   },
+   {
+    "title": "Mathematics",
+    "url": "https://gadoe.org/learning/mathematics/",
+    "note": "Georgia's K-12 maths standards and the department's maths pages."
+   },
+   {
+    "title": "Science",
+    "url": "https://gadoe.org/learning/science/",
+    "note": "Describes the science programme; the documents sit a click further in."
+   },
+   {
+    "title": "Social Studies",
+    "url": "https://gadoe.org/learning/social-studies/",
+    "note": "The department's social studies page."
+   }
+  ],
+  "history": "Georgia adopted its own Georgia-developed math standards in 2021. The older GeorgiaStandards.org site was retired, and the standards now live on the Department of Education's own platforms.",
+  "tests": {
+   "summary": "Georgia Milestones: End-of-Grade tests in English language arts and maths, grades 3-8; science in grades 5 and 8; social studies in grade 8. End-of-Course tests in high school.",
+   "measures": "The state-adopted content standards in English language arts, maths, science and social studies.",
+   "url": "https://gadoe.org/assessment-accountability/georgia-milestones/",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "5",
+     "8"
+    ],
+    "social studies": [
+     "8"
+    ]
+   },
+   "highSchool": "High school: end-of-course tests, taken when the course is finished."
+  }
+ },
+ {
+  "state": "Hawaii",
+  "agency": "Hawaiʻi State Department of Education",
+  "standardsName": "Subject Matter Standards",
+  "links": [
+   {
+    "title": "Subject Matter Standards",
+    "url": "https://hawaiipublicschools.org/academics/subject-matter-standards/",
+    "note": "Standards for every subject."
+   }
+  ],
+  "history": "Uses Hawaiʻi Common Core for English and math and the Next Generation Science Standards.",
+  "tests": {
+   "summary": "Smarter Balanced: maths and English language arts in grades 3-8 and 11. KA'EO for Hawaiian immersion. HSA-Science. End-of-course Algebra 1, Algebra 2 and Biology 1. HSA-Alt (alternate).",
+   "measures": "The Hawaii Common Core Standards (English, maths); the alternate science test follows the Next Generation Science Standards.",
+   "url": "https://hawaiipublicschools.org/academics/types-of-testing/",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ]
+   },
+   "highSchool": "High school: end-of-course tests, taken when the course is finished."
+  }
+ },
+ {
+  "state": "Idaho",
+  "agency": "Idaho Department of Education",
+  "standardsName": "Idaho Content Standards",
+  "links": [
+   {
+    "title": "Idaho Content Standards",
+    "url": "https://www.sde.idaho.gov/about-us/departments/content-and-curriculum/idaho-content-standards/",
+    "note": "Standards for every subject."
+   }
+  ],
+  "history": "Adapted Common Core into the Idaho Content Standards. In March 2020 the Legislature directed the State Board to replace them. Standards are reviewed every six years.",
+  "tests": {
+   "summary": "ISAT: English language arts and maths in grades 3-8 and 11; science in grades 5, 8 and 11. IRI checks reading in K-3. IDAA is the alternate.",
+   "measures": "The grade-level Idaho content standards.",
+   "url": "https://www.sde.idaho.gov/about-us/departments/assessment-accountability/idaho-standards-achievement-test-isat/",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ],
+    "science": [
+     "5",
+     "8",
+     "11"
+    ]
+   }
+  }
+ },
+ {
+  "state": "Illinois",
+  "agency": "Illinois State Board of Education",
+  "standardsName": "Illinois Learning Standards",
+  "links": [
+   {
+    "title": "Illinois Learning Standards",
+    "url": "https://www.isbe.net/Pages/Standards-Courses.aspx",
+    "note": "Standards and courses for every subject."
+   }
+  ],
+  "history": "Adopted Common Core in 2010 as part of the Illinois Learning Standards. Science follows the Next Generation Science Standards.",
+  "tests": {
+   "summary": "IAR, ISA (science), ACT with science and writing, PreACT, DLM-AA (alternate) and ACCESS (English proficiency).",
+   "measures": "Illinois learning standards in English language arts, maths and science.",
+   "url": "https://www.isbe.net/Pages/Assessment.aspx"
+  }
+ },
+ {
+  "state": "Indiana",
+  "agency": "Indiana Department of Education",
+  "standardsName": "Indiana Academic Standards",
+  "links": [
+   {
+    "title": "All subjects: Indiana Academic Standards",
+    "url": "https://www.in.gov/doe/students/indiana-academic-standards/",
+    "note": "The hub: every subject's standards."
+   },
+   {
+    "title": "Mathematics",
+    "url": "https://secure.in.gov/doe/students/indiana-academic-standards/mathematics",
+    "note": "Maths standards only."
+   },
+   {
+    "title": "Science and Computer Science",
+    "url": "https://secure.in.gov/doe/students/indiana-academic-standards/science-and-computer-science",
+    "note": "Science standards, plus computer science for K-8."
+   }
+  ],
+  "history": "Indiana revises its standards at least every six years. Streamlined Indiana Academic Standards were approved in June 2023.",
+  "tests": {
+   "summary": "ILEARN: maths and English language arts in grades 3-8, with three checkpoints and an end-of-year test; science in grades 4 and 6; social studies in grade 5; high school Biology and U.S. Government. IREAD-3 checks reading by grade 3.",
+   "measures": "The Indiana Academic Standards.",
+   "url": "https://www.in.gov/doe/students/assessment/ilearn/",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "4",
+     "6"
+    ],
+    "social studies": [
+     "5"
+    ]
+   },
+   "highSchool": "High school: Biology and U.S. Government tests."
+  }
+ },
+ {
+  "state": "Iowa",
+  "agency": "Iowa Department of Education",
+  "standardsName": "Iowa Academic Standards",
+  "links": [
+   {
+    "title": "All subjects: Iowa Academic Standards",
+    "url": "https://educate.iowa.gov/pk-12/standards/academics",
+    "note": "Every required subject, with family guides for English, maths and science."
+   },
+   {
+    "title": "Mathematics",
+    "url": "https://educate.iowa.gov/pk-12/standards/academics/mathematics",
+    "note": "The maths standards PDF and an implementation guidebook."
+   },
+   {
+    "title": "Science",
+    "url": "https://educate.iowa.gov/pk-12/standards/academics/science",
+    "note": "Science standards as a PDF or spreadsheet."
+   },
+   {
+    "title": "Social Studies",
+    "url": "https://educate.iowa.gov/pk-12/standards/academics/social-studies",
+    "note": "Social studies standards as a PDF or spreadsheet."
+   }
+  ],
+  "history": "Iowa adopted new math standards in 2024, science in 2025 and social studies in 2026.",
+  "tests": {
+   "summary": "Iowa LEAD (replaced ISASP in spring 2026): maths and English language arts in grades 3-11; science in grades 5, 8 and 10.",
+   "measures": "The Iowa Academic Standards.",
+   "url": "https://educate.iowa.gov/pk-12/standards/assessment/summative",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11"
+    ],
+    "science": [
+     "5",
+     "8",
+     "10"
+    ]
+   }
+  }
+ },
+ {
+  "state": "Kansas",
+  "agency": "Kansas State Department of Education",
+  "standardsName": "Kansas Curricular Standards",
+  "links": [
+   {
+    "title": "Kansas Curricular Standards",
+    "url": "https://www.ksde.gov/student-success/standards",
+    "note": "Links to every subject, from English and maths to music and world languages."
+   }
+  ],
+  "history": "Kansas reviews its curricular standards at least every seven years. Each school district writes its own curriculum.",
+  "tests": {
+   "summary": "Kansas Assessment Program (KAP): English language arts and maths in grades 3-8 and 10; science in grades 5, 8 and high school. Dynamic Learning Maps is the alternate.",
+   "measures": "The Kansas standards in English language arts, maths and science.",
+   "url": "https://www.ksde.gov/student-success/assessments/kansas-assessment-program",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "10"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "10"
+    ],
+    "science": [
+     "5",
+     "8"
+    ]
+   },
+   "highSchool": "High school: science is tested once."
+  }
+ },
+ {
+  "state": "Kentucky",
+  "agency": "Kentucky Department of Education",
+  "standardsName": "Kentucky Academic Standards",
+  "links": [
+   {
+    "title": "All subjects: Kentucky Academic Standards",
+    "url": "https://education.ky.gov/curriculum/standards",
+    "note": "The hub: every subject, with the documents hosted at KYstandards.org."
+   },
+   {
+    "title": "English Language Arts",
+    "url": "https://education.ky.gov/curriculum/conpro/engla",
+    "note": "The 2025 reading and writing standards as a PDF."
+   },
+   {
+    "title": "Science",
+    "url": "https://education.ky.gov/curriculum/conpro/science",
+    "note": "Science standards and how the state assesses science."
+   }
+  ],
+  "history": "Publishes the Kentucky Academic Standards. Revised reading and writing standards were approved in October 2025.",
+  "tests": {
+   "summary": "Kentucky Summative Assessment (KSA): reading and maths in grades 3-8 and 10; science in grades 4, 7 and 11; social studies and writing in grades 5, 8 and 11.",
+   "measures": "The Kentucky Academic Standards.",
+   "url": "https://www.education.ky.gov/AA/Assessments/Pages/default.aspx",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "10"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "10"
+    ],
+    "science": [
+     "4",
+     "7",
+     "11"
+    ],
+    "social studies": [
+     "5",
+     "8",
+     "11"
+    ]
+   }
+  }
+ },
+ {
+  "state": "Louisiana",
+  "agency": "Louisiana Department of Education",
+  "standardsName": "Louisiana Student Standards",
+  "links": [
+   {
+    "title": "Louisiana Student Standards",
+    "url": "https://doe.louisiana.gov/school-system-leaders/academic-strategy/louisiana-student-standards",
+    "note": "Download the standards for every core subject as PDFs."
+   }
+  ],
+  "history": "Louisiana adopted the Louisiana Student Standards in 2016. New English standards were approved in 2026.",
+  "tests": {
+   "summary": "LEAP 2025: English language arts, maths, science and social studies in grades 3-8, and high school course tests. LEAP Connect is the alternate.",
+   "measures": "The Louisiana Student Standards.",
+   "url": "https://doe.louisiana.gov/school-system-leaders/measuring-results/grades-3-8-assessments",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "social studies": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ]
+   },
+   "highSchool": "High school: end-of-course tests, taken when the course is finished."
+  }
+ },
+ {
+  "state": "Maine",
+  "agency": "Maine Department of Education",
+  "standardsName": "Maine Learning Results",
+  "links": [
+   {
+    "title": "All subjects: Maine Learning Results",
+    "url": "https://www.maine.gov/doe/learning/hub",
+    "note": "Eleven subject links, each leading to the Maine Learning Results."
+   },
+   {
+    "title": "English Language Arts",
+    "url": "https://www.maine.gov/doe/learning/content/ela/learningstandards",
+    "note": "English standards with a K-12 progression you can click through."
+   },
+   {
+    "title": "Social Studies",
+    "url": "https://www.maine.gov/doe/learning/standards/socialstudies",
+    "note": "The 2019 social studies standards, with separate geography and history PDFs."
+   }
+  ],
+  "history": "Has had the Maine Learning Results since 1997. They were updated in 2011 to include Common Core for English and math.",
+  "tests": {
+   "summary": "Maine Through Year Assessment: reading and maths in grades 3-8 and the second year of high school.",
+   "measures": "Items are aligned to the Common Core State Standards; scores report against Maine's grade-level state standards.",
+   "url": "https://www.maine.gov/doe/Testing_Accountability/MECAS/NWEA",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "10"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "10"
+    ]
+   }
+  }
+ },
+ {
+  "state": "Maryland",
+  "agency": "Maryland State Department of Education",
+  "standardsName": "Maryland College and Career Ready Standards",
+  "links": [
+   {
+    "title": "All subjects",
+    "url": "https://msde.maryland.gov/academics/subjects",
+    "note": "The department's page for every subject."
+   },
+   {
+    "title": "English Language Arts",
+    "url": "https://msde.maryland.gov/academics/subjects/reading-language-arts/english-language-arts-academic-standards",
+    "note": "English standards."
+   },
+   {
+    "title": "Mathematics",
+    "url": "https://msde.maryland.gov/academics/subjects/mathematics/mathematics-academic-standards",
+    "note": "Maths standards."
+   }
+  ],
+  "history": "Adopted Common Core in June 2010 as the Maryland College and Career Ready Standards. Revised math standards were adopted in July 2025.",
+  "tests": {
+   "summary": "MCAP: English language arts in grades 3-8 and 10; maths in grades 3-8, Algebra I, Geometry and Algebra II; science in grades 5 and 8; social studies in grade 8.",
+   "measures": "The Maryland College and Career Ready Standards (English, maths), the Next Generation Science Standards and the Maryland Social Studies Standards.",
+   "url": "https://msde.maryland.gov/media/17896",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "10"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "5",
+     "8"
+    ],
+    "social studies": [
+     "8"
+    ]
+   },
+   "highSchool": "High school: end-of-course tests, taken when the course is finished."
+  }
+ },
+ {
+  "state": "Massachusetts",
+  "agency": "Massachusetts Department of Elementary and Secondary Education",
+  "standardsName": "Massachusetts Curriculum Frameworks",
+  "links": [
+   {
+    "title": "All subjects: Massachusetts Curriculum Frameworks",
+    "url": "https://doe.mass.edu/frameworks/current.html",
+    "note": "Every current framework as a document, subject by subject."
+   },
+   {
+    "title": "Search the standards",
+    "url": "https://www.doe.mass.edu/frameworks/search",
+    "note": "Search the standards by subject or keyword."
+   }
+  ],
+  "history": "First adopted curriculum frameworks in 1996. The 2010 English and math frameworks incorporated Common Core and were revised in 2017.",
+  "tests": {
+   "summary": "MCAS: English language arts and maths in grades 3-8 and 10; science in grades 5, 8 and one high school grade; civics in grade 8.",
+   "measures": "The learning standards in the Massachusetts Curriculum Frameworks.",
+   "url": "https://www.doe.mass.edu/mcas/default.html",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "10"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "10"
+    ],
+    "science": [
+     "5",
+     "8"
+    ],
+    "social studies": [
+     "8"
+    ]
+   },
+   "highSchool": "High school: science is tested in one grade, usually 9 or 10."
+  }
+ },
+ {
+  "state": "Michigan",
+  "agency": "Michigan Department of Education",
+  "standardsName": "Michigan Academic Standards",
+  "links": [
+   {
+    "title": "All subjects: standards documents",
+    "url": "https://www.michigan.gov/ela",
+    "note": "Documents for arts, English, maths, science, social studies, languages, health and computer science."
+   },
+   {
+    "title": "Michigan Academic Standards overview",
+    "url": "https://www.michigan.gov/mde/services/academic-standards/michigan-academic-standards",
+    "note": "Links for K-8 health, literacy, computer science, personal finance, history and graduation requirements."
+   }
+  ],
+  "history": "Michigan's science standards date from 2015 and its social studies standards from 2019.",
+  "tests": {
+   "summary": "M-STEP: English language arts and maths in grades 3-7; science and social studies in grades 5, 8 and 11. PSAT 8/9 in grade 8. MI-Access is the alternate.",
+   "measures": "The Michigan Academic Standards.",
+   "url": "https://www.michigan.gov/mde/-/media/Project/Websites/mde/OEAA/M-STEP/M-STEP_Test_Administration_Manual.pdf",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "5",
+     "8",
+     "11"
+    ],
+    "social studies": [
+     "5",
+     "8",
+     "11"
+    ]
+   }
+  }
+ },
+ {
+  "state": "Minnesota",
+  "agency": "Minnesota Department of Education",
+  "standardsName": "Minnesota K-12 Academic Standards",
+  "links": [
+   {
+    "title": "Standards portal: all subjects",
+    "url": "https://standards.education.mn.gov/sds",
+    "note": "Portal to the K-12 academic, early learning and English language standards."
+   },
+   {
+    "title": "Standards review schedule",
+    "url": "https://education.mn.gov/MDE/dse/PROD081153",
+    "note": "Table showing when each subject is reviewed, with links to each subject."
+   }
+  ],
+  "history": "Minnesota's standards portal lists math from 2007, science from 2019 and English from 2020.",
+  "tests": {
+   "summary": "Minnesota Comprehensive Assessments (MCAs): reading in grades 3-8 and 10; maths in grades 3-8 and 11; science in grades 5, 8 and once in high school. MTAS and Alt MCA are the alternates.",
+   "measures": "The Minnesota Academic Standards.",
+   "url": "https://education.mn.gov/MDE/fam/tests/MinnesotasAcademicStandards-BasedAssessments/",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "10"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ],
+    "science": [
+     "5",
+     "8"
+    ]
+   },
+   "highSchool": "High school: science is tested once."
+  }
+ },
+ {
+  "state": "Mississippi",
+  "agency": "Mississippi Department of Education",
+  "standardsName": "Mississippi College- and Career-Readiness Standards",
+  "links": [
+   {
+    "title": "All subjects: College- and Career-Readiness Standards",
+    "url": "https://mdek12.org/academiceducation/mississipp-college-and-career-readiness-standards/",
+    "note": "Standards documents by subject: arts, maths, social studies and more."
+   },
+   {
+    "title": "English Language Arts",
+    "url": "https://mdek12.org/secondaryeducation/englishlanguage/",
+    "note": "The K-12 English standards with a glossary and a guide to how they are organised."
+   }
+  ],
+  "history": "Mississippi publishes the Mississippi College- and Career-Readiness Standards. English was revised in 2025 and science in 2026.",
+  "tests": {
+   "summary": "MAAP: English language arts and maths in grades 3-8; science in grades 5 and 8; end-of-course Algebra I, English II, Biology and U.S. History.",
+   "measures": "The Mississippi College- and Career-Readiness Standards.",
+   "url": "https://mdek12.org/wp-content/uploads/sites/41/2025/03/MAAP-Gr-3-8-Test-Admin-Manual-2025.pdf",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "5",
+     "8"
+    ]
+   },
+   "highSchool": "High school: end-of-course tests, taken when the course is finished."
+  }
+ },
+ {
+  "state": "Missouri",
+  "agency": "Missouri Department of Elementary and Secondary Education",
+  "standardsName": "Missouri Learning Standards",
+  "links": [
+   {
+    "title": "All subjects: Missouri Learning Standards",
+    "url": "https://dese.mo.gov/college-career-readiness/curriculum/missouri-learning-standards",
+    "note": "Every subject as a PDF, Word or Excel file."
+   },
+   {
+    "title": "Science",
+    "url": "https://dese.mo.gov/college-career-readiness/curriculum/science",
+    "note": "Science standards, with grade-by-grade expanded expectations."
+   },
+   {
+    "title": "Social Studies",
+    "url": "https://dese.mo.gov/college-career-readiness/curriculum/social-studies",
+    "note": "Social studies standards, plus personal finance."
+   }
+  ],
+  "history": "The Show-Me Standards date from 1996. The Missouri Learning Standards, written by Missouri teams, followed in 2016.",
+  "tests": {
+   "summary": "MAP Grade-Level: English language arts and maths in grades 3-8; science in grades 5 and 8. End-of-Course tests include English II, Algebra I, Biology and Government. MAP-A is the alternate.",
+   "measures": "The Missouri Learning Standards.",
+   "url": "https://dese.mo.gov/quality-schools/assessment/guide-missouri-assessment-program",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "5",
+     "8"
+    ]
+   },
+   "highSchool": "High school: end-of-course tests, taken when the course is finished."
+  }
+ },
+ {
+  "state": "Montana",
+  "agency": "Montana Office of Public Instruction",
+  "standardsName": "Montana Content Standards",
+  "links": [
+   {
+    "title": "All subjects: Montana Content Standards",
+    "url": "https://opi.mt.gov/Educators/Teaching-Learning/K-12-Content-Standards",
+    "note": "The hub: a page for every subject."
+   },
+   {
+    "title": "Mathematics",
+    "url": "https://opi.mt.gov/Educators/Teaching-Learning/K-12-Content-Standards/Mathematics-Standards",
+    "note": "Maths standards PDF, with guidance for K-2."
+   }
+  ],
+  "history": "Current English standards date from 2011. New English standards were adopted in 2025 and take effect in July 2027.",
+  "tests": {
+   "summary": "MAST: English language arts and maths in grades 3-8, taken in short tests through the year. Montana Science Assessment: grades 5 and 8.",
+   "measures": "The Montana Content Standards in maths and English language arts.",
+   "url": "https://opi.mt.gov/Academic-Outcomes/Assessment/",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "5",
+     "8"
+    ]
+   }
+  }
+ },
+ {
+  "state": "Nebraska",
+  "agency": "Nebraska Department of Education",
+  "standardsName": "Nebraska Content Area Standards",
+  "links": [
+   {
+    "title": "Nebraska Content Area Standards",
+    "url": "https://www.education.ne.gov/contentareastandards/",
+    "note": "Every subject's standards as PDFs."
+   }
+  ],
+  "history": "Nebraska approved its own English standards in 2021, math in 2022 and science in 2024.",
+  "tests": {
+   "summary": "NSCAS: English language arts and maths in grades 3-8; science in grades 5 and 8. ACT in grade 11. NSCAS Alternate for students with significant cognitive disabilities.",
+   "measures": "Nebraska's College and Career Ready Standards.",
+   "url": "https://www.education.ne.gov/assessment/nscas-system/",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "5",
+     "8"
+    ]
+   }
+  }
+ },
+ {
+  "state": "Nevada",
+  "agency": "Nevada Department of Education",
+  "standardsName": "Nevada Academic Content Standards",
+  "links": [
+   {
+    "title": "All subjects: Nevada Academic Content Standards",
+    "url": "https://doe.nv.gov/offices/office-of-teaching-and-learning",
+    "note": "A page for each subject, pre-K to grade 12."
+   },
+   {
+    "title": "Science",
+    "url": "https://doe.nv.gov/offices/office-of-teaching-and-learning/science",
+    "note": "K-12 science standards as a PDF, plus searchable versions."
+   },
+   {
+    "title": "Social Studies",
+    "url": "https://doe.nv.gov/offices/office-of-teaching-and-learning/social-studies",
+    "note": "The social studies standards as one PDF."
+   }
+  ],
+  "history": "Nevada's English standards are aligned with Common Core, and its science standards are based on the Next Generation Science Standards.",
+  "tests": {
+   "summary": "i-Ready reading in K-3; Smarter Balanced in grades 3-8; science in grades 5, 8 and high school; ACT in grade 11; Nevada Alternate Assessment.",
+   "measures": "The Nevada Academic Content Standards in English language arts, maths and science.",
+   "url": "https://doe.nv.gov/offices/office-of-assessment-data-and-accountability-management-adam/office-of-assessments",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ],
+    "science": [
+     "5",
+     "8"
+    ]
+   },
+   "highSchool": "High school: science is tested once."
+  }
+ },
+ {
+  "state": "New Hampshire",
+  "agency": "New Hampshire Department of Education",
+  "standardsName": "NH College and Career Ready Standards",
+  "links": [
+   {
+    "title": "NH College and Career Ready Standards",
+    "url": "https://education.nh.gov/who-we-are/division-of-learner-support/bureau-of-instructional-support/career-and-college-ready-standards",
+    "note": "Lists the standards for every subject."
+   }
+  ],
+  "history": "New Hampshire's College and Career Ready Standards grew out of the Common Core initiative. The State Board later adopted the Next Generation Science Standards.",
+  "tests": {
+   "summary": "NH SAS: English language arts and maths in grades 3-8; science in grades 5, 8 and high school. SAT School Day in the third year of high school.",
+   "measures": "The New Hampshire College and Career Ready Standards.",
+   "url": "https://www.education.nh.gov/who-we-are/division-of-education-and-analytic-resources/bureau-assessment-and-accountability/office-assessment",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ],
+    "science": [
+     "5",
+     "8",
+     "11"
+    ]
+   }
+  }
+ },
+ {
+  "state": "New Jersey",
+  "agency": "New Jersey Department of Education",
+  "standardsName": "New Jersey Student Learning Standards",
+  "links": [
+   {
+    "title": "All subjects: New Jersey Student Learning Standards",
+    "url": "https://www.nj.gov/education/standards/",
+    "note": "The hub: all nine content areas."
+   },
+   {
+    "title": "English Language Arts",
+    "url": "https://nj.gov/education/standards/ela/",
+    "note": "The 2023 English standards as a web page or Word file."
+   },
+   {
+    "title": "Mathematics",
+    "url": "https://www.nj.gov/education/standards/math/2023/index.shtml",
+    "note": "Maths, with a page for each grade K-8 and for high school."
+   },
+   {
+    "title": "Social Studies",
+    "url": "https://www.nj.gov/education/standards/socst",
+    "note": "Social studies PDFs, by standard or by grade band."
+   }
+  ],
+  "history": "Publishes the New Jersey Student Learning Standards, reviewed every five years. Math and English were revised in 2023.",
+  "tests": {
+   "summary": "NJSLA: English language arts in grades 3-9; maths in grades 3-8 plus Algebra I, Geometry and Algebra II; science in grades 5, 8 and 11.",
+   "measures": "The New Jersey Student Learning Standards.",
+   "url": "https://www.nj.gov/education/assessment/resources/district/statewide_schedule_2526.shtml",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "5",
+     "8",
+     "11"
+    ]
+   },
+   "highSchool": "High school: end-of-course tests, taken when the course is finished."
+  }
+ },
+ {
+  "state": "New Mexico",
+  "agency": "New Mexico Public Education Department",
+  "standardsName": "New Mexico Content Standards",
+  "links": [
+   {
+    "title": "New Mexico Content Standards",
+    "url": "https://web.ped.nm.gov/bureaus/instructional-materials/new-mexico-adopted-content-standards/",
+    "note": "Every subject, including Spanish language arts."
+   }
+  ],
+  "history": "New Mexico's adopted content standards are listed, subject by subject, by the Public Education Department.",
+  "tests": {
+   "summary": "NM-MSSA: maths, English language arts and Spanish language arts in grades 3-8. NM-ASR: science in grades 5, 8 and 11. SAT School Day in grade 11.",
+   "measures": "The New Mexico Common Core Standards, and Common Core Español for Spanish language arts.",
+   "url": "https://web.ped.nm.gov/bureaus/assessment/",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ],
+    "science": [
+     "5",
+     "8",
+     "11"
+    ]
+   }
+  }
+ },
+ {
+  "state": "New York",
+  "agency": "New York State Education Department",
+  "standardsName": "New York State Learning Standards",
+  "links": [
+   {
+    "title": "All subjects: New York State Learning Standards",
+    "url": "https://nysed.gov/standards-instruction/about-p-12-learning-standards",
+    "note": "Explains the standards and names every subject area."
+   },
+   {
+    "title": "English Language Arts",
+    "url": "https://www.nysed.gov/standards-instruction/english-language-arts",
+    "note": "The Next Generation English standards as PDFs."
+   },
+   {
+    "title": "Science",
+    "url": "https://www.nysed.gov/standards-instruction/science",
+    "note": "Science standards by grade band."
+   },
+   {
+    "title": "Social Studies",
+    "url": "https://www.nysed.gov/standards-instruction/social-studies",
+    "note": "The K-12 social studies framework, with a menu to the other subjects."
+   }
+  ],
+  "history": "Adopted Common Core in January 2011, revised it into the Next Generation Learning Standards in 2017, and began phasing out the Common Core English standards in 2022.",
+  "tests": {
+   "summary": "New York State Testing Program: Grades 3-8 tests in English language arts and maths; science in grades 5 and 8; Regents Exams in high school; NYSAA is the alternate.",
+   "measures": "The New York State Next Generation Learning Standards.",
+   "url": "https://www.nysed.gov/state-assessment",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "5",
+     "8"
+    ]
+   },
+   "highSchool": "High school: Regents Exams, taken by course."
+  }
+ },
+ {
+  "state": "North Carolina",
+  "agency": "North Carolina Department of Public Instruction",
+  "standardsName": "NC Standard Course of Study",
+  "links": [
+   {
+    "title": "NC Standard Course of Study",
+    "url": "https://www.dpi.nc.gov/districts-schools/classroom-resources/k-12-standards-curriculum-and-instruction/standard-course-study",
+    "note": "Every subject of the Standard Course of Study."
+   }
+  ],
+  "history": "Publishes the NC Standard Course of Study. New English standards were adopted in January 2026 and math in October 2026.",
+  "tests": {
+   "summary": "End-of-Grade tests: reading and maths in grades 3-8, science in grades 5 and 8. End-of-Course tests: English II, NC Math 1, NC Math 3 and Biology. NCEXTEND1 is the alternate.",
+   "measures": "The North Carolina Standard Course of Study.",
+   "url": "https://www.dpi.nc.gov/districts-schools/accountability-and-testing/state-tests/end-grade-eog",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "5",
+     "8"
+    ]
+   },
+   "highSchool": "High school: end-of-course tests, taken when the course is finished."
+  }
+ },
+ {
+  "state": "North Dakota",
+  "agency": "North Dakota Department of Public Instruction",
+  "standardsName": "North Dakota Content Standards",
+  "links": [
+   {
+    "title": "All subjects: Content Standards",
+    "url": "https://www.nd.gov/dpi/students-parents/standards",
+    "note": "Written for parents: a link for every subject."
+   },
+   {
+    "title": "English Language Arts",
+    "url": "https://www.nd.gov/dpi/english-language-arts",
+    "note": "The 2023 English standards, with family and community guides."
+   },
+   {
+    "title": "Mathematics",
+    "url": "https://nd.gov/dpi/nd-counts",
+    "note": "The 2023 maths standards, with family and community guides."
+   },
+   {
+    "title": "Science",
+    "url": "https://www.nd.gov/dpi/districtsschools/north-dakota-education-content-standards/science",
+    "note": "The 2019 science standards as a PDF."
+   }
+  ],
+  "history": "North Dakota writes its own content standards: science in 2019, and English and math in 2023. The state's ND A+ tests are aligned to them.",
+  "tests": {
+   "summary": "ND A-PLUS Summative: English language arts and maths in grades 3-8 and 10; science in grades 4, 8 and 10. Also the ND Alternate Assessment, ACCESS and the ND Civics Test.",
+   "measures": "The North Dakota Content Standards.",
+   "url": "https://www.nd.gov/dpi/districtsschools/assessment/nd-plus",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "10"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "10"
+    ],
+    "science": [
+     "4",
+     "8",
+     "10"
+    ]
+   }
+  }
+ },
+ {
+  "state": "Ohio",
+  "agency": "Ohio Department of Education and Workforce",
+  "standardsName": "Ohio's Learning Standards",
+  "links": [
+   {
+    "title": "All subjects: Ohio's Learning Standards",
+    "url": "https://education.ohio.gov/Topics/Learning-in-Ohio/OLS-Graphic-Sections/Learning-Standards",
+    "note": "The hub: a link for every subject."
+   },
+   {
+    "title": "English Language Arts",
+    "url": "https://education.ohio.gov/Topics/Learning-in-Ohio/English-Language-Art/English-Language-Arts-Standards",
+    "note": "English standards, with a spreadsheet for each grade."
+   },
+   {
+    "title": "Mathematics",
+    "url": "https://education.ohio.gov/Topics/Learning-in-Ohio/Mathematics/Ohio-s-Learning-Standards-in-Mathematics",
+    "note": "A maths PDF for each grade K-8 and each high school course."
+   },
+   {
+    "title": "Social Studies",
+    "url": "https://education.ohio.gov/Topics/Learning-in-Ohio/Social-Studies/Ohio-s-Learning-Standards-for-Social-Studies",
+    "note": "Social studies for K-8 and each high school course."
+   }
+  ],
+  "history": "Ohio's Learning Standards for English were adopted in 2017, with kindergarten to grade 8 revised in 2026.",
+  "tests": {
+   "summary": "Ohio's State Tests: English language arts and maths in grades 3-8; science in grades 5 and 8; end-of-course tests in English language arts II, algebra I, geometry, biology, American history and American government.",
+   "measures": "Ohio's Learning Standards.",
+   "url": "https://education.ohio.gov/Topics/Testing/Ohios-State-Test-in-ELA-Math-Science-SocialStudies",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "5",
+     "8"
+    ]
+   },
+   "highSchool": "High school: end-of-course tests, taken when the course is finished."
+  }
+ },
+ {
+  "state": "Oklahoma",
+  "agency": "Oklahoma State Department of Education",
+  "standardsName": "Oklahoma Academic Standards",
+  "links": [
+   {
+    "title": "All subjects: Oklahoma Academic Standards",
+    "url": "https://oklahoma.gov/education/services/standards-learning/oklahoma-academic-standards.html",
+    "note": "The hub: every subject."
+   },
+   {
+    "title": "Mathematics",
+    "url": "https://oklahoma.gov/education/services/standards-learning/mathematics.html",
+    "note": "The 2022 maths standards as a PDF."
+   },
+   {
+    "title": "Science",
+    "url": "https://oklahoma.gov/education/services/standards-learning/science.html",
+    "note": "The science standards, current and incoming."
+   }
+  ],
+  "history": "A 2014 state law required new Oklahoma-written English and math standards, which were approved in 2016.",
+  "tests": {
+   "summary": "OSTP: English language arts and maths in grades 3-8; science in grades 5 and 8. CCRA in grade 11, with science and U.S. History. OAAP is the alternate.",
+   "measures": "The Oklahoma Academic Standards.",
+   "url": "https://oklahoma.gov/education/services/assessments/state-testing-resources.html",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ],
+    "science": [
+     "5",
+     "8",
+     "11"
+    ],
+    "social studies": [
+     "11"
+    ]
+   }
+  }
+ },
+ {
+  "state": "Oregon",
+  "agency": "Oregon Department of Education",
+  "standardsName": "Oregon Content Standards",
+  "links": [
+   {
+    "title": "All subjects: Oregon Content Standards",
+    "url": "https://www.oregon.gov/ode/educator-resources/standards/pages/default.aspx",
+    "note": "The hub: every subject."
+   },
+   {
+    "title": "Kindergarten to grade 5, by grade",
+    "url": "https://www.oregon.gov/ode/educator-resources/standards/pages/k-5-standards.aspx",
+    "note": "Best for young children: one PDF per grade covering all the main subjects."
+   },
+   {
+    "title": "Science",
+    "url": "https://www.oregon.gov/ode/educator-resources/standards/science/Pages/default.aspx",
+    "note": "Science standards for K-12, with middle and high school PDFs."
+   },
+   {
+    "title": "Social Sciences",
+    "url": "https://www.oregon.gov/ode/educator-resources/standards/socialsciences/pages/default.aspx",
+    "note": "The 2024 social sciences standards as a PDF."
+   }
+  ],
+  "history": "Publishes Oregon content standards: math 2021, science 2022, social science 2024 and English 2026.",
+  "tests": {
+   "summary": "OSAS summative tests: English language arts and maths in grades 3-8 and 11; science in grades 5, 8 and 11. ORExt is the alternate.",
+   "measures": "Oregon's state standards in English language arts, maths and science.",
+   "url": "https://www.oregon.gov/ode/students-and-family/pages/assessment-and-accountability-students-and-families-resources.aspx",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ],
+    "science": [
+     "5",
+     "8",
+     "11"
+    ]
+   }
+  }
+ },
+ {
+  "state": "Pennsylvania",
+  "agency": "Pennsylvania State Board of Education",
+  "standardsName": "Pennsylvania Academic Standards",
+  "links": [
+   {
+    "title": "All subjects: Curriculum and standards",
+    "url": "https://www.pa.gov/agencies/education/programs-and-services/instruction/elementary-and-secondary-education/curriculum",
+    "note": "The hub: a page for every subject."
+   },
+   {
+    "title": "English Language Arts",
+    "url": "https://www.pa.gov/agencies/education/programs-and-services/instruction/elementary-and-secondary-education/curriculum/english-language-arts",
+    "note": "English standards as two PDFs: pre-K to 5 and 6 to 12."
+   },
+   {
+    "title": "Science",
+    "url": "https://www.pa.gov/agencies/education/programs-and-services/instruction/elementary-and-secondary-education/curriculum/science/science-standards",
+    "note": "One K-12 document for science, technology, engineering and the environment."
+   }
+  ],
+  "history": "Pennsylvania's standards are state regulations set by the State Board of Education. The Pennsylvania Core Standards for English date from March 2014, and new science standards were adopted in January 2022. State tests (the PSSA) are built on these standards.",
+  "tests": {
+   "summary": "PSSA: English language arts and maths in grades 3-8; science in grades 5 and 8. Keystone Exams: end-of-course Algebra I, Literature and Biology. PASA is the alternate.",
+   "measures": "Pennsylvania's academic standards.",
+   "url": "https://www.pa.gov/agencies/education/data-and-reporting/assessment-reporting",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "5",
+     "8"
+    ]
+   },
+   "highSchool": "High school: Keystone Exams, taken at the end of the course."
+  }
+ },
+ {
+  "state": "Rhode Island",
+  "agency": "Rhode Island Department of Education",
+  "standardsName": "Rhode Island Content Standards",
+  "links": [
+   {
+    "title": "All subjects: Rhode Island Content Standards",
+    "url": "https://ride.ri.gov/instruction-assessment/content-standards",
+    "note": "English and maths as PDFs, with links on to science and social studies."
+   },
+   {
+    "title": "English Language Arts",
+    "url": "https://ride.ri.gov/instruction-assessment/literacy/rhode-island-core-standards-elaliteracy",
+    "note": "The English standards PDF, with comparison tables."
+   },
+   {
+    "title": "Social Studies",
+    "url": "https://ride.ri.gov/instruction-assessment/social-studies",
+    "note": "Social studies, with a PDF for each grade K-8."
+   }
+  ],
+  "history": "Moved from Common Core to the Rhode Island Core Standards on March 9, 2021.",
+  "tests": {
+   "summary": "RICAS: English language arts and maths in grades 3-8. NGSA: science in grades 5, 8 and 11. DLM is the alternate; WIDA ACCESS checks English proficiency.",
+   "measures": "The Rhode Island Core Standards.",
+   "url": "https://ride.ri.gov/instruction-assessment/assessment/ricas-assessments",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "5",
+     "8",
+     "11"
+    ]
+   }
+  }
+ },
+ {
+  "state": "South Carolina",
+  "agency": "South Carolina Department of Education",
+  "standardsName": "South Carolina College- and Career-Ready Standards",
+  "links": [
+   {
+    "title": "English Language Arts",
+    "url": "https://ed.sc.gov/instruction/standards/english-language-arts/standards/",
+    "note": "The 2024 English standards; its menu reaches the other subjects."
+   },
+   {
+    "title": "Science",
+    "url": "https://www.ed.sc.gov/instruction/standards-learning/science/standards/",
+    "note": "The 2021 science standards, with printable course pages."
+   },
+   {
+    "title": "Social Studies",
+    "url": "https://ed.sc.gov/instruction/standards/social-studies/standards/",
+    "note": "The 2019 social studies standards for K-12."
+   }
+  ],
+  "history": "A 2014 state law required South Carolina to write new standards. Social studies was approved in 2019, science in June 2021 and English in January 2023. The SC READY tests are aligned to them.",
+  "tests": {
+   "summary": "SC READY: English language arts and maths in grades 3-8; science in grades 4 and 6. EOCEP end-of-course tests in high school. SC-Alt is the alternate.",
+   "measures": "The South Carolina College- and Career-Ready Standards.",
+   "url": "https://ed.sc.gov/tests/middle/sc-ready/",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "4",
+     "6"
+    ]
+   },
+   "highSchool": "High school: end-of-course tests, taken when the course is finished."
+  }
+ },
+ {
+  "state": "South Dakota",
+  "agency": "South Dakota Department of Education",
+  "standardsName": "South Dakota Content Standards",
+  "links": [
+   {
+    "title": "All subjects: South Dakota Content Standards",
+    "url": "https://doe.sd.gov/contentstandards/",
+    "note": "Every subject's standards as PDFs."
+   },
+   {
+    "title": "English Language Arts",
+    "url": "https://doe.sd.gov/contentstandards/ELA.aspx",
+    "note": "The 2025 English standards, also unpacked grade by grade."
+   },
+   {
+    "title": "Science",
+    "url": "https://doe.sd.gov/contentstandards/science.aspx",
+    "note": "The 2024 science standards, with appendices."
+   },
+   {
+    "title": "Social Studies",
+    "url": "https://doe.sd.gov/contentstandards/socialstudies.aspx",
+    "note": "The 2023 social studies standards, with the 2015 set for comparison."
+   }
+  ],
+  "history": "Standards are set by the Board of Education Standards and reviewed every five to seven years. Science was adopted in 2024 and English in 2025.",
+  "tests": {
+   "summary": "South Dakota Math and English Language Arts Assessments: grades 3-8 and 11. Science: grades 5, 8 and 11.",
+   "measures": "South Dakota's state content standards in maths and English language arts.",
+   "url": "https://doe.sd.gov/assessment/SD-assessments.aspx",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ],
+    "science": [
+     "5",
+     "8",
+     "11"
+    ]
+   }
+  }
+ },
+ {
+  "state": "Tennessee",
+  "agency": "Tennessee Department of Education",
+  "standardsName": "Tennessee Academic Standards",
+  "links": [
+   {
+    "title": "All subjects: Tennessee Academic Standards",
+    "url": "https://www.tn.gov/education/districts/academic-standards.html",
+    "note": "The department's overview of the standards in the four core subjects."
+   },
+   {
+    "title": "Science",
+    "url": "https://www.tn.gov/education/districts/academic-standards/science-standards.html",
+    "note": "The science standards PDF; its side menu reaches every other subject."
+   }
+  ],
+  "history": "The State Board reviews standards at least every eight years: math 2021, science 2022, social studies 2024 and English 2026.",
+  "tests": {
+   "summary": "TCAP: English language arts, maths, science and social studies in grades 3-8; end-of-course tests in high school, including English I and II, Algebra I and II, Geometry, Biology and U.S. History.",
+   "measures": "The Tennessee Academic Standards.",
+   "url": "https://www.tn.gov/education/districts/lea-operations/assessment/tcap-blueprints.html",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "social studies": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ]
+   },
+   "highSchool": "High school: end-of-course tests, taken when the course is finished."
+  }
+ },
+ {
+  "state": "Texas",
+  "agency": "Texas Education Agency",
+  "standardsName": "Texas Essential Knowledge and Skills (TEKS)",
+  "links": [
+   {
+    "title": "All subjects: TEKS by chapter",
+    "url": "https://tea.texas.gov/curriculum-and-instruction/texas-essential-knowledge-and-skills-teks",
+    "note": "Every subject as a web page or PDF: English, maths, science, social studies and the rest."
+   },
+   {
+    "title": "English Language Arts and Reading",
+    "url": "https://tea.texas.gov/academics/subject-areas/english-language-arts-and-reading",
+    "note": "English and reading TEKS by school level, with grade-to-grade alignment charts."
+   },
+   {
+    "title": "Curriculum standards overview",
+    "url": "https://tea.texas.gov/curriculum-and-instruction/curriculum-standards/curriculum-standards",
+    "note": "Gateway to the TEKS in Spanish and to news of reviews and revisions."
+   }
+  ],
+  "history": "The State Board of Education approved the Texas Essential Knowledge and Skills (TEKS) in 1997.",
+  "tests": {
+   "summary": "STAAR: maths and reading language arts in grades 3-8; science in grades 5 and 8; social studies in grade 8; end-of-course Algebra I, English I, English II, Biology and U.S. History. TELPAS checks English proficiency.",
+   "measures": "The Texas Essential Knowledge and Skills (TEKS).",
+   "url": "https://tea.texas.gov/educators/student-assessment-overview",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "5",
+     "8"
+    ],
+    "social studies": [
+     "8"
+    ]
+   },
+   "highSchool": "High school: end-of-course tests, taken when the course is finished."
+  }
+ },
+ {
+  "state": "Utah",
+  "agency": "Utah State Board of Education",
+  "standardsName": "Utah Core Standards",
+  "links": [
+   {
+    "title": "All subjects: Utah Core Standards",
+    "url": "https://schools.utah.gov/curr/utahcorestandards",
+    "note": "The hub: every subject, plus early learning."
+   },
+   {
+    "title": "Mathematics",
+    "url": "https://schools.utah.gov/curr/mathematics/core",
+    "note": "Maths PDFs by grade band, with a core guide for each grade."
+   }
+  ],
+  "history": "Has set its own core standards since 1984. The current math standards were adopted in January 2016.",
+  "tests": {
+   "summary": "RISE: English language arts and maths in grades 3-10; science in grades 4-10; writing in grades 5 and 8. Acadience checks reading in K-3. Dynamic Learning Maps is the alternate.",
+   "measures": "The Utah Core Standards.",
+   "url": "https://schools.utah.gov/assessment/assessments?mid=1173&tid=9/",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "science": [
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ]
+   }
+  }
+ },
+ {
+  "state": "Vermont",
+  "agency": "Vermont Agency of Education",
+  "standardsName": "Vermont Content Areas and Standards",
+  "links": [
+   {
+    "title": "All subjects: Vermont Content Areas and Standards",
+    "url": "https://education.vermont.gov/student-learning/content-areas",
+    "note": "Shows which standards Vermont uses in each subject."
+   },
+   {
+    "title": "English Language Arts",
+    "url": "https://education.vermont.gov/student-learning/content-areas/language-arts",
+    "note": "English, with sample tasks for K-12."
+   },
+   {
+    "title": "Science",
+    "url": "https://education.vermont.gov/student-learning/content-areas/science",
+    "note": "Science: Vermont uses the Next Generation Science Standards."
+   }
+  ],
+  "history": "Uses Common Core for English and math and the Next Generation Science Standards.",
+  "tests": {
+   "summary": "VTCAP: English language arts and maths in grades 3-9; science in grades 5, 8 and 11.",
+   "measures": "The Common Core State Standards (English, maths) and the Next Generation Science Standards.",
+   "url": "https://education.vermont.gov/student-learning/assessments/statewide-assessments",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9"
+    ],
+    "science": [
+     "5",
+     "8",
+     "11"
+    ]
+   }
+  }
+ },
+ {
+  "state": "Virginia",
+  "agency": "Virginia Department of Education",
+  "standardsName": "Standards of Learning (SOL)",
+  "links": [
+   {
+    "title": "Mathematics Standards of Learning",
+    "url": "https://www.doe.virginia.gov/teaching-learning-assessment/instruction/mathematics/standards-of-learning-for-mathematics",
+    "note": "2023 maths SOL for each grade in Word and PDF, with guides and test blueprints."
+   },
+   {
+    "title": "English Standards of Learning",
+    "url": "https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/english-reading-literacy/standards-of-learning",
+    "note": "2024 English SOL for K-12, with grade-level guides and progression charts."
+   },
+   {
+    "title": "Science Standards of Learning",
+    "url": "https://www.doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/science/standards-of-learning",
+    "note": "Science SOL by grade and course, with curriculum frameworks."
+   },
+   {
+    "title": "History & Social Science Standards of Learning",
+    "url": "https://doe.virginia.gov/teaching-learning-assessment/k-12-standards-instruction/history-and-social-science/standards-of-learning",
+    "note": "Standards for each history and social science course, many with frameworks."
+   },
+   {
+    "title": "K-12 Standards & Instruction overview",
+    "url": "https://www.doe.virginia.gov/teaching-learning-assessment/instruction",
+    "note": "Names all 13 SOL subjects; a starting point rather than the documents themselves."
+   }
+  ],
+  "history": "Virginia writes its own Standards of Learning. History was revised in 2023 and English in 2024.",
+  "tests": {
+   "summary": "SOL tests: reading and maths in grades 3-8; science in grades 5 and 8; Virginia Studies; Civics and Economics; end-of-course tests in high school.",
+   "measures": "Virginia's Standards of Learning.",
+   "url": "https://www.doe.virginia.gov/teaching-learning-assessment/student-assessment/virginia-sol-assessment-program",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8"
+    ],
+    "science": [
+     "5",
+     "8"
+    ]
+   },
+   "highSchool": "High school: end-of-course tests, taken when the course is finished."
+  }
+ },
+ {
+  "state": "Washington",
+  "agency": "Washington Office of Superintendent of Public Instruction",
+  "standardsName": "Washington State K-12 Learning Standards",
+  "links": [
+   {
+    "title": "All subjects: Washington State K-12 Learning Standards",
+    "url": "https://ospi.k12.wa.us/student-success/learning-standards-instructional-materials",
+    "note": "The hub: every subject."
+   },
+   {
+    "title": "Social Studies",
+    "url": "https://ospi.k12.wa.us/student-success/resources-subject-area/social-studies/social-studies-learning-standards-graduation-requirements",
+    "note": "Social studies for K-12, with PDFs for civics, economics, geography and history."
+   }
+  ],
+  "history": "Adopted Common Core in 2011. Its 2026 English and math standards are a state revision built on Common Core.",
+  "tests": {
+   "summary": "Smarter Balanced: English language arts and maths in grades 3-8 and 10. Washington Comprehensive Assessment of Science (WCAS): grades 5, 8 and 11. WA-AIM is the alternate.",
+   "measures": "The Washington State K-12 Learning Standards; in science these are the Next Generation Science Standards.",
+   "url": "https://ospi.k12.wa.us/student-success/testing/state-testing-timelines-calendar",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "10"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "10"
+    ],
+    "science": [
+     "5",
+     "8",
+     "11"
+    ]
+   }
+  }
+ },
+ {
+  "state": "West Virginia",
+  "agency": "West Virginia Department of Education",
+  "standardsName": "West Virginia College- and Career-Readiness Standards",
+  "links": [
+   {
+    "title": "All subjects: Content Standards and Policies",
+    "url": "https://wvde.us/academics/content-standards-policies",
+    "note": "Opens the Standards Explorer: browse by subject and grade."
+   },
+   {
+    "title": "Mathematics, by grade",
+    "url": "https://wvde.us/math4life/educators/wvde-policies-and-standards/",
+    "note": "A maths PDF for each grade K-8 and each high school course."
+   }
+  ],
+  "history": "West Virginia's College- and Career-Readiness Standards for English and math took effect on July 1, 2016.",
+  "tests": {
+   "summary": "General Summative Assessment: English language arts and maths in grades 3-8; science in grades 5 and 8. SAT School Day in grade 11. Alternate Summative Assessment.",
+   "measures": "The West Virginia College- and Career-Readiness Standards.",
+   "url": "https://wvde.us/academics/assessment",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "11"
+    ],
+    "science": [
+     "5",
+     "8"
+    ]
+   }
+  }
+ },
+ {
+  "state": "Wisconsin",
+  "agency": "Wisconsin Department of Public Instruction",
+  "standardsName": "Wisconsin Academic Standards",
+  "links": [
+   {
+    "title": "Wisconsin Academic Standards",
+    "url": "https://dpi.wi.gov/standards",
+    "note": "Every subject's standards as PDF or Word files."
+   }
+  ],
+  "history": "State standards are a model; locally elected school boards adopt their own. Science dates from 2017 and math from 2021.",
+  "tests": {
+   "summary": "Forward Exam: English language arts and maths in grades 3-8; science in grades 4 and 8; social studies in grades 4, 8 and 10. PreACT Secure in grades 9-10; ACT with Writing in grade 11. DLM is the alternate.",
+   "measures": "The Wisconsin Academic Standards.",
+   "url": "https://dpi.wi.gov/assessment",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11"
+    ],
+    "science": [
+     "4",
+     "8"
+    ],
+    "social studies": [
+     "4",
+     "8",
+     "10"
+    ]
+   }
+  }
+ },
+ {
+  "state": "Wyoming",
+  "agency": "Wyoming Department of Education",
+  "standardsName": "Wyoming Content and Performance Standards",
+  "links": [
+   {
+    "title": "All subjects: Content & Performance Standards",
+    "url": "https://edu.wyoming.gov/transparency/content-performance-standards/",
+    "note": "One PDF per grade for K-8 covering all subjects, plus grades 9-12."
+   }
+  ],
+  "history": "Revised Wyoming Content and Performance Standards for math and science were adopted in 2023. Wyoming tests English, math and science.",
+  "tests": {
+   "summary": "WY-TOPP: maths and English language arts in grades 3-10; writing in grades 5, 7 and 9; science in grades 4, 8 and 10. WY-ALT is the alternate.",
+   "measures": "The Wyoming Content and Performance Standards.",
+   "url": "https://edu.wyoming.gov/transparency/assessment/",
+   "tested": {
+    "English language arts": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "maths": [
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "science": [
+     "4",
+     "8",
+     "10"
+    ]
+   }
+  }
+ }
+]

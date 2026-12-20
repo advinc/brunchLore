@@ -1,0 +1,48 @@
+{
+ "tableQuestions": [
+  "What did you notice today?",
+  "What did you get wrong today, and what did you learn from it?",
+  "What made you laugh today?",
+  "What is one thing you would like to try tomorrow?",
+  "Who did you help today, or who helped you?",
+  "What was the hardest part of today?",
+  "What did you see outside that was different from yesterday?",
+  "If today were a story, what would its title be?",
+  "What question do you still not know the answer to?",
+  "What did you make, fix or grow today?",
+  "What is something kind you saw someone do?",
+  "What would you teach the rest of us if you had five minutes?",
+  "What surprised you today?",
+  "What are you looking forward to this week?"
+ ],
+ "lore": [
+  {
+   "title": "The show of rejects",
+   "text": "In Paris in 1863 the official art jury turned away so many paintings that Napoleon III gave the rejected artists an exhibition of their own. It was called the Salon des Refuses, and people still talk about it."
+  },
+  {
+   "title": "Latin before breakfast",
+   "text": "The French writer Michel de Montaigne, born in 1533, was raised speaking Latin as his first language because his father had the whole household speak it to him. His father also had him woken each morning by music."
+  },
+  {
+   "title": "Pen pals who never met",
+   "text": "The French writer Voltaire and Catherine the Great of Russia wrote letters to each other for more than fourteen years, beginning in 1763. They never met in person."
+  },
+  {
+   "title": "The mushroom paper",
+   "text": "Before she wrote about Peter Rabbit, Beatrix Potter studied fungi. In 1897 her paper on how mushroom spores sprout was read to the Linnean Society of London. She could not join it herself: the Society did not admit women as Fellows until 1905."
+  },
+  {
+   "title": "An alphabet for everyone",
+   "text": "In the 1440s King Sejong of Korea had a new alphabet made, now called Hangul, so that ordinary people could learn to read and write without years of study."
+  },
+  {
+   "title": "The girl who found a sea monster",
+   "text": "In 1811, when Mary Anning was twelve, her brother Joseph found a strange fossil skull in the cliffs at Lyme Regis, England. About a year later Mary found and dug out the rest of the skeleton. It was an ichthyosaur, and she became one of the great fossil hunters."
+  },
+  {
+   "title": "Who invented brunch?",
+   "text": "The word brunch was put forward in 1895 by an English writer, Guy Beringer, in an essay called Brunch: A Plea. He wanted a late, cheerful Sunday meal for people who had been out on Saturday night."
+  }
+ ]
+}

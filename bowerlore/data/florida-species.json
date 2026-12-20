@@ -1,0 +1,366 @@
+[
+{
+"name": "Northern Cardinal",
+"scientific": "Cardinalis cardinalis"
+},
+{
+"name": "Northern Mockingbird",
+"scientific": "Mimus polyglottos"
+},
+{
+"name": "Blue Jay",
+"scientific": "Cyanocitta cristata"
+},
+{
+"name": "Mourning Dove",
+"scientific": "Zenaida macroura"
+},
+{
+"name": "Red-bellied Woodpecker",
+"scientific": "Melanerpes carolinus"
+},
+{
+"name": "Carolina Wren",
+"scientific": "Thryothorus ludovicianus"
+},
+{
+"name": "Tufted Titmouse",
+"scientific": "Baeolophus bicolor"
+},
+{
+"name": "Ruby-throated Hummingbird",
+"scientific": "Archilochus colubris"
+},
+{
+"name": "Osprey",
+"scientific": "Pandion haliaetus"
+},
+{
+"name": "Bald Eagle",
+"scientific": "Haliaeetus leucocephalus"
+},
+{
+"name": "Red-shouldered Hawk",
+"scientific": "Buteo lineatus"
+},
+{
+"name": "White Ibis",
+"scientific": "Eudocimus albus"
+},
+{
+"name": "Great Blue Heron",
+"scientific": "Ardea herodias"
+},
+{
+"name": "Sandhill Crane",
+"scientific": "Antigone canadensis"
+},
+{
+"name": "Anhinga",
+"scientific": "Anhinga anhinga"
+},
+{
+"name": "Brown Pelican",
+"scientific": "Pelecanus occidentalis"
+},
+{
+"name": "Turkey Vulture",
+"scientific": "Cathartes aura"
+},
+{
+"name": "Eastern Screech-Owl",
+"scientific": "Megascops asio"
+},
+{
+"name": "Painted Bunting",
+"scientific": "Passerina ciris"
+},
+{
+"name": "Green Anole",
+"scientific": "Anolis carolinensis"
+},
+{
+"name": "Brown Anole",
+"scientific": "Anolis sagrei"
+},
+{
+"name": "Mediterranean House Gecko",
+"scientific": "Hemidactylus turcicus"
+},
+{
+"name": "Southeastern Five-lined Skink",
+"scientific": "Plestiodon inexpectatus"
+},
+{
+"name": "Six-lined Racerunner",
+"scientific": "Aspidoscelis sexlineata"
+},
+{
+"name": "Eastern Glass Lizard",
+"scientific": "Ophisaurus ventralis"
+},
+{
+"name": "Green Iguana",
+"scientific": "Iguana iguana"
+},
+{
+"name": "Gopher Tortoise",
+"scientific": "Gopherus polyphemus"
+},
+{
+"name": "American Alligator",
+"scientific": "Alligator mississippiensis"
+},
+{
+"name": "Southern Black Racer",
+"scientific": "Coluber constrictor priapus"
+},
+{
+"name": "Eastern Coral Snake",
+"scientific": "Micrurus fulvius"
+},
+{
+"name": "Eastern Diamondback Rattlesnake",
+"scientific": "Crotalus adamanteus"
+},
+{
+"name": "Dusky Pygmy Rattlesnake",
+"scientific": "Sistrurus miliarius"
+},
+{
+"name": "Florida Cottonmouth",
+"scientific": "Agkistrodon conanti"
+},
+{
+"name": "Cuban Treefrog",
+"scientific": "Osteopilus septentrionalis"
+},
+{
+"name": "Cane Toad",
+"scientific": "Rhinella marina"
+},
+{
+"name": "Southern Toad",
+"scientific": "Anaxyrus terrestris"
+},
+{
+"name": "Monarch",
+"scientific": "Danaus plexippus"
+},
+{
+"name": "Zebra Longwing",
+"scientific": "Heliconius charithonia"
+},
+{
+"name": "Gulf Fritillary",
+"scientific": "Agraulis vanillae"
+},
+{
+"name": "Giant Swallowtail",
+"scientific": "Papilio cresphontes"
+},
+{
+"name": "Honey Bee",
+"scientific": "Apis mellifera"
+},
+{
+"name": "Common Eastern Bumble Bee",
+"scientific": "Bombus impatiens"
+},
+{
+"name": "Eastern Lubber Grasshopper",
+"scientific": "Romalea microptera"
+},
+{
+"name": "Lovebug",
+"scientific": "Plecia nearctica"
+},
+{
+"name": "Firefly",
+"scientific": "Photinus pyralis"
+},
+{
+"name": "Eastern Pondhawk",
+"scientific": "Erythemis simplicicollis"
+},
+{
+"name": "Red Imported Fire Ant",
+"scientific": "Solenopsis invicta"
+},
+{
+"name": "Mosquito",
+"scientific": "Aedes aegypti"
+},
+{
+"name": "Ticks",
+"scientific": "Amblyomma americanum"
+},
+{
+"name": "Golden Silk Orbweaver",
+"scientific": "Trichonephila clavipes"
+},
+{
+"name": "Spinybacked Orbweaver",
+"scientific": "Gasteracantha cancriformis"
+},
+{
+"name": "Southern Black Widow",
+"scientific": "Latrodectus mactans"
+},
+{
+"name": "Saddleback Caterpillar",
+"scientific": "Acharia stimulea"
+},
+{
+"name": "Puss Caterpillar",
+"scientific": "Megalopyge opercularis"
+},
+{
+"name": "Paper Wasp",
+"scientific": "Polistes"
+},
+{
+"name": "Cicada",
+"scientific": "Neotibicen"
+},
+{
+"name": "Carolina Mantis",
+"scientific": "Stagmomantis carolina"
+},
+{
+"name": "Lady Beetle (ladybug)",
+"scientific": "Hippodamia convergens"
+},
+{
+"name": "Velvet Ant (cow killer)",
+"scientific": "Dasymutilla occidentalis"
+},
+{
+"name": "Florida Bark Scorpion",
+"scientific": "Centruroides gracilis"
+},
+{
+"name": "American Beautyberry",
+"scientific": "Callicarpa americana"
+},
+{
+"name": "Cabbage Palm",
+"scientific": "Sabal palmetto"
+},
+{
+"name": "Saw Palmetto",
+"scientific": "Serenoa repens"
+},
+{
+"name": "Southern Live Oak",
+"scientific": "Quercus virginiana"
+},
+{
+"name": "Muscadine Grape",
+"scientific": "Vitis rotundifolia"
+},
+{
+"name": "Blackberry and Dewberry",
+"scientific": "Rubus"
+},
+{
+"name": "Prickly Pear",
+"scientific": "Opuntia humifusa"
+},
+{
+"name": "Sea Grape",
+"scientific": "Coccoloba uvifera"
+},
+{
+"name": "Spanish Needles",
+"scientific": "Bidens alba"
+},
+{
+"name": "Dandelion",
+"scientific": "Taraxacum officinale"
+},
+{
+"name": "Purslane",
+"scientific": "Portulaca oleracea"
+},
+{
+"name": "Maypop (Purple Passionflower)",
+"scientific": "Passiflora incarnata"
+},
+{
+"name": "American Elderberry",
+"scientific": "Sambucus canadensis"
+},
+{
+"name": "Sweet Orange",
+"scientific": "Orange (fruit)"
+},
+{
+"name": "Spanish Moss",
+"scientific": "Tillandsia usneoides"
+},
+{
+"name": "Coontie",
+"scientific": "Zamia integrifolia"
+},
+{
+"name": "Milkweed",
+"scientific": "Asclepias tuberosa"
+},
+{
+"name": "Oleander",
+"scientific": "Nerium oleander"
+},
+{
+"name": "Rosary Pea",
+"scientific": "Abrus precatorius"
+},
+{
+"name": "Castor Bean",
+"scientific": "Ricinus communis"
+},
+{
+"name": "Poison Ivy",
+"scientific": "Toxicodendron radicans"
+},
+{
+"name": "Virginia Creeper",
+"scientific": "Parthenocissus quinquefolia"
+},
+{
+"name": "Brazilian Pepper",
+"scientific": "Schinus terebinthifolia"
+},
+{
+"name": "Manchineel",
+"scientific": "Hippomane mancinella"
+},
+{
+"name": "Lantana",
+"scientific": "Lantana camara"
+},
+{
+"name": "Angel's Trumpet",
+"scientific": "Brugmansia"
+},
+{
+"name": "American Pokeweed",
+"scientific": "Phytolacca americana"
+},
+{
+"name": "Sago Palm",
+"scientific": "Cycas revoluta"
+},
+{
+"name": "Spotted Water Hemlock",
+"scientific": "Cicuta maculata"
+},
+{
+"name": "Tread-softly",
+"scientific": "Cnidoscolus stimulosus"
+},
+{
+"name": "Wild Mushrooms",
+"scientific": "Chlorophyllum molybdites"
+}
+]
