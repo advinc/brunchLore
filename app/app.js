@@ -182,7 +182,25 @@
       '<p>After Hours is the cheeky side of history: royal affairs and Victorian scandals. Never explicit.</p></div>' +
       '<div class="set"><h3>Your privacy</h3><p>You do not need an account. Likes, saves and settings stay in this browser on this device, and BrunchLore does not use trackers, ads or cookies.</p>' +
       '<p><a href="/privacy/">Privacy policy</a> \u00B7 <a href="/support/">Help</a> \u00B7 <a href="/">BrunchLore.com</a></p></div>' +
+      spreadHTML() +
       '<div class="set"><h3>On an iPhone or iPad?</h3><p><a href="https://apps.apple.com/us/app/brunchlore/id6847823691">Get BrunchLore free on the App Store</a>.</p></div>';
+  }
+
+  // ---------- The Spread: the rest of the BrunchLore family, from /spread.json like the iPhone app ----------
+  var spread = null;
+  function loadSpread() {
+    fetch("/spread.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
+      spread = (j.items || []).filter(function (s) { return s.kind === "lore" && s.status !== "soon" && s.url; });
+      if (route().name === "settings") render();
+    }).catch(function () {});
+  }
+  function local(u) { try { var x = new URL(u, location.href); return /(^|\.)brunchlore\.com$/.test(x.hostname) ? x.pathname + x.search : x.href; } catch (e) { return ""; } }
+  function spreadHTML() {
+    var list = spread && spread.length ? '<ul class="spread">' + spread.map(function (s) {
+      var pic = s.icon ? '<img src="' + esc(local(s.icon)) + '" alt="" width="40" height="40" loading="lazy">' : '<span class="em" aria-hidden="true">' + esc(s.emoji || "") + '</span>';
+      return '<li><a href="' + esc(local(s.url)) + '" style="--c:' + esc(s.accent || s.color || "#FFC300") + '">' + pic + '<span><b>' + esc(s.name) + '</b><br><small>' + esc(s.blurb || "") + '</small></span></a></li>';
+    }).join("") + '</ul>' : '<p><a href="/">See the whole family on BrunchLore.com</a></p>';
+    return '<div class="set"><h3>The Spread</h3><p>BrunchLore is one dish on a bigger table. The rest of the family:</p>' + list + '</div>';
   }
 
   // ---------- Install to Home screen (Android Chrome) ----------
@@ -273,4 +291,5 @@
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
   render();
   load();
+  loadSpread();
 })();

@@ -63,6 +63,11 @@ main { max-width: 1100px; margin: 0 auto; padding: 16px 20px 32px; outline: none
 .set { border-top: 1px solid var(--line); padding: 18px 0; }
 .set h3 { margin: 0 0 6px; font-size: 18px; }
 .set p { margin: 6px 0; color: var(--muted); line-height: 1.45; font-size: 15px; }
+.spread { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.spread a { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 14px; border: 1px solid var(--line); border-left: 5px solid var(--c); text-decoration: none; color: inherit; }
+.spread a:hover, .spread a:focus-visible { border-color: var(--c); }
+.spread img, .spread .em { width: 40px; height: 40px; border-radius: 10px; flex: none; display: grid; place-items: center; font-size: 24px; }
+.spread small { color: var(--muted); font-size: 13px; }
 .opt { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 0; cursor: pointer; }
 .opt input { width: 22px; height: 22px; accent-color: var(--num); }
 .swatch { width: 34px; height: 34px; border-radius: 10px; border: 2px solid var(--line); flex-shrink: 0; }
