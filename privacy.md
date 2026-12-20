@@ -196,6 +196,10 @@ You can type to the coach or talk. The microphone is used only while its button 
 
 Eros & Psyche is optional. When you look for a partner, your iPhone shows your chosen name and guide to other iPhones nearby that are looking in BodyLore at the same time. After you both agree, the two phones send each other your name, your guide, your workout progress, playful messages, workout dates, and whether you have BodyLore Plus. This goes straight from phone to phone, encrypted, and does not pass through us. Distance between the phones is measured only to pair them. Health data and the Body Log are never shared. You can tap Disconnect or Forget at any time.
 
+### Game Center (optional) {#bodylore-game-center}
+
+BodyLore has leaderboards and achievements through Apple's Game Center. They work only if you are signed in to Game Center on your iPhone. Then your number of finished Trials, your longest training streak, your best rep count from the camera coach in one Trial, and the achievements you earn go to Game Center, with your Game Center nickname. Health data, such as steps, sleep and weight, and anything in the Body Log are never sent to Game Center. Game Center is run by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/), and you can sign out or hide your profile in Settings, under Game Center. We do not receive any of this.
+
 ### BodyLore Plus
 
 Apple handles subscriptions. We never see your name, card or Apple account. The app only learns from Apple whether a subscription is active on your phone. Apple gives us sales reports that do not say who you are. You can cancel in your Apple account settings.
