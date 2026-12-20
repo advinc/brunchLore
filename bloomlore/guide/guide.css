@@ -69,3 +69,5 @@ button.more[hidden]{display:none}
 @media (max-width:420px){.wmock{flex-basis:96px;height:96px}}
 /* Keyboard: focused items stop below the sticky header. */
 html{scroll-padding-top:76px}
+/* Shown only when the browser offers to install */
+.install{display:none}.can-install .install{display:block}

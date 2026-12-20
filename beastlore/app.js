@@ -45,7 +45,7 @@ function nb(title, left = '', right = '') {
   nbEl.innerHTML = `<span>${left}</span><span class="t">${esc(title)}</span><span class="r">${right}</span>`;
 }
 const back = (href, label = 'Back') => `<a href="${href}">‹ ${esc(label)}</a>`;
-const foot = () => `<p class="foot">BeastLore is part of the BrunchLore family of Lore apps. No accounts, no ads, no tracking. <a href="${BASE}support/">Support</a> · <a href="${BASE}privacy/">Privacy</a></p>`;
+const foot = () => `<p class="foot">BeastLore is part of the BrunchLore family of Lore apps. It does not need an account, show ads or track you. <button class="lnk install" data-install>Install BeastLore</button> <a href="${BASE}support/">Support</a> · <a href="${BASE}privacy/">Privacy</a></p>`;
 
 /* ---------- views ---------- */
 const V = {};
@@ -720,8 +720,23 @@ document.addEventListener('focusin', e => { if (e.target.matches('[data-tale]:fo
 $('.skip').addEventListener('click', e => { e.preventDefault(); main.focus(); });
 window.addEventListener('hashchange', () => { const d = $('#dlg'); if (d.open) d.close(); route(); });
 
+/* ---------- install and offline (Chromebooks, Android, computers) ---------- */
+let installer = null;
+const installed = () => matchMedia('(display-mode: standalone)').matches;
+const savePhotos = async () => { // the installed app keeps every small photo, a few at a time, so the whole guide works offline
+  const list = [...TRACKS.map(t => trackImg(t.id)), ...A.map(a => thumb(a.id))];
+  for (const u of list) { try { if (!await caches.match(u)) await fetch(u); } catch (e) { return; } }
+};
+window.addEventListener('beforeinstallprompt', (e) => { installer = e; document.documentElement.classList.add('can-install'); });
+window.addEventListener('appinstalled', () => { installer = null; document.documentElement.classList.remove('can-install'); savePhotos(); });
+document.addEventListener('click', (e) => { if (!e.target.closest('[data-install]') || !installer) return; installer.prompt(); installer.userChoice.then(() => { installer = null; document.documentElement.classList.remove('can-install'); }); });
+const goOffline = () => {
+  if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return;
+  navigator.serviceWorker.register(BASE + 'sw.js').then(() => navigator.serviceWorker.ready).then(() => { if (installed()) savePhotos(); }).catch(() => {});
+};
+
 /* ---------- boot ---------- */
 Promise.all(['guide', 'lore', 'credits'].map(n => fetch(`${BASE}data/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); })))
-  .then(([g, l, c]) => { G = g; L = l; CR = c; A = g.animals; S = g.societies; route(); })
+  .then(([g, l, c]) => { G = g; L = l; CR = c; A = g.animals; S = g.societies; route(); goOffline(); })
   .catch(() => { main.innerHTML = '<p>BeastLore could not load its field guide. Please refresh the page.</p>'; });
 })();

@@ -264,3 +264,5 @@ ol.lc{padding-left:20px}ol.lc li{margin:4px 0}
 html{scroll-padding:72px 0 24px}
 @media (max-width:859px){html{scroll-padding-bottom:88px}}
 dialog .dh{position:sticky;top:0;z-index:1}
+/* Shown only when the browser offers to install */
+.install{display:none}.can-install .install{display:inline-block}.can-install .side-foot .install{display:flex;margin-bottom:12px}

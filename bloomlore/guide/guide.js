@@ -50,6 +50,7 @@
       <div class="chips" id="cats">${['', ...Object.keys(CATS)].map(c => `<button class="chip ${c === cat ? 'on' : ''}" data-c="${c}">${c ? CATS[c] : 'All'}</button>`).join('')}</div>
       <div class="grid" id="grid"></div>
       <button class="more" id="more" hidden></button>
+      <div class="card install"><h2>Keep the guide on this device</h2><p>Install BloomLore&rsquo;s plant guide. It opens like an app and works offline.</p><button class="primary" data-install>Install BloomLore</button></div>
       <div class="card"><h2>Plant lore</h2><p>Famous botanists, how cross-pollination works, and where foods like the lemon, lime and corn came from.</p><a href="#/lore">Read the lore &rarr;</a></div>
       <div class="card"><h2>Leaves looking off?</h2><p>Answer a quick checklist and get a 0&ndash;100 health score with likely causes and fixes.</p><a href="#/health">Start the health check &rarr;</a></div>
       <div class="card"><h2>New in the app</h2><ul class="news">
@@ -301,6 +302,21 @@
     });
   }
 
+  // ---------- Install and offline (Chromebooks, Android, computers) ----------
+  let installer = null;
+  const installed = () => matchMedia('(display-mode: standalone)').matches;
+  const savePhotos = async () => { // the installed app keeps every small photo, a few at a time, so the whole guide works offline
+    const list = G.plants.map(p => `${BASE}thumbs/photo-${p.id}.webp`);
+    for (const u of list) { try { if (!await caches.match(u)) await fetch(u); } catch (e) { return; } }
+  };
+  window.addEventListener('beforeinstallprompt', (e) => { installer = e; document.documentElement.classList.add('can-install'); });
+  window.addEventListener('appinstalled', () => { installer = null; document.documentElement.classList.remove('can-install'); savePhotos(); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('[data-install]') || !installer) return; installer.prompt(); installer.userChoice.then(() => { installer = null; document.documentElement.classList.remove('can-install'); }); });
+  const goOffline = () => {
+    if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return;
+    navigator.serviceWorker.register(BASE.replace(/guide\/$/, '') + 'sw.js').then(() => navigator.serviceWorker.ready).then(() => { if (installed()) savePhotos(); }).catch(() => {});
+  };
+
   // Back-to-top button: shows once you scroll down a screen.
   const top = document.createElement('button');
   top.className = 'totop'; top.type = 'button'; top.setAttribute('aria-label', 'Back to top'); top.innerHTML = '&uarr;';
@@ -308,6 +324,6 @@
   document.body.appendChild(top);
   const showTop = () => top.classList.toggle('on', window.scrollY > window.innerHeight * 0.8);
   window.addEventListener('scroll', showTop, { passive: true });
-  Promise.all([fetch(BASE + 'guide.json').then(r => r.json()), fetch(BASE + 'credits.json').then(r => r.json()).catch(() => []), fetch(BASE + 'lore.json').then(r => r.json()).catch(() => null)]).then(([j, c, lo]) => { G = j; L = lo; c.forEach(x => CRED[x.id] = x); window.addEventListener('hashchange', route); route(); })
+  Promise.all([fetch(BASE + 'guide.json').then(r => r.json()), fetch(BASE + 'credits.json').then(r => r.json()).catch(() => []), fetch(BASE + 'lore.json').then(r => r.json()).catch(() => null)]).then(([j, c, lo]) => { G = j; L = lo; c.forEach(x => CRED[x.id] = x); window.addEventListener('hashchange', route); route(); goOffline(); })
     .catch(() => { app.innerHTML = '<p>Couldn’t load the guide. Please refresh.</p>'; });
 })();

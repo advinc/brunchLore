@@ -1,0 +1,16 @@
+{
+  "name": "BeastLore",
+  "short_name": "BeastLore",
+  "description": "An animal field guide and sighting log that stays on your device.",
+  "id": "/beastlore/",
+  "start_url": "/beastlore/",
+  "scope": "/beastlore/",
+  "display": "standalone",
+  "background_color": "#141311",
+  "theme_color": "#141311",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.webp", "sizes": "512x512", "type": "image/webp", "purpose": "any" },
+    { "src": "img/icon-512.webp", "sizes": "512x512", "type": "image/webp", "purpose": "maskable" }
+  ]
+}
