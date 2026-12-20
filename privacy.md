@@ -8,7 +8,7 @@ description: "BrunchLore privacy policy: the site does not use cookies, analytic
 
 # Privacy policy
 
-*Last updated December 19, 2026*
+*Last updated December 20, 2026*
 
 This one policy covers the BrunchLore website and every app published under BrunchLore. Each app has its own section, so you can go straight to the one you use.
 
@@ -74,7 +74,7 @@ Everything you add to BloomLore: plant names and details, photos, locations you 
 
 - **Apple Weather (WeatherKit) and Apple location services:** the city or place you typed for an outdoor plant, which Apple turns into an approximate location, so BloomLore can log that day's sun, rain and temperature. Handled by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
 - **PubChem** (U.S. National Library of Medicine): the name of a plant compound, such as "linalool", to show its formula and weight. Nothing about you or your plants is sent.
-- **brunchlore.com:** a small settings file that turns features on or off. Nothing is sent.
+- **brunchlore.com:** a small settings file that turns features on or off, and the latest plant guide, lore and photo credits (public files at brunchlore.com/bloomlore/guide/), checked at most every 6 hours. Nothing about you or your plants is sent; like any website, the server (GitHub Pages) may briefly log the request's IP address.
 - **Apple App Store:** purchase and subscription information, if you buy a subscription. Handled by Apple; we never see your payment details.
 
 ### BloomLore Pro (optional) {#bloomlore-pro}
@@ -95,7 +95,7 @@ Everything you write in BowerLore: children's first names or nicknames, grades, 
 
 ### What leaves your device
 
-Nothing. BowerLore does not connect to the internet. Practice tests are written on the phone, and the Maths wonders pictures are drawn on the phone.
+Nothing about you or your family. The only thing BowerLore fetches is new lore, state-standards links and Florida species from public files at brunchlore.com/bowerlore/data/, checked at most every 6 hours. Nothing is sent with that request; like any website, the server (GitHub Pages) may briefly log its IP address. Without internet, BowerLore uses the copy it already has. Practice tests are written on the phone, and the Maths wonders pictures are drawn on the phone.
 
 ### Links, sharing and printing
 
