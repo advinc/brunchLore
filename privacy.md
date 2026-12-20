@@ -97,6 +97,12 @@ Everything you write in BowerLore: children's first names or nicknames, grades, 
 
 Nothing about you or your family. The only thing BowerLore fetches is new lore, state-standards links and Florida species from public files at brunchlore.com/bowerlore/data/, checked at most every 6 hours. Nothing is sent with that request; like any website, the server (GitHub Pages) may briefly log its IP address. Without internet, BowerLore uses the copy it already has. Practice tests are written on the phone, and the Maths wonders pictures are drawn on the phone.
 
+### The family clock, compass and sundial
+
+The family clock shows a picture you pick with your device's own photo picker. BowerLore keeps a copy of that one picture in its own storage on your device and never sends it anywhere. Choose Remove to delete it.
+
+The compass and sundial can use your location while they are open, so the compass points to true north and the sundial fits your own sky. BowerLore asks first, uses the location only on your device and does not keep it or send it anywhere.
+
 ### Links, sharing and printing
 
 BowerLore links to the Common Core and Next Generation Science Standards websites, each state's official education pages, free open textbooks and mathematician biographies in the MacTutor archive at the University of St Andrews. These are plain links that open in your browser, and nothing you have written in BowerLore is put into a link. The share buttons (your records as plain text, a conference sheet, a practice test) open your iPhone's own share menu and send only what you choose, to the app or person you choose.
