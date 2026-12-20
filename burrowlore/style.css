@@ -5,15 +5,16 @@ a{color:var(--leaf);font-weight:600}
 main,footer,.cover .in{max-width:980px;margin:0 auto}
 
 /* Home look: sky, sun, hills, meadow */
-.cover{position:relative;overflow:hidden;background:linear-gradient(#68baec,#ceecfa 46%,#96d070 46.1%,#70b85c 58%,#549852);padding:28px 18px 44px;text-align:center}
-.cover:before{content:"";position:absolute;left:-10%;right:-10%;top:40%;height:90px;background:#96d070;border-radius:50% 50% 0 0/100% 100% 0 0}
-.sun{position:absolute;top:18px;left:6%;width:96px;height:96px;border-radius:50%;background:radial-gradient(#ffe278 55%,#ffc83c 56%);box-shadow:0 0 0 10px rgba(255,214,92,.35),0 0 0 22px rgba(255,214,92,.18)}
+.cover{position:relative;overflow:hidden;background:linear-gradient(#7cc0ea,#bfe2f6 52%,#e6f3f8);padding:28px 18px 150px;text-align:center}
+.cover:before{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;background:url(img/roses.webp) center bottom/auto 100% repeat-x;pointer-events:none}
+.sun{position:absolute;top:22px;left:6%;width:84px;height:84px;border-radius:50%;background:radial-gradient(#fff1c2 30%,#ffd98a 58%,rgba(255,214,140,0) 72%);box-shadow:0 0 40px 18px rgba(255,226,160,.35);opacity:.85}
 .cloud{position:absolute;top:30px;right:7%;width:120px;height:38px;border-radius:30px;background:#fff;opacity:.92}
 .cloud:before{content:"";position:absolute;left:24px;top:-20px;width:56px;height:48px;border-radius:50%;background:#fff}
 .cover .in{position:relative}
 .appicon{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 0 rgba(31,40,48,.25);border:3px solid rgba(255,255,255,.8)}
 h1.rainbow{font-weight:800;font-size:64px;line-height:1.05;margin:10px 0 8px;letter-spacing:.01em}
 .rainbow span{text-shadow:0 3px 0 #fff,0 0 14px rgba(255,255,255,.8)}
+h1.script{font:700 72px/1.05 "Snell Roundhand","Apple Chancery",ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,sans-serif;color:#fff;margin:8px 0 10px;text-shadow:0 2px 6px rgba(46,32,24,.45),0 0 18px rgba(255,255,255,.35)}
 .rainbow span:nth-child(6n+1){color:#e8545c}.rainbow span:nth-child(6n+2){color:#f07830}.rainbow span:nth-child(6n+3){color:#d69614}
 .rainbow span:nth-child(6n+4){color:#289654}.rainbow span:nth-child(6n+5){color:#2480cc}.rainbow span:nth-child(6n){color:#8e62d0}
 .pill{display:inline-block;background:rgba(255,255,255,.88);border-radius:999px;padding:8px 20px;font-weight:800;font-size:19px;color:var(--ink)}
@@ -26,6 +27,7 @@ h1.rainbow{font-weight:800;font-size:64px;line-height:1.05;margin:10px 0 8px;let
 .door:hover,.door:focus-visible{transform:translateY(-4px) rotate(-2deg)}
 .ring{position:relative;width:118px;height:118px;border-radius:50%;border:9px solid var(--c);box-shadow:inset 0 0 0 3px #fff,0 5px 0 rgba(46,32,24,.18);background:radial-gradient(#fffcf4,#f3ead2);display:grid;place-items:center;font-size:54px}
 .ring i{position:absolute;top:-6px;right:-10px;font-style:normal;font-size:15px;font-weight:800;background:#fff;color:var(--c);border:3px solid var(--c);border-radius:999px;padding:2px 8px;transform:rotate(8deg)}
+.ring.rose{background-size:cover;background-position:center;border-width:5px}
 .door b{background:var(--card);border:2.5px solid var(--c);border-radius:999px;padding:3px 14px;font-size:17px}
 
 main{padding:8px 18px 10px}
@@ -59,5 +61,5 @@ footer p{margin:6px 0}
 .page h2{font-size:21px;margin-top:28px}
 .page .plain{border-color:var(--sun);border-width:3px;border-radius:24px}
 
-@media (max-width:560px){h1.rainbow{font-size:46px}.doors{grid-template-columns:repeat(2,1fr)}.ring{width:104px;height:104px;font-size:46px}.sun{width:64px;height:64px;left:3%}.cloud{display:none}}
+@media (max-width:560px){h1.rainbow{font-size:46px}h1.script{font-size:54px}.cover{padding-bottom:120px}.cover:before{height:150px}.doors{grid-template-columns:repeat(2,1fr)}.ring{width:104px;height:104px;font-size:46px}.sun{width:64px;height:64px;left:3%}.cloud{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}

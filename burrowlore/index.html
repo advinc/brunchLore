@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://brunchlore.com/burrowlore/">
 <meta name="theme-color" content="#4A5A6A">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BrunchLore">
 <meta property="og:locale" content="en_US">
@@ -20,17 +20,17 @@
 </head><body>
 <header class="cover"><span class="sun" aria-hidden="true"></span><span class="cloud" aria-hidden="true"></span><div class="in">
 <img class="appicon" src="img/icon-192.webp" alt="BurrowLore app icon: a glowing burrow under the grass" width="96" height="96">
-<h1 class="rainbow" aria-label="BurrowLore"><span>B</span><span>u</span><span>r</span><span>r</span><span>o</span><span>w</span><span>L</span><span>o</span><span>r</span><span>e</span></h1>
+<h1 class="script">BurrowLore</h1>
 <span class="pill">Tap a burrow!</span>
 <p class="tag">First letters, numbers and wonders. A gentle read-together game for ages 3 to 5, to play beside a grown-up.</p>
 <span class="badge">iPhone and iPad · coming soon to the App Store · Free</span>
 <nav class="doors" aria-label="The burrows">
-<a class="door" href="#letters" style="--c:#3aaa60"><span class="ring">🐊<i>Aa</i></span><b>Letters</b></a>
-<a class="door" href="#numbers" style="--c:#e8545c"><span class="ring">🐦<i>123</i></span><b>Numbers</b></a>
-<a class="door" href="#shapes" style="--c:#3498de"><span class="ring">🦋<i>★</i></span><b>Shapes</b></a>
-<a class="door" href="#guess" style="--c:#f5a623"><span class="ring">🦉<i>?</i></span><b>Guess first</b></a>
-<a class="door" href="#trace" style="--c:#f07830"><span class="ring">🐢<i>✎</i></span><b>Trace</b></a>
-<a class="door" href="#experiments" style="--c:#8e62d0"><span class="ring">🐸<i>⚗</i></span><b>Experiments</b></a>
+<a class="door" href="#letters" style="--c:#3aaa60"><span class="ring rose" style="background-image:url(img/rose-letters.webp)"><i>Aa</i></span><b>Letters</b></a>
+<a class="door" href="#numbers" style="--c:#e8545c"><span class="ring rose" style="background-image:url(img/rose-numbers.webp)"><i>123</i></span><b>Numbers</b></a>
+<a class="door" href="#shapes" style="--c:#3498de"><span class="ring rose" style="background-image:url(img/rose-shapes.webp)"><i>★</i></span><b>Shapes</b></a>
+<a class="door" href="#guess" style="--c:#f5a623"><span class="ring rose" style="background-image:url(img/rose-guess.webp)"><i>?</i></span><b>Guess first</b></a>
+<a class="door" href="#trace" style="--c:#f07830"><span class="ring rose" style="background-image:url(img/rose-trace.webp)"><i>✎</i></span><b>Trace</b></a>
+<a class="door" href="#experiments" style="--c:#8e62d0"><span class="ring rose" style="background-image:url(img/rose-experiments.webp)"><i>⚗</i></span><b>Experiments</b></a>
 </nav>
 </div></header>
 
@@ -48,7 +48,13 @@
 <div class="card" id="music" style="--c:#b04048"><h3><span class="dot">🎵</span>Music</h3><p>Real recordings of Chopin, Brahms and Beethoven, classical themes on ten instruments, and room for your own music.</p></div>
 <div class="card" id="voice" style="--c:#568cb2"><h3><span class="dot">🎙️</span>Family voice</h3><p>Record yourself reading the words, or bring in a recording from someone far away, and BurrowLore plays it in place of the phone’s voice.</p></div>
 <div class="card" id="widget" style="--c:#ecb040"><h3><span class="dot">☀️</span>Letter of the day</h3><p>A Home Screen widget with a new letter and its animal every day.</p></div>
+<div class="card" id="rhymes" style="--c:#9a7ad8"><h3><span class="dot">💬</span>Rhyme time</h3><p>Which words sound the same? Listen, then pick the rhyme.</p></div>
+<div class="card" id="make" style="--c:#e8964a"><h3><span class="dot">🔨</span>Make it</h3><p>Projects from things you already have at home, made together with a grown-up.</p></div>
+<div class="card" id="sky" style="--c:#5aa64a"><h3><span class="dot">⛅</span>Sky and meadow</h3><p>Name the clouds, the stars and the little things living in the grass.</p></div>
+<div class="card" id="earth" style="--c:#2f7a4a"><h3><span class="dot">🌍</span>Look after the Earth</h3><p>Clean energy, rare animals and nature, with games, a word search and a crossword for children who can read.</p></div>
+<div class="card" id="night" style="--c:#3b3f8f"><h3><span class="dot">🌙</span>Good night</h3><p>A calm bedtime sky with the aurora and the constellations, a bedtime line for the letter of the day, music, recorded stories, and a place to record your own.</p></div>
 </div>
+<p class="lead" style="margin-top:14px">A Little and Big switch on the home screen changes the look as your child grows.</p>
 
 <h2 id="play">Play anywhere</h2>
 <p class="lead">Four games to play together in the garden, at the park or on a car trip. BurrowLore calls out each game in its voice, and everybody plays away from the screen.</p>
@@ -64,18 +70,15 @@
 
 <h2>See it</h2>
 <div class="shots">
-<a href="img/shots/iphone-game.png"><img src="img/shots/iphone-game.webp" alt="BurrowLore on iPhone: A game" loading="lazy" width="603" height="1311"><span>A game</span></a>
-<a href="img/shots/iphone-music.png"><img src="img/shots/iphone-music.webp" alt="BurrowLore on iPhone: Music" loading="lazy" width="603" height="1311"><span>Music</span></a>
-<a href="img/shots/iphone-family-voice.png"><img src="img/shots/iphone-family-voice.webp" alt="BurrowLore on iPhone: Family voice" loading="lazy" width="603" height="1311"><span>Family voice</span></a>
-<a href="img/shots/iphone-idea.png"><img src="img/shots/iphone-idea.webp" alt="BurrowLore on iPhone: I have an idea!" loading="lazy" width="603" height="1311"><span>I have an idea!</span></a>
-<a href="img/shots/iphone-play-anywhere.jpg"><img src="img/shots/iphone-play-anywhere.webp" alt="BurrowLore on iPhone: the home screen with the Play anywhere door" loading="lazy" width="506" height="1100"><span>Play anywhere</span></a>
-<a href="img/shots/iphone-kick-the-can.jpg"><img src="img/shots/iphone-kick-the-can.webp" alt="BurrowLore on iPhone: Kick the can steps" loading="lazy" width="506" height="1100"><span>Kick the can</span></a>
-<a href="img/shots/iphone-simon-says.jpg"><img src="img/shots/iphone-simon-says.webp" alt="BurrowLore on iPhone: Simon says" loading="lazy" width="506" height="1100"><span>Simon says</span></a>
-<a href="img/shots/iphone-i-see-something.jpg"><img src="img/shots/iphone-i-see-something.webp" alt="BurrowLore on iPhone: I see something soft" loading="lazy" width="506" height="1100"><span>I see something</span></a>
-<a href="img/shots/iphone-story-in-turns.jpg"><img src="img/shots/iphone-story-in-turns.webp" alt="BurrowLore on iPhone: Story in turns" loading="lazy" width="506" height="1100"><span>Story in turns</span></a>
+<a href="img/shots/app-home.jpg"><img src="img/shots/app-home.webp" alt="BurrowLore on iPhone: the rose garden home screen with the six games" loading="lazy" width="520" height="1131"><span>Home</span></a>
+<a href="img/shots/app-burrow.jpg"><img src="img/shots/app-burrow.webp" alt="BurrowLore on iPhone: the burrow under the garden, with Rhyme time, Make it, Music and sounds, and Sky and meadow" loading="lazy" width="520" height="1131"><span>The burrow</span></a>
+<a href="img/shots/app-play-anywhere.jpg"><img src="img/shots/app-play-anywhere.webp" alt="BurrowLore on iPhone: Play anywhere: Kick the can, Simon says, I see something and Story in turns" loading="lazy" width="520" height="1131"><span>Play anywhere</span></a>
+<a href="img/shots/app-simon-says.jpg"><img src="img/shots/app-simon-says.webp" alt="BurrowLore on iPhone: Simon says: reach up high" loading="lazy" width="520" height="1131"><span>Simon says</span></a>
+<a href="img/shots/app-mix-colours.jpg"><img src="img/shots/app-mix-colours.webp" alt="BurrowLore on iPhone: Mix colours: white and red make pink" loading="lazy" width="520" height="1131"><span>Mix colours</span></a>
+<a href="img/shots/app-trace-mixed-colour.jpg"><img src="img/shots/app-trace-mixed-colour.webp" alt="BurrowLore on iPhone: Trace: the letter A in a mixed colour" loading="lazy" width="520" height="1131"><span>Trace</span></a>
+<a href="img/shots/app-look-after-the-earth.jpg"><img src="img/shots/app-look-after-the-earth.webp" alt="BurrowLore on iPhone: Look after the Earth" loading="lazy" width="520" height="1131"><span>Look after the Earth</span></a>
+<a href="img/shots/app-bedtime.jpg"><img src="img/shots/app-bedtime.webp" alt="BurrowLore on iPhone: Good night: the bedtime sky" loading="lazy" width="520" height="1131"><span>Good night</span></a>
 <a href="img/shots/ipad-home.jpg"><img src="img/shots/ipad-home.webp" alt="BurrowLore on iPad: the home screen" loading="lazy" width="516" height="749"><span>Home on iPad</span></a>
-<a href="img/shots/ipad-game.png"><img src="img/shots/ipad-game.webp" alt="BurrowLore on iPad: A game" loading="lazy"><span>A game on iPad</span></a>
-<a href="img/shots/ipad-music.png"><img src="img/shots/ipad-music.webp" alt="BurrowLore on iPad: Music" loading="lazy"><span>Music on iPad</span></a>
 </div>
 
 <h2>Private by design</h2>
