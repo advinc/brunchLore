@@ -8,7 +8,7 @@
   var norm = function (s) { return String(s).trim().toLowerCase(); };
 
   /* ---------- tabs ---------- */
-  var VIEWS = ['pantry', 'kitchen', 'dine', 'speak', 'lore', 'shop'];
+  var VIEWS = ['fly', 'pantry', 'kitchen', 'dine', 'speak', 'lore', 'shop'];
   function show() {
     var v = (location.hash || '#pantry').slice(1);
     if (VIEWS.indexOf(v) < 0) return;

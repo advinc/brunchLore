@@ -116,3 +116,28 @@ dialog::backdrop{background:rgba(43,29,14,.45);-webkit-backdrop-filter:blur(4px)
   font:900 15px var(--round);color:#fff;background:linear-gradient(135deg,var(--tangerine),var(--berry));box-shadow:0 10px 24px -8px rgba(214,51,108,.6)}
 @media (max-width:520px){.view h1{font-size:29px}.cards{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.btn.rec.on{animation:none}}
+/* Cook on the fly */
+.fly-q .row{display:flex;gap:8px}
+.fly-q input{flex:1;min-height:46px;padding:10px 16px;border-radius:999px;border:2px solid color-mix(in srgb,var(--butter-deep) 35%,#fff);font:700 16px var(--round)}
+.fly-answer{margin-top:12px;padding:14px 16px;border-radius:20px;background:#fff;box-shadow:0 8px 20px -14px rgba(120,70,0,.5);font:600 16px/1.5 var(--round)}
+.fly-answer ol{margin:8px 0;padding-left:22px}
+.fly-field{display:flex;align-items:center;gap:10px;margin:8px 0;font:800 15px var(--round)}
+.fly-field select{flex:1;max-width:420px;min-height:44px;padding:8px 12px;border-radius:14px;border:2px solid color-mix(in srgb,var(--butter-deep) 35%,#fff);background:#fff;font:700 15px var(--round)}
+.fly-field input[type=checkbox]{width:22px;height:22px}
+.fly-plan{counter-reset:s;list-style:none;padding:0}
+.fly-plan li{counter-increment:s;position:relative;margin:10px 0;padding:14px 16px 14px 52px;border-radius:20px;background:#fff;box-shadow:0 8px 20px -14px rgba(120,70,0,.5);font:600 16px/1.5 var(--round)}
+.fly-plan li::before{content:counter(s);position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--butter-deep);color:#fff;font:900 14px/26px var(--round);text-align:center}
+.fly-plan li .btn{float:right;margin:-4px 0 4px 8px}
+.heat{display:inline-block;margin-bottom:4px;padding:2px 10px;border-radius:999px;font:900 12px var(--round);text-transform:uppercase;color:var(--sky);background:color-mix(in srgb,var(--sky) 15%,#fff)}
+.heat-medium{color:var(--butter-deep);background:color-mix(in srgb,var(--butter-deep) 15%,#fff)}
+.heat-medium-high{color:var(--tangerine);background:color-mix(in srgb,var(--tangerine) 15%,#fff)}
+.heat-high{color:var(--tomato);background:color-mix(in srgb,var(--tomato) 15%,#fff)}
+.fly-timers{position:sticky;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.fly-timers .timer{padding:8px 14px;border-radius:999px;background:var(--butter);font:900 16px var(--round);box-shadow:0 8px 20px -10px rgba(120,70,0,.6)}
+.fly-timers .timer.due{background:var(--tomato);color:#fff}
+.fly-timers button{border:0;background:none;font:inherit;cursor:pointer;color:inherit}
+#v-fly{--c:var(--butter-deep)}
+#v-fly .row label.ing{flex-direction:row;font:inherit;color:inherit}
+#v-fly .row label.ing.on{color:#fff}
+#v-fly .fly-field select{min-width:0;width:100%}
+#v-fly .row label.ing{font:800 15px var(--round)}
