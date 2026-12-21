@@ -24,15 +24,15 @@
 
   // The sky over the page's cover.
   function sky() {
-    const cover = document.querySelector(".cover");
+    const cover = document.querySelector(".sky") || document.querySelector(".cover");
     const canvas = el("canvas", { className: "weather-sky" });
     canvas.setAttribute("aria-hidden", "true");
     cover.prepend(canvas);
     const ctx = canvas.getContext("2d");
-    const sun = cover.querySelector(".sun"), still = cover.querySelector(".cloud"), pill = document.getElementById("weather-now");
+    const sun = cover.querySelector(".sun"), still = cover.querySelector(".clouds"), pill = document.getElementById("weather-now");
     let shown = "";
     function frame() {
-      const ratio = devicePixelRatio || 1, w = cover.clientWidth, h = cover.clientHeight * 0.46;
+      const ratio = devicePixelRatio || 1, w = cover.clientWidth, h = cover.classList.contains("sky") ? cover.clientHeight : cover.clientHeight * 0.46;
       if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) {
         canvas.width = Math.round(w * ratio); canvas.height = Math.round(h * ratio);
         canvas.style.height = h + "px";
@@ -56,7 +56,15 @@
     pill && pill.addEventListener("click", () => { openCard(pill.dataset.kind); document.getElementById("weather").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
   }
 
-  function cloud(ctx, x, y, s, shade, alpha) {
+  // The app's photographed clouds, when the page has them; drawn puffs otherwise.
+  const photos = document.querySelector(".sky") ? ["a", "b", "c"].map((n) => { const i = new Image(); i.src = `img/app/cloud-${n}.webp`; return i; }) : [];
+  function cloud(ctx, x, y, s, shade, alpha, n = 0) {
+    const pic = photos[n % 3];
+    if (pic && pic.complete && pic.naturalWidth) {
+      const pw = s * 3.2, ph = pw * pic.naturalHeight / pic.naturalWidth;
+      ctx.globalAlpha = alpha; ctx.drawImage(pic, x - pw * 0.3, y - ph * 0.5, pw, ph); ctx.globalAlpha = 1;
+      return;
+    }
     ctx.fillStyle = `rgba(${shade},${shade},${Math.min(255, shade + 8)},${alpha})`;
     ctx.beginPath();
     [[0, 0, 0.5], [0.42, -0.18, 0.42], [0.8, 0.02, 0.34], [-0.4, 0.06, 0.32]].forEach(([dx, dy, r]) => {
@@ -82,12 +90,16 @@
     // Clouds: two always, more as the cover grows; they drift right and wrap round.
     const clouds = [[0.2, 0.3, 2.2, 0.62, 0], [0.3, 0.6, 3, 0.12, 0], [0.4, 0.2, 5, 0.78, 0.15], [0.5, 0.45, 4, 0.3, 0.32], [0.36, 0.7, 6, 0.9, 0.49], [0.45, 0.15, 3.5, 0.5, 0.66], [0.32, 0.5, 7, 0.05, 0.83]];
     clouds.forEach(([size, down, speed, start, need], n) => {
+      if (n < 2 && photos.length) return; // the page's own drifting clouds stand in for these two
       const show = n < 2 ? 0.92 : Math.min(1, Math.max(0, (L.cover - need) * 3));
       if (show <= 0.01) return;
       const s = w * size * 0.5, span = w + s * 3;
       const x = ((t * speed + start * span) % span) - s * 1.5;
-      cloud(ctx, x, h * down, s * 0.55, shade, show * 0.95);
+      cloud(ctx, x, h * down, s * 0.55, shade, show * 0.95, n);
     });
+    if (photos.length && L.dark > 0.01) { // storm-grey photographed clouds
+      ctx.globalCompositeOperation = "source-atop"; ctx.fillStyle = `rgba(60,66,78,${L.dark * 0.6})`; ctx.fillRect(0, 0, w, h); ctx.globalCompositeOperation = "source-over";
+    }
     const slant = L.wind * 0.45;
     if (L.rain > 0.01) {
       ctx.strokeStyle = "rgba(220,232,246,.75)"; ctx.lineWidth = 1.4; ctx.beginPath();

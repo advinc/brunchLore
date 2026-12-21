@@ -1,39 +1,131 @@
-:root{--paper:#F2F4F6;--card:#FFFFFF;--ink:#2B3540;--muted:#4A5A6A;--leaf:#4a7c59;--red:#4a7c59;--sky:#568cb2;--berry:#b04048;--sun:#ecb040;--deep:#1F2830;--soil:#7a5436;--line:rgba(43,53,64,.15)}
+/* BurrowLore: the website wears the app's look (Burrowlore/App/Theme.swift and the home screen).
+   Pale sky pages, white cards, meadow green and sunshine yellow; a photographed rose garden
+   with a glowing burrow under it; a script name in the sky. */
+@font-face{font-family:"BurrowScript";src:local("Snell Roundhand Bold"),local("SnellRoundhand-Bold"),url(fonts/burrow-script.woff2) format("woff2");font-display:swap}
+:root{
+  --paper:#D9EFFC;--card:#FFFFFF;--ink:#17324A;--muted:#3E5A72;--leaf:#1C7638;--sky:#1F78B8;--berry:#C4284A;--sun:#FFC93C;--deep:#102638;--soil:#8A5A34;--red:#1C7638;
+  --line:rgba(23,50,74,.14);--round:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,-apple-system,sans-serif;
+  --sky-top:#2668BC;--sky-mid:#5C9EDE;--sky-low:#C4E0F2}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,-apple-system,sans-serif}
-a{color:var(--leaf);font-weight:600}
-main,footer,.cover .in{max-width:980px;margin:0 auto}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--round)}
+a{color:var(--leaf);font-weight:700}
+main,footer{max-width:1000px;margin:0 auto}
 
-/* Home look: sky, sun, hills, meadow */
-.cover{position:relative;overflow:hidden;background:linear-gradient(#68baec,#ceecfa 46%,#96d070 46.1%,#70b85c 58%,#549852);padding:28px 18px 44px;text-align:center}
-.cover:before{content:"";position:absolute;left:-10%;right:-10%;top:40%;height:90px;background:#96d070;border-radius:50% 50% 0 0/100% 100% 0 0}
-.sun{position:absolute;top:18px;left:6%;width:96px;height:96px;border-radius:50%;background:radial-gradient(#ffe278 55%,#ffc83c 56%);box-shadow:0 0 0 10px rgba(255,214,92,.35),0 0 0 22px rgba(255,214,92,.18)}
-.cloud{position:absolute;top:30px;right:7%;width:120px;height:38px;border-radius:30px;background:#fff;opacity:.92}
-.cloud:before{content:"";position:absolute;left:24px;top:-20px;width:56px;height:48px;border-radius:50%;background:#fff}
-.cover .in{position:relative}
-.appicon{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 0 rgba(31,40,48,.25);border:3px solid rgba(255,255,255,.8)}
-h1.rainbow{font-weight:800;font-size:64px;line-height:1.05;margin:10px 0 8px;letter-spacing:.01em}
-.rainbow span{text-shadow:0 3px 0 #fff,0 0 14px rgba(255,255,255,.8)}
-.rainbow span:nth-child(6n+1){color:#e8545c}.rainbow span:nth-child(6n+2){color:#f07830}.rainbow span:nth-child(6n+3){color:#d69614}
-.rainbow span:nth-child(6n+4){color:#289654}.rainbow span:nth-child(6n+5){color:#2480cc}.rainbow span:nth-child(6n){color:#8e62d0}
-.pill{display:inline-block;background:rgba(255,255,255,.88);border-radius:999px;padding:8px 20px;font-weight:800;font-size:19px;color:var(--ink)}
-.tag{margin:12px auto 0;max-width:30em;color:var(--deep);font-weight:600}
-.badge{display:inline-block;margin-top:14px;padding:8px 16px;border-radius:999px;background:var(--sun);border:3px solid rgba(255,255,255,.8);font-weight:800;font-size:15px;color:var(--deep)}
+/* ---------- The home screen: sky, garden, burrow ---------- */
+.cover{position:relative;overflow:hidden;background:var(--paper)}
+.sky{position:relative;height:340px;background:linear-gradient(var(--sky-top),var(--sky-mid) 55%,var(--sky-low));overflow:hidden;transition:background 1.2s}
+.sky .weather-sky{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:2}
+.sun{position:absolute;z-index:3;left:12%;top:90px;width:66px;height:66px;border:0;padding:0;border-radius:50%;cursor:pointer;
+  background:radial-gradient(circle,#FFE8A0 10%,#FCD068 55%,#ECAE42 76%);
+  box-shadow:0 0 0 22px rgba(255,224,150,.32),0 0 0 50px rgba(255,218,140,.12);transition:opacity 2s,transform .2s}
+.sun:hover,.sun:focus-visible{transform:scale(1.08)}
+.moon{display:none;position:absolute;z-index:3;left:12%;top:90px;width:66px;height:66px;border:0;padding:0;border-radius:50%;cursor:pointer;
+  background:url(img/app/moon.webp) center/contain no-repeat;filter:drop-shadow(0 0 14px rgba(214,222,255,.6))}
+.clouds{position:absolute;inset:0;z-index:1;pointer-events:none}
+.clouds img{position:absolute;opacity:.95;animation:drift linear infinite}
+.clouds .c1{width:34%;top:2%;left:-40%;animation-duration:170s}
+.clouds .c2{width:22%;top:26%;left:-30%;animation-duration:120s;animation-delay:-70s}
+.clouds .c3{width:46%;top:-6%;left:-50%;animation-duration:240s;animation-delay:-150s;transform:scaleX(-1)}
+@keyframes drift{to{left:110%}}
+.stars{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity 1.2s;pointer-events:none;
+  background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 28% 42%,#fff 60%,transparent),radial-gradient(2px 2px at 44% 12%,#fff 60%,transparent),radial-gradient(1px 1px at 58% 30%,#fff 60%,transparent),radial-gradient(1.5px 1.5px at 71% 9%,#fff 60%,transparent),radial-gradient(1px 1px at 83% 36%,#fff 60%,transparent),radial-gradient(2px 2px at 92% 20%,#fff 60%,transparent),radial-gradient(1px 1px at 6% 60%,#fff 60%,transparent),radial-gradient(1px 1px at 36% 66%,#fff 60%,transparent),radial-gradient(1.5px 1.5px at 64% 58%,#fff 60%,transparent),radial-gradient(1px 1px at 88% 62%,#fff 60%,transparent),radial-gradient(1px 1px at 51% 48%,#fff 60%,transparent)}
 
-/* Weather in the sky, the same as the app */
-.weather-sky{position:absolute;left:0;top:0;width:100%;pointer-events:none}
-.sun{transition:opacity 2s}
-.weather-pill{margin-left:8px;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:19px}
+.topbar{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1000px;margin:0 auto;padding:14px 16px 0}
+.glass{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:#fff;border-radius:999px;padding:8px 16px;font:800 16px var(--round);text-decoration:none;cursor:pointer;box-shadow:0 2px 10px rgba(14,48,98,.18);text-shadow:0 1px 2px rgba(14,48,98,.5)}
+.glass:hover,.glass:focus-visible{background:rgba(255,255,255,.42)}
+.glass[aria-pressed="true"]{background:rgba(255,255,255,.9);color:var(--deep);text-shadow:none}
+.lookswitch{display:inline-flex;gap:4px;padding:4px}
+.lookswitch button{border:0;background:transparent;color:inherit;font:inherit;padding:4px 12px;border-radius:999px;cursor:pointer}
+.lookswitch button[aria-pressed="true"]{background:#fff;color:var(--deep);text-shadow:none}
+
+.name{position:relative;z-index:4;text-align:center;margin:6px 0 0}
+.name h1{margin:0;font:400 92px/1.05 "BurrowScript",cursive;color:#fff;
+  background:linear-gradient(#fff,#FFF4E2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 1.5px rgba(14,48,98,.8)) drop-shadow(0 3px 10px rgba(14,48,98,.55));padding:0 20px}
+.hello{position:relative;z-index:4;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:4px auto 0;padding:0 16px 0 160px;max-width:760px}
+.tag{margin:0;color:#fff;font-weight:700;font-size:18px;text-shadow:0 1px 3px rgba(14,48,98,.7);text-align:center}
+.weather-pill{border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.88);color:var(--deep);text-shadow:none}
 .weather-pill:hover,.weather-pill:focus-visible{background:#fff}
+.big .weather-pill{background:rgba(16,24,62,.7);color:#FFF4DC}
+
+.garden{position:relative;margin-top:-150px;z-index:3;line-height:0;background:linear-gradient(transparent 150px,var(--sky-low) 150px)}
+.garden img{width:100%;height:auto;display:block}
+.garden .phone{display:none}
+.rose{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:13%;aspect-ratio:1;border-radius:50%;line-height:1.2;text-decoration:none;display:flex;align-items:flex-end;justify-content:center}
+.rose b{transform:translateY(62%);background:rgba(255,255,255,.92);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:800;white-space:nowrap;box-shadow:0 2px 8px rgba(14,48,98,.25);transition:transform .2s}
+.rose:hover b,.rose:focus-visible b{transform:translateY(52%) scale(1.06);background:#fff}
+.rose:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* The burrow under the meadow: photographed soil, a glowing lamp in the middle and four rooms */
+.burrow{position:relative;margin-top:-26px;z-index:2;padding:34px 16px 40px;
+  background:linear-gradient(rgba(20,12,8,.72),rgba(30,18,10,.32) 14%,rgba(30,18,10,.38) 50%,#20140D 98%),url(img/app/soil.jpg) center top/360px auto repeat}
+.burrow:before{content:"";position:absolute;left:0;right:0;top:-10px;height:20px;background:inherit;border-radius:50% 50% 0 0/100% 100% 0 0;opacity:.0}
+.rooms{position:relative;max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1.3fr 1fr 1fr;align-items:center;gap:6px}
+.rooms:before{content:"";position:absolute;left:6%;right:6%;top:50%;height:34px;transform:translateY(-50%);border-radius:30px;
+  background:radial-gradient(ellipse at center,rgba(255,180,84,.55),rgba(150,74,26,.25) 60%,rgba(18,9,5,.7));box-shadow:inset 0 8px 10px rgba(0,0,0,.8)}
+.room{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#FFF0D6;font-weight:800;font-size:15px;line-height:1.2;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.room i{font-style:normal;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;font-size:36px;
+  background:radial-gradient(circle,rgba(255,180,84,.55),rgba(150,74,26,.3) 55%,rgba(18,9,5,.85) 72%);box-shadow:inset 0 9px 12px rgba(0,0,0,.85),0 0 22px var(--c)}
+.room:hover i,.room:focus-visible i{transform:scale(1.07)}
+.lamp{position:relative;z-index:1;display:grid;place-items:center;align-content:center;gap:2px;width:132px;height:132px;margin:0 auto;border-radius:50%;text-decoration:none;color:#3E200C;font-weight:800;font-size:16px;line-height:1.15;text-align:center;
+  background:radial-gradient(circle at 50% 38%,#FFF4CC,#FFCE68 55%,#F09838);border:3px solid #FFECBE;box-shadow:0 0 30px rgba(255,176,72,.85)}
+.lamp i{font-style:normal;font-size:34px}
+.lamp:hover,.lamp:focus-visible{transform:scale(1.05)}
+.burrow .badge{display:block;width:max-content;max-width:100%;margin:26px auto 0;padding:8px 18px;border-radius:999px;background:var(--sun);border:3px solid rgba(255,255,255,.8);font-weight:800;font-size:15px;color:var(--deep);text-align:center}
+
+/* Big look: the night sky */
+.big .sky{background:linear-gradient(#060A20,#10183E 60%,#2C3A6A)}
+.big .garden{background:linear-gradient(transparent 150px,#2C3A6A 150px)}
+.big .stars{opacity:1}
+.big .clouds{opacity:.25}
+.big .sun{display:none}
+.big .moon{display:block}
+.big .garden img{filter:brightness(.5) saturate(.75) hue-rotate(-8deg)}
+.big .burrow{background:linear-gradient(rgba(8,8,22,.78),rgba(8,8,22,.45) 30%,#0F0B0F 98%),url(img/app/soil.jpg) center top/360px auto repeat}
+.big .rose b{background:rgba(16,24,62,.85);color:#FFF4DC}
+
+/* ---------- Pages under the burrow ---------- */
+main{padding:10px 18px 10px}
+h2{font-weight:800;font-size:28px;margin:44px 0 12px;color:var(--deep)}
+h2 small{display:block;font-size:16px;font-weight:700;color:var(--muted)}
+.lead{font-size:19px;max-width:42em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.grid.four{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card,.plain,.wcard{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px 18px;box-shadow:0 4px 14px rgba(23,50,74,.06)}
+.card{scroll-margin-top:16px}
+.card h3{margin:0 0 6px;font-weight:800;font-size:20px;display:flex;align-items:center;gap:10px}
+.card p{margin:0}
+.card:target{outline:3px dashed var(--sky);outline-offset:3px}
+.door{display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:center}
+.door img{width:86px;height:86px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 0 0 2px var(--line),0 4px 10px rgba(23,50,74,.18)}
+.door .who{display:block;font-size:14px;color:var(--muted);font-weight:700;margin-top:6px}
+.nook i{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--c);font-size:20px;flex:none}
+.idea{background:var(--card);border:3px solid var(--sun);border-radius:24px;padding:18px 20px}
+.soon{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;background:var(--sun);color:var(--deep);font-size:13px;font-weight:800;vertical-align:middle}
+.bigkids{background:linear-gradient(135deg,#10183E,#2C3A6A);color:#FFF4DC;border-radius:24px;padding:20px 22px;border:0}
+.bigkids h3{color:#FFF4DC}
+.bigkids ul{columns:2;column-gap:28px;margin:10px 0 0;padding-left:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:8px 0}
+.chips a{display:inline-block;padding:7px 14px;border-radius:999px;background:#fff;border:2px solid var(--line);text-decoration:none;color:var(--ink)}
+.chips a:hover{border-color:var(--sky)}
+ul{padding-left:20px;margin:8px 0}
+details.credits{margin-top:10px}
+details.credits summary{cursor:pointer;font-weight:800}
+details.credits li{font-size:14px;margin:3px 0}
+footer{padding:26px 18px 48px;font-size:13px;color:var(--muted)}
+footer p{margin:6px 0}
+
+/* Weather book and games (weather.js) */
 .weather{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
-.wcard{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px 18px}
 .wcard h3{margin:4px 0 6px;font-weight:800;font-size:24px}
-.wpic{font-size:72px;text-align:center;background:linear-gradient(#6eb0e8,#dcecf8);border-radius:20px;padding:10px 0}
+.wpic{font-size:72px;text-align:center;background:linear-gradient(var(--sky-mid),var(--sky-low));border-radius:20px;padding:10px 0}
 .wpic.small{font-size:56px}
 .wfact{font-weight:600;font-size:19px;margin:0 0 10px}
-.wbox{border-radius:16px;padding:10px 14px;margin:10px 0;background:#f6f8fa}
+.wbox{border-radius:16px;padding:10px 14px;margin:10px 0;background:#EEF7FD}
 .wbox p{margin:4px 0 0}
-.wbox.safe{background:#ffe4de}.wbox.lore{background:#fff6d6}
+.wbox.safe{background:#FFE4E8}.wbox.lore{background:#FFF4D2}
 .wearrow{display:flex;gap:8px;margin-top:6px}
 .wearrow span{flex:1;background:#fff;border-radius:14px;text-align:center;padding:6px 4px;border:1.5px solid var(--line)}
 .wearrow i{display:block;font-style:normal;font-size:30px}
@@ -43,45 +135,13 @@ h1.rainbow{font-weight:800;font-size:64px;line-height:1.05;margin:10px 0 8px;let
 #weather-book h4{margin:12px 0 6px;font-size:16px}
 .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
 .wtile{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:10px 6px;font:inherit;font-weight:800;font-size:15px;color:var(--ink);cursor:pointer;transition:transform .15s}
-.wtile:hover,.wtile:focus-visible{transform:translateY(-3px);border-color:var(--leaf)}
+.wtile:hover,.wtile:focus-visible{transform:translateY(-3px);border-color:var(--sky)}
 .wtile i{font-style:normal;font-size:34px}
 .wline{font-weight:800;font-size:20px;text-align:center;margin:10px 0}
 .wdots{text-align:center;color:var(--sun);letter-spacing:4px;margin:10px 0 0}
 .wbtn{margin-top:8px;border:0;border-radius:999px;padding:10px 18px;background:var(--sun);font:inherit;font-weight:800;color:var(--deep);cursor:pointer}
 .langpick{display:inline-flex;align-items:center;gap:8px;font-weight:700}
 .langpick select{font:inherit;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:#fff}
-
-/* Doors */
-.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 14px;max-width:640px;margin:26px auto 0}
-.door{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ink);transition:transform .15s}
-.door:hover,.door:focus-visible{transform:translateY(-4px) rotate(-2deg)}
-.ring{position:relative;width:118px;height:118px;border-radius:50%;border:9px solid var(--c);box-shadow:inset 0 0 0 3px #fff,0 5px 0 rgba(46,32,24,.18);background:radial-gradient(#fffcf4,#f3ead2);display:grid;place-items:center;font-size:54px}
-.ring i{position:absolute;top:-6px;right:-10px;font-style:normal;font-size:15px;font-weight:800;background:#fff;color:var(--c);border:3px solid var(--c);border-radius:999px;padding:2px 8px;transform:rotate(8deg)}
-.door b{background:var(--card);border:2.5px solid var(--c);border-radius:999px;padding:3px 14px;font-size:17px}
-
-main{padding:8px 18px 10px}
-h2{font-weight:800;font-size:26px;margin:40px 0 12px}
-.lead{font-size:19px;max-width:40em}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.card,.visa{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px 18px;scroll-margin-top:16px}
-.card h3,.visa h3{margin:0 0 6px;font-weight:800;font-size:20px;display:flex;align-items:center;gap:10px}
-.card h3 .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:19px;background:var(--c);flex:none}
-.card p,.visa p{margin:0}
-.card{border-top:5px solid var(--c)}
-.card:target{outline:3px dashed var(--c);outline-offset:3px}
-.idea{background:var(--card);border:3px solid var(--sun);border-radius:24px;padding:18px 20px}
-.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
-.shots a{display:block;text-decoration:none;color:var(--muted)}
-.shots img{width:100%;height:auto;border-radius:22px;border:1.5px solid var(--line);display:block;transition:transform .15s}
-.shots a:hover img{transform:scale(1.03)}
-.shots span{display:block;text-align:center;font-size:14px;margin-top:6px}
-.plain{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px 18px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:8px 0}
-.chips a{display:inline-block;padding:7px 14px;border-radius:999px;background:#fff;border:2px solid var(--line);text-decoration:none;color:var(--ink)}
-.chips a:hover{border-color:var(--leaf)}
-ul{padding-left:20px;margin:8px 0}
-footer{padding:26px 18px 48px;font-size:13px;color:var(--muted)}
-footer p{margin:6px 0}
 
 /* Privacy and help pages */
 .eyebrow{font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--leaf)}
@@ -90,6 +150,22 @@ footer p{margin:6px 0}
 .page h2{font-size:21px;margin-top:28px}
 .page .plain{border-color:var(--sun);border-width:3px;border-radius:24px}
 
-@media (max-width:760px){.weather{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:560px){.weather-pill{margin:8px 0 0}h1.rainbow{font-size:46px}.doors{grid-template-columns:repeat(2,1fr)}.ring{width:104px;height:104px;font-size:46px}.sun{width:64px;height:64px;left:3%}.cloud{display:none}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:860px){.weather{grid-template-columns:minmax(0,1fr)}.name h1{font-size:76px}.hello{padding-left:110px}}
+@media (max-width:640px){
+  .sky{height:300px}
+  .name h1{font-size:60px}
+  .sun,.moon{left:7%;top:140px;width:54px;height:54px}
+  .hello{padding:0 12px 0 84px;justify-content:flex-start}
+  .tag{font-size:16px;text-align:left}
+  .garden{margin-top:-40px;background:linear-gradient(transparent 40px,var(--sky-low) 40px)}
+  .big .garden{background:linear-gradient(transparent 40px,#2C3A6A 40px)}
+  .garden .long{display:none}.garden .phone{display:block}
+  .rose{width:36%;left:var(--px);top:var(--py)}
+  .rose b{font-size:14px}
+  .rooms{grid-template-columns:1fr 1fr;gap:18px 10px}
+  .rooms:before{display:none}
+  .lamp{grid-column:1/-1;order:-1}
+  .bigkids ul{columns:1}
+  .topbar .glass{padding:7px 12px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.clouds .c1{left:8%}.clouds .c2{left:60%}.clouds .c3{display:none}}

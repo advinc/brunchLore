@@ -2,53 +2,95 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BurrowLore: first letters, numbers and wonders</title>
-<meta name="description" content="BurrowLore is a gentle read-together game for ages 3 to 5: letters with Florida animals, numbers to 20, shapes, tracing, guess-first experiments, weather in the sky, music and a family voice. No ads, no accounts, nothing leaves the device.">
+<meta name="description" content="BurrowLore is a gentle read-together game for ages 3 to 5: a rose garden of first letters, numbers, shapes and experiments, a cozy burrow of rhymes, music and things to make, and a sky with its own weather. It does not have ads or accounts, and nothing leaves the device.">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://brunchlore.com/burrowlore/">
 <meta property="og:title" content="BurrowLore: first letters, numbers and wonders">
 <meta property="og:description" content="A gentle read-together game for ages 3 to 5.">
 <meta property="og:image" content="https://brunchlore.com/burrowlore/img/icon.png">
 <meta property="og:url" content="https://brunchlore.com/burrowlore/">
-<meta name="theme-color" content="#4A5A6A">
+<meta name="theme-color" content="#2668BC">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/burrow-script.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BrunchLore">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
 <meta name="robots" content="index, follow, max-image-preview:large">
 </head><body>
-<header class="cover"><span class="sun" aria-hidden="true"></span><span class="cloud" aria-hidden="true"></span><div class="in">
-<img class="appicon" src="img/icon.png" alt="BurrowLore app icon: a glowing burrow under the grass" width="96" height="96">
-<h1 class="rainbow" aria-label="BurrowLore"><span>B</span><span>u</span><span>r</span><span>r</span><span>o</span><span>w</span><span>L</span><span>o</span><span>r</span><span>e</span></h1>
-<span class="pill">Tap a burrow!</span>
-<button type="button" id="weather-now" class="pill weather-pill" aria-label="What is the weather in the sky?">☀️ Sunny</button>
-<p class="tag">First letters, numbers and wonders. A gentle read-together game for ages 3 to 5, to play beside a grown-up.</p>
-<span class="badge">iPhone and iPad · coming soon to the App Store · Free</span>
-<nav class="doors" aria-label="The burrows">
-<a class="door" href="#letters" style="--c:#3aaa60"><span class="ring">🐊<i>Aa</i></span><b data-short="Letters">Letters</b></a>
-<a class="door" href="#numbers" style="--c:#e8545c"><span class="ring">🐦<i>123</i></span><b data-short="Numbers">Numbers</b></a>
-<a class="door" href="#shapes" style="--c:#3498de"><span class="ring">🦋<i>★</i></span><b data-short="Shapes">Shapes</b></a>
-<a class="door" href="#guess" style="--c:#f5a623"><span class="ring">🦉<i>?</i></span><b data-short="Guess first">Guess first</b></a>
-<a class="door" href="#trace" style="--c:#f07830"><span class="ring">🐢<i>✎</i></span><b data-short="Trace">Trace</b></a>
-<a class="door" href="#experiments" style="--c:#8e62d0"><span class="ring">🐸<i>⚗</i></span><b data-short="Experiments">Experiments</b></a>
+<header class="cover" id="home">
+<div class="sky">
+<div class="stars" aria-hidden="true"></div>
+<div class="clouds" aria-hidden="true"><img class="c1" src="img/app/cloud-a.webp" alt=""><img class="c2" src="img/app/cloud-c.webp" alt=""><img class="c3" src="img/app/cloud-b.webp" alt=""></div>
+<button type="button" class="sun" id="sun" aria-label="The sun. Tap for the night sky."></button>
+<button type="button" class="moon" id="moon" aria-label="The moon. Tap for the morning."></button>
+<div class="topbar">
+<a class="glass" href="/" aria-label="Back to BrunchLore">🥞 BrunchLore</a>
+<div class="glass lookswitch" role="group" aria-label="Little or Big look">
+<button type="button" id="look-little" aria-pressed="true">🌼 Little</button>
+<button type="button" id="look-big" aria-pressed="false">🚀 Big</button>
+</div>
+</div>
+<div class="name"><h1>BurrowLore</h1></div>
+<div class="hello">
+<p class="tag">Pick a rose and play.</p>
+<button type="button" id="weather-now" class="glass weather-pill" aria-label="What is the weather in the sky?">☀️ Sunny</button>
+</div>
+</div>
+
+<nav class="garden" aria-label="The roses, one game each">
+<img class="long" src="img/app/garden-long.webp" alt="" width="1800" height="430">
+<img class="phone" src="img/app/garden.webp" alt="" width="900" height="1358">
+<div class="roses">
+<a class="rose" href="#letters" style="--x:8.2%;--y:42%;--px:23%;--py:16%"><b data-short="Letters">Letters</b></a>
+<a class="rose" href="#numbers" style="--x:27.6%;--y:56%;--px:77%;--py:26%"><b data-short="Numbers">Numbers</b></a>
+<a class="rose" href="#shapes" style="--x:43.6%;--y:40%;--px:23%;--py:44%"><b data-short="Shapes">Shapes</b></a>
+<a class="rose" href="#guess" style="--x:59.7%;--y:56%;--px:77%;--py:53%"><b data-short="Guess first">Guess first</b></a>
+<a class="rose" href="#trace" style="--x:75.7%;--y:41%;--px:23%;--py:73%"><b data-short="Trace">Trace</b></a>
+<a class="rose" href="#experiments" style="--x:91.6%;--y:56%;--px:77%;--py:81%"><b data-short="Experiments">Experiments</b></a>
+</div>
 </nav>
-</div></header>
+
+<div class="burrow">
+<nav class="rooms" aria-label="The rooms in the burrow">
+<a class="room" href="#rhymes" style="--c:#CEB4FF"><i aria-hidden="true">💬</i><span data-short="Rhyme time">Rhyme time</span></a>
+<a class="room" href="#music" style="--c:#FFA4BA"><i aria-hidden="true">🎹</i><span>Music and sounds</span></a>
+<a class="lamp" href="#idea"><i aria-hidden="true">💡</i>I have<br>an idea!</a>
+<a class="room" href="#make" style="--c:#FFBA6E"><i aria-hidden="true">🔨</i><span data-short="Make it">Make it</span></a>
+<a class="room" href="#sky" style="--c:#ACE28E"><i aria-hidden="true">⛅</i><span>Sky and meadow</span></a>
+</nav>
+<span class="badge">iPhone and iPad · coming soon to the App Store · Free</span>
+</div>
+</header>
 
 <main>
-<p class="lead" style="margin-top:28px">Read each question aloud and let your child do the tapping. A wrong tap just fades away, and five right answers earn a star. A built-in voice, or your own Family voice, can read instead.</p>
+<p class="lead" style="margin-top:30px">First letters, numbers and wonders. BurrowLore is a gentle read-together game for ages 3 to 5, made to play beside a grown-up. Read each question aloud and let your child do the tapping. A wrong tap just fades away, and five right answers earn a star. A built-in voice, or your own Family voice, can read instead.</p>
 
-<h2>What is in it</h2>
+<h2>In the rose garden<small>Six roses, six games, and a visitor on every rose</small></h2>
 <div class="grid">
-<div class="card" id="letters" style="--c:#3aaa60"><h3><span class="dot">🐊</span>Letters</h3><p>A to Z, each with a Florida animal or plant: alligator, bee, cardinal, dove. Then match big letters to small ones.</p></div>
-<div class="card" id="numbers" style="--c:#e8545c"><h3><span class="dot">🐦</span>Numbers</h3><p>Count to 20, find the group with more or fewer, and work out one more.</p></div>
-<div class="card" id="shapes" style="--c:#3498de"><h3><span class="dot">🦋</span>Shapes and colours</h3><p>Eight shapes, ten colours, and what-comes-next patterns.</p></div>
-<div class="card" id="guess" style="--c:#f5a623"><h3><span class="dot">🦉</span>Guess first</h3><p>Will it float or sink? What will a magnet stick to? What do red and yellow make? Guess, then find out.</p></div>
-<div class="card" id="trace" style="--c:#f07830"><h3><span class="dot">🐢</span>Trace</h3><p>Little fingers follow the lines, one stroke at a time.</p></div>
-<div class="card" id="experiments" style="--c:#8e62d0"><h3><span class="dot">🐸</span>Science experiments</h3><p>Twenty experiments to do for real at the kitchen table, each with what you need, a guess, three steps and the reason why for the grown-up.</p></div>
-<div class="card" id="music" style="--c:#b04048"><h3><span class="dot">🎵</span>Music</h3><p>Real recordings of Chopin, Brahms and Beethoven, classical themes on ten instruments, and room for your own music.</p></div>
-<div class="card" id="voice" style="--c:#568cb2"><h3><span class="dot">🎙️</span>Family voice</h3><p>Record yourself reading the words, or bring in a recording from someone far away, and BurrowLore plays it in place of the phone’s voice.</p></div>
-<div class="card" id="widget" style="--c:#ecb040"><h3><span class="dot">☀️</span>Letter of the day</h3><p>A Home Screen widget with a new letter and its animal every day.</p></div>
+<div class="card door" id="letters"><img src="img/app/bug-letters.jpg" alt="A hummingbird at a pale pink rose" loading="lazy" width="86" height="86"><div><h3>Letters</h3><p>A to Z, each with a Florida animal or plant: alligator, bee, cardinal, dove. Then match big letters to small ones.</p><span class="who">🌹 Visitor: a hummingbird, sipping nectar with its long, thin beak</span></div></div>
+<div class="card door" id="numbers"><img src="img/app/bug-numbers.jpg" alt="A honey bee on a deep pink rose" loading="lazy" width="86" height="86"><div><h3>Numbers</h3><p>Count to 20, find the group with more or fewer, and work out one more.</p><span class="who">🌹 Visitor: a honey bee carrying yellow pollen</span></div></div>
+<div class="card door" id="shapes"><img src="img/app/bug-shapes.jpg" alt="A swallowtail butterfly on a red rose" loading="lazy" width="86" height="86"><div><h3>Shapes and colours</h3><p>Eight shapes, ten colours, and what-comes-next patterns.</p><span class="who">🌹 Visitor: a swallowtail butterfly, which tastes with its feet</span></div></div>
+<div class="card door" id="guess"><img src="img/app/bug-experimenter.jpg" alt="A hummingbird moth on a pink rose" loading="lazy" width="86" height="86"><div><h3>Guess first</h3><p>Will it float or sink? What will a magnet stick to? What do red and yellow make? Guess, then find out.</p><span class="who">🌹 Visitor: a hummingbird moth that looks like a bumble bee</span></div></div>
+<div class="card door" id="trace"><img src="img/app/bug-trace.jpg" alt="A ladybug in a coral rose" loading="lazy" width="86" height="86"><div><h3>Trace</h3><p>Little fingers follow the lines, one stroke at a time.</p><span class="who">🌹 Visitor: a ladybug, the roses’ little helper</span></div></div>
+<div class="card door" id="experiments"><img src="img/app/bug-science.jpg" alt="A monarch butterfly on a red rose" loading="lazy" width="86" height="86"><div><h3>Science experiments</h3><p>Twenty experiments to do for real at the kitchen table, each with what you need, a guess, three steps and the reason why for the grown-up.</p><span class="who">🌹 Visitor: a monarch butterfly, drinking through a curly straw</span></div></div>
+</div>
+
+<h2>Down in the burrow<small>The rooms under the meadow</small></h2>
+<div class="grid four">
+<div class="card nook" id="rhymes" style="--c:#CEB4FF"><h3><i aria-hidden="true">💬</i>Rhyme time</h3><p>Which words sound the same? Old nursery rhymes, read aloud and played as a game.</p></div>
+<div class="card nook" id="music" style="--c:#FFA4BA"><h3><i aria-hidden="true">🎹</i>Music and sounds</h3><p>Real recordings of Chopin, Brahms and Beethoven, classical themes on ten instruments, music stories, short listening lessons and room for your own music.</p></div>
+<div class="card nook" id="make" style="--c:#FFBA6E"><h3><i aria-hidden="true">🔨</i>Make it</h3><p>Projects from things you already have at home, made together with a grown-up.</p></div>
+<div class="card nook" id="sky" style="--c:#ACE28E"><h3><i aria-hidden="true">⛅</i>Sky and meadow</h3><p>Name the clouds, the stars and what lives in the grass, from dandelions and clover to grasshoppers.</p></div>
+</div>
+<div class="idea" id="idea" style="margin-top:16px"><h3 style="margin:0 0 6px">💡 I have an idea!</h3><p style="margin:0">The glowing lamp in the middle of the burrow. Children tap the microphone and say what game they want next, or a grown-up types it. The idea is turned into words on the device and kept there, on the child’s own idea shelf.</p></div>
+
+<h2>Up in the sky<small>Tap the sun, the moon or a cloud</small></h2>
+<div class="grid">
+<div class="card nook" style="--c:#FFE08A"><h3><i aria-hidden="true">🪐</i>The planets and the moon</h3><p>Tap the sun to visit the planets. At night, tap the moon to see how it changes through the month.</p></div>
+<div class="card nook" style="--c:#B9DDF5"><h3><i aria-hidden="true">🌍</i>Seven places on Earth</h3><p>The meadow travels: grassland in Ohio, rainforest in Brazil, savanna in Tanzania, mountains in Greece, a lotus pond in Japan, the Outback at Uluru and the Arizona desert, each with a rare animal that lives there.</p></div>
+<div class="card nook" style="--c:#C8F0B0"><h3><i aria-hidden="true">🌱</i>Looking after the Earth</h3><p>Small games about wind, water and clean energy: blow the windmill, help the fish past the dam, and tidy up the meadow.</p></div>
 </div>
 
 <h2 id="weather" data-short="Weather">Weather</h2>
@@ -62,49 +104,82 @@
 </div>
 <h3 class="whead" data-short="Dress for the weather">Dress for the weather</h3>
 <div class="wcard" id="dress-game"></div>
-<div class="plain" style="margin-top:16px"><p><b>A weather guide for parents.</b> In the app, a grown-up can switch on the real weather outside. Type your town and the sky shows today’s weather, with a simple guide: temperature, high and low, chance of rain, UV and what to wear. The app does not use your location or GPS. Only a rough spot for the town you type goes to Apple Weather, and it stays off until you switch it on.</p></div>
+<div class="plain" style="margin-top:16px"><p style="margin:0"><b>A weather guide for parents.</b> In the app, a grown-up can switch on the real weather outside. Type your town and the sky shows today’s weather, with a simple guide: temperature, high and low, chance of rain, UV and what to wear. The app does not use your location or GPS. Only a rough spot for the town you type goes to Apple Weather, and it stays off until you switch it on.</p></div>
 
-<h2>I have an idea!</h2>
-<div class="idea"><p>Children can tap the microphone and say what game they want next, or a grown-up can type it. The idea is turned into words on the device and kept there, in the child’s own idea shelf.</p></div>
+<h2 id="bigkids">The Big look<small>For when your little one grows</small></h2>
+<div class="bigkids">
+<h3 style="margin:0 0 6px">🚀 Big Kids room <span class="soon">Coming soon</span></h3>
+<p style="margin:0">Flip the switch at the top to Big and the sky turns to night, with the moon, the stars and harder games. A Big Kids room for ages 6 to 12 is on its way:</p>
+<ul>
+<li>A private journal with a daily prompt</li>
+<li>Chess, checkers and mancala</li>
+<li>Sudoku, mazes, word search and code breaker</li>
+<li>Team play for a whole classroom, on the same Wi-Fi</li>
+<li>A game maker, with a grown-up checking the questions</li>
+<li>Deeper lessons and a science notebook</li>
+</ul>
+</div>
 
-<h2>See it</h2>
-<div class="shots">
-<a href="img/shots/iphone-game.png"><img src="img/shots/iphone-game.png" alt="BurrowLore on iPhone: A game" loading="lazy" width="603" height="1311"><span>A game</span></a>
-<a href="img/shots/iphone-music.png"><img src="img/shots/iphone-music.png" alt="BurrowLore on iPhone: Music" loading="lazy" width="603" height="1311"><span>Music</span></a>
-<a href="img/shots/iphone-family-voice.png"><img src="img/shots/iphone-family-voice.png" alt="BurrowLore on iPhone: Family voice" loading="lazy" width="603" height="1311"><span>Family voice</span></a>
-<a href="img/shots/iphone-idea.png"><img src="img/shots/iphone-idea.png" alt="BurrowLore on iPhone: I have an idea!" loading="lazy" width="603" height="1311"><span>I have an idea!</span></a>
-<a href="img/shots/ipad-game.png"><img src="img/shots/ipad-game.png" alt="BurrowLore on iPad: A game" loading="lazy"><span>A game on iPad</span></a>
-<a href="img/shots/ipad-music.png"><img src="img/shots/ipad-music.png" alt="BurrowLore on iPad: Music" loading="lazy"><span>Music on iPad</span></a>
+<h2>Made for families</h2>
+<div class="grid">
+<div class="card nook" id="voice" style="--c:#B9DDF5"><h3><i aria-hidden="true">🎙️</i>Family voice</h3><p>Record yourself reading the words, or bring in a recording from someone far away, and BurrowLore plays it in place of the phone’s voice. A recorded hello can wait in the sky, too.</p></div>
+<div class="card nook" id="bedtime" style="--c:#CBD2F5"><h3><i aria-hidden="true">🌙</i>Good night</h3><p>Tap the sun and it sets: bedtime stories, soft night music and the sounds of rain, crickets and the sea.</p></div>
+<div class="card nook" id="widget" style="--c:#FFE08A"><h3><i aria-hidden="true">☀️</i>Letter of the day</h3><p>A Home Screen widget with a new letter and its animal every day.</p></div>
 </div>
 
 <h2>Languages</h2>
 <div class="plain">
-<p>Short words in BurrowLore, like button names, game names, weather and clothes, come in 35 languages. The facts and stories stay in English. Pick a language to see the short words on this page:</p>
+<p style="margin-top:0">Short words in BurrowLore, like button names, game names, weather and clothes, come in 35 languages. The facts and stories stay in English. Pick a language to see the short words on this page:</p>
 <label class="langpick">🌍 <select id="lang-pick" aria-label="Language"></select></label>
 </div>
 
 <h2>Private by design</h2>
 <div class="plain">
-<p>BurrowLore does not have accounts, ads, analytics or purchases, and it only goes online to download new stories from brunchlore.com. The microphone turns on only when someone taps it, and recordings and ideas stay on your device.</p>
+<p style="margin-top:0">BurrowLore does not have accounts, ads, analytics or purchases, and it only goes online to download new stories from brunchlore.com. The microphone turns on only when someone taps it, and recordings and ideas stay on your device.</p>
 <ul class="chips"><li><a href="privacy/">🔒 Privacy policy</a></li><li><a href="support/">💬 Help and contact</a></li></ul>
 </div>
 
 <h2>The Spread</h2>
 <div class="plain">
-<p>BurrowLore is one dish on a bigger table. The rest of the BrunchLore family:</p>
+<p style="margin-top:0">BurrowLore is one dish on a bigger table. The rest of the BrunchLore family:</p>
 <ul class="chips">
 <li><a href="/">🥞 BrunchLore</a></li>
 <li><a href="/bowerlore/">🪺 BowerLore, for when your little one outgrows the burrow</a></li>
-<li><a href="/bonelore/">🦴 BoneLore</a></li>
-<li><a href="/bloomlore/">🌸 BloomLore</a></li>
+<li><a href="/bonelore/">🧮 BoneLore</a></li>
+<li><a href="/bloomlore/">🌱 BloomLore</a></li>
 <li><a href="/butterlore/">🧈 ButterLore</a></li>
+<li><a href="/bodylore/">💪 BodyLore</a></li>
+<li><a href="/beastlore/">🐾 BeastLore</a></li>
+<li><a href="/bricolore/">🧵 BricoLore</a></li>
 <li><a href="https://www.instagram.com/thebrunchloredesk/" rel="noopener">📸 @thebrunchloredesk</a></li>
 </ul>
 </div>
 
 <h2>Where it comes from</h2>
 <div class="plain">
-<p>BurrowLore is built from the Pre-Kindergarten books of the Wide World Curriculum, one family’s free homeschool curriculum. It is a practice game, not an official curriculum, and it does not measure school readiness. Its bigger sibling for kindergarten to grade 12 is <a href="/bowerlore/">BowerLore</a>.</p>
+<p style="margin-top:0">BurrowLore is built from the Pre-Kindergarten books of the Wide World Curriculum, one family’s free homeschool curriculum. It is a practice game, not an official curriculum, and it does not measure school readiness. Its bigger sibling for kindergarten to grade 12 is <a href="/bowerlore/">BowerLore</a>.</p>
+<details class="credits"><summary>Photo credits for this page</summary>
+<p>From Wikimedia Commons, Flickr and NASA, cropped, the same as in the app.</p>
+<ul>
+<li><a href="https://www.flickr.com/photos/88123769@N02/8098167473" rel="noopener">Roses for Letters, Guess first and Experiments</a>, Bernard Spragg, CC0, recoloured and cut out</li>
+<li><a href="https://www.flickr.com/photos/88123769@N02/8098185146" rel="noopener">A second rose by the same photographer</a>, Bernard Spragg, CC0</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Rosa_Karma_flower_close-up_view_by_baby-bear.org_Natalka_Ukraine.jpg" rel="noopener">Rose for Numbers</a>, Natalka Ukraine (baby-bear.org), CC BY 4.0, recoloured and cut out</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Pink_flower_in_close-up_(Unsplash).jpg" rel="noopener">Rose for Shapes</a>, Caleb Woods, CC0, recoloured and cut out</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Pink_Rose_Closeup_With_Black_Background.jpg" rel="noopener">Rose for Trace</a>, AsaQuathern, CC BY 4.0, recoloured and cut out</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Rose_(5469347875).jpg" rel="noopener">Rose leaves</a>, Scott Wylie, CC BY 2.0, recoloured and cut out</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:DaisySky_(3504430338).jpg" rel="noopener">Daisies</a>, Dhilung Kirat, CC BY 2.0, cut out</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3ARuby-throated_Hummingbird_-_Hampton_Roads_-_Virginia_-_Flickr_-_watts_photos.jpg" rel="noopener">Hummingbird</a>, Watts, CC BY 4.0, cut out</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3AHoney_bee_on_Rose_%22Garvey%22_%2843712075604%29.jpg" rel="noopener">Honey bee</a>, Conall, CC BY 2.0, cut out</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3ASwallowtail_butterfly_up_close.jpg" rel="noopener">Swallowtail butterfly</a>, Joselodos, CC0, cut out</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3ABumblebee_Hawkmoth%2C_Hemaris_sp._%2834307101735%29.jpg" rel="noopener">Hummingbird moth</a>, Insects Unlocked, CC0, cut out</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3AMarienk%C3%A4fer_%28M%C3%A4rz_2026%29_1.jpg" rel="noopener">Ladybug</a>, Romzig, CC0, cut out</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3AComputerHotline_-_Danaus_plexippus_%28by%29_%283%29.jpg" rel="noopener">Monarch butterfly</a>, Thomas Bresson, CC BY 2.0, cut out</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Cumulus_Humilis_Clouds_-_Tennessee,_USA_-_July_7,_2014.jpg" rel="noopener">Cumulus clouds</a>, Lee Ann Ratledge, CC BY 4.0</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Soil_profile_0-125cm.jpg" rel="noopener">Soil in the burrow</a>, Mclund, CC BY 4.0, recoloured</li>
+<li><a href="https://svs.gsfc.nasa.gov/4720" rel="noopener">The moon</a>, NASA’s Scientific Visualization Studio, from Lunar Reconnaissance Orbiter data</li>
+<li>BurrowLore’s name is set in <a href="https://github.com/googlefonts/great-vibes" rel="noopener">Great Vibes</a> (SIL Open Font License) where Snell Roundhand is not installed</li>
+</ul>
+</details>
 </div>
 </main>
 
@@ -112,5 +187,6 @@
 <p>App Store is a service mark of Apple Inc. Music credits are listed inside the app.</p>
 <p>BurrowLore is part of <a href="/">BrunchLore</a>. This page does not use ads, trackers or cookies.</p>
 </footer>
-<script src="weather.js" defer></script>
+<script src="look.js?v=2" defer></script>
+<script src="weather.js?v=2" defer></script>
 </body></html>
