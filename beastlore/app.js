@@ -234,7 +234,7 @@ V.tracks = () => {
   nb(game ? 'Whose track?' : 'Games', '', game && game.r > 0 ? '<button data-newgame>Restart</button>' : '');
   if (!game) {
     return `<div class="gamehub"><div class="eyb">Games</div><div class="tiles"><button class="tl e" data-newgame><i>🐾</i><span><b>Whose track?</b><br><span>Eight tracks in the sand. Best ${best.get()} of 8</span></span></button><a class="tl o" href="#/lore/game"><i>🎲</i><span><b>Fact or fable?</b><br><span>True, or made up?</span></span></a></div>
-    <p class="mut">Every game is free. The iPhone and iPad app also has Daily Track, Look-alike Showdown, Native or Invader?, Lore Match and Beast Cards.</p></div>
+    <p class="mut">Every game is free. The iPhone and iPad app also has Daily Track, Look-alike Showdown, Native or Invader?, Lore Match and Beast Cards, with optional Game Center leaderboards and achievements. Its Apple Watch app plays Daily Track too.</p></div>
     ` + tidView() + `<div class="eyb">Game</div><div class="gamecard"><div class="cover" style="background-image:url('${BASE}img/sand.webp');min-height:220px"><div class="disp">Whose <em>track?</em></div><p>Eight tracks pressed into Florida sand. Read the clue, pick the animal.</p></div>
     <p class="mut">Best score: <b>${best.get()} of 8</b></p><button class="bt w" data-newgame>Play Whose track?</button>
     ${card('How to read tracks', ul(['Count the toes. Mammals usually show four or five, birds three or four.', 'Look for claw marks in front of the toes. Cats hide theirs, bears and raccoons do not.', 'Measure the gap between prints. A longer gap means the animal was moving faster.', 'Follow the line. A tail drag or belly slide tells you it was a reptile.']), { f: 1 })}</div>`;
@@ -436,7 +436,7 @@ function openTale(i) {
 /* ---------- Track ID: upload a photo of a track, get percentage matches ----------
    Everything runs in this browser. The photo is never uploaded anywhere. */
 const TQ = [
-  { k: 'shape', w: 4, q: 'What does one print look like?', opts: [['paw', '🐾 Round pad with toes in an arc'], ['hand', '✋ Little hand with long fingers'], ['hoof', '🦌 Two pointed halves (a hoof)'], ['bird', '🐦 Thin toes from one point'], ['web', '🦆 Toes joined by webbing'], ['hop', '🐇 Groups of four, two long and two small'], ['lizard', '🦎 Tiny spread toes with a tail line'], ['frog', '🐸 Small starry prints in pairs'], ['slide', '〰️ No feet, just a slide or crawl']] },
+  { k: 'shape', w: 4, q: 'What does one print look like?', opts: [['paw', '🐾 Round pad with toes in an arc'], ['hand', '✋ Little hand with long fingers'], ['hoof', '🦌 Two pointed halves (a hoof)'], ['bird', '🐦 Thin toes from one point'], ['web', '🦆 Toes joined by webbing'], ['hop', '🐇 Groups of four, two long and two small'], ['lizard', '🦎 Tiny spread toes with a tail line'], ['frog', '🐸 Small starry prints in pairs'], ['slide', '〰️ Slides or crawls without feet']] },
   { k: 'toes', w: 2, q: 'How many toes can you count on the clearest print?', opts: [['2', '2'], ['3', '3'], ['4', '4'], ['5', '5'], ['0', 'No toes']] },
   { k: 'claws', w: 1, q: 'Are there claw marks in front of the toes?', opts: [['y', 'Yes, little dots or scratches'], ['n', 'No claw marks']] },
   { k: 'size', w: 2, q: 'How long is one print?', opts: [['T', 'Under 1 in (smaller than a quarter)'], ['S', '1 to 2.5 in (quarter to half a card)'], ['M', '2.5 to 4 in (about a credit card)'], ['L', 'Over 4 in (bigger than a credit card)']] },
@@ -514,7 +514,7 @@ function tidResults() {
     rows = Object.entries(tid.photo).map(([id, p]) => [p, animal(id)]).filter(r => r[1]);
   }
   rows = rows.filter(r => r[0] >= .25).sort((x, y) => y[0] - x[0]).slice(0, 8);
-  if (!rows.length) return answered || tid.photo ? '<p class="mut">No close matches yet. Try answering more questions, or check “Not sure” answers.</p>' : '';
+  if (!rows.length) return answered || tid.photo ? '<p class="mut">Nothing matches closely yet. Try answering more questions, or check “Not sure” answers.</p>' : '';
   return `<div class="eyb">${answered ? 'Best matches' : 'Photo match against our sample prints'}</div>
   <div class="mlist">${rows.map(([s, a]) => { const pc = Math.round(s * 100); return `<button class="match" data-card="${a.id}"><img src="${thumb(a.id)}" alt=""><span class="mi"><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i><span class="bar"><i style="width:${pc}%"></i></span><small>${esc(a.track.text)}</small></span><span class="pc">${pc}%</span></button>`; }).join('')}</div>
   ${answered ? '' : '<p class="mut" style="font-size:14px">Answer the questions below to match against every animal in the guide, not only our eight sample prints.</p>'}`;

@@ -50,7 +50,7 @@ The BrunchLore app does not need an account, show ads, use analytics or track yo
 
 Trivia lives inside the BrunchLore app and at [brunchlore.com/trivia](/trivia/). The app downloads its questions from brunchlore.com. Your scores, streak, recent questions and any player names you type for "Pass the phone" stay on your phone.
 
-- **Bottomless Trivia** is a one-time purchase handled entirely by Apple. BrunchLore does not see your name, Apple Account or payment details; the app only asks Apple whether this device has the unlock.
+- **Bottomless Trivia** is an optional monthly or yearly subscription handled entirely by Apple. BrunchLore does not see your name, Apple Account or payment details; the app only asks Apple whether this device has Bottomless.
 - **Playing friends on their own phones** uses Apple's Game Center. Apple handles the sign-in, friend invitations and the connection between phones, under [Apple's privacy policy](https://www.apple.com/legal/privacy/). During a game, the phones send each other the questions, each player's points and their Game Center nickname. BrunchLore does not run a server for this and does not store any of it.
 - **"Challenge a friend" links** carry the question numbers, your score and, only if you type one, a first name or nickname. They go wherever you choose to send them. Opening one at brunchlore.com/trivia/play plays the questions in your browser and sends nothing back.
 
@@ -95,7 +95,11 @@ Everything you write in BowerLore: children's first names or nicknames, grades, 
 
 ### What leaves your device
 
-Nothing about you or your family. The only thing BowerLore fetches is new lore, state-standards links and Florida species from public files at brunchlore.com/bowerlore/data/, checked at most every 6 hours. Nothing is sent with that request; like any website, the server (GitHub Pages) may briefly log its IP address. Without internet, BowerLore uses the copy it already has. Practice tests are written on the phone, and the Maths wonders pictures are drawn on the phone.
+Nothing about you or your family. BowerLore fetches new lore, state-standards links and Florida species from public files at brunchlore.com/bowerlore/data/, checked at most every 6 hours. Nothing is sent with that request; like any website, the server (GitHub Pages) may briefly log its IP address. Without internet, BowerLore uses the copy it already has. Practice tests are written on the phone, and the Maths wonders pictures are drawn on the phone.
+
+The Outside today card in YardLore never asks for your location. If you already allowed location, or typed a town or ZIP code, it sends only a rough spot (rounded to about a kilometre) to Apple Weather to get the weather. Nothing else about your family goes with it. Apple Weather is run by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
+
+BowerLore Plus is an optional subscription sold by Apple through the App Store. Apple handles the payment and your Apple Account, so we never see your payment details.
 
 ### The family clock, compass and sundial
 
@@ -135,11 +139,11 @@ The calculator, ruler, compass, sundial, level and angle tool run on the watch. 
 
 Printing uses your device's own print menu. "Report a mistake" opens your own email app with the problem filled in; nothing is sent unless you send that email yourself.
 
-### Games and the Game Night Pass
+### Games and BoneLore Plus
 
 Game scores, player names, levels, streaks and personal bests stay on your device. "Copy my result" puts the Daily challenge squares on your clipboard so you can paste them yourself.
 
-In the iPhone app, the Game Night Pass is an auto-renewing subscription sold by Apple through the App Store. Apple handles the payment and your Apple Account, so BoneLore never sees your name, email or payment details. The app only asks Apple whether the pass is active on this device. You can cancel it any time in Settings > your name > Subscriptions.
+In the iPhone app, BoneLore Plus is an auto-renewing subscription sold by Apple through the App Store. Apple handles the payment and your Apple Account, so BoneLore never sees your name, email or payment details. The app only asks Apple whether BoneLore Plus is active on this device. You can cancel or manage it any time in Settings > your name > Subscriptions. Without it, BoneLore is free to use every day up to a daily number of solutions, photos, practice problems, worksheets, formula tool answers and games. Those counts stay on your device and are never sent anywhere.
 
 ### Links and videos
 
@@ -178,7 +182,7 @@ Buttons for Google Maps, Google reviews, Yelp, Tripadvisor, the Better Business 
 
 ## BurrowLore, the game for ages 3 to 5 {#burrowlore}
 
-BurrowLore is a read-together game of letters, numbers, shapes and guess-first experiments. It does not need an account, show ads, use analytics or track anyone. The only time it goes online is to check, at most every 6 hours, for new stories in a public file at brunchlore.com/burrowlore/data/; nothing about the child or family is sent, and without internet it uses the stories it already has. It does not contain anything to buy, and its only links are on the grown-ups page, to its sibling apps on this site. It saves the stars earned, the experiments marked done, its settings, and any Family voice recordings and spoken game ideas, and all of them stay on your device. The microphone is used only after someone taps a microphone button, and speech is turned into words on the device itself. The [BurrowLore privacy policy](/burrowlore/privacy/) has the full details.
+BurrowLore is a read-together game of letters, numbers, shapes and guess-first experiments. It does not need an account, show ads, use analytics or track anyone. It checks, at most every 6 hours, for new stories in a public file at brunchlore.com/burrowlore/data/; nothing about the child or family is sent, and without internet it uses the stories it already has. If a grown-up switches on the real weather, the town or ZIP code they type is turned into a rough spot (about a mile wide), and only that rough spot is sent to Apple Weather. Out and about, on the grown-ups page, searches and plans routes with Apple Maps using only the place a grown-up types; BurrowLore never asks where you are. It does not contain anything to buy, and its only links are on the grown-ups page, to its sibling apps on this site. It saves the stars earned, the experiments marked done, its settings, and any Family voice recordings and spoken game ideas, and all of them stay on your device. The microphone is used only after someone taps a microphone button, and speech is turned into words on the device itself. The [BurrowLore privacy policy](/burrowlore/privacy/) has the full details.
 
 ## BodyLore, the workout app {#bodylore}
 
@@ -224,13 +228,13 @@ BodyLore is for general fitness. It is not medical advice.
 
 ## BricoLore, the paper doll, sewing and crafts app {#bricolore}
 
-BricoLore is a paper doll, sewing and crafts app for kids and families. It does not need an account of its own, show ads, use analytics or track anyone, and it does not contain anything to buy. The iPhone and iPad app does not send anything to us; it has no server of its own. It checks at most every 6 hours for new lore in a public file at brunchlore.com/bricolore/data/, sending nothing about you.
+BricoLore is a paper doll, sewing and crafts app for kids and families. It does not need an account of its own, show ads, use analytics or track anyone, and playing is free. BricoLore Plus is an optional subscription sold by Apple through the App Store; buying always starts with a grown-up check, and Apple handles the payment, so we never see payment details. The iPhone and iPad app does not send anything to us; it doesn't have a server of its own. It checks at most every 6 hours for new lore in a public file at brunchlore.com/bricolore/data/, sending nothing about you.
 
 - **Designs** you make, your saved songs and your settings stay on your device. Deleting the app deletes them.
 - **Photos** you choose, for example a drawing for a "My own" character, are used on screen and stay on your device. BricoLore uses the camera or your photo library only when you pick a picture, and saves to Photos only when you ask.
 - **Files** you print, save or share, such as pattern PDFs, doll pictures and songs, go only where you send them with your device's share menu.
 - **Speech:** if you turn on the voice in the music studio, your device reads the words aloud itself. BricoLore does not use the microphone.
-- **Runway contest with friends (optional):** if you choose to play with friends, BricoLore uses Apple's Game Center. Game Center shows your Game Center nickname to the friends you invite, or to people nearby you choose to play with. Only the outfits travel between players (which doll, clothes and colors), plus the stars each player gives. Photos, drawings and typed words are never sent. There is no chat. Your wins can appear on a Game Center leaderboard. Game Center is run by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/), and grown-ups can limit or turn off multiplayer games for a child in Screen Time. Playing on the same phone does not use Game Center at all. We do not receive any of this.
+- **Runway contest with friends (optional):** if you choose to play with friends, BricoLore uses Apple's Game Center. Game Center shows your Game Center nickname to the friends you invite, or to people nearby you choose to play with. Only the outfits travel between players (which doll, clothes and colors), plus the stars each player gives. Photos, drawings and typed words are never sent. There isn't any chat. Your wins can appear on a Game Center leaderboard. Game Center is run by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/), and grown-ups can limit or turn off multiplayer games for a child in Screen Time. Playing on the same phone does not use Game Center at all. We do not receive any of this.
 - **The widget** shows a daily idea, fact or tip that is built into the app. It does not go online.
 - **Links** to other websites, such as free sewing guides, museums, thrift stores and eBay searches, open in Safari only after a grown-up answers a question. Those sites have their own privacy policies.
 

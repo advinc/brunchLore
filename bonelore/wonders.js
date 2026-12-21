@@ -14,16 +14,18 @@
   };
   const tex = (t, display) => { const s = h('span'); try { katex.render(t, s, { throwOnError: false, displayMode: !!display }); } catch (e) { s.textContent = t; } return s; };
   const ext = (href, text) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
-  const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  let onto = document.documentElement; // colors come from where the picture sits, so banner tiles can have their own
+  const css = (name) => getComputedStyle(onto).getPropertyValue(name).trim();
 
   /* ---------------- pictures ---------------- */
   function setup(cv) {
+    onto = cv;
     const r = window.devicePixelRatio || 1, w = cv.clientWidth || 320, hh = cv.clientHeight || 320;
     cv.width = Math.round(w * r); cv.height = Math.round(hh * r);
     const g = cv.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, hh);
     return { g, w, h: hh };
   }
-  const hue = (i, n, s = 65, l = 55) => `hsl(${Math.round(220 + (i / Math.max(1, n)) * 200) % 360} ${s}% ${l}%)`;
+  const hue = (i, n, s = 65, l = 55) => `hsl(${Math.round(178 + (i / Math.max(1, n)) * 48) % 360} ${s}% ${l}%)`;
   const isPrime = (n) => { if (n < 2) return false; if (n % 2 === 0) return n === 2; for (let d = 3; d * d <= n; d += 2) if (n % d === 0) return false; return true; };
 
   const DRAW = {
@@ -141,11 +143,16 @@
       for (let d = 1; d <= 9; d++) {
         const share = cnt[d] / n, bh = share / 0.35 * (H - pad * 2), x = pad + (d - 1) * bw;
         g.fillStyle = css('--accent'); g.fillRect(x + 4, H - pad - bh, bw - 8, bh);
-        g.fillStyle = css('--ink'); g.font = '13px -apple-system,sans-serif'; g.textAlign = 'center'; g.fillText(d, x + bw / 2, H - 6); g.fillText(Math.round(share * 100) + '%', x + bw / 2, H - pad - bh - 4);
+        g.fillStyle = css('--ink'); g.font = '13px -apple-system,sans-serif'; g.textAlign = 'center'; g.fillText(d, x + bw / 2, H - 6);
       }
       g.strokeStyle = css('--warm'); g.lineWidth = 2.5; g.beginPath();
       for (let d = 1; d <= 9; d++) { const y = H - pad - Math.log10(1 + 1 / d) / 0.35 * (H - pad * 2), x = pad + (d - 0.5) * bw; d > 1 ? g.lineTo(x, y) : g.moveTo(x, y); }
-      g.stroke(); g.textAlign = 'start';
+      g.stroke();
+      for (let d = 1; d <= 9; d++) { // labels go on top of the curve, with a halo so both stay readable
+        const share = cnt[d] / n, x = pad + (d - 0.5) * bw, y = H - pad - Math.max(share, Math.log10(1 + 1 / d)) / 0.35 * (H - pad * 2) - 9, t = Math.round(share * 100) + '%';
+        g.strokeStyle = css('--card'); g.lineWidth = 4; g.strokeText(t, x, y); g.fillStyle = css('--ink'); g.fillText(t, x, y);
+      }
+      g.textAlign = 'start';
       return `First digits of 2¹ to 2^${n}`;
     },
     birthday(cv, n) {
@@ -211,7 +218,7 @@
   }
   function initials(n) { return n.replace(/^The /, '').split(/\s+/).filter((x) => /^[A-ZÀ-Ž]/.test(x)).slice(0, 2).map((x) => x[0]).join(''); }
   function personCard(p, i) {
-    const face = h('div', { class: 'face', style: `--fh:${(i * 47) % 360}` }, h('span', {}, initials(p.name)));
+    const face = h('div', { class: 'face', style: `--fh:${[204, 34, 222, 196, 182, 212][i % 6]}` }, h('span', {}, initials(p.name)));
     const credit = (window.BL_PORTRAITS || {})[p.id];
     if (credit) {
       const img = h('img', { src: `img/people/${p.id}.jpg`, alt: `Portrait of ${p.name}`, title: credit, loading: 'lazy' });
@@ -229,7 +236,7 @@
     const ph = $('#wPhen'); W.PHENOMENA.forEach((p) => ph.append(phenCard(p)));
     $('#wn-patterns').addEventListener('toggle', (e) => { if (e.target.id === 'wn-patterns' && e.target.open) setTimeout(redraw, 20); });
     ph.addEventListener('toggle', (e) => { if (e.target.open) { const i = [...ph.children].indexOf(e.target); setTimeout(() => live[i] && live[i](), 20); } }, true);
-    const eq = $('#wEq'); W.EQUATIONS.forEach((e, i) => eq.append(h('details', { class: 'sub' }, h('summary', {}, h('span', {}, e.name, h('span', { class: 'small muted' }, ` · ${e.who}`))), h('figure', { class: 'eqcard', style: `--eh:${(i * 37 + 200) % 360}` }, h('div', { class: 'eqbig' }, tex(e.tex, true)), h('figcaption', {}, h('b', {}, e.name), h('span', { class: 'small' }, e.who), h('span', { class: 'small' }, e.why))))));
+    const eq = $('#wEq'); W.EQUATIONS.forEach((e, i) => eq.append(h('details', { class: 'sub' }, h('summary', {}, h('span', {}, e.name, h('span', { class: 'small muted' }, ` · ${e.who}`))), h('figure', { class: 'eqcard', style: `--eh:${[204, 34, 222, 196, 182, 212][i % 6]};--e2:${[216, 24, 232, 208, 194, 224][i % 6]}` }, h('div', { class: 'eqbig' + (e.tex.length > 75 ? ' long' : '') }, tex(e.tex, true)), h('figcaption', {}, h('b', {}, e.name), h('span', { class: 'small' }, e.who), h('span', { class: 'small' }, e.why))))));
     const pe = $('#wPeople'); const eras = [...new Set(W.PEOPLE.map((p) => p.era))];
     eras.forEach((era) => {
       const folk = W.PEOPLE.filter((p) => p.era === era);
@@ -241,5 +248,5 @@
   // Open patterns are drawn again when the screen turns or the Patterns section opens, since a closed canvas does not have a width.
   function redraw() { document.querySelectorAll('#wPhen details[open]').forEach((d) => { const i = [...d.parentNode.children].indexOf(d); live[i] && live[i](); }); }
   let redrawT; window.addEventListener('resize', () => { clearTimeout(redrawT); redrawT = setTimeout(() => { if (built) redraw(); }, 200); });
-  window.BoneloreWonders = { show(arg) { build(); if (arg) { const d = document.getElementById('wn-' + arg); if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ block: 'center' }), 30); } } } };
+  window.BoneloreWonders = { draw(name, cv, value) { DRAW[name](cv, value, null); }, show(arg) { build(); if (arg) { const d = document.getElementById('wn-' + arg); if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ block: 'center' }), 30); } } } };
 })();

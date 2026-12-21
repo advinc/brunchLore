@@ -6,7 +6,7 @@
 <title>BoneLore: step-by-step math, free and private</title>
 <meta name="description" content="Type any math problem and see it solved step by step, with links to matching problems in free OpenStax textbooks. Practice side by side, watch free videos, and learn your graphing calculator.">
 <link rel="canonical" href="https://brunchlore.com/bonelore/">
-<meta name="theme-color" content="#1B2333">
+<meta name="theme-color" content="#7CC8F8">
 <meta property="og:title" content="BoneLore: step-by-step math">
 <meta property="og:description" content="Type a problem, see every step, practice side by side. Free textbooks, videos and graphing calculator guides. BoneLore does not need an account or track you.">
 <meta property="og:image" content="https://brunchlore.com/bonelore/icon-512.png">
@@ -16,13 +16,16 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BoneLore">
 <link rel="stylesheet" href="lib/katex.min.css">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=19">
 <meta property="og:url" content="https://brunchlore.com/bonelore/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BrunchLore">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<script>/* Crossroads (sources) shows in the iPhone and iPad app. On the website it stays hidden. */ if (!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.bonelore)) document.documentElement.classList.add('site');</script>
+<script src="windowed.js"></script>
+<script src="gc.js"></script>
 </head>
 <body>
 <header class="top"><div class="in">
@@ -162,7 +165,7 @@
 
   <section class="view" id="v-game">
     <h1>Math games</h1>
-    <p class="muted">Game night trivia for the whole family, and quick solo games from kindergarten to calculus. Scores stay on this device.</p>
+    <p class="muted">Game night trivia for the whole family, a math race against a friend, and quick solo games from kindergarten to calculus. Scores stay on this device.</p>
     <div id="gameBox"></div>
   </section>
 
@@ -173,7 +176,13 @@
     <div id="researchOut"></div>
   </section>
 
-  <p class="foot">BoneLore is part of <a href="https://brunchlore.com/">BrunchLore</a>. <a href="privacy/">Privacy</a> · <a href="support/">Help</a> · <a href="#welcome">How to use</a> · Textbook links go to <a href="https://openstax.org/" rel="noreferrer">OpenStax</a>, free books from Rice University.</p>
+  <section class="view app-only" id="v-crossroads">
+    <h1>Crossroads</h1>
+    <p class="muted">Where this knowledge comes from.</p>
+    <div id="crossOut"></div>
+  </section>
+
+  <p class="foot">BoneLore is part of <a href="https://brunchlore.com/">BrunchLore</a>. <a href="privacy/">Privacy</a> · <a href="support/">Help</a> · <a href="#welcome">How to use</a><span class="app-only"> · <a href="#crossroads">🪧 Crossroads · Sources</a></span> · Textbook links go to <a href="https://openstax.org/" rel="noreferrer">OpenStax</a>, free books from Rice University.</p>
 </main>
 <button class="totop" id="toTop" type="button" aria-label="Back to top" hidden>↑</button>
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden>
@@ -199,12 +208,20 @@
     <div class="row wbtns"><button class="btn sm ghost" type="button" id="wSkip">Skip</button><span style="flex:1"></span><button class="btn sm ghost" type="button" id="wBack" hidden>Back</button><button class="btn sm" type="button" id="wNext">Next</button></div>
   </div>
 </div>
-<!-- The Solve page shows right away; these run once the page has drawn. Wonders and Games load after (see EXTRAS in app.js). -->
-<script defer src="lib/math.js"></script>
-<script defer src="lib/katex.min.js"></script>
-<script defer src="engine.js"></script>
-<script defer src="data-books.js"></script>
-<script defer src="data-content.js"></script>
-<script defer src="app.js?v=17"></script>
+<script src="lib/math.js"></script>
+<script src="lib/katex.min.js"></script>
+<script src="engine.js"></script>
+<script src="data-books.js"></script>
+<script src="data-content.js"></script>
+<script src="data-wonders.js"></script>
+<script src="img/people/list.js"></script>
+<script src="crossroads.js?v=19"></script>
+<script src="wonders.js?v=19"></script>
+<script src="premium.js?v=19"></script>
+<script src="data-game.js?v=19"></script>
+<script src="game.js?v=19"></script>
+<script src="data-daily.js?v=19"></script>
+<script src="home.js?v=19"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>

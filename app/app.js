@@ -215,7 +215,7 @@
     if (deferredInstall) return '<div class="install"><b>' + installTitle + '</b><p>It opens like an app, works offline and is free.</p><button class="btn primary" id="install">Install app</button></div>';
     if (!always) return "";
     var android = /Android/i.test(navigator.userAgent), ios = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    if (ios) return '<div class="install"><b>On an iPhone or iPad</b><p>The App Store version has widgets and reminders.</p><a class="btn primary" style="display:inline-flex;align-items:center;text-decoration:none" href="https://apps.apple.com/us/app/brunchlore/id6847823691">Open the App Store</a></div>';
+    if (ios) return '<div class="install"><b>On an iPhone or iPad</b><p>The App Store version has widgets, reminders and an Apple Watch app. It is free. Bottomless Trivia, with unlimited rounds and games with friends through Game Center, is the only paid extra.</p><a class="btn primary" style="display:inline-flex;align-items:center;text-decoration:none" href="https://apps.apple.com/us/app/brunchlore/id6847823691">Open the App Store</a></div>';
     return '<div class="install"><b>' + installTitle + '</b><p>' + (android ? "In Chrome, tap the \u22EE menu at the top right, then Add to Home screen or Install app." : "In Chrome, open the \u22EE menu, then Cast, save and share, then Install page as app.") + '</p></div>';
   }
 

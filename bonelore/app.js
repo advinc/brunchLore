@@ -15,6 +15,11 @@
   const ext = (href, text) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
   const bookBySlug = Object.fromEntries(BOOKS.map((b) => [b.slug, b]));
   const osUrl = (slug, u) => `https://openstax.org/books/${slug}/pages/${u}`;
+  // BoneLore Plus: daily free limits, all set in BL_PLUS.LIMITS (premium.js). The website does not count anything.
+  const PLUS = window.BL_PLUS;
+  // Puts the BoneLore Plus card into `box` in place of a result when today's free uses of `f` are used up.
+  const plusCard = (f, box) => { box.innerHTML = ''; box.append(PLUS.card(f, () => { box.innerHTML = ''; })); };
+  const plusLine = (f) => (PLUS.enforce && !PLUS.active() ? h('p', { class: 'small muted noprint plusline' }, PLUS.status(f), ' · ', h('a', { href: '#', onclick: (e) => { e.preventDefault(); PLUS.open(); } }, 'BoneLore Plus')) : null);
   const keyify = (s) => s.split(/(\[[^\]]+\])/).map((p) => (/^\[.+\]$/.test(p) ? h('span', { class: 'kbd' }, p.slice(1, -1)) : p));
 
   /* ---------------- folding: long sections open and close ---------------- */
@@ -45,7 +50,7 @@
   }
 
   /* ---------------- routing ---------------- */
-  const views = ['solve', 'practice', 'watch', 'subjects', 'calculators', 'wonders', 'game', 'research'];
+  const views = ['solve', 'practice', 'watch', 'subjects', 'calculators', 'wonders', 'game', 'research', 'crossroads'];
   function route() {
     const raw = decodeURIComponent(location.hash.slice(1));
     let [v, arg] = raw.split(/=(.*)/s);
@@ -53,29 +58,18 @@
     if (!views.includes(v)) v = 'solve';
     views.forEach((x) => { $('#v-' + x).classList.toggle('on', x === v); });
     document.querySelectorAll('#tabs a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
-    if (v === 'solve' && arg) { $('#q').value = arg; solve(); }
-    if (v === 'practice' && arg && E.GEN[arg]) { showSeg($('.seg[data-group=practice]'), 'pt-side'); $('#ptopic').value = arg; newPractice(); }
+    if (v === 'solve' && arg) { $('#q').value = arg; solve(true); }
+    if (v === 'practice' && arg && E.GEN[arg]) { showSeg($('.seg[data-group=practice]'), 'pt-side'); $('#ptopic').value = arg; newPractice(true); }
     if (v === 'watch') showWatch(arg);
     if (v === 'subjects' && arg) { arg.split(',').forEach((id) => picked.add(id)); renderSubjects(); }
-    if (v === 'wonders') loadExtras().then(() => { if (curView() === 'wonders' && window.BoneloreWonders) window.BoneloreWonders.show(arg); });
-    if (v === 'game') loadExtras().then(() => { if (curView() === 'game' && window.BoneloreGame) window.BoneloreGame.show(arg); });
-    if (v === 'practice' && !sheetMade) makeSheet();
+    if (v === 'wonders' && window.BoneloreWonders) window.BoneloreWonders.show(arg);
+    if (v === 'game' && window.BoneloreGame) window.BoneloreGame.show(arg);
+    if (v === 'crossroads' && window.BoneloreCrossroads) window.BoneloreCrossroads.show();
     if (v === 'calculators' && !gDrawn) { gDrawn = true; setTimeout(drawGraph, 30); }
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
-  const curView = () => { const v = decodeURIComponent(location.hash.slice(1)).split('=')[0]; return views.includes(v) ? v : 'solve'; };
 
-  /* ---------------- Wonders and Games load after the first page has drawn ---------------- */
-  // They are not needed to solve, so they wait. Opening either tab loads them right away.
-  const EXTRAS = ['data-wonders.js', 'img/people/list.js', 'wonders.js?v=14', 'data-game.js?v=14', 'game.js?v=14'];
-  let extrasP = null;
-  function loadExtras() {
-    if (!extrasP) extrasP = EXTRAS.reduce((p, src) => p.then(() => new Promise((ok) => {
-      const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = ok; document.body.append(sc);
-    })), Promise.resolve());
-    return extrasP;
-  }
   const whenIdle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 300));
 
   /* ---------------- solve ---------------- */
@@ -126,7 +120,8 @@
     return n.split(/\\\((.*?)\\\)/).map((p, i) => (i % 2 ? math(p) : p));
   }
 
-  function solve() {
+  // `free` is for problems opened from a link, a widget or the problem of the day: those are never counted.
+  function solve(free) {
     const q = $('#q').value.trim();
     const out = $('#out'); out.innerHTML = '';
     if (!q) return;
@@ -135,7 +130,9 @@
       out.append(h('div', { class: 'card' }, h('p', { class: 'err' }, 'BoneLore couldn\'t read that problem.'), h('p', { class: 'muted' }, cleanErr(e.message)), h('p', { class: 'small muted' }, 'Tip: use * for times (2*x or 2x), ^ for powers, and sqrt() for square roots. Check that every ( has a ).')));
       return;
     }
+    if (free !== true && !PLUS.use('solve', q)) { plusCard('solve', out); return; }
     saveRecent(q);
+    BLgc.earn('first_solve'); if (BLgc.count('solves') >= 25) BLgc.earn('solves_25');
     const one = $('#onebyone').checked;
     out.append(h('div', { class: 'printhead' }, h('div', { class: 'small muted' }, 'BoneLore · brunchlore.com/bonelore'), h('h2', {}, 'Problem'), h('div', { class: 'v' }, h('code', {}, q))));
     if (r.answer) out.append(h('div', { class: 'card answer' }, h('div', { class: 'k' }, 'Answer'), h('div', { class: 'v' }, math(r.answer, true)),
@@ -167,6 +164,7 @@
     }
     const tl = topicLinks(r.topic); if (tl) out.append(foldCard(tl, false));
     out.append(foldCard(videoLinks(r.topic), false));
+    const pl = plusLine('solve'); if (pl) out.append(pl);
     if (plot) plot.draw();
   }
   function reportCard(q, r) {
@@ -193,7 +191,7 @@
   function makePlot(canvas, fns, view) {
     const ctx = canvas.getContext('2d');
     let v = Object.assign({ cx: 0, cy: 0, sx: 10 }, view); // sx = half-width in x units
-    const colors = ['#2E4FA3', '#E39B2D', '#1F7A4D', '#B23A3A'];
+    const colors = ['#D9622B', '#2A8FD0', '#2A9D8F', '#8A6A3B'];
     function draw() {
       const dpr = window.devicePixelRatio || 1, W = canvas.clientWidth, H = canvas.clientHeight;
       canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -204,8 +202,10 @@
       const nice = (r) => { const p = Math.pow(10, Math.floor(Math.log10(r))), m = r / p; return p * (m > 5 ? 2 : m > 2 ? 1 : 0.5); };
       const step = nice(v.sx), stepY = nice(sy);
       ctx.strokeStyle = cs.getPropertyValue('--line'); ctx.lineWidth = 1; ctx.fillStyle = cs.getPropertyValue('--muted'); ctx.font = '11px -apple-system,sans-serif';
-      for (let x = Math.ceil((v.cx - v.sx) / step) * step; x <= v.cx + v.sx; x += step) { ctx.beginPath(); ctx.moveTo(X(x), 0); ctx.lineTo(X(x), H); ctx.stroke(); if (Math.abs(x) > 1e-9) ctx.fillText(+x.toPrecision(4), X(x) + 2, Math.min(H - 4, Math.max(12, Y(0) - 4))); }
-      for (let y = Math.ceil((v.cy - sy) / stepY) * stepY; y <= v.cy + sy; y += stepY) { ctx.beginPath(); ctx.moveTo(0, Y(y)); ctx.lineTo(W, Y(y)); ctx.stroke(); if (Math.abs(y) > 1e-9) ctx.fillText(+y.toPrecision(4), Math.min(W - 30, Math.max(2, X(0) + 3)), Y(y) - 2); }
+      // the axis numbers are drawn after the curves, on a small card-coloured patch, so a curve never runs through them
+      const ticks = [], marks = (view.points || []).map((p) => [X(p[0]), Y(p[1])]);
+      for (let x = Math.ceil((v.cx - v.sx) / step) * step; x <= v.cx + v.sx; x += step) { ctx.beginPath(); ctx.moveTo(X(x), 0); ctx.lineTo(X(x), H); ctx.stroke(); if (Math.abs(x) > 1e-9) ticks.push([String(+x.toPrecision(4)), X(x) + 2, Math.min(H - 4, Math.max(12, Y(0) - 4))]); }
+      for (let y = Math.ceil((v.cy - sy) / stepY) * stepY; y <= v.cy + sy; y += stepY) { ctx.beginPath(); ctx.moveTo(0, Y(y)); ctx.lineTo(W, Y(y)); ctx.stroke(); if (Math.abs(y) > 1e-9) ticks.push([String(+y.toPrecision(4)), Math.min(W - 30, Math.max(2, X(0) + 3)), Y(y) - 2]); }
       ctx.strokeStyle = cs.getPropertyValue('--ink'); ctx.lineWidth = 1.4;
       ctx.beginPath(); ctx.moveTo(0, Y(0)); ctx.lineTo(W, Y(0)); ctx.moveTo(X(0), 0); ctx.lineTo(X(0), H); ctx.stroke();
       fns.forEach((f, i) => {
@@ -219,7 +219,20 @@
         }
         ctx.stroke();
       });
-      (view.points || []).forEach((p) => { ctx.fillStyle = colors[1]; ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), 5, 0, 7); ctx.fill(); ctx.fillStyle = cs.getPropertyValue('--ink'); ctx.font = 'bold 12px -apple-system,sans-serif'; ctx.fillText(`(${+p[0].toPrecision(4)}, ${+p[1].toPrecision(4)})`, X(p[0]) + 7, Y(p[1]) - 7); });
+      ctx.font = '11px -apple-system,sans-serif';
+      ticks.forEach(([s, tx, ty]) => {
+        const tw = ctx.measureText(s).width;
+        // a number right next to a marked point is left out, so the dot and its label stay readable
+        if (marks.some(([mx, my]) => mx > tx - 10 && mx < tx + tw + 10 && my > ty - 18 && my < ty + 8)) return;
+        ctx.fillStyle = cs.getPropertyValue('--card') || '#fff'; ctx.fillRect(tx - 2, ty - 10, tw + 4, 13);
+        ctx.fillStyle = cs.getPropertyValue('--muted'); ctx.fillText(s, tx, ty);
+      });
+      const pts = view.points || [];
+      pts.forEach((p) => { ctx.fillStyle = colors[1]; ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), 5, 0, 7); ctx.fill(); ctx.fillStyle = cs.getPropertyValue('--ink'); ctx.font = 'bold 12px -apple-system,sans-serif'; const left = pts.some((q) => q[0] > p[0] && X(q[0]) - X(p[0]) < 90 && Math.abs(Y(q[1]) - Y(p[1])) < 20); const label = `(${+p[0].toPrecision(4)}, ${+p[1].toPrecision(4)})`, tw = ctx.measureText(label).width;
+        // on the x-axis the numbers sit above the line, so the label goes below it, on a card-coloured patch
+        const below = Math.abs(Y(p[1]) - Y(0)) < 16, lx = left ? X(p[0]) - 7 - tw : X(p[0]) + 7, ly = below ? Y(p[1]) + 19 : Y(p[1]) - 7;
+        ctx.fillStyle = cs.getPropertyValue('--card') || '#fff'; ctx.fillRect(lx - 3, ly - 12, tw + 6, 16);
+        ctx.fillStyle = cs.getPropertyValue('--ink'); ctx.fillText(label, lx, ly); });
     }
     // pan & zoom
     let drag = null; const pts = new Map();
@@ -263,12 +276,12 @@
         const v = (r.check && r.check.v) || 'x';
         fns = [{ fn: fnOf(m[1], v) }, { fn: fnOf(m[3], v) }];
         points = roots.map((x) => [x, fns[0].fn(x)]);
-        cap = 'Blue is the left side and gold is the right side. They cross at the answer.';
+        cap = 'Orange is the left side and blue is the right side. They cross at the answer.';
         if (v !== 'x') return null;
       } else if (r.kind === 'derivative') {
         const body = s.replace(/^(?:find\s+)?(?:the\s+)?(?:derivative|differentiate|d\/dx)\s*(?:of\s*)?/i, '');
         fns = [{ fn: fnOf(body) }, { fn: fnOf(r.answerText) }];
-        cap = 'Blue is the function. Gold is its derivative: it is zero wherever blue is flat.';
+        cap = 'Orange is the function. Blue is its derivative: it is zero wherever orange is flat.';
       } else if (r.kind === 'system' && r.check && r.check.vars && r.check.vars.length === 2) {
         const eqs = s.split(/\s*(?:;|,(?![^(]*\))|\band\b)\s*/);
         const [xv, yv] = r.check.vars;
@@ -282,7 +295,8 @@
       const sx = xs.length ? Math.max(5, (Math.max(...xs) - Math.min(...xs)) * 0.8 + 3) : 8;
       // fit the y range to the curves in view
       const ys = [];
-      fns.forEach((f) => { for (let i = 0; i <= 60; i++) { const y = f.fn(cx - sx + i / 30 * sx); if (isFinite(y)) ys.push(y); } });
+      // sample the middle of the view, so steep far ends don't squash the turning point
+      fns.forEach((f) => { for (let i = 0; i <= 60; i++) { const y = f.fn(cx - 0.6 * sx + i / 50 * sx); if (isFinite(y)) ys.push(y); } });
       points.forEach((pt) => ys.push(pt[1])); ys.push(0);
       ys.sort((a, b) => a - b);
       const lo = ys[Math.floor(ys.length * 0.05)], hi = ys[Math.ceil(ys.length * 0.95) - 1];
@@ -305,8 +319,14 @@
   const GEN_NAMES = { linear: 'Linear equations', inequality: 'Linear inequalities', system: 'Systems of equations', quadratic: 'Quadratic equations', cubic: 'Polynomial equations', expand: 'Multiplying polynomials', factor: 'Factoring', exponential: 'Exponential equations', arithmetic: 'Order of operations', evaluate: 'Evaluating expressions', percent: 'Percents', derivative: 'Derivatives', integral: 'Integrals' };
   Object.entries(GEN_NAMES).forEach(([k, n]) => $('#ptopic').append(h('option', { value: k }, n)));
   let ex = null, mine = null, hintAt = 0;
-  function newPractice() {
+  // `counted` is true when a person asks for a new problem; the first one on launch is free.
+  function newPractice(counted) {
     const g = $('#ptopic').value;
+    const gate = $('#plusPractice'); if (gate) gate.remove();
+    if (counted === true && !PLUS.use('practice')) {
+      const box = h('div', { id: 'plusPractice' }); plusCard('practice', box);
+      $('#exProb').closest('.card').before(box); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
+    }
     const fresh = () => { for (let i = 0; i < 20; i++) { try { const p = E.GEN[g](); return { p, r: E.solve(p) }; } catch (e) { /* retry */ } } return null; };
     ex = fresh(); mine = fresh(); hintAt = 1;
     if (!ex || !mine) return;
@@ -317,8 +337,8 @@
     $('#tries').innerHTML = ''; $('#mySteps').innerHTML = ''; $('#myLine').value = '';
     $('#exNext').disabled = false;
   }
-  $('#ptopic').addEventListener('change', newPractice);
-  $('#pnew').addEventListener('click', newPractice);
+  $('#ptopic').addEventListener('change', () => newPractice(true));
+  $('#pnew').addEventListener('click', () => newPractice(true));
   $('#exNext').addEventListener('click', () => { const nx = $('#exSteps li.hidden'); if (nx) nx.classList.remove('hidden'); if (!$('#exSteps li.hidden')) $('#exNext').disabled = true; });
   $('#exAll').addEventListener('click', () => { document.querySelectorAll('#exSteps li.hidden').forEach((x) => x.classList.remove('hidden')); $('#exNext').disabled = true; });
   function check() {
@@ -327,9 +347,13 @@
     let shown; try { shown = math(E.tex(E.normalize(line).replace(/(<=|>=|<|>)/, '=')).replace(/=/, ({ '<': '<', '>': '>', '<=': '\\le', '>=': '\\ge' })[(line.match(/<=|>=|<|>/) || ['='])[0]] || '='), true); } catch (e) { shown = h('code', {}, line); }
     $('#tries').append(h('li', {}, h('div', { class: 'm' }, shown), h('div', { class: res.ok ? 'ok' : 'no' }, (res.ok ? '✓ ' : '✗ ') + res.msg)));
     if (res.ok) $('#myLine').value = '';
+    if (res.done) BLgc.earn('practice');
     if (res.done) $('#tries').append(h('li', {}, h('button', { class: 'btn sm', onclick: newPractice }, 'Next problem →')));
   }
   $('#myCheck').addEventListener('click', check);
+  // Game Center: opening math wonders, and following a link to a free research site.
+  document.addEventListener('toggle', (e) => { const d = e.target; if (d && d.open && d.id && d.id.startsWith('wn-') && BLgc.collect('wonders', d.id) >= 10) BLgc.earn('wonder_wanderer'); }, true);
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('#v-research a[href^="http"]'); if (a) BLgc.earn('researcher'); }, true);
   $('#myLine').addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
   $('#myHint').addEventListener('click', () => { if (!mine) return; const s = mine.r.steps[hintAt]; if (!s) return; $('#mySteps').append(h('li', {}, h('div', { class: 't' }, 'Hint: ' + s.title), s.note ? h('div', { class: 'n' }, ...noteParts(s.note)) : null)); hintAt++; });
   $('#myAnswer').addEventListener('click', () => { if (!mine || !mine.r.answer) return; $('#mySteps').append(h('li', {}, h('div', { class: 't' }, 'Answer'), h('div', { class: 'm' }, math(mine.r.answer, true)), h('div', { class: 'n' }, 'Want to see how? Choose Show solution.'))); });
@@ -391,22 +415,22 @@
     const res = h('div');
     if (t.special === 'molarmass') {
       const inp = h('input', { class: 'f', value: 'Ca(OH)2', autocapitalize: 'off', spellcheck: 'false' });
-      box.append(h('label', {}, 'Chemical formula'), inp, h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { class: 'btn sm', onclick: () => { res.innerHTML = ''; res.append(molarMass(inp.value)); } }, 'Show steps')), res);
+      box.append(h('label', {}, 'Chemical formula'), inp, h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { class: 'btn sm', onclick: () => { if (!PLUS.use('tool')) return plusCard('tool', res); res.innerHTML = ''; res.append(molarMass(inp.value)); } }, 'Show steps')), res);
       return box;
     }
     if (t.special === 'punnett') {
       const a = h('input', { class: 'f', value: 'Aa' }), b = h('input', { class: 'f', value: 'Aa' });
-      box.append(h('div', { class: 'vars' }, h('div', {}, h('label', {}, 'Parent 1 (two letters)'), a), h('div', {}, h('label', {}, 'Parent 2'), b)), h('button', { class: 'btn sm', onclick: () => { res.innerHTML = ''; res.append(punnett(a.value, b.value)); } }, 'Show steps'), res);
+      box.append(h('div', { class: 'vars' }, h('div', {}, h('label', {}, 'Parent 1 (two letters)'), a), h('div', {}, h('label', {}, 'Parent 2'), b)), h('button', { class: 'btn sm', onclick: () => { if (!PLUS.use('tool')) return plusCard('tool', res); res.innerHTML = ''; res.append(punnett(a.value, b.value)); } }, 'Show steps'), res);
       return box;
     }
     if (t.special === 'hw') {
       const q2 = h('input', { class: 'f', value: '0.16', inputmode: 'decimal' });
-      box.append(h('label', {}, 'Fraction of the population showing the recessive trait (q²)'), q2, h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { class: 'btn sm', onclick: () => { res.innerHTML = ''; res.append(hardy(+q2.value)); } }, 'Show steps')), res);
+      box.append(h('label', {}, 'Fraction of the population showing the recessive trait (q²)'), q2, h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { class: 'btn sm', onclick: () => { if (!PLUS.use('tool')) return plusCard('tool', res); res.innerHTML = ''; res.append(hardy(+q2.value)); } }, 'Show steps')), res);
       return box;
     }
     if (t.special === 'stats') {
       const d = h('input', { class: 'f', value: '4, 8, 15, 16, 23, 42' });
-      box.append(h('label', {}, 'Data (separate with commas)'), d, h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { class: 'btn sm', onclick: () => { res.innerHTML = ''; res.append(stats(d.value)); } }, 'Show steps')), res);
+      box.append(h('label', {}, 'Data (separate with commas)'), d, h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { class: 'btn sm', onclick: () => { if (!PLUS.use('tool')) return plusCard('tool', res); res.innerHTML = ''; res.append(stats(d.value)); } }, 'Show steps')), res);
       return box;
     }
     box.append(h('div', { class: 'm' }, math(t.tex, true)));
@@ -416,7 +440,7 @@
     const grid = h('div', { class: 'vars' });
     const refresh = () => { grid.innerHTML = ''; vars.filter((v) => v !== sel.value && (t.solve[sel.value].match(new RegExp(`\\b${v}\\b`)))).forEach((v) => { fields[v] = fields[v] || h('input', { class: 'f', inputmode: 'decimal', placeholder: t.vars[v][1] }); grid.append(h('div', {}, h('label', {}, `${t.vars[v][0]} (${v})${t.vars[v][1] ? ', ' + t.vars[v][1] : ''}`), fields[v])); }); };
     sel.addEventListener('change', refresh); refresh();
-    box.append(h('label', {}, 'Solve for'), sel, grid, h('button', { class: 'btn sm', onclick: () => { res.innerHTML = ''; res.append(runTool(t, sel.value, fields)); } }, 'Show steps'), res);
+    box.append(h('label', {}, 'Solve for'), sel, grid, h('button', { class: 'btn sm', onclick: () => { if (!PLUS.use('tool')) return plusCard('tool', res); res.innerHTML = ''; res.append(runTool(t, sel.value, fields)); } }, 'Show steps'), res);
     return box;
   }
   const texVar = (v) => ({ rho: '\\rho', theta: '\\theta', v0: 'v_0', N0: 'N_0', C1: 'C_1', C2: 'C_2', V1: 'V_1', V2: 'V_2', x1: 'x_1', x2: 'x_2', y1: 'y_1', y2: 'y_2', KE: 'KE', PE: 'PE' }[v] || v);
@@ -664,7 +688,7 @@
     box.append(card);
   }
   // The iPhone app reads photos with Apple's on-device text recognition and calls this.
-  window.BonelorePhotoResult = (text) => showPhotoText(cleanOcr(text), 'on this iPhone');
+  window.BonelorePhotoResult = (text) => { const lines = cleanOcr(text); if (lines.length) PLUS.use('photo'); showPhotoText(lines, 'on this device'); };
   let ocrWorker = null;
   async function readPhotoWeb(file) {
     const box = $('#photoOut'); box.innerHTML = ''; const msg = h('p', { class: 'small muted' }, 'Reading your photo on this device… The first time takes a moment to load the reader (about 9 MB).'); box.append(msg);
@@ -681,6 +705,7 @@
   }
   $('#photoBtn').addEventListener('click', () => {
     const bridge = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.bonelore;
+    if (!PLUS.allowed('photo')) return plusCard('photo', $('#photoOut')); // counted once a photo is read
     if (bridge) bridge.postMessage({ action: 'photo' }); else $('#photoIn').click();
   });
   $('#photoIn').addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; if (f) readPhotoWeb(f); e.target.value = ''; });
@@ -734,11 +759,11 @@
   const wsPicked = new Set(['linear', 'quadratic']);
   Object.entries(GEN_NAMES).forEach(([k, n]) => $('#wsTopics').append(h('button', { class: 'chip', type: 'button', 'data-k': k, onclick: (e) => { wsPicked.has(k) ? wsPicked.delete(k) : wsPicked.add(k); e.currentTarget.classList.toggle('on', wsPicked.has(k)); } }, n)));
   document.querySelectorAll('#wsTopics .chip').forEach((b) => b.classList.toggle('on', wsPicked.has(b.dataset.k)));
-  let sheetMade = false;
-  function makeSheet() {
-    sheetMade = true;
+  // `counted` is true when a person taps Make; the sample sheet on launch is free.
+  function makeSheet(counted) {
     const sheet = $('#sheet'); sheet.innerHTML = '';
     const topics = [...wsPicked]; if (!topics.length) { sheet.append(h('p', { class: 'no' }, 'Pick at least one topic.')); return; }
+    if (counted === true && !PLUS.use('worksheet')) { plusCard('worksheet', sheet); return; }
     const n = +$('#wsCount').value, key = $('#wsKey').value, seen = new Set(), probs = [];
     for (let i = 0, tries = 0; probs.length < n && tries < n * 30; tries++) {
       const g = topics[i % topics.length];
@@ -764,7 +789,7 @@
       kp.append(kl); sheet.append(foldCard(kp, true));
     }
   }
-  $('#wsMake').addEventListener('click', makeSheet);
+  $('#wsMake').addEventListener('click', () => makeSheet(true));
   $('#wsPrint').addEventListener('click', () => { if (!$('#sheet').children.length) makeSheet(); printNow('sheet'); });
 
   /* ---------------- back to top ---------------- */
@@ -800,9 +825,7 @@
   try { if (!localStorage.getItem(WKEY) && !location.hash.startsWith('#welcome')) openWelcome(); } catch (e) { /* private mode */ }
 
   /* start */
-  showRecent(); newPractice(); renderSubjects(); route();
-  // The sample worksheet (10 solved problems) and the Wonders and Games files are made once the page is idle.
-  whenIdle(() => { if (!sheetMade) makeSheet(); loadExtras(); });
+  showRecent(); newPractice(); renderSubjects(); makeSheet(); route();
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     const reg = () => navigator.serviceWorker.register('sw.js').catch(() => {});
     if (document.readyState === 'complete') whenIdle(reg); else window.addEventListener('load', () => whenIdle(reg));

@@ -15,7 +15,7 @@
 - id: iphone
   weight: 2
   title: A card a day on your iPhone
-  text: BrunchLore is free on the App Store, with a Home Screen widget.
+  text: BrunchLore is free on the App Store, with a Home Screen widget and an Apple Watch app.
   button: Get the app
   url: https://apps.apple.com/us/app/brunchlore/id6847823691
 - id: bloomlore
