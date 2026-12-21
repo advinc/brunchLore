@@ -19,7 +19,7 @@
 <meta name="apple-mobile-web-app-title" content="ButterLore">
 <link rel="preload" href="/butterlore/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/butterlore/style.css?v=2">
-<link rel="stylesheet" href="kitchen.css?v=2">
+<link rel="stylesheet" href="kitchen.css?v=4">
 </head>
 <body>
 <header class="cover"><div class="in">
@@ -33,6 +33,7 @@
 </div></header>
 
 <nav class="tabs" id="tabs" aria-label="Sections">
+  <a href="#fly" data-v="fly" style="--c:var(--tomato)"><span aria-hidden="true">🔥</span>Cook now</a>
   <a href="#pantry" data-v="pantry" style="--c:var(--herb)"><span aria-hidden="true">🧺</span>Pantry</a>
   <a href="#kitchen" data-v="kitchen" style="--c:var(--berry)"><span aria-hidden="true">🎬</span>My kitchen</a>
   <a href="#dine" data-v="dine" style="--c:var(--sky)"><span aria-hidden="true">🍽️</span>Dine out</a>
@@ -42,6 +43,48 @@
 </nav>
 
 <main id="main">
+
+<!-- COOK ON THE FLY -->
+<section id="v-fly" class="view" hidden>
+  <h1>Cook on the fly 🔥</h1>
+  <p class="lead">Already cooking? Tap what's in the pan and where it's at. You get a step plan with heat levels, minutes, timers and how to tell it's done.</p>
+
+  <div class="box fly-q">
+    <h2>What's happening?</h2>
+    <div class="row">
+      <input id="flyAsk" type="text" placeholder="Chicken and peppers, chicken still pink. Or: sauce too thin" aria-label="Describe what's happening in the pan">
+      <button id="flyAskBtn" class="btn">Help</button>
+    </div>
+    <div id="flyAnswer" class="fly-answer" role="status" hidden></div>
+  </div>
+
+  <h2>What's in the pan</h2>
+  <label class="fly-field">Main <select id="flyProtein"></select></label>
+  <div id="flyVeg"></div>
+
+  <h2>Where it's at</h2>
+  <label class="fly-field"><select id="flyStage" aria-label="Where it's at"></select></label>
+
+  <h2>End up with</h2>
+  <div class="row wrap" role="radiogroup" aria-label="Serve with">
+    <label class="ing on"><input type="radio" name="flyGoal" value="rice" checked>Over rice</label>
+    <label class="ing"><input type="radio" name="flyGoal" value="pasta">With pasta</label>
+    <label class="ing"><input type="radio" name="flyGoal" value="tortillas">In tortillas</label>
+    <label class="ing"><input type="radio" name="flyGoal" value="soup">As soup</label>
+  </div>
+  <label class="fly-field" id="flyRiceRow"><input type="checkbox" id="flyRice"> Rice is already going</label>
+  <label class="fly-field">Flavor <select id="flyStyle"></select></label>
+
+  <h2>You have</h2>
+  <div id="flyHave"></div>
+
+  <h2 id="flyPlanTitle">Your plan</h2>
+  <p class="small" id="flyNeeds"></p>
+  <ol id="flyPlan" class="fly-plan"></ol>
+  <p class="small" id="flyDone"></p>
+  <p class="small">Check meat with a thermometer. Leftovers go in the fridge within 2 hours.</p>
+  <div id="flyTimers" class="fly-timers" aria-live="polite"></div>
+</section>
 
 <!-- PANTRY -->
 <section id="v-pantry" class="view">
@@ -256,6 +299,7 @@
 
 <script src="data.js?v=2"></script>
 <script src="app.js?v=3"></script>
+<script src="fly.js?v=1"></script>
 <script src="/butterlore/site.js?v=2" defer></script>
 </body>
 </html>

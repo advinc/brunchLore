@@ -1,0 +1,774 @@
+{
+ "version": 1,
+ "heat": {
+  "low": "a lazy bubble every second or two",
+  "medium-low": "small steady bubbles, gentle sizzle",
+  "medium": "steady sizzle; sauce bubbles all over",
+  "medium-high": "loud sizzle; oil shimmers",
+  "high": "hard boil or smoking-hot pan"
+ },
+ "proteins": [
+  {
+   "id": "chicken",
+   "name": "Chicken pieces (breast or thigh, about 1 inch)",
+   "aliases": [
+    "chicken",
+    "chiken",
+    "chicken breast",
+    "chicken thigh",
+    "thighs",
+    "breast",
+    "wings",
+    "drumstick",
+    "turkey breast"
+   ],
+   "safeF": 165,
+   "rest": 0,
+   "sear": "Medium-high, 6 to 8 minutes, turning once they release from the pan.",
+   "finish": "Covered in simmering liquid on medium-low, 8 to 10 minutes for 1-inch pieces (thighs can go 20 to 30 and only get more tender).",
+   "done": "Cut the biggest piece: white all the way through, juices run clear, firm when pressed. 165°F in the thickest piece.",
+   "tip": "Breast dries out past 165°F, so pull it as soon as it gets there. Thigh is forgiving."
+  },
+  {
+   "id": "ground",
+   "name": "Ground beef, pork or turkey",
+   "aliases": [
+    "ground beef",
+    "ground pork",
+    "ground turkey",
+    "ground chicken",
+    "hamburger",
+    "mince",
+    "minced",
+    "ground meat",
+    "ground"
+   ],
+   "safeF": 160,
+   "rest": 0,
+   "sear": "Medium-high, 7 to 10 minutes, breaking it up as it browns.",
+   "finish": "Simmering in sauce on medium-low, 5 minutes more after it goes in.",
+   "done": "Not pink anywhere, including the middle of the bigger clumps. 160°F (165°F for ground turkey or chicken).",
+   "tip": "Spoon off extra fat before you add sauce or it goes greasy."
+  },
+  {
+   "id": "beef-stew",
+   "name": "Beef chunks or stew meat (chuck, round)",
+   "aliases": [
+    "stew meat",
+    "beef chunks",
+    "chuck",
+    "beef cubes",
+    "stewing beef",
+    "roast",
+    "brisket",
+    "short rib",
+    "beef"
+   ],
+   "safeF": 145,
+   "rest": 0,
+   "sear": "Medium-high, 2 to 3 minutes per side to brown. Don't crowd the pan.",
+   "finish": "Low, covered, barely bubbling, 1.5 to 2 hours until a fork slides in. Keep about 1 inch of liquid in the pan and top it up.",
+   "done": "Fork-tender: a piece pulls apart with a fork. It is safe at 145°F long before it is tender.",
+   "tip": "Stew cuts get chewy at 20 to 40 minutes of simmering and tender after about 90. If it's tough, it needs more time, not less."
+  },
+  {
+   "id": "steak",
+   "name": "Steak strips or tender beef (sirloin, flank, ribeye)",
+   "aliases": [
+    "steak",
+    "sirloin",
+    "flank",
+    "skirt",
+    "ribeye",
+    "strips",
+    "beef strips",
+    "stir fry beef",
+    "carne asada"
+   ],
+   "safeF": 145,
+   "rest": 3,
+   "sear": "High, 1 to 2 minutes per side for strips, in batches.",
+   "finish": "Take the strips out, build the sauce, then return them for the last 1 to 2 minutes. Long simmering makes them tough.",
+   "done": "Strips: browned outside, just a hint of pink inside. Whole steak: 130°F medium-rare, 145°F medium, rest 3 minutes.",
+   "tip": "Slice across the grain (the lines in the meat) so it eats tender."
+  },
+  {
+   "id": "pork",
+   "name": "Pork chops or pork pieces",
+   "aliases": [
+    "pork",
+    "pork chop",
+    "pork chops",
+    "pork loin",
+    "tenderloin",
+    "pork shoulder",
+    "carnitas",
+    "pork butt"
+   ],
+   "safeF": 145,
+   "rest": 3,
+   "sear": "Medium-high, 3 to 4 minutes per side for 1-inch chops; 6 to 8 minutes total for bite-size pieces.",
+   "finish": "Covered in simmering liquid on medium-low: 6 to 10 minutes for loin pieces. Shoulder chunks need 1.5 to 2 hours on low.",
+   "done": "145°F and rest 3 minutes. A blush of pink is fine at 145°F; juices run clear.",
+   "tip": "Loin and chops go dry fast; shoulder needs the long, low cook."
+  },
+  {
+   "id": "sausage",
+   "name": "Raw sausage (Italian, breakfast, chorizo)",
+   "aliases": [
+    "sausage",
+    "italian sausage",
+    "chorizo",
+    "breakfast sausage",
+    "brats",
+    "bratwurst"
+   ],
+   "safeF": 160,
+   "rest": 0,
+   "sear": "Medium, 8 to 10 minutes for slices or crumbles; links 12 to 15 minutes, turning.",
+   "finish": "Links: simmer in 1/2 inch of water, covered, 8 minutes, then uncover and brown.",
+   "done": "Firm, juices clear, not pink in the center. 160°F (165°F for chicken or turkey sausage).",
+   "tip": ""
+  },
+  {
+   "id": "smoked-sausage",
+   "name": "Smoked or precooked sausage (andouille, kielbasa)",
+   "aliases": [
+    "andouille",
+    "kielbasa",
+    "smoked sausage",
+    "hot links",
+    "hot dog",
+    "hot dogs",
+    "precooked"
+   ],
+   "safeF": 165,
+   "rest": 0,
+   "sear": "Medium-high, 4 to 5 minutes for slices until the edges brown.",
+   "finish": "Already cooked: 5 minutes in the sauce heats it through.",
+   "done": "Hot all the way through and browned on the cut sides.",
+   "tip": "Brown it first; the fat it gives off is great for cooking the onions and peppers."
+  },
+  {
+   "id": "shrimp",
+   "name": "Shrimp",
+   "aliases": [
+    "shrimp",
+    "prawns",
+    "prawn",
+    "scampi"
+   ],
+   "safeF": 145,
+   "rest": 0,
+   "sear": "Medium-high, 1 to 2 minutes per side.",
+   "finish": "Add to simmering sauce for the last 3 to 4 minutes only.",
+   "done": "Pink and opaque, curled into a loose C. A tight O means overcooked.",
+   "tip": "Always add shrimp last."
+  },
+  {
+   "id": "fish",
+   "name": "Fish (fillets or chunks)",
+   "aliases": [
+    "fish",
+    "salmon",
+    "tilapia",
+    "cod",
+    "catfish",
+    "tuna",
+    "snapper",
+    "mahi"
+   ],
+   "safeF": 145,
+   "rest": 0,
+   "sear": "Medium-high, 3 to 4 minutes per side for a 1-inch fillet; flip once.",
+   "finish": "Chunks poach in simmering sauce in 4 to 6 minutes. Stir gently.",
+   "done": "Opaque and flakes easily with a fork. 145°F.",
+   "tip": "Rule of thumb: about 10 minutes per inch of thickness."
+  },
+  {
+   "id": "tofu",
+   "name": "Tofu",
+   "aliases": [
+    "tofu",
+    "bean curd"
+   ],
+   "safeF": 0,
+   "rest": 0,
+   "sear": "Press it dry, then medium-high, 8 to 10 minutes, turning, until golden.",
+   "finish": "Add to the sauce for the last 5 minutes to soak up flavor.",
+   "done": "Golden on the outside. Tofu is safe to eat as is.",
+   "tip": ""
+  },
+  {
+   "id": "eggs",
+   "name": "Eggs",
+   "aliases": [
+    "egg",
+    "eggs",
+    "scrambled"
+   ],
+   "safeF": 160,
+   "rest": 0,
+   "sear": "Medium-low, 2 to 4 minutes, stirring slowly for scrambled.",
+   "finish": "Crack into simmering sauce, cover, 5 to 7 minutes for set whites and jammy yolks.",
+   "done": "Whites fully set. Yolks firm if anyone needs fully cooked.",
+   "tip": ""
+  }
+ ],
+ "vegetables": [
+  {
+   "group": "hard",
+   "names": [
+    "potato",
+    "potatoes",
+    "carrot",
+    "carrots",
+    "sweet potato",
+    "yam",
+    "butternut",
+    "squash",
+    "beet",
+    "beets",
+    "turnip",
+    "parsnip"
+   ],
+   "cook": "Cut 3/4 inch. Covered simmer 12 to 18 minutes, or sauté on medium covered 15 to 20.",
+   "done": "A fork slides in without pushing."
+  },
+  {
+   "group": "medium",
+   "names": [
+    "onion",
+    "onions",
+    "bell pepper",
+    "peppers",
+    "pepper",
+    "celery",
+    "broccoli",
+    "cauliflower",
+    "green beans",
+    "okra",
+    "cabbage",
+    "brussels sprouts",
+    "jalapeno"
+   ],
+   "cook": "Medium-high, 5 to 8 minutes. Onions: 5 to 7 for soft and see-through, 10 to 12 for golden.",
+   "done": "Bright color, tender with a little bite; onions soft and see-through."
+  },
+  {
+   "group": "soft",
+   "names": [
+    "zucchini",
+    "mushroom",
+    "mushrooms",
+    "tomato",
+    "tomatoes",
+    "corn",
+    "peas",
+    "spinach",
+    "kale",
+    "greens",
+    "snow peas",
+    "asparagus",
+    "yellow squash"
+   ],
+   "cook": "2 to 5 minutes. Spinach wilts in 1 to 2. Mushrooms need 6 to 8 on medium-high to brown; don't salt them until they brown.",
+   "done": "Just tender and bright; greens wilted."
+  },
+  {
+   "group": "aromatic",
+   "names": [
+    "garlic",
+    "ginger",
+    "shallot",
+    "scallion",
+    "green onion"
+   ],
+   "cook": "30 to 60 seconds on medium after the onions are soft.",
+   "done": "Fragrant, barely golden. Brown garlic tastes bitter."
+  }
+ ],
+ "finishes": [
+  {
+   "id": "creole",
+   "name": "Creole smothered sauce",
+   "goals": [
+    "rice"
+   ],
+   "keywords": [
+    "creole",
+    "cajun",
+    "louisiana",
+    "smothered",
+    "etouffee",
+    "jambalaya",
+    "gumbo"
+   ],
+   "needs": "Creole or Cajun seasoning, canned tomatoes or tomato sauce, broth or water. Optional: flour, a splash of cream or milk, hot sauce.",
+   "steps": [
+    {
+     "heat": "medium",
+     "min": 2,
+     "text": "Push everything to the side. Add 1 tbsp butter or oil, sprinkle 1 to 2 tbsp flour over the pan and stir 1 to 2 minutes (this thickens the sauce later)."
+    },
+    {
+     "heat": "medium",
+     "min": 1,
+     "text": "Stir in 1 to 2 tsp Creole seasoning and a clove of garlic for 30 seconds."
+    },
+    {
+     "heat": "medium-high",
+     "min": 2,
+     "text": "Pour in a 14 oz can of tomatoes (or 1 cup sauce) plus 1 cup broth or water. Scrape the brown bits off the bottom. Bring to a bubble."
+    },
+    {
+     "heat": "low",
+     "min": 15,
+     "text": "Cover and simmer 15 to 20 minutes. Stir every 5 minutes. Chicken pieces are done by 10; stew beef needs much longer."
+    },
+    {
+     "heat": "low",
+     "min": 3,
+     "text": "Optional creamy finish: turn the heat to low, stir in 1/4 to 1/2 cup cream or milk, warm 2 to 3 minutes without boiling."
+    },
+    {
+     "heat": "off",
+     "min": 0,
+     "text": "Taste. Creole seasoning is salty, so taste before adding salt. A dash of hot sauce or a pinch of sugar if the tomatoes are sharp."
+    }
+   ],
+   "done": "Sauce coats the back of a spoon, veggies are tender, meat hits its temp."
+  },
+  {
+   "id": "gravy",
+   "name": "Brown gravy (smothered)",
+   "goals": [
+    "rice",
+    "potatoes"
+   ],
+   "keywords": [
+    "gravy",
+    "smother",
+    "brown gravy",
+    "country"
+   ],
+   "needs": "Flour, broth (or water plus bouillon), butter or oil. Optional: onion, Worcestershire or soy sauce.",
+   "steps": [
+    {
+     "heat": "medium",
+     "min": 3,
+     "text": "Add 2 tbsp butter or oil, then 2 tbsp flour. Stir 2 to 3 minutes until it smells toasty and looks like peanut butter."
+    },
+    {
+     "heat": "medium-high",
+     "min": 2,
+     "text": "Whisk in 1 1/2 to 2 cups broth a little at a time so it stays smooth. Bring to a bubble."
+    },
+    {
+     "heat": "low",
+     "min": 12,
+     "text": "Cover and simmer 10 to 15 minutes. Add a splash of Worcestershire or soy sauce."
+    },
+    {
+     "heat": "off",
+     "min": 0,
+     "text": "Season with salt and lots of black pepper."
+    }
+   ],
+   "done": "Gravy coats a spoon and a line drawn through it holds."
+  },
+  {
+   "id": "creamy",
+   "name": "Creamy garlic pan sauce",
+   "goals": [
+    "rice",
+    "pasta"
+   ],
+   "keywords": [
+    "creamy",
+    "cream sauce",
+    "alfredo",
+    "garlic cream",
+    "white sauce",
+    "parmesan"
+   ],
+   "needs": "Butter, garlic, broth, cream or milk. Optional: parmesan, lemon.",
+   "steps": [
+    {
+     "heat": "medium",
+     "min": 1,
+     "text": "Add 1 tbsp butter and 2 cloves garlic, 30 to 60 seconds."
+    },
+    {
+     "heat": "medium-high",
+     "min": 3,
+     "text": "Add 1/2 cup broth, scrape the bottom, and boil until it's reduced by about half, 2 to 3 minutes."
+    },
+    {
+     "heat": "medium-low",
+     "min": 4,
+     "text": "Stir in 1/2 to 3/4 cup cream and simmer 3 to 5 minutes. Using milk: stir 1 tbsp flour into the butter first, then add the milk and keep it below a boil."
+    },
+    {
+     "heat": "off",
+     "min": 0,
+     "text": "Off the heat, stir in a handful of parmesan and a squeeze of lemon. Taste for salt."
+    }
+   ],
+   "done": "Sauce coats a spoon and looks glossy."
+  },
+  {
+   "id": "tomato",
+   "name": "Tomato stew",
+   "goals": [
+    "rice",
+    "pasta",
+    "bread"
+   ],
+   "keywords": [
+    "tomato",
+    "marinara",
+    "red sauce",
+    "italian",
+    "stew",
+    "ragu"
+   ],
+   "needs": "Canned tomatoes or tomato sauce, garlic, dried herbs (Italian seasoning, oregano, basil).",
+   "steps": [
+    {
+     "heat": "medium",
+     "min": 1,
+     "text": "Add garlic and 1 tsp dried herbs, 30 seconds."
+    },
+    {
+     "heat": "medium-high",
+     "min": 2,
+     "text": "Add a 28 oz can of tomatoes (or 2 cups sauce) plus 1/2 cup water. Bring to a bubble."
+    },
+    {
+     "heat": "low",
+     "min": 20,
+     "text": "Simmer uncovered 20 minutes, stirring now and then, until thick."
+    },
+    {
+     "heat": "off",
+     "min": 0,
+     "text": "Salt to taste; a pat of butter or pinch of sugar smooths sharp tomatoes."
+    }
+   ],
+   "done": "Thick enough that a spoon dragged through leaves a trail."
+  },
+  {
+   "id": "stirfry",
+   "name": "Stir-fry sauce",
+   "goals": [
+    "rice",
+    "noodles"
+   ],
+   "keywords": [
+    "stir fry",
+    "stir-fry",
+    "asian",
+    "soy",
+    "teriyaki",
+    "chinese",
+    "garlic sauce"
+   ],
+   "needs": "Soy sauce, sugar or honey, cornstarch, garlic. Optional: ginger, sesame oil, vinegar.",
+   "steps": [
+    {
+     "heat": "medium-low",
+     "min": 4,
+     "text": "If the meat is still undercooked: add 1/4 cup water, cover, 3 to 5 minutes until it hits temp."
+    },
+    {
+     "heat": "off",
+     "min": 0,
+     "text": "Mix 3 tbsp soy sauce, 1 tbsp sugar or honey, 1 tsp cornstarch and 1/2 cup water."
+    },
+    {
+     "heat": "high",
+     "min": 2,
+     "text": "Turn up to high, pour in the sauce and stir 1 to 2 minutes until it turns glossy and thick."
+    },
+    {
+     "heat": "off",
+     "min": 0,
+     "text": "Finish with a few drops of sesame oil or a splash of vinegar if you have it."
+    }
+   ],
+   "done": "Glossy sauce clings to everything."
+  },
+  {
+   "id": "curry",
+   "name": "Quick curry",
+   "goals": [
+    "rice",
+    "bread"
+   ],
+   "keywords": [
+    "curry",
+    "coconut",
+    "indian",
+    "thai",
+    "masala"
+   ],
+   "needs": "Curry powder or paste, coconut milk (or broth plus a splash of cream).",
+   "steps": [
+    {
+     "heat": "medium",
+     "min": 1,
+     "text": "Add 1 tbsp oil and 1 to 2 tbsp curry powder (or 2 tbsp paste); stir 1 minute."
+    },
+    {
+     "heat": "medium-high",
+     "min": 2,
+     "text": "Add a 13 oz can of coconut milk plus 1/2 cup water. Scrape and bring to a bubble."
+    },
+    {
+     "heat": "low",
+     "min": 15,
+     "text": "Simmer 15 minutes uncovered."
+    },
+    {
+     "heat": "off",
+     "min": 0,
+     "text": "Salt, a squeeze of lime, and a pinch of sugar if it needs rounding out."
+    }
+   ],
+   "done": "Sauce thickens slightly and the oil starts to shine on top."
+  },
+  {
+   "id": "taco",
+   "name": "Taco or burrito filling",
+   "goals": [
+    "tortillas"
+   ],
+   "keywords": [
+    "taco",
+    "burrito",
+    "mexican",
+    "fajita",
+    "quesadilla",
+    "tortilla",
+    "nachos"
+   ],
+   "needs": "Chili powder, cumin, garlic powder, a little tomato sauce or water.",
+   "steps": [
+    {
+     "heat": "medium",
+     "min": 1,
+     "text": "Add 1 tbsp chili powder, 1 tsp cumin, 1/2 tsp garlic powder; stir 30 seconds."
+    },
+    {
+     "heat": "medium",
+     "min": 8,
+     "text": "Add 1/2 cup water or tomato sauce and simmer 5 to 10 minutes until almost dry."
+    },
+    {
+     "heat": "off",
+     "min": 0,
+     "text": "Salt, squeeze of lime."
+    }
+   ],
+   "done": "Thick and clinging, not soupy, so the tortilla holds."
+  },
+  {
+   "id": "soup",
+   "name": "Turn it into soup",
+   "goals": [
+    "soup"
+   ],
+   "keywords": [
+    "soup",
+    "broth",
+    "stew"
+   ],
+   "needs": "4 cups broth (or water plus bouillon). Optional: canned beans, pasta, rice, tomatoes.",
+   "steps": [
+    {
+     "heat": "medium-high",
+     "min": 5,
+     "text": "Add 4 cups broth and bring to a boil."
+    },
+    {
+     "heat": "low",
+     "min": 20,
+     "text": "Simmer 20 minutes. Add small pasta or rice for its cooking time at the end."
+    },
+    {
+     "heat": "off",
+     "min": 0,
+     "text": "Taste for salt; a squeeze of lemon brightens it."
+    }
+   ],
+   "done": "Everything tender, meat at temp."
+  }
+ ],
+ "sides": [
+  {
+   "id": "rice",
+   "name": "White rice",
+   "text": "1 cup rice to 1 1/2 cups water (2 cups for softer). Boil, cover, lowest heat 18 minutes, rest 5 covered.",
+   "min": 18
+  },
+  {
+   "id": "brown-rice",
+   "name": "Brown rice",
+   "text": "1 cup rice to 2 1/2 cups water. Boil, cover, low 40 to 45 minutes, rest 10.",
+   "min": 45
+  },
+  {
+   "id": "pasta",
+   "name": "Pasta",
+   "text": "Big pot of salted boiling water, box time minus 1 minute. Save a cup of pasta water to loosen the sauce.",
+   "min": 10
+  },
+  {
+   "id": "tortillas",
+   "name": "Tortillas",
+   "text": "Warm in a dry pan on medium, 30 seconds a side.",
+   "min": 1
+  }
+ ],
+ "fixes": [
+  {
+   "id": "thin",
+   "problem": "Sauce too thin or watery",
+   "keywords": [
+    "thin",
+    "watery",
+    "runny",
+    "soupy",
+    "too much water",
+    "too much liquid",
+    "not thick",
+    "thicken"
+   ],
+   "fix": "Simmer uncovered on medium 5 to 10 minutes. Faster: mix 1 tbsp cornstarch with 2 tbsp cold water, stir it in, and boil 1 minute. That thickens about 2 cups."
+  },
+  {
+   "id": "thick",
+   "problem": "Sauce too thick",
+   "keywords": [
+    "too thick",
+    "thick",
+    "pasty",
+    "gloppy",
+    "dry"
+   ],
+   "fix": "Stir in broth, water or pasta water 2 tbsp at a time on low until it loosens."
+  },
+  {
+   "id": "curdled",
+   "problem": "Milk or cream curdled",
+   "keywords": [
+    "curdled",
+    "curdle",
+    "split",
+    "grainy",
+    "separated",
+    "broke",
+    "lumpy milk"
+   ],
+   "fix": "Take it off the heat and whisk hard; a splash of cream helps. It's safe to eat, just grainy. Next time add dairy on low at the end and keep it from boiling, or use cream or evaporated milk, which hold up better with tomatoes."
+  },
+  {
+   "id": "salty",
+   "problem": "Too salty",
+   "keywords": [
+    "salty",
+    "too much salt",
+    "oversalted"
+   ],
+   "fix": "Add more unsalted bulk: water or unsalted tomatoes, a splash of cream, a squeeze of lemon. Serve over plain unsalted rice."
+  },
+  {
+   "id": "spicy",
+   "problem": "Too spicy",
+   "keywords": [
+    "spicy",
+    "too hot",
+    "burning",
+    "too much pepper",
+    "too much cayenne"
+   ],
+   "fix": "Stir in sour cream, milk, cream or coconut milk, plus a pinch of sugar. Serve with plain rice."
+  },
+  {
+   "id": "bland",
+   "problem": "Bland or flat",
+   "keywords": [
+    "bland",
+    "flat",
+    "boring",
+    "tasteless",
+    "needs something",
+    "missing something"
+   ],
+   "fix": "In order: salt, then acid (lemon, lime or vinegar), then a savory boost (soy, Worcestershire, parmesan or bouillon). Taste after each."
+  },
+  {
+   "id": "acidic",
+   "problem": "Tomato sauce sharp or sour",
+   "keywords": [
+    "sour",
+    "acidic",
+    "tangy",
+    "sharp",
+    "bitter tomato"
+   ],
+   "fix": "Pinch of sugar or a pat of butter. Or 1/8 tsp baking soda; it fizzes and calms the acid."
+  },
+  {
+   "id": "burnt",
+   "problem": "Bottom scorched",
+   "keywords": [
+    "burnt",
+    "burned",
+    "scorched",
+    "stuck",
+    "sticking",
+    "burning bottom"
+   ],
+   "fix": "Don't stir or scrape. Pour the good part into a clean pot and leave the burnt layer behind. If it's just sticking (not black), add a splash of liquid and scrape; those brown bits are flavor."
+  },
+  {
+   "id": "tough",
+   "problem": "Meat tough or chewy",
+   "keywords": [
+    "tough",
+    "chewy",
+    "rubbery",
+    "hard meat"
+   ],
+   "fix": "Stew beef or pork shoulder: keep it covered on low with liquid 30 to 60 more minutes until fork-tender. Chicken breast or shrimp: it's overcooked; slice thin and let it sit in the sauce."
+  },
+  {
+   "id": "greasy",
+   "problem": "Greasy",
+   "keywords": [
+    "greasy",
+    "oily",
+    "too much fat",
+    "grease"
+   ],
+   "fix": "Tilt the pan and spoon the fat off the low side, or blot the top with a paper towel."
+  },
+  {
+   "id": "undercooked",
+   "problem": "Meat still undercooked",
+   "keywords": [
+    "undercooked",
+    "under cooked",
+    "raw",
+    "pink",
+    "not done",
+    "still pink",
+    "not cooked"
+   ],
+   "fix": "Totally fixable. Add 1/2 cup liquid (water, broth, sauce), cover, and simmer on medium-low until the biggest piece hits its temp. The liquid cooks it evenly without burning the veggies."
+  }
+ ],
+ "safety": "Leftovers go in the fridge within 2 hours and keep 3 to 4 days."
+}
