@@ -1,6 +1,0 @@
-name = "brunchlore-mcp"
-main = "worker.js"
-compatibility_date = "2026-12-01"
-workers_dev = true
-# After the first deploy, you can add a custom address like mcp.brunchlore.com:
-# routes = [{ pattern = "mcp.brunchlore.com", custom_domain = true }]
