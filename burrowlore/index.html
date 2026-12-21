@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BurrowLore: first letters, numbers and wonders</title>
-<meta name="description" content="BurrowLore is a gentle read-together game for ages 3 to 5: letters with Florida animals, numbers to 20, shapes, tracing and colour mixing, guess-first experiments, group games to play anywhere, music and a family voice. No ads, no accounts, nothing leaves the device.">
+<meta name="description" content="BurrowLore is a gentle read-together game for ages 3 to 5: letters with Florida animals, numbers to 20, shapes, tracing, guess-first experiments, weather in the sky, music and a family voice. No ads, no accounts, nothing leaves the device.">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://brunchlore.com/burrowlore/">
 <meta property="og:title" content="BurrowLore: first letters, numbers and wonders">
@@ -22,15 +22,16 @@
 <img class="appicon" src="img/icon-192.webp" alt="BurrowLore app icon: a glowing burrow under the grass" width="96" height="96">
 <h1 class="script">BurrowLore</h1>
 <span class="pill">Tap a burrow!</span>
+<button type="button" id="weather-now" class="pill weather-pill" aria-label="What is the weather in the sky?">☀️ Sunny</button>
 <p class="tag">First letters, numbers and wonders. A gentle read-together game for ages 3 to 5, to play beside a grown-up.</p>
 <span class="badge">iPhone and iPad · coming soon to the App Store · Free</span>
 <nav class="doors" aria-label="The burrows">
-<a class="door" href="#letters" style="--c:#3aaa60"><span class="ring rose" style="background-image:url(img/rose-letters.webp)"><i>Aa</i></span><b>Letters</b></a>
-<a class="door" href="#numbers" style="--c:#e8545c"><span class="ring rose" style="background-image:url(img/rose-numbers.webp)"><i>123</i></span><b>Numbers</b></a>
-<a class="door" href="#shapes" style="--c:#3498de"><span class="ring rose" style="background-image:url(img/rose-shapes.webp)"><i>★</i></span><b>Shapes</b></a>
-<a class="door" href="#guess" style="--c:#f5a623"><span class="ring rose" style="background-image:url(img/rose-guess.webp)"><i>?</i></span><b>Guess first</b></a>
-<a class="door" href="#trace" style="--c:#f07830"><span class="ring rose" style="background-image:url(img/rose-trace.webp)"><i>✎</i></span><b>Trace</b></a>
-<a class="door" href="#experiments" style="--c:#8e62d0"><span class="ring rose" style="background-image:url(img/rose-experiments.webp)"><i>⚗</i></span><b>Experiments</b></a>
+<a class="door" href="#letters" style="--c:#3aaa60"><span class="ring rose" style="background-image:url(img/rose-letters.webp)"><i>Aa</i></span><b data-short="Letters">Letters</b></a>
+<a class="door" href="#numbers" style="--c:#e8545c"><span class="ring rose" style="background-image:url(img/rose-numbers.webp)"><i>123</i></span><b data-short="Numbers">Numbers</b></a>
+<a class="door" href="#shapes" style="--c:#3498de"><span class="ring rose" style="background-image:url(img/rose-shapes.webp)"><i>★</i></span><b data-short="Shapes">Shapes</b></a>
+<a class="door" href="#guess" style="--c:#f5a623"><span class="ring rose" style="background-image:url(img/rose-guess.webp)"><i>?</i></span><b data-short="Guess first">Guess first</b></a>
+<a class="door" href="#trace" style="--c:#f07830"><span class="ring rose" style="background-image:url(img/rose-trace.webp)"><i>✎</i></span><b data-short="Trace">Trace</b></a>
+<a class="door" href="#experiments" style="--c:#8e62d0"><span class="ring rose" style="background-image:url(img/rose-experiments.webp)"><i>⚗</i></span><b data-short="Experiments">Experiments</b></a>
 </nav>
 </div></header>
 
@@ -65,6 +66,19 @@
 <div class="card" id="story-in-turns" style="--c:#8e62d0"><h3><span class="dot">🦊</span>Story in turns</h3><p>BurrowLore starts a story, then each player adds the next part and passes it on.</p></div>
 </div>
 
+<h2 id="weather" data-short="Weather">Weather</h2>
+<p class="lead">The sky in BurrowLore has its own weather. Clouds gather and turn into storms, snow becomes a snowstorm, fog rolls in, and rainbows come out after the rain. Sometimes a hurricane spins by, or a tornado shows far away over the hills. Look up at the top of this page: it shows the same weather as the app at this moment. Tap the weather to learn what it is, a story from long ago, something to try and what to wear.</p>
+<div class="weather">
+<div class="wcard" id="weather-card" aria-live="polite"></div>
+<div>
+<h3 class="whead" data-short="Weather book">Weather book</h3>
+<div id="weather-book"></div>
+</div>
+</div>
+<h3 class="whead" data-short="Dress for the weather">Dress for the weather</h3>
+<div class="wcard" id="dress-game"></div>
+<div class="plain" style="margin-top:16px"><p><b>A weather guide for parents.</b> In the app, a grown-up can switch on the real weather outside. Type your town and the sky shows today’s weather, with a simple guide: temperature, high and low, chance of rain, UV and what to wear. The app does not use your location or GPS. Only a rough spot for the town you type goes to Apple Weather, and it stays off until you switch it on.</p></div>
+
 <h2>I have an idea!</h2>
 <div class="idea"><p>Children can tap the microphone and say what game they want next, or a grown-up can type it. The idea is turned into words on the device and kept there, in the child’s own idea shelf.</p></div>
 
@@ -79,6 +93,12 @@
 <a href="img/shots/app-look-after-the-earth.jpg"><img src="img/shots/app-look-after-the-earth.webp" alt="BurrowLore on iPhone: Look after the Earth" loading="lazy" width="520" height="1131"><span>Look after the Earth</span></a>
 <a href="img/shots/app-bedtime.jpg"><img src="img/shots/app-bedtime.webp" alt="BurrowLore on iPhone: Good night: the bedtime sky" loading="lazy" width="520" height="1131"><span>Good night</span></a>
 <a href="img/shots/ipad-home.jpg"><img src="img/shots/ipad-home.webp" alt="BurrowLore on iPad: the home screen" loading="lazy" width="516" height="749"><span>Home on iPad</span></a>
+</div>
+
+<h2>Languages</h2>
+<div class="plain">
+<p>Short words in BurrowLore, like button names, game names, weather and clothes, come in 35 languages. The facts and stories stay in English. Pick a language to see the short words on this page:</p>
+<label class="langpick">🌍 <select id="lang-pick" aria-label="Language"></select></label>
 </div>
 
 <h2>Private by design</h2>
@@ -110,4 +130,5 @@
 <p>App Store is a service mark of Apple Inc. Music credits are listed inside the app.</p>
 <p>BurrowLore is part of <a href="/">BrunchLore</a>. This page does not use ads, trackers or cookies.</p>
 </footer>
+<script src="weather.js" defer></script>
 </body></html>

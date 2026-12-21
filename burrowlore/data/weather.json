@@ -1,0 +1,641 @@
+{
+ "kinds": [
+  {
+   "id": "sunny",
+   "title": "Sunny",
+   "emoji": "☀️",
+   "fact": "The sun warms the land, the water and the air. Its warmth makes the wind blow and lifts water up into the sky.",
+   "lore": "In ancient Egypt, people told stories of the sun god Ra sailing across the sky in a boat every day.",
+   "tryIt": "Put one ice cube in the sun and one in the shade. Which one melts first?",
+   "staySafe": null,
+   "wear": [
+    "sunHat",
+    "sunglasses",
+    "waterBottle"
+   ],
+   "look": {}
+  },
+  {
+   "id": "fewClouds",
+   "title": "A few clouds",
+   "emoji": "🌤️",
+   "fact": "Puffy white clouds are called cumulus clouds. They look like cotton balls, and they mean fair weather.",
+   "lore": "People have played the cloud game for thousands of years: look up and find shapes, like a rabbit, a ship or a dragon.",
+   "tryIt": "Lie on your back, look up at the clouds and name the shapes you see.",
+   "staySafe": null,
+   "wear": [
+    "sunHat",
+    "sunglasses",
+    "waterBottle"
+   ],
+   "look": {
+    "cover": 0.15
+   }
+  },
+  {
+   "id": "cloudy",
+   "title": "Cloudy",
+   "emoji": "☁️",
+   "fact": "A cloud is made of tiny drops of water, so small that they float. A sky full of clouds is like a big grey blanket.",
+   "lore": "An old saying goes: \"Mackerel sky and mares' tails make tall ships carry low sails.\" Sailors read the clouds to guess when wind was coming.",
+   "tryIt": "Breathe on a cold window. The little cloud you see is made of water from your breath.",
+   "staySafe": null,
+   "wear": [
+    "jacket"
+   ],
+   "look": {
+    "cover": 0.65,
+    "dark": 0.12,
+    "sunDim": 0.35
+   }
+  },
+  {
+   "id": "fog",
+   "title": "Fog",
+   "emoji": "🌫️",
+   "fact": "Fog is a cloud that sits right on the ground. When you walk in fog, you are walking inside a cloud!",
+   "lore": "Sailors long ago rang bells and blew horns in thick fog so other ships could hear them coming.",
+   "tryIt": "Ask a grown-up to fill a jar with warm water and put ice on the lid. Watch a little fog swirl inside.",
+   "staySafe": null,
+   "wear": [
+    "brightJacket"
+   ],
+   "look": {
+    "cover": 0.4,
+    "dark": 0.08,
+    "sunDim": 0.5,
+    "fog": 0.75
+   }
+  },
+  {
+   "id": "drizzle",
+   "title": "Drizzle",
+   "emoji": "🌦️",
+   "fact": "Drizzle is rain with very tiny drops. They fall so softly that you can hardly feel them.",
+   "lore": "In Scotland, a soft, misty drizzle is called smirr.",
+   "tryIt": "Put a cup outside when it rains. How deep is the water after the rain stops?",
+   "staySafe": null,
+   "wear": [
+    "raincoat",
+    "umbrella",
+    "rainBoots"
+   ],
+   "look": {
+    "cover": 0.6,
+    "dark": 0.12,
+    "sunDim": 0.35,
+    "rain": 0.3
+   }
+  },
+  {
+   "id": "rain",
+   "title": "Rain",
+   "emoji": "🌧️",
+   "fact": "Tiny drops in a cloud bump together and grow. When they get too heavy to float, they fall as rain.",
+   "lore": "The Aztecs of Mexico told stories of Tlaloc, who kept rain in big jars and poured it out over the fields.",
+   "tryIt": "Put a cup outside when it rains. How deep is the water after the rain stops?",
+   "staySafe": null,
+   "wear": [
+    "raincoat",
+    "umbrella",
+    "rainBoots"
+   ],
+   "look": {
+    "cover": 0.85,
+    "dark": 0.25,
+    "sunDim": 0.55,
+    "rain": 0.75,
+    "wind": 0.2
+   }
+  },
+  {
+   "id": "thunderstorm",
+   "title": "Thunderstorm",
+   "emoji": "⛈️",
+   "fact": "Lightning is a giant spark, much hotter than the sun's surface. Thunder is the boom the air makes when lightning heats it up.",
+   "lore": "Long ago in Norway, people said thunder was the god Thor riding his goat cart across the sky.",
+   "tryIt": "When you see lightning, count slowly until you hear thunder. Count to five, and the storm is about one mile away.",
+   "staySafe": "When thunder roars, go indoors! Stay inside with a grown-up until the storm passes.",
+   "wear": [
+    "raincoat",
+    "umbrella",
+    "rainBoots"
+   ],
+   "look": {
+    "cover": 1.0,
+    "dark": 0.45,
+    "sunDim": 0.7,
+    "rain": 0.9,
+    "wind": 0.35,
+    "lightning": 1.0
+   }
+  },
+  {
+   "id": "hail",
+   "title": "Hail",
+   "emoji": "🧊",
+   "fact": "Hailstones are balls of ice. Strong winds in a storm cloud toss them up and down, and they grow a new layer of ice each time.",
+   "lore": "In Europe long ago, people rang the church bells when hail clouds came, hoping the sound would scare the hail away.",
+   "tryIt": "Hail can be the size of a pea or even a golf ball. Which is the smallest round thing you have?",
+   "staySafe": "Hail can hurt. Stay inside until it stops.",
+   "wear": [
+    "raincoat",
+    "rainBoots",
+    "warmHat"
+   ],
+   "look": {
+    "cover": 1.0,
+    "dark": 0.4,
+    "sunDim": 0.65,
+    "rain": 0.3,
+    "hail": 0.8,
+    "wind": 0.3
+   }
+  },
+  {
+   "id": "sleet",
+   "title": "Sleet",
+   "emoji": "🌨️",
+   "fact": "Sleet starts as snow. It melts into rain on the way down, then freezes again into tiny ice pellets before it lands.",
+   "lore": "Sleet sounds like tiny taps on the window. Listen next time: pitter, patter, tick!",
+   "tryIt": "Put some water in a cup in the freezer. Check it every hour to see the ice grow.",
+   "staySafe": null,
+   "wear": [
+    "raincoat",
+    "rainBoots",
+    "warmHat"
+   ],
+   "look": {
+    "cover": 0.9,
+    "dark": 0.3,
+    "sunDim": 0.6,
+    "rain": 0.35,
+    "snow": 0.35,
+    "hail": 0.25,
+    "wind": 0.2
+   }
+  },
+  {
+   "id": "iceStorm",
+   "title": "Ice storm",
+   "emoji": "🧊",
+   "fact": "In an ice storm, rain freezes the moment it touches something cold. Trees and wires get a shiny coat of ice.",
+   "lore": "After an ice storm, the trees jingle in the wind like glass wind chimes.",
+   "tryIt": "Put some water in a cup in the freezer. Check it every hour to see the ice grow.",
+   "staySafe": "Ice is very slippery. Hold a grown-up's hand and walk slowly.",
+   "wear": [
+    "raincoat",
+    "rainBoots",
+    "warmHat"
+   ],
+   "look": {
+    "cover": 0.9,
+    "dark": 0.3,
+    "sunDim": 0.6,
+    "rain": 0.35,
+    "snow": 0.35,
+    "hail": 0.25,
+    "wind": 0.2
+   }
+  },
+  {
+   "id": "snow",
+   "title": "Snow",
+   "emoji": "❄️",
+   "fact": "Snowflakes are made of ice. Every snowflake has six sides, and they come in many different shapes.",
+   "lore": "In 1885, a farmer in Vermont named Wilson Bentley took the very first photograph of one single snowflake. People called him Snowflake Bentley.",
+   "tryIt": "Catch snowflakes on a dark mitten and look closely. Can you count the six sides?",
+   "staySafe": null,
+   "wear": [
+    "coat",
+    "warmHat",
+    "mittens",
+    "scarf"
+   ],
+   "look": {
+    "cover": 0.8,
+    "dark": 0.12,
+    "sunDim": 0.5,
+    "snow": 0.7,
+    "wind": 0.1,
+    "cold": 0.5
+   }
+  },
+  {
+   "id": "blizzard",
+   "title": "Snowstorm",
+   "emoji": "🌨️",
+   "fact": "A blizzard is a snowstorm with strong winds. The blowing snow can make it hard to see anything at all.",
+   "lore": "The Inuit of the Arctic build snow houses called igloos. The thick snow walls keep out the wind.",
+   "tryIt": "Build a little snow wall with your hands, then blow on it. See how it blocks your wind?",
+   "staySafe": "Stay inside where it is warm, and listen to your grown-ups.",
+   "wear": [
+    "coat",
+    "warmHat",
+    "mittens",
+    "scarf"
+   ],
+   "look": {
+    "cover": 1.0,
+    "dark": 0.22,
+    "sunDim": 0.75,
+    "snow": 1.0,
+    "wind": 1.0,
+    "fog": 0.35,
+    "cold": 0.8
+   }
+  },
+  {
+   "id": "frost",
+   "title": "Frost",
+   "emoji": "🥶",
+   "fact": "On a cold, clear night, water in the air freezes onto grass and windows. In the morning they sparkle with frost.",
+   "lore": "In old English stories, Jack Frost is a little sprite who paints feathery patterns on the windows at night.",
+   "tryIt": "Put a can of ice and salt water outside on a cold morning. Frost grows on the outside of the can.",
+   "staySafe": null,
+   "wear": [
+    "coat",
+    "warmHat",
+    "mittens",
+    "scarf"
+   ],
+   "look": {
+    "cold": 1.0,
+    "frost": 1.0
+   }
+  },
+  {
+   "id": "windy",
+   "title": "Wind",
+   "emoji": "💨",
+   "fact": "Wind is air on the move. The sun warms some places more than others, and the air rushes from cool places to warm ones.",
+   "lore": "In Greek stories, Aeolus kept the four winds in a bag. One sailor opened it, and all the winds rushed out!",
+   "tryIt": "Hold up a ribbon. Which way is the wind blowing it?",
+   "staySafe": null,
+   "wear": [
+    "jacket",
+    "sunglasses"
+   ],
+   "look": {
+    "cover": 0.3,
+    "wind": 0.8,
+    "leaves": 1.0
+   }
+  },
+  {
+   "id": "rainbow",
+   "title": "Rainbow",
+   "emoji": "🌈",
+   "fact": "A rainbow comes when the sun shines through raindrops. Each drop splits the light into red, orange, yellow, green, blue, indigo and violet.",
+   "lore": "In Irish stories, a leprechaun hides a pot of gold at the end of the rainbow. But you can never reach the end, because the rainbow moves when you move!",
+   "tryIt": "Stand with your back to the sun and spray water from a hose. Look for your own rainbow!",
+   "staySafe": null,
+   "wear": [
+    "raincoat",
+    "rainBoots"
+   ],
+   "look": {
+    "cover": 0.35,
+    "rain": 0.08,
+    "rainbow": 1.0
+   }
+  },
+  {
+   "id": "hurricane",
+   "title": "Hurricane",
+   "emoji": "🌀",
+   "fact": "A hurricane is a giant spinning storm that grows over warm ocean water. The calm middle is called the eye.",
+   "lore": "The word hurricane comes from Huracán, the name of a storm god of the Taíno and Maya people of the Caribbean and Central America.",
+   "tryIt": "Stir water in a glass and watch it spin. A hurricane spins like that, but it is made of wind and clouds.",
+   "staySafe": "Grown-ups listen to the weather news and get ready early. Stay with your family and do what they say.",
+   "wear": [
+    "raincoat",
+    "umbrella",
+    "rainBoots"
+   ],
+   "look": {
+    "cover": 1.0,
+    "dark": 0.5,
+    "sunDim": 0.8,
+    "rain": 1.0,
+    "wind": 1.0,
+    "leaves": 0.8,
+    "spiral": 1.0
+   }
+  },
+  {
+   "id": "tornado",
+   "title": "Tornado",
+   "emoji": "🌪️",
+   "fact": "A tornado is a spinning tube of wind that reaches down from a storm cloud to the ground. It is one of the fastest winds on Earth.",
+   "lore": "In the story The Wizard of Oz, a tornado carries Dorothy and her dog Toto away to a magical land.",
+   "tryIt": "Ask a grown-up to make a tornado in a bottle: fill it with water, put the lid on and swirl it fast.",
+   "staySafe": "If a tornado comes near, go to the lowest room in the middle of the house with your grown-ups.",
+   "wear": [
+    "jacket",
+    "sunglasses"
+   ],
+   "look": {
+    "cover": 1.0,
+    "dark": 0.42,
+    "sunDim": 0.7,
+    "rain": 0.35,
+    "wind": 0.6,
+    "funnel": 1.0
+   }
+  },
+  {
+   "id": "dustStorm",
+   "title": "Dust storm",
+   "emoji": "🏜️",
+   "fact": "In a dust storm, strong winds pick up dry dirt and sand and carry them like a big brown cloud.",
+   "lore": "In the 1930s, giant dust storms swept across the middle of the United States. People called that time the Dust Bowl.",
+   "tryIt": "Sprinkle a little flour on a plate and blow gently. See how the wind lifts it up?",
+   "staySafe": "Go inside and close the windows until the dust settles.",
+   "wear": [
+    "jacket",
+    "sunglasses"
+   ],
+   "look": {
+    "cover": 0.2,
+    "sunDim": 0.5,
+    "wind": 0.9,
+    "dust": 1.0
+   }
+  },
+  {
+   "id": "heatWave",
+   "title": "Heat wave",
+   "emoji": "🥵",
+   "fact": "A heat wave is when it stays very hot for many days in a row. People, pets and plants all need extra water.",
+   "lore": "The hottest days of summer are called the dog days, because the Dog Star, Sirius, rises with the sun then.",
+   "tryIt": "Feel a dark shirt and a white shirt after they sit in the sun. Which one is warmer?",
+   "staySafe": "Drink lots of water, play in the shade and never stay in a parked car.",
+   "wear": [
+    "sunHat",
+    "sunglasses",
+    "waterBottle"
+   ],
+   "look": {
+    "heat": 1.0
+   }
+  },
+  {
+   "id": "haze",
+   "title": "Haze",
+   "emoji": "😶‍🌫️",
+   "fact": "Haze is when tiny bits of dust, smoke or salt float in the air. They make faraway things look blurry and pale.",
+   "lore": "The Great Smoky Mountains are named for the blue haze that hangs over them. The trees breathe out tiny bits that make the blue.",
+   "tryIt": "Look at the farthest hill or building you can see. On a hazy day it looks pale and blue.",
+   "staySafe": null,
+   "wear": [
+    "jacket"
+   ],
+   "look": {
+    "sunDim": 0.2,
+    "fog": 0.3,
+    "dust": 0.25
+   }
+  },
+  {
+   "id": "dew",
+   "title": "Dew",
+   "emoji": "💧",
+   "fact": "On a cool morning, water from the air makes little drops on the grass and spider webs. That is dew.",
+   "lore": "In old stories from many lands, people washed their faces in May morning dew for good luck.",
+   "tryIt": "Go outside early on a summer morning and look for dew drops on a spider web.",
+   "staySafe": null,
+   "wear": [
+    "jacket"
+   ],
+   "look": {
+    "cover": 0.1,
+    "frost": 0.5
+   }
+  },
+  {
+   "id": "monsoon",
+   "title": "Monsoon",
+   "emoji": "☔️",
+   "fact": "A monsoon is a season when the wind changes direction and brings lots and lots of rain for many weeks.",
+   "lore": "Farmers in India celebrate when the monsoon rain arrives, because it fills the rivers and waters the rice.",
+   "tryIt": "Make a rain gauge from a clear bottle and mark it each day. How much rain fell this week?",
+   "staySafe": null,
+   "wear": [
+    "raincoat",
+    "umbrella",
+    "rainBoots"
+   ],
+   "look": {
+    "cover": 0.85,
+    "dark": 0.25,
+    "sunDim": 0.55,
+    "rain": 0.75,
+    "wind": 0.2
+   }
+  },
+  {
+   "id": "waterspout",
+   "title": "Waterspout",
+   "emoji": "🌊",
+   "fact": "A waterspout is a spinning column of wind over a lake or the sea. It pulls up a spray of water as it spins.",
+   "lore": "Long ago, sailors said waterspouts were sea dragons rising from the waves.",
+   "tryIt": "Swirl a spoon fast in a cup of water. Watch the spinning water make a dip in the middle.",
+   "staySafe": null,
+   "wear": [
+    "raincoat",
+    "umbrella",
+    "rainBoots"
+   ],
+   "look": {
+    "cover": 0.9,
+    "dark": 0.3,
+    "sunDim": 0.55,
+    "rain": 0.3,
+    "wind": 0.5,
+    "funnel": 0.7
+   }
+  },
+  {
+   "id": "halo",
+   "title": "Sun halo",
+   "emoji": "⭕️",
+   "fact": "Sometimes a ring of light circles the sun. High, thin clouds are full of tiny ice crystals, and they bend the sunlight into a ring.",
+   "lore": "An old saying goes: \"Ring around the sun, rain before the day is done.\" It is often true, because those thin clouds can come before rain.",
+   "tryIt": "Never look right at the sun. Ask a grown-up to show you how to look for a halo safely, with the sun hidden behind a building.",
+   "staySafe": null,
+   "wear": [
+    "sunHat",
+    "sunglasses",
+    "waterBottle"
+   ],
+   "look": {
+    "cover": 0.1,
+    "halo": 1.0
+   }
+  }
+ ],
+ "groups": [
+  {
+   "name": "Sun and clouds",
+   "kinds": [
+    "sunny",
+    "fewClouds",
+    "cloudy",
+    "fog",
+    "haze",
+    "halo"
+   ]
+  },
+  {
+   "name": "Rain",
+   "kinds": [
+    "drizzle",
+    "rain",
+    "rainbow",
+    "dew",
+    "monsoon"
+   ]
+  },
+  {
+   "name": "Cold",
+   "kinds": [
+    "snow",
+    "blizzard",
+    "sleet",
+    "hail",
+    "iceStorm",
+    "frost"
+   ]
+  },
+  {
+   "name": "Wind",
+   "kinds": [
+    "windy",
+    "dustStorm",
+    "heatWave"
+   ]
+  },
+  {
+   "name": "Big storms",
+   "kinds": [
+    "thunderstorm",
+    "hurricane",
+    "tornado",
+    "waterspout"
+   ]
+  }
+ ],
+ "wear": {
+  "sunHat": {
+   "name": "Sun hat",
+   "emoji": "👒"
+  },
+  "sunglasses": {
+   "name": "Sunglasses",
+   "emoji": "🕶️"
+  },
+  "waterBottle": {
+   "name": "Water bottle",
+   "emoji": "💧"
+  },
+  "jacket": {
+   "name": "Light jacket",
+   "emoji": "🧥"
+  },
+  "brightJacket": {
+   "name": "Bright jacket",
+   "emoji": "🦺"
+  },
+  "raincoat": {
+   "name": "Raincoat",
+   "emoji": "🧥"
+  },
+  "umbrella": {
+   "name": "Umbrella",
+   "emoji": "☂️"
+  },
+  "rainBoots": {
+   "name": "Rain boots",
+   "emoji": "🥾"
+  },
+  "coat": {
+   "name": "Warm coat",
+   "emoji": "🧥"
+  },
+  "warmHat": {
+   "name": "Warm hat",
+   "emoji": "🧢"
+  },
+  "mittens": {
+   "name": "Mittens",
+   "emoji": "🧤"
+  },
+  "scarf": {
+   "name": "Scarf",
+   "emoji": "🧣"
+  },
+  "swimsuit": {
+   "name": "Swimsuit",
+   "emoji": "🩱"
+  }
+ },
+ "stories": [
+  [
+   "sunny",
+   "fewClouds",
+   "cloudy",
+   "drizzle",
+   "rain",
+   "thunderstorm",
+   "rain",
+   "rainbow"
+  ],
+  [
+   "sunny",
+   "windy",
+   "cloudy",
+   "snow",
+   "blizzard",
+   "snow",
+   "frost"
+  ],
+  [
+   "fewClouds",
+   "fog",
+   "fewClouds",
+   "halo"
+  ],
+  [
+   "sunny",
+   "cloudy",
+   "rain",
+   "hurricane",
+   "rain",
+   "rainbow"
+  ],
+  [
+   "sunny",
+   "heatWave",
+   "windy",
+   "dustStorm",
+   "fewClouds"
+  ],
+  [
+   "fewClouds",
+   "cloudy",
+   "hail",
+   "sleet",
+   "rain",
+   "rainbow"
+  ],
+  [
+   "sunny",
+   "cloudy",
+   "thunderstorm",
+   "tornado",
+   "rain",
+   "fewClouds"
+  ]
+ ]
+}

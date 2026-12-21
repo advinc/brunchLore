@@ -21,6 +21,37 @@ h1.script{font:700 72px/1.05 "Snell Roundhand","Apple Chancery",ui-rounded,"SF P
 .tag{margin:12px auto 0;max-width:30em;color:var(--deep);font-weight:600}
 .badge{display:inline-block;margin-top:14px;padding:8px 16px;border-radius:999px;background:var(--sun);border:3px solid rgba(255,255,255,.8);font-weight:800;font-size:15px;color:var(--deep)}
 
+/* Weather in the sky, the same as the app */
+.weather-sky{position:absolute;left:0;top:0;width:100%;pointer-events:none}
+.sun{transition:opacity 2s}
+.weather-pill{margin-left:8px;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:19px}
+.weather-pill:hover,.weather-pill:focus-visible{background:#fff}
+.weather{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.wcard{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px 18px}
+.wcard h3{margin:4px 0 6px;font-weight:800;font-size:24px}
+.wpic{font-size:72px;text-align:center;background:linear-gradient(#6eb0e8,#dcecf8);border-radius:20px;padding:10px 0}
+.wpic.small{font-size:56px}
+.wfact{font-weight:600;font-size:19px;margin:0 0 10px}
+.wbox{border-radius:16px;padding:10px 14px;margin:10px 0;background:#f6f8fa}
+.wbox p{margin:4px 0 0}
+.wbox.safe{background:#ffe4de}.wbox.lore{background:#fff6d6}
+.wearrow{display:flex;gap:8px;margin-top:6px}
+.wearrow span{flex:1;background:#fff;border-radius:14px;text-align:center;padding:6px 4px;border:1.5px solid var(--line)}
+.wearrow i{display:block;font-style:normal;font-size:30px}
+.wearrow small{font-weight:700}
+.whead{font-weight:800;font-size:20px;margin:22px 0 8px}
+.weather .whead{margin-top:0}
+#weather-book h4{margin:12px 0 6px;font-size:16px}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.wtile{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:10px 6px;font:inherit;font-weight:800;font-size:15px;color:var(--ink);cursor:pointer;transition:transform .15s}
+.wtile:hover,.wtile:focus-visible{transform:translateY(-3px);border-color:var(--leaf)}
+.wtile i{font-style:normal;font-size:34px}
+.wline{font-weight:800;font-size:20px;text-align:center;margin:10px 0}
+.wdots{text-align:center;color:var(--sun);letter-spacing:4px;margin:10px 0 0}
+.wbtn{margin-top:8px;border:0;border-radius:999px;padding:10px 18px;background:var(--sun);font:inherit;font-weight:800;color:var(--deep);cursor:pointer}
+.langpick{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.langpick select{font:inherit;padding:6px 10px;border-radius:12px;border:2px solid var(--line);background:#fff}
+
 /* Doors */
 .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 14px;max-width:640px;margin:26px auto 0}
 .door{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ink);transition:transform .15s}
@@ -61,5 +92,6 @@ footer p{margin:6px 0}
 .page h2{font-size:21px;margin-top:28px}
 .page .plain{border-color:var(--sun);border-width:3px;border-radius:24px}
 
-@media (max-width:560px){h1.rainbow{font-size:46px}h1.script{font-size:54px}.cover{padding-bottom:120px}.cover:before{height:150px}.doors{grid-template-columns:repeat(2,1fr)}.ring{width:104px;height:104px;font-size:46px}.sun{width:64px;height:64px;left:3%}.cloud{display:none}}
+@media (max-width:760px){.weather{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.weather-pill{margin:8px 0 0}h1.rainbow{font-size:46px}h1.script{font-size:54px}.cover{padding-bottom:120px}.cover:before{height:150px}.doors{grid-template-columns:repeat(2,1fr)}.ring{width:104px;height:104px;font-size:46px}.sun{width:64px;height:64px;left:3%}.cloud{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
