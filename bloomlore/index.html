@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="guide/index.json" as="fetch" crossorigin>
 <link rel="preload" href="guide/home-collage.webp" as="image">
-<link rel="stylesheet" href="guide/guide.css?v=5">
+<link rel="stylesheet" href="guide/guide.css?v=6">
 <meta property="og:title" content="BloomLore plant guide">
 <meta property="og:description" content="Free guide to 103 plants: care, harvest timelines, chemistry, medicinal history, how to sell what you grow, plus famous botanists and where our foods came from. From BloomLore, the garden almanac for iPhone and iPad.">
 <meta property="og:image" content="https://brunchlore.com/assets/cards/site.png">
@@ -25,13 +25,14 @@
 </head>
 <body>
 <header class="top"><a href="#/" class="brand">&#x1F331; BloomLore <span class="sub">plant guide</span></a></header>
-<main id="app"><div class="titlebar"><h1>My garden</h1></div><section class="collage"><h2>Hello, grower.</h2><p>Start your garden with any of 103 plants.</p></section></main>
-<nav class="tabbar" aria-label="BloomLore"><a href="#/" data-t="garden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Garden</a><a href="#/plants" data-t="plants"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C10 3 4 7 4 13c0 1.500.3 2.700.9 3.700L3 20l1.600 1 1.800-2.800C13 21 20 16 20 4zM7 16c2-4 5-6 9-8-3 3-6 5-8 9z"/></svg>Plants</a><a href="#/log" data-t="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h4v9H4zM10 4h4v16h-4zM16 8h4v12h-4z"/></svg>Log</a><a href="#/lore" data-t="lore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h12v14H7.500a1.500 1.500 0 0 0 0 3H19v1H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/></svg>Lore</a></nav>
+<div id="wrap"><div id="shell"><section class="collage"><h1>Hello, grower.</h1></section></div><div id="head"></div>
+<main id="app" hidden></main><nav id="mini" aria-label="Everything else"></nav></div>
+<nav class="tabbar" aria-label="BloomLore"><a href="#/garden" data-t="garden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Garden</a><a href="#/plants" data-t="plants"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C10 3 4 7 4 13c0 1.500.3 2.700.9 3.700L3 20l1.600 1 1.800-2.800C13 21 20 16 20 4zM7 16c2-4 5-6 9-8-3 3-6 5-8 9z"/></svg>Plants</a><a href="#/log" data-t="log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h4v9H4zM10 4h4v16h-4zM16 8h4v12h-4z"/></svg>Log</a><a href="#/lore" data-t="lore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h12v14H7.500a1.500 1.500 0 0 0 0 3H19v1H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/></svg>Lore</a></nav>
 <footer>
-  <p>For information and history only. This is not medical advice. Talk to a doctor or pharmacist before using any plant medicinally, especially if you are pregnant or take medication.</p>
-  <p><a href="privacy/">Privacy</a> · <a href="support/">Support</a> · <a href="#/lore">Plant lore</a> · <a href="#/credits">Photo credits</a> · BloomLore is part of <a href="https://brunchlore.com/">BrunchLore</a>. What you save stays in this browser.</p>
+  <p>For information and history only, not medical advice. Talk to a doctor or pharmacist before using any plant medicinally, especially if you are pregnant or take medication.</p>
+  <p><a href="privacy/">Privacy</a> · <a href="support/">Support</a> · <a href="#/credits">Photo credits</a> · BloomLore is part of <a href="https://brunchlore.com/">BrunchLore</a>. What you save stays in this browser.</p>
 </footer>
-<script src="guide/guide.js?v=5"></script>
+<script src="guide/guide.js?v=6"></script>
 <script src="/assets/lore-voice.js?v=1" data-app="BloomLore" defer></script>
 </body>
 </html>

@@ -103,37 +103,24 @@
       h('a', { class: 'small', href: '#wonders' }, 'More in Wonders →'));
   }
 
-  /* ---------------- Wonders: a strip of pictures on each closed section ---------------- */
-  const STRIPS = {
-    'wn-patterns': ['sunflower', 'golden', 'koch', 'ulam'],
-    'wn-equations': ['e^{i\\pi}+1=0', 'a^2+b^2=c^2', 'V-E+F=2'],
-    'wn-people': ['lovelace', 'gauss', 'noether', 'euler'],
-    'wn-history': ['euclid', '11,13,17', 'agnesi', '\\pi\\approx\\tfrac{355}{113}'],
-  };
-
   /* ---------------- build ---------------- */
+  // The cards of the day sit in one closed row and are drawn the first time it opens, so the page starts fast.
+  let shownDay = 0;
+  function openToday() {
+    const n = today(); if (shownDay === n) return; shownDay = n;
+    document.getElementById('today').replaceChildren(problemCard(n), triviaCard(n), patternCard(n), loreCard(n), gameCard(), peopleCard(n));
+  }
+  document.getElementById('todayCard').addEventListener('toggle', (e) => { if (e.target.open) openToday(); });
   const wide = window.matchMedia('(min-width:700px)');
   let built = 0;
-  function daily(n) {
-    document.querySelectorAll('.banner.home,.hside,.lore').forEach((x) => x.remove());
-    banner('solve');
-    const view = $('#v-solve');
-    view.append(h('aside', { class: 'hside noprint', 'aria-label': 'Today in BoneLore' }, problemCard(n), patternCard(n), triviaCard(n), gameCard(), peopleCard(n)));
-    $('.hmain', view).append(loreCard(n));
-  }
   function build() {
     if (!wide.matches) return;
     const n = today(); if (built === n) return;
-    if (!built) {
-      Object.keys(BANNERS).filter((v) => v !== 'solve').forEach(banner);
-      for (const [id, ids] of Object.entries(STRIPS)) $(`#${id}>summary`).prepend(h('div', { class: 'wstrip', 'aria-hidden': 'true' }, ids.map(tile)));
-      // Everything already on the Solve page becomes the main column.
-      const view = $('#v-solve'), main = h('div', { class: 'hmain' }); main.append(...view.childNodes); view.append(main);
-    }
-    built = n; daily(n); document.body.classList.add('big');
+    document.querySelectorAll('.banner.home').forEach((x) => x.remove());
+    built = n; banner('solve'); document.body.classList.add('big');
   }
   let t; const later = () => { clearTimeout(t); t = setTimeout(build, 120); };
   window.addEventListener('resize', later);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) later(); }); // a new day
-  build();
+  if ('requestIdleCallback' in window) requestIdleCallback(build, { timeout: 1500 }); else setTimeout(build, 200);
 })();

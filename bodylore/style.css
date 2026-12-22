@@ -34,3 +34,18 @@ summary{cursor:pointer;font:700 20px/1.3 var(--myth);padding:12px 0}
 .appicon{width:88px;height:88px;border-radius:20px;box-shadow:0 0 0 1.5px rgba(233,185,73,.55),0 0 34px rgba(233,185,73,.28);margin-bottom:18px;display:block}
 .eyebrow{font:700 12.5px/1 -apple-system,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
 header h1{background:linear-gradient(180deg,#fff4d6,#e9b949 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- One page of dropdowns ---------- */
+:root{--op-card:rgba(21,19,42,.9);--op-in:#1d1a38;--op-line:var(--line);--op-ink:var(--ink);--op-soft:var(--soft);--op-acc:var(--gold);--op-hf:var(--myth);--op-hs:1.15rem}
+.hero{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;max-width:1000px;padding:14px 18px 4px;margin:0 auto}.hero h1{font-size:2.3rem;margin:0}.hero .appicon{width:64px;height:64px;border-radius:15px;margin:0}.hero .eyebrow{margin:0 0 6px;font-size:.68rem}.hero .say{margin:2px 0 0;font-size:.95rem;line-height:1.35}
+.rows{--cols:2;position:relative;max-width:760px}main.rows{padding:8px 14px 4px}
+.rows:not(:has(>[open]))>.star{background:none;border:0;text-align:center}
+.rows:not(:has(>[open]))>.star>summary{flex-direction:column;gap:5px;padding:4px 2px;min-height:112px}.rows:not(:has(>[open]))>.star>summary::after{display:none}
+.rows:not(:has(>[open]))>.star .em{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;border:1.5px solid var(--sc);background:#15132a;box-shadow:0 0 18px color-mix(in srgb,var(--sc) 35%,transparent)}
+.rows:not(:has(>[open]))>.star .tx{flex:none}.star{--sc:var(--gold)}.star.ember{--sc:#ef7b54}.star.sea{--sc:var(--sea)}.star.lilac{--sc:#b9a3ee}
+.moon{position:absolute;left:50%;top:96px;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:radial-gradient(circle at 34% 45%,transparent 0 56%,#fdf3cf 58%),#2a2745;box-shadow:0 0 26px rgba(253,243,207,.4);pointer-events:none}
+.rows:has(>[open]) .moon{display:none}
+.bae{background:linear-gradient(100deg,#7b1c4f,#3c1744)!important;border-color:#b0568a}.bae,.rows:not(:has(>[open]))>.ask{grid-column:1/-1}.rows:has(>[open])>.r:not([open]){grid-column:auto}
+.bae{--op-soft:#f3cfe0}.gods,.slide .card{padding:8px}.slide .card img{aspect-ratio:1;margin-bottom:6px;width:100%;object-fit:cover}.slide .card h3{font-size:1.1rem}.slide .card p{font-size:.85rem;line-height:1.3}
+.two ul{margin:0}.r h3{font-family:var(--myth)}.r>summary{min-height:52px}
+.page.op h2{font-size:1.1rem}

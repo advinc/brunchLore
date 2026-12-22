@@ -15,8 +15,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BoneLore">
-<link rel="stylesheet" href="lib/katex.min.css">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="lib/katex.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css?v=20">
 <meta property="og:url" content="https://brunchlore.com/bonelore/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BrunchLore">
@@ -24,8 +24,6 @@
 <meta name="twitter:card" content="summary">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <script>/* Crossroads (sources) shows in the iPhone and iPad app. On the website it stays hidden. */ if (!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.bonelore)) document.documentElement.classList.add('site');</script>
-<script src="windowed.js"></script>
-<script src="gc.js"></script>
 </head>
 <body>
 <header class="top"><div class="in">
@@ -33,31 +31,33 @@
   <span class="tag">Math, one step at a time.</span>
   <button class="helpbtn" id="helpBtn" type="button" aria-label="How to use BoneLore">?</button>
 </div></header>
-<nav class="tabs" id="tabs">
+<nav class="tabs" id="tabs" aria-label="Sections">
   <a href="#solve" data-v="solve" class="on"><span>✏️</span>Solve</a>
   <a href="#practice" data-v="practice"><span>🧩</span>Practice</a>
-  <a href="#watch" data-v="watch"><span>📺</span>Watch</a>
-  <a href="#subjects" data-v="subjects"><span>📚</span>Subjects</a>
+  <a class="inmore" href="#watch" data-v="watch"><span>📺</span>Watch</a>
+  <a class="inmore" href="#subjects" data-v="subjects"><span>📚</span>Subjects</a>
   <a href="#calculators" data-v="calculators"><span>🧮</span>Calculator</a>
-  <a href="#wonders" data-v="wonders"><span>🌀</span>Wonders</a>
+  <a class="inmore" href="#wonders" data-v="wonders"><span>🌀</span>Wonders</a>
   <a href="#game" data-v="game"><span>🎲</span>Games</a>
-  <a href="#research" data-v="research"><span>🔎</span>Research</a>
+  <a class="inmore" href="#research" data-v="research"><span>🔎</span>Research</a>
+  <a href="#more" data-v="more"><span>☰</span>More</a>
 </nav>
 <main>
   <section class="view on" id="v-solve">
     <div class="hero"><h1>Solve it step by step</h1></div>
     <p class="muted">Type a problem. BoneLore shows every step, links you to matching problems in free textbooks, and lets you practice one like it.</p>
     <div class="ask card">
-      <label for="q" class="small muted">Your problem</label>
+      <label for="q" class="small muted">Type or say your problem</label>
       <textarea id="q" rows="2" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="2(x - 3) = 4x + 10"></textarea>
       <div class="keys" id="keys"></div>
       <div class="row"><button class="btn" id="go">Solve step by step</button><button class="btn ghost" id="photoBtn" type="button">📷 Photo of homework</button><input type="file" id="photoIn" accept="image/*" capture="environment" hidden></div>
       <label class="small muted" style="display:block;margin-top:8px"><input type="checkbox" id="onebyone" checked> Hide each step until I open it</label>
       <div id="photoOut"></div>
-      <details class="sub"><summary>Try an example</summary><div class="chips" id="examples"></div></details>
-    </div>
+      </div>
     <div id="out"></div>
+    <details class="card fold" id="todayCard"><summary>Today: a problem, trivia, a pattern and math lore</summary><div class="today" id="today"></div></details>
     <details class="card fold" id="recentCard" hidden><summary>Recent problems</summary><div class="chips" id="recent"></div><p class="small muted">Recent problems stay in this browser only. <a href="#" id="clearRecent">Clear</a></p></details>
+    <details class="card small fold"><summary>Try an example</summary><div class="chips" id="examples"></div></details>
     <details class="card small fold"><summary>What you can type</summary>
       <table>
         <tr><td>Arithmetic</td><td><code>3 + 4*(2 - 5)^2</code>, <code>2/3 + 1/6</code></td></tr>
@@ -83,9 +83,9 @@
     <div class="card"><label class="small muted" for="ptopic">Topic</label><select id="ptopic"></select>
       <div class="row" style="margin-top:10px"><button class="btn sm" id="pnew">New problems</button></div></div>
     <div class="split" id="practiceSplit">
-      <details class="card pane fold" open><summary>Worked example</summary><div class="prob" id="exProb"></div><ol class="steps" id="exSteps"></ol>
+      <details class="card pane fold" id="paneEx"><summary>Worked example</summary><div class="prob" id="exProb"></div><ol class="steps" id="exSteps"></ol>
         <div class="row"><button class="btn sm" id="exNext">Show next step</button><button class="btn sm ghost" id="exAll">Show all</button></div></details>
-      <details class="card pane fold" open><summary>Your turn</summary><div class="prob" id="myProb"></div>
+      <details class="card pane fold" id="paneMy"><summary>Your turn</summary><div class="prob" id="myProb"></div>
         <ul class="tries" id="tries"></ul>
         <div class="line"><input id="myLine" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Type your next step"><button class="btn sm" id="myCheck">Check</button></div>
         <div class="row"><button class="btn sm ghost" id="myHint">Hint</button><button class="btn sm ghost" id="myAnswer">Show answer</button><button class="btn sm ghost" id="mySolve">Show solution</button></div>
@@ -97,7 +97,7 @@
     <div class="card" id="wsForm">
       <p class="small muted" style="margin-top:0">Pick topics and how many problems. BoneLore makes new random problems each time and solves every one, so the answer key is ready to print too.</p>
       <label class="small muted" for="wsTitle">Title</label><input class="f" id="wsTitle" value="Practice worksheet">
-      <details class="sub" style="margin-top:12px" open><summary>Topics</summary><div class="chips" id="wsTopics"></div></details>
+      <details class="sub" style="margin-top:12px"><summary>Topics</summary><div class="chips" id="wsTopics"></div></details>
       <details class="sub"><summary>Length, answer key and layout</summary>
       <div class="vars" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:12px">
         <div><label class="small muted" for="wsCount">Problems</label><select id="wsCount"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>30</option></select></div>
@@ -119,7 +119,7 @@
     <details class="card fold" id="watchPick"><summary>Subjects <span class="small muted" id="watchPicked"></span></summary><div class="chips" id="watchChips"></div></details>
     <details class="card fold"><summary>⭐ The channels, and why teachers trust them</summary><div id="watchWhy"></div></details>
     <div id="watchOwn"></div>
-    <details class="card fold" open><summary>Videos</summary>
+    <details class="card fold" id="watchVids" open><summary>Videos</summary>
     <div id="watchFeed"></div>
     <div class="row" style="margin-top:10px"><button class="btn sm" id="watchMore">Keep watching: load more</button><button class="btn sm ghost" id="watchShuffle">Shuffle</button></div>
     </details>
@@ -128,7 +128,7 @@
   <section class="view" id="v-subjects">
     <h1>Pick your subjects</h1>
     <p class="muted">Choose one or more. Each comes with free textbooks (with answer keys), videos, practice and formula tools.</p>
-    <details class="card fold" id="subjPick" open><summary>Subjects <span class="small muted" id="subjPicked"></span></summary><div class="grid" id="subjGrid"></div></details>
+    <details class="card fold" id="subjPick"><summary>Subjects <span class="small muted" id="subjPicked"></span></summary><div class="grid" id="subjGrid"></div></details>
     <div class="row foldall"><button class="btn sm ghost" type="button" data-fold="#subjOut" data-open="1">Open all</button><button class="btn sm ghost" type="button" data-fold="#subjOut" data-open="0">Close all</button></div>
     <div id="subjOut"></div>
     <details class="card fold"><summary>Every free textbook in BoneLore</summary><div id="library"></div></details>
@@ -139,7 +139,7 @@
     <p class="muted">Step-by-step help for the calculators students use most, plus a quick grapher right here.</p>
     <div class="chips" id="calcChips"></div>
     <div id="calcOut"></div>
-    <details class="card fold" open><summary>Quick grapher</summary><div class="line"><input id="gExpr" value="x^2 - 5x + 6; 2x - 3" autocapitalize="off" spellcheck="false"><button class="btn sm" id="gGo">Graph</button></div>
+    <details class="card fold" id="grapher"><summary>Quick grapher</summary><div class="line"><input id="gExpr" value="x^2 - 5x + 6; 2x - 3" autocapitalize="off" spellcheck="false"><button class="btn sm" id="gGo">Graph</button></div>
       <p class="small muted">Separate functions with a semicolon. Drag to move, pinch to zoom. On a keyboard, use the arrow keys, + and -, and 0 to start over.</p><canvas class="plot" id="gCanvas" role="img" aria-label="Graph"></canvas></details>
   </section>
 
@@ -182,6 +182,18 @@
     <div id="crossOut"></div>
   </section>
 
+  <section class="view" id="v-more"><h1>More</h1></section>
+  <nav class="hub" id="hub" aria-label="Everything in BoneLore">
+    <a class="hub-solve" href="#solve"><span>✏️</span><b>Solve</b><small>Every step of any problem</small></a>
+    <a href="#practice" data-v="practice"><span>🧩</span><b>Practice</b><small>Side by side, or a printable worksheet</small></a>
+    <a href="#calculators" data-v="calculators"><span>🧮</span><b>Calculator</b><small>Key-by-key guides and a grapher</small></a>
+    <a href="#game" data-v="game"><span>🎲</span><b>Games</b><small>Family trivia, races and quick solo games</small></a>
+    <a href="#watch" data-v="watch"><span>📺</span><b>Watch</b><small>Lessons from channels teachers trust</small></a>
+    <a href="#subjects" data-v="subjects"><span>📚</span><b>Subjects</b><small>Free textbooks and formulas</small></a>
+    <a href="#wonders" data-v="wonders"><span>🌀</span><b>Wonders</b><small>Patterns, equations and people</small></a>
+    <a href="#research" data-v="research"><span>🔎</span><b>Research</b><small>Tutors and free, trusted study sites</small></a>
+  </nav>
+
   <p class="foot">BoneLore is part of <a href="https://brunchlore.com/">BrunchLore</a>. <a href="privacy/">Privacy</a> · <a href="support/">Help</a> · <a href="#welcome">How to use</a><span class="app-only"> · <a href="#crossroads">🪧 Crossroads · Sources</a></span> · Textbook links go to <a href="https://openstax.org/" rel="noreferrer">OpenStax</a>, free books from Rice University.</p>
 </main>
 <button class="totop" id="toTop" type="button" aria-label="Back to top" hidden>↑</button>
@@ -208,20 +220,17 @@
     <div class="row wbtns"><button class="btn sm ghost" type="button" id="wSkip">Skip</button><span style="flex:1"></span><button class="btn sm ghost" type="button" id="wBack" hidden>Back</button><button class="btn sm" type="button" id="wNext">Next</button></div>
   </div>
 </div>
-<script src="lib/math.js"></script>
-<script src="lib/katex.min.js"></script>
-<script src="engine.js"></script>
-<script src="data-books.js"></script>
-<script src="data-content.js"></script>
-<script src="data-wonders.js"></script>
-<script src="img/people/list.js"></script>
-<script src="crossroads.js?v=19"></script>
-<script src="wonders.js?v=19"></script>
-<script src="premium.js?v=19"></script>
-<script src="data-game.js?v=19"></script>
-<script src="game.js?v=19"></script>
-<script src="data-daily.js?v=19"></script>
-<script src="home.js?v=19"></script>
-<script src="app.js?v=19"></script>
+<script src="windowed.js" defer></script>
+<script src="gc.js" defer></script>
+<script>
+/* The page shows first, then the math engine loads, in order. A tap that comes in early is kept in the address and answered as soon as it is ready. */
+(function () {
+  document.getElementById('go').onclick = function () { var q = document.getElementById('q').value.trim(); if (q && !window.BL_READY) location.hash = 'solve=' + encodeURIComponent(q); };
+  var files = ['lib/math.js', 'lib/katex.min.js', 'engine.js?v=20', 'data-books.js?v=20', 'data-content.js?v=20', 'data-wonders.js?v=20', 'img/people/list.js', 'crossroads.js?v=20', 'wonders.js?v=20', 'premium.js?v=20', 'data-game.js?v=20', 'game.js?v=20', 'data-daily.js?v=20', 'home.js?v=20', 'app.js?v=20'];
+  function load() { files.forEach(function (f) { var s = document.createElement('script'); s.src = f; s.async = false; document.body.appendChild(s); }); }
+  requestAnimationFrame(function () { setTimeout(load, location.hash.length > 1 ? 0 : 60); });
+})();
+</script>
+<script src="/assets/lore-voice.js" data-app="BoneLore" defer></script>
 </body>
 </html>

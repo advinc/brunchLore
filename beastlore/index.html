@@ -18,7 +18,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/icon-48.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="app.css">
+<link rel="preload" as="fetch" crossorigin href="data/guide.json">
+<link rel="preload" as="image" href="img/planet.webp">
+<link rel="stylesheet" href="app.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,12 +35,13 @@
     </div>
   </aside>
   <div class="main-col">
-    <header class="nb" id="nb"></header>
-    <main id="main" tabindex="-1"></main>
+    <header class="nb" id="nb"><span></span><span class="t">BeastLore</span></header>
+    <main id="main" tabindex="-1"><div class="planet" style="background-image:url(img/planet.webp)"><small>PLANET BEASTLORE</small><div class="disp">Field notes, <em>Beast mode.</em></div></div></main>
   </div>
 </div>
 <dialog id="dlg" aria-labelledby="dlgT"><div class="dh"><b id="dlgT"></b><button data-close>Close</button></div><div class="dialog-body" id="dlgB"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js"></script>
+<script src="app.js?v=2" defer></script>
+<script src="/assets/lore-voice.js" data-app="BeastLore" defer></script>
 </body>
 </html>
