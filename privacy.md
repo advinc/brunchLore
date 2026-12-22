@@ -157,11 +157,12 @@ Everything you add to ButterLore: your pantry and use-by dates, your shopping li
 
 The rest happens only when you use these features:
 
-- **Apple Maps:** when you look for restaurants, your search words and your approximate location (or the part of the map you're looking at) go to Apple to find places nearby. ButterLore asks for your location only while you use the app and does not store or share it. Handled by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
+- **Apple Maps:** when you look for restaurants or grocery stores, your search words and your approximate location (or the part of the map you're looking at) go to Apple to find places nearby. ButterLore asks for your location only while you use the app and does not store or share it. Handled by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
 - **Apple Weather (WeatherKit):** when you check the weather for going out, the spot you're looking at on the map, or your approximate location, goes to Apple to get the forecast. ButterLore doesn't save it.
 - **City health inspection records:** when you look at inspections for a restaurant in New York City, Chicago or Austin, the restaurant's name and ZIP code go to that city's public data website to find its records. Nothing else about you is sent, though that site can see your IP address, like any website.
 - **A recipe site you choose:** when you add a recipe from a link, ButterLore loads that one page to read the recipe, the same as opening it in a browser.
-- **Send us a topic (optional):** this button opens a draft in your own email app. Nothing is sent unless you press Send. If you do, we receive what you wrote and the email address you send it from, like any email.
+- **Apple App Store:** purchase and subscription information, if you buy ButterLore Plus. Handled by Apple; we never see your payment details.
+- **Emails to us (optional):** "Send us a topic" and "Suggest your store" each open a draft in your own email app. Nothing is sent unless you press Send. If you do, we receive what you wrote and the email address you send it from, like any email.
 
 ### Camera, microphone and photos
 
