@@ -1,5 +1,5 @@
 // BloomLore web plant guide. Uses the same guide.json as the iPhone and iPad app. It does not track you or set cookies;
-// the only thing stored is the state you pick for buyer leads (in your own browser).
+// your garden, log, riddle guesses and buyer state are kept in your own browser only.
 (function () {
   const app = document.getElementById('app');
   // Data and photos live next to this script (bloomlore/guide/), wherever the page itself is served.
@@ -7,7 +7,7 @@
   // thumbs/ holds 320 px copies of photos/ for the plant list. A new plant without one yet shows its full photo.
   document.addEventListener('error', e => { const i = e.target; if (i.tagName === 'IMG' && /\/thumbs\/[^/]+\.webp$/.test(i.src)) i.src = i.src.replace('/thumbs/', '/photos/').replace('.webp', '.jpg'); }, true);
   const APP_URL = 'https://apps.apple.com/app/id6848423836';
-  let G = null, CRED = {}, L = null;
+  let G = null, F = null, CRED = {}, L = null; // G: the light plant list. F: every plant's full pages, loaded after the first screen.
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
@@ -39,21 +39,135 @@
     return `<div class="cta">${esc(text)} <b>BloomLore for iPhone and iPad is in App Review now and coming soon to the App Store.</b></div>`;
   }
 
-  // ---------- Home: search and browse ----------
-  let filter = '', cat = '', shown = 24;
+  // ---------- Garden: the app's first tab. Plants and care entries stay in this browser. ----------
+  const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+  let garden = load('bl.garden', []), logs = load('bl.logs', []);
+  const saveAll = () => { store.set('bl.garden', JSON.stringify(garden)); store.set('bl.logs', JSON.stringify(logs)); };
+  const byId = id => G.plants.find(p => p.id === id);
+  const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+  const thumb = (id, size) => `<img src="${BASE}thumbs/photo-${id}.webp" alt="" loading="lazy" decoding="async" width="${size}" height="${size}">`;
+  const find = s => { const n = norm(s); return n && (G.plants.find(p => [p.common, ...p.aliases].some(a => norm(a) === n)) || G.plants.find(p => norm(p.common).startsWith(n)) || (n.length > 3 && G.plants.find(p => [p.common, p.scientific, ...p.aliases].some(a => norm(a).includes(n))))); };
+  const names = () => { if (document.getElementById('names')) return; const d = document.createElement('datalist'); d.id = 'names'; d.innerHTML = G.plants.map(p => `<option value="${esc(p.common)}">`).join(''); document.body.appendChild(d); };
+  const LOGS = { water: ['💧', 'Watering'], sun: ['☀️', 'Direct sunlight'], rain: ['🌧️', 'Rain'], weather: ['⛅', 'Weather'], soil: ['🧪', 'Soil test'], fertilizer: ['🌿', 'Fertilizer'], pest: ['🐜', 'Pest treatment'], prune: ['✂️', 'Pruning'], harvest: ['🧺', 'Harvest'], observation: ['👁️', 'Observation'] };
+  const addLog = (plant, type, note) => { logs.unshift({ d: today(), p: plant, t: type, n: note || '' }); logs = logs.slice(0, 2000); saveAll(); };
+  const wateredToday = id => logs.some(l => l.p === id && l.t === 'water' && l.d === today());
+  function say(msg) {
+    let t = document.querySelector('.toast'); if (t) t.remove();
+    t = document.createElement('p'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2400);
+  }
+  const fold = (title, body, open) => `<details class="fold"${open ? ' open' : ''}><summary>${title}</summary><div>${body}</div></details>`;
+
+  const riddleRow = () => `<a class="row moss" href="#/riddle"><span class="em">🕵️‍♀️</span><span><b>Mimi vs. the Garden #${day - RIDDLE0 + 1}</b><small>Today&rsquo;s mystery plant. Five clues, one guess at a time.</small></span></a>`;
   function home() {
     document.title = 'BloomLore plant guide';
-    app.innerHTML = `
-      <h1>Know every plant.</h1>
-      <p class="muted">Care, harvest, chemistry, medicinal history and how to sell it, for ${G.plants.length} plants. Free.</p>
-      <input class="search" id="q" type="search" placeholder="Search basil, daffodil, Ocimum…" value="${esc(filter)}" autocomplete="off">
-      <div class="chips" id="cats">${['', ...Object.keys(CATS)].map(c => `<button class="chip ${c === cat ? 'on' : ''}" data-c="${c}">${c ? CATS[c] : 'All'}</button>`).join('')}</div>
+    const h = new Date().getHours(), hi = h >= 5 && h < 12 ? 'Good morning' : h >= 12 && h < 17 ? 'Good afternoon' : 'Good evening';
+    const mine = garden.map(byId).filter(Boolean), due = mine.filter(p => !wateredToday(p.id)).length, P = G.plants[day % G.plants.length];
+    const tries = [0, 1, 2, 3].map(i => G.plants[(day * 11 + i * 17) % G.plants.length]).filter(p => !garden.includes(p.id));
+    app.innerHTML = `<div class="titlebar"><h1>My garden</h1><a class="round" href="#/plants" aria-label="Add a plant">+</a></div>
+      <section class="collage"><small>${new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</small><h2>${hi}, grower.</h2>
+        <div><p>${mine.length ? `${mine.length} plant${mine.length > 1 ? 's' : ''} growing · ${due ? due + ' to check today' : 'everything is done for today'}.` : 'Start your garden with any of ' + G.plants.length + ' plants.'}</p><a class="btn" href="#/plants">+ Add</a></div></section>
+      ${mine.length ? `<h3>Today</h3>${mine.map(p => { const ok = wateredToday(p.id); return `<div class="todo ${ok ? 'done' : ''}"><button data-water="${p.id}" ${ok ? 'disabled' : ''} aria-label="${ok ? 'Watered' : 'Log watering for'} ${esc(p.common)}">${ok ? '✓' : ''}</button><a href="#/plant/${p.id}/care">${thumb(p.id, 44)}<span><b>${esc(p.common)}</b><small>${ok ? 'Watered today' : 'Check the soil, then tap the circle once you water'}</small></span></a></div>`; }).join('')}` : ''}
+      <h3>${mine.length ? 'Try growing' : 'Try growing one of these'}</h3>
+      <div class="tries">${tries.map(p => `<button class="try" data-add="${p.id}">${thumb(p.id, 44)}<span><small>Try growing</small><b>${esc(p.common)}</b></span></button>`).join('')}</div>
+      <a class="potd" href="#/plant/${P.id}">${`<img src="${BASE}thumbs/photo-${P.id}.webp" alt="" width="120" height="120" loading="lazy">`}<span><small class="eye">Plant of the day</small><b>${esc(P.common)}</b><i>${esc(P.scientific)}</i><span class="tip">${esc(P.tip || '')}</span></span></a>
+      ${riddleRow()}
+      <div id="lotd">${loreToday()}</div>
+      <a class="row" href="#/health"><span class="em">🩺</span><span><b>Leaves looking off?</b><small>A quick checklist gives a health score, likely causes and fixes.</small></span></a>
+      <a class="row" href="#/app"><span class="em">📱</span><span><b>BloomLore for iPhone, iPad and Apple Watch</b><small>In review now, coming soon to the App Store. See inside.</small></span></a>
+      <a class="row" href="/butterlore/"><span class="em">🧈</span><span><b>Cook what you grow with ButterLore</b><small>From the BrunchLore family.</small></span></a>`;
+  }
+  function loreToday() {
+    if (!L) return '';
+    const o = L.origins[day % L.origins.length];
+    return `<details class="fold pollen"><summary><span><small class="eye">Lore of the day</small>${esc(o.name)}</span></summary><div><p><b>From:</b> ${esc(o.parents)}</p><p class="muted">${esc([o.place, o.when].filter(Boolean).join(' · '))}</p><p>${esc(o.story)}</p><p class="muted"><small>Source: ${esc(o.source)}</small></p><a href="#/lore/origins">More in Lore</a></div></details>`;
+  }
+
+  // ---------- Plants: the gallery ----------
+  let filter = '', cat = '', shown = 12;
+  function plants() {
+    document.title = 'Plant gallery · BloomLore'; names();
+    app.innerHTML = `<h1>Plant gallery</h1>
+      <input class="search" id="q" type="search" list="names" placeholder="Search basil, daffodil, Ocimum…" aria-label="Search plants" value="${esc(filter)}" autocomplete="off">
+      <p class="muted">${G.plants.length} plants, free. Tap one to learn about it, or tap + to add it to your garden.</p>
+      ${riddleRow()}
+      <div class="chips scroll" id="cats">${['', ...Object.keys(CATS)].map(c => `<button class="chip ${c === cat ? 'on' : ''}" data-c="${c}">${c ? CATS[c] : 'All'}</button>`).join('')}</div>
       <div class="grid" id="grid"></div>
-      <button class="more" id="more" hidden></button>
-      <div class="card install"><h2>Keep the guide on this device</h2><p>Install BloomLore&rsquo;s plant guide. It opens like an app and works offline.</p><button class="primary" data-install>Install BloomLore</button></div>
-      <div class="card"><h2>Plant lore</h2><p>Famous botanists, how cross-pollination works, and where foods like the lemon, lime and corn came from.</p><a href="#/lore">Read the lore &rarr;</a></div>
-      <div class="card"><h2>Leaves looking off?</h2><p>Answer a quick checklist and get a 0&ndash;100 health score with likely causes and fixes.</p><a href="#/health">Start the health check &rarr;</a></div>
-      <div class="card"><h2>New in the app</h2><ul class="news">
+      <button class="more" id="more" hidden></button>`;
+    const q = document.getElementById('q'), cats = document.getElementById('cats');
+    q.addEventListener('input', () => { filter = q.value; shown = 12; draw(); });
+    cats.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.c; shown = 12; cats.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+    draw();
+    function draw() {
+      const f = norm(filter);
+      const hits = G.plants.filter(p => (!cat || p.category === cat) && (!f || [p.common, p.scientific, ...p.aliases].some(n => norm(n).includes(f))));
+      const page = hits.slice(0, shown), more = hits.length - page.length;
+      document.getElementById('grid').innerHTML = hits.length ? page.map(p =>
+        `<div class="plant"><a href="#/plant/${p.id}">${thumb(p.id, 320)}<span class="cat">${esc(p.category)}</span><b>${esc(p.common)}</b><i>${esc(p.scientific)}</i></a>${garden.includes(p.id) ? '<span class="have" title="In your garden">✓</span>' : `<button class="addp" data-add="${p.id}" aria-label="Add ${esc(p.common)} to my garden">+</button>`}</div>`).join('')
+        : `<p class="muted">“${esc(filter)}” isn’t in the free guide yet. New plants are added with every update.</p>`;
+      const btn = document.getElementById('more');
+      btn.hidden = more <= 0; btn.textContent = `Show more plants (${more} more)`; btn.onclick = () => { shown += 24; draw(); };
+    }
+  }
+
+  // ---------- Log: the garden journal ----------
+  let kind = 'water', only = '';
+  function log() {
+    document.title = 'Garden journal · BloomLore'; names();
+    const wk = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10), week = logs.filter(l => l.d >= wk);
+    const mine = garden.map(byId).filter(Boolean), list_ = logs.filter(l => !only || l.t === only), n = 8;
+    const row = l => `<div class="entry"><span>${LOGS[l.t][0]}</span><span><b>${esc((byId(l.p) || {}).common || l.p)} · ${LOGS[l.t][1]}</b>${l.n ? `<small>${esc(l.n)}</small>` : ''}</span><time>${esc(new Date(l.d + 'T12:00').toLocaleDateString(undefined, { month: 'short', day: 'numeric' }))}</time><button data-del="${logs.indexOf(l)}" aria-label="Delete this entry">✕</button></div>`;
+    app.innerHTML = `<h1>Log</h1>
+      <section class="collage journal"><small>Garden journal</small><h2>Your log</h2><p>Every watering, sunny hour, rain, soil test and harvest, all in one place.</p>
+        <div class="stats"><span><b>${week.length}</b>this week</span><span><b>${week.filter(l => l.t === 'water').length}</b>waterings</span><span><b>${logs.filter(l => l.t === 'harvest').length}</b>harvests</span></div></section>
+      <h3>Add an entry</h3>
+      <form class="card" id="entry"><input id="lp" list="names" class="search" autocomplete="off" placeholder="Which plant?" aria-label="Which plant" value="${esc(mine.length ? mine[0].common : '')}" required>
+        ${mine.length > 1 ? `<div class="chips scroll">${mine.map(p => `<button type="button" class="chip" data-pick="${esc(p.common)}">${esc(p.common)}</button>`).join('')}</div>` : ''}
+        <div class="kinds">${Object.entries(LOGS).map(([k, [e, l]]) => `<button type="button" class="chip ${k === kind ? 'on' : ''}" data-kind="${k}">${e} ${l}</button>`).join('')}</div>
+        <input id="ln" class="search" list="notes" placeholder="Add a note, if you like" aria-label="Note"><datalist id="notes"><option value="About 32 oz at the base"><option value="Top inch of soil was dry"><option value="New leaves"><option value="First flower"><option value="First fruit"></datalist>
+        <button class="primary">Save entry</button></form>
+      ${logs.length ? `<h3>${only ? LOGS[only][1] : 'All entries'}</h3><select id="only" aria-label="Show"><option value="">All types</option>${Object.entries(LOGS).map(([k, v]) => `<option value="${k}" ${k === only ? 'selected' : ''}>${v[1]}</option>`).join('')}</select>
+        <div class="card">${list_.slice(0, n).map(row).join('') || '<p class="muted">You have not logged any of these yet.</p>'}</div>${list_.length > n ? fold(`Earlier entries (${list_.length - n})`, list_.slice(n, 300).map(row).join('')) : ''}`
+      : '<div class="card"><p>📓 You have not logged anything yet. Pick a plant above and save your first entry.</p></div>'}
+      <p class="muted"><small>Your garden and log stay in this browser. We never see them.</small></p>`;
+    const on = document.getElementById('only'); if (on) on.onchange = () => { only = on.value; log(); };
+    document.getElementById('entry').onsubmit = e => {
+      e.preventDefault(); const p = find(document.getElementById('lp').value);
+      if (!p) { say('Pick a plant from the guide first.'); return; }
+      if (!garden.includes(p.id)) garden.push(p.id);
+      addLog(p.id, kind, document.getElementById('ln').value.trim()); say(`${p.common}: ${LOGS[kind][1].toLowerCase()} saved`); log();
+    };
+  }
+
+  // ---------- Mimi vs. the Garden: same plant each day as the app ----------
+  const RIDDLE0 = Math.floor(Date.UTC(2026, 11, 18) / 864e5);
+  function riddle() {
+    const no = day - RIDDLE0 + 1, all = [...F.plants].sort((a, b) => a.id < b.id ? -1 : 1), p = all[((no * 37) % all.length + all.length) % all.length], key = 'bl.riddle.' + no;
+    names(); document.title = 'Mimi vs. the Garden · BloomLore';
+    const g = load(key, []), idr = p.sections.idr, grow = p.sections.grow, words = p.common.split(' ').length;
+    const mask = t => [p.common, ...p.aliases].flatMap(x => x.split(' ')).filter(w => w.length > 3).reduce((s, w) => s.replace(new RegExp(w.replace(/[^\w]/g, '.'), 'gi'), '___'), t);
+    const KIND = { herb: 'an herb', medicinal: 'a medicinal plant', vegetable: 'a vegetable', fruit: 'a fruit', flower: 'a flower', houseplant: 'a houseplant', succulent: 'a succulent' };
+    const clues = [`Its family: ${idr.family}.`, `It first grew wild in ${idr.traits.nativeRange}.`, `A growing tip: “${mask(grow.maximize[0] || '')}”`, `It’s ${KIND[p.category] || 'a plant'} and its name starts with “${p.common[0]}”, ${words === 1 ? 'one word' : words + ' words'}.`, 'Here’s its picture.'];
+    const won = g.includes(p.id), over = won || g.length >= 5, n = over ? 5 : g.length + 1, last = g[g.length - 1];
+    app.innerHTML = `<p><a href="#/">&larr; Garden</a></p><h1>Mimi vs. the Garden #${no}</h1><p class="muted">Mimi is stumped. Help her name today’s plant. Every miss gives you a new clue.</p>
+      <div class="tries5">${[0, 1, 2, 3, 4].map(i => `<i class="${i < g.length ? (g[i] === p.id ? 'yes' : 'miss') : ''}"></i>`).join('')}</div>
+      ${clues.slice(0, n).map((c, i) => `<div class="clue"><b>${i + 1}</b><span>${esc(c)}</span></div>`).join('')}
+      ${n === 5 ? `<img class="mystery ${over ? '' : 'dim'}" src="${BASE}thumbs/photo-${p.id}.webp" alt="${over ? esc(p.common) : 'Blurred mystery plant'}">` : ''}
+      ${over ? `<div class="card"><h2 class="plain">${won ? 'You got it! 🎉' : 'Mimi says: it was…'}</h2><p><a href="#/plant/${p.id}"><b>${esc(p.common)}</b></a> <i>${esc(p.scientific)}</i></p><p class="muted">A new plant tomorrow.</p></div>`
+        : `<form id="guess" class="card">${last ? `<p class="miss">${last === '-' ? 'Here’s another clue.' : `Not ${esc((byId(last) || {}).common)}. Here’s another clue.`}</p>` : ''}<input id="gi" class="search" list="names" autocomplete="off" placeholder="Type a plant name" aria-label="Your guess"><div class="btns"><button class="primary">Guess</button><button type="button" class="more" id="skip">Give me a clue</button></div></form>`}`;
+    const put = v => { g.push(v); store.set(key, JSON.stringify(g)); riddle(); };
+    if (!over) {
+      document.getElementById('guess').onsubmit = e => { e.preventDefault(); const f = find(document.getElementById('gi').value); if (!f) say('That plant is not in the guide. Pick one from the list.'); else if (g.includes(f.id)) say('You already tried that one.'); else put(f.id); };
+      document.getElementById('skip').onclick = () => put('-');
+    }
+  }
+
+  // ---------- About the app ----------
+  function about() {
+    document.title = 'The BloomLore app';
+    app.innerHTML = `<p><a href="#/">&larr; Garden</a></p><h1>The BloomLore app</h1><p class="muted">For iPhone, iPad and Apple Watch. In review now, coming soon to the App Store.</p>
+      <div class="appshots"><figure><img onerror="this.parentNode.hidden=true" src="${BASE}shots/app-home.webp" alt="BloomLore on iPhone: My garden, with today’s jobs and the Plant of the day widget" loading="lazy" width="520" height="1131"><figcaption>My garden</figcaption></figure><figure><img onerror="this.parentNode.hidden=true" src="${BASE}shots/app-plant-gallery.webp" alt="BloomLore on iPhone: the plant gallery, Mimi vs. the Garden and the Kids corner" loading="lazy" width="520" height="1131"><figcaption>Plant gallery</figcaption></figure><figure><img onerror="this.parentNode.hidden=true" src="${BASE}shots/app-care-plan.webp" alt="BloomLore on iPhone: a care plan for a lemon tree" loading="lazy" width="520" height="1131"><figcaption>Care plan</figcaption></figure><figure><img onerror="this.parentNode.hidden=true" src="${BASE}shots/app-garden-journal.webp" alt="BloomLore on iPhone: the garden journal" loading="lazy" width="520" height="1131"><figcaption>Garden journal</figcaption></figure><figure><img onerror="this.parentNode.hidden=true" src="${BASE}shots/app-plant-log.webp" alt="BloomLore on iPhone: a tomato’s watering log with a chart" loading="lazy" width="520" height="1131"><figcaption>Plant log</figcaption></figure><figure><img onerror="this.parentNode.hidden=true" src="${BASE}shots/app-lore.webp" alt="BloomLore on iPhone: Famous botanists in the Lore tab" loading="lazy" width="520" height="1131"><figcaption>Lore</figcaption></figure></div>
+      ${fold('What the app adds', `<ul class="news">
         <li><b>Made for iPad</b> &ndash; a full-screen garden home with live weather art, plus the iPhone version.</li>
         <li><b>Plant gallery</b> &ndash; browse all ${G.plants.length} plants with photos and add any of them to your garden in one tap.</li>
         <li><b>Kids corner</b> &ndash; card matching, name-that-plant and fruit-or-veggie sorting games.</li>
@@ -63,52 +177,43 @@
         <li><b>Garden weather</b> &ndash; outdoor plants log each day&rsquo;s sun, rain and temperature from Apple Weather on their own.</li>
         <li><b>Apple Watch app</b> &ndash; today&rsquo;s garden jobs, one-tap care logs and the plant of the day, with a watch face complication.</li>
         <li><b>Game Center</b> &ndash; 11 achievements earned in your own garden, plus Harvests and Watering streak leaderboards. Everything works signed out too.</li>
-      </ul>
-      <p><b>Free to try, with BloomLore Plus.</b> The app is free to try with a daily sample, and BloomLore Plus unlocks everything (monthly or yearly, price shown in the App Store). Free: up to 12 plants in your garden, 15 care logs, 3 photo look-ups and 3 saved health checks a day, 30 rows from each imported file, and 10 stories in each Lore section. Plant safety (toxic to pets, toxic to kids) is always free, and so are the plant reports, reminders, weather, Lore of the day, the daily riddle and the kids&rsquo; games.</p>
-      <div class="appshots"><figure><img onerror="this.parentNode.hidden=true" src="guide/shots/app-home.webp" alt="BloomLore on iPhone: My garden, with today’s jobs and the Plant of the day widget" loading="lazy" width="520" height="1131"><figcaption>My garden</figcaption></figure><figure><img onerror="this.parentNode.hidden=true" src="guide/shots/app-plant-gallery.webp" alt="BloomLore on iPhone: the plant gallery, Mimi vs. the Garden and the Kids corner" loading="lazy" width="520" height="1131"><figcaption>Plant gallery</figcaption></figure><figure><img onerror="this.parentNode.hidden=true" src="guide/shots/app-care-plan.webp" alt="BloomLore on iPhone: a care plan for a lemon tree" loading="lazy" width="520" height="1131"><figcaption>Care plan</figcaption></figure><figure><img onerror="this.parentNode.hidden=true" src="guide/shots/app-garden-journal.webp" alt="BloomLore on iPhone: the garden journal" loading="lazy" width="520" height="1131"><figcaption>Garden journal</figcaption></figure><figure><img onerror="this.parentNode.hidden=true" src="guide/shots/app-plant-log.webp" alt="BloomLore on iPhone: a tomato’s watering log with a chart" loading="lazy" width="520" height="1131"><figcaption>Plant log</figcaption></figure><figure><img onerror="this.parentNode.hidden=true" src="guide/shots/app-lore.webp" alt="BloomLore on iPhone: Famous botanists in the Lore tab" loading="lazy" width="520" height="1131"><figcaption>Lore</figcaption></figure></div></div>
-      <div class="card widgetcard"><div class="wmock" style="background-image:url('${BASE}thumbs/photo-${G.plants[Math.floor(Date.now()/864e5) % G.plants.length].id}.webp')"><small>PLANT OF THE DAY</small><b>${esc(G.plants[Math.floor(Date.now()/864e5) % G.plants.length].common)}</b></div>
-        <div><h2>BloomLore on your Home Screen</h2><p>Three widgets: Plant of the day, Lore of the day and the daily riddle. They follow your phone&rsquo;s language: English, Spanish, French or Portuguese.</p><p class="muted">Touch and hold your Home Screen &rsaquo; Edit &rsaquo; Add Widget &rsaquo; BloomLore</p></div></div>
-      <div class="card"><h2>From the BrunchLore family</h2><p><b>&#x1F9C8; <a href="/butterlore/">ButterLore</a></b> <span class="soonpill">coming soon</span><br>Cook, keep your pantry, eat out and learn food history, all in one private food app. Grow it with BloomLore, then cook it with ButterLore.</p><p>BloomLore is one of the BrunchLore apps. Open <a href="/">The Spread</a> on brunchlore.com to see them all. More are coming soon.</p></div>
-      ${cta('Track your own plants, log water, sun and rain, get reminders and automatic weather.')}`;
-    const q = document.getElementById('q');
-    q.addEventListener('input', () => { filter = q.value; shown = 24; draw(); });
-    document.getElementById('cats').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.c; shown = 24; home(); const on = document.querySelector('#cats .on'); if (on) on.focus(); });
-    draw();
-    function draw() {
-      const f = norm(filter);
-      const hits = G.plants.filter(p => (!cat || p.category === cat) &&
-        (!f || [p.common, p.scientific, ...p.aliases].some(n => norm(n).includes(f))));
-      const page = hits.slice(0, shown), more = hits.length - page.length;
-      document.getElementById('grid').innerHTML = hits.length ? page.map(p =>
-        `<a class="plant" href="#/plant/${p.id}"><img src="${BASE}thumbs/photo-${p.id}.webp" alt="" loading="lazy"><span class="cat">${esc(p.category)}</span><b>${esc(p.common)}</b><i>${esc(p.scientific)}</i></a>`).join('')
-        : `<p class="muted">“${esc(filter)}” isn’t in the free guide yet. New plants are added with every update.</p>`;
-      const btn = document.getElementById('more');
-      btn.hidden = more <= 0;
-      btn.textContent = `Show more plants (${more} more)`;
-      btn.onclick = () => { shown += 24; draw(); };
-    }
+      </ul>`, true)}
+      ${fold('Free, and BloomLore Plus', `<p><b>Free to try, with BloomLore Plus.</b> The app is free to try with a daily sample, and BloomLore Plus unlocks everything (monthly or yearly, price shown in the App Store). Free: up to 12 plants in your garden, 15 care logs, 3 photo look-ups and 3 saved health checks a day, 30 rows from each imported file, and 10 stories in each Lore section. Plant safety (toxic to pets, toxic to kids) is always free, and so are the plant reports, reminders, weather, Lore of the day, the daily riddle and the kids&rsquo; games.</p>`)}
+      ${fold('Home Screen widgets', '<p>Plant of the day, Lore of the day and the daily riddle, in English, Spanish, French or Portuguese.</p><p class="muted">Touch and hold your Home Screen &rsaquo; Edit &rsaquo; Add Widget &rsaquo; BloomLore</p>')}
+      <div class="card install"><h2 class="plain">Keep the guide on this device</h2><p>Install BloomLore&rsquo;s plant guide. It opens like an app and works offline.</p><button class="primary" data-install>Install BloomLore</button></div>
+      <a class="row" href="/"><span class="em">🥞</span><span><b>The BrunchLore family</b><small>See every -Lore app on The Spread.</small></span></a>`;
   }
+
+  app.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.add) { if (!garden.includes(d.add)) garden.push(d.add); saveAll(); say(byId(d.add).common + ' is in your garden'); if (b.className === 'addp') b.outerHTML = '<span class="have">✓</span>'; else route(true); }
+    else if (d.drop) { garden = garden.filter(x => x !== d.drop); saveAll(); say('Removed from your garden'); route(true); }
+    else if (d.water) { addLog(d.water, 'water'); say('Watering logged'); home(); }
+    else if (d.kind) { kind = d.kind; b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }
+    else if (d.pick) document.getElementById('lp').value = d.pick;
+    else if (d.del) { logs.splice(+d.del, 1); saveAll(); log(); }
+  });
 
   // ---------- Plant page ----------
   const TABS = [['overview', 'Overview'], ['care', 'Care'], ['learn', 'Learn'], ['market', 'Market']];
   function plant(id, tab) {
-    const p = G.plants.find(x => x.id === id);
+    const p = F.plants.find(x => x.id === id);
     if (!p) { app.innerHTML = '<p>Plant not found. <a href="#/">Back to the guide</a></p>'; return; }
     tab = tab || 'overview';
     document.title = `${p.common} (${p.scientific}) · BloomLore`;
     const s = p.sections;
     app.innerHTML = `
-      <p><a href="#/">&larr; All plants</a></p>
-      <figure class="hero"><img src="${BASE}photos/photo-${p.id}.jpg" alt="${esc(p.common)}">${CRED[p.id] ? `<figcaption>Photo: <a href="${esc(CRED[p.id].url)}" rel="noopener">${esc(CRED[p.id].artist.replace(/^photo by /i, ""))}</a>, ${esc(CRED[p.id].license)}</figcaption>` : ''}</figure>
+      <p><a href="#/plants">&larr; All plants</a></p>
+      <figure class="hero"><img src="${BASE}photos/photo-${p.id}.jpg" alt="${esc(p.common)}" width="800" height="530" fetchpriority="high">${CRED[p.id] ? `<figcaption>Photo: <a href="${esc(CRED[p.id].url)}" rel="noopener">${esc(CRED[p.id].artist.replace(/^photo by /i, ""))}</a>, ${esc(CRED[p.id].license)}</figcaption>` : ''}</figure>
       <p class="muted" style="margin:0;text-transform:uppercase;font-size:.75rem;letter-spacing:.08em">${esc(s.idr.family)}</p>
       <h1>${esc(p.common)}</h1>
       <p class="muted" style="margin-top:0"><i>${esc(p.scientific)}</i></p>
+      <p>${garden.includes(p.id) ? `<button class="more left" data-drop="${p.id}">✓ In my garden. Remove</button>` : `<button class="primary" data-add="${p.id}">+ Add to my garden</button>`}</p>
       <div class="tabs">${TABS.map(([k, l]) => `<a class="tab ${k === tab ? 'on' : ''}" href="#/plant/${p.id}/${k}">${l}</a>`).join('')}</div>
       <div id="body"></div>
       ${cta(`Growing ${p.common.toLowerCase()}? BloomLore tracks yours: watering reminders, harvest alerts and automatic weather logs.`)}`;
     document.getElementById('body').innerHTML = ({ overview, care, learn, market })[tab](p);
     if (tab === 'market') wireMarket(p);
-    window.scrollTo(0, 0);
   }
 
   function overview(p) {
@@ -189,12 +294,11 @@
         <p><b>From:</b> ${esc(o.parents)}</p><p>${esc(o.story)}</p>${chips(o.plants)}<p class="muted"><small>Source: ${esc(o.source)}</small></p></div>`).join(''),
       why: () => L.why.map(w => `<div class="card" id="${w.id}"><h2>${esc(w.title)}</h2><p>${esc(w.body)}</p>${list(w.examples)}${chips(w.plants)}</div>`).join('')
     }[cur[0]]();
-    app.innerHTML = `<p><a href="#/">&larr; All plants</a></p><h1>Plant lore</h1>
+    app.innerHTML = `<h1>Lore</h1>
+      <section class="collage lorebanner"><small>Plant lore</small><h2>${esc(cur[2])}</h2><p>${esc(cur[3])}</p></section>
       <div class="tabs">${LORE.map(([k, l]) => `<a class="tab ${k === cur[0] ? 'on' : ''}" href="#/lore/${k}">${l}</a>`).join('')}</div>
-      <h2 style="margin-bottom:2px">${esc(cur[2])}</h2><p class="muted" style="margin-top:0">${esc(cur[3])}</p>
       ${body}<p class="muted"><small>${esc(L.intro)}</small></p>
       ${cta('Read the lore offline and track your own garden in the iPhone and iPad app.')}`;
-    window.scrollTo(0, 0);
   }
   function plantLore(p) {
     if (!L) return '';
@@ -218,7 +322,7 @@
       <div class="card"><h2>Who buys this</h2>${(d.cuisines || []).map(c => `<p><b>${esc(c.cuisine)}</b>: ${esc(c.dishes)}<br><span class="muted">${esc(c.why)}</span></p>`).join('')}
         <p><b>Other buyers:</b> ${esc((d.buyers || []).join(', '))}</p></div>
       <div class="card"><h2>Find buyers near you</h2><p>Pick your state for live map searches in its biggest cities.</p>
-        <select id="state"><option value="">Choose a state</option>${Object.keys(G.stateCities).sort().map(k => `<option ${k === st ? 'selected' : ''}>${k}</option>`).join('')}</select>
+        <select id="state"><option value="">Choose a state</option>${Object.keys(F.stateCities).sort().map(k => `<option ${k === st ? 'selected' : ''}>${k}</option>`).join('')}</select>
         <div id="leads"></div></div>
       <div class="card"><h2>Selling rules</h2><p>${esc(m.regulations.summary)}</p><p>${esc(m.regulations.cottage)}</p>
         ${(m.regulations.links || []).map(l => `<a href="${esc(l.url)}" rel="noopener">${esc(l.name)}</a>`).join('<br>')}</div>`;
@@ -229,7 +333,7 @@
       const st = sel.value; store.set('bl.state', st);
       if (!st) { out.innerHTML = ''; return; }
       const cs = p.sections.market.demand.cuisines || [];
-      out.innerHTML = G.stateCities[st].map(city => `<h3>${esc(city)}</h3>` + cs.map(c => {
+      out.innerHTML = F.stateCities[st].map(city => `<h3>${esc(city)}</h3>` + cs.map(c => {
         const q = c.search ? `${c.search} in ${city}` : `${c.cuisine} restaurants in ${city}`;
         return `<a href="https://maps.apple.com/?q=${encodeURIComponent(q)}" rel="noopener">${esc(q)}</a>`;
       }).join('<br>') + `<br><a href="https://maps.apple.com/?q=${encodeURIComponent('farmers market in ' + city)}" rel="noopener">Farmers markets in ${esc(city)}</a>`).join('');
@@ -240,16 +344,16 @@
   // ---------- Health check (same rubric as the app) ----------
   function grade(s) { return s >= 90 ? 'Thriving' : s >= 75 ? 'Healthy' : s >= 60 ? 'Fair' : s >= 40 ? 'Stressed' : 'Critical'; }
   function health(id) {
-    const p = id && G.plants.find(x => x.id === id);
+    const p = id && F.plants.find(x => x.id === id);
     document.title = 'Plant health check · BloomLore';
     app.innerHTML = `<p><a href="${p ? '#/plant/' + p.id : '#/'}">&larr; Back</a></p>
       <h1>Health check${p ? ': ' + esc(p.common) : ''}</h1>
       <p class="muted">Look at the whole plant, both sides of a few leaves, the stem at the soil, and feel the soil an inch down. Tick everything you see.</p>
-      <div class="card" id="qs">${G.symptoms.map(s => `<label class="check"><input type="checkbox" value="${esc(s.id)}"><span>${esc(s.question)}</span></label>`).join('')}
+      <div class="card" id="qs">${F.symptoms.map(s => `<label class="check"><input type="checkbox" value="${esc(s.id)}"><span>${esc(s.question)}</span></label>`).join('')}
         <label class="check"><input type="checkbox" id="pests"><span>Insects or eggs on the plant</span></label></div>
       <button class="primary" id="go">See my plant’s score</button><div id="res"></div>`;
     document.getElementById('go').onclick = () => {
-      const picked = G.symptoms.filter(s => document.querySelector(`#qs input[value="${s.id}"]`).checked);
+      const picked = F.symptoms.filter(s => document.querySelector(`#qs input[value="${s.id}"]`).checked);
       const pests = document.getElementById('pests').checked;
       const score = Math.max(5, 100 - picked.reduce((a, s) => a + s.weight, 0) - (pests ? 8 : 0));
       const summary = !picked.length && !pests ? 'You did not report any problems. Keep up the current care.' : score >= 75 ? 'Minor issues. Small care changes should fix them.' : score >= 50 ? 'Stressed. Start with the fixes below.' : 'Serious problems. Act on the urgent steps today.';
@@ -262,20 +366,18 @@
         ${cta('Save checks over time and watch the score improve in the app.')}`;
       document.getElementById('res').scrollIntoView({ behavior: 'smooth' });
     };
-    window.scrollTo(0, 0);
   }
 
   function credits() {
     document.title = 'Photo credits · BloomLore';
-    app.innerHTML = `<p><a href="#/">&larr; All plants</a></p><h1>Photo credits</h1>
+    app.innerHTML = `<p><a href="#/plants">&larr; All plants</a></p><h1>Photo credits</h1>
       <p class="muted">Plant photos are free-licensed images from Wikimedia Commons, resized for this guide. Thank you to every photographer.</p>
       <div class="card">${Object.values(CRED).sort((a, b) => a.plant.localeCompare(b.plant)).map(c => `<p><b>${esc(c.plant)}</b><br><a href="${esc(c.url)}" rel="noopener">${esc(c.artist)}</a> · ${esc(c.license)}</p>`).join('')}</div>`;
-    window.scrollTo(0, 0);
   }
 
   // ---------- Fold any card by tapping its heading (open by default) ----------
   app.addEventListener('click', e => {
-    const h = e.target.closest('.card > h2');
+    const h = e.target.closest('.card > h2:not(.plain)');
     if (!h || e.target.closest('a')) return;
     const folded = h.parentElement.classList.toggle('folded');
     h.setAttribute('aria-expanded', String(!folded));
@@ -283,19 +385,24 @@
 
   // Keyboard: Enter or Space folds too.
   app.addEventListener('keydown', e => {
-    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.card > h2')) { e.preventDefault(); e.target.click(); }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.card > h2:not(.plain)')) { e.preventDefault(); e.target.click(); }
   });
 
   // ---------- Router ----------
-  function route() {
-    const parts = location.hash.replace(/^#\/?/, '').split('/');
-    if (parts[0] === 'plant') plant(parts[1], parts[2]);
-    else if (parts[0] === 'health') health(parts[1]);
-    else if (parts[0] === 'credits') credits();
-    else if (parts[0] === 'lore') lore(parts[1]);
-    else home();
-    foldForSmallScreens(parts[0]);
-    app.querySelectorAll('.card > h2').forEach(h => { h.tabIndex = 0; });
+  let turn = 0;
+  function route(stay) {
+    const parts = location.hash.replace(/^#\/?/, '').split('/'), page = parts[0] || 'garden', mine = ++turn;
+    const tab = { plant: 'plants', health: 'garden', riddle: 'garden', app: 'garden', credits: 'lore' }[page] || page;
+    document.querySelectorAll('.tabbar a').forEach(a => { if (a.dataset.t === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    const y = window.scrollY, draw = () => {
+      if (mine !== turn) return;
+      ({ plant: () => plant(parts[1], parts[2]), health: () => health(parts[1]), riddle, credits, lore: () => lore(parts[1]), plants, log, app: about }[page] || home)();
+      foldForSmallScreens(page);
+      app.querySelectorAll('.card > h2:not(.plain)').forEach(h => { h.tabIndex = 0; });
+      window.scrollTo(0, stay === true ? y : 0);
+    };
+    const need = /^(plant|health|riddle)$/.test(page) ? full() : page === 'lore' || page === 'credits' ? words() : null;
+    if (need) { if (page === 'plant' || !F) app.innerHTML = '<p class="muted">Opening&hellip;</p>'; need.then(draw, () => { app.innerHTML = '<p>Couldn’t load this page. Please refresh.</p>'; }); } else draw();
   }
 
   // On phones, long pages open with every section folded except the first, so nobody scrolls forever.
@@ -330,6 +437,14 @@
   document.body.appendChild(top);
   const showTop = () => top.classList.toggle('on', window.scrollY > window.innerHeight * 0.8);
   window.addEventListener('scroll', showTop, { passive: true });
-  Promise.all([fetch(BASE + 'guide.json').then(r => r.json()), fetch(BASE + 'credits.json').then(r => r.json()).catch(() => []), fetch(BASE + 'lore.json').then(r => r.json()).catch(() => null)]).then(([j, c, lo]) => { G = j; L = lo; c.forEach(x => CRED[x.id] = x); window.addEventListener('hashchange', route); route(); goOffline(); })
+  // Speed: the first screen only needs the light list. Lore and the full plant pages (much bigger) follow once it is on screen.
+  const get = f => fetch(BASE + f).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
+  let fullP, wordsP;
+  function full() { return F ? Promise.all([words()]) : fullP || (fullP = Promise.all([get('guide.json'), words()]).then(([j]) => { F = j; }).catch(e => { fullP = null; throw e; })); }
+  function words() { return wordsP || (wordsP = Promise.all([get('lore.json'), get('credits.json').catch(() => [])]).then(([lo, c]) => { L = lo; c.forEach(x => { CRED[x.id] = x; }); const d = document.getElementById('lotd'); if (d) d.innerHTML = loreToday(); }).catch(e => { wordsP = null; throw e; })); }
+  const idle = f => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 4000 }) : setTimeout(f, 1200));
+  get('index.json').then(j => { G = j; window.addEventListener('hashchange', route); route(); window.addEventListener('load', later); if (document.readyState === 'complete') later(); })
     .catch(() => { app.innerHTML = '<p>Couldn’t load the guide. Please refresh.</p>'; });
+  let begun = false;
+  const later = () => { if (begun) return; begun = true; idle(() => { words().catch(() => {}); goOffline(); setTimeout(() => full().catch(() => {}), 2500); }); };
 })();
