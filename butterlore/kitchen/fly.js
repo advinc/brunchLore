@@ -139,6 +139,20 @@
       c.push('Now what?', 'Is it done?', 'Sauce is too thin', 'Start over');
       return c.slice(0, 6);
     }
+    /* "Not what you meant?": the closest other things the notes can answer, as tap chips. */
+    function alternatives() {
+      var f = plan(), c = [];
+      if (f) kb.finishes.filter(function (x) { return x.id !== f.id && (x.goals.indexOf(pan.goal || 'rice') >= 0); }).slice(0, 3).forEach(function (x) { c.push('Make it ' + x.name.toLowerCase() + ' instead'); });
+      c.push('Is it done?', 'Sauce is too thin', 'Too salty', 'Milk curdled');
+      if (!f) c.unshift('Meat\u2019s undercooked, finish it over rice', 'What can I make in 20 minutes?');
+      c.push('Start over');
+      return c.slice(0, 7);
+    }
+    function sorry() {
+      var o = out('<p>Sorry I missed. Here\u2019s what else I can help with' + (pan.protein || pan.veg.length ? ' for your ' + esc(panName()) : '') + '. Tap one, or say it another way, for example: \u201cchicken thighs and peppers, chicken still pink, want it over rice.\u201d</p>');
+      o.chips = alternatives(); o.noNwym = true;
+      return o;
+    }
     function out(html, sources, extra) { return { html: html, sources: sources || [], chips: chips(), timers: minutesIn(html.replace(/<[^>]+>/g, ' ')), ask: extra || null }; }
 
     function choosePlan(text) {
@@ -247,6 +261,8 @@
 
     function reply(text) {
       var t = clean(text), p = kb.protein(text), v = kb.veg(text), fx = kb.fix(text);
+      var inst = t.match(/make it (.+?) instead/);
+      if (inst) { var nf = kb.finishIn(inst[1]) || kb.finishes.filter(function (x) { return clean(x.name).indexOf(inst[1].trim()) >= 0; })[0]; if (nf) { pan.plan = nf.id; pan.done = []; return out('<p><b>Switching to a ' + esc(nf.name.toLowerCase()) + '.</b></p><ol>' + nf.steps.map(function (st) { return '<li>' + stepHtml(st) + '</li>'; }).join('') + '</ol><p><b>Done when:</b> ' + esc(nf.done) + '<br>' + tempLine() + '</p>', ['house']); } }
       if (/\b(start over|new dish|reset|clear)\b/.test(t)) { pan = newPan(); return out('<p>Fresh pan. What are you cooking, and where is it at?</p>'); }
       if (p) { pan.protein = p.id; var m = p.aliases.filter(function (a) { return has(t, a); }).sort(function (a, b) { return b.length - a.length; })[0]; pan.meatWord = m || ''; }
       v.forEach(function (x) {
@@ -279,11 +295,12 @@
             '<p>Want to turn it into something? Tell me what it goes with (rice, pasta, tortillas) and what you have.</p>', ['house'].concat(p.src || []));
         }
         if (v.length) return out('<p>' + vegLines() + '</p><p>Tell me what else is in the pan and what you want it to become.</p>', ['house']);
-        return out('<p>Tell me what\u2019s in the pan, where it\u2019s at, and what you want to end up with. For example: \u201cground beef, onions and peppers, beef still pink, want it over rice.\u201d</p>');
+        var o = out('<p><b>That isn\u2019t in ButterLore\u2019s kitchen notes yet, so I won\u2019t guess.</b> The notes cover cooking meat, seafood, tofu, eggs and veggies, turning a pan into a sauce or meal, and fixing sauces. Tell me what\u2019s in the pan, where it\u2019s at, and what you want to end up with, or tap one below.</p>');
+        o.chips = alternatives(); return o;
       }
       return followAlong(text);
     }
-    return { reply: reply, pan: function () { return pan; }, panName: panName, chips: chips };
+    return { reply: reply, sorry: sorry, pan: function () { return pan; }, panName: panName, chips: chips };
   }
 
   /* Tap planner (same rules as OnTheFly.plan in the iPhone app). */
@@ -353,7 +370,7 @@
     opts = opts || {};
     var K = window.BLKitchen || {};
     if (!document.querySelector('link[data-fly-css]')) {
-      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/butterlore/kitchen/fly.css?v=3'; l.setAttribute('data-fly-css', '');
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/butterlore/kitchen/fly.css?v=4'; l.setAttribute('data-fly-css', '');
       document.head.appendChild(l);
     }
     el.innerHTML = TEMPLATE;
@@ -370,13 +387,14 @@
     function bubble(m) {
       if (m.who === 'me') return '<div class="msg me">' + esc(m.text) + '</div>';
       var t = (m.timers || []).map(function (n) { return '<button type="button" class="btn sm ghost" data-timer="' + n + '">⏱ ' + n + ' min</button>'; }).join('');
-      return '<div class="msg chef">' + m.html + (t ? '<div class="tline">' + t + '</div>' : '') + sourceHtml(m.sources || []) + '</div>';
+      return '<div class="msg chef">' + m.html + (t ? '<div class="tline">' + t + '</div>' : '') + sourceHtml(m.sources || []) + (m.noNwym ? '' : '<button type="button" class="nwym" data-nwym>Not what you meant?</button>') + '</div>';
     }
     function render(scroll) {
       q('log').innerHTML = log.length ? log.map(bubble).join('') : '<div class="msg chef"><p><b>Cooking right now?</b> Tell me what\u2019s in the pan, where it\u2019s at, and what you want it to become. I\u2019ll keep up with every step: heat, minutes, how to tell it\u2019s done, and why.</p></div>';
       var pan = chef.pan();
       q('pan').textContent = pan.protein || pan.meatWord || pan.veg.length ? 'In your pan: ' + chef.panName() + (pan.plan ? ' \u00b7 ' + kb.finishById(pan.plan).name : '') : '';
-      q('chips').innerHTML = chef.chips().map(function (c) { return '<button type="button" class="chip">' + esc(c) + '</button>'; }).join('');
+      var lastMsg = log[log.length - 1], ch = lastMsg && lastMsg.chips ? lastMsg.chips : chef.chips();
+      q('chips').innerHTML = ch.map(function (c) { return '<button type="button" class="chip">' + esc(c) + '</button>'; }).join('');
       if (scroll) { var last = q('log').lastElementChild; if (last && last.scrollIntoView) last.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
     }
     function send(text) {
@@ -384,7 +402,7 @@
       log.push({ who: 'me', text: text });
       var r = chef.reply(text);
       if (/^start over$/i.test(text)) log = [{ who: 'me', text: text }];
-      log.push({ who: 'chef', html: r.html, sources: r.sources, timers: r.timers });
+      log.push({ who: 'chef', html: r.html, sources: r.sources, timers: r.timers, chips: r.chips });
       save(); render(true); q('ask').value = '';
     }
 
@@ -464,6 +482,11 @@
     el.addEventListener('click', function (e) {
       var b = e.target.closest('[data-timer]'); if (b) startTimer(+b.dataset.timer);
       var s = e.target.closest('[data-stop]'); if (s) { localTimers.splice(+s.dataset.stop, 1); tick(); }
+      if (e.target.closest('[data-nwym]') && chef) {
+        var r = chef.sorry();
+        log.push({ who: 'chef', html: r.html, sources: [], timers: [], chips: r.chips, noNwym: true });
+        save(); render(true); q('ask').focus();
+      }
     });
     setupVoice();
 
