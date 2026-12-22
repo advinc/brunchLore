@@ -162,13 +162,15 @@ The rest happens only when you use these features:
 - **City health inspection records:** when you look at inspections for a restaurant in New York City, Chicago or Austin, the restaurant's name and ZIP code go to that city's public data website to find its records. Nothing else about you is sent, though that site can see your IP address, like any website.
 - **A recipe site you choose:** when you add a recipe from a link, ButterLore loads that one page to read the recipe, the same as opening it in a browser.
 - **Apple App Store:** purchase and subscription information, if you buy ButterLore Plus. Handled by Apple; we never see your payment details.
+- **Game Center (optional):** if you are signed in to Apple's Game Center, your achievements, your best Chef showdown score and the number of dishes you have cooked go to Game Center, where other players can see leaderboard scores with your Game Center nickname. Handled by Apple.
+- **Apple Watch:** if you use the watch app, your shopping list travels between your own iPhone and watch.
 - **Emails to us (optional):** "Send us a topic" and "Suggest your store" each open a draft in your own email app. Nothing is sent unless you press Send. If you do, we receive what you wrote and the email address you send it from, like any email.
 
 ### Camera, microphone and photos
 
 ButterLore asks for these only when you record or pick a photo or video for your chef portfolio. They are saved inside the app on your device and leave it only when you tap Share.
 
-ButterLore also uses the microphone, with Apple's speech recognition, when you tap Talk in "Ask the chef". Your speech is turned into text on your iPhone or iPad, and the sound is not saved or sent anywhere. When you pause for about two seconds, it stops listening and passes your words to the chef in the app. It also stops when you leave the chat or the app.
+ButterLore also uses the microphone, with Apple's speech recognition, when you tap Talk in "Ask the chef" or the microphone button on a text box. Your speech is turned into text on your iPhone or iPad, and the sound is not saved or sent anywhere. Once you have spoken, listening stops by itself after a pause of a few seconds, and in the chef chat your words then go to the chef inside the app. If you speak a restaurant or grocery search, the words go to Apple Maps, the same as if you had typed them.
 
 ### Reminders
 
