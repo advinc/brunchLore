@@ -1,5 +1,5 @@
 /* ButterLore offline cache. Stores the app's own files on this device so it works without a connection. */
-const CACHE = 'butterlore-kitchen-v8';
+const CACHE = 'butterlore-kitchen-v9';
 const FILES = ['./', 'index.html', 'kitchen-app.css?v=2', 'app.js?v=5', 'pages.js?v=2', 'fly.js?v=5', 'fly.css?v=4', 'data.js?v=3', 'content/core.json?v=1', 'content/more.json?v=1', 'kitchen-knowledge.json?v=2', 'icon-192.png?v=2', 'manifest.webmanifest', '/butterlore/style.css?v=4', '/butterlore/img/icon.png', '/butterlore/fonts/nunito-latin.woff2'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('butterlore-kitchen-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });

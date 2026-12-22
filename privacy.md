@@ -8,7 +8,7 @@ description: "BrunchLore privacy policy: the site does not use cookies, analytic
 
 # Privacy policy
 
-*Last updated December 20, 2026*
+*Last updated December 21, 2026*
 
 This one policy covers the BrunchLore website and every app published under BrunchLore. Each app has its own section, so you can go straight to the one you use.
 
@@ -18,7 +18,7 @@ This one policy covers the BrunchLore website and every app published under Brun
 
 BrunchLore and its apps do not collect anything about you. They do not need an account, show ads, use analytics or track you, and we never sell data. What you put into an app stays on your device, and deleting the app deletes it.
 
-The one exception is BloomLore Pro, an optional paid feature you have to turn on yourself. It is explained in the [BloomLore section](#bloomlore-pro). BodyLore also has a workout for two, where your name and progress go straight to the phone you pair with. It is explained in the [BodyLore section](#bodylore-pair).
+Some optional features use other services, such as Apple Weather, Apple Maps or Game Center, and each app's section below says which ones. BodyLore also has a workout for two, where your name and progress go straight to the phone you pair with. It is explained in the [BodyLore section](#bodylore-pair).
 
 ## The BrunchLore website {#website}
 
@@ -74,14 +74,10 @@ Everything you add to BloomLore: plant names and details, photos, locations you 
 
 - **Apple Weather (WeatherKit) and Apple location services:** the city or place you typed for an outdoor plant, which Apple turns into an approximate location, so BloomLore can log that day's sun, rain and temperature. Handled by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
 - **PubChem** (U.S. National Library of Medicine): the name of a plant compound, such as "linalool", to show its formula and weight. Nothing about you or your plants is sent.
-- **brunchlore.com:** a small settings file that turns features on or off, and the latest plant guide, lore and photo credits (public files at brunchlore.com/bloomlore/guide/), checked at most every 6 hours. Nothing about you or your plants is sent; like any website, the server (GitHub Pages) may briefly log the request's IP address.
-- **Apple App Store:** purchase and subscription information, if you buy a subscription. Handled by Apple; we never see your payment details.
-
-### BloomLore Pro (optional) {#bloomlore-pro}
-
-BloomLore Pro is an optional paid subscription that adds AI research. It works only after you subscribe and turn on "Allow AI research" in Settings. When you ask for a Pro report, BloomLore sends that plant's photo, its details, the location you typed and its care log to our server. Our server sends them to Anthropic's Claude AI to write the report, then returns the report to your phone.
-
-Our server also receives a random device identifier and your App Store transaction ID, used only to confirm your subscription and to limit requests per subscriber. It keeps request counts and short-lived caches of general species information (for example, the chemistry of basil). It does not keep your photos or plant records after answering. Anthropic processes these requests under its [privacy policy](https://www.anthropic.com/legal/privacy). You can turn AI research off at any time in Settings.
+- **brunchlore.com:** the latest plant guide, lore and photo credits (public files at brunchlore.com/bloomlore/guide/), checked at most every 6 hours. Nothing about you or your plants is sent; like any website, the server (GitHub Pages) may briefly log the request's IP address.
+- **Apple App Store:** purchase and subscription information, if you buy BloomLore Plus. Handled by Apple; we never see your payment details.
+- **Game Center (optional):** if you are signed in to Apple's Game Center, your achievements and your Harvests and Watering streak scores go to Game Center, where other players can see leaderboard scores with your Game Center nickname. Handled by Apple.
+- **How-to links:** when you tap a YouTube or wikiHow button, your browser opens a search such as "how to mulch tomato plants". The rest of your plant's record is not in the link.
 
 ### Health information
 

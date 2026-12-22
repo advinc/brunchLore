@@ -23,6 +23,17 @@ layout: default
   <p>{{ crumb.text }}</p>
   <p class="src">Source: <a href="{{ crumb.source_url }}" rel="noopener noreferrer">{{ crumb.source_name }}</a></p>
 </aside>
+<section class="apps" aria-labelledby="apps-h">
+  <h2 id="apps-h">The -Lore apps</h2>
+  <p>Our apps are really just refocusing what your phone can already do on the task at hand.</p>
+  <ul>
+  {%- for s in site.data.spread -%}
+  {%- if s.kind == "lore" and s.hidden != true and s.url and s.url != "" and s.icon %}
+    <li><a href="{{ s.url | relative_url }}"><img src="{{ s.icon | relative_url }}" alt="" width="48" height="48" loading="lazy">{{ s.name }}</a></li>
+  {%- endif -%}
+  {%- endfor %}
+  </ul>
+</section>
 {% include promo.html %}
 <section class="list" aria-labelledby="more">
   <h2 id="more">More from the table</h2>
