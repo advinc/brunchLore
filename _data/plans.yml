@@ -1,0 +1,34 @@
+# BrunchLore creator plans, sold on the website through Stripe payment links (not through Apple).
+# Buy buttons, the promo and The Spread entry's wording switch on when `open` is true.
+# buy:    the plan's Stripe payment link (https://buy.stripe.com/...)
+# manage: Stripe's customer portal link, where people cancel or change a card
+open: false
+manage: ""
+plans:
+  - id: newsletter
+    name: Newsletter
+    price: $9 a month
+    renews: Renews every month at $9 until you cancel.
+    buy: ""
+    includes:
+      - Reuse up to 8 cards a month in your newsletter, blog or podcast notes
+      - Full archive and sources
+      - 'Credit line: "From BrunchLore"'
+  - id: trivia
+    name: Trivia night
+    price: $19 a month
+    renews: Renews every month at $19 until you cancel.
+    buy: ""
+    includes:
+      - A new ready-to-read trivia pack each month, 40 fact-checked questions
+      - Question, answer and a one-line "fun fact" for the host
+      - Use it at bars, clubs, fundraisers and parties
+  - id: classroom
+    name: Classroom and library
+    price: $29 a year
+    renews: Renews every year at $29 until you cancel.
+    buy: ""
+    includes:
+      - Print and project any card for lessons and displays
+      - Sources ready for student research
+      - Use across your whole school or branch

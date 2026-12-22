@@ -1,0 +1,59 @@
+---
+layout: default
+title: This month's trivia pack
+permalink: /license/pack/
+noindex: true
+sitemap: false
+description: "The monthly BrunchLore trivia pack for Trivia night plan members."
+---
+<section class="page plug pack">
+  <h1>This month's trivia pack</h1>
+  <p id="pack-month" class="count" aria-live="polite">Setting the table…</p>
+  <p class="pack-bar"><button class="promo-go" type="button" id="pack-print">Print</button> <button class="promo-go" type="button" id="pack-prev">Earlier pack</button> <button class="promo-go" type="button" id="pack-next">Later pack</button></p>
+  <div id="pack"></div>
+  <p class="count">For Trivia night plan members. Tell the room it is "From BrunchLore". <a href="{{ '/license/' | relative_url }}#rules">Plan rules</a></p>
+  <noscript><p>This page needs JavaScript to deal out the questions.</p></noscript>
+</section>
+<script>
+(function () {
+  // Month 0 is December 2026. Packs repeat only after the whole list has been used.
+  var packs = {{ site.data.trivia_packs | jsonify }}, bank = {};
+  var now = new Date();
+  var current = Math.max(0, (now.getFullYear() - 2026) * 12 + now.getMonth() - 11), month = current;
+  var box = document.getElementById("pack"), prev = document.getElementById("pack-prev"), next = document.getElementById("pack-next");
+  function el(tag, text, parent) { var e = document.createElement(tag); if (text) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+  // The correct answer comes first in the bank, so deal the choices in an order that stays the same for each question.
+  function deal(q) {
+    var n = 0, i, a = q.answers.slice(), right = a[0];
+    for (i = 0; i < q.id.length; i++) n = (n * 31 + q.id.charCodeAt(i)) >>> 0;
+    for (i = a.length - 1; i > 0; i--) { n = (n * 1103515245 + 12345) >>> 0; var j = (n >>> 8) % (i + 1), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return { list: a, letter: "ABCD".charAt(a.indexOf(right)), right: right };
+  }
+  function show() {
+    var ids = packs[month % packs.length], first = new Date(2026, 11 + month, 1);
+    document.getElementById("pack-month").textContent = first.toLocaleDateString("en-US", { month: "long", year: "numeric" }) + ", 40 questions in four rounds";
+    prev.disabled = month === 0; next.disabled = month === current;
+    box.textContent = "";
+    [0, 10, 20, 30].forEach(function (from, r) {
+      var d = el("details", "", box); d.open = r === 0;
+      el("summary", "Round " + (r + 1), d);
+      var ol = el("ol", "", d); ol.start = from + 1;
+      ids.slice(from, from + 10).forEach(function (id) {
+        var q = bank[id]; if (!q) return;
+        var li = el("li", "", ol), c = deal(q);
+        el("p", q.q, li).className = "pack-q";
+        el("p", c.list.map(function (t, i) { return "ABCD".charAt(i) + ". " + t; }).join("   "), li).className = "pack-choices";
+        var a = el("p", "", li); el("strong", "Answer: " + c.letter + ". " + c.right, a); a.appendChild(document.createTextNode(". " + q.fact));
+        var s = el("p", "Source: ", li), l = el("a", q.source.name, s); s.className = "pack-src"; l.href = q.source.url; l.rel = "noopener";
+      });
+    });
+  }
+  prev.onclick = function () { if (month > 0) { month--; show(); } };
+  next.onclick = function () { if (month < current) { month++; show(); } };
+  document.getElementById("pack-print").onclick = function () { window.print(); };
+  window.addEventListener("beforeprint", function () { box.querySelectorAll("details").forEach(function (d) { d.open = true; }); });
+  fetch("/trivia.json").then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (j) {
+    j.questions.forEach(function (q) { bank[q.id] = q; }); show();
+  }).catch(function () { document.getElementById("pack-month").textContent = "The pack did not load. Check your connection and reload the page."; });
+})();
+</script>

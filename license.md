@@ -4,6 +4,7 @@ title: BrunchLore for creators
 permalink: /license/
 description: "A creator plan for newsletters, trivia nights, classes and shows: reuse fact-checked BrunchLore history cards in your own work, with credit."
 ---
+{% assign shop = site.data.plans %}
 <section class="page plug" markdown="1">
 
 # BrunchLore for creators
@@ -12,42 +13,35 @@ You write a newsletter, host a trivia night, teach a class or run a show. You ne
 
 A creator plan lets you reuse those cards in your own work, with credit to BrunchLore. Think of it like a radio station paying to play a song.
 
-<p class="soon-banner"><b>Opening soon.</b> Plans are not on sale yet. Email <a href="mailto:hello@brunchlore.com?subject=Creator%20plan%20early%20list">hello@brunchlore.com</a> to join the early list, and you will hear first when they open.</p>
+{% unless shop.open %}<p class="soon-banner"><b>Opening soon.</b> Plans are not on sale yet. Email <a href="mailto:hello@brunchlore.com?subject=Creator%20plan%20early%20list">hello@brunchlore.com</a> to join the early list, and you will hear first when they open.</p>{% endunless %}
 
-## Planned plans
+## Pick a plan
 
 <div class="plans">
-<div class="plan" markdown="1">
-### Newsletter
-**$9 a month (planned)**
+{% for p in shop.plans %}<div class="plan" id="{{ p.id }}">
+<h3>{{ p.name }}</h3>
+<p><strong>{{ p.price }}</strong></p>
+<ul>{% for i in p.includes %}<li>{{ i }}</li>{% endfor %}</ul>
+{% if shop.open and p.buy != "" %}<p class="plan-terms">{{ p.renews }}</p>
+<a class="promo-go" href="{{ p.buy }}" rel="noopener" aria-label="Buy the {{ p.name }} plan, {{ p.price }}">Buy this plan</a>{% endif %}
+</div>
+{% endfor %}</div>
 
-- Reuse up to 8 cards a month in your newsletter, blog or podcast notes
-- Full archive and sources
-- Credit line: "From BrunchLore"
-</div>
-<div class="plan" markdown="1">
-### Trivia night
-**$19 a month (planned)**
-
-- A ready-to-read trivia pack each week, built from the cards
-- Question, answer and a one-line "fun fact" for the host
-- Use it at bars, clubs, fundraisers and parties
-</div>
-<div class="plan" markdown="1">
-### Classroom and library
-**$29 a year (planned)**
-
-- Print and project any card for lessons and displays
-- Sources ready for student research
-- Use across your whole school or branch
-</div>
-</div>
+{% if shop.open %}You pay on Stripe's secure checkout page, not through Apple. Your plan renews by itself until you cancel, and you can [cancel any time]({% if shop.manage != "" %}{{ shop.manage }}{% else %}mailto:hello@brunchlore.com?subject=Cancel%20my%20creator%20plan{% endif %}). By buying, you agree to the plan rules below.{% endif %}
 
 ## What every plan includes
 
 - Cards that are checked against university, museum, library and government sources, never a rumor mill
 - Updates and corrections when a source changes
-- A simple promise: we do not sell or share anything about you
+- A simple promise: we never sell anything about you. Stripe handles the payment, and [our privacy page](/privacy/#creator-plans) says what we can see
+
+## The plan rules {#rules}
+
+- **Credit us.** Put "From BrunchLore" beside anything you reuse, with a link to brunchlore.com where links work.
+- **Use it in your own work.** You can shorten a card to fit, as long as the facts and quotes stay true to it. Please don't resell the cards or packs, or publish them as a collection of their own.
+- **After you cancel,** your plan runs to the end of the time you paid for. Anything you already published can stay up. New reuse stops.
+- **The facts.** We check every card, and we fix mistakes on the card itself. Pictures and quotes that belong to someone else stay theirs.
+- **Something wrong?** Email [hello@brunchlore.com](mailto:hello@brunchlore.com).
 
 Just want the card of the day on your site? That part is free. Grab the [free widget]({{ '/widget/' | relative_url }}).
 

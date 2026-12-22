@@ -124,6 +124,14 @@
   url: /app/
   status: live
   in_menu: false     # folded into the BrunchLore row's Android button
+- id: creators
+  kind: brunchlore
+  name: Creator plans
+  emoji: "🎤"
+  color: "#FFB703"
+  blurb: "Reuse our cards in your newsletter, trivia night or class"
+  url: /license/
+  status: live
 - id: instagram
   kind: brunchlore
   name: Instagram

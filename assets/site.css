@@ -160,3 +160,16 @@ a { color: var(--num); }
 .apps a { display: grid; justify-items: center; gap: 5px; color: var(--text); text-decoration: none; font-size: 12px; font-weight: 600; }
 .apps a:hover, .apps a:focus-visible { text-decoration: underline; }
 .apps img { border-radius: 12px; }
+/* Creator plans: buy buttons and the monthly trivia pack */
+.plan { display: flex; flex-direction: column; }
+.plan .promo-go { justify-content: center; margin: auto 0 8px; }
+.plan-terms { font-size: 13px; color: var(--muted); }
+.pack-bar .promo-go { border: 0; cursor: pointer; font-family: inherit; }
+.pack-bar .promo-go:disabled { opacity: .4; cursor: default; }
+.pack summary { cursor: pointer; font: 700 21px "Space Grotesk", sans-serif; min-height: 44px; }
+.pack li { margin: 0 0 18px; break-inside: avoid; }
+.pack li p { margin: 0 0 4px; }
+.pack-q { font-weight: 600; }
+.pack-choices { white-space: pre-wrap; }
+.pack-src { font-size: 13px; color: var(--muted); }
+@media print { .top, .foot, .skip, .pack-bar { display: none !important; } body { background: #fff; color: #000; font-size: 12pt; } .pack a, .pack-src, .pack .count { color: #333; } }

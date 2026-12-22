@@ -18,7 +18,7 @@ This one policy covers the BrunchLore website and every app published under Brun
 
 BrunchLore and its apps do not collect anything about you. They do not need an account, show ads, use analytics or track you, and we never sell data. What you put into an app stays on your device, and deleting the app deletes it.
 
-Some optional features use other services, such as Apple Weather, Apple Maps or Game Center, and each app's section below says which ones. BodyLore also has a workout for two, where your name and progress go straight to the phone you pair with. It is explained in the [BodyLore section](#bodylore-pair). Buying BleepLore Plus in Chrome means giving the payment service your email address, as the [BleepLore section](#bleeplore) explains.
+Some optional features use other services, such as Apple Weather, Apple Maps or Game Center, and each app's section below says which ones. BodyLore also has a workout for two, where your name and progress go straight to the phone you pair with. It is explained in the [BodyLore section](#bodylore-pair). Buying BleepLore Plus in Chrome means giving the payment service your email address, as the [BleepLore section](#bleeplore) explains. Buying a [creator plan](#creator-plans) works the same way.
 
 ## Apple Watch {#watch}
 
@@ -45,6 +45,10 @@ BrunchLore changes colors with the time of day. Your browser reads its own clock
 ### Sharing
 
 The "Share this card" button opens your device's own share menu or copies the link. The WhatsApp, Facebook, X, Pinterest, text and email buttons are plain links: nothing from those companies loads on BrunchLore, so they learn nothing about your visit unless you tap one, and then only what their own site collects.
+
+### Creator plans {#creator-plans}
+
+If you buy a [creator plan](/license/), you pay on a page run by Stripe, a payment company. Stripe asks for your email address and payment details, and may ask for a billing address. We can see your name, email address, billing address if you gave one, which plan you bought and the last four digits of your card. We never see the full card number. We use this only to run your plan, answer you and keep the tax records the law asks for, and we never sell it. Stripe also uses the information as its own [privacy policy](https://stripe.com/privacy) describes. Nothing from Stripe loads on brunchlore.com, so Stripe learns nothing about your visit unless you tap a buy or manage link.
 
 ### Our host
 
