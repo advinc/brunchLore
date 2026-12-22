@@ -20,6 +20,10 @@ BrunchLore and its apps do not collect anything about you. They do not need an a
 
 Some optional features use other services, such as Apple Weather, Apple Maps or Game Center, and each app's section below says which ones. BodyLore also has a workout for two, where your name and progress go straight to the phone you pair with. It is explained in the [BodyLore section](#bodylore-pair).
 
+## Apple Watch {#watch}
+
+Some of our apps also have an Apple Watch app. What the two share, such as a list, a saved card or a finished task, travels only between your own iPhone and watch, through Apple's own connection. It does not come to us.
+
 ## The BrunchLore website {#website}
 
 ### What we collect
@@ -29,6 +33,10 @@ Nothing. This site does not have accounts, comments, sign-up forms, ads, analyti
 ### The weather on the BowerLore page
 
 The [BowerLore page](/bowerlore/) can show today's weather, but only if you ask for it. When you choose a city, or tap "Use where I am" and allow it, your browser sends that place to the U.S. National Weather Service (weather.gov) to get the forecast. Your own location is rounded to about 7 miles (11 km) first. Like any web server, theirs also sees your IP address. We never receive or keep your location.
+
+### Voice typing
+
+Some of our websites have a microphone button on their text boxes. It is off until you tap it and agree. Your browser then turns your speech into text, and some browsers send the sound to their own service, such as Google or Apple, to do that. The page receives only the words, and we never receive the sound.
 
 ### The color theme
 
@@ -230,7 +238,7 @@ BricoLore is a paper doll, sewing and crafts app for kids and families. It does 
 - **Photos** you choose, for example a drawing for a "My own" character, are used on screen and stay on your device. BricoLore uses the camera or your photo library only when you pick a picture, and saves to Photos only when you ask.
 - **Files** you print, save or share, such as pattern PDFs, doll pictures and songs, go only where you send them with your device's share menu.
 - **Speech:** if you turn on the voice in the music studio, your device reads the words aloud itself. BricoLore does not use the microphone.
-- **Runway contest with friends (optional):** if you choose to play with friends, BricoLore uses Apple's Game Center. Game Center shows your Game Center nickname to the friends you invite, or to people nearby you choose to play with. Only the outfits travel between players (which doll, clothes and colors), plus the stars each player gives. Photos, drawings and typed words are never sent. There isn't any chat. Your wins can appear on a Game Center leaderboard. Game Center is run by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/), and grown-ups can limit or turn off multiplayer games for a child in Screen Time. Playing on the same phone does not use Game Center at all. We do not receive any of this.
+- **Runway contest with friends (optional):** if you choose to play with friends, BricoLore uses Apple's Game Center. Game Center shows your Game Center nickname to the friends you invite, or to people nearby you choose to play with. Only the outfits travel between players (which doll, clothes and colors), plus the stars each player gives. Photos, drawings and typed words are never sent. There isn't any chat. Your wins and the awards you earn can appear in Game Center. Game Center is run by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/), and grown-ups can limit or turn off multiplayer games for a child in Screen Time. Playing on the same phone does not use Game Center at all. We do not receive any of this.
 - **The widget** shows a daily idea, fact or tip that is built into the app. It does not go online.
 - **Links** to other websites, such as free sewing guides, museums, thrift stores and eBay searches, open in Safari only after a grown-up answers a question. Those sites have their own privacy policies.
 
