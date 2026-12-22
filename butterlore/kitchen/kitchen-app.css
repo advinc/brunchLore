@@ -319,7 +319,7 @@ h1.title{font-size:30px;margin:0 0 8px}
 .foot{padding-top:10px;gap:0 14px;font-size:13px}.foot a{padding:5px 0}
 .count.big span{min-width:54px;font-size:26px;padding:6px}.count{margin:6px 0}
 @media (min-width:800px){
-  main{padding-bottom:24px}main.home{max-width:1000px}.secs:not(.mini):not(.one){grid-template-columns:1fr 1fr}.secs.mini{grid-template-columns:repeat(8,1fr)}
+  main{padding-bottom:8px}.secs.mini{margin-top:8px}main.home{max-width:1000px}.secs:not(.mini):not(.one){grid-template-columns:1fr 1fr}.secs.mini{grid-template-columns:repeat(8,1fr)}
   .today{min-height:170px;padding:18px;border-radius:24px}.today b{font-size:30px}.hero,.hero.solid{min-height:200px;padding-top:56px;border-radius:26px}.hero h1{font-size:32px}
   .recipe:has(>.card){display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;align-items:start}.recipe>*+*{margin-top:0!important}.recipe>:not(.card){grid-column:1/-1}
 }
