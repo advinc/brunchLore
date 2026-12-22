@@ -260,7 +260,7 @@ BleepLore is a browser extension for Chrome and Safari, and an iPhone, iPad and 
 
 ### What stays on your device
 
-Everything BleepLore reads and changes. It looks at the text of the page you have open, and at video captions while they are on screen, and makes its swaps right there on your device. The pages you read, the words you type and the captions are never sent to us or anyone else, and BleepLore does not use any analytics or tracking. Your settings, your own word list, the family PIN (saved only as a scrambled code) and the swear-jar count are kept in your browser's storage. The swear jar saves only a number, never the words. Removing BleepLore erases all of it.
+Everything BleepLore reads and changes. It looks at the text of the page you have open and at the captions of the video you are watching, and makes its swaps right there on your device. On YouTube, it asks YouTube again for the caption file the video already uses, so it can mute on time. The pages you read, the words you type and the captions are never sent to us or anyone else, and BleepLore does not use any analytics or tracking. Your settings, your own word list, the family PIN (saved only as a scrambled code) and the swear-jar count are kept in your browser's storage. The swear jar saves only a number, never the words. Removing BleepLore erases all of it.
 
 ### BleepLore Plus
 
