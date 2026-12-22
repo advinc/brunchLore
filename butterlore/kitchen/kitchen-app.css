@@ -309,17 +309,17 @@ h1.title{font-size:30px;margin:0 0 8px}
 .pick{padding:6px 14px}.fold>summary{min-height:42px;padding:3px 0}.fold>summary h2{font-size:18px}.head h2{font-size:20px}
 .card>summary{padding:10px 16px;min-height:50px}.card::before{top:12px;bottom:12px}
 /* An open fold never gets taller than about half a screen: long text scrolls inside it. */
-.card>div,.fold>div,.cap{max-height:min(52vh,460px);overflow-y:auto;scrollbar-width:thin}.fold>div:has(>.sw){overflow:visible}
+.card>div,.fold>div,.cap{max-height:min(48vh,440px);overflow-y:auto;scrollbar-width:thin}.fold>div:has(>.sw){overflow:visible}
 .peek{display:inline-flex;width:auto;padding:0;background:none;margin-left:6px}.peek span{width:30px;height:30px;font-size:17px}.shelfhead{margin-bottom:0}
 .today{min-height:150px;padding:14px;border-radius:22px}.today b{font-size:22px}
 .stat{padding:7px 4px}.stat .em{font-size:18px}.stat b{font-size:18px}
 .hero{min-height:190px;padding:64px 16px 14px;gap:6px;border-radius:0 0 28px 28px}.hero h1{font-size:26px}.hero .em{font-size:46px}.credit{margin:5px 0 0;font-size:12px}
-.cookbar{position:static;margin:0;max-width:none}.recipe .card>div{max-height:34vh}.capped{max-height:60vh;overflow-y:auto}.capped .stat .em{font-size:30px!important}.capped img{width:44px;height:44px}.btn.big{min-height:52px}
+.cookbar{position:static;margin:0;max-width:none}.recipe .card>div{max-height:34vh}.capped{max-height:55vh;overflow-y:auto}.capped .stat .em{font-size:30px!important}.capped img{width:44px;height:44px}.btn.big{min-height:52px}
 .empty{padding:12px}.empty .em{font-size:36px}.empty h2{font-size:18px}
 .foot{padding-top:10px;gap:0 14px;font-size:13px}.foot a{padding:5px 0}
 .count.big span{min-width:54px;font-size:26px;padding:6px}.count{margin:6px 0}
 @media (min-width:800px){
-  main{padding-bottom:24px}main.home{max-width:1000px}.secs:not(.mini):not(.one){grid-template-columns:1fr 1fr}.secs.mini{grid-template-columns:repeat(8,1fr)}
+  main{padding-bottom:8px}.secs.mini{margin-top:8px}main.home{max-width:1000px}.secs:not(.mini):not(.one){grid-template-columns:1fr 1fr}.secs.mini{grid-template-columns:repeat(8,1fr)}
   .today{min-height:170px;padding:18px;border-radius:24px}.today b{font-size:30px}.hero,.hero.solid{min-height:200px;padding-top:56px;border-radius:26px}.hero h1{font-size:32px}
   .recipe:has(>.card){display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;align-items:start}.recipe>*+*{margin-top:0!important}.recipe>:not(.card){grid-column:1/-1}
 }
