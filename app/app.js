@@ -115,7 +115,7 @@
     return '<p class="when">' + esc(currentPalette().when + ": " + currentPalette().name) + '</p>' +
       '<div class="today"><div>' + cardHTML(p, "Today\u2019s card", true) + actionsHTML(p) + '</div>' +
       (favs.length ? '<section class="list"><h3>Reader favorites this week</h3>' + favs.map(function (f, i) { return rowHTML(f, i + 1); }).join("") + '</section>' : "") + '</div>' +
-      installHTML();
+      (installHTML() || (standalone ? "" : '<p class="muted center">On Android or a Chromebook? Use it right here in your browser, free.</p>'));
   }
   function topics() {
     var ts = TOPICS.filter(function (t) { return settings.afterHours || !t.cheeky; });

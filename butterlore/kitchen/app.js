@@ -98,7 +98,7 @@
   const back = (label) => `<button class="round" data-act="back" aria-label="${label || 'Back'}">‹</button>`;
   const page = (title, body, right) => bar_(back(), right) + `<h1 class="title">${title}</h1><div class="stack">${body}</div>`;
   const bloom = () => `<a class="banner gloss live" href="/bloomlore/" style="--a:${C.herb};--b:${C.teal};--d:#2f8a3d;--e:${C.herb};--s:${C.herb}"><span class="em" aria-hidden="true">🌱</span><span><b>Grow your own with BloomLore</b><small>Our gardening app</small></span><span aria-hidden="true">›</span></a>`;
-  const foot = () => '<nav class="foot" aria-label="More from ButterLore"><a href="/butterlore/">🧈 App</a><a href="support/">🙋 Help</a><a href="privacy/">🔒 Private: it all stays on this device</a><a href="#credits">📷 Credits</a><a href="/bloomlore/">🌱 BloomLore</a><a href="/">🥞 BrunchLore</a></nav>';
+  const foot = () => '<p class="anyw">On Android or a Chromebook? Use it right here in your browser, free.</p><nav class="foot" aria-label="More from ButterLore"><a href="/butterlore/">🧈 App</a><a href="support/">🙋 Help</a><a href="privacy/">🔒 Private: it all stays on this device</a><a href="#credits">📷 Credits</a><a href="/bloomlore/">🌱 BloomLore</a><a href="/">🥞 BrunchLore</a></nav>';
 
   let toastTimer;
   function toast(msg) {

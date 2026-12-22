@@ -175,7 +175,7 @@
     bar({ title: 'My garden', doc: 'BloomLore plant guide' });
     const cols = W ? 7 : 4, order = [...due, ...mine.filter(p => wateredToday(p.id))], cap = W ? 4 : short() ? 1 : 2;
     const tasks = n ? `<section class="today"><h3>Today <small>${n - due.length} of ${n} done</small></h3>${order.slice(0, cap).map(task).join('')}${n > cap ? `<button class="link" data-open="tasks">Show all ${n}</button>` : ''}</section>`
-      : `<section class="empty">${ic('leaf')}<b>Your garden is empty</b><p>Add a plant by name for its care plan, harvest timeline, chemistry, history and market guide.</p><button class="primary" data-open="add">Add a plant</button></section>`;
+      : `<section class="empty">${ic('leaf')}<b>Your garden is empty</b><p>Add a plant by name for its care plan, harvest timeline, chemistry, history and market guide. <strong>On Android or a Chromebook? Use it right here, free.</strong></p><button class="primary" data-open="add">Add a plant</button></section>`;
     const card = p => `<a class="pcard" href="#/plant/${p.id}">${thumb(p.id, 44)}<em class="pill${wateredToday(p.id) ? '' : ' warn'}">${wateredToday(p.id) ? 'Watered' : 'Check soil'}</em><b>${esc(p.common)}</b><i>${esc(p.scientific)}</i></a>`;
     const sug = p => `<button class="pcard sug" data-add="${p.id}">${thumb(p.id, 44)}${ic('plus')}<small>Try growing</small><b>${esc(p.common)}</b></button>`;
     const shelf = `<section class="mine"><h3>${n ? 'Plants' : 'Try growing'}</h3><div class="shelf">${mine.map(card).join('')}${tryThese(Math.max(3, (W ? 8 : 6) - n)).map(sug).join('')}</div></section>`;

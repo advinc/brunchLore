@@ -64,7 +64,7 @@
 <div class="group"><a class="set" href="#see"><span class="em">📱</span><span><b>See it</b></span></a><a class="set" href="#plus"><span class="em">🧈</span><span><b>Free to try, with ButterLore Plus</b></span></a><a class="set" href="/butterlore/history/"><span class="em">📜</span><span><b>Food history</b></span></a><a class="set" href="/butterlore/support/"><span class="em">🙋</span><span><b>Help</b></span></a><a class="set" href="/privacy/#butterlore"><span class="em">🔒</span><span><b>Privacy</b></span></a></div>
 </section>
 </div>
-<footer class="legal">App Store is a service mark of Apple Inc. ButterLore is part of <a href="/">BrunchLore</a>. This page does not use ads, trackers or cookies.</footer>
+<footer class="legal"><b>On Android or a Chromebook? <a href="/butterlore/kitchen/">Use the web kitchen</a>, free.</b> App Store is a service mark of Apple Inc. ButterLore is part of <a href="/">BrunchLore</a>. This page does not use ads, trackers or cookies.</footer>
 <script src="/assets/lore-app.js?v=1"></script>
 <script src="/butterlore/site.js?v=2" defer></script>
 <script>fetch('/butterlore/history.json',{cache:'no-cache'}).then(r=>r.json()).then(f=>{const d=new Date(),k=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),m=f.items.filter(x=>x.date<=k).sort((a,b)=>a.date<b.date?1:-1);if(!m[0])return;const t=(i,v)=>{document.getElementById(i).textContent=v};t('ht',m[0].title);t('hx',m[0].detail);t('hy',(m[0].sources[0]?'Source: '+m[0].sources[0].publisher+' · ':'')+'See all '+m.length+' ›')}).catch(()=>{})</script>
