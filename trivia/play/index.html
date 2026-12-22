@@ -3,6 +3,7 @@ layout: default
 title: BrunchLore Trivia challenge
 permalink: /trivia/play/
 ---
+<script src="{{ '/assets/lore-plus.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <section class="page tv" id="tv" aria-live="polite">
   <h1 id="tv-title">BrunchLore Trivia</h1>
   <p id="tv-intro">Setting the table&hellip;</p>
@@ -22,6 +23,9 @@ permalink: /trivia/play/
 .tv .tv-btn { display:inline-block; font: inherit; font-weight:700; padding:.8rem 1.4rem; border-radius:999px; border:0; background: var(--share); color: var(--onShare); cursor:pointer; text-decoration:none; margin:.3rem .4rem .3rem 0; }
 .tv .tv-btn.ghost { background: transparent; color: var(--text); border:1px solid var(--line); }
 .tv .tv-big { font-size: 3rem; font-weight: 800; margin: .2rem 0; }
+.tv .tv-more { border-top:1px solid var(--line); margin-top:1.2rem; }
+.tv .tv-pick { display:flex; flex-wrap:wrap; gap:.5rem; }
+.tv .tv-pick select { font: inherit; min-height:44px; padding:0 .8rem; border-radius:999px; border:1px solid var(--line); background: var(--ground); color: var(--text); }
 .tv .tv-src { font-size:.85rem; color: var(--muted); }
 .tv .tv-q:focus { outline: none; }
 /* Short laptop windows: answers sit two by two, so the question and all answers fit. */
@@ -29,7 +33,7 @@ permalink: /trivia/play/
 </style>
 <script>
 (function () {
-  var SECONDS = 20, SAMPLER = 5;
+  var SECONDS = 20, ROUND = 10;
   var root = document.getElementById("tv");
   var params = new URLSearchParams(location.search);
   var ids = (params.get("q") || "").split(".").filter(Boolean).slice(0, 20);
@@ -37,6 +41,8 @@ permalink: /trivia/play/
   var theirRight = parseInt(params.get("c"), 10);
   var theirName = (params.get("n") || "").trim().slice(0, 24);
   var appURL = "https://apps.apple.com/us/app/brunchlore/id6847823691";
+  // Same as the iPhone app: the daily round and friends' challenges are free, and Bottomless Trivia is the paid part.
+  var plus = window.LorePlus && LorePlus.live ? LorePlus.app("brunchlore") : null, bank = null, bottomless = false, filter = { cat: "", era: "", region: "" };
   var round = [], i = 0, score = 0, right = 0, timer = null, askedAt = 0, answered = false;
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -44,30 +50,64 @@ permalink: /trivia/play/
   function shuffle(a) { for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
   function safeURL(u) { return /^https:\/\//.test(u || "") ? u : null; }
 
-  fetch("/trivia.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (bank) {
+  fetch("/trivia.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (got) {
+    bank = got;
     var byId = {}; bank.questions.forEach(function (q) { byId[q.id] = q; });
     if (ids.length) {
       round = ids.map(function (id) { return byId[id]; }).filter(Boolean);
     } else {
-      // Web sampler: five questions, the same for everyone today. The app has the full daily round.
-      var seed = 0, day = new Date().toISOString().slice(0, 10);
-      for (var c = 0; c < day.length; c++) seed = (seed * 31 + day.charCodeAt(c)) >>> 0;
-      var rand = function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-      var pool = bank.questions.filter(function (q) { return !q.after_hours; }).sort(function (a, b) { return a.id < b.id ? -1 : 1; });
-      for (var k = pool.length - 1; k > 0; k--) { var j = Math.floor(rand() * (k + 1)); var t = pool[k]; pool[k] = pool[j]; pool[j] = t; }
-      round = pool.slice(0, SAMPLER);
+      round = daily();
     }
-    round = round.map(function (q) { return { q: q, order: shuffle(q.answers.map(function (_, k) { return k; })) }; });
+    round = deal(round);
     intro();
   }).catch(function () {
     clear(); root.appendChild(el("h1", null, "BrunchLore Trivia"));
     root.appendChild(el("p", null, "The questions did not load. Check your connection and refresh."));
   });
 
+  function deal(questions) { return questions.map(function (q) { return { q: q, order: shuffle(q.answers.map(function (_, k) { return k; })) }; }); }
+  // Today's free round: ten questions, picked with the same steps as the iPhone app (SeededGenerator in TriviaModels.swift),
+  // so the web and the app ask the same ones. BigInt because the app counts in 64 bits.
+  function daily() {
+    var M = (1n << 64n) - 1n, d = new Date(), h = 0xcbf29ce484222325n;
+    var day = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2), seed = "brunchlore-daily-" + day;
+    for (var c = 0; c < seed.length; c++) h = ((h ^ BigInt(seed.charCodeAt(c))) * 0x100000001b3n) & M;
+    function next() { h = (h + 0x9E3779B97F4A7C15n) & M; var z = h; z = ((z ^ (z >> 30n)) * 0xBF58476D1CE4E5B9n) & M; z = ((z ^ (z >> 27n)) * 0x94D049BB133111EBn) & M; return z ^ (z >> 31n); }
+    function below(n) { n = BigInt(n); var m = next() * n; if ((m & M) < n) { var t = ((1n << 64n) - n) % n; while ((m & M) < t) m = next() * n; } return Number(m >> 64n); }
+    var pool = bank.questions.filter(function (q) { return !q.after_hours; }).sort(function (a, b) { return a.id < b.id ? -1 : 1; });
+    for (var k = 0, left = pool.length; left > 1; k++, left--) { var j = k + below(left), t = pool[k]; pool[k] = pool[j]; pool[j] = t; }
+    return pool.slice(0, ROUND);
+  }
+
+  function matching() { return bank.questions.filter(function (q) { return Object.keys(filter).every(function (k) { return !filter[k] || q[k] === filter[k]; }); }); }
+  // A Bottomless round skips questions seen lately in this browser while there are enough others.
+  function pour() {
+    if (plus.limited()) { plus.open(); return; }
+    var seen = []; try { seen = JSON.parse(localStorage.getItem("bl.triviaRecent")) || []; } catch (e) {}
+    var pool = matching(), fresh = pool.filter(function (q) { return seen.indexOf(q.id) < 0; });
+    var picked = shuffle(fresh.length >= ROUND ? fresh : pool).slice(0, ROUND);
+    try { localStorage.setItem("bl.triviaRecent", JSON.stringify(picked.map(function (q) { return q.id; }).concat(seen).slice(0, 200))); } catch (e) {}
+    ids = []; bottomless = true; round = deal(picked); i = 0; score = 0; right = 0; ask();
+  }
+  function bottomlessBox() {
+    if (!plus) return;
+    var box = el("section", "tv-more"), row = el("div", "tv-pick"), count = el("p", "tv-src"), b = el("button", "tv-btn ghost", (plus.limited() ? "\uD83D\uDD12 " : "") + "Play a round");
+    function tally() { var n = matching().length; count.textContent = n ? n + (n === 1 ? " question" : " questions") : "Nothing matches that mix yet. Try a wider topic."; b.disabled = !n; }
+    box.appendChild(el("h2", null, "Bottomless Trivia"));
+    box.appendChild(el("p", null, "Every question in the bank, any topic you like, as many rounds as you want."));
+    [["cat", "Topic"], ["era", "Era"], ["region", "Place"]].forEach(function (f) {
+      var s = el("select"); s.setAttribute("aria-label", f[1]); s.appendChild(new Option(f[1] + ": all", ""));
+      Array.from(new Set(bank.questions.map(function (q) { return q[f[0]]; }).filter(Boolean))).sort().forEach(function (v) { s.appendChild(new Option(v, v)); });
+      s.value = filter[f[0]]; s.addEventListener("change", function () { filter[f[0]] = s.value; tally(); }); row.appendChild(s);
+    });
+    b.addEventListener("click", pour); tally();
+    box.appendChild(row); box.appendChild(count); box.appendChild(b); root.appendChild(box);
+  }
+
   function intro() {
     clear();
     var challenged = ids.length && !isNaN(theirScore);
-    root.appendChild(el("h1", null, challenged ? (theirName || "A friend") + " challenged you" : ids.length ? "BrunchLore Trivia" : "Today\u2019s trivia sampler"));
+    root.appendChild(el("h1", null, challenged ? (theirName || "A friend") + " challenged you" : ids.length ? "BrunchLore Trivia" : "Today\u2019s free round"));
     if (challenged) {
       var p = el("p", null, (theirName || "Your friend") + " scored " + theirScore + " points" + (isNaN(theirRight) ? "" : " (" + theirRight + " of " + round.length + " right)") + ". Same questions, your turn.");
       root.appendChild(p);
@@ -76,6 +116,7 @@ permalink: /trivia/play/
     var go = el("button", "tv-btn", "Start");
     go.addEventListener("click", function () { i = 0; score = 0; right = 0; ask(); });
     root.appendChild(go);
+    bottomlessBox();
     if (!round.length) { go.disabled = true; root.appendChild(el("p", null, "This challenge link looks incomplete. Ask your friend to send it again.")); }
   }
 
@@ -157,8 +198,9 @@ permalink: /trivia/play/
       else if (navigator.clipboard) { navigator.clipboard.writeText(text + " " + link).then(function () { share.textContent = "Link copied"; }); }
     });
     root.appendChild(share);
-    if (ids.length) { var again = el("a", "tv-btn ghost", "Try today\u2019s sampler"); again.href = "/trivia/play/"; root.appendChild(again); }
-    var app = el("p"); var a = el("a", null, "Get the free daily round and Bottomless Trivia in the BrunchLore iPhone app"); a.href = appURL; app.appendChild(a); root.appendChild(app);
+    if (ids.length || bottomless) { var again = el("a", "tv-btn ghost", "Play today\u2019s free round"); again.href = "/trivia/play/"; root.appendChild(again); }
+    bottomlessBox();
+    var app = el("p"); var a = el("a", null, "Play it in the BrunchLore iPhone app too"); a.href = appURL; app.appendChild(a); root.appendChild(app);
   }
 })();
 </script>

@@ -46,6 +46,13 @@
   const names = () => { if (document.getElementById('names')) return; const d = document.createElement('datalist'); d.id = 'names'; d.innerHTML = G.plants.map(p => `<option value="${esc(p.common)}">`).join(''); document.body.appendChild(d); };
   const LOGS = { water: ['', 'Watering'], sun: ['', 'Direct sunlight'], rain: ['', 'Rain'], weather: ['', 'Weather'], soil: ['', 'Soil test'], fertilizer: ['', 'Fertilizer'], pest: ['', 'Treatment'], prune: ['', 'Pruning'], harvest: ['', 'Harvest'], observation: ['', 'Observation'] };
   const addLog = (plant, type, note) => { logs.unshift({ d: today(), p: plant, t: type, n: note || '' }); logs = logs.slice(0, 2000); saveAll(); };
+  // BloomLore Plus: the same free amounts as the iPhone app (Plus.swift). Paid through Stripe on the web (/assets/lore-plus.js).
+  // Plants already in the garden are never taken away. Plant safety, care plans, the gallery and the riddle never count.
+  const FREE = { garden: 12, logs: 15, checks: 3, stories: 10 };
+  const plus = window.LorePlus ? window.LorePlus.app('bloomlore') : { limited: () => false, use: () => true, fits: () => true, open() { } };
+  const gardenFits = id => garden.includes(id) || plus.fits(garden.length, FREE.garden, `Your free garden holds ${FREE.garden} plants, and everything in it stays. Add as many as you like with Plus.`);
+  const mayLog = () => plus.use('log', FREE.logs, `That was your ${FREE.logs} free care logs for today. They come back at midnight.`);
+  const mayCheck = () => plus.use('check', FREE.checks, `That was your ${FREE.checks} free health checks for today. They come back at midnight.`);
   const wateredToday = id => logs.some(l => l.p === id && l.t === 'water' && l.d === today());
   function say(msg) {
     let t = document.querySelector('.toast'); if (t) t.remove();
@@ -175,7 +182,7 @@
     bar({ title: 'My garden', doc: 'BloomLore plant guide' });
     const cols = W ? 7 : 4, order = [...due, ...mine.filter(p => wateredToday(p.id))], cap = W ? 4 : short() ? 1 : 2;
     const tasks = n ? `<section class="today"><h3>Today <small>${n - due.length} of ${n} done</small></h3>${order.slice(0, cap).map(task).join('')}${n > cap ? `<button class="link" data-open="tasks">Show all ${n}</button>` : ''}</section>`
-      : `<section class="empty">${ic('leaf')}<b>Your garden is empty</b><p>Add a plant by name for its care plan, harvest timeline, chemistry, history and market guide. <strong>On Android or a Chromebook? Use it right here, free.</strong></p><button class="primary" data-open="add">Add a plant</button></section>`;
+      : `<section class="empty">${ic('leaf')}<b>Your garden is empty</b><p>Add a plant by name for its care plan, harvest timeline, chemistry, history and market guide. <strong>On Android or a Chromebook? Use it right here, free to start.</strong></p><button class="primary" data-open="add">Add a plant</button></section>`;
     const card = p => `<a class="pcard" href="#/plant/${p.id}">${thumb(p.id, 44)}<em class="pill${wateredToday(p.id) ? '' : ' warn'}">${wateredToday(p.id) ? 'Watered' : 'Check soil'}</em><b>${esc(p.common)}</b><i>${esc(p.scientific)}</i></a>`;
     const sug = p => `<button class="pcard sug" data-add="${p.id}">${thumb(p.id, 44)}${ic('plus')}<small>Try growing</small><b>${esc(p.common)}</b></button>`;
     const shelf = `<section class="mine"><h3>${n ? 'Plants' : 'Try growing'}</h3><div class="shelf">${mine.map(card).join('')}${tryThese(Math.max(3, (W ? 8 : 6) - n)).map(sug).join('')}</div></section>`;
@@ -251,6 +258,7 @@
       b.querySelector('#entry').onsubmit = e => {
         e.preventDefault(); const p = p0 || find(b.querySelector('#lp').value); if (!p) { say('Pick a plant from the guide first.'); return; }
         const vals = [...b.querySelectorAll('[data-f]')].filter(x => x.value.trim()).map(x => { const u = x.dataset.f.match(/^(.*?) \((.*)\)$/); return u ? `${u[1]}: ${x.value.trim()} ${u[2]}` : `${x.dataset.f}: ${x.value.trim()}`; }), n = b.querySelector('#ln').value.trim();
+        if (!gardenFits(p.id) || !mayLog()) return;
         if (!garden.includes(p.id)) garden.push(p.id);
         logs.unshift({ d: b.querySelector('#ld').value || today(), p: p.id, t: kind, n: [...vals, n].filter(Boolean).join(' · ') }); logs.sort((x, y) => x.d < y.d ? 1 : x.d > y.d ? -1 : 0); logs = logs.slice(0, 2000); saveAll();
         closeSheet(); say(`${p.common}: ${LOGS[kind][1].toLowerCase()} saved`); route(true);
@@ -388,7 +396,7 @@
   };
   function lore(sec) {
     if (!L) { bar({ title: 'Lore' }); app.innerHTML = '<p>Couldn’t load the lore. Please refresh.</p>'; return; }
-    const cur = LORE.find(x => x[0] === sec) || LORE[0], items = L[cur[0]];
+    const cur = LORE.find(x => x[0] === sec) || LORE[0], all = L[cur[0]], items = plus.limited() ? all.slice(0, FREE.stories) : all;
     bar({ title: 'Lore', doc: `${cur[2]} · BloomLore` });
     const extra = { botanists: ['chamomile', 'sage', 'pea', 'corn', 'orchid', 'basil'], why: ['tulip', 'rose', 'corn'] }[cur[0]] || [];
     const seg = `<nav class="seg" aria-label="Lore" style="--n:4;--i:${LORE.indexOf(cur)}">${LORE.map(([k, l]) => `<a href="#/lore/${k}"${k === cur[0] ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`;
@@ -399,7 +407,7 @@
       why: w => `<p>${esc(w.body)}</p>${list(w.examples)}${chips(w.plants)}`
     }[cur[0]];
     stack = items.map(x => ({ title: x.name || x.title, body: body(x), say: x.headline || (x.parents ? 'From: ' + x.parents : (x.body || x.paragraphs[0]).slice(0, 110)) }));
-    const face = n => big('Lore') + seg + banner(items.flatMap(x => x.plants || []).concat(extra), 'Plant lore', cur[2], cur[3], [[cur[0] === 'botanists' ? 'people' : 'stories', items.length]]) + `<div class="split lorelist">${pager(stack.map(crow), n, 'rows')}${pane()}</div>`;
+    const face = n => big('Lore') + seg + banner(items.flatMap(x => x.plants || []).concat(extra), 'Plant lore', cur[2], cur[3], [[cur[0] === 'botanists' ? 'people' : 'stories', all.length]]) + (items.length < all.length ? `<button class="link" data-plus>${all.length - items.length} more with BloomLore Plus</button>` : '') + `<div class="split lorelist">${pager(stack.map(crow), n, 'rows')}${pane()}</div>`;
     app.innerHTML = face(2); const n = perPage(66, 2, wide.matches ? 9 : 8); app.innerHTML = face(n); fit();
   }
   function plantLore(p) {
@@ -453,6 +461,7 @@
         <label class="check"><input type="checkbox" id="pests"><span>Insects or eggs on the plant</span></label></div>
       <button class="primary wide" id="go">See my plant’s score</button>`;
     document.getElementById('go').onclick = () => {
+      if (!mayCheck()) return;
       const picked = F.symptoms.filter(s => document.querySelector(`#qs input[value="${s.id}"]`).checked);
       const pests = document.getElementById('pests').checked;
       const score = Math.max(5, 100 - picked.reduce((a, s) => a + s.weight, 0) - (pests ? 8 : 0));
@@ -475,13 +484,14 @@
   function act(e) {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
     if (d.open) openers[d.open]();
-    else if (d.add) { if (!garden.includes(d.add)) garden.push(d.add); saveAll(); say(byId(d.add).common + ' is in your garden'); if (b.className === 'addp') b.outerHTML = `<span class="have">${ic('check')}</span>`; else if (sheet) { closeSheet(); setTimeout(() => route(true), 60); } else route(true); }
+    else if (d.add) { if (!gardenFits(d.add)) return; if (!garden.includes(d.add)) garden.push(d.add); saveAll(); say(byId(d.add).common + ' is in your garden'); if (b.className === 'addp') b.outerHTML = `<span class="have">${ic('check')}</span>`; else if (sheet) { closeSheet(); setTimeout(() => route(true), 60); } else route(true); }
     else if (d.drop) { garden = garden.filter(x => x !== d.drop); saveAll(); say('Removed from your garden'); route(true); }
-    else if (d.water) { addLog(d.water, 'water', 'Logged from Today'); say('Watering logged'); if (sheet) b.closest('.task').outerHTML = task(byId(d.water)); route(true); }
+    else if (d.water) { if (!mayLog()) return; addLog(d.water, 'water', 'Logged from Today'); say('Watering logged'); if (sheet) b.closest('.task').outerHTML = task(byId(d.water)); route(true); }
     else if (d.go) { const x = b.closest('.pager').querySelector('.pages'); x.scrollBy({ left: d.go * x.clientWidth, behavior: calm.matches ? 'auto' : 'smooth' }); }
     else if (d.card) openCard(+d.card, b);
     else if ('log' in d) logSheet(d.log);
     else if ('only' in d) { only = d.only === only ? '' : d.only; route(true); }
+    else if ('plus' in d) plus.open();
     else if (d.del) { logs.splice(+d.del, 1); saveAll(); say('Entry deleted'); route(true); }
     else if ('lotd' in d && L) { const o = L.origins[day % L.origins.length]; openSheet('Lore of the day', `<div class="read"><h2 class="ser">${esc(o.name)}</h2><p><b>From:</b> ${esc(o.parents)}</p><p class="muted">${esc([o.place, o.when].filter(Boolean).join(' · '))}</p><p>${esc(o.story)}</p>${chips(o.plants)}<p class="muted fine">Source: ${esc(o.source)}</p><p><a href="#/lore/origins">More in Lore</a></p></div>`); }
     else if (d.photo) openSheet(byId(d.photo).common, `<img class="full" src="${BASE}photos/photo-${d.photo}.jpg" alt="${esc(byId(d.photo).common)}"><p class="muted fine">${app.dataset.credit}</p>`);

@@ -1,0 +1,148 @@
+/* Lore Plus on the web: the same free amounts and the same plans as the iPhone apps, paid through Stripe.
+   Used by BoneLore, BloomLore, the ButterLore kitchen and BrunchLore.
+
+   How it works
+   - Counts and the unlock stay in this browser. What a person types, plants, cooks or reads is never sent.
+   - After paying, Stripe sends the buyer to /plus/ with a receipt code (cs_...). We ask the small checker at
+     CHECKER whether that code is still paid. It asks Stripe, answers yes or no with an end date, and stores nothing.
+   - An unlock works offline until its end date. It is checked again once a day, so a canceled or refunded plan ends.
+   - Until LIVE is true nobody is limited, the same as in the apps while there is not anything to buy yet. */
+(function () {
+  'use strict';
+  var LIVE = false;                       // turn on only when the Stripe links and the checker both work
+  var CHECKER = '';                       // the checker's address, such as https://plus.example.workers.dev/check
+  var MANAGE = 'https://billing.stripe.com/p/login/9B6cN7gNWeV1fYG73U8so00';
+  var DAY = 864e5;
+
+  // Prices match App Store Connect. A price change means a new Stripe price and link too.
+  var APPS = {
+    bonelore: { name: 'BoneLore Plus', emoji: '⭐', home: '/bonelore/',
+      perks: ['Unlimited step-by-step solutions, practice and worksheets', 'Unlimited homework photos and formula tools', 'Every game, as often as you like'],
+      free: 'The Daily challenge, the problem and trivia of the day, Wonders, videos and textbooks are always free.',
+      plans: [
+        { id: 'monthly', price: '$2.99', per: 'a month', trial: '1 week', buy: 'https://buy.stripe.com/5kQ4gBcxG5kr3bU5ZQ8so03' },
+        { id: 'yearly', price: '$33.99', per: 'a year', trial: '1 month', buy: 'https://buy.stripe.com/7sY5kFgNW28f13M4VM8so04' }] },
+    bloomlore: { name: 'BloomLore Plus', emoji: '🌱', home: '/bloomlore/',
+      perks: ['As many plants in your garden as you like', 'Unlimited care logs and health checks', 'Every story in Lore'],
+      free: 'Plant safety, care plans, the full plant gallery, Lore of the day and the daily riddle are always free.',
+      plans: [
+        { id: 'monthly', price: '$3.99', per: 'a month', buy: 'https://buy.stripe.com/fZu4gBbtCaEL5k2ewm8so05' },
+        { id: 'yearly', price: '$28.99', per: 'a year', buy: 'https://buy.stripe.com/fZufZj7dm8wD5k273U8so06' },
+        { id: 'lifetime', price: '$49.99', per: 'once, yours for life', once: true, buy: 'https://buy.stripe.com/5kQ14papy6ov7saewm8so07' }] },
+    butterlore: { name: 'ButterLore Plus', emoji: '🧈', home: '/butterlore/kitchen/',
+      perks: ['Ask the chef as much as you like', 'Unlimited showdowns', 'Save, write and film as many recipes as you like'],
+      free: 'Food safety and allergy questions, recipes, the pantry and shopping lists are always free.',
+      plans: [
+        { id: 'monthly', price: '$5.99', per: 'a month', trial: '1 week', buy: 'https://buy.stripe.com/28E8wRcxGbIPbIqgEu8so08' },
+        { id: 'yearly', price: '$53.99', per: 'a year', trial: '1 month', buy: 'https://buy.stripe.com/fZubJ3cxGcMTcMugEu8so09' }] },
+    brunchlore: { name: 'Bottomless Trivia', emoji: '🥂', home: '/trivia/play/',
+      perks: ['Unlimited rounds, any time', 'Pick your topic, era and place'],
+      free: 'Every BrunchLore card, the daily round and friends’ challenges are always free.',
+      plans: [
+        { id: 'monthly', price: '$1.99', per: 'a month', buy: 'https://buy.stripe.com/28EbJ3gNW3cj4fY9c28so0a' },
+        { id: 'yearly', price: '$18.99', per: 'a year', buy: 'https://buy.stripe.com/3cI3cx9lu14bfYG1JA8so0b' }] }
+  };
+
+  function read(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function write(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
+  var key = function (app) { return 'lore.plus.' + app; };
+  function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  // Accepts the bare code or the whole unlock link.
+  function codeIn(text) { var m = /cs_(?:live|test)_[A-Za-z0-9]{10,250}/.exec(String(text || '')); return m ? m[0] : ''; }
+
+  function active(app) { var u = read(key(app)); return !!(u && u.code && u.until > Date.now()); }
+  function limited(app) { return LIVE && !active(app); }
+
+  // Asks the checker about one receipt code. Resolves to { active, app, until } or rejects when it can't be reached.
+  function check(code) {
+    if (!CHECKER) return Promise.reject(new Error('checker'));
+    return fetch(CHECKER + '?s=' + encodeURIComponent(code), { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' })
+      .then(function (r) { if (!r.ok) throw new Error('checker ' + r.status); return r.json(); });
+  }
+  function tell(app) { window.dispatchEvent(new CustomEvent('loreplus', { detail: { app: app, active: active(app) } })); }
+  // Turns a receipt code into an unlock on this browser. Resolves to the app's id, or '' when the code is not paid.
+  function unlock(text) {
+    var code = codeIn(text); if (!code) return Promise.resolve('');
+    return check(code).then(function (a) {
+      if (!a.active || !APPS[a.app]) return '';
+      write(key(a.app), { code: code, until: a.until, seen: Date.now() }); tell(a.app); return a.app;
+    });
+  }
+  // Once a day, make sure the plan is still paid. Offline or a checker that is down never locks anyone out early.
+  function refresh(app) {
+    var u = read(key(app)); if (!LIVE || !u || !u.code || Date.now() - (u.seen || 0) < DAY) return;
+    check(u.code).then(function (a) {
+      var was = active(app);
+      write(key(app), { code: u.code, until: a.active && a.app === app ? a.until : 0, seen: Date.now() });
+      if (was !== active(app)) tell(app);
+    }).catch(function () { /* try again on the next visit */ });
+  }
+
+  /* ---------- the plans card ---------- */
+  function h(tag, attrs) {
+    var el = document.createElement(tag), kids = [].slice.call(arguments, 2);
+    Object.keys(attrs || {}).forEach(function (k) { if (k === 'onclick') el.addEventListener('click', attrs[k]); else if (attrs[k] != null) el.setAttribute(k, attrs[k]); });
+    kids.forEach(function (k) { if (k != null) el.append(k); });
+    return el;
+  }
+  var CSS = '.lore-plus{box-sizing:border-box;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;margin:auto;padding:20px;border:0;border-radius:22px;background:#fffdf8;color:#1f1b16;font:400 16px/1.4 system-ui,sans-serif;text-align:left;box-shadow:0 20px 60px rgba(0,0,0,.35)}.lore-plus::backdrop{background:rgba(20,18,15,.55)}.lore-plus *{box-sizing:border-box}.lore-plus h2{all:unset;display:block;font:800 22px/1.2 system-ui,sans-serif;padding-right:40px}.lore-plus p{margin:8px 0;color:inherit;font-size:15px}.lore-plus ul{margin:8px 0;padding-left:20px;font-size:15px}.lore-plus .lp-plans{display:grid;gap:8px;margin:12px 0}.lore-plus a.lp-buy{display:block;padding:11px 14px;border-radius:14px;background:#1f1b16;color:#fff;text-decoration:none;font-weight:700}.lore-plus a.lp-buy small{display:block;font-weight:400;font-size:13px;opacity:.9}.lore-plus a.lp-buy:hover{background:#3a332a}.lore-plus .lp-small{font-size:13px;color:#5c5347}.lore-plus .lp-small a{color:#1f4fa3}.lore-plus button{font:inherit;cursor:pointer;color:inherit}.lore-plus .lp-x{position:absolute;padding:0;margin:0;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:#eee6d8;font-size:20px;line-height:1}.lore-plus details{margin-top:6px;font-size:14px}.lore-plus summary{cursor:pointer;font-weight:700;padding:6px 0}.lore-plus form{display:flex;gap:8px}.lore-plus input{flex:1;min-width:0;padding:10px;border:1px solid #a89d8c;border-radius:10px;font:inherit;background:#fff;color:#1f1b16}.lore-plus form button{padding:10px 14px;border:0;border-radius:10px;background:#1f1b16;color:#fff;font-weight:700}.lore-plus :focus-visible{outline:3px solid #3b6fe0;outline-offset:2px}';
+  function style() { if (!document.getElementById('lore-plus-css')) document.head.append(h('style', { id: 'lore-plus-css' }, CSS)); }
+
+  function renews(p) {
+    if (p.once) return 'One payment. It does not renew.';
+    return (p.trial ? 'Free for ' + p.trial + ', then ' : '') + p.price + ' ' + p.per + (p.trial ? '. Cancel before then and you pay nothing.' : ', until you cancel.');
+  }
+  // Shows the plans. `why` is one sentence saying what ran out.
+  function open(app, why) {
+    var A = APPS[app]; style();
+    var old = document.getElementById('lore-plus'); if (old) old.remove();
+    var note = h('p', { class: 'lp-small', role: 'status' });
+    var input = h('input', { type: 'text', 'data-novoice': '', 'aria-label': 'Your unlock link', placeholder: 'Paste your unlock link', autocomplete: 'off', required: '' });
+    var form = h('form', {}, input, h('button', {}, 'Unlock'));
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); note.textContent = 'Checking…';
+      unlock(input.value).then(function (got) {
+        if (got === app) d.close(); else note.textContent = got ? APPS[got].name + ' is unlocked. That link is not for ' + A.name + '.' : 'That link is not active. Check that you copied all of it, or email hello@brunchlore.com.';
+      }).catch(function () { note.textContent = 'We could not check that right now. Try again in a minute.'; });
+    });
+    var d = h('dialog', { id: 'lore-plus', class: 'lore-plus', 'aria-labelledby': 'lp-h' },
+      h('button', { class: 'lp-x', type: 'button', 'aria-label': 'Close', onclick: function () { d.close(); } }, '×'),
+      h('h2', { id: 'lp-h' }, A.emoji + ' ' + A.name),
+      why ? h('p', {}, why) : null,
+      h('ul', {}, ...A.perks.map(function (x) { return h('li', {}, x); })),
+      h('div', { class: 'lp-plans' }, ...A.plans.map(function (p) {
+        return h('a', { class: 'lp-buy', href: p.buy || null, rel: 'noopener' }, p.price + ' ' + p.per, h('small', {}, renews(p)));
+      })),
+      h('p', { class: 'lp-small' }, A.free),
+      h('p', { class: 'lp-small' }, 'You pay on Stripe’s secure page. The seller is Adventure, the company behind BrunchLore. Plans renew until you cancel, and sales tax may be added. Web plans and App Store plans are separate. ',
+        h('a', { href: MANAGE, rel: 'noopener' }, 'Manage or cancel'), ' · ', h('a', { href: '/terms/#web-plans' }, 'Terms'), ' · ', h('a', { href: '/privacy/#web-plans' }, 'Privacy')),
+      h('details', {}, h('summary', {}, 'Already paid?'), form, note));
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    d.addEventListener('close', function () { d.remove(); });
+    document.body.append(d); d.showModal();
+  }
+
+  /* ---------- one app's allowances ---------- */
+  function forApp(app) {
+    var K = 'lore.uses.' + app;
+    function uses() { var u = read(K); return u && u.day === today() ? u : { day: today(), n: {} }; }
+    refresh(app);
+    var me = {
+      active: function () { return active(app); },
+      limited: function () { return limited(app); },
+      // Daily amounts
+      left: function (f, max) { return limited(app) ? Math.max(0, max - (uses().n[f] || 0)) : Infinity; },
+      use: function (f, max, why) {
+        if (!limited(app)) return true;
+        var u = uses(); if ((u.n[f] || 0) >= max) { open(app, why); return false; }
+        u.n[f] = (u.n[f] || 0) + 1; write(K, u); return true;
+      },
+      // Keep-this-many amounts. What someone already has is never taken away.
+      fits: function (have, max, why) { if (!limited(app) || have < max) return true; open(app, why); return false; },
+      open: function (why) { open(app, why); }
+    };
+    return me;
+  }
+
+  window.LorePlus = { app: forApp, unlock: unlock, open: open, apps: APPS, manage: MANAGE, live: LIVE, codeIn: codeIn };
+})();

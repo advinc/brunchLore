@@ -366,6 +366,14 @@
   var STAGES = [['raw', "Haven't started / raw"], ['browning', 'Just started browning'], ['undercooked', 'Veggies soft, meat still undercooked'], ['cooked', "Everything's cooked through"]];
   var localTimers = [];
 
+  // Same words as ChefSafety in the iPhone app: when in doubt, the question is free.
+  var SAFE_WORDS = 'safe safety unsafe raw pink undercooked done temp temperature temperatures thermometer sick ill vomit vomiting diarrhea bad rotten moldy mold mould slimy smells expired leftover leftovers nut nuts peanut peanuts gluten celiac coeliac shellfish sesame soy lactose dairy epipen anaphylaxis hives choking burn burned burnt fire grease cut bleeding pregnant baby honey'.split(' ');
+  var SAFE_STEMS = ['allerg', 'poison', 'contamin', 'undercook', 'botul', 'salmonell', 'listeri', 'e. coli', 'spoil', 'expir', 'intoleran', 'thermomet', 'food safe', 'go bad', 'gone off', '°'];
+  function isSafety(text) {
+    var t = String(text).toLowerCase();
+    return SAFE_STEMS.some(function (s) { return t.indexOf(s) >= 0; }) || t.split(/[^a-z']+/).some(function (w) { return SAFE_WORDS.indexOf(w) >= 0; });
+  }
+
   function mount(el, opts) {
     opts = opts || {};
     var K = window.BLKitchen || {};
@@ -397,8 +405,11 @@
       q('chips').innerHTML = ch.map(function (c) { return '<button type="button" class="chip">' + esc(c) + '</button>'; }).join('');
       if (scroll) { var last = q('log').lastElementChild; if (last && last.scrollIntoView) last.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
     }
-    function send(text) {
+    // Suggested answers (chips), "Start over" and food safety or allergy questions never count toward the free questions.
+    function counts(text) { return !/^start over$/i.test(text) && !isSafety(text); }
+    function send(text, chip) {
       text = String(text || '').trim(); if (!text || !chef) return;
+      if (!chip && K.plus && counts(text) && !K.plus.use('chef', K.FREE.chef, 'That was your ' + K.FREE.chef + ' free chef questions for today. More tomorrow, or ask as much as you like with Plus. Food safety and allergy questions are always free.')) return;
       log.push({ who: 'me', text: text });
       var r = chef.reply(text);
       if (/^start over$/i.test(text)) log = [{ who: 'me', text: text }];
@@ -460,7 +471,7 @@
     }
 
     q('form').addEventListener('submit', function (e) { e.preventDefault(); send(q('ask').value); });
-    q('chips').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (b) send(b.textContent); });
+    q('chips').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (b) send(b.textContent, true); });
     q('new').addEventListener('click', function () { send('Start over'); });
     q('planner').addEventListener('toggle', function () { if (this.open && kb) buildPlanner(); });
     el.addEventListener('change', function (e) {

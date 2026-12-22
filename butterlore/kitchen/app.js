@@ -60,6 +60,10 @@
     pantry: load('pantry', null), info: load('pantryInfo', {}), shop: load('shop', []), mine: load('mine', []), saved: load('saved', []),
     ratings: load('ratings', []), battles: load('battles', []), folds: {}, set: load('settings', {}), plan: load('holidayDone', []), servings: {}
   };
+  // ButterLore Plus: the same free amounts as the iPhone app (Plus.swift). Paid through Stripe on the web (/assets/lore-plus.js).
+  // What someone already saved is never taken away. Food safety and allergy questions never count.
+  const FREE = { chef: 20, showdowns: 2, saved: 20, mine: 5, clips: 6 };
+  const plus = window.LorePlus ? window.LorePlus.app('butterlore') : { limited: () => false, left: () => Infinity, use: () => true, fits: () => true, open() {} };
   const setting = (k, d) => (S.set[k] === undefined ? d : S.set[k]);
   const setSetting = (k, v) => { S.set[k] = v; save('settings', S.set); };
 
@@ -98,7 +102,7 @@
   const back = (label) => `<button class="round" data-act="back" aria-label="${label || 'Back'}">‹</button>`;
   const page = (title, body, right) => bar_(back(), right) + `<h1 class="title">${title}</h1><div class="stack">${body}</div>`;
   const bloom = () => `<a class="banner gloss live" href="/bloomlore/" style="--a:${C.herb};--b:${C.teal};--d:#2f8a3d;--e:${C.herb};--s:${C.herb}"><span class="em" aria-hidden="true">🌱</span><span><b>Grow your own with BloomLore</b><small>Our gardening app</small></span><span aria-hidden="true">›</span></a>`;
-  const foot = () => '<p class="anyw">On Android or a Chromebook? Use it right here in your browser, free.</p><nav class="foot" aria-label="More from ButterLore"><a href="/butterlore/">🧈 App</a><a href="support/">🙋 Help</a><a href="privacy/">🔒 Private: it all stays on this device</a><a href="#credits">📷 Credits</a><a href="/bloomlore/">🌱 BloomLore</a><a href="/">🥞 BrunchLore</a></nav>';
+  const foot = () => '<p class="anyw">On Android or a Chromebook? Use it right here in your browser, free to start.</p><nav class="foot" aria-label="More from ButterLore"><a href="/butterlore/">🧈 App</a><a href="support/">🙋 Help</a><a href="privacy/">🔒 Private: it all stays on this device</a><a href="#credits">📷 Credits</a><a href="/bloomlore/">🌱 BloomLore</a><a href="/">🥞 BrunchLore</a></nav>';
 
   let toastTimer;
   function toast(msg) {
@@ -431,7 +435,7 @@
 </div>`;
   };
   acts.serv = (el) => { const r = byId(arg); S.servings[r.id] = Math.min(24, Math.max(1, (S.servings[r.id] || r.servings) + +el.dataset.v)); keepFolds(() => draw(true)); };
-  acts.heart = () => { const i = S.saved.indexOf(arg); if (i < 0) S.saved.unshift(arg); else S.saved.splice(i, 1); save('saved', S.saved); keepFolds(() => draw(true)); toast(i < 0 ? 'Saved. Find it in Cook.' : 'Removed from Saved.'); };
+  acts.heart = () => { const i = S.saved.indexOf(arg); if (i < 0 && !plus.fits(S.saved.length, FREE.saved, `You can keep ${FREE.saved} saved recipes free, and they all stay. Save as many as you like with Plus.`)) return; if (i < 0) S.saved.unshift(arg); else S.saved.splice(i, 1); save('saved', S.saved); keepFolds(() => draw(true)); toast(i < 0 ? 'Saved. Find it in Cook.' : 'Removed from Saved.'); };
   acts.share = () => { const r = byId(arg); share(r.title + ' · ButterLore\nhttps://brunchlore.com/butterlore/kitchen/#recipe/' + r.id, 'Link copied.'); };
   acts.shoprecipe = (el) => { const r = byId(arg), n = shopRecipe(r, S.servings[r.id] || r.servings, el.dataset.v === 'missing'); toast('Added ' + plural(n, 'item') + ' to your shopping list'); };
   acts.timer = (el) => addTimer(+el.dataset.v, arg && byId(arg) ? byId(arg).title : '');
@@ -584,6 +588,7 @@
   }
 
   const K = window.BLKitchen = {
+    plus, FREE,
     $, esc, load, save, norm, enc, plural, apple, C, RAINBOW, D, S, setting, setSetting, look, pic, photo, pill, out, credit, sources, card, fold, recipeCard, tile, guideTile, grid, slide, shelf, banner, bar_, back, page, bloom, foot, mic,
     toast, copy, share, sheet, closeSheet, addTimer, clock, ring, routes, after, acts, forms, changes, draw, keepFolds, byId, dateKey, dayNumber, foodEmoji, foodTitle, matches, haveIt, swapsFor, addShop, shopRecipe, dateNight, recipeLook, mins, rotate, timed, timeOf, pantryBar, state,
     kitchen: () => kitchen, extras: () => extras, STAPLES, matchKey, amount,
