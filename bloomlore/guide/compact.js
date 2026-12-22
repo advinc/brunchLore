@@ -347,7 +347,7 @@
       if (!st) { out.innerHTML = ''; return; }
       const cs = p.sections.market.demand.cuisines || [];
       out.innerHTML = F.stateCities[st].map(city => `<h3>${esc(city)}</h3>` + cs.map(c => {
-        const q = c.search ? `${c.search} in ${city}` : `${c.cuisine} restaurants in ${city}`;
+        const q = c.search ? `${c.search} in ${city}` : `${/restaurants$/i.test(c.cuisine) ? c.cuisine : c.cuisine + ' restaurants'} in ${city}`;
         return `<a href="https://maps.apple.com/?q=${encodeURIComponent(q)}" rel="noopener">${esc(q)}</a>`;
       }).join('<br>') + `<br><a href="https://maps.apple.com/?q=${encodeURIComponent('farmers market in ' + city)}" rel="noopener">Farmers markets in ${esc(city)}</a>`).join('');
     };

@@ -1,7 +1,7 @@
 /* BloomLore offline cache. Stores the guide's own files on this device so it works without a connection.
    It only manages its own caches. Anything the visitor saves lives in the browser's localStorage, which this file never touches. */
-const PREFIX = 'bloomlore-web-', CACHE = PREFIX + 'v7', PHOTOS = PREFIX + 'photos'; // bump v1 when the files change; the photo cache stays across versions
-const FILES = ['./', 'guide/guide.css', 'guide/guide.js', 'guide/guide.json', 'guide/credits.json', 'guide/lore.json', 'manifest.webmanifest', 'icon-192.png', 'style.css', 'support/'];
+const PREFIX = 'bloomlore-web-', CACHE = PREFIX + 'v8', PHOTOS = PREFIX + 'photos'; // bump v1 when the files change; the photo cache stays across versions
+const FILES = ['./', 'compact.html', 'guide/compact.css', 'guide/compact.js', 'guide/index.json', 'guide/fonts/sans.woff2', 'guide/fonts/serif.woff2', 'guide/guide.css', 'guide/guide.js', 'guide/guide.json', 'guide/credits.json', 'guide/lore.json', 'manifest.webmanifest', 'icon-192.png', 'style.css', 'support/'];
 const WAIT_MS = 2500; // on a slow connection, wait this long before using the saved copy
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith(PREFIX) && k !== CACHE && k !== PHOTOS).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
