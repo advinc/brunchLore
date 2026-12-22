@@ -49,7 +49,7 @@ function nb(title, left = '', right = '') {
   nbEl.innerHTML = `<span>${left}</span><span class="t">${esc(title)}</span><span class="r">${right}</span>`;
 }
 const back = (href, label = 'Back') => `<a href="${href}">‹ ${esc(label)}</a>`;
-const foot = () => `<p class="foot">${CL ? 'Free iPhone, iPad and Apple Watch app coming soon to the App Store. ' : ''}BeastLore is part of the BrunchLore family of Lore apps. It does not need an account, show ads or track you. <button class="lnk install" data-install>Install BeastLore</button> <a href="${BASE}support/">Support</a> · <a href="${BASE}privacy/">Privacy</a></p>`;
+const foot = () => `<p class="foot"><b>On Android or a Chromebook? Use it right here in your browser, free.</b> ${CL ? 'Free iPhone, iPad and Apple Watch app coming soon to the App Store. ' : ''}BeastLore is part of the BrunchLore family of Lore apps. It does not need an account, show ads or track you. <button class="lnk install" data-install>Install BeastLore</button> <a href="${BASE}support/">Support</a> · <a href="${BASE}privacy/">Privacy</a></p>`;
 
 /* ---------- views ---------- */
 const V = {};
