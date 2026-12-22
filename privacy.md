@@ -8,7 +8,7 @@ description: "BrunchLore privacy policy: the site does not use cookies, analytic
 
 # Privacy policy
 
-*Last updated December 20, 2026*
+*Last updated December 22, 2026*
 
 This one policy covers the BrunchLore website and every app published under BrunchLore. Each app has its own section, so you can go straight to the one you use.
 
@@ -182,7 +182,7 @@ Buttons for Google Maps, Google reviews, Yelp, Tripadvisor, the Better Business 
 
 ## BurrowLore, the game for ages 3 to 5 {#burrowlore}
 
-BurrowLore is a read-together game of letters, numbers, shapes and guess-first experiments. It does not need an account, show ads, use analytics or track anyone. It checks, at most every 6 hours, for new stories in a public file at brunchlore.com/burrowlore/data/; nothing about the child or family is sent, and without internet it uses the stories it already has. If a grown-up switches on the real weather, the town or ZIP code they type is turned into a rough spot (about a mile wide), and only that rough spot is sent to Apple Weather. Out and about, on the grown-ups page, searches and plans routes with Apple Maps using only the place a grown-up types; BurrowLore never asks where you are. It does not contain anything to buy, and its only links are on the grown-ups page, to its sibling apps on this site. It saves the stars earned, the experiments marked done, its settings, and any Family voice recordings and spoken game ideas, and all of them stay on your device. The microphone is used only after someone taps a microphone button, and speech is turned into words on the device itself. The [BurrowLore privacy policy](/burrowlore/privacy/) has the full details.
+BurrowLore is a read-together game of letters, numbers, shapes and guess-first experiments. It does not need an account, show ads, use analytics or track anyone. It checks, at most every 6 hours, for new stories in a public file at brunchlore.com/burrowlore/data/; nothing about the child or family is sent, and without internet it uses the stories it already has. If a grown-up switches on the real weather, the town or ZIP code they type is looked up by Apple, and a rough spot rounded to about a kilometer is sent to Apple Weather. If the device is signed in to Apple's Game Center, stickers earned go there as achievements. Play together sends quiz questions, answers, scores and made-up team names directly between nearby devices, without chat. Out and about, on the grown-ups page, searches and plans routes with Apple Maps using only the place a grown-up types; BurrowLore never asks where you are. It does not contain anything to buy, and its links are in the grown-ups pages. Stars, settings, recordings, game ideas, journal pages and saved book pages stay on your device. The camera is used only in Read with me, when someone taps the button to show it a book page; the words are found on the device, and the picture is not saved or sent. The microphone is used only after someone taps a microphone button, and speech is turned into words on the device itself. The [BurrowLore privacy policy](/burrowlore/privacy/) has the full details.
 
 ## BodyLore, the workout app {#bodylore}
 
