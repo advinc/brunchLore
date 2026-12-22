@@ -12,7 +12,7 @@
     const go = () => {
       all('.scr').forEach(s => s.classList.toggle('on', s.id === id));
       tabs.forEach((a, i) => { const on = a.hash === '#' + id; if (on) { a.setAttribute('aria-current', 'page'); bar.style.setProperty('--i', i); } else a.removeAttribute('aria-current'); });
-      document.body.dataset.tab = id; document.body.toggleAttribute('data-first', id === first); scrollTo(0, 0); all('.deck').forEach(mark);
+      document.body.dataset.tab = id; document.body.toggleAttribute('data-first', id === first); scrollTo(0, 0); all('.scr.on .deck').forEach(dots);
     };
     const was = tab; tab = id;
     if (was && document.startViewTransition && !calm.matches) document.startViewTransition(go); else go();
@@ -73,8 +73,8 @@
     if (!d.clientWidth) return; let box = d.nextElementSibling;
     if (!box || !box.matches('.dots')) { box = document.createElement('div'); box.className = 'dots'; d.after(box); d.addEventListener('scroll', () => mark(d), { passive: true }); box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const n = b.matches('.arrow') ? d._at + (+b.dataset.d) : +b.dataset.k; d.scrollTo({ left: n * d._step, behavior: calm.matches ? 'auto' : 'smooth' }); }); }
     const kids = [...d.children]; if (!kids.length) return;
-    const one = kids[1] ? kids[1].offsetLeft - kids[0].offsetLeft : d.clientWidth, fit = Math.max(1, Math.floor((d.clientWidth + 14) / (one || 1)));
-    d._step = one * fit; const over = d.scrollWidth - d.clientWidth; d._n = over < 8 ? 0 : Math.ceil(over / d._step - .05) + 1;
+    const one = kids[1] ? kids[1].offsetLeft - kids[0].offsetLeft : d.clientWidth, fit = 'one' in d.dataset ? 1 : Math.max(1, Math.floor((d.clientWidth + 14) / (one || 1)));
+    d._step = one * fit; const over = d.scrollWidth - d.clientWidth; d._n = 'one' in d.dataset ? kids.length : over < 8 ? 0 : Math.ceil(over / d._step - .05) + 1;
     box.innerHTML = d._n > 1 ? '<button type="button" class="arrow" data-d="-1" aria-label="Earlier">‹</button>' + Array.from({ length: d._n }, (_, i) => `<button type="button" data-k="${i}" aria-label="Page ${i + 1} of ${d._n}"><i></i></button>`).join('') + '<button type="button" class="arrow" data-d="1" aria-label="More">›</button>' : ''; if (d._n > 1) mark(d);
   }
 

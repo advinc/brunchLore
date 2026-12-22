@@ -54,6 +54,8 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{w
 .legal{max-width:1180px;margin:-84px auto 0;padding:0 18px 90px;text-align:center;font-size:12px;line-height:1.4;color:var(--soft)}.legal a{color:inherit}
 .saved{font-size:12px;color:var(--soft)}.kept{display:grid;gap:0;padding:0!important;list-style:none;max-height:210px;overflow:auto}.kept:empty{display:none}.kept li{display:flex;gap:10px;align-items:flex-start;margin:0;padding:8px 0;border-top:1px solid var(--line)}.kept li>span{flex:1;min-width:0;overflow-wrap:anywhere}.kept small{display:block;color:var(--soft);font-size:12px}.kept button{min-width:44px;min-height:32px;color:var(--acc);font-size:14px;font-weight:600;text-align:right}
 
+/* An app with one home screen and pages that open from it, instead of a tab bar */
+.hub .tabbar{display:none}.hub main{padding-bottom:20px}.hub .legal{margin-top:0;padding-bottom:16px}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
 @media(max-width:759px){.wide{display:none!important}}
 @media(max-width:759px) and (max-height:789px){body:not([data-first]) .legal{display:none}.shead{height:52px}}
@@ -62,6 +64,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{w
 .phone{display:none!important}main{padding:0 24px 20px}.scr{gap:14px}
 .tabbar{position:absolute;top:5px;bottom:auto;width:auto;min-width:calc(var(--n)*92px);height:44px}.tabbar::before,.tabbar a{border-radius:20px}.tabbar a{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;font-size:14px}.tabbar .ic{width:18px;height:18px}.tabbar .em{font-size:16px}
 body>main{padding-top:56px}.bl-bar~main{padding-top:56px}
+.hub.hub main{padding-top:10px}
 .deck.peek,.chips{margin:0 -24px;padding:0 24px;scroll-padding:24px}
 .sheet{inset:0;margin:auto;width:min(680px,calc(100vw - 60px));height:fit-content;max-height:min(82vh,760px);border-radius:28px}.sheet[open]{animation-name:riseW}.sheet.out{transform:translateY(40px)!important;opacity:0}.grab{display:none}@keyframes riseW{from{transform:translateY(60px);opacity:0}}
 .sheet.roomy{width:min(980px,calc(100vw - 60px))}.sbody,.pop .slide,.pop .deck{padding-left:24px;padding-right:24px}.pop .slide,.pop .deck{margin:0 -24px}.duo{grid-template-columns:200px minmax(0,1fr);gap:22px}.duo>img{width:200px;border-radius:24px}
