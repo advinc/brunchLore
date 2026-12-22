@@ -46,7 +46,14 @@
       var all = document.getElementById("all-moments");
       if (all) {
         all.textContent = "";
-        items.forEach(function (m) { all.appendChild(card(m, false)); });
+        items.slice(0, 5).forEach(function (m) { all.appendChild(card(m, false)); });
+        if (items.length > 5) {
+          // Older moments fold away, so the page stays short as the list grows.
+          var d = el("details", "foldh"), s = el("summary"), box = el("div", "stack");
+          s.appendChild(el("h2", null, "Earlier moments (" + (items.length - 5) + ")")); d.appendChild(s); d.appendChild(box);
+          items.slice(5).forEach(function (m) { box.appendChild(card(m, false)); });
+          all.appendChild(d);
+        }
         var c = document.getElementById("moment-count");
         if (c) c.textContent = items.length + (items.length === 1 ? " moment so far" : " moments so far") + ", a new one every day";
       }

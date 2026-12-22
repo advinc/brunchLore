@@ -8,7 +8,7 @@ h3{font:900 19px/1.25 var(--round);margin:0 0 6px}
 
 /* Section tabs: glossy colored pills, like the app's tab tiles */
 .tabs{position:sticky;top:0;z-index:10;display:flex;gap:8px;overflow-x:auto;max-width:960px;margin:14px auto 0;padding:10px 16px;scrollbar-width:none;background:rgba(255,246,221,.82);border-radius:0 0 24px 24px;
-  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+  }
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{--c:var(--butter-deep);position:relative;flex:0 0 auto;display:flex;align-items:center;gap:6px;min-height:46px;padding:10px 16px;border-radius:999px;
   font:900 15px/1 var(--round);text-decoration:none;color:var(--ink);background:rgba(255,255,255,.78);
@@ -57,7 +57,7 @@ input:focus,textarea:focus{outline:3px solid var(--butter);border-color:var(--bu
 
 /* Cards: frosted glass, with a color stripe of glow */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.card,.box,.clip{position:relative;background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+.card,.box,.clip{position:relative;background:rgba(255,255,255,.74);
   border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:16px 18px;box-shadow:0 8px 24px -12px rgba(120,70,0,.35),inset 0 1px 0 #fff}
 .card p{margin:6px 0}
 .cards .card{--c:var(--butter);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,#fff),rgba(255,255,255,.78) 70px)}
@@ -106,7 +106,7 @@ input:focus,textarea:focus{outline:3px solid var(--butter);border-color:var(--bu
 
 /* Recipe sheet */
 dialog{border:0;border-radius:28px;padding:20px 22px;max-width:min(560px,94vw);max-height:86vh;background:#fffdf6;color:var(--ink);box-shadow:0 30px 60px -20px rgba(80,40,0,.5)}
-dialog::backdrop{background:rgba(43,29,14,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+dialog::backdrop{background:rgba(43,29,14,.45);}
 .dlgh{font:900 28px/1.15 var(--round);margin:0}
 .ings li.ok{font-weight:700;color:var(--ink)}
 .ings li.ok::marker{content:"✓ ";color:var(--herb)}
