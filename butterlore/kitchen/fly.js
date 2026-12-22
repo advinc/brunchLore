@@ -89,8 +89,9 @@
   /* ---------- the chef ---------- */
   function newPan() { return { protein: null, meatWord: '', veg: [], goal: null, plan: null, done: [], added: [], simmering: false, meatTimeGiven: false, asked: null }; }
 
-  function Chef(kb, pan) {
+  function Chef(kb, pan, extra) {
     pan = pan || newPan();
+    extra = extra || {};
     var P = function () { return pan.protein ? kb.proteinById(pan.protein) : null; };
     var plan = function () { return pan.plan ? kb.finishById(pan.plan) : null; };
 
@@ -225,6 +226,25 @@
       return out(html, ['house'].concat(p ? p.src || [] : ['fsis', 'cornell']));
     }
 
+    /* An idea question with nothing in the pan: suggest real ButterLore recipes. */
+    function ideas(text) {
+      var t = clean(text), recipes = extra.recipes || [], pantry = (extra.pantry || []).map(function (x) { return String(x).toLowerCase(); });
+      var mm = t.match(/(\d+)\s*(?:min|minute|minutes)\b/), maxMin = mm ? +mm[1] : (/quick|fast|late night|late-night|snack/.test(t) ? 20 : 0);
+      var asked = t.split(' ').filter(function (w) { return w.length > 3; });
+      var scored = recipes.map(function (r) {
+        var needs = (r.needs || []).map(function (n) { return String(n).toLowerCase(); });
+        var have = needs.filter(function (n) { return pantry.some(function (p) { return n.indexOf(p) >= 0 || p.indexOf(n) >= 0; }); }).length;
+        var named = needs.concat(String(r.name).toLowerCase().split(' ')).filter(function (n) { return asked.some(function (w) { return n.indexOf(w) >= 0; }); }).length;
+        var fast = maxMin ? (r.mins <= maxMin ? 3 : r.mins <= maxMin * 1.5 ? 1 : -3) : 0;
+        return { r: r, score: named * 3 + have * 2 + fast - needs.length * 0.1, have: have, needs: needs.length };
+      }).sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
+      if (!scored.length) return out('<p>Tell me what you have on hand and how much time you\u2019ve got, and I\u2019ll pick something.</p>');
+      var html = '<p><b>' + (maxMin ? 'Ideas that fit about ' + maxMin + ' minutes' : 'A few ideas') + (pantry.length ? ', ranked by what\u2019s in your pantry' : '') + ':</b></p><ul>' +
+        scored.map(function (x) { return '<li><a href="#recipe/' + esc(x.r.id) + '">' + esc(x.r.name) + '</a>: ' + esc(x.r.mins) + ' min' + (pantry.length ? ', you have ' + x.have + ' of ' + x.needs + ' ingredients' : '') + '</li>'; }).join('') + '</ul>' +
+        '<p>Or tell me what\u2019s in your fridge and I\u2019ll help you improvise, step by step.</p>';
+      return out(html, []);
+    }
+
     function reply(text) {
       var t = clean(text), p = kb.protein(text), v = kb.veg(text), fx = kb.fix(text);
       if (/\b(start over|new dish|reset|clear)\b/.test(t)) { pan = newPan(); return out('<p>Fresh pan. What are you cooking, and where is it at?</p>'); }
@@ -248,9 +268,12 @@
       }
       if (fx && !undercooked) return fixAnswer(fx);
       if (/\b(is it done|done yet|how do i know|how can i tell|ready yet|is it ready|it done)\b/.test(t)) return doneCheck();
+      var panEmpty = !pan.protein && !pan.meatWord && !pan.veg.length;
+      if (!plan() && panEmpty && !undercooked && /what (can|should) i (make|cook)|idea|snack|hungry|dinner|lunch|breakfast|dessert|recipe|in \d+ min/.test(t)) return ideas(text);
       if (!plan()) {
         var asksFinish = any(t, ['over rice', 'finish', 'turn it into', 'make it into', 'something i can', 'now what', 'what do i', 'what can i make', 'sauce', 'for tacos', 'into soup', 'with pasta']) || undercooked || !!kb.finishIn(text);
-        if (asksFinish) return firstPlan(text, undercooked);
+        if (asksFinish && (!panEmpty || undercooked)) return firstPlan(text, undercooked);
+        if (asksFinish) return out('<p>What\u2019s in the pan right now, and where is it at? For example: \u201cchicken thighs and onions, chicken still pink.\u201d</p>');
         if (p) {
           return out('<p><b>' + esc(p.name) + '.</b></p><p><b>Sear or sauté:</b> ' + esc(p.sear) + '</p><p><b>Finish:</b> ' + esc(p.finish) + '</p><p>' + tempLine() + '</p>' + (p.tip ? '<p>Tip: ' + esc(p.tip) + '</p>' : '') +
             '<p>Want to turn it into something? Tell me what it goes with (rice, pasta, tortillas) and what you have.</p>', ['house'].concat(p.src || []));
@@ -310,7 +333,7 @@
     '<div class="fly-chat"><div class="fly-top"><span data-f="pan" class="small"></span><button data-f="new" class="btn sm ghost" type="button">New dish</button></div>' +
     '<div data-f="log" class="fly-log" aria-live="polite"></div><div data-f="chips" class="fly-chips"></div>' +
     '<form data-f="form" class="fly-input" autocomplete="on"><input data-f="ask" name="cooknow" list="flyWords" type="text" enterkeyhint="send" autocomplete="on" autocapitalize="sentences" placeholder="What\u2019s in the pan? What\u2019s happening?" aria-label="Tell the chef what\u2019s happening">' +
-    '<datalist id="flyWords"></datalist><button data-f="mic" class="mic" type="button" aria-label="Talk to the chef" aria-pressed="false">🎤</button><button class="btn" type="submit">Send</button></form>' +
+    '<datalist id="flyWords"></datalist><button data-f="mic" class="mic" type="button" aria-label="Talk to the chef" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12z"/></svg></button><button class="send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 4l-7 7h4.5v9h5v-9H19z"/></svg></button></form>' +
     '<p class="small">Your chat stays in this browser. Voice typing uses your browser\u2019s own speech service. Check meat with a thermometer; leftovers go in the fridge within 2 hours.</p></div>' +
     '<details data-f="planner" class="fly-planner"><summary>Rather tap than type? Build the whole plan</summary>' +
     '<label class="fly-field">Main <select data-f="protein"></select></label><div data-f="veg"></div>' +
@@ -330,7 +353,7 @@
     opts = opts || {};
     var K = window.BLKitchen || {};
     if (!document.querySelector('link[data-fly-css]')) {
-      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/butterlore/kitchen/fly.css?v=2'; l.setAttribute('data-fly-css', '');
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/butterlore/kitchen/fly.css?v=3'; l.setAttribute('data-fly-css', '');
       document.head.appendChild(l);
     }
     el.innerHTML = TEMPLATE;
@@ -448,7 +471,7 @@
       kb = k;
       var pan = saved && saved.pan;
       if (opts.starter) pan = null; // a new question from another page starts a fresh pan
-      chef = Chef(kb, pan);
+      chef = Chef(kb, pan, { recipes: opts.recipes, pantry: opts.pantry });
       log = (!opts.starter && saved && saved.log) || [];
       // What's in the pantry nudges which sauce the chef suggests.
       if (opts.pantry && opts.pantry.length) {

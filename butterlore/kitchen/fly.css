@@ -13,9 +13,11 @@
 #v-fly .msg .src ul{margin:6px 0 0;padding-left:18px}
 #v-fly .fly-chips{display:flex;gap:8px;overflow-x:auto;padding:8px 2px;scrollbar-width:none}
 #v-fly .fly-chips .chip{flex:none;min-height:40px;padding:8px 14px;border-radius:999px;border:2px solid color-mix(in srgb,var(--butter-deep) 40%,#fff);background:#fff;color:var(--ink);font:800 14px var(--round);cursor:pointer}
-#v-fly .fly-input{display:flex;gap:8px;align-items:center}
+#v-fly .fly-input{display:flex;gap:6px;align-items:center}
 #v-fly .fly-input input{flex:1;min-width:0;min-height:48px;padding:10px 16px;border-radius:999px;border:2px solid color-mix(in srgb,var(--butter-deep) 35%,#fff);font:700 16px var(--round)}
-#v-fly .fly-input .mic{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--plum);color:#fff;font-size:20px;cursor:pointer}
+#v-fly .fly-input .mic,#v-fly .fly-input .send{flex:none;display:grid;place-items:center;width:46px;height:46px;padding:0;border-radius:50%;border:0;background:var(--plum);color:#fff;cursor:pointer}
+#v-fly .fly-input .send{background:var(--butter-deep)}
+#v-fly .msg ul{margin:6px 0 8px;padding-left:20px}
 #v-fly .fly-input .mic.on{background:var(--tomato)}
 #v-fly .fly-planner{margin-top:18px;background:#fff;border-radius:24px;padding:12px 16px}
 #v-fly .fly-planner summary{cursor:pointer;font:900 17px var(--round);min-height:40px;display:flex;align-items:center}
