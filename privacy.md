@@ -99,9 +99,11 @@ Everything you write in BowerLore: children's first names or nicknames, grades, 
 
 ### What leaves your device
 
-Nothing about you or your family. BowerLore fetches new lore, state-standards links and Florida species from public files at brunchlore.com/bowerlore/data/, checked at most every 6 hours. Nothing is sent with that request; like any website, the server (GitHub Pages) may briefly log its IP address. Without internet, BowerLore uses the copy it already has. Practice tests are written on the phone, and the Maths wonders pictures are drawn on the phone.
+Nothing your family writes. BowerLore fetches new lore, state-standards links and Florida species from public files at brunchlore.com/bowerlore/data/, checked at most every 6 hours. Nothing is sent with that request; like any website, the server (GitHub Pages) may briefly log its IP address. Without internet, BowerLore uses the copy it already has. Practice tests are written on the phone, and the Maths wonders pictures are drawn on the phone.
 
 The Outside today card in YardLore never asks for your location. If you already allowed location, or typed a town or ZIP code, it sends only a rough spot (rounded to about a kilometre) to Apple Weather to get the weather. Nothing else about your family goes with it. Apple Weather is run by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
+
+Game Center is optional. If you are signed in to Apple's Game Center, the achievements you earn (such as a first passport stamp) and two totals, how many nature journal pages you have and how many species you have seen, go to Game Center, where other players can see leaderboard scores with your Game Center nickname. Names, grades and anything your family wrote are never sent there. Game Center is run by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
 
 BowerLore Plus is an optional subscription sold by Apple through the App Store. Apple handles the payment and your Apple Account, so we never see your payment details.
 
@@ -145,7 +147,9 @@ Printing uses your device's own print menu. "Report a mistake" opens your own em
 
 ### Games and BoneLore Plus
 
-Game scores, player names, levels, streaks and personal bests stay on your device. "Copy my result" puts the Daily challenge squares on your clipboard so you can paste them yourself.
+Player names and game history stay on your device, and so do your scores, levels and streaks unless you use Game Center. "Copy my result" puts the Daily challenge squares on your clipboard so you can paste them yourself.
+
+**Game Center (optional):** if you are signed in to Apple's Game Center on your iPhone or iPad, the achievements you earn and your best game scores and Daily challenge streak go to Game Center, where other players can see leaderboard scores with your Game Center nickname. The problems you type are never sent. Game Center is run by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
 
 In the iPhone app, BoneLore Plus is an auto-renewing subscription sold by Apple through the App Store. Apple handles the payment and your Apple Account, so BoneLore never sees your name, email or payment details. The app only asks Apple whether BoneLore Plus is active on this device. You can cancel or manage it any time in Settings > your name > Subscriptions. Without it, BoneLore is free to use every day up to a daily number of solutions, photos, practice problems, worksheets, formula tool answers and games. Those counts stay on your device and are never sent anywhere.
 
@@ -196,7 +200,7 @@ Your guide, your answers about old injuries and past training, your finished Tri
 
 ### Apple Health
 
-If you allow it, BodyLore reads your steps, to move you along Hermes' Road, and your sleep, to show the night's omen. If you connect the Body Log, it also reads your weight, height and active energy, to fill in your numbers. It shows them on your phone, and does not write to Apple Health or share this data with anyone. It never uses Health data for advertising. You can turn this off at any time in the Health app: tap your picture, then Apps, then BodyLore.
+If you allow it, BodyLore reads your steps, to move you along Hermes' Road, and your sleep, to show the night's omen. If you connect the Body Log, it also reads your weight, height and active energy, to fill in your numbers. It shows them on your phone, and does not share this data with anyone. The iPhone app does not write to Apple Health. The Apple Watch app is different: if you allow it, it reads your heart rate and active calories during a workout to show them on your watch, and saves the finished workout to Apple Health. It never uses Health data for advertising. You can turn this off at any time in the Health app: tap your picture, then Apps, then BodyLore.
 
 ### The camera coach
 
