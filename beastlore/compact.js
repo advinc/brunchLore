@@ -182,7 +182,7 @@ V.animal = (st) => {
   ${learnMore(a)}
   ${talesFor(a.id)}
   <div class="eyb">Lessons</div>
-  ${card('Wide World lessons', a.lessons.map(x => `<p><b style="color:var(--acc)">${esc(G.grades[x.grade] || 'Grade ' + x.grade)}</b> <span class="mut">Q${x.quarter} · ${esc(x.code)}</span><br>${esc(x.activity)}</p>`).join(''), { f: 1 })}
+  ${card('Lessons', a.lessons.map(x => `<p><b style="color:var(--acc)">${esc(G.grades[x.grade] || 'Grade ' + x.grade)}</b> <span class="mut">Q${x.quarter} · ${esc(x.code)}</span><br>${esc(x.activity)}</p>`).join(''), { f: 1 })}
   <div class="eyb">Report it</div>
   ${card('Where to report it', a.report.societies.map(k => `<p>${ext(S[k].url, S[k].name)}<br><span class="mut">${esc(S[k].what)}</span></p>`).join(''), { f: 1 })}
   ${card('Tips for a good record', ul(a.report.tips), { f: 1 })}
