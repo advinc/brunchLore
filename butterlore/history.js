@@ -46,12 +46,16 @@
       var all = document.getElementById("all-moments");
       if (all) {
         all.textContent = "";
-        items.slice(0, 5).forEach(function (m) { all.appendChild(card(m, false)); });
-        if (items.length > 5) {
+        items.slice(0, 1).forEach(function (m) { all.appendChild(card(m, false)); });
+        if (items.length > 1) {
           // Older moments fold away, so the page stays short as the list grows.
           var d = el("details", "foldh"), s = el("summary"), box = el("div", "stack");
-          s.appendChild(el("h2", null, "Earlier moments (" + (items.length - 5) + ")")); d.appendChild(s); d.appendChild(box);
-          items.slice(5).forEach(function (m) { box.appendChild(card(m, false)); });
+          s.appendChild(el("h2", null, "Earlier moments (" + (items.length - 1) + ")")); d.appendChild(s); d.appendChild(box);
+          items.slice(1).forEach(function (m) { 
+            // Each older moment is its own closed row.
+            var row = el("details", "plain"), head = el("summary"); head.appendChild(el("b", null, m.title)); row.setAttribute("name", "m");
+            row.appendChild(head); row.appendChild(card(m, false)); box.appendChild(row);
+          });
           all.appendChild(d);
         }
         var c = document.getElementById("moment-count");

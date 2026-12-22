@@ -58,7 +58,7 @@
   /* ---------- saved on this device ---------- */
   const S = {
     pantry: load('pantry', null), info: load('pantryInfo', {}), shop: load('shop', []), mine: load('mine', []), saved: load('saved', []),
-    ratings: load('ratings', []), battles: load('battles', []), folds: load('folds', {}), set: load('settings', {}), plan: load('holidayDone', []), servings: {}
+    ratings: load('ratings', []), battles: load('battles', []), folds: {}, set: load('settings', {}), plan: load('holidayDone', []), servings: {}
   };
   const setting = (k, d) => (S.set[k] === undefined ? d : S.set[k]);
   const setSetting = (k, v) => { S.set[k] = v; save('settings', S.set); };
@@ -75,7 +75,7 @@
   };
   const sources = (list) => (list && list.length ? `<div class="src">${list.map((s) => `Source: ${s.url ? out(s.url, esc(s.title)) : esc(s.title)}${s.publisher ? ', ' + esc(s.publisher) : ''}`).join('<br>')}</div>` : '');
   const isOpen = (key, d) => (S.folds[key] === undefined ? !!d : S.folds[key]);
-  // A white card that folds, like FoldCard in the app. Pass key to remember if it's open.
+  // A white card that folds, like FoldCard in the app. Pass key to keep it open when the page redraws.
   const card = (title, emoji, color, body, open, key) => `<details class="card" style="--c:${color}"${key ? ` data-fold="${esc(key)}"` : ''}${(key ? isOpen(key, open) : open) ? ' open' : ''}><summary><span class="em" aria-hidden="true">${emoji}</span><h3>${esc(title)}</h3><span class="chev" aria-hidden="true">⌄</span></summary><div>${body}</div></details>`;
   // A folding heading for a whole section, like FoldHeader in the app.
   const fold = (title, count, key, body, open, color) => `<details class="fold" data-fold="${esc(key)}"${isOpen(key, open) ? ' open' : ''}${color ? ` style="--c:${color}"` : ''}><summary><h2>${esc(title)}</h2>${count == null ? '' : `<span class="n">${count}</span>`}<span class="chev" aria-hidden="true">⌄</span></summary><div>${body}</div></details>`;
@@ -88,15 +88,17 @@
     return `<a class="gt gloss${o.photo ? ' shade' : ''}${o.wide ? ' wide' : ''}" href="${esc(href)}"${o.ext ? ' target="_blank" rel="noopener"' : ''} style="--c:${color}">${o.photo ? photo(o.photo) : `<span class="art" aria-hidden="true">${emoji}</span><span class="big" aria-hidden="true">${emoji}</span>`}${o.n ? `<span class="pill n">📖 ${o.n}</span>` : ''}<b>${esc(title)}</b>${o.note ? `<small>${esc(o.note)}</small>` : ''}</a>`;
   };
   const guideTile = (g) => tile(g.title, g.emoji || '📖', GUIDE_COLOR[g.group] || C.butterDeep, '#guide/' + g.id, { photo: pic('guide:' + g.id) ? 'guide:' + g.id : '', n: g.n });
-  const grid = (list) => `<div class="grid">${list.join('')}</div>`;
-  const slide = (list) => `<div class="slide">${list.join('')}</div>`;
+  // Long lists swipe sideways (two rows when there are many), so a page never grows. The arrows are for a mouse.
+  const nudge = (d) => `<button class="nudge" data-act="nudge" data-v="${d}" aria-label="${d < 0 ? 'Earlier' : 'More'}">${d < 0 ? '‹' : '›'}</button>`;
+  const slide = (list, two) => `<div class="sw">${list.length > 4 ? nudge(-1) : ''}<div class="slide${two && list.length > 3 ? ' two' : ''}" tabindex="0">${list.join('')}</div>${list.length > 4 ? nudge(1) : ''}</div>`;
+  const grid = (list) => slide(list, true);
   const shelf = (title, emoji, list, seeAll) => `<section><div class="shelfhead"><span class="em" aria-hidden="true">${emoji}</span><h2>${esc(title)}</h2>${seeAll ? `<a href="${seeAll}">See all ›<span class="sr"> ${esc(title)}</span></a>` : ''}</div>${slide(list)}</section>`;
   const banner = (href, emoji, title, note, colors, mark) => `<a class="banner gloss live" href="${href}" style="--a:${colors[0]};--b:${colors[1]};--d:${colors[2] || colors[1]};--e:${colors[0]};--s:${colors[0]}"><span class="em" aria-hidden="true">${emoji}</span><span><b>${esc(title)}</b><small>${esc(note)}</small></span><span aria-hidden="true">${mark || '›'}</span></a>`;
   const bar_ = (left, right) => `<div class="bar"><div>${left || ''}</div><div>${right || ''}</div></div>`;
   const back = (label) => `<button class="round" data-act="back" aria-label="${label || 'Back'}">‹</button>`;
   const page = (title, body, right) => bar_(back(), right) + `<h1 class="title">${title}</h1><div class="stack">${body}</div>`;
   const bloom = () => `<a class="banner gloss live" href="/bloomlore/" style="--a:${C.herb};--b:${C.teal};--d:#2f8a3d;--e:${C.herb};--s:${C.herb}"><span class="em" aria-hidden="true">🌱</span><span><b>Grow your own with BloomLore</b><small>Our gardening app</small></span><span aria-hidden="true">›</span></a>`;
-  const foot = () => '<nav class="foot" aria-label="More from ButterLore"><a href="/butterlore/">🧈 About the app</a><a href="support/">🙋 Help</a><a href="privacy/">🔒 Privacy</a><a href="#credits">📷 Picture credits</a><a href="/">🥞 BrunchLore</a></nav><p class="small" style="text-align:center;margin-top:4px">Your pantry, lists, recipes and videos stay on this device. We do not track you.</p>';
+  const foot = () => '<nav class="foot" aria-label="More from ButterLore"><a href="/butterlore/">🧈 App</a><a href="support/">🙋 Help</a><a href="privacy/">🔒 Private: it all stays on this device</a><a href="#credits">📷 Credits</a><a href="/bloomlore/">🌱 BloomLore</a><a href="/">🥞 BrunchLore</a></nav>';
 
   let toastTimer;
   function toast(msg) {
@@ -230,20 +232,47 @@
   const routes = {};   // name -> function(argument) returning HTML
   const after = {};    // name -> function(argument) run once the page is drawn
   const acts = acts0;     // data-act -> function(element, event)
-  let tab = 'home', route = 'home', arg = '', state = { cook: { course: 'Main', cuisine: '', time: '', q: '', page: 0 } };
-  const TABS = { home: 'home', cook: 'cook', pantry: 'pantry', list: 'pantry', stores: 'pantry', ideas: 'pantry', dine: 'dine', ratings: 'dine', dineguides: 'dine', learn: 'learn', history: 'learn', sites: 'learn', ingredients: 'learn' };
+  let tab = 'home', route = 'home', arg = '', state = { cook: { course: 'Main', cuisine: '', time: '', q: '' } };
+  const TABS = { home: 'home', picks: 'home', meal: 'home', chef: 'home', fly: 'home', holiday: 'home', showdown: 'home', me: 'home', cook: 'cook', pantry: 'pantry', list: 'pantry', stores: 'pantry', ideas: 'pantry', dine: 'dine', ratings: 'dine', dineguides: 'dine', learn: 'learn', history: 'learn', sites: 'learn', ingredients: 'learn' };
   // Links that were shared before the redesign keep working.
   const OLD = { kitchen: 'me', speak: 'report', lore: 'learn', shop: 'stores' };
   const scrolls = {}; let clicked = false, current = '';
 
+  /* ---------- one page ----------
+     Everything lives on one page as dropdown rows. The address says which row is open: #cook opens Cook in place.
+     Opening one closes the others. Only long reads (a recipe, a guide) take over the page. */
+  const SECTIONS = () => {
+    const h = K.holidayNow && K.holidayNow(), buy = S.shop.filter((x) => !x.d).length;
+    return [
+      ['picks', '✨', 'What should I make?', "Today's picks, quick meals, date night", C.tangerine, ['picks', 'meal']],
+      ['chef', '👩‍🍳', 'Ask the chef', 'Heat, minutes, doneness and swaps', C.plum, ['chef', 'fly']],
+      ['cook', '🍳', 'Cook', kitchen.length + ' recipes from ' + cuisines().length + ' cuisines', C.tomato, ['cook']],
+      ['pantry', '🧺', 'Pantry', S.pantry.length + ' in stock · ' + buy + ' to buy · stores', C.herb, ['pantry', 'list', 'stores', 'ideas']],
+      ['dine', '🍽️', 'Dine', 'Places, tips, dress codes, ratings', C.berry, ['dine', 'ratings', 'dineguides']],
+      ['learn', '📚', 'Learn', D.guides.length + ' guides · ' + D.history.length + ' moments in history', C.sky, ['learn']],
+      h ? ['holiday/' + h[0], h[1], h[2], 'The menu, the shopping and the game plan', C.herb, ['holiday']] : null,
+      ['showdown', '🏆', 'Chef showdown', 'Mystery basket, a timer, friends score', C.tomato, ['showdown']],
+      ['me', '👤', 'My kitchen', 'Videos, my recipes, settings, help', C.butterDeep, ['me']]
+    ].filter(Boolean);
+  };
+  const SHELL = ['home', 'picks', 'meal', 'chef', 'fly', 'cook', 'pantry', 'list', 'stores', 'ideas', 'dine', 'ratings', 'dineguides', 'learn', 'holiday', 'showdown', 'me'];
+  const greeting = () => `<a class="hello gloss live" href="#picks"><span class="mood" aria-hidden="true">${MOOD[meal()]}</span><b>${hello()}</b><span class="date">${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</span></a>`;
+  function onePage() {
+    const all = SECTIONS(), now = all.find((x) => x[5].includes(route));
+    const row = (x) => `<a class="sec${x === now ? ' open' : ''}" href="#${x === now ? 'home' : x[0]}" aria-expanded="${x === now}" style="--c:${x[4]}"><span class="em" aria-hidden="true">${x[1]}</span><span class="tx"><b>${esc(x[2])}</b><small>${esc(x[3])}</small></span><span class="chev" aria-hidden="true">⌄</span></a>`;
+    if (!now) return `<h1 class="title">ButterLore</h1>${greeting()}<div class="secs">${all.map(row).join('')}</div>${foot()}`;
+    return `<div class="secs one">${row(now)}</div><section class="panel" aria-label="${esc(now[2])}">${routes[route](arg)}</section><nav class="secs mini" aria-label="Everything else">${all.filter((x) => x !== now).map(row).join('')}</nav>`;
+  }
+  acts.nudge = (el) => { const s = el.parentNode.querySelector('.slide'); s.scrollBy({ left: +el.dataset.v * s.clientWidth * 0.85, behavior: 'smooth' }); };
+
   function draw(keep) {
     const y = window.scrollY, m = $('#main');
-    m.className = route === 'home' ? 'home' : '';
+    m.className = SHELL.includes(route) ? 'home' : '';
     const wait = !full && NEEDS.includes(route);
-    m.innerHTML = wait ? page('One moment…', '<p class="muted">Bringing it from the kitchen.</p>') : routes[route](arg);
+    m.innerHTML = wait ? page('One moment…', '<p class="muted">Bringing it from the kitchen.</p>') : SHELL.includes(route) ? onePage() : routes[route](arg);
     document.querySelectorAll('#tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (after[route] && !wait) after[route](arg);
-    const title = $('#main h1'); document.title = (title && route !== 'home' ? title.textContent.trim() + ' · ' : '') + 'ButterLore';
+    const title = $(SHELL.includes(route) ? '#main .sec.open b' : '#main h1'); document.title = (title && route !== 'home' ? title.textContent.trim() + ' · ' : '') + 'ButterLore';
     tickCountdowns();
     if (keep) window.scrollTo(0, y);
   }
@@ -256,7 +285,7 @@
     if (K.leave) { K.leave(); K.leave = null; }
     if (TABS[route]) tab = TABS[route];
     closeSheet(); draw();
-    const y = clicked ? 0 : scrolls[location.hash] || 0;
+    const y = clicked || SHELL.includes(route) ? 0 : scrolls[location.hash] || 0;
     current = location.hash || '#home'; delete scrolls[current];
     window.scrollTo(0, y);
     if (clicked) $('#main').focus({ preventScroll: true });
@@ -279,45 +308,29 @@
   const moment = () => D.history.filter((e) => e.date === dateKey(new Date()))[0] || pick(D.history, 1);
   const momentIsNew = () => { const e = moment(); return !!e.date && e.date === dateKey(new Date()) && e.date > setting('historySeen', ''); };
 
-  function homeSections() {
-    const c = spotlight(), list = [];
-    if (useItUp().length) list.push(['useup', '⏰', 'Use it up', C.tomato]);
-    list.push(['quick', '⏱️', 'Ready in…', C.tangerine], ['tonight', look(c).emoji, 'Tonight: ' + c, C.herb], ['sweet', '🍰', 'Something sweet', C.berry], ['date', '💕', 'Date night', C.berry]);
-    if (barOn()) list.push(['bar', '🍸', 'Bar pick', C.teal]);
-    list.push(['history', '⏳', 'Food history', C.plum], ['learn', '📚', 'Learn something', C.sky]);
-    return list;
+  // What should I make? One shelf at a time; the chips switch it.
+  function pickList() {
+    const c = spotlight(), t = timeOf(setting('homeTime', 'thirty')), m = MEALS[meal()], soon = useItUp();
+    const have = matches(3).map((x) => x.r).filter((r) => !r.id.startsWith('web-') && m[1](r)).slice(0, 4);
+    return [
+      ['now', m[0].split(' ')[0], m[0].split(' ').slice(1).join(' '), C.tangerine, have.concat(rotate(kitchen.filter((r) => m[1](r) && !have.includes(r))).slice(0, 10))],
+      soon.length ? ['useup', '⏰', 'Use it up', C.tomato, soon] : null,
+      ['quick', '⏱️', 'By time', C.tangerine, rotate(timed(t)).slice(0, 14)],
+      ['tonight', look(c).emoji, 'Tonight: ' + c, C.herb, kitchen.filter((r) => r.cuisine === c)],
+      ['sweet', '🍰', 'Something sweet', C.berry, rotate(kitchen.filter((r) => r.course === 'Dessert'))],
+      ['date', '💕', 'Date night', C.berry, dateNight()],
+      barOn() ? ['bar', '🍸', 'Bar', C.teal, rotate(bar)] : null
+    ].filter(Boolean);
   }
-  function homeSection(k) {
-    if (k === 'useup') return shelf('Use it up', '⏰', useItUp().map(recipeCard), '#ideas');
-    if (k === 'quick') {
-      const t = timeOf(setting('homeTime', 'thirty')), name = t[0] === 'noCook' ? 'Leave the stove off' : t[0] === 'long' ? 'Worth the wait' : 'Ready in ' + t[1];
-      return shelf(name, t[2], rotate(timed(t)).slice(0, 10).map(recipeCard), '#time/' + t[0]) + `<div class="times" role="group" aria-label="How much time you have">${TIMES.map((x) => `<button class="chip" data-act="hometime" data-v="${x[0]}" aria-pressed="${x[0] === t[0]}">${x[1]}</button>`).join('')}</div>`;
-    }
-    if (k === 'tonight') { const c = spotlight(); return shelf('Tonight: ' + c, look(c).emoji, kitchen.filter((r) => r.cuisine === c).map(recipeCard), '#cuisine/' + enc(c)); }
-    if (k === 'sweet') return shelf('Something sweet', '🍰', rotate(kitchen.filter((r) => r.course === 'Dessert')).map(recipeCard), '#sweet');
-    if (k === 'date') return shelf('Date night in', '💕', dateNight().map(recipeCard), '#date') + `<a class="chip" style="--c:${C.berry}" href="#date">💗 Plan the whole night</a>`;
-    if (k === 'bar') return shelf('Bar pick', '🍸', [recipeCard(pick(bar.filter((r) => r.course === 'Cocktail')))], '#cook/bar');
-    if (k === 'history') {
-      const e = moment();
-      return `<a class="banner col gloss" href="#history" style="background:${C.plum};--s:${C.plum}"><span class="row1"><b style="flex:1">⏳ ${e.date ? 'Today in food history' : 'Food through time'} ${momentIsNew() ? '<span class="dot"></span>' : ''}</b>${pill(e.era)}</span><b style="font-size:21px;margin:10px 0 4px">${esc(e.title)}</b><span style="display:block;font-weight:700">${esc(e.detail)}</span></a>`;
-    }
-    return shelf('Learn something', '📚', rotate(D.guides.filter((g) => g.group !== 'Bar')).slice(0, 8).map(guideTile), '#learn');
-  }
-  routes.home = () => {
-    const r = todaysRecipe(), l = recipeLook(r), open = setting('homeOpen', ['quick']), secs = homeSections();
-    const count = (n, w, e, c, href) => `<a class="stat" href="${href}" style="--c:${c}"><span class="em" aria-hidden="true">${e}</span><b>${n}</b><small>${w} ›</small></a>`;
-    return bar_('', `<a class="round" href="#me" aria-label="My portfolio and settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm0 4.500a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 14.300a8.3 8.3 0 0 1-6.3-2.900c1.100-1.700 3.6-2.6 6.3-2.600s5.200.9 6.3 2.600a8.3 8.3 0 0 1-6.3 2.900z"/></svg></a>`) +
-      `<h1 class="title">ButterLore</h1><div class="stack">
-      <a class="hello gloss live" href="#meal"><span class="mood" aria-hidden="true">${MOOD[meal()]}</span><b>${hello()}</b><span class="date">${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</span><br><span class="ask">✨ What should I make?</span></a>
-      <div class="pair">${banner('#chef', '👩‍🍳', 'Ask the chef', 'Heat, minutes, doneness, swaps and a plan for what is in the pan.', [C.plum, C.sky, C.berry], '✨')}${banner('#showdown', '🏆', 'Chef showdown', 'Cook-off or bake-off: mystery basket, a timer, friends score.', [C.tomato, C.tangerine, C.butterDeep], '🏁')}</div>
-      ${K.holidayRow()}
-      <a class="today gloss shade" href="#recipe/${r.id}" style="--c:${l.color}">${photo('recipe:' + r.id, true)}${pill("✨ Today's recipe")}<b>${esc(r.title)}</b><p>${esc(r.summary)}</p><span class="pills">${pill('🕐 ' + mins(r.minutes))}${pill('🌎 ' + r.cuisine)}</span></a>
-      <div class="counts">${count(kitchen.length, 'recipes', '🍴', C.tomato, '#cook')}${count(cuisines().length, 'cuisines', '🌎', C.herb, '#cuisines')}${count(D.guides.length, 'guides', '📖', C.plum, '#learn')}${count(D.history.length, 'moments', '⏳', C.sky, '#history')}</div>
-      <section><h2 style="font-size:19px;margin-bottom:10px">What are you in the mood for?</h2><div class="chips">${secs.map((s) => `<button class="chip" data-act="homesection" data-v="${s[0]}" aria-pressed="${open.includes(s[0])}" style="--c:${s[3]}"><span aria-hidden="true">${s[1]}</span>${esc(s[2])}${s[0] === 'history' && momentIsNew() ? '<span class="dot"></span>' : ''}</button>`).join('')}</div></section>
-      ${secs.filter((s) => open.includes(s[0])).map((s) => `<div>${homeSection(s[0])}</div>`).join('')}
-      ${bloom()}${foot()}</div>`;
+  routes.home = () => '';
+  routes.picks = routes.meal = () => {
+    const r = todaysRecipe(), l = recipeLook(r), all = pickList(), cur = all.find((x) => x[0] === setting('pick', 'now')) || all[0], t = setting('homeTime', 'thirty');
+    return `<div class="stack tight"><a class="today gloss shade" href="#recipe/${r.id}" style="--c:${l.color}">${photo('recipe:' + r.id, true)}${pill("✨ Today's recipe")}<b>${esc(r.title)}</b><span class="pills">${pill('🕐 ' + mins(r.minutes))}${pill('🌎 ' + r.cuisine)}</span></a>
+      <div class="chips swipe" role="group" aria-label="What are you in the mood for?">${all.map((x) => `<button class="chip" data-act="pick" data-v="${x[0]}" aria-pressed="${x === cur}" style="--c:${x[3]}"><span aria-hidden="true">${x[1]}</span>${esc(x[2])}</button>`).join('')}</div>
+      ${cur[0] === 'quick' ? `<div class="times" role="group" aria-label="How much time you have">${TIMES.map((x) => `<button class="chip" data-act="hometime" data-v="${x[0]}" aria-pressed="${x[0] === t}">${x[1]}</button>`).join('')}</div>` : ''}
+      ${grid(cur[4].map(recipeCard))}${cur[0] === 'date' ? `<a class="chip" style="--c:${C.berry}" href="#date">💗 Plan the whole night</a>` : ''}</div>`;
   };
-  acts.homesection = (el) => { const o = setting('homeOpen', ['quick']).slice(), i = o.indexOf(el.dataset.v); if (i < 0) o.push(el.dataset.v); else o.splice(i, 1); setSetting('homeOpen', o); draw(true); };
+  acts.pick = (el) => { setSetting('pick', el.dataset.v); draw(true); };
   acts.hometime = (el) => { setSetting('homeTime', el.dataset.v); draw(true); };
 
   const listPage = (title, list) => page(title, `<p class="small">${plural(list.length, 'recipe')}</p>` + grid(list.map(recipeCard)));
@@ -328,38 +341,33 @@
   };
   routes.sweet = () => listPage('🍰 Something sweet', kitchen.filter((r) => r.course === 'Dessert'));
   routes.cuisine = (c) => listPage(look(c).emoji + ' ' + esc(c), kitchen.filter((r) => r.cuisine === c).sort((a, b) => a.title.localeCompare(b.title)));
-  routes.cuisines = () => page('Cuisines', `<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(104px,1fr))">${cuisines().map((c) => { const f = pic('flag:' + c); return `<a class="stat" href="#cuisine/${enc(c)}" style="--c:${look(c).color}">${f ? `<img src="img/s/${f}" alt="" width="62" height="62" loading="lazy" style="border-radius:50%;object-fit:cover;margin:4px auto">` : `<span class="em" style="font-size:44px">${look(c).emoji}</span>`}<b style="font-size:15px;color:var(--ink)">${esc(c)}</b><small>${plural(kitchen.filter((r) => r.cuisine === c).length, 'recipe')}</small></a>`; }).join('')}</div>`);
+  routes.cuisines = () => page('Cuisines', `<div class="grid capped" style="grid-template-columns:repeat(auto-fill,minmax(104px,1fr))">${cuisines().map((c) => { const f = pic('flag:' + c); return `<a class="stat" href="#cuisine/${enc(c)}" style="--c:${look(c).color}">${f ? `<img src="img/s/${f}" alt="" width="62" height="62" loading="lazy" style="border-radius:50%;object-fit:cover;margin:4px auto">` : `<span class="em" style="font-size:44px">${look(c).emoji}</span>`}<b style="font-size:15px;color:var(--ink)">${esc(c)}</b><small>${plural(kitchen.filter((r) => r.cuisine === c).length, 'recipe')}</small></a>`; }).join('')}</div>`);
 
   /* Cook */
   const COURSES = [['Main', '🍝', 'Mains', C.tomato], ['Side', '🥗', 'Sides', C.herb], ['Soup', '🍲', 'Soups', C.tangerine], ['Brunch', '🥞', 'Brunch', C.butterDeep], ['Snack', '🥟', 'Snacks', C.teal], ['Dessert', '🍰', 'Desserts', C.berry], ['Drink', '🥤', 'Drinks', C.sky], ['bar', '🍸', 'Bar 21+', C.plum]];
-  const PER = 10;
   function cookResults() {
     const c = state.cook, co = COURSES.find((x) => x[0] === c.course), t = c.time ? timeOf(c.time) : null;
     if (c.q) {
       const words = norm(c.q).split(/\s+/);
       const list = kitchen.concat(extras, barOn() ? bar : []).filter((r) => { const hay = (r.title + ' ' + r.cuisine + ' ' + r.course + ' ' + (r.diets || []).join(' ') + ' ' + r.ingredients.map((i) => i.name).join(' ')).toLowerCase(); return words.every((w) => hay.includes(w)); });
-      return `<div class="head" style="--c:${C.butterDeep}"><h2>Results</h2><span class="n">${list.length}</span></div>` + (list.length ? pageOf(list, C.butterDeep) : '<div class="empty"><span class="em" aria-hidden="true">🔍</span><b>Nothing by that name yet.</b><p class="muted">Try one ingredient, like "lemon" or "beans".</p></div>');
+      return `<div class="head" style="--c:${C.butterDeep}"><h2>Results</h2><span class="n">${list.length}</span></div>` + (list.length ? pageOf(list) : '<div class="empty"><span class="em" aria-hidden="true">🔍</span><b>Nothing by that name yet.</b><p class="muted">Try one ingredient, like "lemon" or "beans".</p></div>');
     }
     if (c.course === 'bar') return barPage();
     const list = kitchen.filter((r) => r.course === c.course && (!c.cuisine || r.cuisine === c.cuisine) && (!t || t[3](r)));
     return `<div class="head" style="--c:${co[3]}"><h2>${co[2]}</h2><span class="n">${list.length}</span><label class="pill t">${t ? t[2] + ' ' + t[1] : '⏱️ Any time'} ▾<select data-change="cooktime" aria-label="Time you have"><option value="">Any time</option>${TIMES.map((x) => `<option value="${x[0]}"${x[0] === c.time ? ' selected' : ''}>${x[1]}</option>`).join('')}</select></label></div>` +
-      (list.length ? pageOf(list, co[3]) : '<div class="empty"><span class="em" aria-hidden="true">🍽️</span><b>Nothing fits that mix yet.</b><p class="muted">Try another cuisine or more time.</p></div>');
+      (list.length ? pageOf(list) : '<div class="empty"><span class="em" aria-hidden="true">🍽️</span><b>Nothing fits that mix yet.</b><p class="muted">Try another cuisine or more time.</p></div>');
   }
-  function pageOf(list, color) {
-    const pages = Math.ceil(list.length / PER), p = state.cook.page = Math.min(state.cook.page, pages - 1);
-    const b = (n, t, dis, l) => `<button data-act="cookpage" data-v="${n}" class="${l ? 'ar' : ''}"${dis ? ' disabled' : ''}${n === p && !l ? ' aria-current="page"' : ''} aria-label="${l || 'Page ' + (n + 1)}">${t}</button>`;
-    return grid(list.slice(p * PER, p * PER + PER).map(recipeCard)) + (pages > 1 ? `<nav class="pager" aria-label="Pages" style="--c:${color}">${b(p - 1, '‹', !p, 'Previous page')}${Array.from({ length: pages }, (_, i) => b(i, i + 1)).join('')}${b(p + 1, '›', p === pages - 1, 'Next page')}</nav>` : '');
-  }
+  const pageOf = (list) => grid(list.map(recipeCard));
   function barPage() {
     if (!setting('age21', false)) return `<div class="empty"><span class="em" aria-hidden="true">🍸</span><h2>Are you 21 or older?</h2><p class="muted">This tab has recipes with alcohol.</p><button class="btn wide" style="--c:${C.plum};max-width:340px" data-act="age21">Yes, I'm 21+</button><p><button class="chip" style="--c:${C.plum}" data-act="hidebar">Not yet, hide this tab</button></p></div>`;
     const sec = (t, course, open) => { const l = bar.filter((r) => r.course === course); return fold(t, l.length, 'bar:' + course, grid(l.map(recipeCard)), open, C.plum); };
-    return sec('🍹 Cocktails', 'Cocktail', true) + sec('🍷 Cooking with spirits', 'Cooking with spirits') + sec('🍯 Liqueur glazes', 'Liqueur glaze') + fold('Good to know', D.guides.filter((g) => g.group === 'Bar').length, 'bar:guides', grid(D.guides.filter((g) => g.group === 'Bar').map(guideTile)), false, C.plum);
+    return sec('🍹 Cocktails', 'Cocktail') + sec('🍷 Cooking with spirits', 'Cooking with spirits') + sec('🍯 Liqueur glazes', 'Liqueur glaze') + fold('Good to know', D.guides.filter((g) => g.group === 'Bar').length, 'bar:guides', grid(D.guides.filter((g) => g.group === 'Bar').map(guideTile)), false, C.plum);
   }
   routes.cook = (a) => {
     const c = state.cook; if (a === 'bar') { c.course = 'bar'; c.q = ''; }
     if (c.course === 'bar' && !setting('showBar', true)) c.course = 'Main';
     const saved = S.saved.map(byId).filter(Boolean), cl = c.cuisine ? look(c.cuisine) : { emoji: '🌎', color: C.butterDeep };
-    return bar_(`<a class="pillbtn" href="#chef">✨ Ask the chef</a>`, `<button class="round" data-act="addrecipe" aria-label="Add a recipe">+</button>`) + `<h1 class="title">Cook</h1><div class="stack tight">
+    return '' + `<div class="stack tight">
       <label class="find"><span aria-hidden="true">🔍</span><span class="sr">Search every recipe</span><input type="search" id="cookq" placeholder="Search every recipe" value="${esc(c.q)}" autocomplete="off" enterkeyhint="search" list="dishes">${mic()}</label>
       <div class="courses" role="group" aria-label="Course">${COURSES.filter((x) => x[0] !== 'bar' || setting('showBar', true)).map((x) => `<button class="course" data-act="course" data-v="${x[0]}" aria-pressed="${!c.q && c.course === x[0]}" style="--c:${x[3]}"><span class="em" aria-hidden="true">${x[1]}</span>${x[2]}</button>`).join('')}</div>
       <label class="pick" style="--c:${cl.color}"><span class="em" aria-hidden="true">${cl.emoji}</span><span><small>Cuisine</small><b>${esc(c.cuisine || 'Every cuisine')}</b></span><span aria-hidden="true">▾</span><select data-change="cuisine" aria-label="Cuisine"><option value="">Every cuisine</option>${cuisines().map((x) => `<option${x === c.cuisine ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
@@ -368,9 +376,8 @@
       ${fold('My recipes ✍️', S.mine.length, 'cook:mine', K.myRecipes(), false, C.berry)}
       ${fold('Web kitchen extras 🧈', extras.length, 'cook:extras', grid(extras.map(recipeCard)), false, C.teal)}</div>`;
   };
-  after.cook = () => { $('#cookq').addEventListener('input', (e) => { state.cook.q = e.target.value; state.cook.page = 0; $('#results').innerHTML = cookResults(); document.querySelectorAll('.course').forEach((b) => b.setAttribute('aria-pressed', !state.cook.q && b.dataset.v === state.cook.course)); }); };
-  acts.course = (el) => { Object.assign(state.cook, { course: el.dataset.v, q: '', page: 0 }); draw(true); };
-  acts.cookpage = (el) => { state.cook.page = +el.dataset.v; $('#results').innerHTML = cookResults(); $('#results').scrollIntoView({ block: 'start' }); window.scrollBy(0, -90); };
+  after.cook = () => { $('#cookq').addEventListener('input', (e) => { state.cook.q = e.target.value; $('#results').innerHTML = cookResults(); document.querySelectorAll('.course').forEach((b) => b.setAttribute('aria-pressed', !state.cook.q && b.dataset.v === state.cook.course)); }); };
+  acts.course = (el) => { Object.assign(state.cook, { course: el.dataset.v, q: '' }); draw(true); };
   acts.age21 = () => { setSetting('age21', true); draw(true); };
   acts.hidebar = () => { setSetting('showBar', false); state.cook.course = 'Main'; draw(true); toast('Hidden. You can turn it back on in settings.'); };
 
@@ -393,7 +400,8 @@
       `<div class="pills" style="margin-top:14px"><button class="btn" style="--c:${C.herb}" data-act="shoprecipe" data-v="missing"${missing ? '' : ' disabled'}>🛒 ${missing ? 'Add ' + missing + ' missing to my list' : 'You have everything'}</button><button class="btn soft" style="--c:${C.herb}" data-act="shoprecipe" data-v="all">Add it all</button></div>`;
     const mainC = l.color;
     return `<header class="hero gloss${pic(key) ? ' shade' : ' solid'}" style="--c:${mainC}">${photo(key, true)}<div class="bar"><div>${back()}</div><div><button class="round" data-act="share" aria-label="Share">⇪</button><button class="round" data-act="heart" aria-pressed="${saved}" aria-label="Save this recipe">${saved ? '💛' : '♡'}</button></div></div>${pic(key) ? '' : `<span class="em" aria-hidden="true">${l.emoji}</span>`}<h1>${esc(r.title)}</h1><span class="pills">${pill('🕐 ' + mins(r.minutes))}${pill(look(r.cuisine).emoji + ' ' + r.cuisine)}${(r.diets || []).slice(0, 2).map((d) => pill('🌿 ' + d)).join('')}</span></header>${credit(key)}
-      <div class="stack tight" style="margin-top:16px">${r.summary ? `<p>${esc(r.summary)}</p>` : ''}
+      <div class="stack tight recipe">${r.summary ? `<p>${esc(r.summary)}</p>` : ''}
+      <div class="cookbar"><button class="btn wide" style="--c:${mainC}" data-act="cookmode">🔥 Let's cook, step by step</button></div>
       ${card('Ingredients', '🧺', C.herb, ing, true)}
       ${card('Steps', '👩‍🍳', C.tomato, `<ol class="steps" style="--c:${C.tomato}">${r.steps.map((s, i) => `<li><span class="num" aria-hidden="true">${i + 1}</span><div>${esc(s.text)}${s.timerMinutes ? `<br><button class="chip" style="--c:${C.tangerine};margin-top:6px" data-act="timer" data-v="${s.timerMinutes}">⏱ ${s.timerMinutes} min</button>` : ''}</div></li>`).join('')}</ol>`)}
       ${r.tips && r.tips.length ? card('Chef tips', '💡', C.butterDeep, r.tips.map((t) => `<p><b>${esc(t.style)}</b><br>${esc(t.tip)}</p>`).join('')) : ''}
@@ -401,7 +409,7 @@
       ${r.equipment && r.equipment.length ? card('Equipment', '🍳', C.sky, `<ul class="dots">${r.equipment.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>`) : ''}
       ${r.history ? card('The story', '📜', C.plum, `<p>${esc(r.history)}</p>`) : ''}
       ${r.sources && r.sources.length ? card('Sources', '🔎', C.berry, sources(r.sources)) : ''}
-      <div class="cookbar"><button class="btn wide big" style="--c:${mainC}" data-act="cookmode">🔥 Let's cook</button></div></div>`;
+</div>`;
   };
   acts.serv = (el) => { const r = byId(arg); S.servings[r.id] = Math.min(24, Math.max(1, (S.servings[r.id] || r.servings) + +el.dataset.v)); keepFolds(() => draw(true)); };
   acts.heart = () => { const i = S.saved.indexOf(arg); if (i < 0) S.saved.unshift(arg); else S.saved.splice(i, 1); save('saved', S.saved); keepFolds(() => draw(true)); toast(i < 0 ? 'Saved. Find it in Cook.' : 'Removed from Saved.'); };
@@ -434,8 +442,7 @@
 
   /* Pantry */
   const PMODES = [['pantry', '🧺', 'Pantry'], ['list', '📝', 'List'], ['stores', '🛒', 'Stores'], ['ideas', '✨', 'Ideas']];
-  const pantryBar = (right) => bar_(`<div class="menu"><button class="round fill" data-act="menu" aria-label="More pantry pages" aria-expanded="false">≡</button><div hidden>${PMODES.map((m) => `<a href="#${m[0]}"${route === m[0] ? ' aria-current="page"' : ''}><span aria-hidden="true">${m[1]}</span>${m[2]}</a>`).join('')}</div></div>`, right);
-  acts.menu = (el) => { const d = el.nextElementSibling; d.hidden = !d.hidden; el.setAttribute('aria-expanded', !d.hidden); };
+  const pantryBar = (right) => `<div class="bar keep"><nav class="modes four" aria-label="Pantry">${PMODES.map((m) => `<a class="course" style="--c:${C.herb}" href="#${m[0]}"${route === m[0] ? ' aria-current="page"' : ''}>${m[1]} ${m[2]}</a>`).join('')}</nav>${right || ''}</div>`;
   function pantryRow(n) {
     const i = info(n), d = daysLeft(n), color = PLACE[i.loc][1];
     return `<button class="rowcard squish" data-act="editfood" data-v="${esc(n)}" style="--c:${color}"><span class="fi" aria-hidden="true">${foodEmoji(n, i.loc)}</span><span class="mid"><b>${esc(foodTitle(n))}</b>${i.qty ? `<small>${esc(foodSentence(i.qty))}</small>` : ''}${i.pun ? `<i>${esc(i.pun)}</i>` : ''}</span>${d == null ? '<span class="go" aria-hidden="true">›</span>' : `<span class="days" style="--d:${d < 0 ? '#a52e1b' : d < 3 ? '#c2412c' : d < 7 ? '#b86200' : '#2f8a3d'}">${d < 0 ? '!' : d}<em>${d < 0 ? 'past' : d === 1 ? 'day' : 'days'}</em></span>`}</button>`;
@@ -446,17 +453,17 @@
     const stat = (n, w, e, c, act) => `<button class="stat squish" ${act} style="--c:${c}"><span class="em" aria-hidden="true">${e}</span><b>${n}</b><small>${w}</small></button>`;
     const group = (p) => {
       const here = list.filter((n) => info(n).loc === p); if (!here.length) return '';
-      const key = 'pantry:' + p, open = isOpen(key, true), col = PLACE[p][1];
-      return `<section style="--c:${col}"><button class="shelfhead" style="width:100%;margin:0 0 6px;min-height:44px" data-act="shelf" data-v="${p}" aria-expanded="${open}"><h2 style="flex:none">${PLACE[p][0]} ${p}</h2><span class="n" style="font:900 18px var(--round);color:color-mix(in srgb,var(--c) 80%,#000)">${here.length}</span><span class="chev${open ? ' up' : ''}" aria-hidden="true">⌄</span></button>${open ? `<div class="rows two">${here.map(pantryRow).join('')}</div>` : `<button class="peek" data-act="shelf" data-v="${p}" aria-label="Open ${p}">${Array.from(new Set(here.map((n) => foodEmoji(n, p)))).slice(0, 6).map((e) => `<span>${e}</span>`).join('')}${here.length > 6 ? `<span class="more">+${here.length - 6}</span>` : ''}</button>`}</section>`;
+      const key = 'pantry:' + p, open = isOpen(key, false), col = PLACE[p][1];
+      return `<section style="--c:${col}"><button class="shelfhead" style="width:100%;margin:0 0 6px;min-height:44px" data-act="shelf" data-v="${p}" aria-expanded="${open}"><h2 style="flex:none">${PLACE[p][0]} ${p}</h2><span class="n" style="font:900 18px var(--round);color:color-mix(in srgb,var(--c) 80%,#000)">${here.length}</span>${open ? '' : `<span class="peek" aria-hidden="true">${Array.from(new Set(here.map((n) => foodEmoji(n, p)))).slice(0, 5).map((e) => `<span>${e}</span>`).join('')}</span>`}<span class="chev${open ? ' up' : ''}" aria-hidden="true">⌄</span></button>${open ? `<div class="rows two cap">${here.map(pantryRow).join('')}</div>` : ''}</section>`;
     };
-    return pantryBar(`<button class="round fill" data-act="addfood" aria-label="Add food">+</button>`) + `<h1 class="title">Pantry</h1><div class="stack">
+    return pantryBar(`<button class="round fill" data-act="addfood" aria-label="Add food">+</button>`) + `<div class="stack tight">
       <div class="counts" style="grid-template-columns:repeat(3,1fr)">${stat(list.length, 'in stock', '🧺', C.herb, 'data-act="addfood"')}${stat(useSoon(3).length, 'use soon', '⏰', C.tomato, 'data-act="to" data-v="ideas"')}${stat(S.shop.filter((x) => !x.d).length, 'to buy', '📝', C.tangerine, 'data-act="to" data-v="list"')}</div>
       ${list.length ? Object.keys(PLACE).map(group).join('') : `<div class="empty"><span class="em" aria-hidden="true">🧺</span><h2>Empty pantry</h2><p class="muted">Add food and see what you can cook with it.</p><button class="btn" data-act="addfood">Add food</button></div>`}
       ${list.length ? banner('#ideas', '✨', 'Cook from what you have', 'Recipes that use your pantry', [C.berry, C.tangerine, C.plum]) : ''}
       ${fold('🎧 Listen while you cook', PODCASTS.length, 'pantry:podcasts', slide(PODCASTS.map((p) => tile(p[0], p[2], p[3], 'https://podcasts.apple.com/us/podcast/' + p[4], { ext: 1, note: p[1] }))), false, C.plum)}
-      ${bloom()}<p>${out('https://www.foodsafety.gov/keep-food-safe/foodkeeper-app', 'ⓘ How long does food keep?')}</p></div>`;
+      <p>${out('https://www.foodsafety.gov/keep-food-safe/foodkeeper-app', 'ⓘ How long does food keep?')}</p></div>`;
   };
-  acts.shelf = (el) => { const k = 'pantry:' + el.dataset.v; S.folds[k] = !isOpen(k, true); save('folds', S.folds); draw(true); };
+  acts.shelf = (el) => { const k = 'pantry:' + el.dataset.v, was = isOpen(k, false); Object.keys(PLACE).forEach((p) => { S.folds['pantry:' + p] = false; }); S.folds[k] = !was; draw(true); };
   acts.to = (el) => { clicked = true; location.hash = el.dataset.v; };
   function foodSheet(name) {
     const editing = name != null, i = editing ? info(name) : { loc: 'Pantry' };
@@ -502,11 +509,11 @@
   routes.list = () => {
     const todo = S.shop.filter((x) => !x.d), done = S.shop.filter((x) => x.d), order = D.tables.aisles.map((a) => a[0]).concat('Other');
     const E = { Produce: '🥕', 'Dairy and eggs': '🥛', 'Meat and fish': '🍗', Bakery: '🥖', Pantry: '🥫', Frozen: '❄️', Other: '🧺' };
-    return pantryBar(`<button class="round" data-act="sharelist" aria-label="Share my list"${todo.length ? '' : ' disabled'}>⇪</button>`) + `<h1 class="title">Shopping list</h1><div class="stack tight">
+    return pantryBar(`<button class="round" data-act="sharelist" aria-label="Share my list"${todo.length ? '' : ' disabled'}>⇪</button>`) + `<div class="stack tight">
       <form class="line" data-form="shop"><input name="name" required maxlength="80" aria-label="Add an item" placeholder="Add an item" autocomplete="off" list="foods">${mic()}<button class="btn" style="--c:${C.tangerine}">Add</button></form>
-      ${order.map((a) => { const l = todo.filter((x) => (x.aisle || aisle(x.n)) === a); return l.length ? fold(E[a] + ' ' + a, l.length, 'list:' + a, shopRows(l), true, C.tangerine) : ''; }).join('')}
+      ${order.filter((a) => todo.some((x) => (x.aisle || aisle(x.n)) === a)).map((a, i) => { const l = todo.filter((x) => (x.aisle || aisle(x.n)) === a); return l.length ? fold(E[a] + ' ' + a, l.length, 'list:' + a, shopRows(l), !i, C.tangerine) : ''; }).join('')}
       ${S.shop.length ? '' : '<div class="empty"><span class="em" aria-hidden="true">📝</span><h2>Your list is empty</h2><p class="muted">Add something above, or tap 🛒 on any recipe.</p></div>'}
-      ${done.length ? fold('In the cart', done.length, 'list:done', shopRows(done) + `<p class="pills" style="margin-top:12px"><button class="btn" style="--c:${C.herb}" data-act="stock">🧺 Move to my pantry</button><button class="btn soft" style="--c:${C.tomato}" data-act="cleardone">Clear</button></p>`, true, C.herb) : ''}
+      ${done.length ? fold('In the cart', done.length, 'list:done', shopRows(done) + `<p class="pills" style="margin-top:12px"><button class="btn" style="--c:${C.herb}" data-act="stock">🧺 Move to my pantry</button><button class="btn soft" style="--c:${C.tomato}" data-act="cleardone">Clear</button></p>`, false, C.herb) : ''}
       ${banner('#stores', '🛒', 'Find a store', 'Markets near you and online orders', [C.sky, C.teal, C.herb])}</div>`;
   };
   acts.tick = (el) => { const x = S.shop[+el.dataset.i]; x.d = !x.d; save('shop', S.shop); draw(true); };
@@ -519,10 +526,10 @@
     const all = matches(3), ready = all.filter((m) => !m.missing.length), near = all.filter((m) => m.missing.length);
     const row = (m) => { const l = recipeLook(m.r), p = pic('recipe:' + m.r.id); return `<a class="rowcard" href="#recipe/${m.r.id}" style="--c:${l.color}"><span class="fi" aria-hidden="true" style="overflow:hidden">${p ? `<img src="img/s/${p}" alt="" loading="lazy" style="width:48px;height:48px;object-fit:cover">` : l.emoji}</span><span class="mid"><b>${esc(m.r.title)}</b><small>${mins(m.r.minutes)} · ${m.missing.length ? 'Missing ' + esc(m.missing.map((i) => i.name.split(',')[0]).join(', ')) : 'You have everything'}</small></span><span class="go" aria-hidden="true">›</span></a>`; };
     const soon = useItUp();
-    return pantryBar('') + `<h1 class="title">Cook from your pantry</h1><div class="stack">
+    return pantryBar('') + `<div class="stack">
       ${soon.length ? shelf('Use it up', '⏰', soon.map(recipeCard)) : ''}
       ${ready.length ? fold('✅ Ready now', ready.length, 'ideas:ready', `<div class="rows two">${ready.slice(0, 20).map(row).join('')}</div>`, true, C.herb) : ''}
-      ${near.length ? fold('🛒 Almost there', Math.min(20, near.length), 'ideas:near', `<div class="rows two">${near.slice(0, 20).map(row).join('')}</div>`, true, C.tangerine) : ''}
+      ${near.length ? fold('🛒 Almost there', Math.min(20, near.length), 'ideas:near', `<div class="rows two">${near.slice(0, 20).map(row).join('')}</div>`, !ready.length, C.tangerine) : ''}
       ${all.length ? '' : `<div class="empty"><span class="em" aria-hidden="true">✨</span><h2>Nothing close yet</h2><p class="muted">Add a few more foods and ideas show up here.</p><button class="btn" data-act="addfood">Add food</button></div>`}
       ${card('Want more ideas?', '💬', C.plum, '<p>Copy a ready-made question with your pantry list and paste it into any AI assistant you already use. ButterLore does not send your list anywhere.</p><button class="btn" style="--c:' + C.plum + '" data-act="aiprompt">Copy the question</button>')}</div>`;
   };
@@ -532,7 +539,6 @@
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
     if (a) { clicked = true; scrolls[current] = window.scrollY; if (a.getAttribute('href') === location.hash) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); clicked = false; delete scrolls[current]; } }
-    const menu = $('.menu > div:not([hidden])'); if (menu && !e.target.closest('.menu')) menu.hidden = true;
     const el = e.target.closest('[data-act]'); if (el && !el.disabled && acts[el.dataset.act]) acts[el.dataset.act](el, e);
   });
   acts.back = () => { if (history.length > 1 && Object.keys(scrolls).length) history.back(); else { clicked = true; location.hash = tab === 'home' ? '#home' : '#' + tab; } };
@@ -540,10 +546,14 @@
   $('#sheet').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeSheet(); });
   $('#cookMode').addEventListener('close', () => { $('#cookMode').innerHTML = ''; cooking = null; if (wake) { wake.release().catch(() => {}); wake = null; } });
   document.addEventListener('submit', (e) => { const f = e.target; if (f.dataset.form && forms[f.dataset.form]) { e.preventDefault(); forms[f.dataset.form](f); } });
-  const changes = { cuisine: (v) => { Object.assign(state.cook, { cuisine: v, q: '', page: 0 }); draw(true); }, cooktime: (v) => { state.cook.time = v; state.cook.page = 0; draw(true); } };
+  const changes = { cuisine: (v) => { Object.assign(state.cook, { cuisine: v, q: '' }); draw(true); }, cooktime: (v) => { state.cook.time = v; draw(true); } };
   document.addEventListener('change', (e) => { const k = e.target.dataset.change; if (k && changes[k]) changes[k](e.target.type === 'checkbox' ? e.target.checked : e.target.value, e.target); });
-  // Remember which folds are open. 'toggle' doesn't bubble, so listen on the way down.
-  document.addEventListener('toggle', (e) => { const k = e.target.dataset && e.target.dataset.fold; if (k && isOpen(k, null) !== e.target.open) { S.folds[k] = e.target.open; save('folds', S.folds); } }, true);
+  // Opening a fold closes the others beside it, so the page stays short. 'toggle' does not bubble, so listen on the way down.
+  document.addEventListener('toggle', (e) => {
+    const d = e.target; if (!d.matches || !d.matches('#main details')) return;
+    if (d.dataset.fold) S.folds[d.dataset.fold] = d.open;
+    if (d.open) Array.from(d.parentNode.children).forEach((x) => { if (x !== d && x.matches('details[open]')) x.open = false; });
+  }, true);
   window.addEventListener('scroll', () => { $('#totop').hidden = window.scrollY < 900; }, { passive: true });
   $('#totop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   window.addEventListener('hashchange', go);
@@ -558,7 +568,7 @@
     $, esc, load, save, norm, enc, plural, apple, C, RAINBOW, D, S, setting, setSetting, look, pic, photo, pill, out, credit, sources, card, fold, recipeCard, tile, guideTile, grid, slide, shelf, banner, bar_, back, page, bloom, foot, mic,
     toast, copy, share, sheet, closeSheet, addTimer, clock, ring, routes, after, acts, forms, changes, draw, keepFolds, byId, dateKey, dayNumber, foodEmoji, foodTitle, matches, haveIt, swapsFor, addShop, shopRecipe, dateNight, recipeLook, mins, rotate, timed, timeOf, pantryBar, state,
     kitchen: () => kitchen, extras: () => extras, STAPLES, matchKey, amount,
-    holidayRow: () => '', countHTML: () => '', myRecipes: () => '', leave: null
+    holidayNow: null, countHTML: () => '', myRecipes: () => '', leave: null
   };
 
   let base = [];
@@ -588,7 +598,7 @@
       base.forEach((h) => { h.sources = more.history[h.title]; });
       const had = D.history.length; D.history = today_(daily);
       D.credits = more.credits; D.sites = more.sites; D.ingredients = more.ingredients; D.swaps = more.swaps;
-      full = true; lists(); if (NEEDS.includes(route) || (route === 'home' && had !== D.history.length && window.scrollY < 50)) draw(true);
+      full = true; lists(); if (NEEDS.includes(route) || ((route === 'home' || route === 'learn') && had !== D.history.length)) draw(true);
     } catch (e) {
       console.error(e);
       if (current && !NEEDS.includes(route)) return;

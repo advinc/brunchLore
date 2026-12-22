@@ -19,8 +19,8 @@
 <meta name="apple-mobile-web-app-title" content="ButterLore">
 <link rel="preload" href="/butterlore/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="content/core.json?v=1" as="fetch" crossorigin>
-<link rel="stylesheet" href="/butterlore/style.css?v=3">
-<link rel="stylesheet" href="kitchen-app.css?v=1">
+<link rel="stylesheet" href="/butterlore/style.css?v=4">
+<link rel="stylesheet" href="kitchen-app.css?v=2">
 </head>
 <body>
 <div id="snow" aria-hidden="true" hidden></div>
@@ -32,9 +32,9 @@
   <a href="#learn" data-tab="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h4a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm.8 3v2h2.400V6zm6.2-3h3.500a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm.8 12.500v2h2v-2zM16 4.700l3-.8a1 1 0 0 1 1.2.7l3 14.300a1 1 0 0 1-.7 1.200l-3 .8a1 1 0 0 1-1.2-.7l-3-14.300a1 1 0 0 1 .7-1.200z"/></svg>Learn</a>
 </nav>
 
-<main id="main" tabindex="-1">
-  <div class="bar"></div><h1 class="title">ButterLore</h1>
-  <div class="hello gloss live" id="first"><span class="mood" aria-hidden="true">🍳</span><b>Hello, chef</b><span class="date">&nbsp;</span><br><span class="ask">✨ What should I make?</span></div>
+<main id="main" class="home" tabindex="-1">
+  <h1 class="title">ButterLore</h1>
+  <div class="hello gloss live" id="first"><span class="mood" aria-hidden="true">🍳</span><b>Hello, chef</b><span class="date">&nbsp;</span></div>
   <noscript><p>The ButterLore kitchen needs JavaScript. You can still read about the app on the <a href="/butterlore/">ButterLore page</a>.</p></noscript>
 </main>
 <script>
@@ -50,7 +50,7 @@ f.children[0].textContent=h>=5&&h<11?'☕️🥞🍳':h>=11&&h<15?'🥗🌮🍜'
 
 <script defer src="data.js?v=3"></script>
 <script defer src="fly.js?v=4"></script>
-<script defer src="app.js?v=4"></script>
-<script defer src="pages.js?v=1"></script>
+<script defer src="app.js?v=5"></script>
+<script defer src="pages.js?v=2"></script>
 </body>
 </html>
