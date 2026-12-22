@@ -40,6 +40,7 @@ main>*{min-width:0}
 .tabbar a{position:relative;display:grid;justify-items:center;align-content:center;gap:1px;color:var(--ink);font-size:11px;font-weight:600;line-height:1.2;border-radius:26px}.tabbar .ic{width:25px;height:25px}.tabbar a[aria-current]{color:var(--moss)}
 
 .big{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding-top:2px}.big h1{font-size:34px;line-height:1.15;font-weight:500}body[data-p]:not([data-p=garden]) .big h1{font-family:var(--sans);font-weight:700;letter-spacing:-.02em}
+.tabbar [data-t=plants] .ic{fill:currentColor}
 .acts{display:flex;gap:10px}.round{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sunk)}.round.go{background:var(--moss);color:var(--on)}
 
 /* Garden */
