@@ -89,6 +89,15 @@
   blurb: "Field notes, Beast mode"
   url: /beastlore/
   status: app_soon
+- id: bleeplore
+  kind: lore
+  name: BleepLore
+  emoji: "🥞"
+  color: "#FFD54A"
+  accent: "#2B2622"   # BleepLore uses BrunchLore's Yolk & Ink colors
+  blurb: "Bleeps curse words, brunch-style"
+  url:
+  status: soon
 - id: brunchlore-iphone
   kind: brunchlore
   name: BrunchLore
