@@ -1,17 +1,22 @@
-/* ButterLore "Cook on the fly": tap what's in the pan and get a step plan with heat, minutes,
-   timers and how to tell it's done. Uses kitchen-knowledge.json (same file as the iPhone app).
-   Runs in this browser only; nothing is sent anywhere. */
+/* ButterLore "Cook now": a cook-along chef chat. It remembers what's in your pan, answers for
+   your exact ingredients with heat, minutes and how to tell it's done, explains why, and cites
+   sources. Data: kitchen-knowledge.json (same file as the iPhone app).
+   The chat and your pan are saved in this browser only (localStorage). Nothing is sent anywhere,
+   except that voice typing uses your browser's own speech service. */
 (function (root) {
   'use strict';
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
+  /* ---------- matching ---------- */
   function clean(t) {
-    t = ' ' + String(t).toLowerCase() + ' ';
-    [['meet', 'meat'], ['begetable', 'vegetable'], ['chiken', 'chicken'], ['sauting', 'sauteing'], ['simmiering', 'simmering'],
-     ['tomatos', 'tomatoes'], ['seasings', 'seasonings'], ['creol ', 'creole ']].forEach(function (p) { t = t.split(p[0]).join(p[1]); });
-    return t;
+    t = ' ' + String(t).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9'°\s-]/g, ' ') + ' ';
+    [['meet', 'meat'], ['begetable', 'vegetable'], ['vegtable', 'vegetable'], ['chiken', 'chicken'], ['sauting', 'sauteing'], ['simmiering', 'simmering'],
+     ['tomatos', 'tomatoes'], ['seasings', 'seasonings'], ['creol ', 'creole '], ['brocoli', 'broccoli'], ['peper', 'pepper'], ['onoin', 'onion'], ['garlick', 'garlic']]
+      .forEach(function (p) { t = t.split(p[0]).join(p[1]); });
+    return t.replace(/\s+/g, ' ');
   }
   function has(t, w) { return new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(t); }
+  function any(t, list) { return list.some(function (w) { return t.indexOf(w) >= 0; }); }
   function bestBy(list, keysOf, text) {
     var t = clean(text), best = null, len = 0;
     list.forEach(function (x) { keysOf(x).forEach(function (k) { if (has(t, k) && k.length > len) { best = x; len = k.length; } }); });
@@ -22,10 +27,12 @@
     while ((m = re.exec(text))) { var v = parseFloat(m[1]); var mins = Math.round(/^h/i.test(m[3]) ? v * 60 : v); if (mins >= 1 && mins <= 300 && out.indexOf(mins) < 0) out.push(mins); }
     return out.slice(0, 3);
   }
+  function list(names) { return names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1]; }
 
   function KB(data) {
     var kb = data;
     kb.protein = function (t) { return bestBy(kb.proteins, function (p) { return p.aliases; }, t); };
+    kb.proteinById = function (id) { return kb.proteins.filter(function (p) { return p.id === id; })[0] || null; };
     kb.fix = function (t) { return bestBy(kb.fixes, function (f) { return f.keywords; }, t); };
     kb.finishIn = function (t) { return bestBy(kb.finishes, function (f) { return f.keywords; }, t); };
     kb.finishById = function (id) { return kb.finishes.filter(function (f) { return f.id === id; })[0]; };
@@ -37,25 +44,228 @@
       }); });
       return out;
     };
+    kb.vegByName = function (n) { return kb.veg(n)[0]; };
     return kb;
+  }
+
+  var WORDS = {
+    flour: ['flour', 'roux'], seasoning: ['creole', 'cajun', 'seasoning', 'seasonings', 'curry powder', 'curry paste', 'chili powder', 'cumin', 'italian seasoning', 'herbs'],
+    garlic: ['garlic'], tomato: ['tomato', 'tomatoes', 'tomato sauce', 'marinara', 'sauce', 'rotel', 'salsa'],
+    liquid: ['water', 'broth', 'stock', 'bouillon', 'coconut milk', 'wine', 'beer'], dairy: ['milk', 'cream', 'half and half', 'evaporated milk', 'sour cream'],
+    soy: ['soy', 'soy sauce', 'teriyaki'], cornstarch: ['cornstarch', 'corn starch', 'slurry'], cheese: ['cheese', 'parmesan'],
+    simmer: ['simmer', 'simmering', 'lid on', 'covered it', 'cover it']
+  };
+  var GOALS = { rice: ' over rice', pasta: ' with pasta', tortillas: ' in tortillas', soup: '' };
+  var NICE = { seasoning: 'seasoning', tomato: 'tomatoes', liquid: 'broth or water', dairy: 'a splash of cream', soy: 'soy sauce' };
+  function wordsIn(text) {
+    var t = clean(text), out = [];
+    Object.keys(WORDS).forEach(function (k) { if (WORDS[k].some(function (w) { return has(t, w); })) out.push(k); });
+    if (t.indexOf('coconut milk') >= 0 && t.replace(/coconut milk/g, '').indexOf('milk') < 0) out = out.filter(function (x) { return x !== 'dairy'; });
+    if (/soy sauce/.test(t) && !/\b(tomato|tomatoes|marinara|salsa)\b|\bsauce\b/.test(t.replace(/soy sauce/g, ''))) out = out.filter(function (x) { return x !== 'tomato'; });
+    return out;
+  }
+  function goalIn(t) {
+    t = clean(t);
+    if (has(t, 'rice')) return 'rice';
+    if (has(t, 'pasta') || has(t, 'noodles') || has(t, 'spaghetti')) return 'pasta';
+    if (has(t, 'tortilla') || has(t, 'tortillas') || has(t, 'taco') || has(t, 'tacos') || has(t, 'burrito')) return 'tortillas';
+    if (has(t, 'soup')) return 'soup';
+    return null;
   }
 
   function autoStyle(goal, have) {
     var h = have.map(function (x) { return x.toLowerCase(); }), H = function (x) { return h.indexOf(x) >= 0; };
     if (goal === 'tortillas') return 'taco';
     if (goal === 'soup') return 'soup';
-    if (H('creole seasoning')) return 'creole';
+    if (H('creole seasoning') || H('creole') || H('cajun')) return 'creole';
     if (H('coconut milk') || H('curry powder')) return 'curry';
-    if (H('soy sauce') && goal === 'rice') return 'stirfry';
-    var tom = H('canned tomatoes') || H('tomato sauce');
-    if ((H('cream') || H('milk')) && !tom) return 'creamy';
+    if ((H('soy sauce') || H('soy')) && goal === 'rice') return 'stirfry';
+    var tom = H('canned tomatoes') || H('tomato sauce') || H('tomato');
+    if ((H('cream') || H('milk') || H('dairy')) && !tom) return 'creamy';
     if (tom) return goal === 'pasta' ? 'tomato' : 'creole';
     return goal === 'pasta' ? 'creamy' : 'gravy';
   }
 
-  /* Same rules as OnTheFly.plan in the iPhone app. */
+  /* ---------- the chef ---------- */
+  function newPan() { return { protein: null, meatWord: '', veg: [], goal: null, plan: null, done: [], added: [], simmering: false, meatTimeGiven: false, asked: null }; }
+
+  function Chef(kb, pan) {
+    pan = pan || newPan();
+    var P = function () { return pan.protein ? kb.proteinById(pan.protein) : null; };
+    var plan = function () { return pan.plan ? kb.finishById(pan.plan) : null; };
+
+    function src(ids) { return ids || []; }
+    function heatWord(h) {
+      if (!h || h === 'off') return 'Heat off. ';
+      return h.charAt(0).toUpperCase() + h.slice(1) + (kb.heat[h] ? ' (' + kb.heat[h] + ')' : '') + '. ';
+    }
+    function panName() {
+      var p = P(), meat = p ? (pan.meatWord || p.name.split(' (')[0].toLowerCase()) : (pan.meatWord || '');
+      var parts = []; if (meat) parts.push(meat); pan.veg.forEach(function (v) { parts.push(v); });
+      return parts.length ? list(parts) : 'what\u2019s in your pan';
+    }
+    function tempLine() {
+      var p = P();
+      if (p && p.safeF) return '<b>Your ' + esc(pan.meatWord || p.name.split(' (')[0].toLowerCase()) + ' is done when:</b> ' + esc(p.done) + (p.rest ? ' Rest ' + p.rest + ' minutes.' : '');
+      if (p) return '<b>Done when:</b> ' + esc(p.done);
+      return '<b>Meat check:</b> cut the biggest piece; it\u2019s done when the middle isn\u2019t pink and the juices run clear. With a thermometer: chicken 165°F, ground meat 160°F, pork, beef chunks and fish 145°F.';
+    }
+    function vegLines() {
+      if (!pan.veg.length) return '';
+      var groups = {};
+      pan.veg.forEach(function (n) { var v = kb.vegByName(n); if (v) (groups[v.veg.group] = groups[v.veg.group] || { veg: v.veg, names: [] }).names.push(n); });
+      return Object.keys(groups).map(function (g) { var x = groups[g]; return '<b>Your ' + esc(list(x.names)) + ':</b> ' + esc(x.veg.cook) + ' Done when: ' + esc(x.veg.done); }).join('<br>');
+    }
+    function stepKeys(f, i) {
+      var st = f.steps[i];
+      if (i === f.steps.length - 1) return [];
+      if (st.heat === 'low' && st.min >= 10) return ['simmer'];
+      return wordsIn(st.text);
+    }
+    function stepHtml(st) { return '<i>' + esc(st.heat === 'off' ? 'off heat' : st.heat) + ':</i> ' + esc(st.text) + (st.why ? ' <span class="why">Why: ' + esc(st.why) + '</span>' : ''); }
+    function markDone(f) {
+      f.steps.forEach(function (st, i) { if (stepKeys(f, i).some(function (k) { return pan.added.indexOf(k) >= 0; }) && pan.done.indexOf(i) < 0) pan.done.push(i); });
+    }
+    function lastDone() { return pan.done.length ? Math.max.apply(null, pan.done) : -1; }
+    function nextStep(f) { var ld = lastDone(); for (var i = ld + 1; i < f.steps.length; i++) if (pan.done.indexOf(i) < 0) return f.steps[i]; return null; }
+    function chips() {
+      var f = plan(), c = [];
+      if (pan.asked === 'meat') return ['Chicken', 'Ground beef', 'Steak strips', 'Pork', 'Sausage', 'Shrimp'];
+      if (!f) return ['Meat\u2019s undercooked, finish it over rice', 'Is it done?', 'Sauce is too thin', 'Chicken and peppers for tacos'];
+      if (pan.added.indexOf('liquid') < 0) c.push('I added water');
+      if (pan.added.indexOf('seasoning') < 0) c.push('I added the seasoning');
+      if (pan.added.indexOf('tomato') < 0 && /tomato/.test(JSON.stringify(f.steps))) c.push('I added tomatoes');
+      c.push('Now what?', 'Is it done?', 'Sauce is too thin', 'Start over');
+      return c.slice(0, 6);
+    }
+    function out(html, sources, extra) { return { html: html, sources: sources || [], chips: chips(), timers: minutesIn(html.replace(/<[^>]+>/g, ' ')), ask: extra || null }; }
+
+    function choosePlan(text) {
+      var goal = goalIn(text) || pan.goal || 'rice';
+      pan.goal = goal;
+      var f = kb.finishIn(text) || kb.finishById(autoStyle(goal, pan.added.concat(pan.have || []).concat(wordsIn(text)).concat(clean(text).indexOf('creole') >= 0 ? ['creole'] : [])));
+      pan.plan = f.id;
+      return f;
+    }
+
+    function firstPlan(text, undercooked) {
+      var f = choosePlan(text), p = P(), parts = [], srcs = ['house'];
+      parts.push('<p><b>For your ' + esc(panName()) + ', here\u2019s how to finish it as a ' + esc(f.name.toLowerCase()) + esc(GOALS[pan.goal] || '') + '.</b></p>');
+      if (undercooked) {
+        parts.push('<p><b>First, the undercooked meat:</b> add 1/2 cup water or broth, cover, and keep it on medium-low. The steam cooks the meat through evenly while the veggies stay put instead of scorching. ' +
+          (p ? 'Your ' + esc(pan.meatWord || p.name.split(' (')[0].toLowerCase()) + ': ' + esc(p.finish) : 'Bite-size chicken, pork or ground meat takes 8 to 10 minutes; beef stew chunks need 1.5 to 2 hours.') + '</p>');
+        if (p) srcs = srcs.concat(p.src || []); else srcs.push('fsis');
+      }
+      var vl = vegLines(); if (vl) parts.push('<p>' + vl + '</p>');
+      parts.push('<ol>' + f.steps.map(function (st) { return '<li>' + stepHtml(st) + '</li>'; }).join('') + '</ol>');
+      parts.push('<p><b>Sauce is done when:</b> ' + esc(f.done) + '<br>' + tempLine() + '</p>');
+      if (pan.goal === 'rice') { var r = kb.side('rice'); parts.push('<p><b>Rice, if it isn\u2019t going yet:</b> ' + esc(r.text) + '</p>'); }
+      if (!p) { pan.asked = 'meat'; parts.push('<p><b>Which meat is it?</b> Tap one below so I can give you its exact time and temperature.</p>'); }
+      else parts.push('<p>Tell me each thing you add, or what you see, and I\u2019ll give you the next step.</p>');
+      if (!p) srcs.push('fsis', 'cornell');
+      return out(parts.join(''), srcs);
+    }
+
+    function followAlong(text) {
+      var f = plan(), said = wordsIn(text), t = clean(text), switched = '';
+      var newly = said.filter(function (k) { return pan.added.indexOf(k) < 0; });
+      // The cook went their own way: follow them to the sauce that fits what's actually in the pan.
+      var want = /creole|cajun/.test(t) ? 'creole' : /curry|coconut/.test(t) ? 'curry' : /\bsoy\b|teriyaki/.test(t) ? 'stirfry' : (newly.indexOf('tomato') >= 0 && (f.id === 'gravy' || f.id === 'creamy')) ? (pan.goal === 'pasta' ? 'tomato' : 'creole') : '';
+      if (want && want !== f.id && kb.finishById(want) && !(f.id === 'taco' && want === 'creole')) {
+        f = kb.finishById(want); pan.plan = f.id; pan.done = [];
+        switched = 'Sounds like this is turning into a ' + f.name.toLowerCase() + ', so I switched your plan to match. ';
+      }
+      said.forEach(function (k) { if (pan.added.indexOf(k) < 0) pan.added.push(k); });
+      if (said.indexOf('simmer') >= 0 || said.indexOf('liquid') >= 0) pan.simmering = true;
+      markDone(f);
+      var p = P(), parts = [], srcs = ['house'], ack = [];
+      if (newly.indexOf('liquid') >= 0 || newly.indexOf('simmer') >= 0) ack.push('Good call. The liquid lets the ' + esc(p ? (pan.meatWord || 'meat') : 'meat') + ' finish cooking without scorching the veggies.');
+      if (newly.indexOf('dairy') >= 0 && pan.added.indexOf('tomato') >= 0) { ack.push('That works. With milk and tomatoes together, keep it below a boil from here: acid plus high heat makes milk curdle.'); srcs.push('isu'); }
+      else if (newly.indexOf('dairy') >= 0) ack.push('Nice, that makes it creamy. Keep it on low so the milk doesn\u2019t split.');
+      if (newly.indexOf('seasoning') >= 0 && /creole|cajun/.test(t)) ack.push('Creole seasoning is mostly salt and paprika, so hold off on any more salt until you taste at the end.');
+      if (newly.indexOf('tomato') >= 0 && newly.indexOf('dairy') < 0) ack.push('Tomatoes in: that\u2019s the body of your sauce.');
+      if (newly.indexOf('cornstarch') >= 0) { ack.push('Bring it to a bubble for about 1 minute so the cornstarch thickens, then lower the heat.'); srcs.push('atk'); }
+      if (newly.indexOf('garlic') >= 0) ack.push('Garlic goes fast: 30 to 60 seconds before liquid, so it doesn\u2019t turn bitter.');
+      if (!ack.length && newly.indexOf('seasoning') >= 0) ack.push('Spices in. Let them sizzle about 30 seconds before the liquid.');
+      var lead = ack.length ? ack.join(' ') : said.length ? 'Got it.' : 'Here\u2019s where you are.';
+      parts.push('<p>' + esc(switched) + lead + '</p>');
+      if (pan.simmering) {
+        var dairy = pan.added.indexOf('dairy') >= 0, open = dairy || pan.added.indexOf('tomato') >= 0;
+        var meat = pan.meatTimeGiven ? 'Check the biggest piece of meat now.' : p ? 'Your ' + esc(pan.meatWord || p.name.split(' (')[0].toLowerCase()) + ': ' + esc(p.finish) : 'Bite-size chicken, pork or ground meat needs 8 to 10 minutes; beef stew chunks need 1.5 to 2 hours.';
+        pan.meatTimeGiven = true;
+        parts.push('<p><b>Now:</b> ' + (dairy ? 'Low' : 'Medium-low') + ', ' + (open ? 'lid off so it thickens' : 'lid on') + ', stir every 5 minutes. Give it 10 to 15 minutes. ' + meat + '</p>');
+      }
+      var nx = nextStep(f);
+      if (nx) parts.push('<p><b>Next:</b> ' + esc(heatWord(nx.heat)) + esc(nx.text) + (nx.why ? ' <span class="why">Why: ' + esc(nx.why) + '</span>' : '') + '</p>');
+      var ld = lastDone(), skipped = [];
+      f.steps.forEach(function (st, i) { if (i < ld && pan.done.indexOf(i) < 0) stepKeys(f, i).forEach(function (k) { if (k !== 'flour' && k !== 'simmer' && pan.added.indexOf(k) < 0 && skipped.indexOf(k) < 0) skipped.push(k); }); });
+      if (skipped.length) parts.push('<p>Want more flavor? You can still stir in ' + esc(list(skipped.map(function (k) { return k === 'seasoning' && f.id === 'creole' ? 'Creole seasoning' : NICE[k] || k; }))) + '.</p>');
+      parts.push('<p><b>Sauce is done when:</b> ' + esc(f.done) + '<br>' + tempLine() + '</p>');
+      if (pan.added.indexOf('liquid') >= 0 && pan.added.indexOf('flour') < 0 && pan.added.indexOf('cornstarch') < 0) { parts.push('<p>Too thin at the end? Mix 1 tbsp cornstarch with 2 tbsp cold water, stir it in, and let it bubble gently until it thickens.</p>'); srcs.push('atk'); }
+      if (p) srcs = srcs.concat(p.src || []);
+      return out(parts.join(''), srcs);
+    }
+
+    function fixAnswer(fx) {
+      var f = plan(), text = fx.fix, srcs = (fx.src || ['house']).slice();
+      if (fx.id === 'thin' && pan.added.indexOf('dairy') >= 0) text = 'With milk in there, skip the hard boil. Leave the lid off on low (a lazy bubble) for 5 to 10 minutes. Faster: mix 1 tbsp cornstarch with 2 tbsp cold water, stir it in and keep it at a gentle bubble about 2 minutes until it thickens.';
+      var html = '<p><b>' + esc(fx.problem) + (pan.veg.length || pan.protein ? ' in your ' + esc(panName()) : '') + ':</b> ' + esc(text) + '</p>';
+      if (fx.id === 'curdled') srcs.push('isu');
+      var nx = f && nextStep(f);
+      if (nx) html += '<p><b>Then:</b> ' + esc(heatWord(nx.heat)) + esc(nx.text) + '</p>';
+      return out(html, srcs);
+    }
+
+    function doneCheck() {
+      var p = P(), f = plan();
+      var html = '<p>' + tempLine() + '</p>';
+      if (f) html += '<p><b>Sauce:</b> ' + esc(f.done) + '</p>';
+      var vl = vegLines(); if (vl) html += '<p>' + vl + '</p>';
+      html += '<p>Not there yet? Keep it at a gentle bubble and check again in 3 to 5 minutes.</p>';
+      return out(html, ['house'].concat(p ? p.src || [] : ['fsis', 'cornell']));
+    }
+
+    function reply(text) {
+      var t = clean(text), p = kb.protein(text), v = kb.veg(text), fx = kb.fix(text);
+      if (/\b(start over|new dish|reset|clear)\b/.test(t)) { pan = newPan(); return out('<p>Fresh pan. What are you cooking, and where is it at?</p>'); }
+      if (p) { pan.protein = p.id; var m = p.aliases.filter(function (a) { return has(t, a); }).sort(function (a, b) { return b.length - a.length; })[0]; pan.meatWord = m || ''; }
+      v.forEach(function (x) {
+        if (/^tomato/.test(x.name) && (pan.plan || /\badd/.test(t))) return; // tomatoes added to a sauce are sauce, not a pan veggie
+        if (pan.veg.indexOf(x.name) < 0) pan.veg.push(x.name);
+      });
+      if (pan.veg.length > 1) pan.veg = pan.veg.filter(function (n) { return n !== 'veggies'; });
+      if (!pan.protein && !pan.meatWord && /\bmeat\b/.test(t)) pan.meatWord = 'meat';
+      if (/\b(veggies|vegetables|vegetable)\b/.test(t) && !v.length && pan.veg.indexOf('veggies') < 0 && !pan.veg.length) pan.veg.push('veggies');
+      var g = goalIn(text); if (g) pan.goal = g;
+      var undercooked = fx && fx.id === 'undercooked';
+
+      if (pan.asked === 'meat' && p) {
+        pan.asked = null;
+        var f0 = plan(), pp = P();
+        var mw = pan.meatWord || pp.name; var html = '<p><b>' + esc(mw.charAt(0).toUpperCase() + mw.slice(1)) + ', got it.</b> ' + esc(pp.finish) + '</p><p>' + tempLine() + '</p>' + (pp.tip ? '<p>Tip: ' + esc(pp.tip) + '</p>' : '');
+        if (f0) { var nx0 = nextStep(f0); if (nx0) html += '<p><b>Next:</b> ' + esc(heatWord(nx0.heat)) + esc(nx0.text) + '</p>'; }
+        return out(html, ['house'].concat(pp.src || []));
+      }
+      if (fx && !undercooked) return fixAnswer(fx);
+      if (/\b(is it done|done yet|how do i know|how can i tell|ready yet|is it ready|it done)\b/.test(t)) return doneCheck();
+      if (!plan()) {
+        var asksFinish = any(t, ['over rice', 'finish', 'turn it into', 'make it into', 'something i can', 'now what', 'what do i', 'what can i make', 'sauce', 'for tacos', 'into soup', 'with pasta']) || undercooked || !!kb.finishIn(text);
+        if (asksFinish) return firstPlan(text, undercooked);
+        if (p) {
+          return out('<p><b>' + esc(p.name) + '.</b></p><p><b>Sear or sauté:</b> ' + esc(p.sear) + '</p><p><b>Finish:</b> ' + esc(p.finish) + '</p><p>' + tempLine() + '</p>' + (p.tip ? '<p>Tip: ' + esc(p.tip) + '</p>' : '') +
+            '<p>Want to turn it into something? Tell me what it goes with (rice, pasta, tortillas) and what you have.</p>', ['house'].concat(p.src || []));
+        }
+        if (v.length) return out('<p>' + vegLines() + '</p><p>Tell me what else is in the pan and what you want it to become.</p>', ['house']);
+        return out('<p>Tell me what\u2019s in the pan, where it\u2019s at, and what you want to end up with. For example: \u201cground beef, onions and peppers, beef still pink, want it over rice.\u201d</p>');
+      }
+      return followAlong(text);
+    }
+    return { reply: reply, pan: function () { return pan; }, panName: panName, chips: chips };
+  }
+
+  /* Tap planner (same rules as OnTheFly.plan in the iPhone app). */
   function plan(kb, o) {
-    var p = kb.proteins.filter(function (x) { return x.id === o.protein; })[0] || null;
+    var p = kb.proteinById(o.protein);
     var finish = kb.finishById(o.style === 'auto' ? autoStyle(o.goal, o.have) : o.style) || kb.finishes[0];
     var steps = [], seafood = p && (p.id === 'shrimp' || p.id === 'fish');
     if (o.goal === 'rice' && !o.riceGoing) { var r = kb.side('rice'); steps.push({ heat: '', min: r.min, text: 'Start the rice first. ' + r.text }); }
@@ -70,7 +280,7 @@
     }
     var fs = finish.steps.slice();
     if (finish.id === 'stirfry' && (o.stage === 'cooked' || !p)) fs.shift();
-    var sauce = fs.map(function (s) { return { heat: s.heat === 'off' ? '' : s.heat, min: s.min, text: s.text }; });
+    var sauce = fs.map(function (s) { return { heat: s.heat === 'off' ? '' : s.heat, min: s.min, text: s.text, why: s.why }; });
     var longest = 0; sauce.forEach(function (s, i) { if (s.min > sauce[longest].min) longest = i; });
     if (p && o.stage !== 'cooked') {
       var note = seafood ? { heat: 'medium-low', min: 4, text: 'Seafood goes in at the end: ' + p.finish + ' ' + p.done }
@@ -83,104 +293,178 @@
     return { title: finish.name + (o.goal === 'rice' ? ' over rice' : ''), steps: steps, done: done, needs: finish.needs };
   }
 
-  /* Answer a typed "what's happening" note straight from the data. */
-  function quick(kb, text) {
-    var parts = [], f = kb.fix(text), p = kb.protein(text);
-    if (f) parts.push('<b>' + esc(f.problem) + ':</b> ' + esc(f.fix));
-    if (p && (!f || f.id === 'undercooked')) parts.push('<b>' + esc(p.name) + '.</b> Finish it: ' + esc(p.finish) + ' <b>Done when:</b> ' + esc(p.done) + (p.rest ? ' Rest ' + p.rest + ' min.' : ''));
-    if (!parts.length) { var v = kb.veg(text); if (v.length) parts.push(v.map(function (x) { return '<b>' + esc(x.name) + ':</b> ' + esc(x.veg.cook) + ' Done when: ' + esc(x.veg.done); }).join('<br>')); }
-    var t = clean(text);
-    var fixOnly = f && f.id !== 'undercooked';
-    if ((['over rice', 'now what', 'what next', 'what do i do', 'finish', 'turn it into', 'make it into', 'something i can'].some(function (k) { return t.indexOf(k) >= 0; }) && !(fixOnly && t.indexOf('now what') < 0)) || (!fixOnly && kb.finishIn(text))) {
-      var goal = has(t, 'pasta') ? 'pasta' : has(t, 'tortilla') || has(t, 'tortillas') ? 'tortillas' : has(t, 'soup') ? 'soup' : 'rice';
-      var fin = kb.finishIn(text) || kb.finishes.filter(function (x) { return x.goals.indexOf(goal) >= 0; })[0];
-      parts.push('<b>Turn it into ' + esc(fin.name.toLowerCase()) + ':</b><ol>' + fin.steps.map(function (s) { return '<li>' + (s.heat !== 'off' ? '<i>' + esc(s.heat) + ':</i> ' : '') + esc(s.text) + '</li>'; }).join('') + '</ol>Done when: ' + esc(fin.done));
-    }
-    return parts.length ? parts.join('<p>') : '';
-  }
+  /* Plain answer for a single question (used by other pages). */
+  function quick(kb, text) { return Chef(kb).reply(text).html; }
 
-  root.BLFly = { KB: KB, plan: plan, quick: quick, minutesIn: minutesIn, autoStyle: autoStyle };
+  root.BLFly = { KB: KB, Chef: Chef, newPan: newPan, plan: plan, quick: quick, minutesIn: minutesIn, autoStyle: autoStyle, wordsIn: wordsIn, mount: mount };
   if (typeof document === 'undefined') return;
 
-  /* ---------- page ---------- */
+  /* ---------- page: BLFly.mount(el, {starter, pantry, recipes}) ---------- */
+  var KEY = 'butterlore.cooknow';
+  var KBP = null; // knowledge loads once, then every mount is instant
+  function loadKB() { return KBP || (KBP = fetch('/butterlore/kitchen/kitchen-knowledge.json?v=2').then(function (r) { return r.json(); }).then(KB)); }
+  if (window.requestIdleCallback) requestIdleCallback(loadKB); else setTimeout(loadKB, 800);
+
+  var TEMPLATE = '<h1>Cook now 🔥</h1>' +
+    '<p class="lead">Cooking right now? Talk to the chef like you would a friend at the stove. It remembers what\u2019s in your pan, answers for your exact ingredients with heat, minutes and how to tell it\u2019s done, and shows its sources.</p>' +
+    '<div class="fly-chat"><div class="fly-top"><span data-f="pan" class="small"></span><button data-f="new" class="btn sm ghost" type="button">New dish</button></div>' +
+    '<div data-f="log" class="fly-log" aria-live="polite"></div><div data-f="chips" class="fly-chips"></div>' +
+    '<form data-f="form" class="fly-input" autocomplete="on"><input data-f="ask" name="cooknow" list="flyWords" type="text" enterkeyhint="send" autocomplete="on" autocapitalize="sentences" placeholder="What\u2019s in the pan? What\u2019s happening?" aria-label="Tell the chef what\u2019s happening">' +
+    '<datalist id="flyWords"></datalist><button data-f="mic" class="mic" type="button" aria-label="Talk to the chef" aria-pressed="false">🎤</button><button class="btn" type="submit">Send</button></form>' +
+    '<p class="small">Your chat stays in this browser. Voice typing uses your browser\u2019s own speech service. Check meat with a thermometer; leftovers go in the fridge within 2 hours.</p></div>' +
+    '<details data-f="planner" class="fly-planner"><summary>Rather tap than type? Build the whole plan</summary>' +
+    '<label class="fly-field">Main <select data-f="protein"></select></label><div data-f="veg"></div>' +
+    '<label class="fly-field">Where it\u2019s at <select data-f="stage"></select></label>' +
+    '<div class="row wrap" role="radiogroup" aria-label="Serve with">' + [['rice', 'Over rice'], ['pasta', 'With pasta'], ['tortillas', 'In tortillas'], ['soup', 'As soup']].map(function (g, i) { return '<label class="ing' + (i ? '' : ' on') + '"><input type="radio" name="flyGoal" value="' + g[0] + '"' + (i ? '' : ' checked') + '>' + g[1] + '</label>'; }).join('') + '</div>' +
+    '<label class="fly-field" data-f="riceRow"><input type="checkbox" data-f="rice"> Rice is already going</label>' +
+    '<label class="fly-field">Flavor <select data-f="style"></select></label><p class="small">You have:</p><div data-f="have"></div>' +
+    '<h2 data-f="planTitle">Your plan</h2><p class="small" data-f="needs"></p><ol data-f="plan" class="fly-plan"></ol><p class="small" data-f="done"></p></details>' +
+    '<div data-f="timers" class="fly-timers" aria-live="polite"></div>';
+
   var VEG = ['onion', 'bell pepper', 'garlic', 'celery', 'carrot', 'potato', 'broccoli', 'mushroom', 'zucchini', 'tomato', 'spinach', 'corn', 'green beans', 'okra'];
   var HAVE = ['water', 'broth', 'milk', 'cream', 'canned tomatoes', 'tomato sauce', 'coconut milk', 'soy sauce', 'flour', 'cornstarch', 'Creole seasoning', 'curry powder', 'chili powder', 'cheese', 'butter'];
   var STAGES = [['raw', "Haven't started / raw"], ['browning', 'Just started browning'], ['undercooked', 'Veggies soft, meat still undercooked'], ['cooked', "Everything's cooked through"]];
-  var $ = function (s) { return document.querySelector(s); };
-  var state = { protein: 'chicken', veg: ['onion', 'bell pepper'], stage: 'undercooked', goal: 'rice', style: 'auto', have: ['water', 'canned tomatoes'], riceGoing: false };
-  var kb = null;
+  var localTimers = [];
 
-  function chips(list, sel, name) {
-    return list.map(function (x) { var on = sel.indexOf(x) >= 0; return '<label class="ing' + (on ? ' on' : '') + '"><input type="checkbox" data-k="' + name + '" value="' + esc(x) + '"' + (on ? ' checked' : '') + '>' + esc(x) + '</label>'; }).join('');
-  }
-  function heatTag(h) { return h ? '<span class="heat heat-' + esc(h) + '">' + esc(h) + '</span>' : ''; }
+  function mount(el, opts) {
+    opts = opts || {};
+    var K = window.BLKitchen || {};
+    if (!document.querySelector('link[data-fly-css]')) {
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/butterlore/kitchen/fly.css?v=2'; l.setAttribute('data-fly-css', '');
+      document.head.appendChild(l);
+    }
+    el.innerHTML = TEMPLATE;
+    var q = function (n) { return el.querySelector('[data-f="' + n + '"]'); };
+    var kb = null, chef = null, log = [];
+    var saved = null; try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    function save() { try { localStorage.setItem(KEY, JSON.stringify({ pan: chef.pan(), log: log.slice(-30) })); } catch (e) {} }
 
-  function render() {
-    var pl = plan(kb, state);
-    $('#flyPlanTitle').textContent = 'Your plan: ' + pl.title;
-    $('#flyNeeds').textContent = 'You need: ' + pl.needs;
-    $('#flyPlan').innerHTML = pl.steps.map(function (s) {
-      return '<li>' + heatTag(s.heat) + (s.min ? ' <button class="btn sm ghost" data-timer="' + s.min + '">⏱ ' + s.min + ' min</button>' : '') + '<div>' + esc(s.text) + '</div></li>';
-    }).join('');
-    $('#flyDone').innerHTML = pl.done.map(esc).join('<br>');
-  }
-  function build() {
-    $('#flyProtein').innerHTML = '<option value="none">Just veggies</option>' + kb.proteins.map(function (p) { return '<option value="' + p.id + '">' + esc(p.name) + '</option>'; }).join('');
-    $('#flyProtein').value = state.protein;
-    $('#flyStage').innerHTML = STAGES.map(function (s) { return '<option value="' + s[0] + '">' + esc(s[1]) + '</option>'; }).join('');
-    $('#flyStage').value = state.stage;
-    $('#flyStyle').innerHTML = '<option value="auto">Pick for me</option>' + kb.finishes.map(function (f) { return '<option value="' + f.id + '">' + esc(f.name) + '</option>'; }).join('');
-    $('#flyVeg').innerHTML = chips(VEG, state.veg, 'veg');
-    $('#flyHave').innerHTML = chips(HAVE, state.have, 'have');
-    render();
-  }
+    function sourceHtml(ids) {
+      var seen = {}, items = [];
+      ids.forEach(function (id) { var s = kb.sources[id]; if (!s || seen[id]) return; seen[id] = 1; items.push(s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + '</a>' : esc(s.title)); });
+      return items.length ? '<details class="src"><summary>Sources</summary><ul><li>' + items.join('</li><li>') + '</li></ul></details>' : '';
+    }
+    function bubble(m) {
+      if (m.who === 'me') return '<div class="msg me">' + esc(m.text) + '</div>';
+      var t = (m.timers || []).map(function (n) { return '<button type="button" class="btn sm ghost" data-timer="' + n + '">⏱ ' + n + ' min</button>'; }).join('');
+      return '<div class="msg chef">' + m.html + (t ? '<div class="tline">' + t + '</div>' : '') + sourceHtml(m.sources || []) + '</div>';
+    }
+    function render(scroll) {
+      q('log').innerHTML = log.length ? log.map(bubble).join('') : '<div class="msg chef"><p><b>Cooking right now?</b> Tell me what\u2019s in the pan, where it\u2019s at, and what you want it to become. I\u2019ll keep up with every step: heat, minutes, how to tell it\u2019s done, and why.</p></div>';
+      var pan = chef.pan();
+      q('pan').textContent = pan.protein || pan.meatWord || pan.veg.length ? 'In your pan: ' + chef.panName() + (pan.plan ? ' \u00b7 ' + kb.finishById(pan.plan).name : '') : '';
+      q('chips').innerHTML = chef.chips().map(function (c) { return '<button type="button" class="chip">' + esc(c) + '</button>'; }).join('');
+      if (scroll) { var last = q('log').lastElementChild; if (last && last.scrollIntoView) last.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+    }
+    function send(text) {
+      text = String(text || '').trim(); if (!text || !chef) return;
+      log.push({ who: 'me', text: text });
+      var r = chef.reply(text);
+      if (/^start over$/i.test(text)) log = [{ who: 'me', text: text }];
+      log.push({ who: 'chef', html: r.html, sources: r.sources, timers: r.timers });
+      save(); render(true); q('ask').value = '';
+    }
 
-  /* timers */
-  var timers = [];
-  function tick() {
-    var now = Date.now();
-    $('#flyTimers').innerHTML = timers.map(function (t, i) {
-      var left = Math.max(0, Math.round((t.end - now) / 1000));
-      var txt = left ? Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2) : 'Check it!';
-      return '<span class="timer' + (left ? '' : ' due') + '">⏱ ' + txt + ' <button data-stop="' + i + '" aria-label="Stop timer">✕</button></span>';
-    }).join('');
-    timers.forEach(function (t) { if (!t.rang && t.end <= now) { t.rang = true; try { navigator.vibrate && navigator.vibrate([300, 150, 300]); } catch (e) {} beep(); } });
-  }
-  function beep() {
-    try { var a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(); o.frequency.value = 880; o.connect(a.destination); o.start(); o.stop(a.currentTime + 0.6); } catch (e) {}
-  }
-  setInterval(function () { if (timers.length) tick(); }, 1000);
+    function startTimer(min) {
+      if (K.addTimer) { K.addTimer(min, 'Chef timer'); return; }
+      localTimers.push({ end: Date.now() + min * 60000 }); tick();
+    }
+    function tick() {
+      var box = q('timers'); if (!box || !box.isConnected) return;
+      var now = Date.now();
+      box.innerHTML = localTimers.map(function (t, i) {
+        var left = Math.max(0, Math.round((t.end - now) / 1000));
+        return '<span class="timer' + (left ? '' : ' due') + '">⏱ ' + (left ? Math.floor(left / 60) + ':' + ('0' + left % 60).slice(-2) : 'Check it!') + ' <button type="button" data-stop="' + i + '" aria-label="Stop timer">✕</button></span>';
+      }).join('');
+      localTimers.forEach(function (t) { if (!t.rang && t.end <= now) { t.rang = true; try { navigator.vibrate && navigator.vibrate([300, 150, 300]); } catch (e) {} try { var a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(); o.frequency.value = 880; o.connect(a.destination); o.start(); o.stop(a.currentTime + 0.6); } catch (e) {} } });
+    }
+    if (!K.addTimer) { var iv = setInterval(function () { if (!el.isConnected) { clearInterval(iv); return; } if (localTimers.length) tick(); }, 1000); }
 
-  document.addEventListener('DOMContentLoaded', function () {
-    if (!$('#v-fly')) return;
-    fetch('kitchen-knowledge.json?v=1').then(function (r) { return r.json(); }).then(function (d) { kb = KB(d); build(); });
-    $('#v-fly').addEventListener('change', function (e) {
-      var t = e.target;
-      if (t.id === 'flyProtein') state.protein = t.value;
-      else if (t.id === 'flyStage') state.stage = t.value;
-      else if (t.id === 'flyStyle') state.style = t.value;
-      else if (t.id === 'flyRice') state.riceGoing = t.checked;
-      else if (t.name === 'flyGoal') { state.goal = t.value; document.querySelectorAll('input[name=flyGoal]').forEach(function (r) { r.parentNode.classList.toggle('on', r.checked); }); }
+    function setupVoice() {
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition, btn = q('mic');
+      if (!SR) { btn.hidden = true; return; }
+      var rec = null, on = false;
+      btn.addEventListener('click', function () {
+        if (on) { rec && rec.stop(); return; }
+        rec = new SR(); rec.lang = document.documentElement.lang || 'en-US'; rec.interimResults = true;
+        var base = q('ask').value ? q('ask').value + ' ' : '';
+        rec.onresult = function (e) { var s = ''; for (var i = 0; i < e.results.length; i++) s += e.results[i][0].transcript; q('ask').value = base + s; if (e.results[e.results.length - 1].isFinal) send(q('ask').value); };
+        rec.onend = rec.onerror = function () { on = false; btn.classList.remove('on'); btn.setAttribute('aria-pressed', 'false'); };
+        on = true; btn.classList.add('on'); btn.setAttribute('aria-pressed', 'true'); rec.start();
+      });
+    }
+
+    var state = { protein: 'chicken', veg: ['onion', 'bell pepper'], stage: 'undercooked', goal: 'rice', style: 'auto', have: ['water', 'canned tomatoes'], riceGoing: false };
+    function boxes(listx, sel, name) { return listx.map(function (x) { var on = sel.indexOf(x) >= 0; return '<label class="ing' + (on ? ' on' : '') + '"><input type="checkbox" data-k="' + name + '" value="' + esc(x) + '"' + (on ? ' checked' : '') + '>' + esc(x) + '</label>'; }).join(''); }
+    function renderPlan() {
+      var pl = plan(kb, state);
+      q('planTitle').textContent = 'Your plan: ' + pl.title;
+      q('needs').textContent = 'You need: ' + pl.needs;
+      q('plan').innerHTML = pl.steps.map(function (s) {
+        return '<li>' + (s.heat ? '<span class="heat heat-' + esc(s.heat) + '">' + esc(s.heat) + '</span>' : '') + (s.min ? ' <button type="button" class="btn sm ghost" data-timer="' + s.min + '">⏱ ' + s.min + ' min</button>' : '') + '<div>' + esc(s.text) + (s.why ? ' <span class="why">Why: ' + esc(s.why) + '</span>' : '') + '</div></li>';
+      }).join('');
+      q('done').innerHTML = pl.done.map(esc).join('<br>');
+    }
+    var planBuilt = false;
+    function buildPlanner() {
+      if (planBuilt) return; planBuilt = true;
+      q('protein').innerHTML = '<option value="none">Just veggies</option>' + kb.proteins.map(function (p) { return '<option value="' + p.id + '">' + esc(p.name) + '</option>'; }).join('');
+      q('protein').value = state.protein;
+      q('stage').innerHTML = STAGES.map(function (s) { return '<option value="' + s[0] + '">' + esc(s[1]) + '</option>'; }).join('');
+      q('stage').value = state.stage;
+      q('style').innerHTML = '<option value="auto">Pick for me</option>' + kb.finishes.map(function (f) { return '<option value="' + f.id + '">' + esc(f.name) + '</option>'; }).join('');
+      q('veg').innerHTML = boxes(VEG, state.veg, 'veg');
+      q('have').innerHTML = boxes(HAVE, state.have, 'have');
+      renderPlan();
+    }
+
+    q('form').addEventListener('submit', function (e) { e.preventDefault(); send(q('ask').value); });
+    q('chips').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (b) send(b.textContent); });
+    q('new').addEventListener('click', function () { send('Start over'); });
+    q('planner').addEventListener('toggle', function () { if (this.open && kb) buildPlanner(); });
+    el.addEventListener('change', function (e) {
+      var t = e.target; if (!t.closest('[data-f="planner"]')) return;
+      var f = t.getAttribute('data-f');
+      if (f === 'protein') state.protein = t.value;
+      else if (f === 'stage') state.stage = t.value;
+      else if (f === 'style') state.style = t.value;
+      else if (f === 'rice') state.riceGoing = t.checked;
+      else if (t.name === 'flyGoal') { state.goal = t.value; el.querySelectorAll('input[name=flyGoal]').forEach(function (r) { r.parentNode.classList.toggle('on', r.checked); }); }
       else if (t.dataset.k) {
         var arr = state[t.dataset.k];
         if (t.checked) { if (arr.indexOf(t.value) < 0) arr.push(t.value); } else state[t.dataset.k] = arr.filter(function (x) { return x !== t.value; });
         t.parentNode.classList.toggle('on', t.checked);
       }
-      $('#flyRiceRow').hidden = state.goal !== 'rice';
-      if (kb) render();
+      q('riceRow').hidden = state.goal !== 'rice';
+      renderPlan();
     });
-    $('#v-fly').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-timer]');
-      if (b) { timers.push({ end: Date.now() + b.dataset.timer * 60000 }); tick(); }
-      var s = e.target.closest('[data-stop]');
-      if (s) { timers.splice(+s.dataset.stop, 1); tick(); }
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-timer]'); if (b) startTimer(+b.dataset.timer);
+      var s = e.target.closest('[data-stop]'); if (s) { localTimers.splice(+s.dataset.stop, 1); tick(); }
     });
-    function ask() {
-      var q = $('#flyAsk').value.trim(); if (!q || !kb) return;
-      $('#flyAnswer').innerHTML = quick(kb, q) || 'Name the food and what\u2019s going on, like \u201cchicken and peppers, chicken still pink\u201d or \u201csauce too thin\u201d.';
-      $('#flyAnswer').hidden = false;
-    }
-    $('#flyAskBtn').addEventListener('click', ask);
-    $('#flyAsk').addEventListener('keydown', function (e) { if (e.key === 'Enter') ask(); });
-  });
+    setupVoice();
+
+    loadKB().then(function (k) {
+      kb = k;
+      var pan = saved && saved.pan;
+      if (opts.starter) pan = null; // a new question from another page starts a fresh pan
+      chef = Chef(kb, pan);
+      log = (!opts.starter && saved && saved.log) || [];
+      // What's in the pantry nudges which sauce the chef suggests.
+      if (opts.pantry && opts.pantry.length) {
+        var w = wordsIn(opts.pantry.join(', '));
+        if (!pan) chef.pan().have = w;
+      }
+      var words = {};
+      kb.proteins.forEach(function (p) { p.aliases.forEach(function (a) { words[a] = 1; }); });
+      kb.vegetables.forEach(function (v) { v.names.forEach(function (n) { words[n] = 1; }); });
+      HAVE.concat(opts.pantry || []).forEach(function (h) { words['I added ' + String(h).toLowerCase()] = 1; });
+      el.querySelector('#flyWords').innerHTML = Object.keys(words).sort().map(function (x) { return '<option value="' + esc(x) + '">'; }).join('');
+      render(false);
+      if (opts.starter) send(opts.starter);
+    });
+  }
+  // Older kitchen page (static #v-fly, without the five-tab shell): mount on load.
+  function autoMount() { var el = document.getElementById('v-fly'); if (el && !window.BLKitchen && !el.hasAttribute('data-mounted')) { el.setAttribute('data-mounted', ''); mount(el, {}); } }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', autoMount); else setTimeout(autoMount, 0);
 })(typeof window !== 'undefined' ? window : globalThis);
