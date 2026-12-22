@@ -15,6 +15,9 @@ const TABS = [
   ['sight', '📓', 'Field notes', '#/notes'],
   ['lore', '❧', 'Lore', '#/lore'],
 ];
+// The Classic page (the app's look) uses line icons; the Compact page keeps its own.
+const CL = document.body.classList.contains('cl');
+if (CL) TABS.forEach((t, k) => { t[1] = ['<svg class="ic" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></svg>', '<svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg>', '<svg class="ic" viewBox="0 0 24 24"><circle cx="7" cy="9" r="2"/><circle cx="12" cy="6.500" r="2"/><circle cx="17" cy="9" r="2"/><path d="M12 12c-3 0-5.500 3-5.500 5.300 0 3 3 1.700 5.500 1.700s5.500 1.300 5.500-1.700C17.500 15 15 12 12 12z"/></svg>', '<svg class="ic" viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5zM19 15h-5v5M8.500 8.500h7M8.500 12h5"/></svg>', '<svg class="ic" viewBox="0 0 24 24"><path d="M6 3h13v15H6.500A2.500 2.500 0 0 0 4 20.500V5a2 2 0 0 1 2-2zM19 18v3H6.500M8 3v15"/></svg>'][k]; });
 // Lighter copies of img/photos: web/ at full size, thumbs/ 360 px wide for tiles and lists. The originals stay for the iPhone and iPad app.
 const photo = id => `${BASE}img/web/${id}.webp`;
 const thumb = id => `${BASE}img/thumbs/${id}.webp`;
@@ -42,10 +45,11 @@ const animal = id => A.find(a => a.id === id);
 const credit = id => { const c = CR.find(x => x.id === id); return c ? `<p class="credit">Photo: ${esc(c.artist)}, ${esc(c.license)}, ${ext(c.url, 'Wikimedia Commons')}</p>` : ''; };
 const today = () => A[Math.floor(Date.now() / 864e5) % A.length];
 function nb(title, left = '', right = '') {
+  nbEl.classList.toggle('sub', !!left);
   nbEl.innerHTML = `<span>${left}</span><span class="t">${esc(title)}</span><span class="r">${right}</span>`;
 }
 const back = (href, label = 'Back') => `<a href="${href}">‹ ${esc(label)}</a>`;
-const foot = () => `<p class="foot">BeastLore is part of the BrunchLore family of Lore apps. It does not need an account, show ads or track you. <button class="lnk install" data-install>Install BeastLore</button> <a href="${BASE}support/">Support</a> · <a href="${BASE}privacy/">Privacy</a></p>`;
+const foot = () => `<p class="foot">${CL ? 'Free iPhone, iPad and Apple Watch app coming soon to the App Store. ' : ''}BeastLore is part of the BrunchLore family of Lore apps. It does not need an account, show ads or track you. <button class="lnk install" data-install>Install BeastLore</button> <a href="${BASE}support/">Support</a> · <a href="${BASE}privacy/">Privacy</a></p>`;
 
 /* ---------- views ---------- */
 const V = {};
@@ -114,8 +118,8 @@ V.home = () => {
       <div class="ba"><small>QUICK FACTS</small><b> ${esc(t.common)}</b><p><b>Size:</b> ${esc(i.traits.size)}</p><p><b>Eats:</b> ${esc(i.traits.diet)}</p><p><b>Lives:</b> ${esc(i.traits.lifespan)}</p>
         <a class="lnk" href="#/animal/${t.id}">Open the full page ›</a></div></div></div>
   <div class="tiles four">
-    <a class="tl g" href="#/sightings/new"><i>＋</i><b>Log a sighting</b></a><a class="tl o" href="#/who"><i>🔎</i><b>Who did I see?</b></a>
-    <a class="tl e" href="#/tracks"><i>🐾</i><b>Games</b></a><a class="tl f" href="#/notes/weather"><i>📓</i><b>Field notes</b></a>
+    <a class="tl g" href="#/sightings/new" data-i="＋"><i>＋</i><b>Log a sighting</b></a><a class="tl o" href="#/who" data-i="🔎"><i>🔎</i><b>Who did I see?</b></a>
+    <a class="tl e" href="#/tracks" data-i="🐾"><i>🐾</i><b>Games</b></a><a class="tl f" href="#/notes/weather" data-i="📓"><i>📓</i><b>Field notes</b></a>
   </div>
   ${card(w ? `Field weather · ${w.place} · ${Math.round(w.temp)}°` : 'Field weather: who is likely out?', wxCard() + (w ? `<div class="eyb">Spotting forecast</div><div class="strip">${spots.map(s => s.warn ? `<div class="spot warn"><b>⛈️ Stay safe</b><span>${esc(s.text)}</span></div>` : `<a class="spot" href="#/animal/${s.id}"><img src="${thumb(s.id)}" alt=""><div><b>${esc(animal(s.id).common)}</b><span>${esc(s.why)}</span></div></a>`).join('') || '<p class="mut">A quiet day. Try a walk at dusk.</p>'}</div>` : ''), { f: !wxPlaces })}
   ${card('My progress', `<div class="rings">${ring(species, A.length, 'Species seen', `${species}/${A.length}`)}${ring(log.length, 10, 'Sightings')}${ring(best.get(), 8, 'Tracks best')}${ring(jget(WL, []).length, 10, 'Weather logs')}</div>`, { f: 1 })}
@@ -141,7 +145,7 @@ V.guide = (st) => {
   nb('Field guide');
   return `<input class="search" id="q" type="search" list="names" placeholder="Search bear, gator, monarch…" value="${esc(st.q)}" aria-label="Search the field guide">
   <div class="chips" role="group" aria-label="Filter">${[['', 'All'], ['mammal', 'Mammals'], ['bird', 'Birds'], ['reptile', 'Reptiles'], ['amphibian', 'Amphibians'], ['fish', 'Fish and sea'], ['insect', 'Insects'], ['spider', 'Spiders and kin']].map(([k, l]) => `<button class="${st.cat === k ? 'on' : ''}" data-cat="${k}" aria-pressed="${st.cat === k}">${l}</button>`).join('')}</div>
-  <div class="tiles two"><a class="tl o" href="#/insects"><i>🐞</i><b>Insect almanac</b></a><a class="tl e" href="#/tracks"><i>🐾</i><b>Identify a track</b></a></div>
+  <div class="tiles two"><a class="tl o" href="#/insects" data-i="🐞"><i>🐞</i><b>Insect almanac</b></a><a class="tl e" href="#/tracks" data-i="🐾"><i>🐾</i><b>Identify a track</b></a></div>
   <datalist id="names">${A.map(a => `<option value="${esc(a.common)}">`).join('')}</datalist>
   <p class="mut" id="cnt" style="margin:0 0 8px"></p><div id="hits"></div>
   <p style="margin-top:14px"><a class="lnk" href="#/who">Not sure what it was? Who did I see?</a></p>${foot()}`;
@@ -229,7 +233,7 @@ const newGame = () => { game = { order: shuffle(TRACKS), r: 0, score: 0, pick: n
 V.tracks = () => {
   nb(game ? 'Whose track?' : 'Games', '', game && game.r > 0 ? '<button data-newgame>Restart</button>' : '');
   if (!game) {
-    return `<div class="tiles two"><button class="tl e" data-newgame><i>🐾</i><b>Whose track?</b><span>Eight tracks in the sand. Best ${best.get()} of 8</span></button><a class="tl o" href="#/lore/game"><i>🎲</i><b>Fact or fable?</b><span>True, or made up?</span></a></div>
+    return `<div class="tiles two"><button class="tl e" data-newgame data-i="🐾"><i>🐾</i><b>Whose track?</b><span>Eight tracks in the sand. Best ${best.get()} of 8</span></button><a class="tl o" href="#/lore/game" data-i="🎲"><i>🎲</i><b>Fact or fable?</b><span>True, or made up?</span></a></div>
     ${card('Identify a track photo', tidView(), { f: !(tid.img || Object.values(tid.ans).some(Boolean)) })}
     ${card('How to read tracks', ul(['Count the toes. Mammals usually show four or five, birds three or four.', 'Look for claw marks in front of the toes. Cats hide theirs, bears and raccoons do not.', 'Measure the gap between prints. A longer gap means the animal was moving faster.', 'Follow the line. A tail drag or belly slide tells you it was a reptile.']), { f: 1 })}
     ${card('More games in the app', '<p>Every game is free. The iPhone and iPad app also has Daily Track, Look-alike Showdown, Native or Invader?, Lore Match and Beast Cards, with optional Game Center leaderboards and achievements. Its Apple Watch app plays Daily Track too.</p>', { f: 1 })}${foot()}`;
@@ -631,6 +635,8 @@ function route() {
 function tidy(openWas) {
   if (/^(animal|insects|notes|detail)$/.test(st.view)) main.querySelectorAll('.card>button.h').forEach(b => fold(b.parentElement, !openWas.includes(b.textContent)));
   if (st.view === 'animal') groups();
+  if (CL && !openWas.length) main.querySelectorAll(st.view === 'animal' ? '.cards>.card:first-child' : st.view === 'tracks' && !game ? ':scope>.card:nth-of-type(2)' : 'i.none').forEach(c => fold(c, false)); // the app opens the first card
+  if (CL && !openWas.length && innerHeight > 789) main.querySelectorAll(st.view === 'animal' ? '.cards>.card:first-child' : st.view === 'tracks' && !game ? ':scope>.card:nth-of-type(2)' : 'i.none').forEach(c => fold(c, false)); // the app opens the first card
   main.querySelectorAll('.slide,.slide1').forEach(s => {
     const n = document.createElement('div'); n.className = 'nudges'; n.innerHTML = '<button data-nudge="-1" aria-label="Earlier">‹</button><button data-nudge="1" aria-label="More">›</button>'; s.after(n);
   });
@@ -708,7 +714,9 @@ document.addEventListener('click', async e => {
   if (d.jdel !== undefined) { if (b.dataset.armed) { jset(JK, jget(JK, []).filter(x => x.id !== +st.jid)); toast('Note deleted'); location.hash = '#/notes/journal'; return; } b.dataset.armed = 1; b.textContent = 'Press again to delete'; return; }
   if (d.nudge) { const s = b.parentNode.previousElementSibling; s.scrollBy({ left: d.nudge * s.clientWidth * 0.8, behavior: 'smooth' }); return; }
   if (d.part) { part = d.part; main.querySelectorAll('[data-part]').forEach(x => x.setAttribute('aria-pressed', x === b)); main.querySelectorAll('.cards').forEach(x => { x.hidden = x.dataset.g !== part; }); return; }
-  if (b.classList.contains('h')) { const c = b.parentElement, shut = !c.classList.contains('f'); if (!shut) main.querySelectorAll('.card:not(.f)>button.h').forEach(x => fold(x.parentElement, true)); fold(c, shut); return; }
+  // Classic: on the home page and in the almanac a closed card opens as a sheet, so the page stays one screen.
+  if (CL && b.classList.contains('h') && /^(home|insects)$/.test(st.view) && !b.parentElement.querySelector('.wx')) { $('#dlgT').textContent = b.firstChild.textContent; $('#dlgB').innerHTML = b.nextElementSibling.innerHTML; $('#dlg').showModal(); $('#dlg').scrollTop = 0; return; }
+  if (b.classList.contains('h')) { const c = b.parentElement, shut = !c.classList.contains('f'); if (!shut) main.querySelectorAll('.card:not(.f)>button.h').forEach(x => fold(x.parentElement, true)); fold(c, shut); if (CL && !shut) c.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
   if (d.cat !== undefined) { st.cat = d.cat; document.querySelectorAll('[data-cat]').forEach(x => { x.classList.toggle('on', x.dataset.cat === st.cat); x.setAttribute('aria-pressed', x.dataset.cat === st.cat); }); drawHits(st); return; }
   if (d.who !== undefined) { st.ans.push(d.who); return render(); }
   if (d.whoreset !== undefined) { st.ans = []; return render(); }

@@ -293,3 +293,4 @@ main{margin:12px auto 12px;padding:12px 18px 10px;border-radius:26px;box-shadow:
 .form .sec{margin:8px 4px 4px}.grp label{min-height:46px;padding:6px 12px}.opts{gap:6px;margin:8px 0}.opts button{padding:10px 14px;min-height:46px}
 [data-view=detail] main>.photo{height:150px;aspect-ratio:auto}
 @media (max-width:859px){.lore-nav a{min-height:0}}
+.flip .fa .tf{inset:0;padding:16px;background:linear-gradient(160deg,#2a2418,#141311)}.flip .fa .tf.c1{background:linear-gradient(160deg,#1f7d83,#0c2a33)}.flip .fa .tf.c2{background:linear-gradient(160deg,#9A6A1C,#2A1C08)}.flip .fa .tf.c3{background:linear-gradient(160deg,#30804E,#0f2a18)}.flip .fa .tf.c4{background:linear-gradient(160deg,#A83A24,#2A0F08)}
