@@ -12,13 +12,13 @@ description: "BrunchLore privacy policy: the site does not use cookies, analytic
 
 This one policy covers the BrunchLore website and every app published under BrunchLore. Each app has its own section, so you can go straight to the one you use.
 
-**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [Trivia](#trivia) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BeastLore](#beastlore) · [BodyLore](#bodylore) · [BricoLore](#bricolore) · [Children](#children) · [Contact](#contact)
+**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [Trivia](#trivia) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BeastLore](#beastlore) · [BodyLore](#bodylore) · [BricoLore](#bricolore) · [BleepLore](#bleeplore) · [Children](#children) · [Contact](#contact)
 
 ## The short version {#short-version}
 
 BrunchLore and its apps do not collect anything about you. They do not need an account, show ads, use analytics or track you, and we never sell data. What you put into an app stays on your device, and deleting the app deletes it.
 
-Some optional features use other services, such as Apple Weather, Apple Maps or Game Center, and each app's section below says which ones. BodyLore also has a workout for two, where your name and progress go straight to the phone you pair with. It is explained in the [BodyLore section](#bodylore-pair).
+Some optional features use other services, such as Apple Weather, Apple Maps or Game Center, and each app's section below says which ones. BodyLore also has a workout for two, where your name and progress go straight to the phone you pair with. It is explained in the [BodyLore section](#bodylore-pair). Buying BleepLore Plus in Chrome means giving the payment service your email address, as the [BleepLore section](#bleeplore) explains.
 
 ## Apple Watch {#watch}
 
@@ -253,6 +253,26 @@ BricoLore is a paper doll, sewing and crafts app for kids and families. It does 
 ## BeastLore, the animal field guide {#beastlore}
 
 BeastLore is a field guide and sighting log. It does not need an account, show ads, use analytics or track anyone. Your sightings, field notes and weather log stay on your iPhone or iPad, or in your own browser on the website. It downloads field guide and lore updates from public files on brunchlore.com, sending nothing about you. Game scores and achievements go to Apple Game Center only if you are signed in to it. Weather is optional: once you set a place, BeastLore asks Open-Meteo for the forecast using the town you typed or a rounded location, with no name or account. A sighting leaves your phone only when you share it through your iPhone's share menu or open a reporting site such as iNaturalist, eBird or the Florida Fish and Wildlife Conservation Commission; those sites have their own privacy policies. BeastLore does not use the camera, and uses your location only if you tap Use my location for the weather. The [BeastLore privacy policy](/beastlore/privacy/) has the full details.
+
+## BleepLore, the curse-word bleeper {#bleeplore}
+
+BleepLore is a browser extension for Chrome and Safari, and an iPhone, iPad and Mac app for Safari. It swaps or mutes curse words on the pages and videos you open.
+
+### What stays on your device
+
+Everything BleepLore reads and changes. It looks at the text of the page you have open, and at video captions while they are on screen, and makes its swaps right there on your device. The pages you read, the words you type and the captions are never sent to us or anyone else, and BleepLore does not use any analytics or tracking. Your settings, your own word list, the family PIN (saved only as a scrambled code) and the swear-jar count are kept in your browser's storage. The swear jar saves only a number, never the words. Removing BleepLore erases all of it.
+
+### BleepLore Plus
+
+BleepLore is free to use. Plus adds seasonal swap packs.
+
+**In the Safari app (iPhone, iPad and Mac),** Plus is sold by Apple through the App Store. Apple handles the payment and your Apple Account, so BleepLore never sees your name, email or payment details. The app only asks Apple whether Plus is active.
+
+**In Chrome,** Plus is sold through [ExtensionPay](https://extensionpay.com), a payment service for browser extensions that uses [Stripe](https://stripe.com/privacy) to take the payment. To buy Plus or restore it on another computer, you give ExtensionPay your email address and Stripe your payment details, on their own pages. We can see that email address and your purchase in our ExtensionPay account, so we can help if something goes wrong, and we never use it for anything else. To check whether Plus is active, the extension sends ExtensionPay a random ID it made for your browser, and nothing about the pages you read or the words you type. If you never buy Plus, BleepLore still sends that check, without any email address attached.
+
+### Links
+
+Tapping a swapped word shows where it came from, with a plain link to that BrunchLore app's page. It loads nothing until you tap it.
 
 ## Links to other sites {#links}
 
