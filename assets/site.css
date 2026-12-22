@@ -149,3 +149,12 @@ a { color: var(--num); }
 /* Laptops and Chromebooks: The Spread stays inside a short window and scrolls on its own. */
 @media (min-width: 600px) { .spread-menu { max-height: calc(100vh - 140px); min-height: 220px; overflow-y: auto; overscroll-behavior: contain; } }
 @media (min-width: 1000px) { .spread-menu { width: 560px; max-width: none; } .spread[open] .spread-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; } .spread-note, .spread-menu .spread-sub { grid-column: 1 / -1; } }
+.brand img { display: inline-block; vertical-align: -6px; margin-right: 9px; border-radius: 9px; }
+/* The apps, introduced on the home page */
+.apps { margin: 26px 0 8px; }
+.apps h2 { font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; font-family: Inter, sans-serif; }
+.apps p { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 21px; line-height: 1.3; margin: 0 0 12px; }
+.apps ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(68px, 1fr)); gap: 10px 4px; margin: 0; padding: 0; }
+.apps a { display: grid; justify-items: center; gap: 5px; color: var(--text); text-decoration: none; font-size: 12px; font-weight: 600; }
+.apps a:hover, .apps a:focus-visible { text-decoration: underline; }
+.apps img { border-radius: 12px; }
