@@ -196,7 +196,7 @@ The camera coach is optional, and it works only if you allow the camera. While i
 
 ### Ask your coach and the microphone
 
-You can type to the coach or talk. The microphone is used only while its button is on. Your iPhone turns the speech into text on the phone itself, and the sound is not saved or sent. On iPhones with Apple Intelligence, Apple's model on the phone reads your message to understand your goal. Your messages are not sent to us or to an outside AI service.
+You can type to the coach or talk. The microphone is used only while its button is on. Your iPhone turns the speech into text on the phone itself, and the sound is not saved or sent. On iPhones with Apple Intelligence, Apple's model on the phone reads your message to understand your goal and writes some of the coach's short replies and tips. This happens on your phone, and your messages are not sent to us or to an outside AI service. The tips can be wrong and are not medical advice.
 
 ### Training with someone {#bodylore-pair}
 
