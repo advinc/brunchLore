@@ -2,7 +2,7 @@
 # Buy buttons, the promo and The Spread entry's wording switch on when `open` is true.
 # buy:    the plan's Stripe payment link (https://buy.stripe.com/...)
 # manage: Stripe's customer portal link, where people cancel or change a card
-open: false
+open: true
 manage: https://billing.stripe.com/p/login/9B6cN7gNWeV1fYG73U8so00
 plans:
   - id: newsletter
@@ -16,9 +16,9 @@ plans:
       - 'Credit line: "From BrunchLore"'
   - id: trivia
     name: Trivia night
-    price: $19 a month
-    renews: Renews every month at $19, plus any sales tax, until you cancel.
-    buy: ""
+    price: $14 a month
+    renews: Renews every month at $14, plus any sales tax, until you cancel.
+    buy: https://buy.stripe.com/dRm5kFcxG3cjaEmgEu8so02
     includes:
       - A new ready-to-read trivia pack each month, 40 fact-checked questions
       - Question, answer and a one-line "fun fact" for the host
