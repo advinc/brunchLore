@@ -1,0 +1,107 @@
+/* BowerLore website: matches the app's look (navy header, cream paper, dashed passport cards, typewriter labels). */
+:root{--navy:#1F2B45;--navy2:#2A3A5E;--paper:#F2EAD8;--card:#F7F1E3;--field:#FFFFFF;--ink:#1F2B45;--text:#2B2A28;--muted:#5C5A55;
+--gold:#D9A066;--cream:#F3EAD7;--red:#9A3A2E;--brown:#8A5A1F;--teal:#2F6B66;--blue:#3B4C9B;--line:rgba(31,43,69,.14)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;padding-bottom:96px}
+a{color:var(--blue);font-weight:600}
+.cover .in,main,footer{max-width:980px;margin:0 auto}
+.mono,.eyebrow,h2,.badge{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+
+/* Header: the app's navy Today bar */
+.cover{background:var(--navy);color:var(--cream);padding:46px 20px 40px;position:relative;overflow:hidden}
+.cover:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(rgba(59,76,155,.55),transparent 70%)}
+.cover .in{display:flex;gap:24px;align-items:center;flex-wrap:wrap;position:relative;z-index:1}
+.cover img{width:116px;height:116px;border-radius:26px;box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 0 2px rgba(243,234,215,.25)}
+.eyebrow{font-size:13px;line-height:1;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+h1{font:800 50px/1.05 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;margin:10px 0 8px;color:var(--cream);letter-spacing:-.01em}
+.cover p{margin:0;font-size:19px;max-width:34em;color:#E4DCC8}
+.cover .date{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:15px;color:#C9C1AE;margin-top:6px}
+.badge{display:inline-block;margin-top:18px;padding:9px 16px;border:1.5px dashed var(--gold);border-radius:12px;font-size:13px;letter-spacing:.04em;color:var(--cream);background:rgba(217,160,102,.1)}
+
+main{padding:30px 20px 10px}
+h2{font-size:13px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:40px 0 12px}
+.lead{font:21px/1.5 ui-serif,"New York",Georgia,serif;color:var(--ink);max-width:36em;margin:0}
+
+/* Passport cards: dashed borders in the app's three inks */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.visa,.plain{background:var(--card);border:1.5px dashed var(--c,var(--red));border-radius:16px;padding:16px 18px}
+.grid .visa:nth-child(3n+1){--c:var(--red)}.grid .visa:nth-child(3n+2){--c:var(--brown)}.grid .visa:nth-child(3n){--c:var(--teal)}
+.visa h3{margin:0 0 6px;font:600 21px/1.25 ui-serif,"New York",Georgia,serif;color:var(--ink)}
+.visa h3:before{content:attr(data-tag);display:block;font:500 11.5px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--c);margin-bottom:8px}
+.visa p,.plain p{margin:0}
+.plain{--c:var(--teal)}
+.plain p+p{margin-top:10px}
+
+/* Screens */
+.shots{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory}
+.shots figure{margin:0;flex:0 0 230px;scroll-snap-align:start}
+.shots img{width:230px;height:auto;border-radius:28px;border:6px solid var(--navy);display:block;box-shadow:0 10px 24px rgba(31,43,69,.22)}
+.shots figcaption{font-size:13.5px;line-height:1.35;color:var(--muted);margin-top:8px;text-align:center}
+
+/* Floating tab bar, like the app's */
+.tabs{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;display:flex;gap:2px;padding:6px;border-radius:999px;background:rgba(248,242,226,.94);box-shadow:0 8px 24px rgba(31,43,69,.25);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);max-width:calc(100vw - 20px)}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 12px;border-radius:999px;color:var(--navy);text-decoration:none;font-size:11.5px;font-weight:600;white-space:nowrap}
+.tabs a span{font-size:19px;line-height:1.1}
+.tabs a:hover,.tabs a:focus-visible{background:#E9DFC6;color:var(--red)}
+
+ul{padding-left:20px;margin:8px 0}
+footer{padding:30px 20px 30px;font-size:13px;line-height:1.55;color:var(--muted)}
+footer p{margin:6px 0}
+
+/* Inner pages (states, privacy, support) */
+.page{max-width:760px;margin:0 auto;padding:36px 20px 10px}
+.page h1{font:600 36px/1.15 ui-serif,"New York",Georgia,serif;color:var(--ink)}
+.page h2{margin-top:30px}
+table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{border-bottom:1px dashed var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font:500 12px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+
+@media (max-width:560px){h1{font-size:40px}.cover{padding:36px 18px 32px}.cover img{width:92px;height:92px;border-radius:21px}.tabs a{padding:6px 8px}}
+
+/* Forest and weather */
+:root{--navy:#16387C;--navy2:#2F63D6;--paper:#F6EEDC;--card:#FFFCF5;--ink:#161E34;--red:#A83222;--teal:#1A625C;--brown:#744C26;--gold:#F2CB6E;--blue:#16387C}
+.hero{position:relative;overflow:hidden;isolation:isolate;color:#fff;background:#16387C}
+.hero::before{content:"";position:absolute;inset:0;z-index:-3;background:url(img/forest.jpg) 78% 70%/cover;transition:filter .8s}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,40,62,.88),rgba(4,40,62,.5) 46%,transparent 70%)}
+.sky,.fall{position:absolute;inset:0;z-index:-2;pointer-events:none;transition:opacity .8s}
+.hero .in{max-width:980px;margin:0 auto;padding:64px 20px 120px;display:grid;gap:28px}
+.hero .title{max-width:540px}.hero p{margin:0;font-size:19px}.hero h1{color:#fff;font-size:60px}.hero .badge{background:rgba(14,26,62,.6);color:#fff}
+.hero .eyebrow{color:var(--gold)}
+.wx{background:rgba(255,252,245,.95);color:var(--ink);border-radius:20px;padding:18px;max-width:350px;box-shadow:0 14px 34px rgba(10,18,44,.4)}
+.wxtop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}.wxtop b{font-size:19px}.wxtop span{font-size:14px;color:var(--muted)}
+#now{min-height:72px;margin:8px 0 12px}.temp{font-size:46px;line-height:1.1;font-weight:800;color:var(--navy)}.words{font-weight:700}.wx .say{font-size:16px;line-height:1.4;margin-top:4px}
+.pick span{display:block;font-size:14px;font-weight:600;margin-bottom:4px}.wx select,.wx button{width:100%;min-height:44px;border-radius:12px;font:600 16px/1.2 inherit;font-family:inherit;padding:0 12px}
+.wx select{border:1.5px solid #7B8196;background:#fff;color:var(--ink)}.wx button{margin-top:8px;border:0;background:var(--red);color:#fff;cursor:pointer}.wx :focus-visible{outline:3px solid #2F63D6;outline-offset:2px}
+[data-sky=sun] .sky{background:radial-gradient(circle at 82% 8%,rgba(255,226,130,.85),rgba(255,206,96,.28) 24%,transparent 48%)}
+[data-sky=cloud]::before{filter:saturate(.75) brightness(.9)}[data-sky=cloud] .sky{background:linear-gradient(rgba(150,164,184,.6),transparent 70%)}
+[data-sky=rain]::before,[data-sky=storm]::before{filter:saturate(.75) brightness(.68)}[data-sky=storm]::before{filter:saturate(.7) brightness(.5)}
+[data-sky=fog] .sky{background:linear-gradient(rgba(232,238,242,.85),rgba(232,238,242,.55))}
+[data-sky=night]::before{filter:brightness(.42) saturate(.85)}[data-sky=night] .sky{background:radial-gradient(circle at 84% 17%,#FFF6D8 0 26px,rgba(255,246,216,.3) 28px,transparent 110px)}
+[data-sky=snow]::before{filter:saturate(.7) brightness(1.04)}
+[data-sky=rain] .fall,[data-sky=storm] .fall{background:repeating-linear-gradient(101deg,transparent 0 13px,rgba(220,235,255,.34) 13px 14px,transparent 14px 31px);-webkit-mask:repeating-linear-gradient(transparent 0 22px,#000 30px 58px,transparent 66px 84px);mask:repeating-linear-gradient(transparent 0 22px,#000 30px 58px,transparent 66px 84px);inset:-84px 0 0;animation:drop .55s linear infinite}
+[data-sky=snow] .fall{inset:-360px 0 0;background:radial-gradient(circle,#fff 0 3px,transparent 4px) 20px 30px/120px 120px,radial-gradient(circle,#fff 0 2px,transparent 3px) 70px 15px/90px 90px,radial-gradient(circle,#fff 0 4px,transparent 5px) 110px 80px/180px 180px;animation:flake 16s linear infinite}
+@keyframes drop{to{transform:translateY(84px)}}@keyframes flake{to{transform:translateY(360px)}}
+main h2{color:var(--navy);font:800 27px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;text-transform:none;margin:48px 0 16px}
+.shots img{border-color:var(--ink)}
+.grid .visa{padding:0 0 18px;overflow:hidden;border:0;box-shadow:0 4px 16px rgba(22,30,52,.12)}.grid .visa h3,.grid .visa p{margin-left:18px;margin-right:18px}.grid .visa h3{margin-top:16px}
+.art{display:block;width:100%;aspect-ratio:1.6;height:auto}.yard{background:url(img/forest.jpg) 97% 72%/235%}
+.wonder{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px;align-items:center;background:var(--navy);color:#fff;border-radius:22px;padding:24px;margin-top:40px}.wonder h2{color:var(--gold);margin:0 0 8px}.wonder p{margin:0;font-size:18px}.wonder svg{width:100%;height:auto;display:block}
+@media (min-width:820px){.hero .in{padding-bottom:56px;min-height:600px;box-sizing:border-box}.hero::before{background-position:50% 78%}.wx{max-width:470px}.grid{grid-template-columns:repeat(4,1fr)}.grid .visa{font-size:16px}.art{aspect-ratio:1.5}}
+@media (max-width:560px){.hero h1{font-size:46px}.hero .in{padding:40px 18px 320px}.hero{background:#0B3A5E}.hero::before{background-position:94% 100%;background-size:auto 400px;background-repeat:no-repeat}.hero::after{background:linear-gradient(#0B3A5E calc(100% - 400px),transparent calc(100% - 250px))}.wx{max-width:none}}
+@media (prefers-reduced-motion:reduce){.fall{animation:none!important}html{scroll-behavior:auto}}
+
+/* Wide, short laptop windows: the tab bar stands in the right margin instead of covering the page */
+@media (min-width:1180px){body{padding-bottom:24px}.tabs{left:auto;right:14px;bottom:auto;top:50%;transform:translateY(-50%);flex-direction:column;border-radius:26px}.tabs a{border-radius:20px}}
+
+/* ---------- One page of dropdowns ---------- */
+:root{--op-card:var(--card);--op-in:#fff;--op-line:var(--line);--op-ink:var(--ink);--op-soft:var(--muted);--op-acc:var(--c,var(--red));--op-b:1.5px dashed var(--c,var(--navy));--op-r:11px}
+.r{--c:var(--red)}.r.navy{--c:var(--navy)}.r.teal{--c:var(--teal)}.r.brown{--c:var(--brown)}.r>summary{min-height:52px}
+.hero{background:var(--navy)}.hero .in{max-width:1000px;min-height:0!important;padding:14px 18px 12px!important;display:block}.hero h1{font-size:2.1rem!important;margin:4px 0 2px}.hero p{font-size:.95rem;line-height:1.35;max-width:36em}.hero .eyebrow{font-size:.7rem}.hero::before{background-position:80% 62%!important;background-size:cover!important}.hero::after{background:linear-gradient(90deg,rgba(14,30,74,.92),rgba(14,30,74,.62) 60%,rgba(14,30,74,.2))!important}.hero .title{max-width:min(78%,560px)}
+main.rows{max-width:1000px;padding:10px 14px 4px}.rows{--g:6px;--cols:2}@media (max-width:759px){.rows:not(:has(>[open]))>.r:not(.half){grid-column:1/-1}}.r .in{padding-top:6px}
+.r .wx{max-width:none;box-shadow:none;padding:0;background:none}#now{min-height:52px;margin:4px 0 8px}
+.r .visa{border:0;padding:0;background:none}.slide .visa,.wx2 .visa{border:1px solid var(--line);border-radius:14px;overflow:hidden;padding:0 0 12px;background:#fff}.slide .visa :is(h3,p),.wx2 .visa :is(h3,p){margin-left:14px;margin-right:14px}.r .visa h3{font-size:1.15rem;margin-top:10px}.r .visa h3::before{color:var(--c)}.r .visa p{font-size:.95rem;line-height:1.45}.r .art{aspect-ratio:2.3;object-fit:cover}
+.wx2{display:grid;gap:12px}@media (min-width:760px){.wx2{grid-template-columns:1fr 1fr;align-items:start}}.in>.visa .art{max-width:420px;border-radius:12px}
+.r .wonder{margin:0;padding:16px;gap:12px;grid-template-columns:110px 1fr}.r .wonder h2{font-size:1.15rem;margin:0 0 4px}.r .wonder p{font-size:.95rem}
+.shots2 figure{margin:0}.shots2 img{width:100%;max-height:330px;object-fit:cover;object-position:top;border-radius:16px;border:3px solid var(--ink)}.shots2 figcaption{font-size:.8rem;line-height:1.3;margin-top:6px;color:var(--muted)}
+.tabs a{font-size:.7rem}@media (max-width:759px){.rows:has(>[open]){grid-template-columns:repeat(5,minmax(0,1fr))}.rows:has(>[open])>.r:not([open]) .tx b{font-size:.68rem}}body{padding-bottom:74px}.r>.in{max-height:min(50vh,440px)}@media (min-width:1180px){body{padding-bottom:12px}}
