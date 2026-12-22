@@ -1,6 +1,6 @@
 /* BloomLore offline cache. Stores the guide's own files on this device so it works without a connection.
    It only manages its own caches. Anything the visitor saves lives in the browser's localStorage, which this file never touches. */
-const PREFIX = 'bloomlore-web-', CACHE = PREFIX + 'v6', PHOTOS = PREFIX + 'photos'; // bump v1 when the files change; the photo cache stays across versions
+const PREFIX = 'bloomlore-web-', CACHE = PREFIX + 'v8', PHOTOS = PREFIX + 'photos'; // bump v1 when the files change; the photo cache stays across versions
 const FILES = ['./', 'guide/guide.css?v=6', 'guide/guide.js?v=6', 'guide/index.json', 'guide/guide.json', 'guide/home-collage.webp', 'guide/credits.json', 'guide/lore.json', 'manifest.webmanifest', 'icon-192.png', 'style.css', 'support/'];
 const WAIT_MS = 2500; // on a slow connection, wait this long before using the saved copy
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
