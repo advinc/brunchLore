@@ -42,3 +42,4 @@
 #v-fly .row label.ing.on{color:#fff}
 #v-fly .fly-field select{min-width:0;width:100%}
 #v-fly .row label.ing{font:800 15px var(--round)}
+#v-fly .msg .nwym{display:block;margin-top:8px;padding:0;border:0;background:none;color:var(--muted);font:700 13px var(--round);text-decoration:underline;cursor:pointer}
