@@ -131,7 +131,7 @@
     const c = stack[i], box = app.querySelector('.pane');
     if (!box) { openSheet(c.title, `<div class="read">${c.body}</div>`, { wire: c.wire }); return; }
     picked = i; app.querySelectorAll('.crow').forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
-    box.classList.toggle('warn', c.warn); box.innerHTML = `<h2>${esc(c.title)}</h2><div class="cap">${c.body}</div>`; fit(); c.wire && c.wire(box);
+    box.classList.toggle('warn', !!c.warn); box.innerHTML = `<h2>${esc(c.title)}</h2><div class="cap">${c.body}</div>`; fit(); c.wire && c.wire(box);
   }
   // Gives a scrolling box the height that is left on the screen.
   function fit() {
