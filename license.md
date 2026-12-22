@@ -27,7 +27,7 @@ A creator plan lets you reuse those cards in your own work, with credit to Brunc
 </div>
 {% endfor %}</div>
 
-{% if shop.open %}You pay on Stripe's secure checkout page, not through Apple. Your plan renews by itself until you cancel, and you can [cancel any time]({% if shop.manage != "" %}{{ shop.manage }}{% else %}mailto:hello@brunchlore.com?subject=Cancel%20my%20creator%20plan{% endif %}). By buying, you agree to the plan rules below.{% endif %}
+{% if shop.open %}You pay on Stripe's secure checkout page, not through Apple. The seller is Adventure, the company behind BrunchLore, so you may see that name at checkout and on your card statement. Your plan renews by itself until you cancel, and you can [cancel any time]({% if shop.manage != "" %}{{ shop.manage }}{% else %}mailto:hello@brunchlore.com?subject=Cancel%20my%20creator%20plan{% endif %}). By buying, you agree to the plan rules below.{% endif %}
 
 ## What every plan includes
 

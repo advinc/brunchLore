@@ -3,13 +3,13 @@
 # buy:    the plan's Stripe payment link (https://buy.stripe.com/...)
 # manage: Stripe's customer portal link, where people cancel or change a card
 open: false
-manage: ""
+manage: https://billing.stripe.com/p/login/9B6cN7gNWeV1fYG73U8so00
 plans:
   - id: newsletter
     name: Newsletter
     price: $9 a month
-    renews: Renews every month at $9 until you cancel.
-    buy: ""
+    renews: Renews every month at $9, plus any sales tax, until you cancel.
+    buy: https://buy.stripe.com/9B6cN7gNWeV1fYG73U8so00
     includes:
       - Reuse up to 8 cards a month in your newsletter, blog or podcast notes
       - Full archive and sources
@@ -17,7 +17,7 @@ plans:
   - id: trivia
     name: Trivia night
     price: $19 a month
-    renews: Renews every month at $19 until you cancel.
+    renews: Renews every month at $19, plus any sales tax, until you cancel.
     buy: ""
     includes:
       - A new ready-to-read trivia pack each month, 40 fact-checked questions
@@ -26,8 +26,8 @@ plans:
   - id: classroom
     name: Classroom and library
     price: $29 a year
-    renews: Renews every year at $29 until you cancel.
-    buy: ""
+    renews: Renews every year at $29, plus any sales tax, until you cancel.
+    buy: https://buy.stripe.com/7sY9AV9lueV14fY0Fw8so01
     includes:
       - Print and project any card for lessons and displays
       - Sources ready for student research
