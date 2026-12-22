@@ -123,4 +123,5 @@ town.onchange=function(){if(town.value)load.apply(null,town.value.split(','))};
 here.onclick=function(){if(!navigator.geolocation)return say('This browser cannot share a location. Choose a city instead.');say('Waiting for your OK\u2026');navigator.geolocation.getCurrentPosition(function(p){town.value='';load(p.coords.latitude,p.coords.longitude)},function(){say('That is fine. Choose a city instead.')},{maximumAge:6e5,timeout:1e4})};
 })();
 </script>
+<script src="/assets/lore-hint.js?v=1" defer></script>
 </body></html>
