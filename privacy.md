@@ -161,7 +161,7 @@ BoneLore links to free textbooks (OpenStax), videos (YouTube, Khan Academy, MIT 
 
 ### What stays on your device
 
-Everything you add to ButterLore: your pantry and use-by dates, your shopping list, saved recipes and recipes you add, restaurant ratings and reviews, and your chef portfolio videos and notes. It is stored only in the app on your iPhone or iPad, and deleting the app deletes it. The recipes, guides and a starting set of food history come with the app. "Ask the chef" runs on your iPhone or iPad with Apple Intelligence's on-device model; ButterLore does not send your questions to a server or save the chat.
+Everything you add to ButterLore: your pantry and use-by dates, your shopping list, saved recipes and recipes you add, restaurant ratings and reviews, and your chef portfolio videos and notes. It is stored only in the app on your iPhone or iPad, and deleting the app deletes it. The recipes, guides and a starting set of food history come with the app. "Ask the chef" answers from the kitchen notes built into the app. You can switch on Apple Intelligence, which is off until you do; then Apple's model on your iPhone or iPad writes the answers, and it can make mistakes. Either way, ButterLore does not send your questions to a server or save the chat.
 
 ### What leaves your device, and why
 
@@ -169,16 +169,20 @@ Everything you add to ButterLore: your pantry and use-by dates, your shopping li
 
 The rest happens only when you use these features:
 
-- **Apple Maps:** when you look for restaurants, your search words and your approximate location (or the part of the map you're looking at) go to Apple to find places nearby. ButterLore asks for your location only while you use the app and does not store or share it. Handled by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
+- **Apple Maps:** when you look for restaurants or grocery stores, your search words and your approximate location (or the part of the map you're looking at) go to Apple to find places nearby. ButterLore asks for your location only while you use the app and does not store or share it. Handled by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
 - **Apple Weather (WeatherKit):** when you check the weather for going out, the spot you're looking at on the map, or your approximate location, goes to Apple to get the forecast. ButterLore doesn't save it.
 - **City health inspection records:** when you look at inspections for a restaurant in New York City, Chicago or Austin, the restaurant's name and ZIP code go to that city's public data website to find its records. Nothing else about you is sent, though that site can see your IP address, like any website.
 - **A recipe site you choose:** when you add a recipe from a link, ButterLore loads that one page to read the recipe, the same as opening it in a browser.
+- **Apple App Store:** purchase and subscription information, if you buy ButterLore Plus. Handled by Apple; we never see your payment details.
+- **Game Center (optional):** if you are signed in to Apple's Game Center, your achievements, your best Chef showdown score and the number of dishes you have cooked go to Game Center, where other players can see leaderboard scores with your Game Center nickname. Handled by Apple.
+- **Apple Watch:** if you use the watch app, your shopping list travels between your own iPhone and watch.
+- **Emails to us (optional):** "Send us a topic" and "Suggest your store" each open a draft in your own email app. Nothing is sent unless you press Send. If you do, we receive what you wrote and the email address you send it from, like any email.
 
 ### Camera, microphone and photos
 
 ButterLore asks for these only when you record or pick a photo or video for your chef portfolio. They are saved inside the app on your device and leave it only when you tap Share.
 
-ButterLore also uses the microphone, with Apple's speech recognition, when you talk to "Ask the chef". Your speech is turned into text on your iPhone or iPad and is never sent anywhere.
+ButterLore also uses the microphone, with Apple's speech recognition, when you tap Talk in "Ask the chef" or the microphone button on a text box. Your speech is turned into text on your iPhone or iPad, and the sound is not saved or sent anywhere. Once you have spoken, listening stops by itself after a pause of a few seconds, and in the chef chat your words then go to the chef inside the app. If you speak a restaurant or grocery search, the words go to Apple Maps, the same as if you had typed them.
 
 ### Reminders
 
