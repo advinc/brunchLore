@@ -86,7 +86,7 @@
   color: "#C9A04A"
   accent: "#BB9E72"   # main color of the app icon (website menu)
   icon: /assets/spread/beastlore.png
-  blurb: "Field notes: beast mode."
+  blurb: "Field notes, Beast mode"
   url: /beastlore/
   status: app_soon
 - id: brunchlore-iphone

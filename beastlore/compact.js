@@ -112,7 +112,7 @@ V.home = () => {
   const species = new Set(log.map(s => s.aid).filter(Boolean)).size;
   const spots = spotting(w);
   const i = t.sections.idr;
-  return `<div class="planet" style="background-image:url('${BASE}img/planet.webp')"><small>PLANET BEASTLORE</small><div class="disp">Field notes: <em>beast mode.</em></div></div>
+  return `<div class="planet" style="background-image:url('${BASE}img/planet.webp')"><small>PLANET BEASTLORE</small><div class="disp">Field notes, <em>Beast mode.</em></div></div>
   <div class="flip aotd" role="button" tabindex="0" data-flip aria-label="Animal of the day: ${esc(t.common)}. Select to flip."><div class="in">
       <div class="fa"><img src="${photo(t.id)}" alt=""><span class="hint">Flip card</span><div><small>ANIMAL OF THE DAY</small><b>${esc(t.common)}</b><i>${esc(t.scientific)}</i></div></div>
       <div class="ba"><small>QUICK FACTS</small><b> ${esc(t.common)}</b><p><b>Size:</b> ${esc(i.traits.size)}</p><p><b>Eats:</b> ${esc(i.traits.diet)}</p><p><b>Lives:</b> ${esc(i.traits.lifespan)}</p>
