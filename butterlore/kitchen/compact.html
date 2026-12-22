@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ButterLore: cook, dine out and know the story behind the plate</title>
+<meta name="description" content="ButterLore is a free kitchen companion from BrunchLore: recipes from what is in your pantry, step-by-step cooking with timers, shopping lists, dining and tipping guides, and the history and science of food.">
+<link rel="canonical" href="https://brunchlore.com/butterlore/kitchen/">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fff4e8">
+<meta property="og:title" content="ButterLore: the BrunchLore kitchen">
+<meta property="og:description" content="Cook from your pantry, dine out with grace, and learn the story behind the plate. Everything you save stays on your device.">
+<meta property="og:image" content="https://brunchlore.com/butterlore/img/icon.png">
+<meta property="og:url" content="https://brunchlore.com/butterlore/kitchen/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="/butterlore/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ButterLore">
+<link rel="preload" href="/butterlore/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="content/core.json?v=1" as="fetch" crossorigin>
+<link rel="stylesheet" href="/butterlore/style.css?v=4">
+<link rel="stylesheet" href="kitchen-app.css?v=3">
+
+
+<style>.bl-bar{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;height:34px;margin:0;padding:0;font:700 13px/1 system-ui,sans-serif}.bl-bar a{all:unset;box-sizing:border-box;cursor:pointer;color:inherit}.bl-bar .bl-home{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px 0 10px}.bl-home img{display:block;width:24px;height:24px;margin:0;border-radius:6px}.bl-view{display:flex;margin-right:8px;border:1px solid color-mix(in srgb,currentColor 45%,transparent);border-radius:14px;overflow:hidden}.bl-bar .bl-view a{padding:0 11px;height:26px;line-height:26px;font-size:12px}.bl-bar .bl-view a[aria-current]{background:color-mix(in srgb,currentColor 18%,transparent)}.bl-bar a:focus-visible{outline:3px solid #3b6fe0;outline-offset:-3px}@media print{.bl-bar{display:none}}</style>
+</head>
+<body>
+<div class="bl-bar"><a class="bl-home" href="https://brunchlore.com/" aria-label="BrunchLore home"><img src="data:image/webp;base64,UklGRgoDAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSNYAAAABgCNJkmqnY9b9pCOw7PfO9uPbYjrTh3OgJWZZn/ZNt8B6Y8uIiAkAYMD2Uf92qRoXd8PeAWD4m7B186qAn5cNGICEciq5sx66S+MSCYbiWRsqILOeC5i15soKmjXfMlwpK+xGNzj8csahf2x35Qpc6XTEKpJzcC9Gom4XCr7Uv7fLaItbMRJ1P6BHqjg6VRXJ1d3+cMahfx3iRps4WVewrblylKx5ywzFszIjcKPnAoaEciy5sx66S9MSCYChcfmpgK83W0j4a8BBb3i3qGN52z/aBgwAVlA4IA4CAAAwCwCdASowADAAPm00lUgkIqIhI4oAgA2JagCxJUFZHlEMygl24l277xjWc5EB57OhXKW9StLP/n9sYMhxiLny6t8KFNhmY5+HY0suQBu0EuJ40lJ35oSiCik6VhQDXQuUAAD+/uONOpisxfPxve2ojkHgGifYDQk6D5uVlL18G/08PWN0uqPws+1U3kmN7CFGz3poorJhlE5xk63v+7DxZPS7m/YlyI+25GIrrv9rDofFlyBNxcg52CUi/IhsARLd+sm3aSUOSiE/DrbSeIzKJkMFJizfQzhvumJT9V8Tfc9WiXG9ixp8Sk0b8ffTkivbIGbawR/zWdvS22oG10RiOMxR1LCvOzXNh1vlaFVnVQnHcrKmgChpsfU7/k5bW47sJos0+flN+H35po+PjtMPW34b+2fPd+ezXi2e38r7NlX1vuMB5+VNAyvxgxg8qxa5Gl4zdCppeK70N9SZVYI2+H6JaHUrG1eP5Uyy8IEqeXAzGrc7vAT/tgsPgiJLIv2MSP5UTuaGA9FSVV7XsLD/eGMubIwUbUe9TOiusuWNCITX2lsSPso0gFp5+pJXMW8rqjo6HEXBVDQP8hP7qpZUnS9jCVdw33xTPSTxfd2TGMUhweAsibkmc3Efw3LlaHXheBITzhle2S9ZnWFXmO1yMsDX9/nHm+TEij+gstKJ3u9nTR8cXFCdtJbvIgAA" alt="" width="24" height="24">BrunchLore</a><span class="bl-view" role="group" aria-label="Page layout"><a href="./" onclick="try{localStorage.setItem('lore.view','classic')}catch(e){}">Classic</a><a href="compact.html" aria-current="page" onclick="try{localStorage.setItem('lore.view','compact')}catch(e){}">Compact</a></span></div>
+<div id="snow" aria-hidden="true" hidden></div>
+<nav class="tabbar" id="tabs" aria-label="Sections">
+  <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 2 11.2l1.5 1.7L5 11.6V20a1.5 1.5 0 0 0 1.5 1.5H10V15h4v6.500h3.500A1.5 1.5 0 0 0 19 20v-8.400l1.5 1.300 1.5-1.700-3-2.600V4h-2.500v2.500z"/></svg>Home</a>
+  <a href="#cook" data-tab="cook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.500a7 7 0 1 0 5.800 10.900l1.2.8 5 3.300a1.5 1.5 0 0 0 1.700-2.500l-5-3.300-1.800-1.100A7 7 0 0 0 8.5 5.500zm0 2.500a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/><circle cx="8.5" cy="12.5" r="3.2"/></svg>Cook</a>
+  <a href="#pantry" data-tab="pantry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 2h13A1.5 1.5 0 0 1 20 3.500v16a1.5 1.5 0 0 1-1.5 1.500H18v1.500h-2V21H8v1.500H6V21h-.5A1.5 1.5 0 0 1 4 19.500v-16A1.5 1.5 0 0 1 5.5 2zM6 4v15h5.200V4zm6.800 0v15H18V4zM9 10h1.200v3.500H9zm4.800 0H15v3.500h-1.200z"/></svg>Pantry</a>
+  <a href="#dine" data-tab="dine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h1.500v6H8V2h1.500v6H11V2h1.500v7.500a3.700 3.700 0 0 1-2.5 3.500v8a1.300 1.300 0 0 1-2.600 0v-8A3.700 3.700 0 0 1 5 9.500zM18.5 2v19a1.300 1.300 0 0 1-2.600 0v-6.500h-1.400V7.500C14.5 4 16.300 2 18.5 2z"/></svg>Dine</a>
+  <a href="#learn" data-tab="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h4a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm.8 3v2h2.400V6zm6.2-3h3.500a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm.8 12.500v2h2v-2zM16 4.700l3-.8a1 1 0 0 1 1.2.7l3 14.300a1 1 0 0 1-.7 1.200l-3 .8a1 1 0 0 1-1.2-.7l-3-14.300a1 1 0 0 1 .7-1.200z"/></svg>Learn</a>
+</nav>
+
+<main id="main" class="home" tabindex="-1">
+  <h1 class="title">ButterLore</h1>
+  <div class="hello gloss live" id="first"><span class="mood" aria-hidden="true">🍳</span><b>Hello, chef</b><span class="date">&nbsp;</span></div>
+  <noscript><p>The ButterLore kitchen needs JavaScript. You can still read about the app on the <a href="/butterlore/">ButterLore page</a>.</p></noscript>
+</main>
+<script>
+/* Greets you right away, while the recipes load. app.js then draws the full page. */
+(function(){var h=new Date().getHours(),f=document.getElementById('first');if(location.hash&&location.hash!=='#home'){f.style.visibility='hidden';return}
+f.children[0].textContent=h>=5&&h<11?'☕️🥞🍳':h>=11&&h<15?'🥗🌮🍜':h>=15&&h<22?'🍝🍷🔥':'🍿🍪🌙';f.children[1].textContent=h>=5&&h<12?'Good morning, chef':h>=12&&h<17?'Good afternoon, chef':h>=17&&h<22?'Good evening, chef':'Late-night snack, chef?';f.children[2].textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})})()
+</script>
+
+<div class="timers" id="timers" role="status"></div>
+<button class="totop" id="totop" aria-label="Back to top" hidden>↑</button>
+<dialog id="sheet" class="sheet"><div class="in" id="sheetIn"></div></dialog>
+<dialog id="cookMode" class="full" aria-label="Step by step"></dialog>
+
+<script defer src="data.js?v=3"></script>
+<script defer src="fly.js?v=5"></script>
+<script defer src="app.js?v=6"></script>
+<script defer src="pages.js?v=3"></script>
+<script src="/assets/lore-hint.js?v=1" defer></script>
+</body>
+</html>

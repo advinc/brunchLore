@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head>
+<script id="bl-go">try{if(localStorage.getItem("lore.view")==="compact")location.replace("compact.html"+location.hash)}catch(e){}</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ButterLore: cook, keep a pantry, eat out and learn food</title>
 <meta name="description" content="ButterLore is a food app for the whole meal: recipes with cook mode, a chef that cooks along, a pantry list, restaurants with public inspection records, food history with sources and an Apple Watch shopping list. It does not need an account.">
@@ -11,95 +12,62 @@
 <meta property="og:url" content="https://brunchlore.com/butterlore/">
 <meta name="theme-color" content="#ffc93c">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="/butterlore/fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/butterlore/style.css?v=4">
-<style>.shots{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x proximity}.shots a{flex:0 0 190px;scroll-snap-align:start;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;text-align:center}.shots img{display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 8px 22px rgba(60,30,0,.18);margin-bottom:6px}</style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BrunchLore">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
 <meta name="robots" content="index, follow, max-image-preview:large">
 
+
+<link rel="stylesheet" href="/assets/lore-app.css?v=1">
+<link rel="stylesheet" href="classic.css?v=1">
+<script>document.documentElement.classList.add("js")</script>
 <style>.bl-bar{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;height:34px;margin:0;padding:0;font:700 13px/1 system-ui,sans-serif}.bl-bar a{all:unset;box-sizing:border-box;cursor:pointer;color:inherit}.bl-bar .bl-home{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px 0 10px}.bl-home img{display:block;width:24px;height:24px;margin:0;border-radius:6px}.bl-view{display:flex;margin-right:8px;border:1px solid color-mix(in srgb,currentColor 45%,transparent);border-radius:14px;overflow:hidden}.bl-bar .bl-view a{padding:0 11px;height:26px;line-height:26px;font-size:12px}.bl-bar .bl-view a[aria-current]{background:color-mix(in srgb,currentColor 18%,transparent)}.bl-bar a:focus-visible{outline:3px solid #3b6fe0;outline-offset:-3px}@media print{.bl-bar{display:none}}</style>
-</head><body>
-<div class="bl-bar"><a class="bl-home" href="https://brunchlore.com/" aria-label="BrunchLore home"><img src="data:image/webp;base64,UklGRgoDAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSNYAAAABgCNJkmqnY9b9pCOw7PfO9uPbYjrTh3OgJWZZn/ZNt8B6Y8uIiAkAYMD2Uf92qRoXd8PeAWD4m7B186qAn5cNGICEciq5sx66S+MSCYbiWRsqILOeC5i15soKmjXfMlwpK+xGNzj8csahf2x35Qpc6XTEKpJzcC9Gom4XCr7Uv7fLaItbMRJ1P6BHqjg6VRXJ1d3+cMahfx3iRps4WVewrblylKx5ywzFszIjcKPnAoaEciy5sx66S9MSCYChcfmpgK83W0j4a8BBb3i3qGN52z/aBgwAVlA4IA4CAAAwCwCdASowADAAPm00lUgkIqIhI4oAgA2JagCxJUFZHlEMygl24l277xjWc5EB57OhXKW9StLP/n9sYMhxiLny6t8KFNhmY5+HY0suQBu0EuJ40lJ35oSiCik6VhQDXQuUAAD+/uONOpisxfPxve2ojkHgGifYDQk6D5uVlL18G/08PWN0uqPws+1U3kmN7CFGz3poorJhlE5xk63v+7DxZPS7m/YlyI+25GIrrv9rDofFlyBNxcg52CUi/IhsARLd+sm3aSUOSiE/DrbSeIzKJkMFJizfQzhvumJT9V8Tfc9WiXG9ixp8Sk0b8ffTkivbIGbawR/zWdvS22oG10RiOMxR1LCvOzXNh1vlaFVnVQnHcrKmgChpsfU7/k5bW47sJos0+flN+H35po+PjtMPW34b+2fPd+ezXi2e38r7NlX1vuMB5+VNAyvxgxg8qxa5Gl4zdCppeK70N9SZVYI2+H6JaHUrG1eP5Uyy8IEqeXAzGrc7vAT/tgsPgiJLIv2MSP5UTuaGA9FSVV7XsLD/eGMubIwUbUe9TOiusuWNCITX2lsSPso0gFp5+pJXMW8rqjo6HEXBVDQP8hP7qpZUnS9jCVdw33xTPSTxfd2TGMUhweAsibkmc3Efw3LlaHXheBITzhle2S9ZnWFXmO1yMsDX9/nHm+TEij+gstKJ3u9nTR8cXFCdtJbvIgAA" alt="" width="24" height="24">BrunchLore</a></div>
-<header class="cover"><div class="in">
-<a href="/butterlore/kitchen/"><img src="img/icon.png" alt="ButterLore app icon" width="104" height="104"></a>
-<div>
-<div class="mood" id="mood" aria-hidden="true">🍝🍷🔥</div>
-<div class="eyebrow">ButterLore</div>
-<h1 id="hello">Hello, chef</h1>
-<p>The whole meal in one food app: cook it, stock it, eat out, and learn where it came from.</p>
-<div class="chips">
-<span class="badge">📱 iPhone · iPad · Mac · coming soon to the App Store</span>
-<a class="chip" href="/butterlore/kitchen/">🍳 Use it free on the web</a>
-<a class="chip" href="/butterlore/history/">📜 Today in food history</a>
-</div>
-</div></div></header>
-
+</head><body data-app="butterlore" data-tab="home" data-first>
+<div class="bl-bar"><a class="bl-home" href="https://brunchlore.com/" aria-label="BrunchLore home"><img src="data:image/webp;base64,UklGRgoDAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSNYAAAABgCNJkmqnY9b9pCOw7PfO9uPbYjrTh3OgJWZZn/ZNt8B6Y8uIiAkAYMD2Uf92qRoXd8PeAWD4m7B186qAn5cNGICEciq5sx66S+MSCYbiWRsqILOeC5i15soKmjXfMlwpK+xGNzj8csahf2x35Qpc6XTEKpJzcC9Gom4XCr7Uv7fLaItbMRJ1P6BHqjg6VRXJ1d3+cMahfx3iRps4WVewrblylKx5ywzFszIjcKPnAoaEciy5sx66S9MSCYChcfmpgK83W0j4a8BBb3i3qGN52z/aBgwAVlA4IA4CAAAwCwCdASowADAAPm00lUgkIqIhI4oAgA2JagCxJUFZHlEMygl24l277xjWc5EB57OhXKW9StLP/n9sYMhxiLny6t8KFNhmY5+HY0suQBu0EuJ40lJ35oSiCik6VhQDXQuUAAD+/uONOpisxfPxve2ojkHgGifYDQk6D5uVlL18G/08PWN0uqPws+1U3kmN7CFGz3poorJhlE5xk63v+7DxZPS7m/YlyI+25GIrrv9rDofFlyBNxcg52CUi/IhsARLd+sm3aSUOSiE/DrbSeIzKJkMFJizfQzhvumJT9V8Tfc9WiXG9ixp8Sk0b8ffTkivbIGbawR/zWdvS22oG10RiOMxR1LCvOzXNh1vlaFVnVQnHcrKmgChpsfU7/k5bW47sJos0+flN+H35po+PjtMPW34b+2fPd+ezXi2e38r7NlX1vuMB5+VNAyvxgxg8qxa5Gl4zdCppeK70N9SZVYI2+H6JaHUrG1eP5Uyy8IEqeXAzGrc7vAT/tgsPgiJLIv2MSP5UTuaGA9FSVV7XsLD/eGMubIwUbUe9TOiusuWNCITX2lsSPso0gFp5+pJXMW8rqjo6HEXBVDQP8hP7qpZUnS9jCVdw33xTPSTxfd2TGMUhweAsibkmc3Efw3LlaHXheBITzhle2S9ZnWFXmO1yMsDX9/nHm+TEij+gstKJ3u9nTR8cXFCdtJbvIgAA" alt="" width="24" height="24">BrunchLore</a><span class="bl-view" role="group" aria-label="Page layout"><a href="./" aria-current="page" onclick="try{localStorage.setItem('lore.view','classic')}catch(e){}">Classic</a><a href="compact.html" onclick="try{localStorage.setItem('lore.view','compact')}catch(e){}">Compact</a></span></div>
 <main>
-
-<details class="foldh" id="see" name="b"><summary><h2>See it 📱</h2></summary>
-<div class="shots">
-<a href="img/shots/app-home.jpg"><img src="img/shots/app-home.webp" alt="ButterLore on iPhone: Good afternoon, chef, with the Christmas dinner countdown" loading="lazy" width="520" height="1131"><span>Home</span></a>
-<a href="img/shots/app-recipes.jpg"><img src="img/shots/app-recipes.webp" alt="ButterLore on iPhone: Cook, with courses, cuisines and recipe cards" loading="lazy" width="520" height="1131"><span>Cook</span></a>
-<a href="img/shots/app-recipe.jpg"><img src="img/shots/app-recipe.webp" alt="ButterLore on iPhone: Baked mac and cheese with servings and ingredients" loading="lazy" width="520" height="1131"><span>A recipe</span></a>
-<a href="img/shots/app-pantry.jpg"><img src="img/shots/app-pantry.webp" alt="ButterLore on iPhone: the pantry, with what is in stock, what to use soon and what to buy" loading="lazy" width="520" height="1131"><span>Pantry</span></a>
-<a href="img/shots/app-widget-dinner-idea.jpg"><img src="img/shots/app-widget-dinner-idea.webp" alt="ButterLore on iPhone: the Dinner idea of the day widget" loading="lazy" width="520" height="1131"><span>Dinner idea widget</span></a>
-<a href="img/shots/app-widget-food-history.jpg"><img src="img/shots/app-widget-food-history.webp" alt="ButterLore on iPhone: the Today in food history widget" loading="lazy" width="520" height="1131"><span>Food history widget</span></a>
-</div></details>
-
-<details class="foldh" id="cook" name="b"><summary><h2>What's in the app 🍳</h2></summary>
-<div class="grid">
-<details class="tile" style="--c:var(--tomato)"><summary><span class="em">🍝</span><b>Cook</b><small>Recipes and cook mode</small><span class="art" aria-hidden="true">🍝</span></summary>
-<div class="more-txt"><p>Every recipe opens the same way: photo, time and servings, then ingredients and steps. Filter by time, from dishes that skip the stove to ones that take an hour or longer, and cook mode walks you through one step at a time.</p></div></details>
-<details class="tile" style="--c:var(--herb)"><summary><span class="em">🧺</span><b>Pantry</b><small>Use it up, waste less</small><span class="art" aria-hidden="true">🧺</span></summary>
-<div class="more-txt"><p>Keep track of what you have, get a nudge before it expires, and see recipes that use it up.</p></div></details>
-<details class="tile" style="--c:var(--sky)"><summary><span class="em">🍽️</span><b>Dine</b><small>Eat out with confidence</small><span class="art" aria-hidden="true">🍽️</span></summary>
-<div class="more-txt"><p>Find places to eat, check the weather, and see public health inspection history when the local health department publishes it.</p></div></details>
-<details class="tile" style="--c:var(--plum)"><summary><span class="em">📚</span><b>Learn</b><small>Food history and culture</small><span class="art" aria-hidden="true">📚</span></summary>
-<div class="more-txt"><p>Guides and timelines on food history, safety and etiquette, each citing real publishers. <a href="/butterlore/history/">Start with food history</a>.</p></div></details>
-<details class="tile" style="--c:var(--tangerine)"><summary><span class="em">✨</span><b>Ask the chef</b><small>A chef that cooks along</small><span class="art" aria-hidden="true">✨</span></summary>
-<div class="more-txt"><p>Ask what to make tonight, or ask for help while you cook. The chef follows along step by step: tell it what went in the pan and it gives the next step, with the heat and the minutes. Sauce too thin? It gives the fix first. With Apple Intelligence the chef runs on your iPhone or iPad, so your questions stay with you. Without it, the chef still answers from ButterLore's kitchen notes.</p></div></details>
-<details class="tile" style="--c:var(--sky)"><summary><span class="em">🔥</span><b>Cook on the fly</b><small>Tap what's in the pan</small><span class="art" aria-hidden="true">🔥</span></summary>
-<div class="more-txt"><p>Pick what's in the pan, how far along it is and how you want to eat it: over rice, with pasta, in tortillas or as soup. You get a step plan with heat levels, minutes, timers and how to tell when it's done. It works on every iPhone and iPad.</p></div></details>
-</div></details>
-<details class="foldh" name="b"><summary><h2>More in the app ✨</h2></summary>
-<div class="grid">
-<details class="tile" style="--c:var(--berry)"><summary><span class="em">🎬</span><b>My chef portfolio</b><small>Your cooking videos</small><span class="art" aria-hidden="true">🎬</span></summary>
-<div class="more-txt"><p>Film what you cook, keep it on your phone, and share it as a video or a PDF when you're proud of it.</p></div></details>
-<details class="tile" style="--c:var(--herb)"><summary><span class="em">🗓️</span><b>Widgets</b><small>Dinner idea and food history</small><span class="art" aria-hidden="true">🗓️</span></summary>
-<div class="more-txt"><p>Add ButterLore to your Home Screen for a dinner idea of the day, with its cuisine and cooking time, or a moment from food history every day.</p></div></details>
-<details class="tile" style="--c:var(--plum)"><summary><span class="em">⌚</span><b>Apple Watch</b><small>Shopping list and cook-along</small><span class="art" aria-hidden="true">⌚</span></summary>
-<div class="more-txt"><p>Tick off your shopping list in the store, and add to it with your voice. Cook along a recipe one step at a time on your wrist, with timers and a quick unit converter.</p></div></details>
-<details class="tile" style="--c:var(--tomato)"><summary><span class="em">🏆</span><b>Game Center</b><small>12 achievements</small><span class="art" aria-hidden="true">🏆</span></summary>
-<div class="more-txt"><p>Earn 12 achievements for cooking, showdowns, your pantry, chef chats, food history and your portfolio, and climb the Dishes cooked and Best showdown plate leaderboards. It works signed out too, and sends what you earned later.</p></div></details>
-<details class="tile" style="--c:var(--tangerine)"><summary><span class="em">🖥️</span><b>Made for iPad</b><small>A big home screen</small><span class="art" aria-hidden="true">🖥️</span></summary>
-<div class="more-txt"><p>On iPad, today's recipe photo fills the top, with the greeting and holiday countdowns, and Ask the chef and Chef showdown side by side. It works in Split View, Slide Over and Stage Manager.</p></div></details>
-</div></details>
-
-<details class="foldh" id="plus" name="b"><summary><h2>Free to try, with ButterLore Plus 🧈</h2></summary>
-<div class="plain"><p>ButterLore is free to try with a daily sample. ButterLore Plus unlocks everything, monthly or yearly, at the price shown in the App Store. One subscription covers your family.</p>
-<p>Free every day: 20 chef questions and 2 showdowns. Free to keep: 20 saved recipes, 5 recipes you add yourself and 6 portfolio recipes. Every recipe and guide stays free.</p>
-<p>Food safety and allergy questions are always free and never counted.</p></div></details>
-
-<details class="foldh" name="b"><summary><h2>Today in food history 📜</h2></summary>
-<div id="today-moment"><div class="plain"><p>A new food-history moment every day, each with its source. <a href="/butterlore/history/">See them all</a>.</p></div></div>
-<p class="more"><a href="/butterlore/history/">All the moments →</a> <span id="moment-count"></span></p></details>
-
-<details class="foldh" name="b"><summary><h2>More from the kitchen 🧈</h2></summary>
-<div class="split">
-<a class="plain card-link" href="/butterlore/kitchen/"><span class="em" aria-hidden="true">🍳</span><span><b>Try the ButterLore kitchen</b><span>Free on the web, laid out like the app: every recipe with photos, your pantry, a chef, dining guides and food history.</span></span></a>
-<a class="plain card-link" href="/bloomlore/"><span class="em" aria-hidden="true">🌱</span><span><b>Grow it with BloomLore</b><span>Grow the basil with our garden almanac, then cook it here.</span></span></a>
-<a class="plain card-link" href="/privacy/#butterlore"><span class="em" aria-hidden="true">🔒</span><span><b>Private by design</b><span>It does not need an account or show ads. What you save stays on your phone.</span></span></a>
-<a class="plain card-link" href="/butterlore/support/"><span class="em" aria-hidden="true">🙋</span><span><b>Help</b><span>Quick answers, or email hello@brunchlore.com.</span></span></a>
-</div></details>
+<section class="scr on" id="home"><div class="big"><h1>ButterLore</h1><a class="round" href="#about" aria-label="About ButterLore, help and privacy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.600v.1"/></svg></a></div>
+<div class="glam">
+<a class="hello gloss cardlink" href="/butterlore/kitchen/"><span class="mood" id="mood" aria-hidden="true">🍝🍷🔥</span><b id="hello">Hello, chef</b><span>The whole meal in one food app: cook it, stock it, eat out, and learn where it came from.</span><span class="pill">🍳 Use it free on the web</span></a>
+<div class="hist gloss"><span class="pill">📜 Today in food history</span><a href="/butterlore/history/"><b id="ht">A new moment every day</b><p id="hx">Each one comes with its source.</p><small id="hy">See them all ›</small></a></div>
+<a class="phones gloss cardlink" href="#see"><span><span class="pill">📱 Coming soon</span><b>See it</b><small>App Store: iPhone, iPad, Mac, Watch</small></span><img src="img/shots/app-home.webp" width="520" height="1131" alt=""><img src="img/shots/app-recipe.webp" width="520" height="1131" alt=""></a>
+<div class="bans"><a class="ban gloss cardlink" href="#features" style="--a:#e5533d;--b:#d6336c;--d:#ff8a1e"><span class="em" aria-hidden="true">🍝</span><span><b>What's in the app</b><small>Cook, Pantry, Dine, Learn and a chef</small></span><span aria-hidden="true">›</span></a><a class="ban gloss cardlink" href="#more" style="--a:#7b4bc4;--b:#d6336c;--d:#2f9bd8"><span class="em" aria-hidden="true">✨</span><span><b>More in the app</b><small>Portfolio, widgets, Watch and iPad</small></span><span aria-hidden="true">›</span></a><a class="ban gloss cardlink" href="#plus" style="--a:#e08a00;--b:#ff8a1e;--d:#e5533d"><span class="em" aria-hidden="true">🧈</span><span><b>Free to try</b><small>With ButterLore Plus</small></span><span aria-hidden="true">›</span></a><a class="ban gloss cardlink" href="#kitchen" style="--a:#3fa34d;--b:#14a098;--d:#2f8a3d"><span class="em" aria-hidden="true">🌱</span><span><b>More from the kitchen</b><small>Help, privacy and BloomLore</small></span><span aria-hidden="true">›</span></a></div>
+</div></section>
 </main>
-
-<footer>
-<nav aria-label="ButterLore"><a href="/butterlore/history/">📜 Food history</a><a href="/butterlore/support/">🙋 Help</a><a href="/privacy/#butterlore">🔒 Privacy</a><a href="/">🥞 BrunchLore</a></nav>
-<p>App Store is a service mark of Apple Inc. ButterLore is part of <a href="/">BrunchLore</a>. This page does not use ads, trackers or cookies.</p>
-</footer>
+<nav class="tabbar" style="--n:5" aria-label="ButterLore"><a href="#home" aria-current=page><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 2 11.2l1.5 1.7L5 11.6V20a1.5 1.5 0 0 0 1.5 1.5H10V15h4v6.500h3.500A1.5 1.5 0 0 0 19 20v-8.400l1.5 1.300 1.5-1.700-3-2.600V4h-2.500v2.500z"/></svg>Home</a><a href="/butterlore/kitchen/#cook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.500a7 7 0 1 0 5.800 10.900l1.2.8 5 3.300a1.5 1.5 0 0 0 1.700-2.500l-5-3.300-1.800-1.100A7 7 0 0 0 8.5 5.500zm0 2.500a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/><circle cx="8.5" cy="12.5" r="3.2"/></svg>Cook</a><a href="/butterlore/kitchen/#pantry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 2h13A1.5 1.5 0 0 1 20 3.500v16a1.5 1.5 0 0 1-1.5 1.500H18v1.500h-2V21H8v1.500H6V21h-.5A1.5 1.5 0 0 1 4 19.500v-16A1.5 1.5 0 0 1 5.5 2zM6 4v15h5.200V4zm6.800 0v15H18V4zM9 10h1.200v3.500H9zm4.800 0H15v3.500h-1.200z"/></svg>Pantry</a><a href="/butterlore/kitchen/#dine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h1.500v6H8V2h1.500v6H11V2h1.500v7.500a3.700 3.700 0 0 1-2.5 3.500v8a1.300 1.300 0 0 1-2.600 0v-8A3.700 3.700 0 0 1 5 9.500zM18.5 2v19a1.300 1.300 0 0 1-2.600 0v-6.500h-1.400V7.500C14.5 4 16.300 2 18.5 2z"/></svg>Dine</a><a href="/butterlore/kitchen/#learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h4a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm.8 3v2h2.400V6zm6.2-3h3.500a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm.8 12.500v2h2v-2zM16 4.700l3-.8a1 1 0 0 1 1.2.7l3 14.300a1 1 0 0 1-.7 1.200l-3 .8a1 1 0 0 1-1.2-.7l-3-14.300a1 1 0 0 1 .7-1.200z"/></svg>Learn</a></nav>
+<div class="pops">
+<section class="pop " id="see" data-title="See it" data-in="home" data-roomy>
+<div class="slide sm shots">
+<a href="img/shots/app-home.jpg"><img alt="ButterLore on iPhone: Good afternoon, chef, with the Christmas dinner countdown" height="1131" loading="lazy" src="img/shots/app-home.webp" width="520"/><span>Home</span></a>
+<a href="img/shots/app-recipes.jpg"><img alt="ButterLore on iPhone: Cook, with courses, cuisines and recipe cards" height="1131" loading="lazy" src="img/shots/app-recipes.webp" width="520"/><span>Cook</span></a>
+<a href="img/shots/app-recipe.jpg"><img alt="ButterLore on iPhone: Baked mac and cheese with servings and ingredients" height="1131" loading="lazy" src="img/shots/app-recipe.webp" width="520"/><span>A recipe</span></a>
+<a href="img/shots/app-pantry.jpg"><img alt="ButterLore on iPhone: the pantry, with what is in stock, what to use soon and what to buy" height="1131" loading="lazy" src="img/shots/app-pantry.webp" width="520"/><span>Pantry</span></a>
+<a href="img/shots/app-widget-dinner-idea.jpg"><img alt="ButterLore on iPhone: the Dinner idea of the day widget" height="1131" loading="lazy" src="img/shots/app-widget-dinner-idea.webp" width="520"/><span>Dinner idea widget</span></a>
+<a href="img/shots/app-widget-food-history.jpg"><img alt="ButterLore on iPhone: the Today in food history widget" height="1131" loading="lazy" src="img/shots/app-widget-food-history.webp" width="520"/><span>Food history widget</span></a>
+</div>
+</section>
+<section class="pop " id="features" data-title="What's in the app" data-in="home" data-roomy data-also="cook">
+<div class="fcs"><details class="fc" name="What's" style="--c:#e5533d"><summary><span class="em">🍝</span><span><b>Cook</b><small>Recipes and cook mode</small></span></summary><div><p>Every recipe opens the same way: photo, time and servings, then ingredients and steps. Filter by time, from dishes that skip the stove to ones that take an hour or longer, and cook mode walks you through one step at a time.</p><a class="link" href="/butterlore/kitchen/#cook">Open Cook ›</a></div></details><details class="fc" name="What's" style="--c:#3fa34d"><summary><span class="em">🧺</span><span><b>Pantry</b><small>Use it up, waste less</small></span></summary><div><p>Keep track of what you have, get a nudge before it expires, and see recipes that use it up.</p><a class="link" href="/butterlore/kitchen/#pantry">Open Pantry ›</a></div></details><details class="fc" name="What's" style="--c:#2f9bd8"><summary><span class="em">🍽️</span><span><b>Dine</b><small>Eat out with confidence</small></span></summary><div><p>Find places to eat, check the weather, and see public health inspection history when the local health department publishes it.</p><a class="link" href="/butterlore/kitchen/#dine">Open Dine ›</a></div></details><details class="fc" name="What's" style="--c:#7b4bc4"><summary><span class="em">📚</span><span><b>Learn</b><small>Food history and culture</small></span></summary><div><p>Guides and timelines on food history, safety and etiquette, each citing real publishers.</p><a class="link" href="/butterlore/kitchen/#learn">Open Learn ›</a></div></details><details class="fc" name="What's" style="--c:#ff8a1e"><summary><span class="em">✨</span><span><b>Ask the chef</b><small>A chef that cooks along</small></span></summary><div><p>Ask what to make tonight, or ask for help while you cook. The chef follows along step by step: tell it what went in the pan and it gives the next step, with the heat and the minutes. Sauce too thin? It gives the fix first. With Apple Intelligence the chef runs on your iPhone or iPad, so your questions stay with you. Without it, the chef still answers from ButterLore's kitchen notes.</p><a class="link" href="/butterlore/kitchen/#chef">Open Ask the chef ›</a></div></details><details class="fc" name="What's" style="--c:#2f9bd8"><summary><span class="em">🔥</span><span><b>Cook on the fly</b><small>Tap what's in the pan</small></span></summary><div><p>Pick what's in the pan, how far along it is and how you want to eat it: over rice, with pasta, in tortillas or as soup. You get a step plan with heat levels, minutes, timers and how to tell when it's done. It works on every iPhone and iPad.</p><a class="link" href="/butterlore/kitchen/#fly">Open Cook on the fly ›</a></div></details></div>
+</section>
+<section class="pop " id="more" data-title="More in the app" data-in="home" data-roomy>
+<div class="fcs"><details class="fc" name="More i" style="--c:#d6336c"><summary><span class="em">🎬</span><span><b>My chef portfolio</b><small>Your cooking videos</small></span></summary><div><p>Film what you cook, keep it on your phone, and share it as a video or a PDF when you're proud of it.</p></div></details><details class="fc" name="More i" style="--c:#3fa34d"><summary><span class="em">🗓️</span><span><b>Widgets</b><small>Dinner idea and food history</small></span></summary><div><p>Add ButterLore to your Home Screen for a dinner idea of the day, with its cuisine and cooking time, or a moment from food history every day.</p></div></details><details class="fc" name="More i" style="--c:#7b4bc4"><summary><span class="em">⌚</span><span><b>Apple Watch</b><small>Shopping list and cook-along</small></span></summary><div><p>Tick off your shopping list in the store, and add to it with your voice. Cook along a recipe one step at a time on your wrist, with timers and a quick unit converter.</p></div></details><details class="fc" name="More i" style="--c:#e5533d"><summary><span class="em">🏆</span><span><b>Game Center</b><small>12 achievements</small></span></summary><div><p>Earn 12 achievements for cooking, showdowns, your pantry, chef chats, food history and your portfolio, and climb the Dishes cooked and Best showdown plate leaderboards. It works signed out too, and sends what you earned later.</p></div></details><details class="fc" name="More i" style="--c:#ff8a1e"><summary><span class="em">🖥️</span><span><b>Made for iPad</b><small>A big home screen</small></span></summary><div><p>On iPad, today's recipe photo fills the top, with the greeting and holiday countdowns, and Ask the chef and Chef showdown side by side. It works in Split View, Slide Over and Stage Manager.</p></div></details></div>
+</section>
+<section class="pop " id="plus" data-title="Free to try, with ButterLore Plus" data-in="home">
+<div class="group pad"><p>ButterLore is free to try with a daily sample. ButterLore Plus unlocks everything, monthly or yearly, at the price shown in the App Store. One subscription covers your family.</p>
+<p>Free every day: 20 chef questions and 2 showdowns. Free to keep: 20 saved recipes, 5 recipes you add yourself and 6 portfolio recipes. Every recipe and guide stays free.</p>
+<p>Food safety and allergy questions are always free and never counted.</p></div>
+</section>
+<section class="pop " id="kitchen" data-title="More from the kitchen" data-in="home">
+<div class="group"><a class="set" href="/butterlore/kitchen/"><span class="em">🍳</span><span><b>Try the ButterLore kitchen</b><small>Free on the web, laid out like the app: every recipe with photos, your pantry, a chef, dining guides and food history.</small></span></a><a class="set" href="/bloomlore/"><span class="em">🌱</span><span><b>Grow it with BloomLore</b><small>Grow the basil with our garden almanac, then cook it here.</small></span></a><a class="set" href="/privacy/#butterlore"><span class="em">🔒</span><span><b>Private by design</b><small>It does not need an account or show ads. What you save stays on your phone.</small></span></a><a class="set" href="/butterlore/support/"><span class="em">🙋</span><span><b>Help</b><small>Quick answers, or email hello@brunchlore.com.</small></span></a></div>
+</section>
+<section class="pop " id="about" data-title="About ButterLore" data-in="home">
+<div class="group"><a class="set" href="#see"><span class="em">📱</span><span><b>See it</b></span></a><a class="set" href="#plus"><span class="em">🧈</span><span><b>Free to try, with ButterLore Plus</b></span></a><a class="set" href="/butterlore/history/"><span class="em">📜</span><span><b>Food history</b></span></a><a class="set" href="/butterlore/support/"><span class="em">🙋</span><span><b>Help</b></span></a><a class="set" href="/privacy/#butterlore"><span class="em">🔒</span><span><b>Privacy</b></span></a></div>
+</section>
+</div>
+<footer class="legal">App Store is a service mark of Apple Inc. ButterLore is part of <a href="/">BrunchLore</a>. This page does not use ads, trackers or cookies.</footer>
+<script src="/assets/lore-app.js?v=1"></script>
 <script src="/butterlore/site.js?v=2" defer></script>
-<script src="/butterlore/history.js?v=4" defer></script>
+<script>fetch('/butterlore/history.json',{cache:'no-cache'}).then(r=>r.json()).then(f=>{const d=new Date(),k=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),m=f.items.filter(x=>x.date<=k).sort((a,b)=>a.date<b.date?1:-1);if(!m[0])return;const t=(i,v)=>{document.getElementById(i).textContent=v};t('ht',m[0].title);t('hx',m[0].detail);t('hy',(m[0].sources[0]?'Source: '+m[0].sources[0].publisher+' · ':'')+'See all '+m.length+' ›')}).catch(()=>{})</script>
+<script src="/assets/lore-voice.js" data-app="ButterLore" defer></script>
+<script src="/assets/lore-hint.js?v=1" defer></script>
 </body></html>

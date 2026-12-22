@@ -36,6 +36,8 @@
     return p.map((x) => `<span>${('0' + x[0]).slice(-2)}<i>${x[1]}</i></span>`).join('');
   };
   K.holidayNow = () => { const h = now(); return h ? [h, HOL[h].emoji, HOL[h].title] : null; };
+  // Classic shows the countdowns on Home, like the app: New Year's Eve joins Christmas from December 15.
+  K.holidays = () => { const h = now(); return !h ? [] : (h === 'christmas' && md() >= 1215 ? ['christmas', 'newYear'] : [h]).map((id) => ({ id, emoji: HOL[id].emoji, title: HOL[id].title, label: HOL[id].label, colors: HOL[id].colors })); };
   const when = (h) => (h < 0 ? 'The day after' : !h ? 'Go time' : h >= 24 ? (h === 168 ? '1 week before' : plural(Math.round(h / 24), 'day') + ' before') : h >= 1 ? plural(h, 'hour') + ' before' : Math.round(h * 60) + ' min before');
   routes.holiday = (h) => {
     const H = HOL[h]; if (!H) return page('Holidays', '<p><a href="#home">Back to Home</a></p>');

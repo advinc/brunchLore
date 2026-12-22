@@ -257,8 +257,27 @@
   };
   const SHELL = ['home', 'picks', 'meal', 'chef', 'fly', 'cook', 'pantry', 'list', 'stores', 'ideas', 'dine', 'ratings', 'dineguides', 'learn', 'holiday', 'showdown', 'me'];
   const greeting = () => `<a class="hello gloss live" href="#picks"><span class="mood" aria-hidden="true">${MOOD[meal()]}</span><b>${hello()}</b><span class="date">${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</span></a>`;
+  /* Classic: the app's own screens. Compact (compact.html): every part as a dropdown row. */
+  const CLASSIC = document.documentElement.classList.contains('cl');
+  const ME = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a3.600 3.600 0 1 1 0 7.200A3.600 3.600 0 0 1 12 6zm0 13.600a7.600 7.600 0 0 1-6-2.900c.600-1.700 3.300-2.500 6-2.500s5.400.800 6 2.500a7.600 7.600 0 0 1-6 2.900z"/></svg>';
+  const TOP = { cook: 'Cook', pantry: 'Pantry', list: 'Pantry', stores: 'Pantry', ideas: 'Pantry', dine: 'Dine', ratings: 'Dine', dineguides: 'Dine', learn: 'Learn' };
+  function classicHome() {
+    const r = todaysRecipe(), hol = K.holidays ? K.holidays() : [], count = (n, w, c, to, e) => `<a class="stat squish" href="#${to}" style="--c:${c}"><span class="em" aria-hidden="true">${e}</span><b>${n}</b><small>${w} ›</small></a>`;
+    return `<header class="ttl"><h1 class="title">ButterLore</h1><a class="round" href="#me" aria-label="My kitchen: videos, my recipes, settings and help">${ME}</a></header>
+      <div class="glam"><a class="hello gloss live" href="#chef"><span class="mood" aria-hidden="true">${MOOD[meal()]}</span><b>${hello()}</b><span class="date">${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</span><span class="ask">✨ Ask the chef what to make</span></a>
+      ${hol.length ? `<div class="hols${hol.length > 1 ? ' two' : ''}" tabindex="0">${hol.map((h) => `<a class="hol gloss live" href="#holiday/${h.id}" style="--a:${h.colors[0]};--b:${h.colors[1]};--d:${h.colors[2]};--e:${h.colors[0]}"><span class="row"><span class="em" aria-hidden="true">${h.emoji}</span><b>${esc(h.title)}</b><span aria-hidden="true">›</span></span><span class="count" data-count="${h.id}">${K.countHTML(h.id)}</span><small>${esc(h.label)}</small></a>`).join('')}</div>` : ''}
+      <a class="today gloss shade" href="#recipe/${r.id}" style="--c:${recipeLook(r).color}">${photo('recipe:' + r.id, true)}${pill("✨ Today's recipe")}<b>${esc(r.title)}</b>${r.summary ? `<p>${esc(r.summary)}</p>` : ''}<span class="pills">${pill('🕐 ' + mins(r.minutes))}${pill('🌎 ' + r.cuisine)}</span></a>
+      <div class="counts">${count(kitchen.length, 'recipes', C.tomato, 'cook', '🍴')}${count(cuisines().length, 'cuisines', C.herb, 'cuisines', '🌍')}${count(D.guides.length, 'guides', C.plum, 'learn', '📖')}${count(D.history.length, 'moments', C.sky, 'history', '⏳')}</div>
+      <div class="go3">${banner('#picks', '🍝', 'What should I make?', "Today's picks, quick meals and date night", [C.tomato, C.berry, C.tangerine])}${banner('#chef', '👩‍🍳', 'Ask the chef', 'Heat, minutes, doneness and swaps', [C.plum, C.berry, C.sky], '✨')}${banner('#showdown', '🏆', 'Chef showdown', 'Mystery basket, a timer, friends score', [C.tangerine, C.tomato, C.butterDeep], '🏁')}</div></div>${foot()}`;
+  }
+  function classicPage(now) {
+    if (!now) return classicHome();
+    const t = TOP[route];
+    return `<header class="ttl${t ? '' : ' in'}">${t ? '' : back()}<h1 class="title">${esc(t || now[2])}</h1></header><section class="panel" aria-label="${esc(now[2])}">${routes[route](arg)}</section>`;
+  }
   function onePage() {
     const all = SECTIONS(), now = all.find((x) => x[5].includes(route));
+    if (CLASSIC) return classicPage(now);
     const row = (x) => `<a class="sec${x === now ? ' open' : ''}" href="#${x === now ? 'home' : x[0]}" aria-expanded="${x === now}" style="--c:${x[4]}"><span class="em" aria-hidden="true">${x[1]}</span><span class="tx"><b>${esc(x[2])}</b><small>${esc(x[3])}</small></span><span class="chev" aria-hidden="true">⌄</span></a>`;
     if (!now) return `<h1 class="title">ButterLore</h1>${greeting()}<div class="secs">${all.map(row).join('')}</div>${foot()}`;
     return `<div class="secs one">${row(now)}</div><section class="panel" aria-label="${esc(now[2])}">${routes[route](arg)}</section><nav class="secs mini" aria-label="Everything else">${all.filter((x) => x !== now).map(row).join('')}</nav>`;
@@ -272,7 +291,7 @@
     m.innerHTML = wait ? page('One moment…', '<p class="muted">Bringing it from the kitchen.</p>') : SHELL.includes(route) ? onePage() : routes[route](arg);
     document.querySelectorAll('#tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (after[route] && !wait) after[route](arg);
-    const title = $(SHELL.includes(route) ? '#main .sec.open b' : '#main h1'); document.title = (title && route !== 'home' ? title.textContent.trim() + ' · ' : '') + 'ButterLore';
+    const title = $(SHELL.includes(route) && !CLASSIC ? '#main .sec.open b' : '#main h1'); document.title = (title && route !== 'home' ? title.textContent.trim() + ' · ' : '') + 'ButterLore';
     tickCountdowns();
     if (keep) window.scrollTo(0, y);
   }

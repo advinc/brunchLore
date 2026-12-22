@@ -1,0 +1,39 @@
+/* ButterLore Classic: the iPhone app on a phone, its iPad layout on a wide screen. Loads after kitchen-app.css.
+   Apple devices use their own rounded San Francisco, as the app does; others use Nunito. */
+:root{--round:ui-rounded,"SF Pro Rounded","Nunito",-apple-system,"Segoe UI",system-ui,sans-serif}
+.ttl{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;margin-bottom:8px}
+.ttl h1.title{font-size:34px;font-weight:800;line-height:1.1;margin:0}
+.ttl .round{color:#c77700;font-size:26px;width:44px;height:44px;text-align:center;line-height:42px;flex:none}
+.ttl.in{position:relative;justify-content:center;min-height:46px}.ttl.in h1.title{font-size:18px;font-weight:700;padding:0 56px;text-align:center}.ttl.in .round{position:absolute;left:0;top:1px;font-size:32px}
+.panel{padding-top:0}main{padding-top:4px}
+
+/* The frosted tab bar */
+.tabbar{background:rgba(255,252,244,.72);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:0 10px 30px -8px rgba(80,40,0,.38),inset 0 0 0 1px rgba(255,255,255,.85)}
+.tabbar a{font-weight:700}
+
+/* Home */
+.glam{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.cl .home .glam .hello{display:block;margin:0;padding:14px 18px;border-radius:28px}.cl .home .glam .hello .mood{display:block;font-size:26px}.cl .home .glam .hello b{font-size:28px;margin:2px 0 0}.glam .hello .ask{margin-top:8px;padding:6px 13px;background:rgba(255,255,255,.26);font-size:13.5px;font-weight:800}
+.hols{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:0 16px;scroll-padding:16px;scroll-snap-type:x mandatory;scrollbar-width:none}.hols::-webkit-scrollbar{display:none}
+.hol{flex:0 0 100%;scroll-snap-align:start;padding:11px 16px;border-radius:24px;text-decoration:none;box-shadow:0 10px 22px -10px var(--a)}.hols.two .hol{flex-basis:88%}.hol,.hol:hover{color:#fff}
+.hol::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.85) 0 1.500px,transparent 2px) 12px 16px/74px 58px,radial-gradient(circle,rgba(255,255,255,.6) 0 1px,transparent 1.700px) 44px 40px/96px 70px;pointer-events:none}
+.hol .row{display:flex;align-items:center;gap:9px;font-size:20px}.hol .row b{flex:1;font:900 18px/1.2 var(--round);text-shadow:0 1px 3px rgba(0,0,0,.3)}.hol .em{font-size:22px;line-height:1}.hol .count{margin:7px 0 4px}.hol .count span{min-width:40px;padding:4px 5px;font-size:18px}.hol small{font:800 13px/1.2 var(--round);text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.cl .glam .today{min-height:172px;border-radius:26px;padding:14px 16px}.cl .glam .today b{font-size:24px}.cl .glam .today p{font-size:14px;line-height:1.35;margin:2px 0 7px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.glam .counts{gap:8px}.glam .stat{padding:6px 2px;border-radius:16px}.glam .stat .em{font-size:15px}.glam .stat b{font-size:19px}.glam .stat small{font-size:12px}
+.go3{display:grid;gap:8px}.go3 .banner{padding:8px 14px;border-radius:20px;min-height:54px}.go3 .banner .em{font-size:28px}.go3 .banner b{font-size:16.5px}.go3 .banner small{font-size:13px}.go3 .banner>span:last-child{font-size:18px}
+.home .foot{margin-top:0}
+
+/* Inside pages: soft white cards, like the app */
+.pick,.find{background:rgba(255,255,255,.92)}
+@media(max-width:799px){.modes .course,.courses .course{border-radius:16px}}
+@media(max-width:799px) and (max-height:789px){.glam{gap:8px}.cl .home .glam .hello{padding:10px 16px}.cl .home .glam .hello .mood{font-size:20px}.cl .home .glam .hello b{font-size:23px}.glam .hello .ask{margin-top:5px;padding:5px 12px}.cl .glam .today{min-height:122px;padding:11px 14px}.cl .glam .today b{font-size:20px}.cl .glam .today p{display:none}.ttl{min-height:44px;margin-bottom:4px}.ttl h1.title{font-size:29px}.go3{gap:6px}.go3 .banner{min-height:50px;padding:6px 14px}.glam .stat .em{display:none}}
+/* iPad */
+@media(min-width:800px){
+  body>.bl-bar{z-index:21}.tabbar{position:absolute;top:5px;margin:0;left:50%;transform:translateX(-50%)}.tabbar a{padding:8px 18px;font-size:14.500px}.tabbar svg{width:19px;height:19px}
+  main{padding-top:22px}.cl main.home{max-width:1080px}.ttl h1.title{font-size:36px}.ttl.in{justify-content:flex-start}.ttl.in h1.title{font-size:30px;font-weight:800;padding:0 0 0 58px}
+  .glam{gap:14px;grid-template-columns:1fr 1fr}.glam>.hello{min-height:200px;display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;padding:20px 26px!important}.cl .home .glam .hello b{font-size:36px}.cl .home .glam .hello .mood{font-size:34px}.glam .hello .date{font-size:16px!important}
+  .glam>.today{order:0}.glam>.hols{order:1;grid-column:1/-1;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;overflow:visible}.glam>.counts{order:2;grid-column:1/-1}.glam>.go3{order:3;grid-column:1/-1;grid-template-columns:repeat(3,1fr);gap:14px}.go3 .banner{min-height:66px}
+  .cl .glam .today{min-height:200px;padding:20px}.cl .glam .today b{font-size:32px}.cl .glam .today p{font-size:16px}
+}
+@media(min-width:800px) and (min-height:1000px){.glam{grid-template-columns:minmax(0,1fr)}.cl .glam .today{min-height:290px}.glam{gap:16px}}
+@media(max-width:799px) and (max-height:789px){.go3{grid-template-columns:repeat(3,1fr);gap:8px}.go3 .banner{flex-direction:column;justify-content:center;gap:3px;padding:8px 4px;text-align:center;min-height:68px}.go3 .banner .em{font-size:23px}.go3 .banner b{font-size:13px;line-height:1.15}.go3 .banner small,.go3 .banner>span:last-child{display:none}.stack>.banner{padding:9px 14px}.stack>.banner .em{font-size:28px}main>.stack>.muted:first-child{display:none}main>.stack .slide .rc{height:112px;min-height:112px}}
