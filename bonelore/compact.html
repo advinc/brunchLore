@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BoneLore">
 <link rel="stylesheet" href="lib/katex.min.css" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="compact.css?v=1">
+<link rel="stylesheet" href="compact.css?v=2">
 <meta property="og:url" content="https://brunchlore.com/bonelore/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BrunchLore">
@@ -229,7 +229,7 @@
 /* The page shows first, then the math engine loads, in order. A tap that comes in early is kept in the address and answered as soon as it is ready. */
 (function () {
   document.getElementById('go').onclick = function () { var q = document.getElementById('q').value.trim(); if (q && !window.BL_READY) location.hash = 'solve=' + encodeURIComponent(q); };
-  var files = ['lib/math.js', 'lib/katex.min.js', 'engine-compact.js?v=1', 'data-books.js?v=20', 'data-content.js?v=20', 'data-wonders.js?v=20', 'img/people/list.js', 'crossroads.js?v=20', 'wonders.js?v=20', 'premium.js?v=20', 'data-game.js?v=20', 'game.js?v=20', 'data-daily.js?v=20', 'home-compact.js?v=1', 'app-compact.js?v=1'];
+  var files = ['lib/math.js', 'lib/katex.min.js', 'engine.js?v=21', 'data-books.js?v=21', 'data-content.js?v=21', 'data-wonders.js?v=21', 'img/people/list.js', 'crossroads.js?v=21', 'wonders.js?v=21', 'premium.js?v=21', 'data-game.js?v=21', 'game.js?v=21', 'data-daily.js?v=21', 'home-compact.js?v=1', 'app.js?v=21'];
   function load() { files.forEach(function (f) { var s = document.createElement('script'); s.src = f; s.async = false; document.body.appendChild(s); }); }
   requestAnimationFrame(function () { setTimeout(load, location.hash.length > 1 ? 0 : 60); });
 })();

@@ -49,15 +49,29 @@
     seg.querySelectorAll('button[data-t]').forEach((x) => { x.classList.toggle('on', x.dataset.t === id); x.setAttribute('aria-selected', x.dataset.t === id); document.getElementById(x.dataset.t).classList.toggle('on', x.dataset.t === id); });
   }
 
+  // One page: opening a section closes the others beside it, and each view's title closes it again.
+  document.addEventListener('toggle', (e) => {
+    const d = e.target; if (!d.open || !d.matches('details') || d.closest('#practiceSplit') && window.innerWidth > 759 || /print-/.test(document.body.className)) return;
+    setTimeout(() => d.querySelectorAll('canvas.plot').forEach((cv) => cv.redraw && cv.clientWidth && cv.redraw()), 0); // a graph drawn while closed gets its real size
+    [...d.parentElement.children].forEach((x) => { if (x !== d && x.tagName === 'DETAILS') x.open = false; });
+    if (d.parentElement.closest('.hmain,.view') && d.classList.contains('fold')) { const v = d.closest('.view'); v.querySelectorAll('details.fold[open]').forEach((x) => { if (x !== d && !x.contains(d) && !d.contains(x) && !x.closest('#practiceSplit')) x.open = false; }); }
+  }, true);
+  // Compact only: Classic keeps the app's plain titles.
+  if ($('#hub')) document.querySelectorAll('.view:not(#v-solve)>h1').forEach((t) => { const v = t.parentNode.id.slice(2), k = document.querySelector(`#hub a[data-v="${v}"] span`); t.replaceChildren(h('a', { href: '#solve', 'aria-label': `${t.textContent}. Close` }, h('span', { 'aria-hidden': 'true' }, k ? k.textContent : '☰'), t.textContent)); });
+  if (!$('#hub')) $('#subjPick').open = true;
+  $('#paneMy').open = true; if (window.innerWidth > 759) $('#paneEx').open = true;
+
   /* ---------------- routing ---------------- */
-  const views = ['solve', 'practice', 'watch', 'subjects', 'calculators', 'wonders', 'game', 'research', 'crossroads'];
+  const views = ['solve', 'practice', 'watch', 'subjects', 'calculators', 'wonders', 'game', 'research', 'more', 'crossroads'];
+  const IN_MORE = ['watch', 'subjects', 'wonders', 'research']; // on a phone these open from the More tab
   function route() {
     const raw = decodeURIComponent(location.hash.slice(1));
     let [v, arg] = raw.split(/=(.*)/s);
     if (v === 'welcome') { openWelcome(); history.replaceState(null, '', '#solve'); v = 'solve'; arg = ''; }
     if (!views.includes(v)) v = 'solve';
     views.forEach((x) => { $('#v-' + x).classList.toggle('on', x === v); });
-    document.querySelectorAll('#tabs a').forEach((a) => a.classList.toggle('on', a.dataset.v === v));
+    document.querySelectorAll('#tabs a').forEach((a) => a.classList.toggle('on', a.dataset.v === v || (a.dataset.v === 'more' && IN_MORE.includes(v))));
+    document.body.dataset.view = v; document.querySelectorAll('#hub a').forEach((a) => { a.hidden = a.dataset.v === v; });
     if (v === 'solve' && arg) { $('#q').value = arg; solve(true); }
     if (v === 'practice' && arg && E.GEN[arg]) { showSeg($('.seg[data-group=practice]'), 'pt-side'); $('#ptopic').value = arg; newPractice(true); }
     if (v === 'watch') showWatch(arg);
@@ -65,10 +79,11 @@
     if (v === 'wonders' && window.BoneloreWonders) window.BoneloreWonders.show(arg);
     if (v === 'game' && window.BoneloreGame) window.BoneloreGame.show(arg);
     if (v === 'crossroads' && window.BoneloreCrossroads) window.BoneloreCrossroads.show();
-    if (v === 'calculators' && !gDrawn) { gDrawn = true; setTimeout(drawGraph, 30); }
+    
     window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', route);
+  $('#grapher').addEventListener('toggle', () => { if ($('#grapher').open && !gDrawn) { gDrawn = true; setTimeout(drawGraph, 30); } });
 
   const whenIdle = (fn) => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 300));
 
@@ -117,12 +132,24 @@
     });
   }
   function noteParts(n) { // allow \( ... \) inline math in notes
+    // A note that is only math without the \( \) wrapper (like {5}^{2} = 25) is drawn as math, never shown as code.
+    if (!n.includes('\\(') && /\\[a-z]+|\^\{|_\{/.test(n) && !/[a-z]{3,} [a-z]{3,}/i.test(n.replace(/\\[a-z]+/g, ''))) return [math(n)];
     return n.split(/\\\((.*?)\\\)/).map((p, i) => (i % 2 ? math(p) : p));
   }
 
   // `free` is for problems opened from a link, a widget or the problem of the day: those are never counted.
+  // Spoken math: "x squared minus five x plus six equals zero" becomes x^2 - 5x + 6 = 0. Typed math passes through unchanged.
+  const NUMS = 'zero one two three four five six seven eight nine ten eleven twelve'.split(' ');
+  function heard(t) {
+    if (!/\b(squared|cubed|plus|minus|times|equals?|divided by|over|to the power of|square root of|percent of|greater than|less than)\b/i.test(t)) return t;
+    return t.toLowerCase().replace(/[.?!]+$/, '').replace(new RegExp(`\\b(${NUMS.join('|')})\\b`, 'g'), (w) => NUMS.indexOf(w))
+      .replace(/\bsquare root of (\w+)/g, 'sqrt($1)').replace(/ ?\bsquared\b/g, '^2').replace(/ ?\bcubed\b/g, '^3').replace(/ ?\bto the power of /g, '^')
+      .replace(/\bis (?=greater|less|equal)/g, '').replace(/\bgreater than or equal to\b/g, '>=').replace(/\bless than or equal to\b/g, '<=').replace(/\bgreater than\b/g, '>').replace(/\bless than\b/g, '<')
+      .replace(/\bequals?( to)?\b/g, '=').replace(/\bplus\b/g, '+').replace(/\bminus\b/g, '-').replace(/\btimes\b/g, '*').replace(/\b(divided by|over)\b/g, '/').replace(/ ?\bpercent of\b/g, '% of')
+      .replace(/(\d) (?=[xyz]\b)/g, '$1').replace(/\s+/g, ' ').trim();
+  }
   function solve(free) {
-    const q = $('#q').value.trim();
+    const q = heard($('#q').value.trim()); $('#q').value = q;
     const out = $('#out'); out.innerHTML = '';
     if (!q) return;
     let r;
@@ -192,6 +219,7 @@
     const ctx = canvas.getContext('2d');
     let v = Object.assign({ cx: 0, cy: 0, sx: 10 }, view); // sx = half-width in x units
     const colors = ['#D9622B', '#2A8FD0', '#2A9D8F', '#8A6A3B'];
+    canvas.redraw = () => draw();
     function draw() {
       const dpr = window.devicePixelRatio || 1, W = canvas.clientWidth, H = canvas.clientHeight;
       canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -822,7 +850,7 @@
   });
   let wx = null; $('#welcome').addEventListener('touchstart', (e) => { wx = e.touches[0].clientX; }, { passive: true });
   $('#welcome').addEventListener('touchend', (e) => { if (wx == null) return; const dx = e.changedTouches[0].clientX - wx; if (Math.abs(dx) > 50) showW(wAt + (dx < 0 ? 1 : -1)); wx = null; });
-  try { if (!localStorage.getItem(WKEY) && !location.hash.startsWith('#welcome')) openWelcome(); } catch (e) { /* private mode */ }
+  // The welcome guide opens from the ? button, so the first screen is the problem box and never a pop-up.
 
   /* start */
   showRecent(); newPractice(); renderSubjects(); makeSheet(); route();

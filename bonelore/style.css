@@ -354,3 +354,48 @@ button.dcard,a.dcard{cursor:pointer;transition:transform .12s}button.dcard:hover
 .plus-card .plus-price{font-size:1.15em;margin:6px 0}
 /* The website hides what only the iPhone and iPad app shows */
 html.site .app-only{display:none!important}
+
+/* ---------------- Classic on brunchlore.com: the app's own screens, with long lists that open one at a time ---------------- */
+.cl .morelist{display:grid;gap:12px;margin-top:14px}.cl .morelist .card{display:grid;grid-template-columns:44px 1fr;align-items:center;column-gap:12px;margin:0;text-decoration:none;color:var(--ink)}.cl .morelist span{grid-row:1/3;font-size:1.8rem}.cl .morelist small{color:var(--muted)}
+@media (max-width:759px){.tabs a.inmore{display:none}.cl .tabs a,.cl .tabs a[data-v=calculators]{flex:1;font-size:.7rem}}
+@media (min-width:760px){.tabs a[data-v=more]{display:none}.cl .morelist{grid-template-columns:repeat(4,1fr)}}
+.cl .totop,.cl .foldall{display:none!important}.cl .foot{margin:14px 0 0;font-size:.76rem;line-height:1.45;text-align:center}
+@media screen{
+.cl main{padding-top:14px;padding-bottom:84px}.cl .card{margin:10px 0}.cl .view>h1{font-size:1.9rem}.cl .view>p.muted{font-size:.95rem;line-height:1.4}
+.cl details.fold[open]{overflow-y:auto;scrollbar-width:thin;max-height:min(58vh,520px)}.cl details.fold[open]>summary{position:sticky;top:0;z-index:2;background:var(--card);border-radius:18px 18px 0 0}.cl details.fold details.fold[open]{max-height:none;overflow:visible}.cl details.fold details.fold>summary{position:static}
+.cl .keys,.cl #calcChips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.cl #calcChips{margin:0 -16px;padding:0 16px}.cl :is(.keys button,#calcChips .chip){flex:none}
+.cl #sheet:not(:empty){max-height:min(36vh,320px);overflow-y:auto;border:1px solid var(--line);border-radius:18px;padding:0 14px;background:var(--card)}
+.cl .subj{padding:8px 10px}
+}
+@media screen and (max-width:759px){
+.cl .view>h1{white-space:nowrap;font-size:min(1.9rem,7.6vw)}.cl details.fold[open]{max-height:min(50vh,430px)}.cl .pane.fold[open]{max-height:36vh}.cl #practiceSplit{gap:0}
+.cl #pt-side>p,.cl #wsForm>p,.cl #worksheet,.cl #pt-side>.card>label{display:none}.cl #pt-side>.card{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 14px}.cl #pt-side>.card .row{margin:0!important}
+.cl .big-solved,.cl #v-solve:has(#out>*)>:is(.hero,p.muted),.cl #v-solve:has(#out>*) .keys,.cl #v-solve:has(#out>*)>details,.cl #v-solve:has(#out>*) .ask>:is(details,label){display:none}
+}
+@media screen and (min-width:700px){
+.cl main{padding-top:10px;padding-bottom:18px}.cl .banner{margin:0 0 12px;height:clamp(110px,18vh,150px)}.cl .banner.home{height:clamp(120px,24vh,190px)}.cl .banner .tiles{height:100%}.cl .banner .tile{aspect-ratio:auto;min-height:0}.cl .btitle{font-size:clamp(1.6rem,2.6vw,2.2rem)}.cl .btext{bottom:14px}.cl .bgo{bottom:16px}
+.cl .hside{display:flex;gap:12px;margin:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:stretch}.cl .hside>*{flex:0 0 100%;min-width:0;scroll-snap-align:start;margin:0;max-height:346px;overflow-y:auto;scrollbar-width:thin}.cl .hside .lore2{grid-template-columns:1fr}
+.cl .hside .pgrid{grid-template-columns:repeat(3,1fr);max-width:260px}.cl details.fold[open]{max-height:min(50vh,430px)}.cl #pt-side>p{display:none}.cl #pt-side>.card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 18px}.cl #pt-side>.card .row{margin:0!important}
+.cl .hdots{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:8px}.cl .hdots button{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}.cl .hdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.cl .hdots .on i{background:var(--accent)}
+.cl .gmode,.cl .gmode:first-child{padding:12px 14px}.cl #v-wonders>details.big:not([open]) .wstrip{height:clamp(80px,15vh,130px)}.cl #v-wonders>details.big[open]{max-height:min(56vh,470px)}.cl #v-wonders:has(>details[open])>details:not([open]) .wstrip{display:none!important}
+.cl #v-solve:has(#out>*)>.banner{display:none}.cl #v-solve:has(#out>*) :is(.keys,.ask>details){display:none}
+.cl #wsForm>p,.cl #worksheet{display:none}
+}
+.cl .hwrap{min-width:0}@media screen and (max-width:699px){.cl .hwrap{display:none}}
+@media screen and (min-width:820px){.cl #v-wonders:has(>details[open]){grid-template-columns:repeat(3,1fr)}.cl #v-wonders{gap:12px!important}}
+@media screen{
+.cl .bsub{max-width:none;font-size:.95rem}
+/* A solved problem: the box shrinks, the answer sits beside its button, and the other parts wait in a row of closed cards */
+.cl #v-solve:has(#out>*) .ask{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 14px}.cl #v-solve:has(#out>*) .ask>#photoOut{grid-column:1/-1}.cl #v-solve:has(#out>*) .ask>label,.cl #v-solve:has(#out>*) #photoBtn,.cl #v-solve:has(#out>*) .keys,.cl #v-solve:has(#out>*) :is(.hmain,.view)>details{display:none!important}
+.cl #v-solve:has(#out>*) .ask .row{margin:0}.cl #v-solve:has(#out>*) .ask textarea{min-height:48px;height:48px;padding-top:10px}.cl #v-solve:has(#out>*) .ask #go{font-size:0;gap:0}.cl #v-solve:has(#out>*) .ask #go::before{content:"Solve";font-size:1rem}
+.cl #out:not(:empty){display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.cl #out>*{margin:0;grid-column:1/-1;min-width:0}.cl #out>details.fold:not([open]){grid-column:auto;height:100%}.cl #out>details.fold:not([open])>summary{font-size:.9rem;line-height:1.25;padding:10px 12px}
+.cl #out>details.fold[open]{max-height:min(38vh,340px)}.cl #out .answer{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:10px 14px}.cl #out .answer .row{margin:0!important}.cl #out .answer .v{padding:0}.cl #out .answer .katex-display{margin:.2em 0}.cl #out .answer .btn{font-size:0}.cl #out .answer .btn::before{content:"🖨️";font-size:1.1rem}
+}
+@media print{.cl #out{display:block!important}.cl .answer .btn{display:none}}
+@media screen{.cl #v-wonders:has(>details[open])>details:not([open]) .small{display:none}.cl #gameBox .card{padding:12px 16px}.cl #v-game:has(.card:not(.fold)) >p.muted{display:none}}
+@media screen and (max-width:759px){.cl #v-wonders:has(>details[open])>:is(p.muted,h1){display:none}.cl #v-wonders:has(>details[open])>details{margin:8px 0}.cl #v-wonders:has(>details[open])>details>summary{padding-block:8px}.cl #v-wonders:has(>details[open])>details[open]{max-height:44vh}}
+@media screen and (max-width:759px) and (max-height:789px){.cl .view>p.muted{display:none}.cl .top .in{padding-block:6px}.cl #out>details.fold[open]{max-height:34vh}}
+@media screen{.cl #photoOut:empty{display:none}}
+@media screen and (max-width:759px){.cl .gopts{grid-template-columns:1fr 1fr}.cl #gameBox .card>p.muted.small:first-of-type{font-size:.84rem;line-height:1.35}}
+@media screen and (max-width:759px) and (max-height:789px){.cl #v-game:not(:has(.fold)) h1{display:none}.cl #out>details.fold[open]{max-height:30vh}.cl #out>details.fold:not([open])>summary{padding-block:7px;min-height:0}}
+@media screen and (max-height:789px){.cl #sheet:not(:empty){max-height:28vh}.cl #v-wonders>details.big[open]{max-height:46vh}}

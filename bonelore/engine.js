@@ -212,7 +212,7 @@
       const before = tex(cur);
       cur = cur.transform((n) => (n === target ? repl : n));
       cur = cur.transform((n) => (n.isParenthesisNode && isAtomic(n.content) ? n.content : n));
-      if (!quiet && tex(cur) !== before) step(r, label, tex(cur), piece);
+      if (!quiet && tex(cur) !== before) step(r, label, tex(cur), `\\(${piece}\\)`); // notes draw math only inside \( \)
     }
     const fin = stripParen(cur);
     if (isAtomic(fin)) {

@@ -115,11 +115,15 @@
   const wide = window.matchMedia('(min-width:700px)');
   let built = 0;
   function daily(n) {
-    document.querySelectorAll('.banner.home,.hside,.lore').forEach((x) => x.remove());
+    document.querySelectorAll('.banner.home,.hwrap').forEach((x) => x.remove());
     banner('solve');
     const view = $('#v-solve');
-    view.append(h('aside', { class: 'hside noprint', 'aria-label': 'Today in BoneLore' }, problemCard(n), patternCard(n), triviaCard(n), gameCard(), peopleCard(n)));
-    $('.hmain', view).append(loreCard(n));
+    const cards = [problemCard(n), patternCard(n), triviaCard(n), loreCard(n), peopleCard(n), gameCard()];
+    const deck = h('div', { class: 'hside' }, cards);
+    const dots = cards.map((c, i) => h('button', { type: 'button', 'aria-label': `Card ${i + 1} of ${cards.length}`, onclick: () => deck.scrollTo({ left: c.offsetLeft - deck.offsetLeft, behavior: 'smooth' }) }, h('i')));
+    const mark = () => { const at = Math.round(deck.scrollLeft / (deck.clientWidth || 1)); dots.forEach((d, i) => d.classList.toggle('on', i === at)); };
+    deck.addEventListener('scroll', mark, { passive: true }); mark();
+    view.append(h('aside', { class: 'hwrap noprint', 'aria-label': 'Today in BoneLore' }, deck, h('div', { class: 'hdots' }, dots)));
   }
   function build() {
     if (!wide.matches) return;
