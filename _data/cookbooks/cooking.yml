@@ -4,6 +4,7 @@
 #   title: The dish
 #   date: 2027-01-05
 #   note: One or two sentences.
+#   line: A few words under the title  optional
 #   recipe: { name: Who has it, url: /link/ }   optional, when the full recipe lives somewhere else
 #   steps: [First step, Second step]        optional
 #   books: [escoffier]                      optional, ids from books.json
@@ -13,7 +14,8 @@
   title: Made at Homie
   date: 2026-12-22
   note: "Mini donuts with strawberry on top, Made at Homie. Spread them with <a href='/butterlore/kitchen/#fly/Homemade%20strawberry%20jam'>homemade strawberry jam</a>, or do what we did and grab strawberry icing from the store. Smash hit."
-  says: "Small donuts. Big job. Eat them warm or explain yourself."
+  says: "\"Homie like you knead me.\" The donuts said it. I only make them."
+  line: To have and to homie.
   recipe: { name: "Get the recipe from Chef Butter", url: "/butterlore/kitchen/#fly/Mini%20donuts" }
   media:
     - { kind: drawing, src: /brothlore/img/mini-donuts.webp, alt: "Illustration of mini donuts with strawberry icing and sprinkles on a plate beside a jar of strawberry jam" }
@@ -36,4 +38,5 @@
       - "Fill each well about half full, roughly 1 tablespoon."
       - "Cook 3 to 5 minutes in a donut maker, or bake 6 to 7 minutes, until golden and springy."
       - "Top with <a href='/butterlore/kitchen/#fly/Homemade%20strawberry%20jam'>homemade strawberry jam</a>, or dip in strawberry icing from the store."
+    line: "Homie while I'm warm."
     care: "Don't taste the raw batter. Raw flour and eggs can carry germs until baked."

@@ -132,3 +132,5 @@ h2 em{font-style:normal;color:var(--rim)}
 @media(min-width:760px) and (orientation:portrait){.scene img{top:23vh;width:100vw;height:calc(100% - 23vh)}.scene::after{background:linear-gradient(180deg,var(--ground) 26%,rgba(21,16,12,0) 58%),linear-gradient(0deg,var(--ground),rgba(21,16,12,0) 20%)}}
 @media(max-width:759px){.card{font-size:14px;line-height:1.28;padding:11px 14px;gap:7px}.card ul{columns:2;column-gap:12px;font-size:13.5px}.card li{break-inside:avoid;margin:2px 0}.card .care{font-size:12.5px}}
 @media(min-width:760px) and (min-height:701px){.region .seats a{min-height:clamp(62px,8.6vh,80px)}}
+.card .pun{margin-top:12px;text-align:center;font:400 22px/1.15 var(--show);color:#a63a14}.plate em{display:block;margin:3px 0 4px;font-style:normal;font-weight:700;color:var(--rim)}
+@media(max-width:759px){.card .pun{margin-top:7px;font-size:19px}}
