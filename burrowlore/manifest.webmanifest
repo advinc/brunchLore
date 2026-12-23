@@ -1,0 +1,31 @@
+{
+ "name": "BurrowLore",
+ "short_name": "BurrowLore",
+ "description": "First letters, numbers and wonders, to play together.",
+ "id": "/burrowlore/",
+ "start_url": "/burrowlore/",
+ "scope": "/burrowlore/",
+ "display": "standalone",
+ "background_color": "#2668BC",
+ "theme_color": "#2668BC",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
