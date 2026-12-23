@@ -56,7 +56,7 @@ If you buy a [creator plan](/license/), you pay on a page run by Stripe, a payme
 
 ### Plus on the web {#web-plans}
 
-BoneLore, BloomLore, ButterLore, BricoLore, BowerLore and BrunchLore Trivia are free to start on this website, and a paid plan lifts the limits. What you have used today is counted in your own browser and is never sent to us.
+BoneLore, BloomLore, ButterLore, BricoLore, BowerLore, BodyLore and BrunchLore Trivia are free to start on this website, and a paid plan lifts the limits. What you have used today is counted in your own browser and is never sent to us.
 
 If you buy Plus, you pay on Stripe's page, and what Stripe and we can see is the same as for [creator plans](#creator-plans). Stripe then sends you back here with a receipt code. Your browser keeps that code, and about once a day it sends the code, and nothing else about you, to a small checker we run on Cloudflare. The checker asks Stripe whether the plan is still paid and answers yes or no, with an end date. It does not store the code or anything else. Like any web server, Cloudflare sees your IP address while it answers. If you have not bought Plus, your browser never contacts the checker.
 
@@ -240,7 +240,7 @@ BodyLore has leaderboards and achievements through Apple's Game Center. They wor
 
 ### BodyLore Plus
 
-Apple handles subscriptions. We never see your name, card or Apple account. The app only learns from Apple whether a subscription is active on your phone. Apple gives us sales reports that do not say who you are. You can cancel in your Apple account settings.
+On the web, BodyLore Plus is bought through Stripe, as [Plus on the web](#web-plans) explains. In the app, Apple handles subscriptions. There, we never see your name, card or Apple account. The app only learns from Apple whether a subscription is active on your phone. Apple gives us sales reports that do not say who you are. You can cancel in your Apple account settings.
 
 ### Links
 
