@@ -909,6 +909,502 @@
   "house": {
    "title": "ButterLore kitchen notes: home-cook times for bite-size pieces on a standard stove. Pans and stoves vary, so trust the done-when check over the clock.",
    "url": ""
+  },
+  "fda-flour": {
+   "title": "U.S. Food and Drug Administration: Handling flour safely",
+   "url": "https://www.fda.gov/food/buy-store-serve-safe-food/handling-flour-safely-what-you-need-know"
+  },
+  "loc-tollhouse": {
+   "title": "Library of Congress: Ruth Wakefield and the Toll House cookie (1938 recipe)",
+   "url": "https://blogs.loc.gov/inside_adams/2025/12/ruthwakefield/"
+  },
+  "si-sugar": {
+   "title": "Smithsonian Center for Folklife: Holiday cookies (sugar cookie recipe)",
+   "url": "https://folklife.si.edu/magazine/foodways-holidays-christmas-cookies"
+  },
+  "cce-oat": {
+   "title": "Cornell Cooperative Extension: Oatmeal raisin cookies",
+   "url": "https://franklin.cce.cornell.edu/resources/oatmeal-raisin-cookies"
+  },
+  "osu-pancakes": {
+   "title": "Oregon State University Extension: Favorite pancakes",
+   "url": "https://extension.oregonstate.edu/node/175716"
+  },
+  "ndsu-biscuits": {
+   "title": "NDSU Extension, Prairie Fare: Biscuits",
+   "url": "https://www.ag.ndsu.edu/news/columns/prairie-fare/prairie-fare-bake-some-comforting-biscuits-this-winter"
+  },
+  "uiuc-bread": {
+   "title": "University of Illinois Extension: Yeast bread",
+   "url": "https://extension.illinois.edu/lmw/recipes/yeast-bread"
+  },
+  "isu-pie": {
+   "title": "Iowa State University Extension AnswerLine: Pie crust ingredients and the 3-2-1 ratio",
+   "url": "https://blogs.extension.iastate.edu/answerline/2020/11/10/pie-baking-the-ingredients-and-equipment-are-simple/"
+  },
+  "brctc-brownies": {
+   "title": "Blue Ridge Community and Technical College culinary program: Fudge brownies",
+   "url": "https://www.blueridgectc.edu/wp-content/uploads/2020/03/Fudge-Brownies.pdf"
+  },
+  "wilton-donuts": {
+   "title": "Wilton: Baked mini cake donuts",
+   "url": "https://www.wilton.com/baked-mini-cake-donut/WLRECIP-609.html"
   }
- }
+ },
+ "scratch": [
+  {
+   "id": "chocolate-chip-cookies",
+   "name": "Chocolate chip cookies",
+   "kind": "cookies",
+   "aliases": [
+    "chocolate chip cookie",
+    "chocolate chip cookies",
+    "choc chip cookies",
+    "toll house",
+    "cookie",
+    "cookies"
+   ],
+   "makes": "about 4 dozen small cookies",
+   "oven": "375°F",
+   "time": "10 to 12 minutes per tray",
+   "ingredients": [
+    "1 cup (2 sticks) butter, soft",
+    "3/4 cup brown sugar",
+    "3/4 cup white sugar",
+    "2 eggs",
+    "1 tsp vanilla",
+    "1 tsp baking soda",
+    "1 tsp salt",
+    "2 1/4 cups flour",
+    "2 cups chocolate chips",
+    "1 cup chopped nuts (optional)"
+   ],
+   "steps": [
+    {
+     "text": "Heat the oven to 375°F. Line trays with parchment or grease them."
+    },
+    {
+     "text": "Beat the butter with both sugars until light and fluffy, about 2 minutes.",
+     "why": "Air beaten into the butter now helps the cookies rise."
+    },
+    {
+     "text": "Beat in the eggs one at a time, then the vanilla."
+    },
+    {
+     "text": "Stir the flour, baking soda and salt together, then mix them in just until you can't see dry flour.",
+     "why": "Overmixing makes tough cookies."
+    },
+    {
+     "text": "Stir in the chips and nuts. Drop rounded teaspoons 2 inches apart."
+    },
+    {
+     "text": "Bake 10 to 12 minutes, swapping the trays halfway.",
+     "min": 10
+    }
+   ],
+   "done": "Edges golden, centers still soft and a little pale. They firm up as they cool on the tray for 2 minutes.",
+   "tip": "Kids can measure, stir in the chips and scoop. Grown-ups do the oven.",
+   "history": "Ruth Wakefield published this cookie in 1938 at the Toll House Inn in Whitman, Massachusetts.",
+   "src": [
+    "loc-tollhouse",
+    "fda-flour"
+   ],
+   "raw": "Don't taste the raw dough or batter; raw flour and eggs can carry germs until baked."
+  },
+  {
+   "id": "sugar-cookies",
+   "name": "Sugar cookies",
+   "kind": "cookies",
+   "aliases": [
+    "sugar cookie",
+    "sugar cookies",
+    "cut out cookies",
+    "cutout cookies",
+    "christmas cookies",
+    "butter cookies"
+   ],
+   "makes": "about 18 cookies",
+   "oven": "350°F",
+   "time": "6 to 8 minutes",
+   "ingredients": [
+    "1/2 cup (1 stick) butter, soft",
+    "1/2 cup sugar",
+    "1/2 tsp vanilla",
+    "1/4 tsp almond extract (optional)",
+    "1 egg, beaten (use half)",
+    "1 1/2 cups flour",
+    "1 tsp baking powder"
+   ],
+   "steps": [
+    {
+     "text": "Beat the butter and sugar until fluffy, then beat in the vanilla, almond and half the beaten egg."
+    },
+    {
+     "text": "Mix in the flour and baking powder until a soft dough forms. Chill it 30 minutes if it's sticky.",
+     "min": 30,
+     "why": "Cold dough rolls cleanly and keeps its shape."
+    },
+    {
+     "text": "Heat the oven to 350°F. Roll the dough 1/4 inch thick on a floured counter and cut shapes."
+    },
+    {
+     "text": "Bake 6 to 8 minutes.",
+     "min": 6
+    }
+   ],
+   "done": "Edges just turning golden; the tops stay pale.",
+   "tip": "Let them cool all the way before icing, or the icing melts.",
+   "src": [
+    "si-sugar",
+    "fda-flour"
+   ],
+   "raw": "Don't taste the raw dough or batter; raw flour and eggs can carry germs until baked."
+  },
+  {
+   "id": "oatmeal-cookies",
+   "name": "Oatmeal raisin cookies",
+   "kind": "cookies",
+   "aliases": [
+    "oatmeal cookie",
+    "oatmeal cookies",
+    "oatmeal raisin",
+    "oat cookies"
+   ],
+   "makes": "about 18 cookies",
+   "oven": "350°F",
+   "time": "10 to 13 minutes",
+   "ingredients": [
+    "3/4 cup sugar",
+    "2 Tbsp butter or margarine, soft",
+    "1 egg",
+    "2 Tbsp milk",
+    "1/4 cup applesauce",
+    "3/4 cup flour",
+    "1/4 tsp baking soda",
+    "1/2 tsp cinnamon",
+    "1/8 tsp nutmeg",
+    "1/4 tsp salt",
+    "1 1/4 cups quick oats",
+    "1/2 cup raisins"
+   ],
+   "steps": [
+    {
+     "text": "Heat the oven to 350°F and grease a tray."
+    },
+    {
+     "text": "Beat the sugar and butter, then mix in the egg, milk and applesauce."
+    },
+    {
+     "text": "Stir in the flour, baking soda, spices and salt, then the oats and raisins."
+    },
+    {
+     "text": "Drop by spoonfuls 2 inches apart and bake 10 to 13 minutes.",
+     "min": 10
+    }
+   ],
+   "done": "Lightly browned on the edges.",
+   "tip": "Swap the raisins for chocolate chips if that's what the crowd wants.",
+   "src": [
+    "cce-oat",
+    "fda-flour"
+   ],
+   "raw": "Don't taste the raw dough or batter; raw flour and eggs can carry germs until baked."
+  },
+  {
+   "id": "brownies",
+   "name": "Fudgy brownies",
+   "kind": "bars",
+   "aliases": [
+    "brownie",
+    "brownies",
+    "fudge brownies"
+   ],
+   "makes": "16 brownies (8-inch pan)",
+   "oven": "325°F",
+   "time": "20 to 25 minutes",
+   "ingredients": [
+    "10 Tbsp butter",
+    "1 1/4 cups sugar",
+    "3/4 cup plus 2 Tbsp cocoa powder",
+    "1/4 tsp salt",
+    "1 tsp vanilla",
+    "2 cold eggs",
+    "1/2 cup flour",
+    "2/3 cup chopped nuts (optional)"
+   ],
+   "steps": [
+    {
+     "text": "Heat the oven to 325°F with a rack in the lower third. Grease an 8-inch square pan."
+    },
+    {
+     "text": "Melt the butter over low heat, then stir in the sugar, cocoa and salt. Let it cool until warm, not hot.",
+     "why": "Hot batter scrambles the eggs."
+    },
+    {
+     "text": "Stir in the vanilla, then the eggs one at a time until the batter is shiny."
+    },
+    {
+     "text": "Stir in the flour until you can't see it, then beat 40 strokes more. Add nuts."
+    },
+    {
+     "text": "Spread in the pan and bake 20 to 25 minutes.",
+     "min": 20
+    }
+   ],
+   "done": "A toothpick in the center comes out with a few moist crumbs, not wet batter.",
+   "tip": "Cool before cutting for clean squares.",
+   "src": [
+    "brctc-brownies",
+    "fda-flour"
+   ],
+   "raw": "Don't taste the raw dough or batter; raw flour and eggs can carry germs until baked."
+  },
+  {
+   "id": "pancakes",
+   "name": "Pancakes",
+   "kind": "breakfast",
+   "aliases": [
+    "pancake",
+    "pancakes",
+    "hotcakes",
+    "flapjacks"
+   ],
+   "makes": "8 four-inch pancakes",
+   "oven": "",
+   "time": "about 2 to 3 minutes a side",
+   "ingredients": [
+    "1 1/4 cups flour",
+    "1 Tbsp baking powder",
+    "1 Tbsp sugar",
+    "1/4 tsp salt",
+    "1 egg",
+    "1 cup milk (2 Tbsp more for thinner)",
+    "2 Tbsp oil",
+    "1 tsp vanilla (optional)"
+   ],
+   "steps": [
+    {
+     "heat": "medium-high",
+     "text": "Heat a greased pan or griddle. It's ready when drops of water skitter and bounce."
+    },
+    {
+     "text": "Whisk the flour, baking powder, sugar and salt. In another bowl whisk the egg, milk, oil and vanilla."
+    },
+    {
+     "text": "Stir the wet into the dry just until mixed. Lumps are fine.",
+     "why": "Stirring more makes them tough and flat."
+    },
+    {
+     "heat": "medium",
+     "text": "Pour 1/4 cup per pancake. Flip when bubbles rise and the edges look dry.",
+     "min": 2
+    }
+   ],
+   "done": "Golden brown on both sides and springy in the middle.",
+   "tip": "Turn the heat down a notch if they brown before the bubbles show.",
+   "src": [
+    "osu-pancakes"
+   ],
+   "raw": ""
+  },
+  {
+   "id": "biscuits",
+   "name": "Biscuits",
+   "kind": "bread",
+   "aliases": [
+    "biscuit",
+    "biscuits",
+    "buttermilk biscuits"
+   ],
+   "makes": "12 biscuits",
+   "oven": "450°F",
+   "time": "about 12 minutes",
+   "ingredients": [
+    "3 cups flour",
+    "2 Tbsp sugar",
+    "1/2 tsp salt",
+    "4 tsp baking powder",
+    "1/2 tsp cream of tartar",
+    "3/4 cup cold butter",
+    "1 egg",
+    "1 cup cold milk"
+   ],
+   "steps": [
+    {
+     "text": "Heat the oven to 450°F and line a tray with parchment."
+    },
+    {
+     "text": "Mix the dry ingredients. Cut in the cold butter until the pieces are pea-sized.",
+     "why": "Cold butter bits turn to steam in the oven and make flaky layers."
+    },
+    {
+     "text": "Whisk the egg and milk, add them, and stir just until it comes together."
+    },
+    {
+     "text": "Knead only about 10 times, pat 3/4 inch thick and cut.",
+     "why": "More kneading makes them flat and tough."
+    },
+    {
+     "text": "Bake about 12 minutes.",
+     "min": 12
+    }
+   ],
+   "done": "Tall and golden brown on top.",
+   "tip": "Press the cutter straight down; twisting seals the edges and they rise less.",
+   "src": [
+    "ndsu-biscuits"
+   ],
+   "raw": ""
+  },
+  {
+   "id": "bread",
+   "name": "White yeast bread",
+   "kind": "bread",
+   "aliases": [
+    "bread",
+    "loaf",
+    "white bread",
+    "yeast bread",
+    "homemade bread"
+   ],
+   "makes": "2 loaves",
+   "oven": "425°F",
+   "time": "35 to 40 minutes, plus about 3 hours of rising",
+   "ingredients": [
+    "1 packet (2 1/4 tsp) active dry yeast",
+    "1 Tbsp sugar",
+    "1 Tbsp salt",
+    "2 cups lukewarm water (not over 110°F)",
+    "5 1/2 to 6 cups flour",
+    "cornmeal for the tray"
+   ],
+   "steps": [
+    {
+     "text": "Stir the yeast and sugar into the warm water and wait 5 minutes until foamy.",
+     "min": 5,
+     "why": "Foam shows the yeast is alive. Water over 110°F can kill it."
+    },
+    {
+     "text": "Add the salt and flour a cup at a time until the dough pulls away from the bowl."
+    },
+    {
+     "text": "Knead on a floured counter 8 to 10 minutes until smooth and springy.",
+     "min": 8
+    },
+    {
+     "text": "Cover in a greased bowl somewhere warm until doubled, 1 to 2 hours.",
+     "min": 60
+    },
+    {
+     "text": "Shape two loaves on a cornmeal-dusted tray, cover and let rise 45 minutes.",
+     "min": 45
+    },
+    {
+     "text": "Heat the oven to 425°F. Slash the tops, brush with water and bake 35 to 40 minutes.",
+     "min": 35
+    }
+   ],
+   "done": "Golden brown crust and the bottom sounds hollow when tapped.",
+   "tip": "Let it cool at least 30 minutes before slicing, or the inside turns gummy.",
+   "src": [
+    "uiuc-bread"
+   ],
+   "raw": ""
+  },
+  {
+   "id": "pie-crust",
+   "name": "Pie crust",
+   "kind": "pastry",
+   "aliases": [
+    "pie crust",
+    "pie dough",
+    "pastry",
+    "crust",
+    "pie"
+   ],
+   "makes": "one 9-inch crust",
+   "oven": "follows your pie",
+   "time": "15 minutes plus 30 minutes chilling",
+   "ingredients": [
+    "1 1/2 cups flour",
+    "1/2 tsp salt",
+    "1/2 cup plus 2 Tbsp cold butter, shortening or lard (or a mix)",
+    "4 to 6 Tbsp ice water"
+   ],
+   "steps": [
+    {
+     "text": "Mix the flour and salt. Cut in the cold fat until the pieces are pea-sized.",
+     "why": "Those bits melt in the oven and leave steam pockets: that's the flakiness."
+    },
+    {
+     "text": "Sprinkle in ice water a spoonful at a time, tossing, until the dough just holds when squeezed."
+    },
+    {
+     "text": "Press into a disk, wrap and chill 30 minutes.",
+     "min": 30
+    },
+    {
+     "text": "Roll from the center out to 12 inches and ease it into the pan without stretching."
+    }
+   ],
+   "done": "For a blind-baked shell: dry and golden at the edges.",
+   "tip": "Ratio to remember: 3 parts flour, 2 parts fat, 1 part ice water.",
+   "src": [
+    "isu-pie"
+   ],
+   "raw": ""
+  },
+  {
+   "id": "mini-donuts",
+   "name": "Mini cake donuts (donut maker or oven)",
+   "kind": "donuts",
+   "aliases": [
+    "donut",
+    "donuts",
+    "doughnut",
+    "doughnuts",
+    "mini donuts",
+    "donut maker",
+    "cake donuts",
+    "baked donuts"
+   ],
+   "makes": "about 12 to 24 minis",
+   "oven": "425°F (or your donut maker)",
+   "time": "6 to 7 minutes in the oven; about 3 to 5 in a donut maker",
+   "ingredients": [
+    "1 cup cake flour (or all-purpose), sifted",
+    "1/3 cup sugar",
+    "1 tsp baking powder",
+    "1/4 tsp salt",
+    "1/8 tsp nutmeg",
+    "1/3 cup buttermilk (or milk)",
+    "1 egg, lightly beaten",
+    "1 Tbsp butter, melted",
+    "spray oil"
+   ],
+   "steps": [
+    {
+     "text": "Heat the donut maker until its ready light comes on (or the oven to 425°F), and spray the wells."
+    },
+    {
+     "text": "Whisk the dry ingredients. Stir in the buttermilk, egg and butter just until smooth."
+    },
+    {
+     "text": "Fill each well about half full, roughly 1 tablespoon. A zip bag with the corner snipped makes it easy.",
+     "why": "Overfilled wells puff over the center hole."
+    },
+    {
+     "text": "Close the lid and cook 3 to 5 minutes in a donut maker, or bake 6 to 7 minutes.",
+     "min": 4
+    }
+   ],
+   "done": "Golden and the tops spring back when you touch them.",
+   "tip": "Toss them warm in cinnamon sugar, or dip in a glaze of powdered sugar and a splash of milk. Times vary by maker, so check the first batch.",
+   "src": [
+    "wilton-donuts",
+    "fda-flour"
+   ],
+   "raw": "Don't taste the raw dough or batter; raw flour and eggs can carry germs until baked."
+  }
+ ]
 }
