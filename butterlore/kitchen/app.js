@@ -636,7 +636,7 @@
       seedPantry();
       if (K.dress) K.dress();
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      await Promise.race([Promise.all([ownLoad(), get('content/lore.json?v=2').then((l) => { LORE = l; }).catch(() => {})]), new Promise((ok) => setTimeout(ok, 400))]);
+      await Promise.race([Promise.all([ownLoad(), get('content/lore.json?v=3').then((l) => { LORE = l; }).catch(() => {})]), new Promise((ok) => setTimeout(ok, 400))]);
       go();
       // Let the first screen finish before fetching the long text, unless this page needs it now.
       if (!NEEDS.includes(route)) await new Promise((ok) => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 1200 }) : setTimeout(ok, 300)));
