@@ -4,8 +4,8 @@
   "recipes": [
    "garlic-naan"
   ],
-  "tease": "Naan means bread. So does pan.",
-  "title": "Naan means bread. So does pan.",
+  "tease": "Na’an of your bread.",
+  "title": "Na’an of your bread.",
   "beats": [
    "Naan is the Persian word for bread. Pan is the word for bread in Spanish.",
    "Japanese says pan too, but it came from the Portuguese pão, brought by missionaries. Three languages, one sound for bread.",
@@ -93,10 +93,16 @@
   "shape": "triangle",
   "beats": [
    "In Persian, sangak means “pebble.” It bakes on a bed of small river stones.",
-   "It was the bread of the Persian army, first mentioned in the 11th century. Each soldier carried a few pebbles, and at camp they were pooled to build the oven.",
+   "The story goes back to the Persian army, whose soldiers carried pebbles on the march to bake it.",
    "Bring your own pebble. We’ll bring the butter."
   ],
   "sources": [
+   {
+    "title": "Roads & Kingdoms: Squeezing breakfast from a handful of stones",
+    "publisher": "Roads & Kingdoms",
+    "url": "https://roadsandkingdoms.com/2015/squeezing-breakfast-from-a-handful-of-stones/",
+    "checked": "2026-12-23"
+   },
    {
     "title": "Sangak",
     "publisher": "Wikipedia",
@@ -121,6 +127,12 @@
   ],
   "sources": [
    {
+    "title": "UNESCO: Artisanal know-how and culture of baguette bread",
+    "publisher": "UNESCO",
+    "url": "https://ich.unesco.org/en/RL/artisanal-know-how-and-culture-of-baguette-bread-01883",
+    "checked": "2026-12-23"
+   },
+   {
     "title": "Baguette",
     "publisher": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Baguette",
@@ -139,10 +151,16 @@
   "shape": "slipper",
   "beats": [
    "Ciabatta means “carpet slipper,” for its flat, oval shape.",
-   "It’s younger than you’d think: a baker in Adria, Veneto, created it in 1982 as an answer to the baguette.",
+   "It’s younger than you’d think: Arnaldo Cavallari perfected it in 1982 in Adria, in northeastern Italy, to win sandwiches back from the baguette.",
    "Comfort food, literally. Slip into something crusty."
   ],
   "sources": [
+   {
+    "title": "Fodor’s: Italy’s ciabatta was invented in 1982",
+    "publisher": "Fodor’s",
+    "url": "https://www.fodors.com/world/europe/italy/experiences/news/italys-ciabatta-bread-was-invented-in-1982",
+    "checked": "2026-12-23"
+   },
    {
     "title": "Ciabatta",
     "publisher": "Wikipedia",
@@ -159,11 +177,17 @@
   "place": "Philippines",
   "shape": "roll",
   "beats": [
-   "Pan de sal means “bread of salt,” the breakfast roll of the Philippines.",
-   "Despite the name, it tastes slightly sweet, not salty.",
+   "Pan de sal means “salt bread,” the breakfast roll of the Philippines.",
+   "Despite the name, it has a light, sweet flavor.",
    "There’s pan again. Pan intended."
   ],
   "sources": [
+   {
+    "title": "Natural History Museum of Los Angeles: Traditional Filipino breakfast",
+    "publisher": "Natural History Museum of Los Angeles",
+    "url": "https://nhm.org/stories/traditional-filipino-breakfast-salty-or-sweet",
+    "checked": "2026-12-23"
+   },
    {
     "title": "Pandesal",
     "publisher": "Wikipedia",
@@ -196,16 +220,28 @@
  {
   "id": "concha",
   "recipes": [],
-  "tease": "Named for a seashell, cousin of the big crumb.",
+  "tease": "Named for a seashell, with a crunchy sugar top.",
   "title": "Concha (Mexico)",
   "place": "Mexico",
   "shape": "shell",
   "beats": [
    "Conchas are named for their round, striped, seashell look: a sweet roll with a crunchy sugar top.",
-   "Its bakery cousin, the bolillo, came to Mexico City in the 1860s, and its soft middle is called migajón, “big crumb.”",
+   "Its bakery cousin, the crusty bolillo, is usually credited to a baker from Emperor Maximilian’s court in the 1860s.",
    "Pan dulce means sweet bread. You know what we’re going to say."
   ],
   "sources": [
+   {
+    "title": "Yucatán Magazine: Conchas",
+    "publisher": "Yucatán Magazine",
+    "url": "https://yucatanmagazine.com/conchas-pan-dulce-king/",
+    "checked": "2026-12-23"
+   },
+   {
+    "title": "México Desconocido: Origen del bolillo",
+    "publisher": "México Desconocido",
+    "url": "https://www.mexicodesconocido.com.mx/origen-del-bolillo.html",
+    "checked": "2026-12-23"
+   },
    {
     "title": "Concha",
     "publisher": "Wikipedia",
@@ -222,11 +258,17 @@
   "place": "Ireland",
   "shape": "soda",
   "beats": [
-   "Soda bread rises with baking soda and buttermilk instead of yeast: the buttermilk’s acid makes the bubbles.",
-   "Whole wheat soda bread is called wheaten bread in parts of Ireland.",
+   "Irish soda bread rises with baking soda and buttermilk instead of yeast.",
+   "The real thing needs only four ingredients: flour, salt, baking soda and buttermilk. The brown version is often called wheaten bread.",
    "Quick bread for people who can’t wait. We get it."
   ],
   "sources": [
+   {
+    "title": "Smithsonian: Classic Irish soda bread",
+    "publisher": "Smithsonian",
+    "url": "https://www.smithsonianmag.com/arts-culture/classic-irish-soda-bread-100150720/",
+    "checked": "2026-12-23"
+   },
    {
     "title": "Soda bread",
     "publisher": "Wikipedia",
@@ -243,11 +285,23 @@
   "place": "Japan",
   "shape": "loaf",
   "beats": [
-   "Shokupan translates to “eating bread,” the soft milk loaf of Japanese bakeries.",
-   "Its cousin melonpan is melon plus the Portuguese pão, named for its crackled top, and it isn’t traditionally melon-flavored.",
+   "Shokupan is the soft, square milk loaf of Japanese bakeries, and its “pan” comes from the Portuguese pão.",
+   "Its cousin melonpan is named for a crackled top that looks like melon rind, and it usually doesn’t taste like melon at all.",
    "Pan, pan, pan. Pan intended."
   ],
   "sources": [
+   {
+    "title": "Embassy of Japan in Singapore: Bread",
+    "publisher": "Embassy of Japan in Singapore",
+    "url": "https://www.sg.emb-japan.go.jp/JCC/E-Magazine-Feb-2023-Bread.html",
+    "checked": "2026-12-23"
+   },
+   {
+    "title": "Kotaku: The history of Japanese melon pan",
+    "publisher": "Kotaku",
+    "url": "https://kotaku.com/the-history-of-japanese-melon-pan-1826219721",
+    "checked": "2026-12-23"
+   },
    {
     "title": "Japanese milk bread",
     "publisher": "Wikipedia",
@@ -270,6 +324,12 @@
   ],
   "sources": [
    {
+    "title": "Merriam-Webster: chapati",
+    "publisher": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/chapati",
+    "checked": "2026-12-23"
+   },
+   {
     "title": "Chapati",
     "publisher": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Chapati",
@@ -282,16 +342,22 @@
   "recipes": [
    "injera-style-greens"
   ],
-  "tease": "A bread that’s also the table’s center.",
+  "tease": "The grain and the bread share a home.",
   "title": "Injera (Ethiopia)",
   "place": "Ethiopia",
   "shape": "injera",
   "beats": [
-   "Injera is a sour, spongy fermented flatbread made from teff, a grain that originated in Ethiopia.",
-   "It’s as central to a meal as bread or rice elsewhere, and it’s usually stored in a woven basket table called a mesob.",
+   "Injera is a fermented, pancake-like bread made from teff flour, a staple of Ethiopia.",
+   "Teff itself was first grown and domesticated in Ethiopia, so the grain and the bread share a home.",
    "Tear, scoop, share. Companions, literally."
   ],
   "sources": [
+   {
+    "title": "Journal of Ethnic Foods (2020): Injera, a review",
+    "publisher": "Journal of Ethnic Foods (2020)",
+    "url": "https://journalofethnicfoods.biomedcentral.com/articles/10.1186/s42779-020-00069-x",
+    "checked": "2026-12-23"
+   },
    {
     "title": "Injera",
     "publisher": "Wikipedia",
@@ -355,11 +421,17 @@
   "place": "Armenia",
   "shape": "oval",
   "beats": [
-   "Matnakash means “finger pull,” for how the dough is shaped.",
-   "Its golden crust comes from brushing the loaves with sweetened tea before baking.",
+   "Matnakash means “pulled by fingers,” for how the baker dimples and stretches the dough.",
+   "Its golden crust often comes from a brush of black tea before baking.",
    "Tea and bread in one move. Efficient."
   ],
   "sources": [
+   {
+    "title": "King Arthur Baking: Armenian fingerprint flatbread",
+    "publisher": "King Arthur Baking",
+    "url": "https://www.kingarthurbaking.com/blog/2023/1/09/armenian-fingerprint-flatbread-matnakash",
+    "checked": "2026-12-23"
+   },
    {
     "title": "Matnakash",
     "publisher": "Wikipedia",
@@ -376,11 +448,17 @@
   "place": "Russia",
   "shape": "brick",
   "beats": [
-   "Borodinsky is a dark rye bread sweetened with molasses and spiced with coriander.",
-   "Legend says it’s named for the widow of a general who fell at the Battle of Borodino.",
+   "Borodinsky is a dark, almost pure rye bread, sweetened and finished with coriander seeds.",
+   "The most romantic legend ties it to the Battle of Borodino: a general’s widow founded a convent there, and its bakery made the bread.",
    "Dark, deep and a little dramatic. Chef approves."
   ],
   "sources": [
+   {
+    "title": "Russia Beyond: The mystery behind Borodino bread",
+    "publisher": "Russia Beyond",
+    "url": "https://www.rbth.com/society/2013/10/18/the_mystery_behind_borodino_bread_30221",
+    "checked": "2026-12-23"
+   },
    {
     "title": "Borodinsky bread",
     "publisher": "Wikipedia",
@@ -397,11 +475,17 @@
   "place": "Georgia",
   "shape": "boat",
   "beats": [
-   "Khachapuri is cheese-filled bread, Georgia’s national dish.",
-   "Economists in Tbilisi track inflation with a “khachapuri index”: the price of making it in each city.",
+   "Khachapuri is Georgia’s famous cheese-filled bread.",
+   "Economists at ISET in Tbilisi track inflation with a Khachapuri Index: the cost of making one.",
    "Cheese as an economic indicator. We’re in."
   ],
   "sources": [
+   {
+    "title": "ISET Policy Institute: Khachapuri Index",
+    "publisher": "ISET Policy Institute",
+    "url": "https://iset-pi.ge/en/indexes/1-khachapuri-index",
+    "checked": "2026-12-23"
+   },
    {
     "title": "Khachapuri",
     "publisher": "Wikipedia",
@@ -418,11 +502,17 @@
   "place": "Jamaica",
   "shape": "disc",
   "beats": [
-   "Bammy is a cassava flatbread descended from casabe, the bread of Jamaica’s Taíno people.",
+   "Bammy is Jamaica’s thick cassava bread, from cassava traditions the Taíno passed on.",
    "The Taíno god Yúcahu’s name has been translated as “spirit of the cassava.”",
    "Bread with a spirit of its own."
   ],
   "sources": [
+   {
+    "title": "Jamaica Gleaner: Taino cassava traditions",
+    "publisher": "Jamaica Gleaner",
+    "url": "https://jamaica-gleaner.com/gleaner/20130602/arts/arts2.html",
+    "checked": "2026-12-23"
+   },
    {
     "title": "Bammy",
     "publisher": "Wikipedia",
@@ -440,10 +530,16 @@
   "shape": "knot",
   "beats": [
    "The pretzel’s twist is a dough strip looped and folded back on itself.",
-   "In parts of southern Germany, people give each other sweet yeast pretzels on January 1 for good luck.",
+   "In Germany, a big sweet New Year’s pretzel is a traditional good-luck bread.",
    "Happy New Year, twisted. Just how we like it."
   ],
   "sources": [
+   {
+    "title": "Catholic Culture: New Year’s pretzel",
+    "publisher": "Catholic Culture",
+    "url": "https://www.catholicculture.org/culture/liturgicalyear/recipes/view.cfm?id=839",
+    "checked": "2026-12-23"
+   },
    {
     "title": "Pretzel",
     "publisher": "Wikipedia",
@@ -460,11 +556,17 @@
   "place": "Jewish kitchens",
   "shape": "braid",
   "beats": [
-   "Challah is the braided bread of Shabbat and holidays; the word is biblical, meaning “loaf.”",
-   "Challah is also the name for the small piece of dough set aside as an offering.",
+   "Challah is the ceremonial bread of Shabbat and Jewish holidays, most often braided.",
+   "The name comes from the Hebrew word for the portion of dough set aside for the priests.",
    "Bread that shares before it’s even baked."
   ],
   "sources": [
+   {
+    "title": "My Jewish Learning: What is challah?",
+    "publisher": "My Jewish Learning",
+    "url": "https://www.myjewishlearning.com/article/challah/",
+    "checked": "2026-12-23"
+   },
    {
     "title": "Challah",
     "publisher": "Wikipedia",
