@@ -7,11 +7,14 @@
 html[data-season=spring]{--night:#0f1a0e;--card:#18241a;--card2:#203022;--line:#2c3d2c;--tint:rgba(63,163,77,.45);--hero:url(img/recipe-spring-rolls-fresh.webp)}
 html[data-season=summer]{--night:#1d0d06;--card:#2a160c;--card2:#341d10;--tint:rgba(255,138,30,.45);--hero:url(img/recipe-elote.webp)}
 html[data-season=fall]{--night:#1a0c05;--card:#26160c;--card2:#311d10;--tint:rgba(224,138,0,.45);--hero:url(img/recipe-apple-crumble.webp)}
-html,body{background:var(--night)!important;color:var(--ivory)}
+html{background:var(--night)!important}
+body{color:var(--ivory);background:linear-gradient(90deg,rgba(122,36,52,.13),rgba(63,163,77,.08) 33%,rgba(255,138,30,.08) 66%,rgba(224,138,0,.12)),radial-gradient(120% 60% at 50% 100%,rgba(255,201,60,.06),transparent 70%),var(--night)!important;background-attachment:fixed!important}
 body::before,body::after,#snow{display:none!important}
 main.home{position:relative}
-main.home::before{content:"";position:absolute;z-index:-1;left:50%;transform:translateX(-50%);top:-70px;width:100vw;height:430px;
-  background:linear-gradient(180deg,rgba(18,9,4,.25),transparent 30%,var(--night) 97%),url(img/header-seasons.webp?v=3) center top/100% auto no-repeat}
+main.home::before{content:"";position:absolute;z-index:-1;left:50%;transform:translateX(-50%);top:-70px;width:100vw;height:max(440px,min(680px,86.4vw));
+  background:linear-gradient(180deg,rgba(18,9,4,.12),transparent 25%),url(img/header-seasons.webp?v=4) center top/cover no-repeat;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 38%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.18) 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 38%,rgba(0,0,0,.55) 62%,rgba(0,0,0,.18) 82%,transparent 100%)}
+
 main{isolation:isolate}
 h1.title,h1,h2,h3,.hello b,.banner b,.today b,.rowcard b,.shot b{font-family:var(--show)!important;font-weight:400!important;letter-spacing:0}
 h1.title{color:var(--ivory)}h2,h3{color:var(--ivory)!important}
@@ -34,3 +37,30 @@ a{color:var(--rim)}
 .bl-bar{background:transparent!important}
 .photo,.today{border-radius:18px}
 #v-fly .msg.chef a{color:#8a4b00!important}
+
+/* Cards all share BrothLore's quiet rim; color stays as a soft wash */
+.card,.rowcard,.stat,.visa,.plain,.plainbox,.pick,.find,.sec,.banner,.hol,.tint{border:1px solid rgba(255,226,184,.09)!important}
+.hol::before{display:none!important}
+.hol{background:linear-gradient(120deg,color-mix(in srgb,var(--a,#1f7a4d) 34%,var(--card)),var(--card) 75%)!important}
+.stat{background:color-mix(in srgb,var(--card) 82%,transparent)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.foot a{text-decoration:none!important;color:var(--soft)!important}.foot a:hover{color:var(--rim)!important}
+.anyw{color:var(--soft)!important}
+/* Side tabs on wide screens (pilot) */
+@media (min-width:1000px){
+  html:not(.nav-corners) .tabbar{position:fixed!important;left:20px!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;width:auto!important;margin:0!important;flex-direction:column;gap:4px;padding:8px!important;border-radius:28px!important}
+  html:not(.nav-corners) .tabbar a{flex-direction:column!important;gap:3px!important;padding:12px 14px!important;font-size:12.5px!important;border-radius:20px}
+  html:not(.nav-corners) .tabbar svg{width:24px!important;height:24px!important}
+  html:not(.nav-corners) main{padding-left:110px}
+}
+/* Corners example: Cook, Pantry, Dine, Learn in the four corners; the ButterLore title goes Home */
+@media (min-width:1000px){
+  html.nav-corners .tabbar{all:unset}
+  html.nav-corners .tabbar a{position:fixed;z-index:30;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:rgba(60,42,28,.86);color:#eadac2!important;font:800 15px var(--round);box-shadow:0 10px 30px -8px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  html.nav-corners .tabbar a svg{width:22px;height:22px}
+  html.nav-corners .tabbar a:nth-child(1){display:none}
+  html.nav-corners .tabbar a:nth-child(2){top:54px;left:22px}
+  html.nav-corners .tabbar a:nth-child(3){top:54px;right:22px}
+  html.nav-corners .tabbar a:nth-child(4){bottom:22px;left:22px}
+  html.nav-corners .tabbar a:nth-child(5){bottom:22px;right:22px}
+}
+@media (max-width:799px){main.home::before{background-image:linear-gradient(180deg,rgba(18,9,4,.12),transparent 25%),url(img/header-seasons-tall.webp?v=1)}}
