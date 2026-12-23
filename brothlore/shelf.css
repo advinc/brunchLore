@@ -134,3 +134,7 @@ h2 em{font-style:normal;color:var(--rim)}
 @media(min-width:760px) and (min-height:701px){.region .seats a{min-height:clamp(62px,8.6vh,80px)}}
 .card .pun{margin-top:12px;text-align:center;font:400 22px/1.15 var(--show);color:#a63a14}.plate em{display:block;margin:3px 0 4px;font-style:normal;font-weight:700;color:var(--rim)}
 @media(max-width:759px){.card .pun{margin-top:7px;font-size:19px}}
+/* Bread intended: small lore link on bread dishes (links to ButterLore's bread page) */
+.lore-t{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:6px 0 2px;padding:6px 10px;border-radius:12px;background:rgba(255,201,60,.1);border:1px solid rgba(255,201,60,.28);color:inherit;text-decoration:none;font-weight:700;font-size:.9em}
+.lore-t span{padding:1px 7px;border-radius:99px;background:#FFC93C;color:#1b1008;font-weight:900;font-size:.72em;letter-spacing:.06em;text-transform:uppercase}
+ul.dishes .lore-t{display:flex;width:fit-content}

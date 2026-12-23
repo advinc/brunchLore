@@ -1,0 +1,14 @@
+{
+ "Injera": {
+  "id": "injera",
+  "tease": "The grain and the bread share a home."
+ },
+ "Khachapuri": {
+  "id": "khachapuri",
+  "tease": "The cheese bread that tracks inflation."
+ },
+ "Challah": {
+  "id": "challah",
+  "tease": "Bread that shares before it’s baked."
+ }
+}
