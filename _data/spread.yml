@@ -25,6 +25,7 @@
   color: "#5FB4FF"
   accent: "#E3D2B3"   # main color of the app icon (website menu)
   icon: /assets/spread/bonelore.png
+  icon_dark: /assets/spread/bonelore-dark.png   # shown when the reader's device is in dark mode
   blurb: "Step-by-step math helper"
   url: /bonelore/
   status: app_soon
@@ -35,6 +36,7 @@
   color: "#C49BFF"
   accent: "#3B4C9B"   # main color of the app icon (website menu)
   icon: /assets/spread/bowerlore.png
+  icon_dark: /assets/spread/bowerlore-dark.png   # shown when the reader's device is in dark mode
   blurb: "Family learning passport"
   url: /bowerlore/
   status: app_soon
@@ -56,6 +58,7 @@
   color: "#FFD166"
   accent: "#C8564A"   # main color of the app icon (website menu)
   icon: /assets/spread/butterlore.png
+  icon_dark: /assets/spread/butterlore-dark.png   # shown when the reader's device is in dark mode
   blurb: "Cook, stock, eat out, learn food"
   url: /butterlore/
   status: app_soon
@@ -66,6 +69,7 @@
   color: "#FF7A7A"
   accent: "#901F34"   # main color of the app icon (website menu)
   icon: /assets/spread/bodylore.png
+  icon_dark: /assets/spread/bodylore-dark.png   # shown when the reader's device is in dark mode
   blurb: "A workout coach that counts with you"
   url: /bodylore/
   status: app_soon
@@ -76,6 +80,7 @@
   color: "#F2C14E"
   accent: "#7B4FBF"   # main color of the app icon (website menu)
   icon: /assets/spread/bricolore.png
+  icon_dark: /assets/spread/bricolore-dark.png   # shown when the reader's device is in dark mode
   blurb: "Paper dolls, real patterns and crafts"
   url: /bricolore/
   status: app_soon
@@ -83,8 +88,10 @@
   kind: lore
   name: BilkLore
   emoji: "🧂"
-  color: "#B79BFF"
-  accent: "#6B3FD4"   # purple from the app's own colors; add icon: once the app has one
+  color: "#8FB4E3"
+  accent: "#1B3F73"   # blueprint blue from the dark icon
+  icon: /assets/spread/bilklore.png
+  icon_dark: /assets/spread/bilklore-dark.png   # shown when the reader's device is in dark mode
   blurb: "Salty since 1790. Checks names against US trademarks"
   url: ""
   status: soon
@@ -95,7 +102,8 @@
   color: "#C9A04A"
   accent: "#BB9E72"   # main color of the app icon (website menu)
   icon: /assets/spread/backyardlore.png
-  blurb: "Meet the neighbors with tails."
+  icon_dark: /assets/spread/backyardlore-dark.png   # shown when the reader's device is in dark mode
+  blurb: "Meet the neighbors with tails"
   url: /backyardlore/
   status: app_soon
 - id: bleeplore
@@ -105,6 +113,7 @@
   color: "#FFD54A"
   accent: "#2B2622"   # BleepLore uses BrunchLore's Yolk & Ink colors
   icon: /assets/spread/bleeplore.png
+  icon_dark: /assets/spread/bleeplore-dark.png   # shown when the reader's device is in dark mode
   blurb: "Bleeps curse words, brunch-style"
   url: /bleeplore/
   status: app_soon
@@ -126,6 +135,7 @@
   color: "#FF8C69"
   accent: "#FFC300"   # main color of the app icon (website menu)
   icon: /assets/spread/brunchlore.png
+  icon_dark: /assets/spread/brunchlore-dark.png   # shown when the reader's device is in dark mode
   blurb: "A card a day, free"
   url: https://apps.apple.com/us/app/brunchlore/id6847823691
   status: live
@@ -141,6 +151,7 @@
   color: "#4FD1C5"
   accent: "#FFC300"   # main color of the app icon (website menu)
   icon: /assets/spread/brunchlore.png
+  icon_dark: /assets/spread/brunchlore-dark.png   # shown when the reader's device is in dark mode
   blurb: "Install it free from Chrome"
   url: /app/
   status: live
