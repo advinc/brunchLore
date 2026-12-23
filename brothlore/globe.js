@@ -32,10 +32,10 @@ void main() {
   vec3 n = vec3(b, z);
   float y = b.y * view.w + z * view.z, d = z * view.w - b.y * view.z;
   float u = atan(b.x, d) / (2. * PI) + view.x + .5, w = fract(u + .5) + .5; u = fract(u);
-  // Pick whichever wrap is smooth here, so the date line does not show as a seam.
-  u = fwidth(u) <= fwidth(w) ? u : w;
-  vec2 at = vec2(u, .5 - asin(clamp(y, -1., 1.)) / PI);
-  vec3 c = texture(day, at).rgb, m = texture(map, at).rgb; float town = texture(night, at).r;
+  float v = .5 - asin(clamp(y, -1., 1.)) / PI, ux = dFdx(u), uy = dFdy(u), wx = dFdx(w), wy = dFdy(w);
+  // Take the slope from whichever wrap is smooth here, so the date line does not show as a seam.
+  vec2 at = vec2(u, v), gx = vec2(abs(ux) < abs(wx) ? ux : wx, dFdx(v)), gy = vec2(abs(uy) < abs(wy) ? uy : wy, dFdy(v));
+  vec3 c = textureGrad(day, at, gx, gy).rgb, m = textureGrad(map, at, gx, gy).rgb; float town = textureGrad(night, at, gx, gy).r;
   vec3 ball3 = vec3(q, sqrt(max(0., 1. - r * r)));
   float sea = smoothstep(.004, .05, c.b - max(c.r, c.g) * 1.04), sunny = dot(ball3, sun);
   c = pow(c, vec3(.8)) * 1.16; float gray = dot(c, vec3(.3, .59, .11));
