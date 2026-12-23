@@ -82,7 +82,7 @@
 - id: patentlore
   kind: lore
   name: BilkLore
-  emoji: "🔎"
+  emoji: "🧂"
   color: "#B79BFF"
   accent: "#6B3FD4"   # purple from the app's own colors; add icon: once the app has one
   blurb: "Check if a name is on the US trademark list"
