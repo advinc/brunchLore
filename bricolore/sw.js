@@ -1,6 +1,6 @@
 /* BricoLore offline cache. Stores the app's own files on this device so it works without a connection. */
 const CACHE = 'bricolore-v2';
-const FILES = ['./', 'web.js?v=1', 'room.js?v=1', 'lore.js?v=1', 'lore2.js?v=1', 'lore3.js?v=1', 'crossroads.js?v=1', 'draw.js?v=1', 'app.js?v=1', 'crafts.js?v=1', 'rugs.js?v=1', 'covers.js?v=1', 'music.js?v=1', 'runway.js?v=1', 'hair.js?v=1', 'lib/jspdf.umd.min.js', 'lib/three.min.js', 'icon.svg', 'manifest.webmanifest', '/assets/fonts/inter-latin.woff2', '/assets/fonts/space-grotesk-700-latin.woff2', '/assets/lore-voice.js'];
+const FILES = ['./', 'web.js?v=1', 'room.js?v=1', 'lore.js?v=1', 'lore2.js?v=1', 'lore3.js?v=1', 'crossroads.js?v=1', 'draw.js?v=1', 'app.js?v=1', 'crafts.js?v=1', 'rugs.js?v=1', 'covers.js?v=1', 'music.js?v=1', 'runway.js?v=1', 'hair.js?v=1', 'lib/jspdf.umd.min.js', 'lib/three.min.js', 'icon.svg', 'manifest.webmanifest', '/assets/fonts/inter-latin.woff2', '/assets/fonts/space-grotesk-700-latin.woff2', '/assets/lore-voice.js', 'compact.html', 'compact.css?v=2', '/assets/one-page.css?v=1', '/assets/one-page.js?v=1', '/assets/lore-hint.js?v=1'];
 // On a slow or patchy connection, wait this long for the network before using the copy saved on this device.
 const WAIT_MS = 2500;
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
