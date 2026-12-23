@@ -75,3 +75,6 @@ a.naan .sp-k{margin-top:auto;font:900 12px/1.2 var(--round,Nunito);letter-spacin
 a.naan .sp-t{font:400 26px/1.15 Gloock,Georgia,serif}
 a.naan .nn{font:600 14px/1.4 var(--round,Nunito);max-width:40em;opacity:.95}
 a.naan .nn.chef{font-style:italic;opacity:.85}
+/* Bread intended: small lore link on bread recipes */
+a.lore-t{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:2px 0 6px;padding:8px 12px;border-radius:14px;background:rgba(255,201,60,.1);border:1px solid rgba(255,201,60,.28);color:#f8eedd;text-decoration:none;font-weight:700;font-size:14.5px}
+a.lore-t span{padding:1px 8px;border-radius:99px;background:#FFC93C;color:#1b1008;font:900 10.5px/1.6 Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase}

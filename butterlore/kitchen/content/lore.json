@@ -1,0 +1,446 @@
+[
+ {
+  "id": "naan-pan",
+  "recipes": [
+   "garlic-naan"
+  ],
+  "tease": "Naan means bread. So does pan.",
+  "title": "Naan means bread. So does pan.",
+  "beats": [
+   "Naan is the Persian word for bread. Pan is the word for bread in Spanish.",
+   "Japanese says pan too, but it came from the Portuguese pão, brought by missionaries. Three languages, one sound for bread.",
+   "So “Pan intended.” secretly says “bread intended.”"
+  ],
+  "sources": [
+   {
+    "title": "Naan",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Naan",
+    "checked": "2026-12-23"
+   },
+   {
+    "title": "Japanese words of Portuguese origin",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/List_of_Japanese_words_of_Portuguese_origin",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "pantry-companion",
+  "recipes": [
+   "french-toast",
+   "avocado-toast"
+  ],
+  "tease": "Your pantry is secretly a bread room.",
+  "title": "Your pantry is a bread room.",
+  "beats": [
+   "Pantry comes from the Old French paneterie, from pain, which goes back to the Latin panis: bread. It was the room where bread was kept.",
+   "A companion is “one who eats bread with you,” from Late Latin companio.",
+   "So everyone at the chef’s table is a companion. Pan intended."
+  ],
+  "sources": [
+   {
+    "title": "Pantry",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Pantry",
+    "checked": "2026-12-23"
+   },
+   {
+    "title": "Company",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Company",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "sangak",
+  "recipes": [],
+  "tease": "This bread was baked on soldiers’ pebbles.",
+  "title": "Sangak (Iran)",
+  "place": "Iran",
+  "shape": "triangle",
+  "beats": [
+   "In Persian, sangak means “pebble.” It bakes on a bed of small river stones.",
+   "It was the bread of the Persian army, first mentioned in the 11th century. Each soldier carried a few pebbles, and at camp they were pooled to build the oven.",
+   "Bring your own pebble. We’ll bring the butter."
+  ],
+  "sources": [
+   {
+    "title": "Sangak",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sangak",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "baguette",
+  "recipes": [
+   "banh-mi"
+  ],
+  "tease": "Baguette means magic wand. Sort of.",
+  "title": "Baguette (France)",
+  "place": "France",
+  "shape": "stick",
+  "beats": [
+   "Baguette means “wand” or “stick,” the same word as a magic wand.",
+   "In 2022 the know-how and culture of baguette bread went on UNESCO’s Intangible Cultural Heritage list.",
+   "A magic wand you can eat. Pain is French for bread, and no, it doesn’t hurt."
+  ],
+  "sources": [
+   {
+    "title": "Baguette",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Baguette",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "ciabatta",
+  "recipes": [
+   "bruschetta"
+  ],
+  "tease": "Ciabatta means slipper, and it’s from 1982.",
+  "title": "Ciabatta (Italy)",
+  "place": "Italy",
+  "shape": "slipper",
+  "beats": [
+   "Ciabatta means “carpet slipper,” for its flat, oval shape.",
+   "It’s younger than you’d think: a baker in Adria, Veneto, created it in 1982 as an answer to the baguette.",
+   "Comfort food, literally. Slip into something crusty."
+  ],
+  "sources": [
+   {
+    "title": "Ciabatta",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ciabatta",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "pandesal",
+  "recipes": [],
+  "tease": "Bread of salt that tastes sweet.",
+  "title": "Pandesal (Philippines)",
+  "place": "Philippines",
+  "shape": "roll",
+  "beats": [
+   "Pan de sal means “bread of salt,” the breakfast roll of the Philippines.",
+   "Despite the name, it tastes slightly sweet, not salty.",
+   "There’s pan again. Pan intended."
+  ],
+  "sources": [
+   {
+    "title": "Pandesal",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Pandesal",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "simit",
+  "recipes": [],
+  "tease": "Sellers shout “It burns the hand!”",
+  "title": "Simit (Turkey)",
+  "place": "Turkey",
+  "shape": "ring",
+  "beats": [
+   "The word simit comes from the Arabic samīd, “white bread, fine flour.”",
+   "In İzmir it’s called gevrek, “crisp,” and sellers call out “El yakıyor!”: “It burns the hand!”",
+   "Hot out of the oven is our favorite way to say hello."
+  ],
+  "sources": [
+   {
+    "title": "Simit",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Simit",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "concha",
+  "recipes": [],
+  "tease": "Named for a seashell, cousin of the big crumb.",
+  "title": "Concha (Mexico)",
+  "place": "Mexico",
+  "shape": "shell",
+  "beats": [
+   "Conchas are named for their round, striped, seashell look: a sweet roll with a crunchy sugar top.",
+   "Its bakery cousin, the bolillo, came to Mexico City in the 1860s, and its soft middle is called migajón, “big crumb.”",
+   "Pan dulce means sweet bread. You know what we’re going to say."
+  ],
+  "sources": [
+   {
+    "title": "Concha",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Concha",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "soda-bread",
+  "recipes": [],
+  "tease": "Bread that skips the yeast.",
+  "title": "Soda bread (Ireland)",
+  "place": "Ireland",
+  "shape": "soda",
+  "beats": [
+   "Soda bread rises with baking soda and buttermilk instead of yeast: the buttermilk’s acid makes the bubbles.",
+   "Whole wheat soda bread is called wheaten bread in parts of Ireland.",
+   "Quick bread for people who can’t wait. We get it."
+  ],
+  "sources": [
+   {
+    "title": "Soda bread",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Soda_bread",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "shokupan",
+  "recipes": [],
+  "tease": "Why Japan says pan for bread.",
+  "title": "Shokupan (Japan)",
+  "place": "Japan",
+  "shape": "loaf",
+  "beats": [
+   "Shokupan translates to “eating bread,” the soft milk loaf of Japanese bakeries.",
+   "Its cousin melonpan is melon plus the Portuguese pão, named for its crackled top, and it isn’t traditionally melon-flavored.",
+   "Pan, pan, pan. Pan intended."
+  ],
+  "sources": [
+   {
+    "title": "Japanese milk bread",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Japanese_milk_bread",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "chapati",
+  "recipes": [],
+  "tease": "Flat, then puffed, then a phulka.",
+  "title": "Chapati (India)",
+  "place": "India",
+  "shape": "flat",
+  "beats": [
+   "Chapati comes from a Sanskrit word for “flat,” cooked on an iron griddle called a tava.",
+   "Puffed up over a flame it becomes a phulka, “puffed,” and in East Africa, roti and chapati are the same thing.",
+   "Flat, then fluffy. Same, honestly."
+  ],
+  "sources": [
+   {
+    "title": "Chapati",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Chapati",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "injera",
+  "recipes": [
+   "injera-style-greens"
+  ],
+  "tease": "A bread that’s also the table’s center.",
+  "title": "Injera (Ethiopia)",
+  "place": "Ethiopia",
+  "shape": "injera",
+  "beats": [
+   "Injera is a sour, spongy fermented flatbread made from teff, a grain that originated in Ethiopia.",
+   "It’s as central to a meal as bread or rice elsewhere, and it’s usually stored in a woven basket table called a mesob.",
+   "Tear, scoop, share. Companions, literally."
+  ],
+  "sources": [
+   {
+    "title": "Injera",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Injera",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "broa",
+  "recipes": [
+   "cornbread"
+  ],
+  "tease": "Corn bread with a Gothic name.",
+  "title": "Broa (Portugal)",
+  "place": "Portugal",
+  "shape": "round",
+  "beats": [
+   "Broa is Portugal’s corn or rye bread.",
+   "Before maize came from the Americas in the 1400s, broa was mostly rye, and its name may come from a Gothic word for bread.",
+   "And Portuguese pão is how Japan got “pan.” Small world, big loaf."
+  ],
+  "sources": [
+   {
+    "title": "Broa",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Broa",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "pita",
+  "recipes": [
+   "flatbread",
+   "shawarma-chicken"
+  ],
+  "tease": "In Greece, pita also means pie.",
+  "title": "Pita (Greece)",
+  "place": "Greece",
+  "shape": "pita",
+  "beats": [
+   "Pita is the round flatbread of the eastern Mediterranean, often with a pocket.",
+   "In Greece, the word pita also means pie or pastry, as in spanakopita.",
+   "A pocket for everything. Very organized bread."
+  ],
+  "sources": [
+   {
+    "title": "Pita",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Pita",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "matnakash",
+  "recipes": [],
+  "tease": "Its golden crust is brushed with tea.",
+  "title": "Matnakash (Armenia)",
+  "place": "Armenia",
+  "shape": "oval",
+  "beats": [
+   "Matnakash means “finger pull,” for how the dough is shaped.",
+   "Its golden crust comes from brushing the loaves with sweetened tea before baking.",
+   "Tea and bread in one move. Efficient."
+  ],
+  "sources": [
+   {
+    "title": "Matnakash",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Matnakash",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "borodinsky",
+  "recipes": [],
+  "tease": "A rye bread named for a battle legend.",
+  "title": "Borodinsky (Russia)",
+  "place": "Russia",
+  "shape": "brick",
+  "beats": [
+   "Borodinsky is a dark rye bread sweetened with molasses and spiced with coriander.",
+   "Legend says it’s named for the widow of a general who fell at the Battle of Borodino.",
+   "Dark, deep and a little dramatic. Chef approves."
+  ],
+  "sources": [
+   {
+    "title": "Borodinsky bread",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Borodinsky_bread",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "khachapuri",
+  "recipes": [],
+  "tease": "The cheese bread that tracks inflation.",
+  "title": "Khachapuri (Georgia)",
+  "place": "Georgia",
+  "shape": "boat",
+  "beats": [
+   "Khachapuri is cheese-filled bread, Georgia’s national dish.",
+   "Economists in Tbilisi track inflation with a “khachapuri index”: the price of making it in each city.",
+   "Cheese as an economic indicator. We’re in."
+  ],
+  "sources": [
+   {
+    "title": "Khachapuri",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Khachapuri",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "bammy",
+  "recipes": [],
+  "tease": "A bread with a Taíno spirit.",
+  "title": "Bammy (Jamaica)",
+  "place": "Jamaica",
+  "shape": "disc",
+  "beats": [
+   "Bammy is a cassava flatbread descended from casabe, the bread of Jamaica’s Taíno people.",
+   "The Taíno god Yúcahu’s name has been translated as “spirit of the cassava.”",
+   "Bread with a spirit of its own."
+  ],
+  "sources": [
+   {
+    "title": "Bammy",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Bammy",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "pretzel",
+  "recipes": [],
+  "tease": "The New Year’s good-luck twist.",
+  "title": "Pretzel (Germany)",
+  "place": "Germany",
+  "shape": "knot",
+  "beats": [
+   "The pretzel’s twist is a dough strip looped and folded back on itself.",
+   "In parts of southern Germany, people give each other sweet yeast pretzels on January 1 for good luck.",
+   "Happy New Year, twisted. Just how we like it."
+  ],
+  "sources": [
+   {
+    "title": "Pretzel",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Pretzel",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "challah",
+  "recipes": [],
+  "tease": "Bread that shares before it’s baked.",
+  "title": "Challah (Jewish kitchens)",
+  "place": "Jewish kitchens",
+  "shape": "braid",
+  "beats": [
+   "Challah is the braided bread of Shabbat and holidays; the word is biblical, meaning “loaf.”",
+   "Challah is also the name for the small piece of dough set aside as an offering.",
+   "Bread that shares before it’s even baked."
+  ],
+  "sources": [
+   {
+    "title": "Challah",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Challah",
+    "checked": "2026-12-23"
+   }
+  ]
+ }
+]

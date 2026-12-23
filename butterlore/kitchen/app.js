@@ -276,7 +276,10 @@
   const SHELL = ['home', 'picks', 'meal', 'chef', 'fly', 'cook', 'pantry', 'list', 'stores', 'ideas', 'dine', 'ratings', 'dineguides', 'learn', 'holiday', 'showdown', 'me'];
   const PUNS = ['Homie close.', 'Homie while I’m warm.', 'Homie tight and donut let go.', 'Homie like you knead me.', 'To have and to homie.'];
   const homiePun = () => PUNS[Math.floor(Date.now() / 864e5) % PUNS.length];
-  const naanCard = () => `<a class="naan gloss shade" href="#recipe/garlic-naan">${photo('recipe:garlic-naan', true)}<span class="sp-k">Pan intended</span><b class="sp-t">Naan means bread. So does pan.</b><span class="nn">Naan is the Persian word for bread. Pan is bread in Spanish, and in Japanese it came from the Portuguese pão. Different roots, same loaf, and you make this one in a pan.</span><span class="nn chef">Chef de Lore: “Hot, dry skillet. Flip it when it bubbles. Don’t poke it.”</span></a>`;
+  let LORE = [];
+  const loreFor = (id) => LORE.find((l) => l.recipes.includes(id));
+  const loreTease = (id) => { const l = loreFor(id); return l ? `<a class="lore-t" href="/butterlore/breads/#${l.id}"><span>Bread intended</span>${esc(l.tease)} ›</a>` : ''; };
+  const naanCard = () => `<a class="naan gloss shade" href="#recipe/garlic-naan">${photo('recipe:garlic-naan', true)}<span class="sp-k">Pan intended</span><b class="sp-t">Naan means bread. So does pan.</b><span class="nn">Naan is the Persian word for bread. Pan is bread in Spanish, and in Japanese it came from the Portuguese pão. Different roots, same loaf, and you make this one in a pan.</span><span class="nn chef">Chef de Lore: “Hot, dry skillet. Flip it when it bubbles. Don’t poke it.”</span></a><a class="lore-t" href="/butterlore/breads/"><span>Bread intended</span>Little breads of the world, and what their names mean ›</a>`;
   const greeting = () => `<a class="hello gloss sp" href="#fly/Made%20at%20Homie"><b>${hello()}</b><span class="date">${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</span><span class="sp-k">Chef’s Special</span><span class="sp-t">Made at Homie</span><span class="sp-p">${homiePun()}</span></a>${naanCard()}`;
   /* Classic: the app's own screens. Compact (compact.html): every part as a dropdown row. */
   const CLASSIC = document.documentElement.classList.contains('cl');
@@ -440,7 +443,7 @@
       `<div class="pills" style="margin-top:14px"><button class="btn" style="--c:${C.herb}" data-act="shoprecipe" data-v="missing"${missing ? '' : ' disabled'}>🛒 ${missing ? 'Add ' + missing + ' missing to my list' : 'You have everything'}</button><button class="btn soft" style="--c:${C.herb}" data-act="shoprecipe" data-v="all">Add it all</button></div>`;
     const mainC = l.color;
     return `<header class="hero gloss${pic(key) ? ' shade' : ' solid'}" style="--c:${mainC}">${photo(key, true)}<div class="bar"><div>${back()}</div><div><button class="round" data-act="share" aria-label="Share">⇪</button><button class="round" data-act="heart" aria-pressed="${saved}" aria-label="Save this recipe">${saved ? '💛' : '♡'}</button></div></div>${pic(key) ? '' : `<span class="em" aria-hidden="true">${l.emoji}</span>`}<h1>${esc(r.title)}</h1><span class="pills">${pill('🕐 ' + mins(r.minutes))}${pill(look(r.cuisine).emoji + ' ' + r.cuisine)}${(r.diets || []).slice(0, 2).map((d) => pill('🌿 ' + d)).join('')}</span></header>${credit(key)}<p class="ownph"><label class="chip">📷 ${OWN[r.id] ? 'Change my photo' : 'Use my photo'}<input type="file" accept="image/*" data-change="ownphoto" hidden></label>${OWN[r.id] ? '<button class="chip" data-act="ownreset">↩ Back to the original photo</button><small>Your photo stays in this browser on this device.</small>' : ''}</p>
-      <div class="stack tight recipe">${r.summary ? `<p>${esc(r.summary)}</p>` : ''}
+      <div class="stack tight recipe">${r.summary ? `<p>${esc(r.summary)}</p>` : ''}${loreTease(r.id)}
       <div class="cookbar"><button class="btn wide" style="--c:${mainC}" data-act="cookmode">🔥 Let's cook, step by step</button></div>
       ${card('Ingredients', '🧺', C.herb, ing, true)}
       ${card('Steps', '👩‍🍳', C.tomato, `<ol class="steps" style="--c:${C.tomato}">${r.steps.map((s, i) => `<li><span class="num" aria-hidden="true">${i + 1}</span><div>${esc(s.text)}${s.timerMinutes ? `<br><button class="chip" style="--c:${C.tangerine};margin-top:6px" data-act="timer" data-v="${s.timerMinutes}">⏱ ${s.timerMinutes} min</button>` : ''}</div></li>`).join('')}</ol>`)}
@@ -633,7 +636,7 @@
       seedPantry();
       if (K.dress) K.dress();
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      await Promise.race([ownLoad(), new Promise((ok) => setTimeout(ok, 400))]);
+      await Promise.race([Promise.all([ownLoad(), get('content/lore.json?v=1').then((l) => { LORE = l; }).catch(() => {})]), new Promise((ok) => setTimeout(ok, 400))]);
       go();
       // Let the first screen finish before fetching the long text, unless this page needs it now.
       if (!NEEDS.includes(route)) await new Promise((ok) => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 1200 }) : setTimeout(ok, 300)));
