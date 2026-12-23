@@ -12,7 +12,7 @@ const saved = (req) => caches.match(req).then((r) => r || caches.match(req, { ig
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   const u = new URL(req.url);
-  if (req.method !== 'GET' || u.origin !== location.origin || !u.pathname.startsWith('/bricolore/')) return;
+  if (req.method !== 'GET' || u.origin !== location.origin || !/^\/(bricolore|assets)\//.test(u.pathname)) return;
   // The vendored libraries (three.js and jsPDF) only change with a new CACHE name above, so a saved copy is used at once.
   if (u.pathname.startsWith('/bricolore/lib/')) {
     e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((r) => save(req, r))));

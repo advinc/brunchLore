@@ -12,7 +12,7 @@ const saved = (req) => caches.match(req).then((r) => r || caches.match(req, { ig
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   const u = new URL(req.url);
-  if (req.method !== 'GET' || u.origin !== location.origin || !u.pathname.startsWith('/burrowlore/')) return;
+  if (req.method !== 'GET' || u.origin !== location.origin || !/^\/(burrowlore|assets)\//.test(u.pathname)) return;
   // Music and the voice are big and arrive in pieces, so the browser fetches those itself.
   if (u.pathname.startsWith('/burrowlore/audio/') && !/voice\.json$|star-chime\.mp3$/.test(u.pathname)) return;
   const net = fetch(req).then((r) => save(req, r));
