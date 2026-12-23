@@ -43,3 +43,7 @@
 #v-fly .fly-field select{min-width:0;width:100%}
 #v-fly .row label.ing{font:800 15px var(--round)}
 #v-fly .msg .nwym{display:block;margin-top:8px;padding:0;border:0;background:none;color:var(--muted);font:700 13px var(--round);text-decoration:underline;cursor:pointer}
+
+#v-fly .chefid{display:flex;align-items:center;gap:10px;margin-right:auto}
+#v-fly .chefid img{width:48px;height:48px;border-radius:50%;flex:none}
+#v-fly .chefid b{display:block;font:900 16px/1.2 var(--round)}#v-fly .chefid small{display:block;color:var(--muted);font-size:12px}
