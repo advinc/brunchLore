@@ -85,7 +85,7 @@
   emoji: "🧂"
   color: "#B79BFF"
   accent: "#6B3FD4"   # purple from the app's own colors; add icon: once the app has one
-  blurb: "Check if a name is on the US trademark list"
+  blurb: "Salty since 1790. Checks names against US trademarks"
   url: ""
   status: soon
 - id: beastlore
