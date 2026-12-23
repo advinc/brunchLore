@@ -293,7 +293,7 @@
     var BAKE_ASK = /\b(how|make|making|recipe|scratch|bake|baking|want|wants|let'?s|lets|teach|instead|actually|changed|change|switch|try|rather|do)\b/;
     function bakeChips(r) {
       var c = ['Is it done?'];
-      if (r.featured) c.push('Homemade strawberry jam'); else if (r.id === 'strawberry-jam') c.push('Made at homie');
+      if (r.featured) c.push('Homemade strawberry jam'); else if (r.id === 'strawberry-jam') c.push('Made at Homie');
       kb.scratch.filter(function (x) { return x.id !== r.id && x.kind === r.kind; }).slice(0, 2).forEach(function (x) { c.push(x.name); });
       kb.scratch.filter(function (x) { return x.kind !== r.kind; }).slice(0, 2).forEach(function (x) { c.push(x.name.split(' (')[0]); });
       return c;
@@ -457,7 +457,7 @@
   /* ---------- page: BLFly.mount(el, {starter, pantry, recipes}) ---------- */
   var KEY = 'butterlore.cooknow';
   var KBP = null; // knowledge loads once, then every mount is instant
-  function loadKB() { return KBP || (KBP = fetch('/butterlore/kitchen/kitchen-knowledge.json?v=12').then(function (r) { return r.json(); }).then(KB)); }
+  function loadKB() { return KBP || (KBP = fetch('/butterlore/kitchen/kitchen-knowledge.json?v=13').then(function (r) { return r.json(); }).then(KB)); }
   if (window.requestIdleCallback) requestIdleCallback(loadKB); else setTimeout(loadKB, 800);
 
   var TEMPLATE = '<h1>Cook now 🔥</h1>' +
