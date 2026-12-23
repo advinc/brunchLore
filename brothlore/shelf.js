@@ -1,16 +1,16 @@
-// Search: every word you type has to match a book's title, author, cuisine, skill or dishes. Nothing leaves this page.
+// Search: every word you type has to match a book's title, author, cuisine, skill or dishes, or a country's name. Nothing leaves this page.
 (() => {
   const q = document.getElementById('q'), hits = document.getElementById('hits'), all = document.getElementById('all');
   if (!q) return;
   const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
-  const books = [...document.querySelectorAll('[data-q]')].map(el => ({ id: el.id, title: el.dataset.title, by: el.dataset.by, text: plain(el.dataset.q) }));
+  const books = [...document.querySelectorAll('[data-q]')].map(el => ({ to: el.dataset.to || '#' + el.id, title: el.dataset.title, by: el.dataset.by, text: plain(el.dataset.q) }));
   const list = hits.tagName === 'UL';
   q.addEventListener('input', () => {
     const words = plain(q.value).split(/\s+/).filter(Boolean), found = words.length ? books.filter(b => words.every(w => b.text.includes(w))) : [];
     hits.hidden = !words.length; if (all) all.hidden = !!words.length;
     hits.replaceChildren(...found.map(b => {
       const a = document.createElement('a'), s = document.createElement('span'), t = document.createElement('b'), m = document.createElement('small');
-      a.href = '#' + b.id; t.textContent = b.title; m.textContent = b.by; s.append(t, m); a.append(s);
+      a.href = b.to; t.textContent = b.title; m.textContent = b.by; s.append(t, m); a.append(s);
       if (!list) { a.className = 'set'; return a; }
       const li = document.createElement('li'); li.append(a); return li;
     }));
@@ -30,5 +30,17 @@
     a.href = '#' + books[i].id; a.textContent = books[i].dataset.title;
     say.replaceChildren(lines[n++ % lines.length], a);
     chef.classList.remove('nod'); void chef.offsetWidth; chef.classList.add('nod');
+  });
+})();
+
+// On a phone the pot holds two ladlefuls of cuisines. Stirring brings up the other one.
+(() => {
+  const broth = document.getElementById('broth'), stir = document.getElementById('stir');
+  if (!stir) return;
+  stir.hidden = false;
+  stir.addEventListener('click', () => {
+    const two = broth.classList.toggle('two');
+    stir.lastElementChild.textContent = two ? 'Stir back' : 'Stir for more';
+    broth.classList.remove('swirl'); void broth.offsetWidth; broth.classList.add('swirl');
   });
 })();

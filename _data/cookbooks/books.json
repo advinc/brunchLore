@@ -900,6 +900,7 @@
   "author": "Ardashes H. Keoleian",
   "year": "1913",
   "cuisines": [
+   "turkish",
    "arabic",
    "iranian"
   ],
@@ -927,6 +928,7 @@
   "author": "Turabi Efendi",
   "year": "1864",
   "cuisines": [
+   "turkish",
    "arabic"
   ],
   "techniques": [
@@ -1039,7 +1041,9 @@
   "cuisines": [
    "world",
    "french",
-   "italian"
+   "italian",
+   "british",
+   "eastern"
   ],
   "techniques": [
    "basics"
@@ -1063,6 +1067,7 @@
   "author": "Florence Kreisler Greenbaum",
   "year": "1919",
   "cuisines": [
+   "jewish",
    "world"
   ],
   "techniques": [
@@ -1084,12 +1089,12 @@
   "checked": "2026-12-22"
  },
  {
-  "id": "mexican",
+  "id": "southworth",
   "title": "One Hundred and One Mexican Dishes",
   "author": "May E. Southworth",
   "year": "1906",
   "cuisines": [
-   "world"
+   "mexican"
   ],
   "techniques": [
    "basics"
@@ -1114,7 +1119,7 @@
   "author": "Mary Kennedy Core",
   "year": "1917",
   "cuisines": [
-   "world"
+   "indian"
   ],
   "techniques": [
    "basics",
@@ -1158,6 +1163,1256 @@
   ],
   "dishes": [],
   "checked": "2026-12-22"
+ },
+ {
+  "id": "haffner",
+  "title": "California Mexican-Spanish Cook Book",
+  "author": "Bertha Haffner-Ginger",
+  "year": "Early 1900s",
+  "cuisines": [
+   "mexican",
+   "spanish"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/39586",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Tortillas, enchiladas and tamale pie, from a Los Angeles cooking teacher.",
+  "care": [
+   "old",
+   "words"
+  ],
+  "dishes": [],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-mexican",
+  "title": "Wikibooks Cookbook: Mexican recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "mexican"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Mexican_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "About 50 community recipes, from tortillas to mole.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Homemade Corn Tortillas",
+   "Chilaquiles",
+   "Cochinita Pibil (Mexican Braised Pork)",
+   "Enchiladas Rojas",
+   "Pico de Gallo",
+   "Refried Beans"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "santiagoe",
+  "title": "The Curry Cook's Assistant",
+  "author": "Daniel Santiagoe",
+  "year": "1889",
+  "cuisines": [
+   "indian"
+  ],
+  "techniques": [
+   "basics",
+   "sauces"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/34107",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Curries by a cook born in Trichinopoly who worked in Ceylon, now Sri Lanka, in his own voice.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wyvern",
+  "title": "Culinary Jottings",
+  "author": "Wyvern (Arthur Robert Kenney-Herbert)",
+  "year": "1885",
+  "cuisines": [
+   "indian",
+   "british"
+  ],
+  "techniques": [
+   "basics",
+   "sauces"
+  ],
+  "language": "English",
+  "url": "https://wellcomecollection.org/works/jbgc2zvp",
+  "host": "Wellcome Collection",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "British colonial cooking in Madras. Mostly European dishes, with chapters for cooks in India.",
+  "care": [
+   "old",
+   "words"
+  ],
+  "dishes": [],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "riddell",
+  "title": "Indian Domestic Economy and Receipt Book",
+  "author": "Robert Riddell",
+  "year": "1852",
+  "cuisines": [
+   "indian",
+   "british"
+  ],
+  "techniques": [
+   "basics",
+   "preserving"
+  ],
+  "language": "English",
+  "url": "https://wellcomecollection.org/works/ksvkdse7",
+  "host": "Wellcome Collection",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "A Bombay household book with both Indian and English recipes.",
+  "care": [
+   "old",
+   "words",
+   "canning"
+  ],
+  "dishes": [],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-indian",
+  "title": "Wikibooks Cookbook: Indian recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "indian"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Indian_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "Close to 150 community recipes from many regions.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Chapati",
+   "Chicken Biryani",
+   "Dal Makhani (Black Gram with Cream)",
+   "Chicken Vindaloo",
+   "Coriander Chutney",
+   "Chicken Tikka Masala"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "climate-justice",
+  "title": "Recipes for Climate Justice",
+  "author": "Caribbean Food for Climate Justice Research Group",
+  "year": "2026",
+  "cuisines": [
+   "caribbean"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://books.ed.ac.uk/edinburgh-diamond/catalog/book/ed-9781836451716",
+  "host": "University of Edinburgh",
+  "license": "CC BY-NC-ND 4.0",
+  "license_kind": "nd",
+  "reuse_in_paid_app": false,
+  "about": "Taíno and African ancestral foodways in Jamaica, with recipes, proverbs and stories.",
+  "care": [
+   "new"
+  ],
+  "dishes": [],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-caribbean",
+  "title": "Wikibooks Cookbook: Caribbean recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "caribbean"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Caribbean_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "Community recipes from several islands.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Callaloo (Caribbean Stewed Greens)",
+   "Doubles (Trinidadian Bread with Curried Chickpeas)",
+   "Sancocho (Dominican Meat and Vegetable Soup)",
+   "Macaroni Pie"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-jamaican",
+  "title": "Wikibooks Cookbook: Jamaican recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "caribbean"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Jamaican_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "Ten community recipes, jerk and patties among them.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Jamaican Jerk Chicken",
+   "Jamaican Patty",
+   "Jamaican Rice and Peas"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-puerto-rican",
+  "title": "Wikibooks Cookbook: Puerto Rican recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "caribbean"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Puerto_Rican_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "A dozen community recipes, starting with sofrito.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Puerto Rican Sofrito",
+   "Arroz con Gandules (Puerto Rican Rice and Pigeon Peas)",
+   "Mashed Plantains and Pork Rinds (Mofongo)",
+   "Roasted Pork Shoulder (Pernil Asado)"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-cuban",
+  "title": "Wikibooks Cookbook: Cuban recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "caribbean"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Cuban_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "Six community recipes.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Ropa Vieja (Caribbean Shredded Beef)",
+   "Cuban Picadillo",
+   "Rice with Black Beans (Arroz con Frijoles Negros)"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "duckitt",
+  "title": "Hilda's Where Is It? of Recipes",
+  "author": "Hildagonda J. Duckitt",
+  "year": "1892",
+  "cuisines": [
+   "african"
+  ],
+  "techniques": [
+   "basics",
+   "preserving"
+  ],
+  "language": "English",
+  "url": "https://wellcomecollection.org/works/pkcssp5m",
+  "host": "Wellcome Collection",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Old Cape, Malay and Indian dishes from colonial South Africa.",
+  "care": [
+   "old",
+   "words",
+   "canning"
+  ],
+  "dishes": [],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-african",
+  "title": "Wikibooks Cookbook: African recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "african"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:African_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "About 100 community recipes from across the continent.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Jollof Rice",
+   "Bobotie",
+   "Kachumbari",
+   "Bunny Chow",
+   "Kedjenou Chicken (Chicken and Vegetable Stew)"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-nigerian",
+  "title": "Wikibooks Cookbook: Nigerian recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "african"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Nigerian_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "More than 100 community recipes, the biggest open Nigerian collection we found.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Egusi soup",
+   "Banga Soup",
+   "Kuli-kuli",
+   "Eba (Cassava Flake Swallow)",
+   "Groundnut Soup"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-ethiopian",
+  "title": "Wikibooks Cookbook: Ethiopian recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "african"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Ethiopian_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "More than 35 community recipes, with injera and berbere from scratch.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Injera (Ethiopian Teff Flatbread)",
+   "Berbere",
+   "Key Wat (Ethiopian Red Stew)",
+   "Mesir Wat (Spicy Ethiopian Lentil Stew)",
+   "Gomen (Ethiopian Collard Greens)"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "calleja",
+  "title": "La Mejor Cocinera",
+  "author": "Calleja",
+  "year": "Late 1800s",
+  "cuisines": [
+   "spanish"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "Spanish",
+  "url": "https://www.gutenberg.org/ebooks/8870",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Spanish home cooking, from broths to desserts.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "ruiz-contreras",
+  "title": "Cocina del tiempo",
+  "author": "Luis Ruiz Contreras",
+  "year": "Around 1900",
+  "cuisines": [
+   "spanish"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "Spanish",
+  "url": "https://www.gutenberg.org/ebooks/42642",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Spanish dishes for every month of the year, gazpacho included.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "cocina-moderna",
+  "title": "Cocina moderna",
+  "author": "Author not named",
+  "year": "Late 1800s",
+  "cuisines": [
+   "spanish"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "Spanish",
+  "url": "https://www.gutenberg.org/ebooks/45770",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "A big general cookbook with pastry and drinks.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-spanish",
+  "title": "Wikibooks Cookbook: Spanish recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "spanish"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Spanish_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "More than 20 community recipes.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Paella Valenciana",
+   "Gazpacho",
+   "Tortilla de Patatas",
+   "Gambas al Ajillo (Garlic Shrimp)",
+   "Tarta de Santiago"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-greek",
+  "title": "Wikibooks Cookbook: Greek recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "greek"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Greek_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "Seventeen community recipes. We have not found a full Greek cookbook with an open license yet.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Greek Moussaka",
+   "Spanakopita",
+   "Tzatziki",
+   "Pasta Casserole (Pastitsio)",
+   "Galaktoboureko (Greek Semolina Custard Pastry)"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "manila",
+  "title": "The Manila Cook Book",
+  "author": "Woman's Auxiliary, Union Church of Manila",
+  "year": "1919",
+  "cuisines": [
+   "filipino"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://archive.org/details/cu31924059639215",
+  "host": "Internet Archive, from Cornell University Library",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "A church cookbook by Americans in Manila, with local fish, fruit and vegetables among American dishes.",
+  "care": [
+   "old",
+   "canning"
+  ],
+  "dishes": [],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-filipino",
+  "title": "Wikibooks Cookbook: Filipino recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "filipino"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Filipino_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "More than 20 community recipes. We have not found a full cookbook by Filipino authors with an open license yet.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Adobo Chicken (Philippine)",
+   "Sinigang (Philippine Sour Soup)",
+   "Kare-Kare (Oxtail and Vegetables in Peanut Sauce)",
+   "Pinakbet",
+   "Lumpiang Shanghai (Filipino Pork Spring Rolls)"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "henry-cohen",
+  "title": "The Economical Jewish Cook",
+  "author": "May Henry and Edith B. Cohen",
+  "year": "1897",
+  "cuisines": [
+   "jewish",
+   "british"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/54045",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Kosher recipes for new cooks in London, with a Passover section.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "montefiore",
+  "title": "The Jewish Manual",
+  "author": "Lady Judith Cohen Montefiore",
+  "year": "Mid-1800s",
+  "cuisines": [
+   "jewish",
+   "british"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/12327",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Jewish and modern dishes from Victorian London.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-jewish",
+  "title": "Wikibooks Cookbook: Jewish recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "jewish"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Jewish_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "Ten community recipes from several Jewish traditions.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Challah",
+   "Latkes",
+   "Rugelach",
+   "Chraime (Sephardic Fish and Vegetable Casserole)"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "rosicka",
+  "title": "Bohemian-American Cook Book",
+  "author": "Marie Rosická",
+  "year": "1915",
+  "cuisines": [
+   "eastern"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://archive.org/details/bohemianamerican00rosi",
+  "host": "Internet Archive, from the Library of Congress",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Czech home cooking, translated from the Czech for families in Nebraska.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-polish",
+  "title": "Wikibooks Cookbook: Polish recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "eastern"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Polish_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "A dozen community recipes.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Pierogi I",
+   "Bigos (Polish Cabbage Meat Stew)",
+   "Polish Doughnuts (Paczki)"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-russian",
+  "title": "Wikibooks Cookbook: Russian recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "eastern"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Russian_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "A dozen community recipes.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Borscht",
+   "Bliny",
+   "Traditional Beef Stroganoff"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-hungarian",
+  "title": "Wikibooks Cookbook: Hungarian recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "eastern"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Hungarian_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "A dozen community recipes.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Goulash",
+   "Chicken Paprikash",
+   "Vanilla Kifli"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "svensk",
+  "title": "Fullständigaste Svensk-Amerikansk Kokbok",
+  "author": "Author not named",
+  "year": "1897",
+  "cuisines": [
+   "scandinavian"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "Swedish and English",
+  "url": "https://d.lib.msu.edu/fa/68",
+  "host": "Michigan State University Libraries",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "A Swedish American cookbook printed in both languages.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "granlund",
+  "title": "Kokki-kirja",
+  "author": "J. F. Granlund",
+  "year": "1849",
+  "cuisines": [
+   "scandinavian"
+  ],
+  "techniques": [
+   "basics",
+   "preserving"
+  ],
+  "language": "Finnish",
+  "url": "https://www.gutenberg.org/ebooks/73445",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Finnish cooking and food keeping, from Turku.",
+  "care": [
+   "old",
+   "canning"
+  ],
+  "dishes": [],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-swedish",
+  "title": "Wikibooks Cookbook: Swedish recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "scandinavian"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Swedish_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "A dozen community recipes.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Swedish Meatballs I",
+   "Gravlax",
+   "Luciabullar (Scandinavian Saffron Buns)"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-danish",
+  "title": "Wikibooks Cookbook: Danish recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "scandinavian"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Danish_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "Eight community recipes.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Frikadeller (Danish Meatballs)",
+   "Rye Bread"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-norwegian",
+  "title": "Wikibooks Cookbook: Norwegian recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "scandinavian"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Norwegian_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "Five community recipes.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Lefse (Norwegian Potato Flatbread)"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "beeton",
+  "title": "The Book of Household Management",
+  "author": "Isabella Beeton",
+  "year": "1861",
+  "cuisines": [
+   "british"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/10136",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "The famous Victorian household book, with menus and prices.",
+  "care": [
+   "old",
+   "words",
+   "canning"
+  ],
+  "dishes": [],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-english",
+  "title": "Wikibooks Cookbook: English recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "british"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:English_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "About 45 community recipes.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Yorkshire Pudding",
+   "Lancashire Hotpot",
+   "Toad in the Hole",
+   "Steak and Ale Pie"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-scottish",
+  "title": "Wikibooks Cookbook: Scottish recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "british"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Scottish_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "A dozen community recipes.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Cullen Skink (Haddock and Potato Soup)",
+   "Tattie Scones"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-irish",
+  "title": "Wikibooks Cookbook: Irish recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "british"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Irish_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "Thirteen community recipes.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Irish Stew",
+   "Coddle",
+   "Colcannon"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-turkish",
+  "title": "Wikibooks Cookbook: Turkish recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "turkish"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Turkish_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "Eighteen community recipes.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Menemen (Eggs with Onion, Green Pepper, and Tomato)",
+   "Tarhana (Turkish Yogurt Soup)",
+   "Turkish Delight"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-indonesian",
+  "title": "Wikibooks Cookbook: Indonesian recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "indonesian"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Indonesian_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "About 30 community recipes. We have not found a full Indonesian cookbook with an open license yet.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Rendang (Indonesian Beef and Coconut Stew)",
+   "Nasi Goreng (Indonesian Fried Rice)",
+   "Soto Ayam (Indonesian Chicken Noodle Soup)",
+   "Gado-gado (Indonesian Salad with Peanut Sauce)",
+   "Homemade Tempeh"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-peruvian",
+  "title": "Wikibooks Cookbook: Peruvian recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "south-american"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Peruvian_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "Ten community recipes.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Lomo Saltado (Peruvian Steak Stir-fry)",
+   "White Fish Ceviche (Cebiche de Pescado)"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "wb-brazilian",
+  "title": "Wikibooks Cookbook: Brazilian recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "south-american"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Brazilian_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "Eleven community recipes.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Brazilian Feijoada",
+   "Moqueca de Peixe (Brazilian Seafood Stew)",
+   "Cheese Puffs (Pão de Queijo)"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "foreign-dishes",
+  "title": "365 Foreign Dishes",
+  "author": "Author not named",
+  "year": "1908",
+  "cuisines": [
+   "world"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/10011",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "A short recipe from another country for every day of the year. Expect American versions.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "foreign-born",
+  "title": "Foods of the Foreign-Born in Relation to Health",
+  "author": "Bertha M. Wood",
+  "year": "1922",
+  "cuisines": [
+   "world",
+   "eastern"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://d.lib.msu.edu/fa/30",
+  "host": "Michigan State University Libraries",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "A health worker on what immigrant families cooked: Mexican, Portuguese, Polish, Hungarian, Armenian and more.",
+  "care": [
+   "old",
+   "words"
+  ],
+  "dishes": [],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "belgian",
+  "title": "The Belgian Cookbook",
+  "author": "Mrs. Brian Luck",
+  "year": "1915",
+  "cuisines": [
+   "world"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/7223",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Recipes from Belgian refugees in Britain during the First World War.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "cuniberti",
+  "title": "Practical Italian Recipes for American Kitchens",
+  "author": "Julia Lovejoy Cuniberti",
+  "year": "Around 1918",
+  "cuisines": [
+   "italian"
+  ],
+  "techniques": [
+   "basics",
+   "sauces"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/43912",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Italian home cooking, sold to help the families of Italian soldiers.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-23"
  },
  {
   "id": "meat-cutting",

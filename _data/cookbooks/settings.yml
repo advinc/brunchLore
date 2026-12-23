@@ -13,5 +13,6 @@ chef:
   hello: "Everything starts with the broth. Pick a kitchen, or tap me and I'll pick."
   picks: ["Fine. This one:", "Stop scrolling. Cook from this:", "You asked. Don't argue:", "Tonight, we open:", "Trust the mustache:"]
   skills: "Master one of these and dinner stops scaring you."
+  world: "Pick a corner of the map. The numbers are the open recipes I found so far."
   know: "Read this first. I'm not asking."
 

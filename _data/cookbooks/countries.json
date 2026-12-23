@@ -1,0 +1,1211 @@
+{
+ "found": 117,
+ "total": 205,
+ "regions": [
+  {
+   "id": "north-africa",
+   "name": "North Africa",
+   "dish": "🫓",
+   "have": [
+    {
+     "name": "Algeria",
+     "words": "algerian",
+     "link": "https://en.wikibooks.org/wiki/Category:Algerian_recipes",
+     "count": 19
+    },
+    {
+     "name": "Egypt",
+     "words": "egyptian",
+     "link": "https://en.wikibooks.org/wiki/Category:Egyptian_recipes",
+     "count": 27
+    },
+    {
+     "name": "Libya",
+     "words": "libyan",
+     "link": "https://en.wikibooks.org/wiki/Category:Libyan_recipes",
+     "count": 14
+    },
+    {
+     "name": "Morocco",
+     "words": "moroccan",
+     "link": "https://en.wikibooks.org/wiki/Category:Moroccan_recipes",
+     "count": 5
+    },
+    {
+     "name": "Sudan",
+     "words": "sudanese",
+     "link": "https://en.wikibooks.org/wiki/Category:Sudanese_recipes",
+     "count": 3
+    },
+    {
+     "name": "Tunisia",
+     "words": "tunisian",
+     "link": "https://en.wikibooks.org/wiki/Cookbook:Chorba_Frik_(Freekeh_Soup)",
+     "count": 1
+    }
+   ],
+   "looking": []
+  },
+  {
+   "id": "west-africa",
+   "name": "West Africa",
+   "dish": "🥜",
+   "have": [
+    {
+     "name": "Cape Verde",
+     "words": "cabo verde verdean",
+     "link": "https://en.wikibooks.org/wiki/Cookbook:Cachupa_(Cape_Verdean_Corn_Stew)",
+     "count": 1
+    },
+    {
+     "name": "Gambia",
+     "words": "gambian",
+     "link": "https://en.wikibooks.org/wiki/Category:Gambian_recipes",
+     "count": 16
+    },
+    {
+     "name": "Ghana",
+     "words": "ghanaian",
+     "link": "https://en.wikibooks.org/wiki/Category:Ghanaian_recipes",
+     "count": 5
+    },
+    {
+     "name": "Ivory Coast",
+     "words": "cote d'ivoire ivorian",
+     "link": "https://en.wikibooks.org/wiki/Cookbook:Ivorian_Grilled_Chicken",
+     "count": 1
+    },
+    {
+     "name": "Liberia",
+     "words": "liberian",
+     "link": "https://en.wikibooks.org/wiki/Category:Liberian_recipes",
+     "count": 18
+    },
+    {
+     "name": "Nigeria",
+     "words": "nigerian yoruba igbo hausa",
+     "link": "#wb-nigerian",
+     "count": 113
+    },
+    {
+     "name": "Senegal",
+     "words": "senegalese",
+     "link": "https://en.wikibooks.org/wiki/Category:Senegalese_recipes",
+     "count": 8
+    },
+    {
+     "name": "Togo",
+     "words": "togolese",
+     "link": "https://en.wikibooks.org/wiki/Category:Togolese_recipes",
+     "count": 3
+    }
+   ],
+   "looking": [
+    {
+     "name": "Benin",
+     "words": ""
+    },
+    {
+     "name": "Burkina Faso",
+     "words": ""
+    },
+    {
+     "name": "Guinea",
+     "words": ""
+    },
+    {
+     "name": "Guinea-Bissau",
+     "words": ""
+    },
+    {
+     "name": "Mali",
+     "words": ""
+    },
+    {
+     "name": "Mauritania",
+     "words": ""
+    },
+    {
+     "name": "Niger",
+     "words": ""
+    },
+    {
+     "name": "Sierra Leone",
+     "words": ""
+    }
+   ]
+  },
+  {
+   "id": "east-africa",
+   "name": "East Africa",
+   "dish": "☕",
+   "have": [
+    {
+     "name": "Ethiopia",
+     "words": "ethiopian",
+     "link": "#wb-ethiopian",
+     "count": 37
+    },
+    {
+     "name": "Kenya",
+     "words": "kenyan",
+     "link": "https://en.wikibooks.org/wiki/Category:Kenyan_recipes",
+     "count": 8
+    },
+    {
+     "name": "Rwanda",
+     "words": "rwandan",
+     "link": "https://en.wikibooks.org/wiki/Category:Rwandan_recipes",
+     "count": 20
+    },
+    {
+     "name": "Somalia",
+     "words": "somali",
+     "link": "https://en.wikibooks.org/wiki/Category:Somali_recipes",
+     "count": 3
+    },
+    {
+     "name": "Tanzania",
+     "words": "tanzanian zanzibar",
+     "link": "https://en.wikibooks.org/wiki/Category:Tanzanian_recipes",
+     "count": 4
+    },
+    {
+     "name": "Uganda",
+     "words": "ugandan",
+     "link": "https://en.wikibooks.org/wiki/Category:Ugandan_recipes",
+     "count": 13
+    }
+   ],
+   "looking": [
+    {
+     "name": "Burundi",
+     "words": ""
+    },
+    {
+     "name": "Comoros",
+     "words": ""
+    },
+    {
+     "name": "Djibouti",
+     "words": ""
+    },
+    {
+     "name": "Eritrea",
+     "words": ""
+    },
+    {
+     "name": "Madagascar",
+     "words": ""
+    },
+    {
+     "name": "Mauritius",
+     "words": ""
+    },
+    {
+     "name": "Seychelles",
+     "words": ""
+    },
+    {
+     "name": "South Sudan",
+     "words": ""
+    }
+   ]
+  },
+  {
+   "id": "southern-africa",
+   "name": "Central and Southern Africa",
+   "dish": "🌽",
+   "have": [
+    {
+     "name": "Angola",
+     "words": "angolan",
+     "link": "https://en.wikibooks.org/wiki/Category:Angolan_recipes",
+     "count": 1
+    },
+    {
+     "name": "Cameroon",
+     "words": "cameroonian",
+     "link": "https://en.wikibooks.org/wiki/Category:Cameroonian_recipes",
+     "count": 10
+    },
+    {
+     "name": "Chad",
+     "words": "chadian",
+     "link": "https://en.wikibooks.org/wiki/Category:Chadian_recipes",
+     "count": 5
+    },
+    {
+     "name": "DR Congo",
+     "words": "congolese kinshasa",
+     "link": "https://en.wikibooks.org/wiki/Cookbook:Fumbua_(Wild_Spinach_Stew)",
+     "count": 1
+    },
+    {
+     "name": "Malawi",
+     "words": "malawian",
+     "link": "https://en.wikibooks.org/wiki/Category:Malawian_recipes",
+     "count": 6
+    },
+    {
+     "name": "South Africa",
+     "words": "south african cape malay",
+     "link": "https://en.wikibooks.org/wiki/Category:South_African_recipes",
+     "count": 13
+    },
+    {
+     "name": "Zambia",
+     "words": "zambian",
+     "link": "https://en.wikibooks.org/wiki/Category:Zambian_recipes",
+     "count": 16
+    },
+    {
+     "name": "Zimbabwe",
+     "words": "zimbabwean",
+     "link": "https://en.wikibooks.org/wiki/Category:Zimbabwean_recipes",
+     "count": 3
+    }
+   ],
+   "looking": [
+    {
+     "name": "Botswana",
+     "words": ""
+    },
+    {
+     "name": "Central African Republic",
+     "words": ""
+    },
+    {
+     "name": "Equatorial Guinea",
+     "words": ""
+    },
+    {
+     "name": "Eswatini",
+     "words": "swaziland swazi"
+    },
+    {
+     "name": "Gabon",
+     "words": ""
+    },
+    {
+     "name": "Lesotho",
+     "words": ""
+    },
+    {
+     "name": "Mozambique",
+     "words": ""
+    },
+    {
+     "name": "Namibia",
+     "words": ""
+    },
+    {
+     "name": "Republic of the Congo",
+     "words": "congolese brazzaville"
+    },
+    {
+     "name": "São Tomé and Príncipe",
+     "words": ""
+    }
+   ]
+  },
+  {
+   "id": "middle-east",
+   "name": "Middle East",
+   "dish": "🧆",
+   "have": [
+    {
+     "name": "Cyprus",
+     "words": "cypriot",
+     "link": "https://en.wikibooks.org/wiki/Category:Cypriot_recipes",
+     "count": 1
+    },
+    {
+     "name": "Iran",
+     "words": "iranian persian",
+     "link": "#wb-iranian",
+     "count": 7
+    },
+    {
+     "name": "Iraq",
+     "words": "iraqi",
+     "link": "https://en.wikibooks.org/wiki/Category:Iraqi_recipes",
+     "count": 1
+    },
+    {
+     "name": "Israel",
+     "words": "israeli",
+     "link": "https://en.wikibooks.org/wiki/Category:Israeli_recipes",
+     "count": 9
+    },
+    {
+     "name": "Jordan",
+     "words": "jordanian",
+     "link": "https://en.wikibooks.org/wiki/Category:Jordanian_recipes",
+     "count": 1
+    },
+    {
+     "name": "Lebanon",
+     "words": "lebanese",
+     "link": "https://en.wikibooks.org/wiki/Category:Lebanese_recipes",
+     "count": 4
+    },
+    {
+     "name": "Palestine",
+     "words": "palestinian",
+     "link": "https://en.wikibooks.org/wiki/Category:Palestinian_recipes",
+     "count": 4
+    },
+    {
+     "name": "Turkey",
+     "words": "turkish turkiye",
+     "link": "#wb-turkish",
+     "count": 18
+    },
+    {
+     "name": "Yemen",
+     "words": "yemeni yemenite",
+     "link": "https://en.wikibooks.org/wiki/Category:Jewish_Yemenite_recipes",
+     "count": 8
+    }
+   ],
+   "looking": [
+    {
+     "name": "Bahrain",
+     "words": ""
+    },
+    {
+     "name": "Kuwait",
+     "words": ""
+    },
+    {
+     "name": "Oman",
+     "words": ""
+    },
+    {
+     "name": "Qatar",
+     "words": ""
+    },
+    {
+     "name": "Saudi Arabia",
+     "words": ""
+    },
+    {
+     "name": "Syria",
+     "words": ""
+    },
+    {
+     "name": "United Arab Emirates",
+     "words": "emirati uae"
+    }
+   ]
+  },
+  {
+   "id": "central-asia",
+   "name": "Central Asia, Caucasus",
+   "dish": "🐎",
+   "have": [
+    {
+     "name": "Afghanistan",
+     "words": "afghan",
+     "link": "https://en.wikibooks.org/wiki/Category:Afghan_recipes",
+     "count": 3
+    },
+    {
+     "name": "Armenia",
+     "words": "armenian",
+     "link": "https://en.wikibooks.org/wiki/Category:Armenian_recipes",
+     "count": 2
+    },
+    {
+     "name": "Azerbaijan",
+     "words": "azerbaijani",
+     "link": "https://en.wikibooks.org/wiki/Category:Azerbaijani_recipes",
+     "count": 1
+    },
+    {
+     "name": "Georgia",
+     "words": "georgian",
+     "link": "https://en.wikibooks.org/wiki/Category:Georgian_recipes",
+     "count": 1
+    },
+    {
+     "name": "Mongolia",
+     "words": "mongolian",
+     "link": "https://en.wikibooks.org/wiki/Category:Mongolian_recipes",
+     "count": 1
+    }
+   ],
+   "looking": [
+    {
+     "name": "Kazakhstan",
+     "words": ""
+    },
+    {
+     "name": "Kyrgyzstan",
+     "words": ""
+    },
+    {
+     "name": "Tajikistan",
+     "words": ""
+    },
+    {
+     "name": "Turkmenistan",
+     "words": ""
+    },
+    {
+     "name": "Uzbekistan",
+     "words": ""
+    }
+   ]
+  },
+  {
+   "id": "south-asia",
+   "name": "South Asia",
+   "dish": "🍛",
+   "have": [
+    {
+     "name": "Bangladesh",
+     "words": "bengali bangladeshi",
+     "link": "https://en.wikibooks.org/wiki/Category:Bengali_recipes",
+     "count": 7
+    },
+    {
+     "name": "India",
+     "words": "indian",
+     "link": "#wb-indian",
+     "count": 149
+    },
+    {
+     "name": "Nepal",
+     "words": "nepali",
+     "link": "https://en.wikibooks.org/wiki/Category:Nepali_recipes",
+     "count": 4
+    },
+    {
+     "name": "Pakistan",
+     "words": "pakistani",
+     "link": "https://en.wikibooks.org/wiki/Category:Pakistani_recipes",
+     "count": 16
+    },
+    {
+     "name": "Sri Lanka",
+     "words": "sri lankan ceylon",
+     "link": "#santiagoe",
+     "count": 61
+    }
+   ],
+   "looking": [
+    {
+     "name": "Bhutan",
+     "words": ""
+    },
+    {
+     "name": "Maldives",
+     "words": ""
+    }
+   ]
+  },
+  {
+   "id": "east-asia",
+   "name": "East Asia",
+   "dish": "🥢",
+   "have": [
+    {
+     "name": "China",
+     "words": "chinese",
+     "link": "#wb-chinese",
+     "count": 30
+    },
+    {
+     "name": "Japan",
+     "words": "japanese",
+     "link": "#wb-japanese",
+     "count": 38
+    },
+    {
+     "name": "North Korea",
+     "words": "korean",
+     "link": "#wb-korean",
+     "count": 8
+    },
+    {
+     "name": "South Korea",
+     "words": "korean",
+     "link": "#wb-korean",
+     "count": 8
+    },
+    {
+     "name": "Taiwan",
+     "words": "taiwanese",
+     "link": "https://en.wikibooks.org/wiki/Category:Taiwanese_recipes",
+     "count": 2
+    },
+    {
+     "name": "Tibet",
+     "words": "tibetan",
+     "link": "https://en.wikibooks.org/wiki/Category:Tibetan_recipes",
+     "count": 2
+    }
+   ],
+   "looking": []
+  },
+  {
+   "id": "southeast-asia",
+   "name": "Southeast Asia",
+   "dish": "🍜",
+   "have": [
+    {
+     "name": "Cambodia",
+     "words": "cambodian khmer",
+     "link": "https://en.wikibooks.org/wiki/Cookbook:Egg_Soda",
+     "count": 1
+    },
+    {
+     "name": "Indonesia",
+     "words": "indonesian",
+     "link": "#wb-indonesian",
+     "count": 31
+    },
+    {
+     "name": "Malaysia",
+     "words": "malaysian",
+     "link": "https://en.wikibooks.org/wiki/Category:Malaysian_recipes",
+     "count": 14
+    },
+    {
+     "name": "Myanmar",
+     "words": "burma burmese",
+     "link": "https://en.wikibooks.org/wiki/Category:Burmese_recipes",
+     "count": 1
+    },
+    {
+     "name": "Philippines",
+     "words": "filipino",
+     "link": "#wb-filipino",
+     "count": 22
+    },
+    {
+     "name": "Thailand",
+     "words": "thai",
+     "link": "#wb-thai",
+     "count": 37
+    },
+    {
+     "name": "Vietnam",
+     "words": "vietnamese",
+     "link": "#wb-vietnamese",
+     "count": 15
+    }
+   ],
+   "looking": [
+    {
+     "name": "Brunei",
+     "words": ""
+    },
+    {
+     "name": "East Timor",
+     "words": "timor-leste timorese"
+    },
+    {
+     "name": "Laos",
+     "words": ""
+    },
+    {
+     "name": "Singapore",
+     "words": ""
+    }
+   ]
+  },
+  {
+   "id": "oceania",
+   "name": "Oceania",
+   "dish": "🥝",
+   "have": [
+    {
+     "name": "Australia",
+     "words": "australian",
+     "link": "https://en.wikibooks.org/wiki/Category:Australian_recipes",
+     "count": 15
+    },
+    {
+     "name": "Hawaii",
+     "words": "hawaiian",
+     "link": "https://en.wikibooks.org/wiki/Category:Hawaiian_recipes",
+     "count": 3
+    },
+    {
+     "name": "New Zealand",
+     "words": "new zealander kiwi",
+     "link": "https://en.wikibooks.org/wiki/Category:New_Zealand_recipes",
+     "count": 9
+    }
+   ],
+   "looking": [
+    {
+     "name": "Fiji",
+     "words": ""
+    },
+    {
+     "name": "Kiribati",
+     "words": ""
+    },
+    {
+     "name": "Marshall Islands",
+     "words": ""
+    },
+    {
+     "name": "Micronesia",
+     "words": ""
+    },
+    {
+     "name": "Nauru",
+     "words": ""
+    },
+    {
+     "name": "Palau",
+     "words": ""
+    },
+    {
+     "name": "Papua New Guinea",
+     "words": ""
+    },
+    {
+     "name": "Samoa",
+     "words": ""
+    },
+    {
+     "name": "Solomon Islands",
+     "words": ""
+    },
+    {
+     "name": "Tonga",
+     "words": ""
+    },
+    {
+     "name": "Tuvalu",
+     "words": ""
+    },
+    {
+     "name": "Vanuatu",
+     "words": ""
+    }
+   ]
+  },
+  {
+   "id": "northern-europe",
+   "name": "Northern Europe",
+   "dish": "🐟",
+   "have": [
+    {
+     "name": "Denmark",
+     "words": "danish",
+     "link": "#wb-danish",
+     "count": 8
+    },
+    {
+     "name": "England",
+     "words": "english britain uk",
+     "link": "#wb-english",
+     "count": 45
+    },
+    {
+     "name": "Estonia",
+     "words": "estonian",
+     "link": "https://en.wikibooks.org/wiki/Category:Estonian_recipes",
+     "count": 1
+    },
+    {
+     "name": "Finland",
+     "words": "finnish",
+     "link": "https://en.wikibooks.org/wiki/Category:Finnish_recipes",
+     "count": 7
+    },
+    {
+     "name": "Iceland",
+     "words": "icelandic",
+     "link": "https://en.wikibooks.org/wiki/Category:Icelandic_recipes",
+     "count": 1
+    },
+    {
+     "name": "Ireland",
+     "words": "irish",
+     "link": "#wb-irish",
+     "count": 13
+    },
+    {
+     "name": "Lithuania",
+     "words": "lithuanian",
+     "link": "https://en.wikibooks.org/wiki/Category:Lithuanian_recipes",
+     "count": 2
+    },
+    {
+     "name": "Northern Ireland",
+     "words": "northern irish ulster uk",
+     "link": "https://en.wikibooks.org/wiki/Category:Northern_Irish_recipes",
+     "count": 3
+    },
+    {
+     "name": "Norway",
+     "words": "norwegian",
+     "link": "#wb-norwegian",
+     "count": 5
+    },
+    {
+     "name": "Scotland",
+     "words": "scottish uk",
+     "link": "#wb-scottish",
+     "count": 12
+    },
+    {
+     "name": "Sweden",
+     "words": "swedish",
+     "link": "#wb-swedish",
+     "count": 12
+    },
+    {
+     "name": "Wales",
+     "words": "welsh uk",
+     "link": "https://en.wikibooks.org/wiki/Category:Welsh_recipes",
+     "count": 6
+    }
+   ],
+   "looking": [
+    {
+     "name": "Latvia",
+     "words": ""
+    }
+   ]
+  },
+  {
+   "id": "western-europe",
+   "name": "Western Europe",
+   "dish": "🧀",
+   "have": [
+    {
+     "name": "Austria",
+     "words": "austrian",
+     "link": "https://en.wikibooks.org/wiki/Category:Austrian_recipes",
+     "count": 30
+    },
+    {
+     "name": "Belgium",
+     "words": "belgian",
+     "link": "https://en.wikibooks.org/wiki/Category:Belgian_recipes",
+     "count": 5
+    },
+    {
+     "name": "France",
+     "words": "french",
+     "link": "#wb-french",
+     "count": 68
+    },
+    {
+     "name": "Germany",
+     "words": "german",
+     "link": "#wb-german",
+     "count": 23
+    },
+    {
+     "name": "Netherlands",
+     "words": "dutch holland",
+     "link": "https://en.wikibooks.org/wiki/Category:Dutch_recipes",
+     "count": 7
+    },
+    {
+     "name": "Switzerland",
+     "words": "swiss",
+     "link": "https://en.wikibooks.org/wiki/Category:Swiss_recipes",
+     "count": 3
+    }
+   ],
+   "looking": [
+    {
+     "name": "Liechtenstein",
+     "words": ""
+    },
+    {
+     "name": "Luxembourg",
+     "words": ""
+    },
+    {
+     "name": "Monaco",
+     "words": ""
+    }
+   ]
+  },
+  {
+   "id": "southern-europe",
+   "name": "Southern Europe",
+   "dish": "🫒",
+   "have": [
+    {
+     "name": "Albania",
+     "words": "albanian",
+     "link": "https://en.wikibooks.org/wiki/Category:Albanian_recipes",
+     "count": 14
+    },
+    {
+     "name": "Croatia",
+     "words": "croatian",
+     "link": "https://en.wikibooks.org/wiki/Category:Croatian_recipes",
+     "count": 1
+    },
+    {
+     "name": "Gibraltar",
+     "words": "gibraltarian",
+     "link": "https://en.wikibooks.org/wiki/Category:Gibraltarian_recipes",
+     "count": 8
+    },
+    {
+     "name": "Greece",
+     "words": "greek",
+     "link": "#wb-greek",
+     "count": 17
+    },
+    {
+     "name": "Italy",
+     "words": "italian",
+     "link": "#wb-italian",
+     "count": 123
+    },
+    {
+     "name": "Malta",
+     "words": "maltese",
+     "link": "https://en.wikibooks.org/wiki/Category:Maltese_recipes",
+     "count": 2
+    },
+    {
+     "name": "Portugal",
+     "words": "portuguese",
+     "link": "https://en.wikibooks.org/wiki/Category:Portuguese_recipes",
+     "count": 4
+    },
+    {
+     "name": "Serbia",
+     "words": "serbian",
+     "link": "https://en.wikibooks.org/wiki/Category:Serbian_recipes",
+     "count": 2
+    },
+    {
+     "name": "Slovenia",
+     "words": "slovenian",
+     "link": "https://en.wikibooks.org/wiki/Category:Slovenian_recipes",
+     "count": 2
+    },
+    {
+     "name": "Spain",
+     "words": "spanish",
+     "link": "#wb-spanish",
+     "count": 23
+    }
+   ],
+   "looking": [
+    {
+     "name": "Andorra",
+     "words": ""
+    },
+    {
+     "name": "Bosnia and Herzegovina",
+     "words": ""
+    },
+    {
+     "name": "Kosovo",
+     "words": ""
+    },
+    {
+     "name": "Montenegro",
+     "words": ""
+    },
+    {
+     "name": "North Macedonia",
+     "words": ""
+    },
+    {
+     "name": "San Marino",
+     "words": ""
+    },
+    {
+     "name": "Vatican City",
+     "words": ""
+    }
+   ]
+  },
+  {
+   "id": "eastern-europe",
+   "name": "Eastern Europe",
+   "dish": "🥔",
+   "have": [
+    {
+     "name": "Bulgaria",
+     "words": "bulgarian",
+     "link": "https://en.wikibooks.org/wiki/Category:Bulgarian_recipes",
+     "count": 13
+    },
+    {
+     "name": "Czech Republic",
+     "words": "czechia czech bohemian",
+     "link": "https://en.wikibooks.org/wiki/Category:Czech_recipes",
+     "count": 3
+    },
+    {
+     "name": "Hungary",
+     "words": "hungarian",
+     "link": "#wb-hungarian",
+     "count": 12
+    },
+    {
+     "name": "Poland",
+     "words": "polish",
+     "link": "#wb-polish",
+     "count": 13
+    },
+    {
+     "name": "Romania",
+     "words": "romanian",
+     "link": "https://en.wikibooks.org/wiki/Category:Romanian_recipes",
+     "count": 6
+    },
+    {
+     "name": "Russia",
+     "words": "russian",
+     "link": "#wb-russian",
+     "count": 12
+    },
+    {
+     "name": "Ukraine",
+     "words": "ukrainian",
+     "link": "https://en.wikibooks.org/wiki/Category:Ukrainian_recipes",
+     "count": 4
+    }
+   ],
+   "looking": [
+    {
+     "name": "Belarus",
+     "words": ""
+    },
+    {
+     "name": "Moldova",
+     "words": ""
+    },
+    {
+     "name": "Slovakia",
+     "words": ""
+    }
+   ]
+  },
+  {
+   "id": "north-america",
+   "name": "North America",
+   "dish": "🌮",
+   "have": [
+    {
+     "name": "Canada",
+     "words": "canadian",
+     "link": "https://en.wikibooks.org/wiki/Category:Canadian_recipes",
+     "count": 17
+    },
+    {
+     "name": "Costa Rica",
+     "words": "costa rican",
+     "link": "https://en.wikibooks.org/wiki/Category:Costa_Rican_recipes",
+     "count": 1
+    },
+    {
+     "name": "El Salvador",
+     "words": "salvadoran",
+     "link": "https://en.wikibooks.org/wiki/Category:Salvadoran_recipes",
+     "count": 1
+    },
+    {
+     "name": "Mexico",
+     "words": "mexican",
+     "link": "#wb-mexican",
+     "count": 50
+    },
+    {
+     "name": "Native American",
+     "words": "indigenous first nations chickasaw",
+     "link": "https://en.wikibooks.org/wiki/Category:Native_American_recipes",
+     "count": 21
+    },
+    {
+     "name": "Panama",
+     "words": "panamanian",
+     "link": "https://en.wikibooks.org/wiki/Category:Panamanian_recipes",
+     "count": 1
+    },
+    {
+     "name": "United States",
+     "words": "american usa",
+     "link": "#american",
+     "count": 0
+    }
+   ],
+   "looking": [
+    {
+     "name": "Belize",
+     "words": ""
+    },
+    {
+     "name": "Guatemala",
+     "words": ""
+    },
+    {
+     "name": "Honduras",
+     "words": ""
+    },
+    {
+     "name": "Nicaragua",
+     "words": ""
+    }
+   ]
+  },
+  {
+   "id": "caribbean-islands",
+   "name": "Caribbean islands",
+   "dish": "🥥",
+   "have": [
+    {
+     "name": "Cuba",
+     "words": "cuban",
+     "link": "#wb-cuban",
+     "count": 6
+    },
+    {
+     "name": "Dominican Republic",
+     "words": "dominican",
+     "link": "https://en.wikibooks.org/wiki/Category:Dominican_recipes",
+     "count": 3
+    },
+    {
+     "name": "Jamaica",
+     "words": "jamaican",
+     "link": "#wb-jamaican",
+     "count": 10
+    },
+    {
+     "name": "Puerto Rico",
+     "words": "puerto rican",
+     "link": "#wb-puerto-rican",
+     "count": 13
+    },
+    {
+     "name": "Trinidad and Tobago",
+     "words": "trinidadian tobagonian",
+     "link": "https://en.wikibooks.org/wiki/Category:Trinidadian_and_Tobagonian_recipes",
+     "count": 6
+    }
+   ],
+   "looking": [
+    {
+     "name": "Antigua and Barbuda",
+     "words": ""
+    },
+    {
+     "name": "Bahamas",
+     "words": ""
+    },
+    {
+     "name": "Barbados",
+     "words": ""
+    },
+    {
+     "name": "Dominica",
+     "words": ""
+    },
+    {
+     "name": "Grenada",
+     "words": ""
+    },
+    {
+     "name": "Haiti",
+     "words": ""
+    },
+    {
+     "name": "Saint Kitts and Nevis",
+     "words": ""
+    },
+    {
+     "name": "Saint Lucia",
+     "words": ""
+    },
+    {
+     "name": "Saint Vincent and the Grenadines",
+     "words": ""
+    }
+   ]
+  },
+  {
+   "id": "south-america",
+   "name": "South America",
+   "dish": "🫘",
+   "have": [
+    {
+     "name": "Argentina",
+     "words": "argentine argentinian",
+     "link": "https://en.wikibooks.org/wiki/Category:Argentine_recipes",
+     "count": 5
+    },
+    {
+     "name": "Brazil",
+     "words": "brazilian",
+     "link": "#wb-brazilian",
+     "count": 11
+    },
+    {
+     "name": "Chile",
+     "words": "chilean",
+     "link": "https://en.wikibooks.org/wiki/Category:Chilean_recipes",
+     "count": 2
+    },
+    {
+     "name": "Colombia",
+     "words": "colombian",
+     "link": "https://en.wikibooks.org/wiki/Category:Colombian_recipes",
+     "count": 10
+    },
+    {
+     "name": "Peru",
+     "words": "peruvian",
+     "link": "#wb-peruvian",
+     "count": 10
+    },
+    {
+     "name": "Suriname",
+     "words": "surinamese",
+     "link": "https://en.wikibooks.org/wiki/Category:Surinamese_recipes",
+     "count": 3
+    },
+    {
+     "name": "Venezuela",
+     "words": "venezuelan",
+     "link": "https://en.wikibooks.org/wiki/Category:Venezuelan_recipes",
+     "count": 8
+    }
+   ],
+   "looking": [
+    {
+     "name": "Bolivia",
+     "words": ""
+    },
+    {
+     "name": "Ecuador",
+     "words": ""
+    },
+    {
+     "name": "Guyana",
+     "words": ""
+    },
+    {
+     "name": "Paraguay",
+     "words": ""
+    },
+    {
+     "name": "Uruguay",
+     "words": ""
+    }
+   ]
+  }
+ ]
+}
