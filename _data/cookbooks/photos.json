@@ -162,6 +162,15 @@
   "source": "https://www.flickr.com/photos/uberculture/1871675480",
   "original": "https://open-images-dataset.s3.amazonaws.com/train/3d15b32a7d5e00fb.jpg"
  },
+ "in-angola": {
+  "file": "angola.webp",
+  "dish": "Calulu",
+  "by": "elingunnur",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/Calulu.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/5/59/Calulu.jpg"
+ },
  "in-argentina": {
   "file": "argentina.webp",
   "dish": "Asado",
@@ -207,6 +216,15 @@
   "source": "https://www.flickr.com/photos/maddog78/148389311",
   "original": "https://open-images-dataset.s3.amazonaws.com/train/bca11da2a206aa3e.jpg"
  },
+ "in-bangladesh": {
+  "file": "bangladesh.webp",
+  "dish": "Kacchi biryani",
+  "by": "Nahian",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/Basmati_Kacchi_Biryani_(2).jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/8/82/Basmati_Kacchi_Biryani_%282%29.jpg"
+ },
  "in-belgium": {
   "file": "belgium.webp",
   "dish": "Liège waffle",
@@ -218,12 +236,12 @@
  },
  "in-bolivia": {
   "file": "bolivia.webp",
-  "dish": "Salteñas",
-  "by": "Rodrigo Galindez",
+  "dish": "Salteña",
+  "by": "panda073",
   "license": "CC BY 2.0",
   "license_url": "https://creativecommons.org/licenses/by/2.0/",
-  "source": "https://www.flickr.com/photos/rodrigogalindez/2204604149",
-  "original": "https://open-images-dataset.s3.amazonaws.com/test/a6ad67293cc5d0fa.jpg"
+  "source": "https://www.flickr.com/photos/panda07/7323131590",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/2c491a68f5dbe966.jpg"
  },
  "in-bosnia-and-herzegovina": {
   "file": "bosnia-and-herzegovina.webp",
@@ -242,6 +260,15 @@
   "license_url": "https://creativecommons.org/licenses/by/2.0/",
   "source": "https://www.flickr.com/photos/boombust/4694229144",
   "original": "https://open-images-dataset.s3.amazonaws.com/train/029984dc49de67b1.jpg"
+ },
+ "in-brunei": {
+  "file": "brunei.webp",
+  "dish": "Ambuyat",
+  "by": "e_chaya",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/Ambuyat_in_Bandar_Seri_Begawan_Brunei.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Ambuyat_in_Bandar_Seri_Begawan_Brunei.jpg"
  },
  "in-bulgaria": {
   "file": "bulgaria.webp",
@@ -388,6 +415,15 @@
   "source": "https://www.flickr.com/photos/sweetonveg/5002960876",
   "original": "https://open-images-dataset.s3.amazonaws.com/train/cfee8a207b8238b5.jpg"
  },
+ "in-fiji": {
+  "file": "fiji.webp",
+  "dish": "Kokoda",
+  "by": "yuko_ppp2501",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/Kokodafood.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Kokodafood.jpg"
+ },
  "in-finland": {
   "file": "finland.webp",
   "dish": "Pulla",
@@ -423,6 +459,15 @@
   "license_url": "https://creativecommons.org/licenses/by/2.0/",
   "source": "https://www.flickr.com/photos/adactio/8086259935",
   "original": "https://open-images-dataset.s3.amazonaws.com/train/ee1009be4a4f3398.jpg"
+ },
+ "in-ghana": {
+  "file": "ghana.webp",
+  "dish": "Grilled tilapia with banku",
+  "by": "sshreeves",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/Grilled_tilapia_with_banku.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Grilled_tilapia_with_banku.jpg"
  },
  "in-greece": {
   "file": "greece.webp",
@@ -559,6 +604,15 @@
   "source": "https://www.flickr.com/photos/u-suke/4826751526",
   "original": "https://open-images-dataset.s3.amazonaws.com/train/44eb93d8aefed5ac.jpg"
  },
+ "in-kosovo": {
+  "file": "kosovo.webp",
+  "dish": "Flia",
+  "by": "Arbenllapashtica",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/Flia%CC%A0.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/1/16/Flia%CC%A0.jpg"
+ },
  "in-kyrgyzstan": {
   "file": "kyrgyzstan.webp",
   "dish": "Lagman",
@@ -613,6 +667,15 @@
   "source": "https://www.flickr.com/photos/alper/16331756118",
   "original": "https://open-images-dataset.s3.amazonaws.com/train/4973bafc07b801a8.jpg"
  },
+ "in-lithuania": {
+  "file": "lithuania.webp",
+  "dish": "Cepelinai",
+  "by": "Bdx",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/Cepelinai_Kaunas_2023.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Cepelinai_Kaunas_2023.jpg"
+ },
  "in-malaysia": {
   "file": "malaysia.webp",
   "dish": "Nasi lemak",
@@ -639,6 +702,15 @@
   "license_url": "https://creativecommons.org/licenses/by/2.0/",
   "source": "https://open-images-dataset.s3.amazonaws.com/train/bc1fc6c201c6085a.jpg",
   "original": "https://open-images-dataset.s3.amazonaws.com/train/bc1fc6c201c6085a.jpg"
+ },
+ "in-mozambique": {
+  "file": "mozambique.webp",
+  "dish": "Caril de amendoim",
+  "by": "Adriao",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/Caril_de_amendoim.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/8/84/Caril_de_amendoim.jpg"
  },
  "in-myanmar": {
   "file": "myanmar.webp",
@@ -712,15 +784,6 @@
   "source": "https://www.flickr.com/photos/beingnomennescio/4522444685",
   "original": "https://open-images-dataset.s3.amazonaws.com/train/c511e91f9f9cf8ee.jpg"
  },
- "in-north-macedonia": {
-  "file": "north-macedonia.webp",
-  "dish": "Skopje kebabs",
-  "by": "amanderson2",
-  "license": "CC BY 2.0",
-  "license_url": "https://creativecommons.org/licenses/by/2.0/",
-  "source": "https://www.flickr.com/photos/amanderson/10312788506",
-  "original": "https://open-images-dataset.s3.amazonaws.com/train/b288138df544907b.jpg"
- },
  "in-northern-ireland": {
   "file": "northern-ireland.webp",
   "dish": "Ulster fry",
@@ -747,15 +810,6 @@
   "license_url": "https://creativecommons.org/licenses/by/2.0/",
   "source": "https://www.flickr.com/photos/picsoflife/7214339156",
   "original": "https://open-images-dataset.s3.amazonaws.com/train/ae623797dac5747e.jpg"
- },
- "in-palestine": {
-  "file": "palestine.webp",
-  "dish": "Kanafeh from Nablus",
-  "by": "Guillaume Paumier",
-  "license": "CC BY 2.0",
-  "license_url": "https://creativecommons.org/licenses/by/2.0/",
-  "source": "https://www.flickr.com/photos/gpaumier/6155338657",
-  "original": "https://open-images-dataset.s3.amazonaws.com/train/ec2a16cc88a99ac0.jpg"
  },
  "in-panama": {
   "file": "panama.webp",
@@ -838,6 +892,15 @@
   "source": "https://www.flickr.com/photos/burgermac/1392754766",
   "original": "https://open-images-dataset.s3.amazonaws.com/train/2531424a3f6844e5.jpg"
  },
+ "in-saudi-arabia": {
+  "file": "saudi-arabia.webp",
+  "dish": "Kabsa",
+  "by": "Basel15 at en.wikipedia",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/Kabsa.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Kabsa.jpg"
+ },
  "in-scotland": {
   "file": "scotland.webp",
   "dish": "Haggis",
@@ -846,6 +909,15 @@
   "license_url": "https://creativecommons.org/licenses/by/2.0/",
   "source": "https://www.flickr.com/photos/tessawatson/369389063",
   "original": "https://open-images-dataset.s3.amazonaws.com/train/d2f90ee593f9274f.jpg"
+ },
+ "in-senegal": {
+  "file": "senegal.webp",
+  "dish": "Senegalese shared bowl",
+  "by": "Jon Stammers",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/CeebuYapp.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/7/7d/CeebuYapp.jpg"
  },
  "in-serbia": {
   "file": "serbia.webp",
@@ -864,6 +936,24 @@
   "license_url": "https://creativecommons.org/licenses/by/2.0/",
   "source": "https://www.flickr.com/photos/scaredykat/118531137",
   "original": "https://open-images-dataset.s3.amazonaws.com/train/7b9c6af3700db2fd.jpg"
+ },
+ "in-slovakia": {
+  "file": "slovakia.webp",
+  "dish": "Bryndzové halušky",
+  "by": "Gregory finster",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/Bryndzov%C3%A9_halu%C5%A1ky_so_slaninou.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Bryndzov%C3%A9_halu%C5%A1ky_so_slaninou.jpg"
+ },
+ "in-somalia": {
+  "file": "somalia.webp",
+  "dish": "Maraq fahfah",
+  "by": "U.S. Department of Agriculture",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/Fahfah.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/5/57/Fahfah.jpg"
  },
  "in-south-africa": {
   "file": "south-africa.webp",
@@ -990,6 +1080,15 @@
   "license_url": "https://creativecommons.org/licenses/by/2.0/",
   "source": "https://www.flickr.com/photos/_yuki_k_/15868234805",
   "original": "https://open-images-dataset.s3.amazonaws.com/train/6fe41ecd9e8a22e4.jpg"
+ },
+ "in-united-arab-emirates": {
+  "file": "united-arab-emirates.webp",
+  "dish": "Harees",
+  "by": "Miansari66",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/Harees.JPG",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Harees.JPG"
  },
  "in-united-states": {
   "file": "united-states.webp",
