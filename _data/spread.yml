@@ -95,9 +95,10 @@
   emoji: "🥞"
   color: "#FFD54A"
   accent: "#2B2622"   # BleepLore uses BrunchLore's Yolk & Ink colors
+  icon: /assets/spread/bleeplore.png
   blurb: "Bleeps curse words, brunch-style"
-  url:
-  status: soon
+  url: /bleeplore/
+  status: app_soon
 - id: brunchlore-iphone
   kind: brunchlore
   name: BrunchLore
