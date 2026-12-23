@@ -1,0 +1,64 @@
+# "Who else wrote it down?": the people behind the cookbooks. A story goes in only after its source has been read.
+# book = the book's id in books.json. A source without a url is the book itself.
+- book: fisher
+  who: Abby Fisher
+  title: She said it out loud
+  story: "Abby Fisher could neither read nor write. In 1881 she told her recipes to friends in San Francisco, and they wrote them down. They misheard a little: succotash went into the book as “circuit hash.”"
+  source: Johns Hopkins Magazine
+  url: https://hub.jhu.edu/magazine/2023/spring/mrs-fisher-southern-cookbook
+- book: bosse
+  who: Winnifred Eaton and Sara Bosse
+  title: The author who was a costume
+  story: "“Onoto Watanna” sounds Japanese. She was really Winnifred Eaton of Montreal, daughter of an English father and a Chinese mother, and Japan was a character she played in print. The other name on the cover is her sister."
+  source: The Winnifred Eaton Archive
+  url: https://winnifredeatonarchive.org/timeline.html
+- book: simmons
+  who: Amelia Simmons and a mystery helper
+  title: Sabotage by rice pudding
+  story: "Amelia Simmons, “an American orphan,” paid someone to get her recipes ready for the printer. Then she accused that person in print of wrecking them on purpose. The rice pudding asked for fourteen eggs. She wanted eight."
+  source: Library of Congress
+  url: https://blogs.loc.gov/bibliomania/2026/02/18/sugar-and-spice-and-everythingnot-so-nice/
+- book: margaret-brown
+  who: Louise A. Smith
+  title: The friend with the pen
+  story: "Margaret Brown did the cooking and the talking. Every part of the book, she says, was “dictated by me, and carefully written down by my friend, Louise A. Smith.” The cover forgot Louise. The preface did not."
+- book: khaki
+  who: Lilavate Singh
+  title: The lunch that became a book
+  story: "One day in the Himalayas, Miss Singh cooked lunch for a crowd, and that afternoon they planned a cookbook. It sat in a drawer for years. Mary Kennedy Core finished it in 1917 and wrote of Miss Singh's recipes, “they are hers nevertheless.”"
+- book: santiagoe
+  who: Daniel Santiagoe
+  title: A fortune at sixpence a copy
+  story: "He was a servant from Ceylon, son of a butler who played the fiddle. He came to Britain with his employers and wrote down his curries to make “my desired little fortune.” He sold 400 of the first 500 copies and gave the rest to friends."
+- book: randolph
+  who: The cooks Mary Randolph left out
+  title: The names that are missing
+  story: "When money got tight, Mary Randolph opened a boarding house, and later wrote a famous cookbook. Enslaved cooks in her family's kitchens had kept West African cooking alive. Their food is in the book. Their names are not."
+  source: Smithsonian Magazine
+  url: https://www.smithsonianmag.com/arts-culture/no-american-regional-cuisine-until-one-virginia-housewife-thought-compile-diverse-collection-recipes-180988811/
+- book: belgian
+  who: Belgian refugees
+  title: Recipes by post
+  story: "In 1915 people who had fled the war in Belgium were living all over the United Kingdom. They sent in their recipes and Mrs. Brian Luck put them together. Look at the small print under the dishes: Mme. van Praet, G. Goffaux, Gabrielle Janssens. They signed their work."
+- book: artusi
+  who: Marietta Sabatini and Francesco Ruffilli
+  title: The two who stood at the stove
+  story: "Pellegrino Artusi's name is on one of the most famous cookbooks in Italy. His two cooks, Marietta and Francesco, worked on it with him, and readers sent in ideas. It grew from 475 recipes to 790."
+  source: pellegrinoartusi.it
+  url: http://www.pellegrinoartusi.it/il-libro/edizioni/
+- book: escoffier
+  who: Philéas Gilbert and Émile Fétu
+  title: The quiet co-authors
+  story: "The chef of chefs had help. French editions of Escoffier's great guide list two more names beside his: Philéas Gilbert and Émile Fétu. Three men wrote it down. One got famous."
+  source: The Online Books Page, University of Pennsylvania
+  url: https://onlinebooks.library.upenn.edu/webbin/who/Escoffier%2c%20A%2e%20%28Auguste%29%2c%201846%2d1935
+- book: montefiore
+  who: "“A Lady”"
+  title: The lady who would not sign
+  story: "The first Jewish cookbook printed in England came out in 1846, edited by “A Lady.” Many people think it was Lady Judith Montefiore. Proof is still missing, but the menus match the food at her house."
+  source: National Library of Israel
+  url: https://blog.nli.org.il/en/judith-montefiore
+- book: apicius
+  who: Somebody in ancient Rome
+  title: The oldest case of all
+  story: "This Roman cookbook carries the name Apicius, but nobody knows who really wrote it. Its translator, a working chef who loved Latin, gave up on the question: “The authorship will perhaps never be established.”"

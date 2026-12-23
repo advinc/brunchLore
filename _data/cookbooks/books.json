@@ -587,6 +587,32 @@
   "checked": "2026-12-22"
  },
  {
+  "id": "fisher",
+  "title": "What Mrs. Fisher Knows About Old Southern Cooking",
+  "author": "Abby Fisher",
+  "year": "1881",
+  "cuisines": [
+   "american"
+  ],
+  "techniques": [
+   "baking",
+   "preserving"
+  ],
+  "language": "English",
+  "url": "https://www.loc.gov/item/08023680/",
+  "host": "Library of Congress",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Southern cooking, pickles and preserves from a San Francisco cook whose jars won medals.",
+  "care": [
+   "old",
+   "canning"
+  ],
+  "dishes": [],
+  "checked": "2026-12-23"
+ },
+ {
   "id": "randolph",
   "title": "The Virginia Housewife",
   "author": "Mary Randolph",

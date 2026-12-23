@@ -14,5 +14,6 @@ chef:
   picks: ["Fine. This one:", "Stop scrolling. Cook from this:", "You asked. Don't argue:", "Tonight, we open:", "Trust the mustache:"]
   skills: "Master one of these and dinner stops scaring you."
   world: "Spin it. The bright countries are ready to cook."
+  stories: "One name goes on the cover. Now ask me who else was in the kitchen."
   know: "Read this first. I'm not asking."
 

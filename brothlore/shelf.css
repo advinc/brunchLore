@@ -67,3 +67,10 @@ h1,h2,.stitle{font-family:"Shelf Title",var(--sans);font-weight:800;letter-spaci
 .globeside{grid-template-columns:auto minmax(0,400px);justify-content:center;align-items:center;gap:56px}.globe{width:min(46vw,calc(100vh - 230px),560px);padding-bottom:54px}#gsay{text-align:left;font-size:22px}#gsay::before{left:-9px;top:50%;margin:-8px 0 0;transform:rotate(45deg) skew(12deg,12deg)}.zoom button{width:46px;height:46px;line-height:40px}}
 @media(min-width:1040px){.cloth section{flex-basis:33.3333%}.find{max-width:460px}.stage{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);margin-top:-124px;pointer-events:none}.stage>*{pointer-events:auto}}
 @media(prefers-reduced-motion:reduce){.pin img,.seats img{animation:none;transition:none}}
+/* ---- who else wrote it down ---- */
+h2 em{font-style:normal;padding:0 .12em;border-radius:.25em;background:linear-gradient(transparent 58%,#ffd45e 58% 92%,transparent 92%)}
+.tales{--w:min(310px,82vw);padding-bottom:6px!important}.tale{display:flex;flex-direction:column;gap:7px;padding:16px 18px;border:2.5px solid var(--line-art);border-radius:26px 22px 28px 24px/22px 28px 24px 26px;background:#fffdf7}.tale:nth-child(4n+2){background:#fff1cc}.tale:nth-child(4n+3){background:#ffe6db}.tale:nth-child(4n){background:#e9f4df}.tale h3{margin:0;font:800 22px/1.12 "Shelf Title",var(--sans);color:var(--rim)}.tale .who{font-weight:800}.tale p{margin:0;line-height:1.42}.tale .btn{margin-top:auto}.tale .src{margin:0 0 4px}
+.behind{padding:10px 14px;border-radius:14px;background:#fff1cc}.behind p{margin:4px 0 0}.behind b em{font-style:normal;color:var(--rim)}
+#stories .says .chefart{width:84px}
+@media(min-width:760px){.tales{--w:350px}#stories .says .chefart{width:120px}.tale{padding:20px 24px}.tale h3{font-size:26px}}
+@media(max-width:759px) and (max-height:700px){#stories .says .chefart{width:58px}.tale{padding:12px 15px;gap:5px}.tale p{font-size:15px}}
