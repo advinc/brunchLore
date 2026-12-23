@@ -66,3 +66,12 @@ a{color:var(--rim)}
 @media (max-width:799px){main.home::before{background-image:linear-gradient(180deg,rgba(18,9,4,.12),transparent 25%),url(img/header-seasons-tall.webp?v=1)}}
 @media (min-width:800px){html.nav-corners main{padding-top:64px!important}html.nav-corners h1.title{cursor:pointer}}
 .ownph{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 0}.ownph .chip{cursor:pointer;background:var(--card2)!important;color:var(--ivory)!important;border:1px solid var(--line)}.ownph small{width:100%;color:var(--soft)}
+/* Pan intended: naan story card under the Chef's Special */
+a.naan{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:220px;margin:12px 0 0;padding:18px 20px;border-radius:22px;overflow:hidden;color:#fff;text-decoration:none;background:#2D2118}
+a.naan>img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+a.naan::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,16,8,.15),rgba(27,16,8,.55) 45%,rgba(27,16,8,.88));z-index:1}
+a.naan>span,a.naan>b{position:relative;z-index:2;text-shadow:0 1px 4px rgba(0,0,0,.55)}
+a.naan .sp-k{margin-top:auto;font:900 12px/1.2 var(--round,Nunito);letter-spacing:.08em;text-transform:uppercase;color:#FFC93C}
+a.naan .sp-t{font:400 26px/1.15 Gloock,Georgia,serif}
+a.naan .nn{font:600 14px/1.4 var(--round,Nunito);max-width:40em;opacity:.95}
+a.naan .nn.chef{font-style:italic;opacity:.85}
