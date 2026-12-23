@@ -18,7 +18,7 @@ This one policy covers the BrunchLore website and every app published under Brun
 
 BrunchLore and its apps do not collect anything about you. They do not need an account, show ads, use analytics or track you, and we never sell data. What you put into an app stays on your device, and deleting the app deletes it.
 
-Some optional features use other services, such as Apple Weather, Apple Maps or Game Center, and each app's section below says which ones. BodyLore also has a workout for two, where your name and progress go straight to the phone you pair with. It is explained in the [BodyLore section](#bodylore-pair). Buying BleepLore Plus in Chrome means giving the payment service your email address, as the [BleepLore section](#bleeplore) explains. Buying a [creator plan](#creator-plans) works the same way.
+Some optional features use other services, such as Apple Weather, Apple Maps or Game Center, and each app's section below says which ones. BodyLore also has a workout for two, where your name and progress go straight to the phone you pair with. It is explained in the [BodyLore section](#bodylore-pair). Buying BleepLore Plus in Chrome means giving the payment service your email address, as the [BleepLore section](#bleeplore) explains. Buying a [creator plan](#creator-plans) or [Plus on the web](#web-plans) works the same way.
 
 ## Apple Watch {#watch}
 
@@ -50,6 +50,14 @@ The "Share this card" button opens your device's own share menu or copies the li
 
 If you buy a [creator plan](/license/), you pay on a page run by Stripe, a payment company. Stripe asks for your email address and payment details, and may ask for a billing address. We can see your name, email address, billing address if you gave one, which plan you bought and the last four digits of your card. We never see the full card number. We use this only to run your plan, answer you and keep the tax records the law asks for, and we never sell it. Stripe also uses the information as its own [privacy policy](https://stripe.com/privacy) describes. Nothing from Stripe loads on brunchlore.com, so Stripe learns nothing about your visit unless you tap a buy or manage link.
 
+### Plus on the web {#web-plans}
+
+BoneLore, BloomLore, ButterLore and BrunchLore Trivia are free to start on this website, and a paid plan lifts the limits. What you have used today is counted in your own browser and is never sent to us.
+
+If you buy Plus, you pay on Stripe's page, and what Stripe and we can see is the same as for [creator plans](#creator-plans). Stripe then sends you back here with a receipt code. Your browser keeps that code, and about once a day it sends the code, and nothing else about you, to a small checker we run on Cloudflare. The checker asks Stripe whether the plan is still paid and answers yes or no, with an end date. It does not store the code or anything else. Like any web server, Cloudflare sees your IP address while it answers. If you have not bought Plus, your browser never contacts the checker.
+
+Your unlock link holds that receipt code, so keep it to yourself. Clearing your browser's data for brunchlore.com removes it from that browser.
+
 ### Our host
 
 The site, including the web versions of our apps, is hosted on GitHub Pages. Like any web server, GitHub may record technical details such as your IP address to keep the service running and secure. GitHub's handling of that is described in the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). We don't receive or use those logs.
@@ -62,7 +70,7 @@ The BrunchLore app does not need an account, show ads, use analytics or track yo
 
 Trivia lives inside the BrunchLore app and at [brunchlore.com/trivia](/trivia/). The app downloads its questions from brunchlore.com. Your scores, streak, recent questions and any player names you type for "Pass the phone" stay on your phone.
 
-- **Bottomless Trivia** is an optional monthly or yearly subscription handled entirely by Apple. BrunchLore does not see your name, Apple Account or payment details; the app only asks Apple whether this device has Bottomless.
+- **Bottomless Trivia** is an optional monthly or yearly subscription. On the web it is bought through Stripe, as [Plus on the web](#web-plans) explains. In the app it is handled entirely by Apple: BrunchLore does not see your name, Apple Account or payment details; the app only asks Apple whether this device has Bottomless.
 - **Playing friends on their own phones** uses Apple's Game Center. Apple handles the sign-in, friend invitations and the connection between phones, under [Apple's privacy policy](https://www.apple.com/legal/privacy/). During a game, the phones send each other the questions, each player's points and their Game Center nickname. BrunchLore does not run a server for this and does not store any of it.
 - **"Challenge a friend" links** carry the question numbers, your score and, only if you type one, a first name or nickname. They go wherever you choose to send them. Opening one at brunchlore.com/trivia/play plays the questions in your browser and sends nothing back.
 
@@ -155,7 +163,7 @@ Player names and game history stay on your device, and so do your scores, levels
 
 **Game Center (optional):** if you are signed in to Apple's Game Center on your iPhone or iPad, the achievements you earn and your best game scores and Daily challenge streak go to Game Center, where other players can see leaderboard scores with your Game Center nickname. The problems you type are never sent. Game Center is run by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
 
-In the iPhone app, BoneLore Plus is an auto-renewing subscription sold by Apple through the App Store. Apple handles the payment and your Apple Account, so BoneLore never sees your name, email or payment details. The app only asks Apple whether BoneLore Plus is active on this device. You can cancel or manage it any time in Settings > your name > Subscriptions. Without it, BoneLore is free to use every day up to a daily number of solutions, photos, practice problems, worksheets, formula tool answers and games. Those counts stay on your device and are never sent anywhere.
+On the web, BoneLore Plus is bought through Stripe, as [Plus on the web](#web-plans) explains. In the iPhone app, BoneLore Plus is an auto-renewing subscription sold by Apple through the App Store. Apple handles the payment and your Apple Account, so BoneLore never sees your name, email or payment details. The app only asks Apple whether BoneLore Plus is active on this device. You can cancel or manage it any time in Settings > your name > Subscriptions. Without it, BoneLore is free to use every day up to a daily number of solutions, photos, practice problems, worksheets, formula tool answers and games. Those counts stay on your device and are never sent anywhere.
 
 ### Links and videos
 

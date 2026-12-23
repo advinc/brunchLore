@@ -12,7 +12,7 @@ description: "BrunchLore terms of service: the plain rules for using the website
 
 These terms cover brunchlore.com, the apps published under BrunchLore, BleepLore, and anything you buy from us directly. BrunchLore is run by Adventure ("we" and "us"). By using them or buying from us, you agree to these terms. If you do not agree, please don't use them.
 
-**Jump to:** [Using BrunchLore](#using) · [Creator plans](#creator-plans) · [Payments and canceling](#payments) · [Apps](#apps) · [The shop](#shop) · [Accuracy](#accuracy) · [The legal part](#legal) · [Contact](#contact)
+**Jump to:** [Using BrunchLore](#using) · [Creator plans](#creator-plans) · [Web plans](#web-plans) · [Payments and canceling](#payments) · [Apps](#apps) · [The shop](#shop) · [Accuracy](#accuracy) · [The legal part](#legal) · [Contact](#contact)
 
 ## Using BrunchLore {#using}
 
@@ -32,12 +32,21 @@ These rules apply if you have a [creator plan](/license/).
 - **Please don't** resell the cards or trivia packs, or publish them as a collection of their own.
 - **After you cancel,** anything you already published can stay up. New reuse stops when your paid time ends.
 
+## Plus on the web {#web-plans}
+
+These rules apply if you buy BoneLore Plus, BloomLore Plus, ButterLore Plus or Bottomless Trivia on this website.
+
+- **What you get.** The free limits come off for that one site, for as long as you keep the plan. BloomLore's lifetime plan is one payment, does not renew, and lasts for as long as we run BloomLore on the web.
+- **Separate from the App Store.** A web plan does not unlock an iPhone or iPad app, and an App Store plan does not unlock a website.
+- **Free trials.** BoneLore and ButterLore plans start with a free week (monthly) or a free month (yearly). We ask for a card up front, and it is charged when the trial ends unless you cancel first. Trials are for people who have not had one before.
+- **Your unlock link.** It works like a ticket. Use it on your own devices and please don't share or post it. We may switch off a link that is being passed around, and we will email you if we do.
+
 ## Payments and canceling {#payments}
 
-- **Creator plans** are paid through Stripe. **BleepLore Plus in Chrome** is paid through ExtensionPay and Stripe. You need to be 18 or older, or have a parent or guardian buy for you.
+- **Creator plans** and **Plus on the web** are paid through Stripe. **BleepLore Plus in Chrome** is paid through ExtensionPay and Stripe. You need to be 18 or older, or have a parent or guardian buy for you.
 - **Prices** are in US dollars and are shown before you pay. Sales tax may be added where the law asks for it.
 - **Subscriptions renew by themselves** each month or year, at the price shown when you bought, until you cancel.
-- **Cancel any time.** You keep what you paid for until the end of that month or year, and you will not be charged again. For a creator plan, use the [manage your plan](https://billing.stripe.com/p/login/9B6cN7gNWeV1fYG73U8so00) page or email us.
+- **Cancel any time.** You keep what you paid for until the end of that month or year, and you will not be charged again. For a creator plan or Plus on the web, use the [manage your plan](https://billing.stripe.com/p/login/9B6cN7gNWeV1fYG73U8so00) page or email us.
 - **Price changes.** We will email you before a new price applies to your plan, so you can cancel first.
 - **Refunds.** If something went wrong with a purchase, email us and we will look into it. Nothing here takes away refund rights the law gives you.
 

@@ -1,19 +1,43 @@
 ---
 layout: default
-title: Archive
+title: Topics
 permalink: /archive/
-description: "Every BrunchLore card so far: daily questions on history, science, words, food and DIY, each fact-checked and short enough to read in two minutes."
+description: "BrunchLore cards by topic: daily questions on history, science, words, food and DIY, each fact-checked and short enough to read in two minutes."
 ---
+{%- comment %} Laid out like the Topics tab in the iPhone app: pick a topic, or see all past cards. Topics match cards the way the app does. {% endcomment -%}
 <section class="list page">
-  <h1>Every card so far</h1>
+  <h1>Topics</h1>
   <form class="archive-search" role="search" action="{{ '/search/' | relative_url }}" method="get">
     <label for="aq" class="skip">Search every card</label>
     <input id="aq" name="q" type="search" placeholder="Search every card">
     <button type="submit">Search</button>
   </form>
-  <ol>
+  <div class="topics">
+  {% capture rows %}{% assign n = 0 %}{% for p in site.posts %}{% assign t = p.topic | default: p.lane | downcase %}{% if t contains "food" %}{% continue %}{% endif %}{% if t contains "history" %}{% assign n = n | plus: 1 %}
+    <li><a href="{{ p.url | relative_url }}"><span class="n">{{ p.lane }}</span>{{ p.title }}</a></li>{% endif %}{% endfor %}{% endcapture %}
+  {% if n > 0 %}<details class="topic" name="topic"><summary><b>History</b><span>Who, when and why it went sideways</span><em>{{ n }} {% if n == 1 %}card{% else %}cards{% endif %}</em></summary><ol>{{ rows }}</ol></details>{% endif %}
+  {% capture rows %}{% assign n = 0 %}{% for p in site.posts %}{% assign t = p.topic | default: p.lane | downcase %}{% if t contains "food" %}{% assign n = n | plus: 1 %}
+    <li><a href="{{ p.url | relative_url }}"><span class="n">{{ p.lane }}</span>{{ p.title }}</a></li>{% endif %}{% endfor %}{% endcapture %}
+  {% if n > 0 %}<details class="topic" name="topic"><summary><b>Food</b><span>The stories behind the menu</span><em>{{ n }} {% if n == 1 %}card{% else %}cards{% endif %}</em></summary><ol>{{ rows }}</ol></details>{% endif %}
+  {% capture rows %}{% assign n = 0 %}{% for p in site.posts %}{% assign t = p.topic | default: p.lane | downcase %}{% if t contains "diy" %}{% assign n = n | plus: 1 %}
+    <li><a href="{{ p.url | relative_url }}"><span class="n">{{ p.lane }}</span>{{ p.title }}</a></li>{% endif %}{% endfor %}{% endcapture %}
+  {% if n > 0 %}<details class="topic" name="topic"><summary><b>DIY</b><span>Clever fixes with old roots</span><em>{{ n }} {% if n == 1 %}card{% else %}cards{% endif %}</em></summary><ol>{{ rows }}</ol></details>{% endif %}
+  {% capture rows %}{% assign n = 0 %}{% for p in site.posts %}{% assign t = p.topic | default: p.lane | downcase %}{% if t contains "science" %}{% assign n = n | plus: 1 %}
+    <li><a href="{{ p.url | relative_url }}"><span class="n">{{ p.lane }}</span>{{ p.title }}</a></li>{% endif %}{% endfor %}{% endcapture %}
+  {% if n > 0 %}<details class="topic" name="topic"><summary><b>Science</b><span>Everyday things, explained</span><em>{{ n }} {% if n == 1 %}card{% else %}cards{% endif %}</em></summary><ol>{{ rows }}</ol></details>{% endif %}
+  {% capture rows %}{% assign n = 0 %}{% for p in site.posts %}{% assign t = p.topic | default: p.lane | downcase %}{% if t contains "words" %}{% assign n = n | plus: 1 %}
+    <li><a href="{{ p.url | relative_url }}"><span class="n">{{ p.lane }}</span>{{ p.title }}</a></li>{% endif %}{% endfor %}{% endcapture %}
+  {% if n > 0 %}<details class="topic" name="topic"><summary><b>Words</b><span>Where sayings come from</span><em>{{ n }} {% if n == 1 %}card{% else %}cards{% endif %}</em></summary><ol>{{ rows }}</ol></details>{% endif %}
+  {% capture rows %}{% assign n = 0 %}{% for p in site.posts %}{% assign t = p.topic | default: p.lane | downcase %}{% if t contains "parent" %}{% assign n = n | plus: 1 %}
+    <li><a href="{{ p.url | relative_url }}"><span class="n">{{ p.lane }}</span>{{ p.title }}</a></li>{% endif %}{% endfor %}{% endcapture %}
+  {% if n > 0 %}<details class="topic" name="topic"><summary><b>Parents’ Corner</b><span>Lore to share at the dinner table</span><em>{{ n }} {% if n == 1 %}card{% else %}cards{% endif %}</em></summary><ol>{{ rows }}</ol></details>{% endif %}
+  {% capture rows %}{% assign n = 0 %}{% for p in site.posts %}{% assign t = p.topic | default: p.lane | downcase %}{% if p.after_hours or t == "after hours" %}{% assign n = n | plus: 1 %}
+    <li><a href="{{ p.url | relative_url }}"><span class="n">{{ p.lane }}</span>{{ p.title }}</a></li>{% endif %}{% endfor %}{% endcapture %}
+  {% if n > 0 %}<details class="topic" name="topic"><summary><b>After Hours</b><span>Royal affairs, Victorian scandals and the history of the word “randy.” Wit, never explicit.</span><em>{{ n }} {% if n == 1 %}card{% else %}cards{% endif %}</em></summary><ol>{{ rows }}</ol></details>{% endif %}
+  <details class="topic" name="topic"><summary><b>See all past cards</b><span>Newest first</span><em>{{ site.posts.size }} cards</em></summary><ol>
   {% for p in site.posts %}
     <li><a href="{{ p.url | relative_url }}"><span class="n">{{ p.lane }}</span>{{ p.title }}</a></li>
   {% endfor %}
-  </ol>
+  </ol></details>
+  </div>
 </section>

@@ -1,0 +1,61 @@
+---
+layout: default
+title: Lore Plus on the web
+permalink: /plus/
+description: "The BoneLore, BloomLore and ButterLore websites and BrunchLore Trivia are free to start. Plus lifts the limits, with the same plans as the iPhone apps."
+---
+<section class="page plug" id="plus-page">
+  <div id="plus-buy">
+    <h1>Lore Plus on the web</h1>
+    <p>Every site starts free, and most give you a fresh helping each day. Plus lifts the limits, with the same plans as the iPhone apps.</p>
+    <p><b>Web plans and App Store plans are separate.</b> A plan you buy here works on the website only. It does not unlock the iPhone or iPad app, and an App Store plan does not unlock the website.</p>
+    <div class="plans" id="plus-plans"></div>
+    <p>Every BrunchLore card is free, and so are the BeastLore and BurrowLore websites.</p>
+    <p>Want to reuse cards in your own work? That is a <a href="{{ '/license/' | relative_url }}">creator plan</a>.</p>
+    <noscript><p>Buying Plus needs JavaScript in this browser.</p></noscript>
+  </div>
+  <div id="plus-in" hidden aria-live="polite">
+    <h1 id="plus-title">Checking your payment…</h1>
+    <p id="plus-text"></p>
+    <div id="plus-keep" hidden>
+      <p><a class="promo-go" id="plus-go" href="/">Start</a></p>
+      <h2>Keep your unlock link</h2>
+      <p>You do not have an account or a password to remember. This link is your key: open it on your other devices, or here again if you clear your browser. Treat it like a ticket and keep it to yourself.</p>
+      <pre class="code" id="plus-link"></pre>
+      <button class="share" type="button" id="plus-copy">Copy my link</button>
+      <p>Change or cancel any time on <a id="plus-manage" href="#" rel="noopener">Stripe’s plan page</a>, with the email address you used to pay. You keep Plus until the end of the time you paid for.</p>
+    </div>
+  </div>
+</section>
+<script src="{{ '/assets/lore-plus.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, L = window.LorePlus;
+  Object.keys(L.apps).forEach(function (id) {
+    var A = L.apps[id], d = document.createElement("div"); d.className = "plan"; d.id = id;
+    var h = document.createElement("h3"); h.textContent = A.emoji + " " + A.name;
+    var p = document.createElement("p"); p.innerHTML = "<strong></strong>"; p.firstChild.textContent = A.plans.map(function (x) { return x.price + (x.once ? " once" : " " + x.per); }).join(" or ");
+    var ul = document.createElement("ul"); A.perks.forEach(function (x) { var li = document.createElement("li"); li.textContent = x; ul.appendChild(li); });
+    var b = document.createElement("button"); b.type = "button"; b.className = "promo-go"; b.textContent = L.live ? "See the plans" : "Opening soon"; b.disabled = !L.live;
+    b.addEventListener("click", function () { L.open(id); });
+    d.append(h, p, ul, b); $("plus-plans").appendChild(d);
+  });
+  var code = L.codeIn(new URLSearchParams(location.search).get("s")); if (!code) return;
+  $("plus-buy").hidden = true; $("plus-in").hidden = false; $("plus-manage").href = L.manage;
+  function go(tries) {
+    L.unlock(code).then(function (app) {
+      if (!app) { $("plus-title").textContent = "That link is not active"; $("plus-text").textContent = "The plan may have ended. If you just paid, or think this is a mistake, email hello@brunchlore.com and we will sort it out."; return; }
+      var A = L.apps[app];
+      $("plus-title").textContent = A.name + " is on"; $("plus-text").textContent = "Thank you! It is unlocked in this browser.";
+      $("plus-go").href = A.home; $("plus-go").textContent = "Go to " + A.name.replace(" Plus", "");
+      $("plus-link").textContent = location.origin + "/plus/?s=" + code; $("plus-keep").hidden = false;
+      history.replaceState(null, "", "/plus/"); // the code is a key, so it should not sit in the address bar or the history
+    }).catch(function () {
+      if (tries) { setTimeout(function () { go(tries - 1); }, 2500); return; }
+      $("plus-title").textContent = "We could not check your payment yet"; $("plus-text").textContent = "Your payment is safe with Stripe. Keep this page's address and open it again in a few minutes, or email hello@brunchlore.com.";
+    });
+  }
+  $("plus-copy").addEventListener("click", function () { navigator.clipboard.writeText($("plus-link").textContent).then(function () { $("plus-copy").textContent = "Copied"; }); });
+  go(3);
+})();
+</script>

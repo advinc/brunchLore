@@ -135,7 +135,7 @@
     const got = game.pantry && S.pantry.length ? [mix(S.pantry)[0]].map((p) => [foodEmoji(p), K.foodTitle(p)]) : [];
     mix(D.tables.pools[game.mode]).forEach((b) => { if (got.length < 3 && !got.some((g) => norm(g[1]) === norm(b[1]))) got.push(b); }); game.basket = got; draw(true);
   };
-  acts.gstart = () => { game.chefs.forEach((c) => { c.s = [0, 0, 0]; }); game.stage = 'cooking'; game.rang = 0; game.end = Date.now() + game.min * 6e4; draw(); window.scrollTo(0, 0); };
+  acts.gstart = () => { if (!K.plus.use('showdown', K.FREE.showdowns, `That was your ${K.FREE.showdowns} free showdowns for today. More tomorrow, or as many as you like with Plus.`)) return; game.chefs.forEach((c) => { c.s = [0, 0, 0]; }); game.stage = 'cooking'; game.rang = 0; game.end = Date.now() + game.min * 6e4; draw(); window.scrollTo(0, 0); };
   acts.gjudge = () => { game.stage = 'judging'; game.plate = 0; draw(); window.scrollTo(0, 0); };
   acts.gstar = (el) => { game.chefs[game.plate].s[+el.dataset.i] = +el.dataset.v; draw(true); };
   acts.gnext = () => {
@@ -252,7 +252,7 @@
 
   K.myRecipes = () => `<p class="pills" style="margin-bottom:10px"><button class="btn" style="--c:${C.berry}" data-act="addrecipe">+ Write a recipe</button>${S.mine.length ? `<button class="btn soft" style="--c:${C.berry}" data-act="exportmine">Export as text</button>` : ''}</p>` + S.mine.map((r, i) => card(r.name, '📝', C.berry, `${r.ings ? `<ul class="dots">${r.ings.split('\n').filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<p style="white-space:pre-line">${esc(r.steps)}</p><button class="btn soft" style="--c:${C.tomato}" data-act="delmine" data-i="${i}">Delete</button>`)).join('<div style="height:10px"></div>');
   acts.addrecipe = () => sheet('Write a recipe', `<form data-form="mine"><label class="field" for="mname">Dish name</label><div class="line"><input id="mname" name="name" required maxlength="80" autocomplete="off">${mic()}</div><label class="field" for="mings">Ingredients, one per line</label><div class="line field" style="margin:0"><textarea id="mings" name="ings" rows="4"></textarea>${mic()}</div><label class="field" for="msteps">Steps and notes</label><div class="line field" style="margin:0"><textarea id="msteps" name="steps" rows="5"></textarea>${mic()}</div><p style="margin-top:18px"><button class="btn wide" style="--c:${C.berry}">Save recipe</button></p></form>`);
-  forms.mine = (f) => { S.mine.unshift({ name: f.elements.name.value.trim(), ings: f.elements.ings.value.trim(), steps: f.elements.steps.value.trim(), at: Date.now() }); save('mine', S.mine); closeSheet(); keepFolds(() => draw(true)); toast('Saved in My recipes'); };
+  forms.mine = (f) => { if (!K.plus.fits(S.mine.length, K.FREE.mine, `You can keep ${K.FREE.mine} recipes of your own free, and they all stay. Write as many as you like with Plus.`)) return; S.mine.unshift({ name: f.elements.name.value.trim(), ings: f.elements.ings.value.trim(), steps: f.elements.steps.value.trim(), at: Date.now() }); save('mine', S.mine); closeSheet(); keepFolds(() => draw(true)); toast('Saved in My recipes'); };
   acts.delmine = (el) => { const r = S.mine[+el.dataset.i]; sheet('Delete this recipe?', `<p>${esc(r.name)} will be gone from this device.</p><p class="pills"><button class="btn" style="--c:${C.tomato}" data-act="delmine2" data-i="${el.dataset.i}">Delete</button><button class="btn soft" data-act="close">Keep it</button></p>`); };
   acts.delmine2 = (el) => { S.mine.splice(+el.dataset.i, 1); save('mine', S.mine); closeSheet(); keepFolds(() => draw(true)); };
   acts.exportmine = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([S.mine.map((r) => r.name.toUpperCase() + '\n\nIngredients:\n' + r.ings + '\n\nSteps:\n' + r.steps).join('\n\n----------\n\n')], { type: 'text/plain' })); a.download = 'my-butterlore-recipes.txt'; a.click(); };
@@ -279,7 +279,7 @@
     $('#camOn').onclick = () => { if (stream) { camOff(); $('#cam').hidden = $('#camRec').hidden = $('#camFlip').hidden = true; $('#camOn').textContent = 'Turn on camera'; } else camOn(); };
     $('#camFlip').onclick = () => { facing = facing === 'user' ? 'environment' : 'user'; camOn(); };
     $('#camRec').onclick = (e) => {
-      if (rec && rec.state === 'recording') { rec.stop(); return; } const parts = [], b = e.currentTarget; rec = new MediaRecorder(stream);
+      if (rec && rec.state === 'recording') { rec.stop(); return; } if (!K.plus.fits(clips, K.FREE.clips, `Your free portfolio holds ${K.FREE.clips} videos, and they all stay. Film as many as you like with Plus.`)) return; const parts = [], b = e.currentTarget; rec = new MediaRecorder(stream);
       rec.ondataavailable = (x) => { if (x.data.size) parts.push(x.data); };
       rec.onstop = () => { b.textContent = '● Record'; const blob = new Blob(parts, { type: rec.mimeType || 'video/mp4' }); open().then(() => { store('readwrite').put({ id: Date.now(), blob }).onsuccess = showClips; }); };
       rec.start(1000); b.textContent = '■ Stop';

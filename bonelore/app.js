@@ -15,7 +15,7 @@
   const ext = (href, text) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
   const bookBySlug = Object.fromEntries(BOOKS.map((b) => [b.slug, b]));
   const osUrl = (slug, u) => `https://openstax.org/books/${slug}/pages/${u}`;
-  // BoneLore Plus: daily free limits, all set in BL_PLUS.LIMITS (premium.js). The website does not count anything.
+  // BoneLore Plus: daily free limits, all set in BL_PLUS.LIMITS (premium.js).
   const PLUS = window.BL_PLUS;
   // Puts the BoneLore Plus card into `box` in place of a result when today's free uses of `f` are used up.
   const plusCard = (f, box) => { box.innerHTML = ''; box.append(PLUS.card(f, () => { box.innerHTML = ''; })); };

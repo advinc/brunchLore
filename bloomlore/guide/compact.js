@@ -51,6 +51,13 @@
   const names = () => { if (document.getElementById('names')) return; const d = document.createElement('datalist'); d.id = 'names'; d.innerHTML = G.plants.map(p => `<option value="${esc(p.common)}">`).join(''); document.body.appendChild(d); };
   const LOGS = { water: ['💧', 'Watering'], sun: ['☀️', 'Direct sunlight'], rain: ['🌧️', 'Rain'], weather: ['⛅', 'Weather'], soil: ['🧪', 'Soil test'], fertilizer: ['🌿', 'Fertilizer'], pest: ['🐜', 'Pest treatment'], prune: ['✂️', 'Pruning'], harvest: ['🧺', 'Harvest'], observation: ['👁️', 'Observation'] };
   const addLog = (plant, type, note) => { logs.unshift({ d: today(), p: plant, t: type, n: note || '' }); logs = logs.slice(0, 2000); saveAll(); };
+  // BloomLore Plus: the same free amounts as the iPhone app (Plus.swift). Paid through Stripe on the web (/assets/lore-plus.js).
+  // Plants already in the garden are never taken away. Plant safety, care plans, the gallery and the riddle never count.
+  const FREE = { garden: 12, logs: 15, checks: 3, stories: 10 };
+  const plus = window.LorePlus ? window.LorePlus.app('bloomlore') : { limited: () => false, use: () => true, fits: () => true, open() { } };
+  const room = id => garden.includes(id) || plus.fits(garden.length, FREE.garden, `Your free garden holds ${FREE.garden} plants, and everything in it stays. Add as many as you like with Plus.`);
+  const mayLog = () => plus.use('log', FREE.logs, `That was your ${FREE.logs} free care logs for today. They come back at midnight.`);
+  const mayCheck = () => plus.use('check', FREE.checks, `That was your ${FREE.checks} free health checks for today. They come back at midnight.`);
   const wateredToday = id => logs.some(l => l.p === id && l.t === 'water' && l.d === today());
   function say(msg) {
     let t = document.querySelector('.toast'); if (t) t.remove();
@@ -145,6 +152,7 @@
     document.getElementById('entry').onsubmit = e => {
       e.preventDefault(); const p = find(document.getElementById('lp').value);
       if (!p) { say('Pick a plant from the guide first.'); return; }
+      if (!room(p.id) || !mayLog()) return;
       if (!garden.includes(p.id)) garden.push(p.id);
       addLog(p.id, kind, document.getElementById('ln').value.trim()); say(`${p.common}: ${LOGS[kind][1].toLowerCase()} saved`); showLog = true; log(); onePage('log');
     };
@@ -197,11 +205,12 @@
 
   app.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-    if (d.add) { if (!garden.includes(d.add)) garden.push(d.add); saveAll(); say(byId(d.add).common + ' is in your garden'); if (b.className === 'addp') b.outerHTML = '<span class="have">✓</span>'; else route(true); }
+    if (d.add) { if (!room(d.add)) return; if (!garden.includes(d.add)) garden.push(d.add); saveAll(); say(byId(d.add).common + ' is in your garden'); if (b.className === 'addp') b.outerHTML = '<span class="have">✓</span>'; else route(true); }
     else if (d.drop) { garden = garden.filter(x => x !== d.drop); saveAll(); say('Removed from your garden'); route(true); }
     else if (d.nudge) { const x = b.parentNode.querySelector('.slide'); x.scrollBy({ left: d.nudge * x.clientWidth * 0.85, behavior: 'smooth' }); }
+    else if ('plus' in d) plus.open();
     else if (d.story) { story = d.story; route(true); }
-    else if (d.water) { addLog(d.water, 'water'); say('Watering logged'); route(true); }
+    else if (d.water) { if (!mayLog()) return; addLog(d.water, 'water'); say('Watering logged'); route(true); }
     else if (d.kind) { kind = d.kind; b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }
     else if (d.pick) document.getElementById('lp').value = d.pick;
     else if (d.del) { logs.splice(+d.del, 1); saveAll(); showLog = true; log(); }
@@ -306,10 +315,10 @@
         <p><b>From:</b> ${esc(o.parents)}</p><p>${esc(o.story)}</p>${chips(o.plants)}<p class="muted"><small>Source: ${esc(o.source)}</small></p></div>`).join(''),
       why: l => l.map(w => `<div class="card" id="${w.id}"><h2>${esc(w.title)}</h2><p>${esc(w.body)}</p>${list(w.examples)}${chips(w.plants)}</div>`).join('')
     }[cur[0]];
-    const list = L[cur[0]], one = list.find(x => x.id === story) || list[0];
+    const all = L[cur[0]], list = plus.limited() ? all.slice(0, FREE.stories) : all, one = list.find(x => x.id === story) || list[0];
     app.innerHTML = `<div class="tabs">${LORE.map(([k, l]) => `<a class="tab ${k === cur[0] ? 'on' : ''}" href="#/lore/${k}">${l}</a>`).join('')}</div>
       <p class="muted">${esc(cur[3])}</p>
-      <div class="names" role="group" aria-label="${esc(cur[2])}">${list.map(x => `<button class="chip ${x === one ? 'on' : ''}" data-story="${x.id}">${esc(x.name || x.title)}</button>`).join('')}</div>
+      <div class="names" role="group" aria-label="${esc(cur[2])}">${list.map(x => `<button class="chip ${x === one ? 'on' : ''}" data-story="${x.id}">${esc(x.name || x.title)}</button>`).join('')}${list.length < all.length ? `<button class="chip" data-plus>🔒 ${all.length - list.length} more with Plus</button>` : ''}</div>
       <div class="cap story">${body([one])}</div><p class="muted"><small>${esc(L.intro)}</small></p>`;
     const on = app.querySelector('.names .on'); if (on) { const n = on.parentNode; n.scrollLeft = on.offsetLeft - n.clientWidth / 2 + on.offsetWidth / 2; }
   }
@@ -365,6 +374,7 @@
         <label class="check"><input type="checkbox" id="pests"><span>Insects or eggs on the plant</span></label></div>
       <button class="primary" id="go">See my plant’s score</button><div id="res"></div>`;
     document.getElementById('go').onclick = () => {
+      if (!mayCheck()) return;
       const picked = F.symptoms.filter(s => document.querySelector(`#qs input[value="${s.id}"]`).checked);
       const pests = document.getElementById('pests').checked;
       const score = Math.max(5, 100 - picked.reduce((a, s) => a + s.weight, 0) - (pests ? 8 : 0));
