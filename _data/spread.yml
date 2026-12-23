@@ -81,7 +81,7 @@
   status: app_soon
 - id: patentlore
   kind: lore
-  name: PatentLore
+  name: BilkLore
   emoji: "🔎"
   color: "#B79BFF"
   accent: "#6B3FD4"   # purple from the app's own colors; add icon: once the app has one
