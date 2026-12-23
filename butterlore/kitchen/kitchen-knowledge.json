@@ -1499,7 +1499,7 @@
   },
   {
    "id": "mini-donuts",
-   "name": "Lil' Homies (mini cake donuts)",
+   "name": "Lil' Donies (mini cake donuts)",
    "kind": "donuts",
    "aliases": [
     "donut",
@@ -1510,6 +1510,13 @@
     "donut maker",
     "cake donuts",
     "baked donuts",
+    "lil donies",
+    "lil' donies",
+    "lil donie",
+    "lil' donie",
+    "donies",
+    "lil donies at homie",
+    "lil' donies at homie",
     "lil homies",
     "lil' homies",
     "lil homie",
@@ -1549,7 +1556,7 @@
     }
    ],
    "done": "Golden and the tops spring back when you touch them.",
-   "tip": "Lil' Homies, because they're made from home. Best with homemade strawberry jam (ask for it). Short on time? Store-bought strawberry icing works too: warm it a few seconds and dip the tops. Or toss them warm in cinnamon sugar. Times vary by maker, so check the first batch.",
+   "tip": "Lil' Donies, made at homie. Best with homemade strawberry jam (ask for it). Short on time? Store-bought strawberry icing works too: warm it a few seconds and dip the tops. Or toss them warm in cinnamon sugar. Times vary by maker, so check the first batch.",
    "src": [
     "wilton-donuts",
     "fda-flour"
@@ -1603,7 +1610,7 @@
     "nchfp-jam-store"
    ],
    "cuisine": "American",
-   "tip": "Don't cut the sugar in this one; it's what makes it set. Freezer jam isn't shelf-stable, so it always lives cold. Spoon it on Lil' Homies."
+   "tip": "Don't cut the sugar in this one; it's what makes it set. Freezer jam isn't shelf-stable, so it always lives cold. Spoon it on Lil' Donies."
   },
   {
    "id": "saute",
