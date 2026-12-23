@@ -604,7 +604,7 @@
   async function start() {
     const get = (u, o) => fetch(u, o).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
     try {
-      Object.assign(D, await get('content/core.json?v=1'));
+      Object.assign(D, await get('content/core.json?v=2'));
       base = D.history; D.history = today_({ items: [] });
       kitchen = D.recipes.filter((r) => !r.alcohol); bar = D.recipes.filter((r) => r.alcohol);
       extras = window.BL_RECIPES.filter((r) => WEB_ONLY[r.id]).map((r) => {
@@ -617,7 +617,7 @@
       go();
       // Let the first screen finish before fetching the long text, unless this page needs it now.
       if (!NEEDS.includes(route)) await new Promise((ok) => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 1200 }) : setTimeout(ok, 300)));
-      const [more, daily] = await Promise.all([get('content/more.json?v=1'), get('/butterlore/history.json').catch(() => ({ items: [] }))]);
+      const [more, daily] = await Promise.all([get('content/more.json?v=2'), get('/butterlore/history.json').catch(() => ({ items: [] }))]);
       D.recipes.forEach((r) => Object.assign(r, more.recipes[r.id])); D.guides.forEach((g) => Object.assign(g, more.guides[g.id]));
       base.forEach((h) => { h.sources = more.history[h.title]; });
       const had = D.history.length; D.history = today_(daily);
