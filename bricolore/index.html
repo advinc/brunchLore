@@ -1,12 +1,13 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="web">
 <head>
-<script id="bl-go">try{if(localStorage.getItem("lore.view")==="compact")location.replace("compact.html"+location.hash)}catch(e){}</script>
+<script id="bl-go">try{if(localStorage.getItem("lore.view")==="compact"&&location.search!=="?go")location.replace("compact.html")}catch(e){}</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BricoLore: make new from what you have</title>
-<meta name="description" content="BricoLore is a paper doll, sewing and crafts app for kids on iPhone, iPad and Apple Watch, free to play. Dress a doll in every size, print life-size patterns, cover a chair cushion, and learn fashion history. It is ads-free, and you do not need an account.">
+<meta name="description" content="Dress paper dolls, print life-size sewing patterns, learn crafts and fashion history. BricoLore works right in your browser on Android, a Chromebook or a computer, free of ads, and you do not need an account.">
 <meta name="referrer" content="no-referrer">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://brunchlore.com/bricolore/">
 <meta property="og:site_name" content="BrunchLore">
 <meta property="og:type" content="website">
@@ -16,55 +17,1046 @@
 <meta property="og:image" content="https://brunchlore.com/bricolore/img/icon.png">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#1E1B2E">
-<link rel="icon" href="/bricolore/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/bricolore/apple-touch-icon.png">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+:root{color-scheme:light dark;--cream:light-dark(#FFF8EC,#18151F);--card:light-dark(#FFFFFF,#221E2B);--ink:light-dark(#1E1B2E,#F5F0FF);--muted:light-dark(#5E5970,#BDB6CC);--line:light-dark(#EDE3D2,#3A3446);--top:#1E1B2E;
+--red:#E5484D;--orange:#E8731C;--yellow:#F5C02B;--green:#2A9259;--blue:#2F72D6;--indigo:#5B5BD6;--violet:#8E4EC6;--teal:#12A594;--pink:#D6409F}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16.5px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo,summary{font-family:"Space Grotesk",Inter,sans-serif}
+h1{font-size:clamp(32px,4.6vw,46px);line-height:1.08;margin:26px 0 6px}
+h2{font-size:22px;margin:0 0 8px}h3{font-size:18px;margin:12px 0 6px}
+p{margin:.3em 0 .8em}a{color:light-dark(#3D3BB0,#A9A6FF);font-weight:600}
+.lead{font-size:18px;color:var(--muted);max-width:62ch;margin:0 0 18px}
+.small,.hint{font-size:14px;color:var(--muted)}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+.top{background:var(--top);color:#FFF6E5;padding:16px 20px 14px}
+.top .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.logo{color:#FFF6E5;text-decoration:none;font-size:32px;font-weight:700;background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font-family:"Space Grotesk",Inter,sans-serif}.logo img{border-radius:9px;display:block}
+.why{background:none;border:0;padding:0 2px;color:#FFD43B;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer}
+#aboutDlg{max-width:440px;border:0;border-radius:20px;padding:22px;background:var(--card);color:var(--ink)}#aboutDlg::backdrop{background:rgba(30,27,46,.55)}#aboutDlg img{display:block;margin:0 auto 10px;border-radius:24px}#aboutDlg h3{margin:0 0 8px;text-align:center}.hatline{margin:0 0 6px;text-align:center;font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:20px;background:linear-gradient(90deg,#E5484D,#E8731C,#d9a400,#2A9259,#2F72D6,#8E4EC6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo b{background:linear-gradient(90deg,#ff6b6b,#ffa94d,#ffd43b,#69db7c,#4dabf7,#b197fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:#D6CFE6;font-size:14px}
+.rainbow{height:6px;background:linear-gradient(90deg,var(--red) 0 16.6%,var(--orange) 0 33.3%,var(--yellow) 0 50%,var(--green) 0 66.6%,var(--blue) 0 83.3%,var(--violet) 0)}
+.tabs{position:sticky;top:0;z-index:10;display:flex;overflow-x:auto;gap:4px;padding:8px 12px;background:var(--card);box-shadow:0 2px 10px rgba(30,27,46,.12);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:84px;min-height:48px;padding:6px 10px;border-radius:12px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;border-bottom:3px solid var(--c)}
+.tabs a svg{width:22px;height:22px;color:var(--c)}
+.tabs a[aria-current=page]{background:var(--c);color:#fff}.tabs a[aria-current=page] svg{color:#fff}
+main{max-width:1240px;margin:0 auto;padding:0 16px 40px}
+section.view{display:none}section.view.show{display:block}
+details.card{background:var(--card);border:2px solid var(--c,var(--line));border-radius:18px;margin:0 0 14px;overflow:hidden}
+details.card>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 16px;background:var(--c);color:var(--t,#fff);font-size:19px;font-weight:700}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:"";margin-left:auto;width:11px;height:11px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .2s;flex:none}
+details.card[open]>summary::after{transform:rotate(-135deg) translateY(-3px)}
+details.card.entry>summary::after{margin-left:12px}
+details.card>summary .sub{font:600 13px Inter,sans-serif;opacity:.92}
+.body{padding:14px 16px 16px}
+.c-red{--c:var(--red)}.c-orange{--c:var(--orange)}.c-yellow{--c:var(--yellow);--t:#2B2118}.c-green{--c:var(--green)}.c-blue{--c:var(--blue)}.c-indigo{--c:var(--indigo)}.c-violet{--c:var(--violet)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:99px;background:var(--ink);color:var(--cream);font:700 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.go{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.btn.sm{min-height:40px;padding:4px 12px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+select,input[type=text],input[type=number],input[type=search],textarea{min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:6px 10px;width:100%}
+input[type=color]{width:52px;height:44px;border:2px solid var(--line);border-radius:12px;padding:2px;background:var(--card)}
+label{font-weight:700;font-size:14px;display:block;margin:8px 0 3px}
+label.inl{display:flex;gap:8px;align-items:center;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 16px;align-items:start}
+.studio{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) minmax(0,280px);gap:16px;align-items:start}
+@media(max-width:1000px){.studio{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mid{grid-column:1/-1;order:-1}}
+@media(max-width:640px){.studio{grid-template-columns:minmax(0,1fr)}}
+.stage{background:#fff;color:#22172a;border-radius:14px;position:relative;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;max-height:76vh;touch-action:none;user-select:none}
+.v3{height:min(76vh,640px);background:radial-gradient(ellipse at 50% 30%,#ffffff,#ece6f6);border-radius:14px;touch-action:none;position:relative}
+.v3 canvas{display:block;width:100%;height:100%;border-radius:14px;cursor:grab}
+.v3 .msg{position:absolute;left:10px;right:10px;bottom:8px;font-size:13px;color:#5E5970;text-align:center;pointer-events:none}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:99px;overflow:hidden;flex:none}
+.seg button{border:0;background:transparent;min-height:40px;padding:4px 16px;font-weight:700;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--ink);color:var(--cream)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sw{width:42px;height:42px;border-radius:50%;border:3px solid var(--line);padding:0;cursor:pointer}
+.sw.on{border-color:var(--ink);outline:3px solid var(--yellow)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.ward button{font-size:13px;font-weight:700;padding:4px 4px 6px;border-radius:12px;border:2px solid var(--line);background:var(--card);cursor:pointer;min-height:44px;color:var(--ink)}
+.ward button:hover{border-color:var(--yellow)}
+.ward svg{display:block;margin:0 auto 2px;width:44px;height:44px}
+.patgrp{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--muted,#6b6470);margin:6px 0 -2px}
+.patbtn span{display:block;font-size:10px;line-height:1.1;padding:2px 1px;background:var(--card,#fff);color:var(--ink)}
+.patbtn{height:auto;border-radius:10px;padding:0;overflow:hidden;border:2px solid var(--line);cursor:pointer;background:none}
+.patbtn svg{display:block;width:100%;height:36px}
+.patbtn.on{outline:3px solid var(--yellow);border-color:var(--ink)}
+.samples{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.samples button{display:block;text-align:left;padding:6px;font-weight:700;border:2px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;color:var(--ink)}
+.samples svg{width:100%;height:auto;display:block;background:#fff;border-radius:10px}
+.patgrid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.patgrid{grid-template-columns:minmax(0,1fr)}}
+.meas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.meas .used label::after{content:" · used";color:var(--green);font-weight:800}
+.pview{background:#fff;color:#22172a;border-radius:12px;padding:8px;overflow:auto}
+.pview svg{display:block;width:100%;height:auto}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0}
+.steps li{counter-increment:s;position:relative;padding-left:40px;margin:8px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--c,var(--indigo));color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.c-yellow .steps li::before{color:#2B2118}
+.vers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.vers>div{border-radius:12px;padding:10px}
+.vers>div:nth-child(1){background:light-dark(#EAF7EF,#1F3328)}.vers>div:nth-child(2){background:light-dark(#FFF4E5,#3A2C1C)}.vers>div:nth-child(3){background:light-dark(#EAF1FD,#1D2940)}
+.vers ol{padding-left:20px;margin:4px 0}
+.tagp{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--yellow);color:#2B2118;margin:0 4px 4px 0}
+.tagp.adult{background:var(--red);color:#fff}
+.alert{background:light-dark(#FBF8F2,#26232F);border:1px solid light-dark(#E6E0D4,#3A3646);border-left:4px solid var(--red);border-radius:12px;padding:12px 14px;margin:0 0 14px}.nextstep{display:block;margin:16px 0 0 auto}.wardseg.steps5{display:grid;grid-template-columns:repeat(5,1fr)}.wardseg.steps5 button{padding-left:2px;padding-right:2px;white-space:nowrap}
+.symbols{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.symbols div{text-align:center;font-size:14px;font-weight:700}
+.symbols svg{width:58px;height:58px;display:block;margin:0 auto 4px;color:var(--ink)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--ink);color:var(--cream);font-size:14px}
+.dye{display:flex;flex-wrap:wrap;gap:8px}
+.dye span{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:99px;padding:4px 12px 4px 4px;font-size:14px;font-weight:700}
+.dye i{width:28px;height:28px;border-radius:50%;display:block}
+ul.links{padding-left:20px;margin:.3em 0}ul.links li{margin:5px 0}
+.photos{display:flex;gap:8px;flex-wrap:wrap}.photos img{width:92px;height:92px;object-fit:cover;border-radius:12px;border:2px solid var(--line)}
+.mydes{display:flex;flex-wrap:wrap;gap:6px}
+.prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;width:35%;background:linear-gradient(90deg,var(--red),var(--yellow),var(--green),var(--blue),var(--violet))}
+.lorebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.lorebar input{flex:1 1 220px;width:auto}
+.fchip{border:2px solid var(--c,var(--ink));background:var(--card);color:var(--ink);border-radius:99px;min-height:40px;padding:4px 14px;font-weight:700;cursor:pointer}
+.fchip[aria-pressed=true]{background:var(--c,var(--ink));color:#fff}
+.era{font:700 15px Inter,sans-serif;color:var(--muted);margin:18px 0 8px;display:flex;align-items:center;gap:10px}
+.era::after{content:"";flex:1;height:2px;background:var(--line)}
+.entry summary .when{font:600 13px Inter,sans-serif;opacity:.95;margin-left:auto;padding-left:10px;text-align:right}
+.entry .kind{display:inline-block;font-size:12px;font-weight:800;border:2px solid var(--c);border-radius:99px;padding:1px 9px;margin-right:6px}
+.entry .know{background:light-dark(#FFF7DB,#3A321A);border-radius:12px;padding:8px 12px;font-size:15px}
+.entry .src{font-size:14px}
+.letters{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.letters a{min-width:34px;min-height:34px;display:grid;place-items:center;border-radius:8px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:700;color:var(--ink)}
+dialog{border:3px solid var(--ink);border-radius:18px;background:var(--card);color:var(--ink);max-width:420px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(20,10,25,.5)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:10px 18px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw}
+.toast.show{opacity:1}
+.totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:15;width:56px;height:56px;border-radius:50%;border:3px solid #fff;color:#fff;cursor:pointer;display:grid;place-items:center;background:conic-gradient(var(--red),var(--orange),var(--yellow),var(--green),var(--blue),var(--violet),var(--red));box-shadow:0 4px 14px rgba(30,27,46,.35)}
+.totop svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.totop[hidden]{display:none}
+.pagebar{display:flex;justify-content:flex-end;gap:8px;margin:-8px 0 12px}
+details.group>.body{padding:12px 12px 2px}
+footer{max-width:1240px;margin:0 auto;padding:0 16px 40px;font-size:14px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:800}.stack td:empty{display:none}}
+.fig{margin:10px 0}.fig svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
+.brcols{display:grid;gap:6px;margin:10px 0}.brrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.brrow span{font-size:13px;font-weight:700;width:100%}.brrow .sw{width:30px;height:30px}
+.brprev{overflow-x:auto;margin:8px 0}.brprev svg{display:block;height:auto;width:100%;max-width:560px}
+.packs{margin-top:14px;border-top:2px dashed var(--line);padding-top:10px}.packgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pack{border-radius:14px;padding:10px 12px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card))}.pack b{display:block;font-family:'Space Grotesk',sans-serif}.pack span{font-size:14px;color:var(--muted)}
+.c-teal{--c:var(--teal)}.c-pink{--c:var(--pink)}
 
-<link rel="stylesheet" href="/assets/lore-app.css?v=1">
-<link rel="stylesheet" href="classic.css?v=1">
-<script>document.documentElement.classList.add("js")</script>
+/* tabs: every tab on one screen, no side scrolling */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;gap:4px;padding:6px 8px}
+.tabs a{min-width:0;padding:5px 2px;font-size:12px;flex:none}
+@media (max-width:640px){.tabs{position:static;grid-template-columns:repeat(3,1fr);gap:4px 4px;padding:6px}.tabs a{min-height:44px;font-size:12px;padding:4px 2px}.tabs a svg{width:20px;height:20px}}
+[hidden]{display:none!important}
+#charPick .fchip{min-height:36px;padding:2px 12px}
+#charPick{flex-direction:column;gap:8px}.cgrow .fchip{--c:var(--ink);border-width:1.5px;font-weight:600;min-height:32px}.cgchars .fchip{--c:var(--purple,#8E4EC6)}
+/* who switcher + mode bar */
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:light-dark(#EFEAF7,#2A2538);border-radius:14px;padding:4px;margin-bottom:8px}
+.who button{min-height:42px;border:0;border-radius:10px;background:none;font:700 15px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.who button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 4px rgba(30,27,46,.18);color:var(--violet)}
+.modebar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.modebar .btn{flex-direction:column;gap:2px;min-height:58px;padding:6px 4px;font-size:13px;line-height:1.15;border-radius:14px}.modebar .btn svg{width:22px;height:22px}
+details.more{display:inline-block}details.more>summary{list-style:none}details.more>summary::-webkit-details-marker{display:none}
+/* kid action bar */
+.kidbar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 6px}
+.kidbar .kb{min-height:52px;font-size:17px;border-radius:16px;background:var(--red);border-color:var(--red);color:#fff}.kidbar .kb svg{width:22px;height:22px}
+/* calm tabs: plain labels, one color only on the open tab */
+.tabs{gap:2px;padding:6px 8px;box-shadow:0 1px 0 var(--line,#E5DFD3)}
+.tabs a{border-bottom:0;font-weight:600;color:var(--muted,#5b5566);min-height:38px;flex-direction:row;justify-content:center;gap:5px;border-radius:99px}
+.tabs a svg{width:16px;height:16px;color:currentColor;opacity:.7}
+.tabs a[aria-current=page]{background:var(--ink);color:#fff}.tabs a[aria-current=page] svg{opacity:1;color:#fff}
+@media (max-width:640px){.tabs{grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 8px}.tabs a{flex-direction:row;gap:6px;min-height:42px;font-size:14px;padding:4px}.tabs a svg{display:block;width:18px;height:18px}}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.filebtn{cursor:pointer}
+.cvthumb{display:block;max-width:220px;max-height:180px;border-radius:12px;margin:10px 0;border:2px solid var(--line)}
+.cvdims{margin-top:4px}.cvdims .small{margin:2px 0 0}
+.cvprev svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto 8px}.cvlay svg{display:block;max-width:100%;max-height:300px;width:auto;height:auto;margin:6px auto}
+.cvbig{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.cvbig div{border-radius:14px;padding:10px 12px;background:color-mix(in srgb,var(--c) 12%,var(--card));border:2px solid var(--c)}.cvbig span{display:block;font-size:13px;font-weight:700;color:var(--muted)}.cvbig b{font-family:'Space Grotesk',sans-serif;font-size:24px}
+.cvai{margin:6px 0}.cvai ul{margin:2px 0 6px;padding-left:20px}
+.drawsvg{display:block;width:100%;max-width:420px;max-height:62vh;margin:0 auto 6px;border-radius:14px;border:2px solid var(--line,#E5DFD3);background:#fff;color:#2B2732}
+.drawsvg .drawin{stroke-dasharray:1;stroke-dashoffset:1;animation:drawin 1.1s ease forwards}
+@keyframes drawin{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.drawsvg .drawin{animation:none;stroke-dashoffset:0}}
+.drawcap{font-size:16px;font-weight:600;min-height:3em;margin:6px 0}
+#drawThumb{max-width:120px;max-height:120px;border-radius:10px;display:block;margin:6px 0}
+.stylegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.stylegrid div{border-left:4px solid var(--c);padding:4px 10px;border-radius:6px;background:light-dark(#FBF8F2,#26222F)}
+/* calm look: neutral cards, color only as a small dot */
+.top{padding:10px 16px}.top .in{align-items:center;justify-content:space-between;flex-wrap:nowrap}
+.why{font-size:13px;color:#D6CFE6;font-weight:600}
+.rainbow{height:3px}
+details.card{border:1px solid var(--line,#E5DFD3);border-radius:14px;margin:0 0 10px}
+details.card>summary{background:var(--card);color:var(--ink);min-height:48px;padding:8px 14px;font-size:16.5px;font-weight:600}
+details.card>summary::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,var(--violet));flex:none}
+details.card>summary::after{width:8px;height:8px;border-right-width:2px;border-bottom-width:2px;color:var(--muted,#7a7488)}
+details.card[open]>summary{border-bottom:1px solid var(--line,#E5DFD3)}
+details.card>summary .sub{color:var(--muted,#7a7488)}
+.entry summary .when{color:var(--muted,#7a7488)}
+.kidbar .kb{background:var(--card)!important;color:var(--ink)!important;border:1.5px solid var(--line,#D9D2E3)!important;font-size:16px;min-height:48px}
+.kidbar .kb:first-child{background:var(--ink)!important;color:var(--cream,#fff)!important;border-color:var(--ink)!important}
+.modebar .btn{min-height:52px;font-size:13px;border-width:1.5px}
+.totop{background:var(--ink);border:2px solid var(--card);width:48px;height:48px}
+.who button[aria-pressed=true]{color:var(--ink)}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--card)}.tabs a[aria-current=page] svg{color:var(--card)}
+.wardseg{display:flex;flex-wrap:wrap;margin-bottom:10px;border-radius:12px;border-width:1.5px}.wardseg button{flex:1 1 auto;min-height:38px;font-size:14px}
+.subnav{display:flex;justify-content:center;gap:6px;padding:8px 8px 0;max-width:1240px;margin:0 auto}
+.subnav:empty{display:none}
+.subnav a{padding:6px 16px;border-radius:99px;font:600 14px Inter,sans-serif;color:var(--muted,#6b6578);text-decoration:none;border:1px solid var(--line,#E5DFD3)}
+.subnav a[aria-current=page]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+
+/* tablet and iPad */
+@media (min-width:641px){.tabs{grid-template-columns:repeat(4,minmax(0,170px));justify-content:center}}
+@media (min-width:1001px){.studio{grid-template-columns:minmax(0,320px) minmax(0,1fr) minmax(0,300px)}}
+@media (min-width:760px) and (max-width:1000px){.studio{grid-template-columns:minmax(0,1fr) minmax(0,300px)}.studio>.mid{grid-column:1;grid-row:1 / span 3;order:0}.studio>:not(.mid){grid-column:2}}
+.native .needs-claude{display:none!important}
+/* iPad and other touch tablets look like the iPhone: one column, centered */
+@media (hover:none) and (min-width:641px){#stage{display:block;max-height:72svh;width:100%;margin:0 auto}}
+.native #stage{display:block;max-height:72svh;width:100%;margin:0 auto}
+@media (hover:none) and (min-width:641px){main,footer{max-width:680px}.studio{grid-template-columns:minmax(0,1fr)!important}.studio>.mid{grid-column:auto!important;grid-row:auto!important;order:-1!important}.studio>:not(.mid){grid-column:auto!important}.cols,.patgrid{grid-template-columns:minmax(0,1fr)}.top .in,.subnav{max-width:680px}}
+.native main,.native footer{max-width:680px}.native .studio{grid-template-columns:minmax(0,1fr)!important}.native .studio>.mid{grid-column:auto!important;grid-row:auto!important;order:-1!important}.native .studio>:not(.mid){grid-column:auto!important}.native .cols,.native .patgrid{grid-template-columns:minmax(0,1fr)}.native .top .in,.native .subnav{max-width:680px}
+
+
+/* card headers: each card keeps its own color, softly (tinted band, color edge, colored arrow) */
+details.card>summary{background:color-mix(in srgb,var(--c,var(--violet)) 13%,var(--card));border-left:5px solid var(--c,var(--violet));padding-left:12px}
+details.card>summary::after{color:var(--c,var(--violet));border-right-width:2.5px;border-bottom-width:2.5px}
+details.card[open]>summary{border-bottom:1px solid color-mix(in srgb,var(--c,var(--violet)) 35%,transparent)}
+@media (prefers-color-scheme:dark){details.card>summary{background:color-mix(in srgb,var(--c,var(--violet)) 24%,var(--card))}details.card>summary::before{box-shadow:0 0 8px var(--c,var(--violet))}}
+.logo img,#aboutDlg>img{border-radius:22%}
+#intro{width:min(420px,calc(100vw - 24px));max-height:calc(100svh - 24px);border:0;border-radius:24px;padding:0;background:var(--card);color:var(--ink);overflow:hidden}#intro::backdrop{background:rgba(14,11,10,.7)}
+.introskip:focus:not(:focus-visible){outline:none}.introskip{position:absolute;top:10px;right:12px;z-index:2;background:none;border:0;color:inherit;opacity:.65;font-weight:700;font-size:15px;padding:8px;cursor:pointer}
+.introview{overflow:hidden;touch-action:pan-y}.introtrack{display:flex;transition:transform .35s ease}.introtrack.drag{transition:none}
+.islide{flex:0 0 100%;box-sizing:border-box;padding:34px 24px 8px;text-align:center;max-height:calc(100svh - 110px);overflow:auto}.islide h3{margin:6px 0 8px;font-size:22px}.islide p{margin:0 0 10px;line-height:1.45}
+.iicon{display:block;margin:0 auto 10px;border-radius:22%;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.isteps,.itabs{text-align:left;margin:4px 0 10px;padding-left:22px;line-height:1.45}.isteps li{margin:0 0 6px}.itabs{list-style:none;padding:0}.itabs li{margin:0 0 9px;padding-left:10px;border-left:4px solid var(--c,#8E4EC6)}.itabs li:nth-child(1){--c:#F46036}.itabs li:nth-child(2){--c:#2E9E5B}.itabs li:nth-child(3){--c:#2F72D6}.itabs li:nth-child(4){--c:#7B4FBF}.itabs b{display:block}
+.wmock{width:150px;height:150px;margin:0 auto 12px;border-radius:26px;padding:14px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;color:#FFF6E3;background:linear-gradient(transparent 35%,rgba(0,0,0,.9)),url(icon.svg) center/cover;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.wmock .wk{font-size:9px;font-weight:800;letter-spacing:1.2px;color:#F2C14E}.wmock b{font-size:17px;line-height:1.15}.wmock .wh{font-size:9px;opacity:.8}.wmock .wr{display:block;width:40px;height:3px;border-radius:3px;margin:4px 0;background:linear-gradient(90deg,#D7263D,#F46036,#F2C14E,#2E9E5B,#2F72D6,#7B4FBF)}
+html.native .webonly{display:none}
+.introfoot{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 16px}.idots{display:flex;gap:7px}.idots i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.25}.idots i.on{opacity:.9}
+#tour{position:fixed;inset:0;z-index:60}.tourhole{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(14,11,10,.66);outline:3px solid #F2C14E;transition:all .3s ease;pointer-events:none}
+.tourtip{position:fixed;left:12px;right:12px;max-width:420px;margin:0 auto;background:var(--card);color:var(--ink);border-radius:18px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:top .3s ease}.tourtip p{margin:0 0 10px;font-size:16px;line-height:1.4}
+
+.hellorow{display:flex;gap:14px;align-items:center}.hellorow img{border-radius:22%;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}#hello .hatline{text-align:left;margin:0 0 6px;font-weight:700;font-size:18px}#hello{margin-top:12px}#hello .body{font-size:15px;line-height:1.45}#hello .hellorow{align-items:flex-start}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr)}
+.mustage{background:#120D0A;color:#FFF6E9;border-radius:14px;padding:18px 16px;min-height:160px;margin:4px 0 10px;background-image:radial-gradient(ellipse at 50% 0,rgba(255,228,170,.28),transparent 60%)}
+.mustage .mutitle{font-weight:700;color:#F5C232;margin:0 0 8px}.mustage .muline{margin:4px 0;font-size:18px;opacity:.55;transition:opacity .2s,transform .2s}.mustage .muline.on{opacity:1;transform:scale(1.06);transform-origin:left;color:#F5C232;font-weight:700}
+.mustage .small{color:#C9C1DC}
+/* runway contest */
+.rwtheme{display:grid;gap:4px;justify-items:start;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--pink) 10%,transparent);border-left:5px solid var(--pink);margin-bottom:12px}
+.rwtheme b{font:700 22px/1.2 'Space Grotesk',system-ui,sans-serif}
+.rwh{margin:4px 0 6px;font:700 20px/1.25 'Space Grotesk',system-ui,sans-serif}
+.kidbar.rw2{grid-template-columns:1fr 1fr}.kidbar .btn{text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.rwmini{width:150px;margin:6px auto;background:color-mix(in srgb,var(--ink) 5%,transparent);border-radius:14px}.rwmini svg,.rwm svg{display:block;width:100%;height:auto}
+.rwstage{position:relative;height:380px;border-radius:16px;overflow:hidden;margin:8px 0;background:radial-gradient(ellipse 60% 70% at 50% 0,#4a3a2e 0,#1a1410 70%);perspective:600px}
+.rwstage:before{content:"";position:absolute;left:-20%;right:-20%;bottom:0;height:46%;background:repeating-linear-gradient(90deg,#8a5a34 0 34px,#7a4e2c 34px 36px,#94643c 36px 70px,#6e4426 70px 72px);transform:rotateX(58deg);transform-origin:bottom}
+.rwspot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 30% 55% at 50% 72%,rgba(255,240,210,.28),transparent 70%)}
+.rwwalker{position:absolute;left:50%;bottom:5%;width:150px;margin-left:-75px;opacity:0;transform-origin:bottom center;animation:rwwalk 2.6s ease-in-out both}
+.rwwalker span{display:block;text-align:center;color:#fff;font:700 15px system-ui;text-shadow:0 1px 3px #000}
+.rwwalker .rwm{animation:rwbob .43s ease-in-out infinite alternate}
+@keyframes rwwalk{0%{opacity:0;transform:translateY(-120px) scale(.45)}12%{opacity:1}55%{transform:translateY(0) scale(1)}75%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-10px) translateX(160px) scale(.9)}}
+.rwwalker:last-of-type{animation-name:rwwalklast}
+@keyframes rwwalklast{0%{opacity:0;transform:translateY(-120px) scale(.45)}12%{opacity:1}55%,100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes rwbob{from{translate:0 0}to{translate:0 -4px}}
+@media (prefers-reduced-motion:reduce){.rwwalker,.rwwalker .rwm{animation:none;opacity:1;position:static;display:inline-block;margin:0;width:30%}.rwstage{display:flex;justify-content:center;align-items:flex-end;gap:2%}}
+.rwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.rwcard{position:relative;display:grid;gap:4px;justify-items:center;padding:10px;border:1.5px solid var(--line);border-radius:14px}
+.rwcard .rwm{width:110px}.rwcard.win{border-color:var(--yellow);background:color-mix(in srgb,var(--yellow) 12%,transparent)}
+.rwcrown{position:absolute;top:2px;right:8px;font-size:26px;color:var(--yellow)}
+.rwvote{grid-template-columns:1fr}.rwvote .rwcard{grid-template-columns:96px 1fr;justify-items:stretch;align-items:center;column-gap:10px}.rwvote .rwcard .rwm{width:96px;grid-row:span 4}
+.rwstars{display:flex;align-items:center;gap:1px;width:100%}.rwstars span{flex:1;font-size:13px;min-width:70px}
+.rwstars button{border:0;background:none;padding:2px 1px;font-size:20px;line-height:1;color:color-mix(in srgb,var(--ink) 25%,transparent);cursor:pointer;min-width:22px;min-height:30px}.rwstars button.on{color:var(--yellow)}
+#rwBar{position:fixed;left:50%;transform:translateX(-50%);white-space:nowrap;width:max-content;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px;align-items:center;max-width:calc(100% - 24px);padding:8px 8px 8px 14px;border-radius:99px;background:#1E1B2E;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.3);font-size:14px}
+#rwBar[hidden]{display:none}#rwBar>span{overflow:hidden;text-overflow:ellipsis;max-width:46vw}#rwBar .btn{min-height:36px;padding:6px 12px;border-radius:99px}
+/* hair */
+.loreimg{margin:6px 0 10px}.loreimg img{display:block;max-width:100%;max-height:260px;margin:0 auto;border-radius:10px;background:#fff}.loreimg figcaption{text-align:center;margin-top:4px}
+.swatches{display:flex;flex-wrap:wrap;gap:6px}.swatches .sw{width:34px;height:34px}.swatches .sw[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg,#fff) inset}
+details.sub{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}details.sub>summary{font-weight:700;cursor:pointer;padding:8px 0}
+.hsbust{max-width:300px;margin:0 auto;border-radius:16px;background:color-mix(in srgb,var(--ink) 5%,transparent);touch-action:auto}.hsbust.drawing{touch-action:none;outline:2px dashed var(--violet)}
+.hsbust svg{display:block;width:100%;height:auto}
+.hspres{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;max-height:330px;overflow:auto;padding:2px}
+.hsp{display:grid;gap:2px;justify-items:center;padding:4px;border:1.5px solid var(--line);border-radius:12px;background:none;color:var(--ink);font-size:12px;line-height:1.2;cursor:pointer;text-align:center}
+.hsp .hspi{width:100%}.hsp svg{display:block;width:100%;height:auto}
+.bgstage{display:block;width:100%;max-width:380px;margin:6px auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.bgstage .glow path:nth-child(2){filter:drop-shadow(0 0 6px #fff)}
+.bgstage .pulse{animation:bgp 1s ease-in-out infinite alternate}@keyframes bgp{from{opacity:.3}to{opacity:1}}
+.bgstage .nope{animation:bgn .35s}@keyframes bgn{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#bgLevels .fchip.won::after{content:" ✓";color:var(--green)}
+.bgprog{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.bgprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--yellow),var(--green),var(--blue),var(--violet));transition:width .3s}
+.gmaker .gm-pal{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.gm-sw{width:34px;height:34px;border-radius:50%;border:2px solid rgba(0,0,0,.15);cursor:pointer}.gm-sw[aria-checked="true"]{outline:3px solid var(--ink,#222);outline-offset:2px}
+.gm-grid{display:grid;grid-template-columns:repeat(var(--n),1fr);width:100%;max-width:420px;aspect-ratio:1;margin:10px 0;border:2px solid rgba(0,0,0,.25);touch-action:none;user-select:none}.gm-grid i{display:block;border:.5px solid rgba(0,0,0,.12)}
+.gm-count{display:block;margin-top:6px}.potview{max-width:300px;margin:0 auto 8px;background:linear-gradient(#f4efe6,#e7dccb);border-radius:14px}.potview svg{display:block;width:100%;height:auto}
+ul.sites{padding-left:1.1em}ul.sites li{margin:.35em 0}
+details.crosssub>summary{cursor:pointer;font-weight:600;margin:8px 0}
+pre.crossnotice{white-space:pre-wrap;font-size:12px;background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-x:auto}
+</style>
+<style>
+@font-face{font-family:Inter;src:url(/assets/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(/assets/fonts/space-grotesk-700-latin.woff2) format("woff2");font-weight:600 700;font-display:swap}
+.web .needs-claude{display:none!important}
+.bl-bar{background:var(--top);color:#FFF6E5}
+.web .top{padding:4px 20px 10px}
+@media(max-width:640px){.web .top{padding:0 14px 8px}.web .logo{font-size:26px}.web h1{font-size:26px;margin:12px 0 2px}.web .lead{font-size:16px;line-height:1.4;margin-bottom:8px}.web .pagebar{margin:0 0 8px}.web .pagebar .btn{padding:4px 12px;min-height:34px}.web footer{padding-top:4px}.web footer p{font-size:13px;line-height:1.4;margin:.2em 0 .5em}}
+#leave{max-width:360px;border:0;border-radius:20px;padding:22px;background:var(--card);color:var(--ink)}#leave::backdrop{background:rgba(30,27,46,.55)}#leave h3{margin:0 0 6px}#leave input{width:100%;margin:4px 0 14px}
+</style>
 <style>.bl-bar{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;height:34px;margin:0;padding:0;font:700 13px/1 system-ui,sans-serif}.bl-bar a{all:unset;box-sizing:border-box;cursor:pointer;color:inherit}.bl-bar .bl-home{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px 0 10px}.bl-home img{display:block;width:24px;height:24px;margin:0;border-radius:6px}.bl-view{display:flex;margin-right:8px;border:1px solid color-mix(in srgb,currentColor 45%,transparent);border-radius:14px;overflow:hidden}.bl-bar .bl-view a{padding:0 11px;height:26px;line-height:26px;font-size:12px}.bl-bar .bl-view a[aria-current]{background:color-mix(in srgb,currentColor 18%,transparent)}.bl-bar a:focus-visible{outline:3px solid #3b6fe0;outline-offset:-3px}@media print{.bl-bar{display:none}}</style>
-</head><body data-app="bricolore" data-tab="design" data-first>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
 <div class="bl-bar"><a class="bl-home" href="https://brunchlore.com/" aria-label="BrunchLore home"><img src="data:image/webp;base64,UklGRgoDAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSNYAAAABgCNJkmqnY9b9pCOw7PfO9uPbYjrTh3OgJWZZn/ZNt8B6Y8uIiAkAYMD2Uf92qRoXd8PeAWD4m7B186qAn5cNGICEciq5sx66S+MSCYbiWRsqILOeC5i15soKmjXfMlwpK+xGNzj8csahf2x35Qpc6XTEKpJzcC9Gom4XCr7Uv7fLaItbMRJ1P6BHqjg6VRXJ1d3+cMahfx3iRps4WVewrblylKx5ywzFszIjcKPnAoaEciy5sx66S9MSCYChcfmpgK83W0j4a8BBb3i3qGN52z/aBgwAVlA4IA4CAAAwCwCdASowADAAPm00lUgkIqIhI4oAgA2JagCxJUFZHlEMygl24l277xjWc5EB57OhXKW9StLP/n9sYMhxiLny6t8KFNhmY5+HY0suQBu0EuJ40lJ35oSiCik6VhQDXQuUAAD+/uONOpisxfPxve2ojkHgGifYDQk6D5uVlL18G/08PWN0uqPws+1U3kmN7CFGz3poorJhlE5xk63v+7DxZPS7m/YlyI+25GIrrv9rDofFlyBNxcg52CUi/IhsARLd+sm3aSUOSiE/DrbSeIzKJkMFJizfQzhvumJT9V8Tfc9WiXG9ixp8Sk0b8ffTkivbIGbawR/zWdvS22oG10RiOMxR1LCvOzXNh1vlaFVnVQnHcrKmgChpsfU7/k5bW47sJos0+flN+H35po+PjtMPW34b+2fPd+ezXi2e38r7NlX1vuMB5+VNAyvxgxg8qxa5Gl4zdCppeK70N9SZVYI2+H6JaHUrG1eP5Uyy8IEqeXAzGrc7vAT/tgsPgiJLIv2MSP5UTuaGA9FSVV7XsLD/eGMubIwUbUe9TOiusuWNCITX2lsSPso0gFp5+pJXMW8rqjo6HEXBVDQP8hP7qpZUnS9jCVdw33xTPSTxfd2TGMUhweAsibkmc3Efw3LlaHXheBITzhle2S9ZnWFXmO1yMsDX9/nHm+TEij+gstKJ3u9nTR8cXFCdtJbvIgAA" alt="" width="24" height="24">BrunchLore</a><span class="bl-view" role="group" aria-label="Page layout"><a href="./" aria-current="page" onclick="try{localStorage.setItem('lore.view','classic')}catch(e){}">Classic</a><a href="compact.html" onclick="try{localStorage.setItem('lore.view','compact')}catch(e){}">Compact</a></span></div>
-<main>
-<header class="brand"><a href="#design"><img src="img/icon.webp" width="40" height="40" alt="BricoLore app icon: a rainbow bucket hat on a stand under a spotlight"><h1>Brico<b>Lore</b></h1></a><p class="wide">Hats off to what you already have.</p><a class="inf" href="#about" aria-label="About BricoLore, Plus and privacy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.600v.1"/></svg></a></header>
-<section class="scr on" id="design"><nav class="pills" aria-label="Design"><a class="p" href="#dolls">Dolls</a><a class="p" href="#characters">Characters</a><a class="p" href="#hair">Hair</a><a class="p" href="#runway">Runway</a><a class="p" href="#music">Music</a></nav><div class="pane" id="dolls"><h2>Every age, every body</h2><p class="lead">Dress a paper doll, turn the outfit into a real sewing pattern, and give old things a new life.</p><details class="fold" open style="--c:#2F72D6"><summary>Dolls</summary><div class="fb"><div class="art"><img src="img/a-doll.webp" width="360" height="761" alt="A BricoLore paper doll in a dark suit and red tie"></div><div class="w"><p>Paper dolls for every age and size, 43 fabrics and prints, 54 characters, a hair studio with a braiding game, a runway contest, drawing and a music studio.</p><p>Little kids, big kids, teens and grown-ups, from slim to 3X. Pick the skin, hair, face shape and eyes. Then stretch the body by dragging, for real proportions or silly ones.</p>
-<p>Print the doll and its clothes to cut out, or save and share a picture.</p></div></div></details></div><div class="pane" id="characters" hidden><h2>54 characters, from a T. rex to a school bus</h2><details class="fold" open style="--c:#8E4EC6"><summary>Characters</summary><div class="fb"><div class="art"><img src="img/a-bus.webp" width="360" height="851" alt="A girl wearing a yellow school bus costume" loading=lazy></div><div class="w"><p>Switch the stage to a boy, one of 54 characters in six groups (holidays, fairy tales, animals, sea and space, heroes and jobs, and things that go), or a drawing you upload yourself. All characters are original, so they're safe to print on cards and costumes.</p></div></div></details></div><div class="pane" id="hair" hidden><h2>Hair studio and braiding</h2><details class="fold" open style="--c:#8E4EC6"><summary>Hair</summary><div class="fb"><div class="art"><img src="img/a-hair.webp" width="460" height="635" alt="A doll with an afro in the hair studio" loading=lazy><img src="img/a-braid.webp" width="460" height="536" alt="The braiding game: rows of red, blue and yellow braids on a head" loading="lazy"></div><div class="w"><p>34 hairstyles, from box braids, cornrows, twists, locs and Bantu knots to puffs, waves and fades. Mix your own or draw one, then put it on your doll. The braiding game teaches twists, three-strand, French and Dutch braids, cornrows, fishtails, comb coils and Bantu knots, then lets you braid a whole head.</p></div></div></details></div><div class="pane" id="runway" hidden><h2>Runway contest</h2><details class="fold" open style="--c:#D6409F"><summary>Runway</summary><div class="fb"><div class="art"><img src="img/a-runway.webp" width="620" height="589" alt="Leo wins a runway contest with 15 stars, Mia has 12" loading=lazy></div><div class="w"><p>Everyone styles a look for the same theme, the looks walk the runway, and everyone gives stars for color, creativity and theme. Play on one phone, or with invited friends through Game Center. Only friends you invite, or players in the same room, can join. There is not any chat, and photos are never sent. With Game Center you can also earn runway achievements and climb the runway wins leaderboard.</p></div></div></details></div><div class="pane" id="music" hidden><h2>Make a song</h2><details class="fold" open style="--c:#12A594"><summary>Music</summary><div class="fb"><div class="art"><div class="song" aria-hidden="true"><i style="--h:40%;--c:#E5484D"></i><i style="--h:70%;--c:#F08C2E"></i><i style="--h:55%;--c:#F5C232"></i><i style="--h:90%;--c:#2E9E5B"></i><i style="--h:62%;--c:#2F72D6"></i><i style="--h:100%;--c:#8E4EC6"></i><i style="--h:48%;--c:#E5484D"></i><i style="--h:80%;--c:#F08C2E"></i><i style="--h:66%;--c:#F5C232"></i><i style="--h:38%;--c:#2E9E5B"></i><i style="--h:74%;--c:#2F72D6"></i><i style="--h:52%;--c:#8E4EC6"></i></div></div><div class="w"><p>Pick a style, from lullaby and gospel to hip-hop and lo-fi, then add words: a Bible verse, your own lines, or a topic like friendship or snow days. BricoLore plays an original backing track and lights up each line as it goes. The music is made in the app; it never copies real songs.</p></div></div></details></div><div class="minis wide"><a class="mini cardlink" href="#daily" style="--c:#E5484D"><span>🌈</span><b>Something new every day</b></a><a class="mini cardlink" href="#watch" style="--c:#F08C2E"><span>⌚</span><b>On your Apple Watch</b></a><a class="mini cardlink" href="#why" style="--c:#2E9E5B"><span>💡</span><b>Why BricoLore?</b></a><a class="mini cardlink" href="#plus" style="--c:#2F72D6"><span>✨</span><b>Free to play, and Plus</b></a><a class="mini cardlink" href="#private" style="--c:#8E4EC6"><span>🔒</span><b>Private and kid-safe</b></a></div></section>
-<section class="scr" id="sew"><nav class="pills" aria-label="Sew"><a class="p" href="#patterns">Patterns</a><a class="p" href="#covers">Home covers</a></nav><div class="pane" id="patterns"><h2>Real patterns, printed at home</h2><p class="lead">Life-size patterns, home covers and ideas for remaking old clothes.</p><details class="fold" open style="--c:#F08C2E"><summary>Patterns</summary><div class="fb"><div class="art"><img src="img/a-pattern.webp" width="540" height="635" alt="Pick a pattern, a size and a paper, then download a life-size PDF" loading=lazy></div><div class="w"><p>Pick a pattern and a size, or type real measurements. BricoLore prints it at full size on home paper to tape together, or on one big sheet for a copy shop. It includes kids' plus sizes.</p></div></div></details></div><div class="pane" id="covers" hidden><h2>From a stained cushion to the sewing machine</h2><details class="fold" open style="--c:#E5484D"><summary>Home covers</summary><div class="fb"><div class="art"><img src="img/a-covers.webp" width="540" height="680" alt="Home covers in five steps: snap, look, buy, sew and print" loading=lazy></div><div class="w"><p>Measure a chair seat, stool, bench or pillow, and pick elastic, ties or an envelope back. You get how much fabric to buy, a cut list and the steps on one page. It takes about 10 minutes.</p></div></div></details></div><div class="minis wide"><a class="mini cardlink" href="#daily" style="--c:#E5484D"><span>🌈</span><b>Something new every day</b></a><a class="mini cardlink" href="#watch" style="--c:#F08C2E"><span>⌚</span><b>On your Apple Watch</b></a><a class="mini cardlink" href="#why" style="--c:#2E9E5B"><span>💡</span><b>Why BricoLore?</b></a><a class="mini cardlink" href="#plus" style="--c:#2F72D6"><span>✨</span><b>Free to play, and Plus</b></a><a class="mini cardlink" href="#private" style="--c:#8E4EC6"><span>🔒</span><b>Private and kid-safe</b></a></div></section>
-<section class="scr" id="craft"><nav class="pills" aria-label="Craft"><a class="p" href="#string">String</a><a class="p" href="#clay">Clay</a><a class="p" href="#rugs">Rugs</a></nav><div class="pane" id="string"><h2>Crafts that need almost nothing</h2><p class="lead">Knots, crochet, string games, clay pots and ovens, rug making and fabric care.</p><details class="fold" open style="--c:#E5484D"><summary>String</summary><div class="fb"><div class="art"><img src="img/a-string.webp" width="540" height="655" alt="String crafts: crochet, cat's cradle, friendship bracelets and knots" loading=lazy></div><div class="w"><p>Crochet, cat's cradle and string games from around the world, friendship bracelets, and knots like the square knot and bowline. Each one has drawn steps. There are also kid-safe recipes for laundry soap and plant dyes, with grown-up notes.</p></div></div></details></div><div class="pane" id="clay" hidden><h2>Clay: pots, ovens and your own designs</h2><details class="fold" open style="--c:#C96A12"><summary>Clay</summary><div class="fb"><div class="art"><img src="img/a-clay.webp" width="560" height="552" alt="A terracotta olla with a diamond pattern band" loading=lazy></div><div class="w"><p>Make salt dough or baking-soda clay, then pinch, coil and slab pots, and learn how the potter's wheel and kilns work. Read how clay ovens bake bread and pizza, from the tandoor and Iran's tanur to Naples and the Pueblo horno. Design your own pot or tile and save a picture to copy in clay.</p></div></div></details></div><div class="pane" id="rugs" hidden><h2>Rugs, from rag rugs to Persian carpets</h2><details class="fold" open style="--c:#12A594"><summary>Rugs</summary><div class="fb"><div class="art"><img src="img/a-rug.webp" width="560" height="551" alt="A Persian-style medallion rug in red, blue and ivory" loading=lazy></div><div class="w"><p>Braid a rag rug from old T-shirts, weave a mini rug on cardboard and try latch hook. Design a rug with mirror patterns and save the chart. Then visit the great rugs of the world, from the Pazyryk carpet and Iran's Ardabil carpets to Turkmen, Amazigh and Diné weaving.</p></div></div></details></div><div class="minis wide"><a class="mini cardlink" href="#daily" style="--c:#E5484D"><span>🌈</span><b>Something new every day</b></a><a class="mini cardlink" href="#watch" style="--c:#F08C2E"><span>⌚</span><b>On your Apple Watch</b></a><a class="mini cardlink" href="#why" style="--c:#2E9E5B"><span>💡</span><b>Why BricoLore?</b></a><a class="mini cardlink" href="#plus" style="--c:#2F72D6"><span>✨</span><b>Free to play, and Plus</b></a><a class="mini cardlink" href="#private" style="--c:#8E4EC6"><span>🔒</span><b>Private and kid-safe</b></a></div></section>
-<section class="scr" id="lore"><div class="pane" id="fashion"><h2>The fashion lore</h2><p class="lead">An encyclopedia of fashion history, styles, fabrics, the Silk Road and brands.</p><details class="fold" open style="--c:#5B5BD6"><summary>Find an entry</summary><div class="fb"><div class="art"><img src="img/a-lore.webp" width="540" height="585" alt="The fashion lore encyclopedia with topic chips for history, styles, fabrics and brands" loading=lazy></div><div class="w"><p>From the first threads to today's runways: styles like goth and K-pop, how fabrics are made, the Silk Road city by city, the textile lands of Iran, Uzbekistan, Bangladesh and more, and real cases of brands copying traditional designs. Every entry names its museum, university, government or nonprofit sources.</p>
-<p class="note">Sources include 4-H and university extension guides, the Metropolitan Museum of Art and other museums. They have not reviewed or endorsed BricoLore.</p></div></div></details></div><div class="minis wide"><a class="mini cardlink" href="#daily" style="--c:#E5484D"><span>🌈</span><b>Something new every day</b></a><a class="mini cardlink" href="#watch" style="--c:#F08C2E"><span>⌚</span><b>On your Apple Watch</b></a><a class="mini cardlink" href="#why" style="--c:#2E9E5B"><span>💡</span><b>Why BricoLore?</b></a><a class="mini cardlink" href="#plus" style="--c:#2F72D6"><span>✨</span><b>Free to play, and Plus</b></a><a class="mini cardlink" href="#private" style="--c:#8E4EC6"><span>🔒</span><b>Private and kid-safe</b></a></div></section>
+<header class="top"><div class="in">
+ <button class="logo" id="logoBtn" type="button" aria-haspopup="dialog" aria-label="BricoLore: show the welcome cards"><img src="icon.svg" alt="" width="36" height="36"><span>Brico<b>Lore</b></span></button>
+</div></header>
+<div class="rainbow" aria-hidden="true"></div>
+<nav class="tabs" id="nav" aria-label="Sections">
+ <a href="#design" data-g="design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 3 4 6l2 4 2-1v12h8V9l2 1 2-4-5-3a3 3 0 0 1-6 0z"/></svg>Design</a>
+ <a href="#patterns" data-g="patterns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 18M8.5 16.5 20 6"/></svg>Sew</a>
+ <a href="#crafts" data-g="crafts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M5 8c4 0 9 2 11 7M4.5 13c4-.5 8 1 9.5 5M8 4.5c3 1.5 6 5 6.5 9.5"/><path d="M17 16.5c2 1 3 2.5 3.5 4.5"/></svg>Craft</a>
+ <a href="#lore" data-g="lore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a2 2 0 0 0-2 2 2 2 0 0 0-2-2H4z"/><path d="M12 5v16"/></svg>Lore</a>
+</nav>
+<div class="subnav" id="subnav" role="group" aria-label="Pages in this section"></div>
 
+<main>
+<section class="view" id="v-design">
+ <h1>Design studio</h1>
+ <p class="lead">Pick a doll, dress it, draw on the clothes and print it to cut out.</p>
+ <div class="studio">
+  <div>
+   <details class="card c-orange"><summary>Pick your doll</summary><div class="body">
+    <div class="grid2"><div><label for="dollType">Who is the doll?</label><select id="dollType"></select></div><div><label for="bodySize">Body size</label><select id="bodySize"></select></div></div>
+    <label>Skin</label><div class="chips" id="skins"></div>
+    <div class="grid2"><div><label for="hairStyle">Hair</label><select id="hairStyle"></select></div><div><label for="hairColor">Hair color</label><input type="color" id="hairColor" value="#3b2417"></div></div>
+    <label for="faceShape">Face shape</label><select id="faceShape"></select>
+    <div class="grid2"><div><label for="eyeColor">Eye color</label><select id="eyeColor"><option value="#5a3a22">Brown</option><option value="#2e1d14">Dark brown</option><option value="#7a6a2e">Hazel</option><option value="#3f7a4a">Green</option><option value="#3f6fb0">Blue</option><option value="#6f7a86">Gray</option></select></div><div><label for="eyeShape">Eye shape</label><select id="eyeShape"><option value="almond">Almond</option><option value="round">Round</option><option value="big">Big and bright</option><option value="cat">Cat-eye</option><option value="sleepy">Sleepy</option></select></div></div>
+   </div></details>
+   <details class="card c-yellow"><summary>Wardrobe</summary><div class="body">
+    <div class="seg wardseg" id="wardSeg" role="group" aria-label="Wardrobe"><button type="button" data-g="ward" class="on">Clothes</button><button type="button" data-g="wardHats">Hats</button><button type="button" data-g="wardWraps">Wraps</button><button type="button" data-g="wardJewel">Jewelry</button><button type="button" data-g="wardCostume">Costumes</button></div>
+    <div class="grid3 ward" id="ward"></div>
+    <div class="grid3 ward" id="wardHats" hidden></div>
+    <div id="wardWrapsBox" hidden><div class="grid3 ward" id="wardWraps"></div><p class="small">Hijabs, turbans, gele and head scarves are worn for faith, culture, celebration, sun and style all over the world. Learn more in the <a href="#lore">Lore</a> tab.</p></div>
+    <div class="grid3 ward" id="wardJewel" hidden></div>
+    <div class="grid3 ward" id="wardCostume" hidden></div>
+   </div></details>
+  </div>
+  <div class="mid">
+   <details class="card c-blue" open><summary>Your doll <span class="sub" id="viewName">on paper</span></summary><div class="body">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="seg" role="group" aria-label="View" hidden style="display:none"><button id="v2d" class="on">Paper</button><button id="v3d">3D</button></div><span class="small" id="stageHint">Tap clothes to pick them. Drag to move.</span></div>
+    <div class="who" id="who" role="group" aria-label="Who is on the stage"><button type="button" data-w="girl" aria-pressed="true">Girl</button><button type="button" data-w="boy" aria-pressed="false">Boy</button><button type="button" data-w="char" aria-pressed="false">Character</button><button type="button" data-w="own" aria-pressed="false">My own</button></div>
+    <input type="file" id="ownPic" accept="image/*" hidden>
+    <div class="chips" id="charPick" hidden style="margin:8px 0"></div>
+    <div class="stage" id="stage2"><svg id="stage" viewBox="0 0 360 600" aria-label="Paper doll and clothes"></svg></div>
+    <div class="v3" id="stage3" hidden><div class="msg">Drag to turn. Scroll or pinch to zoom.</div></div>
+    
+    <div class="modebar" role="group" aria-label="What your finger does">
+     <button class="btn on" id="mMove" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>Move clothes</button>
+     <button class="btn ghost" id="mDraw" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l5 5L9 20H4v-5z"/></svg>Draw on clothes</button>
+     <button class="btn ghost" id="mBody" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v7M7 11h10M9 22l3-7 3 7"/></svg>Stretch body</button>
+    </div>
+    <div class="tools" id="tools2">
+     <button class="btn sm ghost" id="bUndo" type="button">Undo</button>
+     <button class="btn sm ghost" id="bRedo" type="button">Redo</button>
+     <button class="btn sm ghost" id="bDel" type="button">Delete piece</button>
+     <button class="btn sm ghost" id="bodyReset" type="button" hidden>Normal body</button>
+     <details class="more"><summary class="btn sm ghost">More</summary><div class="row" style="margin-top:6px">
+      <button class="btn sm ghost" id="bCopy" type="button">Copy</button>
+      <button class="btn sm ghost" id="bPaste" type="button">Paste</button>
+      <button class="btn sm ghost" id="bDup" type="button">Duplicate</button>
+      <button class="btn sm ghost" id="bFwd" type="button">Bring to front</button>
+      <button class="btn sm ghost" id="bBack" type="button">Send to back</button>
+      <button class="btn sm ghost" id="bSnap" type="button">Snap onto doll</button>
+     </div></details>
+    </div>
+    <div class="kidbar"><button class="btn kb" id="kPrint" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>Print</button><button class="btn kb" id="kSave" type="button" style="background:var(--green);border-color:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>Save</button><button class="btn kb" id="kShare" type="button" style="background:var(--blue);border-color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg>Share</button></div>
+   </div></details>
+  </div>
+  <div>
+   <details class="card c-green"><summary>Fabric &amp; prints</summary><div class="body">
+    <p class="small" id="selName">Pick a piece of clothing on the doll.</p>
+    <div class="row"><div><label for="c1">Main color</label><input type="color" id="c1" value="#2f72d6"></div><div><label for="c2">Print color</label><input type="color" id="c2" value="#ffffff"></div></div>
+    <label>Fabric and print</label><div class="grid3" id="pats"></div>
+    <label for="fabFile">Your own drawing or photo as fabric</label><input type="file" id="fabFile" accept="image/*">
+   </div></details>
+   <details class="card c-indigo"><summary>Draw on clothes</summary><div class="body">
+    <div class="row"><input type="color" id="penColor" value="#22172a" aria-label="Pen color"><select id="penSize" aria-label="Pen size" style="width:auto;flex:1"><option value="2">Thin pen</option><option value="4" selected>Marker</option><option value="9">Big brush</option></select></div>
+    <p class="small">Press Draw under the doll, then draw on the picked piece. Lines stay inside the clothes and show on paper.</p>
+   </div></details>
+   <details class="card c-violet"><summary>Print it</summary><div class="body">
+    <div class="grid2"><div><label for="paper">Paper</label><select id="paper"><option value="letter">Letter</option><option value="a4">A4</option></select></div><div><label for="copies">Copies of each</label><select id="copies"><option>1</option><option>2</option><option>3</option></select></div></div>
+    <label class="inl"><input type="checkbox" id="coloring"> Coloring-page version</label>
+    <div class="row" style="margin-top:8px"><button class="btn go" id="bPrint">Make print sheet (PDF)</button></div>
+    <p class="small" id="printMsg"></p>
+   </div></details>
+  </div>
+ </div>
+ <details class="card c-red"><summary>My designs</summary><div class="body">
+  <div class="row"><input type="text" id="desName" placeholder="Name your design" style="width:220px;flex:1"><button class="btn" id="bSave">Save</button><button class="btn ghost" id="bNew">Start over</button></div>
+  <div class="mydes" id="mydes" style="margin-top:8px"></div><p class="small" id="saveMsg"></p>
+ </div></details>
+ <details class="card c-orange"><summary>Sample outfits</summary><div class="body">
+  <p class="small">Tap one to dress your doll, then change anything. For the real history behind these looks, open the <a href="#lore">Lore</a> tab.</p>
+  <div class="samples" id="samples"></div>
+ </div></details>
+</section>
+
+<section class="view" id="v-draw">
+ <h1>How to draw</h1>
+ <p class="lead">Learn to draw faces, bodies, hands, hair and clothes one line at a time, in anime, comic or realistic style. Or ask for anything: type it, say it, or snap a picture.</p>
+ <details class="card c-red needs-claude" open><summary>Draw anything</summary><div class="body">
+  <p>Type it, say it, or snap a picture, and get the steps.</p>
+  <div class="row"><input type="text" id="drawQ" maxlength="200" placeholder="Type or speak: a girl in an emo outfit" aria-label="What to draw" style="flex:1 1 220px"><button class="btn sm ghost" id="drawMic" type="button">Speak</button></div>
+  <div class="row" style="margin-top:8px"><label class="btn sm ghost" for="drawPhoto">Upload or snap a picture</label><input type="file" id="drawPhoto" accept="image/*" hidden><button class="btn sm ghost" id="drawClear" type="button" hidden>Remove picture</button>
+   <label class="small">Style <select id="drawStyle"><option value="anime and manga">Anime and manga</option><option value="American comic book">Comic book</option><option value="cute chibi">Chibi</option><option value="realistic sketch">Realistic</option><option value="fashion illustration">Fashion illustration</option><option value="simple cartoon for little kids">Easy (little kids)</option></select></label></div>
+  <img id="drawThumb" alt="Your picture" hidden>
+  <div class="chips" id="drawIdeas" style="margin-top:8px"><span class="small" style="align-self:center">Body parts:</span><button class="fchip" type="button" style="--c:var(--red)">eyes</button><button class="fchip" type="button" style="--c:var(--orange)">nose</button><button class="fchip" type="button" style="--c:var(--pink)">lips</button><button class="fchip" type="button" style="--c:var(--yellow)">ears</button><button class="fchip" type="button" style="--c:var(--green)">hands</button><button class="fchip" type="button" style="--c:var(--teal)">feet</button><button class="fchip" type="button" style="--c:var(--blue)">arms</button><button class="fchip" type="button" style="--c:var(--indigo)">legs</button><button class="fchip" type="button" style="--c:var(--violet)">a whole body</button></div>
+  <p style="margin-top:10px"><button class="btn" id="drawGo" type="button">Show me how</button></p>
+  <p class="small" id="drawMsg" aria-live="polite"></p>
+  <div id="drawOut"></div>
+ </div></details>
+ <details class="card c-orange"><summary>Step-by-step lessons</summary><div class="body">
+  <div class="chips" id="drawPick"></div>
+  <div id="drawLessons"></div>
+ </div></details>
+ <div class="cols">
+ <details class="card c-violet"><summary>Drawing styles, side by side</summary><div class="body">
+  <div class="stylegrid">
+   <div style="--c:var(--red)"><b>Anime and manga</b><br>Big shiny eyes set low on the face, tiny nose and mouth, pointy chin, hair in sharp clumps, clean even lines, flat "cel" shadows.</div>
+   <div style="--c:var(--orange)"><b>American comic</b><br>Bold heroic bodies, square jaws, strong muscles, thick black shadows, lots of action poses and dramatic angles.</div>
+   <div style="--c:var(--yellow)"><b>Chibi</b><br>Only 2 to 3 heads tall! Giant head, tiny body, stubby hands and feet. Perfect for stickers and cute characters.</div>
+   <div style="--c:var(--green)"><b>Realistic</b><br>Real proportions: eyes halfway down the head, 7½ heads tall. Soft shading, no outlines on the light side.</div>
+   <div style="--c:var(--blue)"><b>Fashion illustration</b><br>9 heads tall with extra-long legs so the clothes show off. Loose, quick lines and bold color on the outfit.</div>
+   <div style="--c:var(--indigo)"><b>Cartoon</b><br>Simple shapes, big expressions, few details. Great for little kids and for making your own character.</div>
+  </div>
+  <p class="small" style="margin-top:8px">Want outfits to draw? The Lore tab has styles like emo, goth, K-pop and streetwear, each with a "How to draw it" tip.</p>
+ </div></details>
+ <details class="card c-teal"><summary>Tips from real artists</summary><div class="body">
+  <ol class="steps">
+   <li><b>Draw light first.</b> Guide lines should be so light you can erase them. Press harder only for the final lines.</li>
+   <li><b>Shapes before details.</b> Circles, ovals and boxes first. Eyelashes and buttons last.</li>
+   <li><b>Use your whole arm</b> for long lines, not just your wrist.</li>
+   <li><b>Draw from life.</b> Ask someone to sit still for 2 minutes, or draw your own hand.</li>
+   <li><b>Flip it.</b> Look at your drawing in a mirror. Mistakes jump out!</li>
+  </ol>
+  <p><b>Free lessons and sources</b></p>
+  <ul class="links src">
+   <li><a href="https://www.masterclass.com/articles/step-by-step-fashion-drawings-how-to-draw-a-fashion-figure-in-10-steps">MasterClass: fashion figure in 10 steps</a></li>
+   <li><a href="https://www.dummies.com/how-to/content/proportions-in-fashion-drawing.html">Dummies: proportions in fashion drawing</a></li>
+   <li><a href="https://design.tutsplus.com/tutorials/how-to-draw-anime-heads-and-faces--cms-31884">Envato Tuts+: anime heads and faces</a></li>
+   <li><a href="https://www.animeoutline.com/how-to-draw-anime-face-structure/">AnimeOutline: anime face structure</a></li>
+   <li><a href="https://en.wikipedia.org/wiki/Figure_drawing">Wikipedia: figure drawing and proportions</a></li>
+   <li><a href="https://en.wikipedia.org/wiki/Chibi_(style)">Wikipedia: chibi style</a></li>
+  </ul>
+ </div></details>
+ </div>
+</section>
+
+<section class="view" id="v-runway">
+ <h1>Runway contest</h1>
+ <p class="lead">Everyone styles a look for the same theme. Then the looks walk the runway and everyone gives stars.</p>
+ <details class="card c-pink" open><summary>Play</summary><div class="body" id="rwBox"></div></details>
+</section>
+<div id="rwBar" hidden role="status"><span><i></i>: <b></b></span><a class="btn" href="#runway" id="rwBarGo">Back to the runway</a></div>
+<section class="view" id="v-hair">
+ <h1>Hair studio</h1>
+ <p class="lead">Try braids, twists, locs, puffs, waves and more. Mix your own style, draw it, or learn to braid.</p>
+ <details class="card c-violet" open><summary>Make a hairstyle</summary><div class="body">
+  <div class="hsbust" id="hsBust"></div>
+  <div class="kidbar rw2"><button type="button" class="btn" id="hsWear">Doll wears it</button><button type="button" class="btn ghost" id="hsRandom">Surprise me</button></div>
+  <label>Styles to try</label><div class="hspres" id="hsPresets"></div>
+  <label>Mix your own: top of the head</label><div class="chips" id="hsFront"></div>
+  <label>Length and back</label><div class="chips" id="hsBack"></div>
+  <label>Ends</label><div class="chips" id="hsEnds"></div>
+  <label>Extras</label><div class="chips" id="hsAcc"></div>
+  <label>Hair color</label><div class="swatches" id="hsColors"></div>
+  <label class="inl"><input type="checkbox" id="hsMix"> Mix the second color into braids, locs and twists</label>
+  <div class="grid2"><div><label for="hsC2">Beads, ribbons and extras</label><input type="color" id="hsC2" value="#E5484D"></div><div><label for="hsName">Name your style</label><input type="text" id="hsName" maxlength="40" placeholder="My style"></div></div>
+  <details class="sub"><summary>Draw your own hair</summary>
+   <label class="inl"><input type="checkbox" id="hsDrawOn"> Draw on the head</label>
+   <div class="chips" id="hsBrush" role="group" aria-label="Brush"><button type="button" class="fchip" data-v="strand">Strands</button><button type="button" class="fchip" data-v="curl">Curls</button><button type="button" class="fchip" data-v="braid">Braid</button><button type="button" class="fchip" data-v="twist">Twist</button><button type="button" class="fchip" data-v="loc">Loc</button></div>
+   <label for="hsSize">Thickness</label><input type="range" id="hsSize" min="3" max="22" value="9" style="width:100%">
+   <div class="row"><button type="button" class="btn ghost" id="hsUndo">Undo</button><button type="button" class="btn ghost" id="hsClear">Clear drawing</button><button type="button" class="btn ghost" id="hsOff">Doll's first hair</button></div>
+  </details>
+ </div></details>
+ <details class="card c-teal"><summary>Braid it! (game)</summary><div class="body">
+  <div class="chips" id="bgLevels" role="group" aria-label="Level"></div>
+  <p id="bgHow"></p>
+  <svg class="bgstage" id="bgStage" viewBox="0 0 360 460" role="img" aria-label="Braiding practice"></svg>
+  <div class="row" style="align-items:center"><div class="bgprog" style="flex:1"><i id="bgProg"></i></div><span class="small" id="bgCount"></span></div>
+  <div class="row"><label class="inl"><input type="checkbox" id="bgYarn" checked> Practice colors (like yarn)</label><button type="button" class="btn ghost" id="bgRestart">Start over</button><button type="button" class="btn ghost" id="bgBeads" hidden>Beads on / off</button></div>
+  <p class="small"><b>For real hair:</b> <span id="bgReal"></span></p>
+ </div></details>
+ <details class="card c-orange"><summary>Kind hands and hair history</summary><div class="body">
+  <h3>Before you braid someone's hair</h3>
+  <ul><li>Ask first. Hair belongs to the person it grows on.</li><li>Practice on yarn: tape three pieces to a table and braid them.</li><li>Snug, not tight. Braids pulled too tight can hurt and can make hair fall out over time. Doctors call this traction alopecia.</li><li>Stop if it hurts, and ask a grown-up to help with small parts and long sessions.</li></ul>
+  <h3>Where styles come from</h3>
+  <ul><li><b>Cornrows</b> and other braids close to the scalp have been worn in Africa for thousands of years. Braided styles appear in ancient art from the region.</li>
+  <li><b>Bantu knots</b> are named after the Bantu-speaking peoples of central and southern Africa. Some people call them Zulu knots.</li>
+  <li><b>Locs</b> show up in many places and times, from ancient Egypt to holy men in India to the Rastafari movement that began in Jamaica in the 1930s.</li>
+  <li><b>The Afro</b> became a symbol of Black pride in the United States in the 1960s and 1970s.</li>
+  <li><b>Finger waves</b> were a favorite in the 1920s and 1930s.</li>
+  <li><b>The CROWN Act:</b> many U.S. states now have laws that protect people from being treated unfairly at school or work because of natural hairstyles such as braids, locs and twists. California passed the first one in 2019.</li></ul>
+  <p class="small">Sources: Smithsonian National Museum of African American History and Culture; American Academy of Dermatology (traction alopecia); The CROWN Coalition.</p>
+ </div></details>
+</section>
+<section class="view" id="v-music">
+ <h1>Music studio</h1>
+ <p class="lead">Name a song you like, pick a style, and BricoLore makes a brand-new instrumental in that style. Then add words: a Bible verse, your own, or a song about anything.</p>
+ <details class="card c-violet" open><summary>Make a song</summary><div class="body">
+  <div class="seg wardseg steps3" id="muSteps" role="group"><button type="button" class="on" data-p="1">1 Sound</button><button type="button" data-p="2">2 Words</button><button type="button" data-p="3">3 Play</button></div>
+  <div class="tabpanel" data-p="1">
+   <div class="needs-claude"><label for="muSong">A song you like (optional)</label>
+   <div class="row"><input type="text" id="muSong" maxlength="120" placeholder="Song name and singer" style="flex:1;min-width:0"><button type="button" class="btn" id="muMatch">Match the style</button></div>
+   <p class="small" id="muMatchMsg">BricoLore makes a new tune in the same style. It never copies the song.</p></div>
+   <label>Style</label><div class="chips" id="muStyle"></div>
+   <div class="grid2"><div><label for="muMood">Mood</label><select id="muMood"><option value="calm">Calm</option><option value="happy">Happy</option><option value="hype">Hype</option></select></div>
+   <div><label for="muKey">Key</label><select id="muKey"></select></div></div>
+   <label for="muBpm">Speed: <span id="muBpmV">112</span> beats a minute</label><input type="range" id="muBpm" min="60" max="140" step="1" value="112" style="width:100%">
+  </div>
+  <div class="tabpanel" data-p="2" hidden>
+   <div class="who" id="muWords" role="group" aria-label="Words"><button type="button" data-w="none" aria-pressed="true">No words</button><button type="button" data-w="bible" aria-pressed="false">Bible verse</button><button type="button" data-w="own" aria-pressed="false">My words</button><button type="button" data-w="topic" aria-pressed="false">A topic</button></div>
+   <div id="muVerseBox" hidden><label for="muVerse">Verse (King James Version)</label><select id="muVerse"></select></div>
+   <div id="muOwnBox" hidden><label for="muOwn">Your words, one line each</label><textarea id="muOwn" rows="6" maxlength="800" placeholder="Write your song here.&#10;One line for each line you sing." style="width:100%"></textarea></div>
+   <div id="muTopicBox" hidden><label for="muTopic">What is the song about?</label><div class="chips" id="muTopicChips"></div>
+    <div class="row needs-claude"><input type="text" id="muTopic" maxlength="80" placeholder="Or type your own topic" style="flex:1;min-width:0"><button type="button" class="btn" id="muWrite">Write the words</button></div><p class="small" id="muTopicMsg"></p></div>
+  </div>
+  <div class="tabpanel" data-p="3" hidden>
+   <div class="mustage" id="muLyrics"></div>
+   <label class="inl"><input type="checkbox" id="muVoice"> Read the words out loud as it plays</label>
+   <div class="kidbar"><button type="button" class="btn" id="muPlay">Play</button><button type="button" class="btn" id="muSave">Save song</button></div>
+   <p class="small">The music is made by BricoLore, so it's yours to share. Saves a WAV sound file, plus the words.</p>
+  </div>
+ </div></details>
+</section>
+<section class="view" id="v-patterns">
+ <h1>Life-size patterns</h1>
+ <p class="lead">Pick a pattern and a size, or type real body measurements: around the waist, chest, hips and head. Print on home paper, tape, cut, sew.</p>
+ <div class="patgrid">
+  <div>
+   <details class="card c-orange" open><summary>1. Pick a pattern</summary><div class="body">
+    <label for="pType">Pattern</label>
+    <select id="pType"><option value="tee">T-shirt (short sleeves)</option><option value="longtee">Long-sleeve top</option><option value="tunic">Tunic</option><option value="dress">T-shirt dress</option><option value="skirt">A-line skirt (elastic waist)</option><option value="gathered">Gathered skirt (easiest)</option><option value="pants">Pull-on pants</option><option value="shorts">Pull-on shorts</option><option value="hat">Bucket hat</option><option value="tote">Tote bag</option></select>
+    <label for="pGroup">Who is it for?</label>
+    <select id="pGroup"><option value="kids">Kids (sizes 2–16)</option><option value="kidsplus">Kids plus and husky (8½–20½, 2X)</option><option value="misses">Teens and women (Misses 6–20)</option><option value="plus">Women's plus (18W–26W)</option><option value="men">Teens and men (chest 34–48)</option></select>
+    <div class="grid2"><div><label for="pSize">Size</label><select id="pSize"></select></div><div><label for="pUnit">Units</label><select id="pUnit"><option value="in">Inches</option><option value="cm">Centimeters</option></select></div></div>
+    <div class="row" style="margin-top:12px"><select id="pPaper" style="width:auto" aria-label="Paper size"><option value="letter">Letter paper</option><option value="a4">A4 paper</option><option value="big">Copy shop: one big sheet</option></select><button class="btn go" id="bPat">Download life-size PDF</button></div>
+    <p class="small" id="patMsg"></p>
+   </div></details>
+   <details class="card c-green"><summary>2. Body measurements</summary><div class="body">
+    <p class="small">Filled in from a typical pattern size chart. Measure with a soft tape and change them. Ones marked <b>used</b> shape this pattern.</p>
+    <div class="meas" id="meas"></div>
+   </div></details>
+  </div>
+  <div>
+   <details class="card c-blue"><summary>3. Your pattern pieces</summary><div class="body"><div class="pview" id="pview"></div>
+    <p class="small">Solid line = cut. Dashed = sew. Seam allowance 3/8 in (1 cm), hems 1 in (2.5 cm). Line the arrow up with the fabric's straight edge. For more styles drafted to your measurements, try open-source <a href="https://freesewing.org">FreeSewing</a>.</p></div></details>
+   <details class="card c-violet"><summary>How to measure</summary><div class="body">
+    <div class="v3" id="measure3" style="height:min(60vh,460px)"><div class="msg">Drag to turn the body. Each colored ring is a measurement.</div></div>
+    <ul class="small" id="howMeasure" style="padding-left:18px;margin-top:10px"></ul>
+   </div></details>
+   <details class="card c-yellow"><summary>How to sew it</summary><div class="body"><ol class="steps" id="howto"></ol></div></details>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-covers">
+ <h1>Home covers</h1>
+ <p class="lead">Snap a stained chair cushion, a chair back, a stool or a pillow. Check three sizes, pick a style, and print one PDF with fabric amounts, a cut list and steps. About 10 minutes from photo to sewing machine.</p>
+ <details class="card c-red" open><summary>1. Snap it and size it</summary><div class="body">
+  <div class="alert needs-claude"><b>Photo tip:</b> shoot the cushion or chair straight on. Put a sheet of printer paper or a tape measure next to it so sizes are easier to guess. No people in the picture, please.</div>
+  <div class="row needs-claude"><label class="btn go filebtn" for="cvPhoto">Take or add a photo</label><input type="file" id="cvPhoto" accept="image/*" capture="environment" class="vh"><button class="btn" id="cvAi" disabled>Read my photo</button></div>
+  <img id="cvThumb" class="cvthumb" alt="Your furniture photo" hidden>
+  <p class="small" id="cvAiMsg">Or skip the photo: pick what it is and type the sizes.</p>
+  <div id="cvAiOut" class="cvai"></div>
+  <div class="grid2">
+   <div><label for="cvItem">What are you covering?</label><select id="cvItem"></select></div>
+   <div><label for="cvN">How many?</label><input type="number" id="cvN" value="4" min="1" max="20" inputmode="numeric"></div>
+  </div>
+  <div class="grid2"><div><label for="cvShape">Shape</label><select id="cvShape"></select></div><div><label for="cvUnits">Units</label><select id="cvUnits"><option value="in">Inches</option><option value="cm">Centimeters</option></select></div></div>
+  <div class="grid3 cvdims" id="cvDims"></div>
+  <label for="cvStyle">Style</label><select id="cvStyle"></select>
+ </div></details>
+ <div class="cols">
+  <details class="card c-orange"><summary>2. Pick a look</summary><div class="body">
+   <div id="cvPrev" class="cvprev"></div>
+   <div class="grid3"><div><label for="cvPrint">Print</label><select id="cvPrint"></select></div><div><label for="cvC1">Main color</label><input type="color" id="cvC1" value="#2F72D6"></div><div><label for="cvC2">Second color</label><input type="color" id="cvC2" value="#ffffff"></div></div>
+   <div class="grid3"><div><label for="cvEmb">Embroidery</label><select id="cvEmb"></select></div><div><label for="cvEc">Thread color</label><input type="color" id="cvEc" value="#E5484D"></div><div><label for="cvEmbSize">Size</label><select id="cvEmbSize"><option value="3">3 in</option><option value="4" selected>4 in</option><option value="5">5 in</option></select></div></div>
+   <div id="cvLetterRow" hidden><label for="cvLetter">Letter or initials</label><input type="text" id="cvLetter" maxlength="2" placeholder="B"></div>
+   <p class="small"><b>Kid-proof fabric:</b> cotton duck or canvas, denim, and laminated cotton all wash well. Busy prints like gingham and little flowers hide spills best.</p>
+  </div></details>
+  <details class="card c-green"><summary>3. How much to buy</summary><div class="body">
+   <div class="cvbig"><div><span>Fabric</span><b id="cvYd"></b></div><div><span>Elastic</span><b id="cvEl"></b></div></div>
+   <label for="cvFw">Fabric width on the bolt</label><select id="cvFw"><option value="44">44 to 45 in (quilting cotton)</option><option value="54" selected>54 in (home decor, canvas)</option><option value="60">58 to 60 in (fleece, knits, some canvas)</option></select>
+   <ul class="links" id="cvShop"></ul>
+   <div id="cvLayout" class="cvlay"></div>
+   <p class="small" id="cvWarn" hidden>Some pieces are wider than this fabric. Pick a wider fabric, or join two widths.</p>
+  </div></details>
+ </div>
+ <div class="cols">
+  <details class="card c-blue"><summary>4. Cut and sew</summary><div class="body">
+   <h3>Cut list</h3><ul id="cvCut"></ul>
+   <h3>Steps</h3><ol class="steps" id="cvSteps"></ol>
+  </div></details>
+  <details class="card c-violet"><summary>5. Print and go</summary><div class="body">
+   <p>One PDF with the 10-minute plan, shopping list, cut list, cutting layout, test square and steps. Embroidery gets an actual-size tracing page. For the fastest start, skip the template and chalk around your old cushion.</p>
+   <div class="row"><select id="cvPaper" style="width:auto" aria-label="Paper size"><option value="letter">Letter paper</option><option value="a4">A4 paper</option></select><label class="inl"><input type="checkbox" id="cvTemplate"> <span id="cvTplLab">Add a life-size template for curved pieces</span></label></div>
+   <div class="row" style="margin-top:10px"><button class="btn go" id="cvPdf">Make my cover PDF</button></div>
+   <p class="small">Rectangles never need a template: measure and chalk straight onto the fabric.</p>
+  </div></details>
+ </div>
+</section>
+
+<section class="view" id="v-remake">
+ <h1>Remake old clothes</h1>
+ <p class="lead">A dingy T-shirt, jeans that don't fit, a sweater nobody wears: pick a classic remake and follow the steps.</p>
+ <div class="cols needs-claude">
+  <div>
+   <details class="card c-green needs-claude" open><summary>Snap your old clothes</summary><div class="body">
+    <div class="alert"><b>Photo tip:</b> lay the clothes flat on the floor or a bed. Please don't put people or faces in the picture.</div>
+    <label for="rPhoto">Photos (up to 3)</label><input type="file" id="rPhoto" accept="image/*" multiple>
+    <div class="photos" id="rThumbs"></div>
+    <label for="rWhat">What is it? (optional)</label><input type="text" id="rWhat" placeholder="Grown-up's flannel shirt, size L">
+    <label for="rFor">Make it into something for</label><select id="rFor"><option>me (a kid)</option><option>a grown-up</option><option>a doll or stuffed animal</option><option>a bag, pillow or something for my room</option><option>surprise me</option></select>
+    <label for="rWant">Ideas I like (optional)</label><input type="text" id="rWant" placeholder="skirt, bag, scrunchies, patches">
+    <label class="inl"><input type="checkbox" id="rLinks"> Also find tutorial links on the web (slower)</label>
+    <div class="row" style="margin-top:10px"><button class="btn go" id="bRemake">Show me how</button></div>
+    <p class="small" id="rMsg">Ask a grown-up before cutting up clothes.</p>
+   </div></details>
+  </div>
+  <div id="rOut"></div>
+ </div>
+ <h2 style="margin-top:10px">Classic remakes</h2>
+ <div class="cols" id="classics"></div>
+</section>
+
+<section class="view" id="v-crafts">
+ <h1>String crafts</h1>
+ <p class="lead">Crochet, cat's cradle and other string games, friendship bracelets and knots. All you need is yarn or string, and step-by-step help from 4-H, scouts and museums.</p>
+ <details class="card c-red" open><summary>Start here</summary><div class="body">
+  <div class="chips craftchips"><span class="tagp">Crochet</span><span class="tagp">Cat's cradle</span><span class="tagp">Friendship bracelets</span><span class="tagp">Knots</span></div>
+  <p><b>A starter kit:</b> a ball of smooth, light-colored yarn (medium weight, labeled 4 or "worsted"), a size H-8 (5 mm) crochet hook, a loop of string about 5 ft (1.5 m) long, embroidery floss in a few colors, tape or a safety pin, and a piece of rope or old shoelaces.</p>
+  <p><span class="tagp adult">With a grown-up</span> Use scissors with a grown-up nearby. Never put string or rope around anyone's neck. Keep hooks, beads and short bits of string away from little kids. Knots here are for crafts, camping and play, not for climbing or holding a person.</p>
+ </div></details>
+ <div class="cols">
+  <details class="card c-orange"><summary>Crochet 1: slip knot and chain</summary><div class="body">
+   <ol class="steps">
+    <li><b>Slip knot.</b> About 6 in (15 cm) from the end, make a loop so the yarn crosses itself. Reach through the loop and pull up a bit of the yarn from the ball to make a new loop. Put it on your hook and pull the tail to snug it.</li>
+    <li><b>Hold it.</b> Hold the hook like a pencil in your writing hand. Hold the yarn from the ball over the pointer finger of your other hand.</li>
+    <li><b>Yarn over.</b> Wrap the yarn over the hook from back to front, and catch it in the hook's little mouth.</li>
+    <li><b>Pull through.</b> Pull that yarn through the loop on your hook. That's one chain stitch (ch).</li>
+    <li>Repeat steps 3 and 4. Keep the loops loose enough that the hook slides easily. A chain of about 60 makes a headband or a necklace.</li></ol>
+   <div class="fig" data-fig="chain" aria-label="A crochet chain, like linked ovals, with the hook at the end"></div>
+   <p class="small">Left-handed? Do the same steps in a mirror. Many free guides show both hands.</p>
+  </div></details>
+  <details class="card c-yellow"><summary>Crochet 2: single crochet square</summary><div class="body">
+   <ol class="steps">
+    <li>Chain 9.</li>
+    <li>Push the hook into the 2nd chain from the hook. Yarn over and pull up a loop. Now you have 2 loops on the hook.</li>
+    <li>Yarn over again and pull through both loops. That's one single crochet (sc). Do one in each chain to the end: 8 stitches.</li>
+    <li>Chain 1 and turn your work over. Single crochet in each stitch across. Count to 8 every row.</li>
+    <li>When it's a square, cut the yarn leaving 6 in. Yarn over and pull the whole tail through the loop. Weave the tail in with a yarn needle.</li></ol>
+   <div class="fig" data-fig="chart" aria-label="Crochet chart: a row of chain ovals, then 5 rows of X marks for single crochet, with a turning chain at the end of each row"></div>
+   <p class="small">In crochet charts, an oval is a chain and an X is a single crochet. Sew 6 squares together for a doll blanket, or make a long strip for a scarf.</p>
+  </div></details>
+ </div>
+ <div class="cols">
+  <details class="card c-green"><summary>Cat's cradle for two players</summary><div class="body">
+   <p>Tie a string about 5 ft (1.5 m) long into a loop with a square knot (see Knots below).</p>
+   <ol class="steps">
+    <li><b>Cradle (player 1).</b> Put both hands in the loop so the string is behind your four fingers and your thumbs stay outside.</li>
+    <li>Wrap the string around each hand once more, so a string crosses each palm.</li>
+    <li>With your right middle finger, pick up the string across your left palm and pull back.</li>
+    <li>With your left middle finger, reach between the strings and pick up the string across your right palm. Pull your hands apart. That's the Cradle.</li>
+    <li><b>Soldier's bed (player 2).</b> Find the two X's where strings cross. Pinch each X with a thumb and pointer finger, pull them out past the long side strings, then bring them around and up through the middle. Spread your fingers apart as player 1 lets go.</li>
+    <li>Keep taking turns. The classic game goes Cradle, Soldier's bed, Candles, Manger, Diamonds, Cat's eye, Fish in a dish and Clock. The full steps for each one are in the 1906 guide below.</li></ol>
+  </div></details>
+  <details class="card c-blue"><summary>String games around the world</summary><div class="body">
+   <p>People have made string figures for thousands of years and on every inhabited continent. Inuit families in the Arctic, Navajo (Diné) families in the Southwest, Aboriginal and Torres Strait Islander peoples in Australia, Pacific Islanders, and kids in Japan (who call it <i>ayatori</i>) all have their own figures and stories.</p>
+   <p>In Torres Strait and north Queensland, one name for string figures is <b>Kamai</b> (say "kam-eye"). Teams of 4 to 6 use one long skipping rope and copy or invent figures together.</p>
+   <p>One-person figures to try next: Jacob's Ladder (also called Osage Diamonds), Cup and Saucer, and the Eiffel Tower. Caroline Furness Jayne collected step-by-step directions for over 100 figures in 1906.</p>
+   <ul class="links">
+    <li><a href="https://archive.org/details/stringfigureshow0000jayn/page/324">String Figures and How to Make Them</a> (Jayne, 1906), free on the Internet Archive.</li>
+    <li><a href="https://www.sportaus.gov.au/__data/assets/pdf_file/0005/704849/kamai.pdf">Kamai string games</a> (Australian Sports Commission, PDF).</li>
+    <li><a href="https://en.wikipedia.org/wiki/Cat%27s_cradle">Cat's cradle</a> on Wikipedia: names of figures and how they connect.</li></ul>
+  </div></details>
+ </div>
+ <div class="cols">
+  <details class="card c-indigo"><summary>Friendship bracelets: the forward knot</summary><div class="body">
+   <div class="fig" data-fig="fourKnot" aria-label="A red strand makes a 4 shape over a blue strand, goes behind it, and comes up through the loop"></div>
+   <ol class="steps">
+    <li>Hold the strand on the right (blue) a little tight.</li>
+    <li>Lay the left strand (red) over it in the shape of a <b>4</b>.</li>
+    <li>Bring red under blue and up through the hole of the 4.</li>
+    <li>Slide the knot up to the top and pull it snug.</li>
+    <li>Tie the same knot again. Two knots make one "forward knot", and red has moved one place to the right.</li></ol>
+   <p class="small"><b>Backward knot:</b> the mirror. The right strand makes a backward 4 over the left strand, and moves one place to the left.</p>
+  </div></details>
+  <details class="card c-violet"><summary>Bracelet maker</summary><div class="body">
+   <label for="brStyle">Pattern</label>
+   <select id="brStyle"><option value="stripe">Candy stripe (easiest, 4 strands)</option><option value="chevron">Chevron (V's, 8 strands)</option></select>
+   <div id="brCols" class="brcols"></div>
+   <div id="brPrev" class="brprev"></div>
+   <p class="small" id="brMsg"></p>
+   <ol class="steps">
+    <li>Tie all the strands together with an overhand knot, leaving 3 in (8 cm). Tape it to a table or pin it to your jeans.</li>
+    <li><b>Candy stripe:</b> take the strand on the far left and tie forward knots on each strand, one at a time, until it reaches the far right. Then start again with the new far-left strand.</li>
+    <li><b>Chevron:</b> the far-left strand ties forward knots to the middle. The far-right strand ties backward knots to the middle. Then tie the two middle strands together with one forward knot. Repeat.</li>
+    <li>When it wraps around your friend's wrist, tie an overhand knot and braid the ends to tie it on.</li></ol>
+  </div></details>
+ </div>
+ <div class="cols">
+  <details class="card c-red"><summary>Knots: the square knot</summary><div class="body">
+   <div class="fig" data-fig="square" aria-label="A square knot: two loops hugging each other, each rope's two ends lying side by side"></div>
+   <ol class="steps">
+    <li>Hold one end in each hand. Cross <b>right over left</b> and tuck it under, like the first step of tying a shoe.</li>
+    <li>Cross <b>left over right</b> and tuck it under.</li>
+    <li>Pull both ends. Each rope's two ends should lie side by side, coming out of the other rope's loop.</li></ol>
+   <p class="small">If the ends stick out crooked, you made a "granny knot", which slips. Untie it and switch the second step. Use a square knot to tie bandages, packages and the loop for cat's cradle.</p>
+  </div></details>
+  <details class="card c-orange"><summary>Knots: overhand and figure 8</summary><div class="body">
+   <div class="fig" data-fig="overhand" aria-label="An overhand knot: one loop with the end passed through it"></div>
+   <ol class="steps">
+    <li><b>Overhand:</b> make a loop, then push the end through it and pull. It's the knot at the start of a bracelet.</li>
+    <li><b>Figure 8:</b> make a loop by crossing the end over the rope. Take the end around behind the rope, then down through the loop from the front. Pull. It looks like an 8.</li></ol>
+   <p class="small">Both are "stopper" knots: they keep the end of a string from slipping through a bead or a hole. The figure 8 is easier to untie.</p>
+  </div></details>
+ </div>
+ <div class="cols">
+  <details class="card c-yellow"><summary>Knots: hitches (tie to a post)</summary><div class="body">
+   <ol class="steps">
+    <li><b>Two half hitches:</b> pass the end around a post. Bring it around the long part of the rope and through the gap. That's one half hitch. Make a second one the same way, then slide them snug. Good for a clothesline.</li>
+    <li><b>Clove hitch:</b> wrap the end around a post, cross over itself, and wrap around again. Tuck the end under the last wrap. Good for starting a lashing.</li>
+    <li><b>Taut-line hitch:</b> pass the end around a post. Wrap it twice around the long part, inside the loop, then once more outside the loop. Slide the knot to make the line tighter or looser, like on a tent.</li></ol>
+  </div></details>
+  <details class="card c-green"><summary>Knots: bowline and sheet bend</summary><div class="body">
+   <ol class="steps">
+    <li><b>Bowline (a loop that won't slip):</b> make a small loop in the rope, with the end side on top. That's the rabbit hole, and the long rope is the tree. The rabbit (the end) comes up out of the hole, runs around behind the tree, and goes back down the hole. Pull the long rope to tighten.</li>
+    <li><b>Sheet bend (joins two ropes):</b> fold the thicker rope into a U. Bring the thinner end up through the U, around behind both sides of the U, and tuck it under itself. Great for joining two different strings.</li></ol>
+  </div></details>
+ </div>
+ <details class="card c-blue"><summary>Free guides from 4-H and scouts</summary><div class="body"><ul class="links">
+  <li><a href="https://4h.extension.wisc.edu/4h-resources/crocheting-handbook/">4-H Crocheting Handbook</a>: stitches, reading patterns and finishing (Wisconsin 4-H).</li>
+  <li><a href="https://extension.usu.edu/sewing/files/crocheting.pdf">Crocheting</a> (Utah State University Extension, PDF) and <a href="https://extension.oregonstate.edu/sites/default/files/documents/4-h962.pdf">4-H crochet guide</a> (Oregon State, PDF).</li>
+  <li><a href="https://bookstore.ksre.ksu.edu/pubs/4H1161.pdf">Fiber Arts Challenge: Macramé</a>: friendship bracelet and chevron steps, plus macramé knots (Kansas 4-H, PDF).</li>
+  <li><a href="https://www.maine.gov/msl/libs/services/documents/FriendshipBraceletInstructions.pdf">Friendship bracelet instructions</a> (Maine State Library, PDF).</li>
+  <li><a href="https://scoutlife.org/outdoors/176401/how-to-tie-the-7-basic-scout-knots/">How to tie the 7 basic scout knots</a> (Scout Life, from Scouting America).</li>
+  <li><a href="https://scoutingmagazine.org/2007/10/knots-to-know/">Knots to know</a> (Scouting Magazine).</li></ul></div></details>
+</section>
+
+<section class="view" id="v-clay">
+ <h1>Clay</h1>
+ <p class="lead">Make your own clay dough, shape pinch, coil and slab pots, paint a tile, and see where people have made pottery for 20,000 years.</p>
+ <details class="card c-red" open><summary>Start here</summary><div class="body">
+  <p><b>Three kinds of clay:</b> homemade salt dough or baking-soda clay (kitchen stuff, cheapest), air-dry clay from a craft store (no oven), and real potter's clay, which has to be fired in a kiln.</p>
+  <p><span class="tagp adult">With a grown-up</span> A grown-up runs the oven, the stove and any kiln. Clay dust is bad to breathe, so never sand dry clay or sweep up dry crumbs: wipe tables with a wet sponge. Salt dough is not food, and the salt in it can make dogs very sick, so keep it away from pets. Air-dry and homemade clay are not waterproof or food-safe: no drinking cups or cereal bowls. For polymer clay, follow the package heat exactly.</p>
+ </div></details>
+ <div class="cols">
+  <details class="card c-orange"><summary>Salt dough</summary><div class="body">
+   <p><b>You need:</b> 2 cups flour, 1 cup salt, about ¾ cup warm water, a bowl, a baking tray and parchment paper.</p>
+   <ol class="steps"><li>Mix the flour and salt.</li><li>Add the water a little at a time and squish it into a smooth, firm dough. Too sticky? Add flour. Crumbly? Add a few drops of water.</li><li>Knead 5 minutes. Roll it about ¼ in (6 mm) thick and cut shapes, or model it.</li><li>Poke a hole with a straw if you want to hang it.</li><li><span class="tagp adult">Grown-up</span> Bake at 250°F (120°C) until hard and dry, about 1 to 3 hours depending on thickness, or let it air-dry for a few days, turning it over each day.</li><li>When cool, paint with acrylic paint.</li></ol></div></details>
+  <details class="card c-yellow"><summary>Baking-soda clay</summary><div class="body">
+   <p><b>You need:</b> 2 cups baking soda, 1 cup cornstarch, 1¼ cups cold water, a pot and a wooden spoon. It dries bright white, like porcelain.</p>
+   <ol class="steps"><li>Stir everything together in the pot before turning on the heat.</li><li><span class="tagp adult">Grown-up</span> Cook on medium, stirring the whole time, until it gets thick like mashed potatoes (about 5 to 10 minutes).</li><li>Scoop it onto a plate, cover with a damp cloth and let it cool.</li><li>Knead until smooth, then shape ornaments, beads or little tiles. Air-dry for 1 to 2 days.</li></ol></div></details>
+ </div>
+ <details class="card c-green"><summary>Pinch pot</summary><div class="body"><ol class="steps">
+  <li>Roll a ball of clay the size of a tangerine.</li><li>Push your thumb into the middle, about two-thirds of the way down.</li><li>Pinch the wall between thumb and fingers, turning the ball a little after every pinch. Work from the bottom up.</li><li>Keep the walls about as thick as a pencil all the way around.</li><li>Tap the bottom on the table so it sits flat. Smooth cracks with a wet fingertip.</li></ol></div></details>
+ <details class="card c-blue"><summary>Coil pot</summary><div class="body"><ol class="steps">
+  <li>Flatten a ball into a round base about ½ in (1 cm) thick.</li><li>Roll snakes (coils) as thick as a marker, rolling with your whole hand.</li><li>Scratch criss-cross lines on the base edge and the coil (that's scoring), and dab on slip, which is clay mixed with water to make mud glue.</li><li>Lay the coil around the edge and press it on. Keep stacking, scoring and slipping each layer.</li><li>Smooth the inside so the coils grab each other. Leave the outside bumpy, or smooth it too.</li></ol>
+  <p class="small">Coil pots are one of the oldest ways to make pottery. Potters in Africa, the Americas and Asia have built big water jars this way for thousands of years, without a wheel.</p></div></details>
+ <details class="card c-violet"><summary>Slab box and tiles</summary><div class="body"><ol class="steps">
+  <li>Roll clay flat between two paint sticks so it's the same thickness everywhere.</li><li>Cut squares with a plastic knife, using a paper pattern: a base and four walls.</li><li>Score and slip every edge that will touch, then press the walls together. Smooth the inside seams with a coil of clay.</li><li>For tiles, cut squares, press in patterns with a fork, a leaf or a stamp, and let them dry slowly under a loose sheet of plastic so they don't curl.</li></ol></div></details>
+ <details class="card c-pink"><summary>Pottery wheel</summary><div class="body">
+  <p>The potter's wheel was invented in Mesopotamia (today's Iraq) more than 5,000 years ago, even before wheels were used on carts. A spinning wheel lets a potter make round, even pots fast.</p>
+  <ol class="steps"><li><span class="tagp adult">With a teacher</span> Many community art centers and pottery studios have kids' wheel classes. The wheel spins fast and real clay must be fired in a kiln, so learn there.</li><li><b>Center:</b> wet your hands and press the spinning lump until it doesn't wobble.</li><li><b>Open:</b> push your thumbs down into the middle, leaving a floor as thick as your finger.</li><li><b>Pull:</b> squeeze the wall gently between your fingers and lift up, slowly, three or four times.</li><li><b>Shape:</b> push out from inside for a belly, squeeze in for a neck. Cut it off the wheel with a wire.</li></ol></div></details>
+ <details class="card c-orange"><summary>Kilns: how clay turns to stone</summary><div class="body">
+  <p>Dried clay is still clay: add water and it turns back to mud. Firing it very hot changes it forever into ceramic. The oldest way was a pit fire, with pots buried in burning wood. Later people built kilns, like the long "dragon kilns" climbing up hillsides in China and the tunnel-shaped anagama kilns of Japan.</p>
+  <ul class="sites"><li><b>Earthenware</b> (flowerpots, terracotta): about 1,800 to 2,100°F (1,000 to 1,150°C). Stays a little porous.</li><li><b>Stoneware</b> (mugs, jars): about 2,200 to 2,350°F (1,200 to 1,300°C). Hard and waterproof.</li><li><b>Porcelain</b>: up to about 2,400°F (1,300°C) or more. White, thin and can glow when light shines through.</li></ul>
+  <p>Pots are usually fired twice: a <b>bisque</b> firing, then a <b>glaze</b> firing. Glaze is a thin coat of glass that melts onto the pot.</p>
+  <p><span class="tagp adult">Grown-ups only</span> Kilns get hotter than a pizza oven. Only trained adults load and fire them.</p></div></details>
+ <details class="card c-yellow"><summary>Pots and what they're for</summary><div class="body">
+  <ul class="sites">
+   <li><b>Amphora (Greece and Rome):</b> tall jars with two handles and a pointy foot, packed in ships to carry olive oil and wine across the Mediterranean. Divers still find shipwrecks full of them.</li>
+   <li><b>Pithos (Crete, Greece):</b> storage jars taller than a person, found in the palace of Knossos.</li>
+   <li><b>Matka (India and Pakistan):</b> unglazed water pots. Water seeps into the clay and dries off the outside, which keeps the water cool without a fridge.</li>
+   <li><b>Dizi pots (Iran):</b> small clay or stone crocks for <i>dizi</i>, a slow-cooked lamb, bean and potato stew. The village of Lalejin, near Hamadan, is known as Iran's pottery capital.</li>
+   <li><b>Tagine (Morocco):</b> a pot with a cone-shaped lid. Steam rises, cools in the cone and drips back down, so stews stay juicy.</li>
+   <li><b>Onggi (Korea):</b> big brown jars that "breathe", used for kimchi, soy sauce and pepper paste.</li>
+   <li><b>Yixing teapots (China):</b> small unglazed teapots of purple clay, made since the 1500s.</li>
+   <li><b>Donabe (Japan):</b> thick clay pots for cooking rice and hot pots right at the table.</li>
+   <li><b>Olla (Pueblo peoples and Mexico):</b> round jars for carrying and storing water. Gardeners also bury unglazed ollas to water plants slowly.</li>
+   <li><b>Cazuela (Spain) and comal (Mexico):</b> a shallow clay baking dish and a flat clay griddle for tortillas.</li>
+   <li><b>Mitad (Ethiopia and Eritrea):</b> a big round clay griddle for baking injera bread.</li>
+  </ul>
+  <p class="small"><b>Why clay matters so much:</b> pots let people store grain, cook, and carry water, which helped villages grow. Pottery breaks but the pieces (sherds) last almost forever, so archaeologists use them to date old sites. The first writing, cuneiform from Mesopotamia, was pressed into clay tablets.</p></div></details>
+ <details class="card c-green"><summary>Clay ovens: how they're built</summary><div class="body">
+  <p>People around the world bake in ovens built from clay, sand, straw and stones. The thick clay walls soak up heat from a wood fire and give it back slowly, which is just what bread and pizza need.</p>
+  <ol class="steps"><li><b>Base:</b> a sturdy table of stone, brick or blocks, about waist high.</li><li><b>Floor:</b> flat firebricks, laid smooth so a pizza peel can slide.</li><li><b>Form:</b> a dome of damp sand, the shape of the inside of the oven.</li><li><b>Walls:</b> layers of cob (clay, sand and straw stomped together with bare feet) packed over the sand dome, about a hand thick.</li><li><b>Door:</b> after a few days, cut a door, scoop out the sand and let it dry for weeks. Small fires dry it slowly so it doesn't crack.</li><li><b>Bake:</b> burn wood inside until the walls are very hot. For pizza, keep a fire burning on one side. For bread, rake out the coals, close the door and bake as it slowly cools.</li></ol>
+  <p><span class="tagp adult">Grown-ups only</span> A real oven is a big grown-up project, and its fire and coals can burn badly. Kids can help stomp cob, and can make a <b>model oven</b> from salt dough to paint and display.</p></div></details>
+ <details class="card c-red"><summary>Clay ovens around the world: bread and pizza</summary><div class="body">
+  <ul class="sites">
+   <li><b>Tandoor (South and Central Asia):</b> a tall clay pot buried or set in mud, with the fire at the bottom. Bakers slap naan and roti onto the hot inside wall, where they puff in a minute or two. Ovens like this were used in the Indus Valley and Mesopotamia thousands of years ago, and the name goes back to old words like Akkadian <i>tinuru</i> and Persian <i>tanur</i>.</li>
+   <li><b>Iran, the tanur:</b> bakers make thin lavash and taftoon on the walls. Sangak, Iran's famous whole-wheat bread, is baked on a bed of hot pebbles, so it comes out dimpled. The culture of making and sharing lavash and other flatbreads is on UNESCO's living heritage list, shared by Iran, Armenia, Azerbaijan, Kazakhstan, Kyrgyzstan and Turkey.</li>
+   <li><b>Taboon (Palestine, Jordan and the Levant):</b> a low clay dome where bread bakes on hot stones.</li>
+   <li><b>Ancient Egypt:</b> bakeries made huge amounts of bread, sometimes baked in clay molds, to feed workers who built the pyramids.</li>
+   <li><b>Pompeii (Italy):</b> when Mount Vesuvius erupted in 79 CE, ash buried whole bakeries with their domed ovens, and even a round loaf of bread cut into eight parts.</li>
+   <li><b>Naples (Italy), pizza:</b> Neapolitan pizza bakes in a domed wood-fired oven at about 800 to 900°F (430 to 485°C) in only 60 to 90 seconds. The art of the Neapolitan pizza maker (<i>pizzaiuolo</i>) is on UNESCO's living heritage list (2017).</li>
+   <li><b>Horno (US Southwest):</b> beehive-shaped adobe ovens. Spanish settlers brought the design, which traces back to North Africa, and Pueblo families made it their own. They still bake round loaves of bread and pies in hornos for feast days.</li>
+   <li><b>Village ovens (Europe and Quebec):</b> many villages once shared one big oven. Families brought their dough to bake on bread day.</li>
+  </ul>
+  <p class="small">Sources: <a href="https://en.wikipedia.org/wiki/Potter%27s_wheel">Potter's wheel</a>, <a href="https://en.wikipedia.org/wiki/Kiln">Kiln</a>, <a href="https://en.wikipedia.org/wiki/Dragon_kiln">Dragon kiln</a>, <a href="https://en.wikipedia.org/wiki/Amphora">Amphora</a>, <a href="https://en.wikipedia.org/wiki/Pithos">Pithos</a>, <a href="https://en.wikipedia.org/wiki/Abgoosht">Abgoosht (dizi)</a>, <a href="https://en.wikipedia.org/wiki/Lalejin">Lalejin</a>, <a href="https://en.wikipedia.org/wiki/Tajine">Tagine</a>, <a href="https://en.wikipedia.org/wiki/Onggi">Onggi</a>, <a href="https://en.wikipedia.org/wiki/Yixing_clay_teapot">Yixing teapot</a>, <a href="https://en.wikipedia.org/wiki/Donabe">Donabe</a>, <a href="https://en.wikipedia.org/wiki/Olla">Olla</a>, <a href="https://en.wikipedia.org/wiki/Mitad">Mitad</a>, <a href="https://en.wikipedia.org/wiki/Cuneiform">Cuneiform</a>, <a href="https://en.wikipedia.org/wiki/Cob_(material)">Cob</a>, <a href="https://en.wikipedia.org/wiki/Tandoor">Tandoor</a>, <a href="https://en.wikipedia.org/wiki/Sangak">Sangak</a>, <a href="https://en.wikipedia.org/wiki/Lavash">Lavash</a>, <a href="https://en.wikipedia.org/wiki/Taboon_bread">Taboon bread</a>, <a href="https://en.wikipedia.org/wiki/Ancient_Egyptian_cuisine">Ancient Egyptian food</a>, <a href="https://en.wikipedia.org/wiki/Pompeii">Pompeii</a>, <a href="https://en.wikipedia.org/wiki/Neapolitan_pizza">Neapolitan pizza</a>, <a href="https://en.wikipedia.org/wiki/Horno">Horno</a>, <a href="https://en.wikipedia.org/wiki/Masonry_oven">Masonry oven</a>.</p></div></details>
+ <details class="card c-violet"><summary>Design your own pot</summary><div class="body">
+  <p class="small">Pick a shape from around the world, a clay or glaze color and a painted band, then save a picture to copy in clay.</p>
+  <div id="potMaker" class="gmaker"></div></div></details>
+ <details class="card c-teal"><summary>Tile painter</summary><div class="body">
+  <p class="small">Plan a tile like the ones in Iran, Turkey, Morocco and Delft. Pick a glaze color and tap squares. Mirror mode copies your mark to every corner, the way tile makers repeat a pattern.</p>
+  <div id="tileMaker" class="gmaker"></div></div></details>
+ <details class="card c-indigo"><summary>Clay around the world</summary><div class="body">
+  <ul class="sites">
+   <li><b>China, Xianrendong Cave (Jiangxi):</b> broken pots about 20,000 years old, some of the oldest pottery ever found.</li>
+   <li><b>Japan, Jōmon:</b> rope-pressed pots from about 16,000 years ago. The Jōmon sites of northern Japan are a UNESCO World Heritage Site.</li>
+   <li><b>Iran, Tepe Sialk (near Kashan):</b> painted pottery about 7,000 years old. Later Kashan was so famous for shiny lusterware tiles that <i>kashi</i>, the Persian word for tile, comes from the city's name.</li>
+   <li><b>Iran, Nishapur:</b> in the 900s, potters painted bowls with wise sayings in beautiful Arabic writing.</li>
+   <li><b>Iran, Isfahan:</b> Naqsh-e Jahan Square (UNESCO) and the Shah Mosque, covered in blue tiles in the early 1600s.</li>
+   <li><b>China, the Terracotta Army (Xi'an):</b> about 8,000 life-size clay soldiers made for China's first emperor around 210 BCE.</li>
+   <li><b>China, Jingdezhen:</b> the "porcelain capital", making fine white porcelain for over 1,000 years. Blue-and-white porcelain was made there with cobalt that came from Persia.</li>
+   <li><b>Korea, Goryeo celadon:</b> soft jade-green glazed pottery from the 1100s.</li>
+   <li><b>Nigeria, Nok:</b> clay sculptures of people, about 2,000 to 2,500 years old.</li>
+   <li><b>Greece, Athens:</b> black-figure and red-figure vases painted with myths and athletes.</li>
+   <li><b>Peru, the Moche:</b> pots shaped like real people's faces, about 1,500 years old.</li>
+   <li><b>Turkey, Iznik:</b> Ottoman tiles and plates in blue, turquoise and tomato red, in the 1500s. Istanbul's Blue Mosque has more than 20,000 of them.</li>
+   <li><b>Morocco, Fez:</b> zellige, hand-cut tiles fitted into stars and puzzles.</li>
+   <li><b>Netherlands, Delft:</b> blue-and-white Delftware from the 1600s, first made to look like Chinese porcelain.</li>
+   <li><b>Mexico, Puebla:</b> Talavera pottery, on UNESCO's living heritage list with Talavera de la Reina in Spain (2019).</li>
+   <li><b>England, Stoke-on-Trent:</b> Josiah Wedgwood's pottery from 1759, in a region still called "the Potteries".</li>
+   <li><b>United States, San Ildefonso Pueblo (New Mexico):</b> Maria Martinez (1887 to 1980) and her husband Julian made shiny black-on-black pottery that became world famous.</li>
+  </ul>
+  <p class="small">Sources: <a href="https://en.wikipedia.org/wiki/Xianrendong_Cave">Xianrendong Cave</a>, <a href="https://en.wikipedia.org/wiki/J%C5%8Dmon_Prehistoric_Sites_in_Northern_Japan">Jōmon sites</a>, <a href="https://en.wikipedia.org/wiki/Tepe_Sialk">Tepe Sialk</a>, <a href="https://en.wikipedia.org/wiki/Persian_pottery">Persian pottery</a>, <a href="https://en.wikipedia.org/wiki/Naqsh-e_Jahan_Square">Naqsh-e Jahan Square</a>, <a href="https://en.wikipedia.org/wiki/Terracotta_Army">Terracotta Army</a>, <a href="https://en.wikipedia.org/wiki/Jingdezhen_porcelain">Jingdezhen porcelain</a>, <a href="https://en.wikipedia.org/wiki/Korean_celadon">Korean celadon</a>, <a href="https://en.wikipedia.org/wiki/Nok_culture">Nok culture</a>, <a href="https://en.wikipedia.org/wiki/Moche_portrait_vessel">Moche portrait vessels</a>, <a href="https://en.wikipedia.org/wiki/%C4%B0znik_pottery">Iznik pottery</a>, <a href="https://en.wikipedia.org/wiki/Zellij">Zellige</a>, <a href="https://en.wikipedia.org/wiki/Delftware">Delftware</a>, <a href="https://en.wikipedia.org/wiki/Talavera_pottery">Talavera pottery</a>, <a href="https://en.wikipedia.org/wiki/Wedgwood">Wedgwood</a>, <a href="https://en.wikipedia.org/wiki/Maria_Martinez">Maria Martinez</a>.</p></div></details>
+</section>
+<section class="view" id="v-rugs">
+ <h1>Rugs</h1>
+ <p class="lead">Turn old T-shirts into a rag rug, weave a mini rug on cardboard, design a latch-hook rug, and learn how real carpets are knotted, from Iran to the Navajo Nation.</p>
+ <details class="card c-red" open><summary>Start here</summary><div class="body">
+  <p><b>Easiest first:</b> a braided rag rug needs only old T-shirts and scissors. A cardboard loom makes a mug-size rug in an afternoon. Latch hook takes longer and makes a soft, fluffy rug.</p>
+  <p><span class="tagp adult">With a grown-up</span> A grown-up helps with sharp scissors and needles. Put a non-slip rug pad under any rug used on a smooth floor, so nobody slips.</p>
+ </div></details>
+ <details class="card c-orange"><summary>Braided rag rug</summary><div class="body"><ol class="steps">
+  <li>Cut old T-shirts into strips about 1½ in (4 cm) wide, going around the shirt so the strips are long. Pull each strip and it curls into a soft rope.</li>
+  <li>Knot three strips together at one end. Tape the knot to a table.</li>
+  <li>Braid: right strand over the middle, then left strand over the middle. Repeat.</li>
+  <li>To make a strand longer, cut a small slit near the ends of the old and new strips, push the new one through and pull it snug.</li>
+  <li>When the braid is a few yards long, coil it flat around the knot like a snail shell.</li>
+  <li><span class="tagp adult">With a grown-up</span> Stitch each ring to the one before with a big needle and strong thread, or tie them together with short strips. Keep the coil flat as you go.</li></ol></div></details>
+ <details class="card c-yellow"><summary>Cardboard loom</summary><div class="body"><ol class="steps">
+  <li>Cut a piece of stiff cardboard about 6 by 8 in (15 by 20 cm). Cut small notches every ½ in (1 cm) along the top and bottom.</li>
+  <li>Warp it: wrap yarn around the cardboard through the notches, top to bottom, and tape the ends on the back. These tight up-and-down threads are the warp.</li>
+  <li>Weave: tie yarn to a craft stick or plastic needle and go over one warp, under the next, all the way across. That yarn is the weft.</li>
+  <li>On the way back, go under the ones you went over. Push each row down with a fork so it's snug.</li>
+  <li>Change colors to make stripes. Don't pull too tight at the sides, or your rug gets a waist.</li>
+  <li>When it's full, cut the warp on the back, and tie the ends in pairs to make fringe.</li></ol>
+  <p class="small">Flat-woven rugs like this, with no fluffy pile, are called kilims in Turkey, Iran and Central Asia.</p></div></details>
+ <details class="card c-green"><summary>Latch hook</summary><div class="body"><ol class="steps">
+  <li>Get rug canvas (a stiff grid), a latch hook tool and short pieces of yarn about 2½ in (6 cm) long. Many kits come pre-cut.</li>
+  <li>Fold a yarn piece in half around the hook's neck, below the little latch.</li>
+  <li>Push the hook down through one canvas square and up through the square above it.</li>
+  <li>Lay both yarn ends into the hook, then pull the hook back. The latch closes and pulls the ends through the loop.</li>
+  <li>Tug the ends to tighten. That's one knot. Fill the rows from the bottom up, following your chart.</li></ol></div></details>
+ <details class="card c-teal"><summary>Rug designer</summary><div class="body">
+  <p class="small">Design a rug with old natural dye colors: madder root red, indigo blue and weld yellow. Mirror mode copies each square to all four corners, just like a Persian medallion carpet. Save the chart to follow with latch hook or cross-stitch. Each square is one knot.</p>
+  <div id="rugMaker" class="gmaker"></div></div></details>
+ <details class="card c-blue"><summary>How real carpets are made</summary><div class="body">
+  <p>A hand-knotted carpet is woven on a big loom. The weaver ties a short piece of wool around two warp threads for every single knot, cuts it, and then pounds a row of weft down on top. A good carpet can have more than 100 knots in every square inch, so a big one takes months or even years.</p>
+  <p><b>Two famous knots:</b> the <b>Persian knot</b> (asymmetric, also called Senneh) wraps one warp and slips past the next, which makes very fine detail. The <b>Turkish knot</b> (symmetric, also called Ghiordes) wraps both warps. Both are used in many countries, so a knot alone doesn't tell you where a rug came from.</p>
+  <p><b>Pile or flat:</b> knotted rugs have soft pile. Kilims are flat-woven with no knots. Felt rugs, like Kyrgyz shyrdaks, are made by pressing wool together with water and rolling.</p>
+  <p><b>Buy fairly:</b> some handmade rugs have been made by children who should be in school. Labels such as <a href="https://goodweave.org/">GoodWeave</a> check that a rug was made without child labor.</p></div></details>
+ <details class="card c-indigo"><summary>Rugs around the world</summary><div class="body">
+  <ul class="sites">
+   <li><b>Siberia, the Pazyryk carpet:</b> the oldest knotted pile carpet known, about 2,400 years old. It was found frozen in ice in a tomb in the Altai Mountains in 1949 and is in the State Hermitage Museum in Saint Petersburg.</li>
+   <li><b>Iran, the Ardabil carpets:</b> a pair of huge Safavid carpets dated 1539 to 1540, signed by Maqsud of Kashan. One is in the Victoria and Albert Museum in London, the other at LACMA in Los Angeles.</li>
+   <li><b>Iran, Kashan and Fars:</b> traditional carpet weaving in both places is on UNESCO's list of living heritage (2010). Qashqai weavers of Fars dye wool with plants and weave from memory.</li>
+   <li><b>Iran, Tabriz:</b> the Historic Bazaar of Tabriz (UNESCO), one of the oldest covered bazaars, has traded carpets for centuries. Tabriz, Isfahan, Kerman and Nain are all famous carpet cities.</li>
+   <li><b>Turkey, Anatolia and Ushak:</b> bold geometric rugs from the 1400s and 1500s were so loved in Europe that painters like Hans Holbein put them in their pictures.</li>
+   <li><b>Turkmenistan:</b> deep red rugs with repeating shapes called <i>guls</i>, often one gul per tribe. Five carpet guls are on the country's flag.</li>
+   <li><b>Afghanistan:</b> Turkmen, Uzbek and Baluch weavers make red wool rugs, and many families still weave at home.</li>
+   <li><b>Kyrgyzstan and Kazakhstan:</b> bright felt carpets (shyrdak and ala-kiyiz), made for yurts.</li>
+   <li><b>India:</b> Mughal emperors set up carpet workshops in the 1500s. Bhadohi is still called India's "carpet city".</li>
+   <li><b>Tibet and China:</b> thick wool rugs for sitting and sleeping, with dragons, clouds and flowers.</li>
+   <li><b>Morocco:</b> Amazigh (Berber) women weave rugs like the cream-and-black Beni Ourain of the Middle Atlas mountains.</li>
+   <li><b>Navajo Nation (Diné), United States:</b> Diné weavers make flat-woven rugs on upright looms with bold diamonds and stripes. Each region has its own style, like Two Grey Hills and Ganado red.</li>
+   <li><b>New England and Canada:</b> in the 1800s, families hooked rugs from rags onto old feed sacks.</li>
+   <li><b>Finland and Sweden:</b> long, shaggy rya rugs, once used as warm bed covers.</li>
+  </ul>
+  <p class="small">Sources: <a href="https://en.wikipedia.org/wiki/Pazyryk_carpet">Pazyryk carpet</a>, <a href="https://en.wikipedia.org/wiki/Ardabil_Carpet">Ardabil Carpet</a>, <a href="https://en.wikipedia.org/wiki/Persian_carpet">Persian carpet</a>, <a href="https://en.wikipedia.org/wiki/Tabriz_Historic_Bazaar_Complex">Tabriz Bazaar</a>, <a href="https://en.wikipedia.org/wiki/Anatolian_rug">Anatolian rug</a>, <a href="https://en.wikipedia.org/wiki/Turkmen_rug">Turkmen rug</a>, <a href="https://en.wikipedia.org/wiki/Flag_of_Turkmenistan">Flag of Turkmenistan</a>, <a href="https://en.wikipedia.org/wiki/Shyrdak">Shyrdak</a>, <a href="https://en.wikipedia.org/wiki/Mughal_carpet">Mughal carpet</a>, <a href="https://en.wikipedia.org/wiki/Bhadohi">Bhadohi</a>, <a href="https://en.wikipedia.org/wiki/Tibetan_rug">Tibetan rug</a>, <a href="https://en.wikipedia.org/wiki/Moroccan_rugs">Moroccan rugs</a>, <a href="https://en.wikipedia.org/wiki/Navajo_weaving">Navajo weaving</a>, <a href="https://en.wikipedia.org/wiki/Rug_hooking">Rug hooking</a>, <a href="https://en.wikipedia.org/wiki/Rya">Rya</a>, <a href="https://en.wikipedia.org/wiki/Carpet">Carpet</a>.</p></div></details>
+</section>
+<section class="view" id="v-care">
+ <h1>Fabric care &amp; dyes</h1>
+ <p class="lead">Read labels, beat stains, brighten whites, make laundry soap and dye with plants.</p>
+ <div class="alert"><b>Grown-up steps are marked.</b> Bleach, borax, washing soda and hot dye pots can hurt skin, eyes and tummies. Never mix chlorine bleach with ammonia or vinegar: it makes poison gas. If someone swallows or splashes a cleaning product, call Poison Help at <b>1-800-222-1222</b> (US), or 911 in an emergency.</div>
+ <details class="card c-blue"><summary>Read the care label</summary><div class="body">
+  <p class="small">Standard US care symbols (ASTM D5489, the set the <a href="https://www.ftc.gov/business-guidance/resources/clothes-captioning-complying-care-labeling-rule">FTC Care Labeling Rule</a> points to). Dots mean heat: more dots, hotter. An X means don't.</p>
+  <div class="symbols" id="symbols"></div></div></details>
+ <details class="card c-orange"><summary>Fabric cheat sheet</summary><div class="body">
+  <table class="stack"><thead><tr><th>Fabric</th><th>Wash</th><th>Dry</th><th>Good to know</th></tr></thead><tbody id="fabrics"></tbody></table></div></details>
+ <div class="cols">
+  <details class="card c-yellow"><summary>Stains, the kid way</summary><div class="body"><ol class="steps">
+   <li>Act fast. Rinse the back of the stain with cold water, so it pushes out, not in.</li>
+   <li>Blot with a clean cloth. Don't rub, it spreads the stain.</li>
+   <li>Greasy spot? Rub in a drop of dish soap, wait 5 minutes, rinse.</li>
+   <li>Check before drying. Dryer heat can set a stain for good.</li></ol></div></details>
+  <details class="card c-green"><summary>Make whites bright again</summary><div class="body">
+   <p><span class="tagp">Kid OK</span> Wash, then dry whites outside in the sun. Sunlight gently brightens cotton.</p>
+   <p><span class="tagp adult">With a grown-up</span> Soak in oxygen bleach (sodium percarbonate) and warm water, following the package. Wear gloves.</p>
+   <p><span class="tagp adult">Grown-up only</span> Chlorine bleach is only for white cotton with the open-triangle symbol. Never on wool, silk, spandex or colors, and never mixed with other cleaners.</p>
+   <p class="small">Safety rules from <a href="https://pubs.nmsu.edu/_g/G315/">NMSU Extension, Green Cleaning Methods (G-315)</a>.</p></div></details>
+  <details class="card c-violet"><summary>Homemade laundry soap</summary><div class="body">
+   <p><span class="tagp adult">Grown-up job</span> Borax and washing soda irritate eyes and skin. Wear gloves, label the jug, and store it up high.</p>
+   <ul><li>1 bar naphtha (laundry) soap, grated</li><li>1 cup washing soda</li><li>½ cup borax</li><li>4 cups water, plus more hot water</li></ul>
+   <ol class="steps"><li>Melt the grated soap in 4 cups of hot water in a saucepan.</li><li>In a clean bucket, stir it into 2½ gallons of hot water with the borax and washing soda, then top up with water.</li><li>Let it thicken overnight. Stir, then fill two gallon jugs half with soap and half with water. Shake before using.</li><li>Use ¼ cup a load in high-efficiency washers, ½ cup in top loaders.</li></ol>
+   <p class="small">Recipe from <a href="https://sfyl.ifas.ufl.edu/media/sfylifasufledu/sarasota/documents/pdf/fcs/2024_FCS_factsheetCleanNoChems_FINAL_ADA.pdf">UF/IFAS Extension, Cleaning Without Chemicals</a>. Never store it in a food or drink container.</p></div></details>
+ </div>
+ <details class="card c-red"><summary>Dye with plants from the kitchen</summary><div class="body">
+  <p>Color plain cotton with food scraps and garden plants. Recipe and colors from Alabama 4-H, <a href="https://www.aces.edu/blog/topics/4h/colors-to-dye-for/">Colors to Dye For</a>.</p>
+  <div class="dye" id="dyes" style="margin:12px 0"></div>
+  <div class="cols"><ol class="steps">
+   <li>Wash plain cotton fabric first. New fabric can have finishes that block dye.</li>
+   <li>Chop or blend 1–2 cups of plant parts with about a quart of water.</li>
+   <li><span class="tagp adult">With a grown-up</span> Boil 1–2 minutes, then let it rest so more color comes out.</li>
+   <li>Strain out the plants. Add 1 tablespoon of alum per quart of liquid. Alum helps the color stay.</li></ol>
+   <ol class="steps" style="counter-reset:s 4">
+   <li><span class="tagp adult">With a grown-up</span> Put the wet fabric in and simmer at about 180°F. Longer means darker.</li>
+   <li>Lift it out with tongs. Wear rubber gloves.</li>
+   <li>Rinse in cold water, wring and hang to dry. It dries a little lighter.</li>
+   <li>Use a pot and spoons just for dyeing, not for food again.</li></ol></div>
+ </div></details>
+</section>
+
+<section class="view" id="v-lore">
+ <h1>The fashion lore encyclopedia</h1>
+ <p class="lead">From 30,000-year-old threads to today's runways. Every entry lists its sources.</p>
+ <details class="card c-indigo" open><summary>Find an entry</summary><div class="body">
+  <div class="lorebar"><input type="search" id="loreQ" placeholder="Search: emo, silk, Prada, Africa" aria-label="Search the encyclopedia"><div class="seg" role="group" aria-label="Order"><button id="lTime" class="on">Timeline</button><button id="lAZ">A to Z</button></div></div>
+  <div class="chips" id="loreTopics" style="margin-bottom:6px"></div>
+  <div class="chips" id="loreRegions"></div>
+  <p class="small" id="loreCount" style="margin-top:8px"></p>
+ </div></details>
+ <div class="letters" id="loreLetters" hidden></div>
+ <div id="loreList"></div>
+</section>
+
+<section class="view" id="v-learn">
+ <h1>Learn &amp; shop</h1>
+ <p class="lead">Free lessons for using a sewing machine, free patterns, and where grown-ups can find materials.</p>
+ <div class="cols">
+  <details class="card c-violet"><summary>Using a sewing machine</summary><div class="body"><ul class="links">
+   <li><a href="https://gutenberg.org/ebooks/61167.html.images">It's Fun to Sew with a Sewing Machine</a>: a free 4-H book for kids 9 and up (Oregon State Extension).</li>
+   <li><a href="https://4h.extension.wisc.edu/files/2021/05/License.pdf">License to Drive</a>: practice steering a machine on paper first (Wisconsin 4-H).</li>
+   <li><a href="https://4h.extension.wisc.edu/files/2021/05/Stitch.pdf">Stitch It!</a> and <a href="https://4h.extension.wisc.edu/files/2021/05/Puppet.pdf">Puppet Party</a>: first projects (Wisconsin 4-H).</li>
+   <li><a href="https://brother-usa.com/blogs/stitching-sewcial/tip-how-to-thread-a-brother-sewing-machine">Thread a sewing machine</a> and <a href="https://brother-usa.com/blogs/stitching-sewcial/tip-how-to-wind-and-thread-your-bobbin">wind a bobbin</a> (Brother).</li>
+   <li><a href="https://extension.psu.edu/programs/4-h/opportunities/projects/communication-and-expressive-arts/sewing">Join a 4-H sewing project</a> (Penn State Extension; most states have one).</li></ul></div></details>
+  <details class="card c-blue"><summary>Free patterns &amp; ideas</summary><div class="body"><ul class="links">
+   <li><a href="https://blog.moodfabrics.com/category/free-sewing-patterns/basic-sewing-patterns/">Mood Fabrics beginner patterns</a>, <a href="https://blog.moodfabrics.com/category/free-sewing-patterns/skirt-patterns/">skirts</a> and <a href="https://blog.moodfabrics.com/category/free-sewing-patterns/all-gender-patterns/">all-gender</a> patterns.</li>
+   <li><a href="https://peppermintmag.com/sewing-school/">Peppermint Sewing School</a>: free modern patterns.</li>
+   <li><a href="https://oliverands.com/free-patterns/">Oliver + S free patterns</a>: kids' clothes and accessories.</li>
+   <li><a href="https://freesewing.org">FreeSewing</a>: open-source patterns drafted to your measurements.</li>
+   <li><a href="https://www.hobbycraft.co.uk/on/demandware.static/-/Library-Sites-hobbycraft-uk-content/default/images/brand/simplicity/hobbycraft_simplicity_measurement_chart.pdf">Simplicity size chart (PDF)</a>: compare measurements to pattern sizes.</li></ul></div></details>
+ </div>
+ <details class="card c-green"><summary>Grown-ups' corner: where to get materials</summary><div class="body">
+  <div id="gate"><p>Shopping links are for grown-ups. Ask a grown-up to answer:</p>
+   <div class="row"><label for="gateA" id="gateQ" style="margin:0"></label><input type="number" id="gateA" inputmode="numeric" style="width:110px"><button class="btn" id="gateGo">Open</button></div><p class="small" id="gateMsg"></p></div>
+  <div id="shop" hidden><div class="cols">
+   <div><h3>Thrift stores</h3><ul class="links">
+    <li><a href="https://www.goodwill.org/locator/">Goodwill store locator</a></li>
+    <li><a href="https://shopgoodwill.com">ShopGoodwill</a>: online auctions, including sewing machines and fabric lots.</li>
+    <li><a href="https://satruck.org/ThriftStore">Salvation Army Family Stores</a></li>
+    <li><a href="https://stores.savers.com">Savers / Value Village stores</a></li></ul>
+    <p class="small">Big-size clothes in cotton, denim, flannel and linen give lots of fabric for little money. Bedsheets and curtains work too.</p></div>
+   <div><h3>Find it on eBay</h3><label for="ebQ">What do you need?</label><input type="text" id="ebQ" placeholder="beginner sewing machine">
+    <div class="chips" id="ebChips" style="margin:8px 0"></div>
+    <div class="row"><label class="inl"><input type="checkbox" id="ebUsed" checked> Used only</label><label class="inl"><input type="checkbox" id="ebBin" checked> Buy It Now</label><label class="inl"><input type="checkbox" id="ebCheap"> Lowest price first</label></div>
+    <p style="margin-top:10px"><a class="btn go" id="ebGo" href="https://www.ebay.com/sch/i.html?_nkw=beginner+sewing+machine">Search eBay</a></p>
+    <p class="small">Opens eBay in a new tab. You must be 18 to buy on eBay.</p></div>
+   <div><h3>New fabric and supplies</h3><ul class="links"><li><a href="https://www.moodfabrics.com/collections/sewing-patterns">Mood Fabrics</a>: fabric, notions and patterns.</li><li>Craft and big-box stores near you often carry cotton, thread, elastic and fabric glue.</li></ul>
+    <p class="small">A first kit: fabric scissors (only for fabric!), pins, a tape measure, thread, a seam ripper, ¾ in elastic, and fabric glue or iron-on hem tape for no-sew projects.</p></div>
+  </div>
+  <div class="packs"><h3>Free to play</h3>
+   <p>Every doll, pattern, lesson and lore entry is free to play, and BricoLore does not show any ads. Kids are never asked to pay.</p></div>
+  </div>
+ </div></details>
+</section>
+
+<section class="view" id="v-crossroads">
+ <h1>Crossroads</h1>
+ <p class="lead">Where this knowledge comes from.</p>
+ <div id="crossOut"></div>
+</section>
 </main>
-<nav class="tabbar" style="--n:4" aria-label="BricoLore"><a href="#design" aria-current=page><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg>Design</a><a href="#sew"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.500 16M20 20 8.500 8"/></svg>Sew</a><a href="#craft"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M5 6c5 1 9 5 10 11M3.500 11c4 0 7 3 8 8M10 3c5 1 8 4 9 8M17 17c1 2 2 3 4 3"/></svg>Craft</a><a href="#lore"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v15H6.500A2.500 2.500 0 0 0 4 20.500V5a2 2 0 0 1 2-2zM19 18v3H6.500M8 3v15"/></svg>Lore</a></nav>
-<div class="pops">
-<section class="pop " id="daily" data-title="Something new every day" data-in="design">
-<div class="sheetcard"><p>Add the BricoLore widget to your Home Screen. Each day it shows something to make, a fashion fact, or a quick sewing or drawing tip. It comes in small and medium sizes, and for the Lock Screen.</p></div>
-</section>
-<section class="pop " id="watch" data-title="On your Apple Watch" data-in="design">
-<div class="sheetcard"><p>See the runway theme of the day, with a countdown to style your look. Follow craft steps on your wrist while your hands are busy, count rows and stitches with a tap or a turn of the crown, and keep a thrift-store list. Designing, patterns and printing stay on the iPhone and iPad.</p></div>
-</section>
-<section class="pop " id="why" data-title="Why &quot;BricoLore&quot;?" data-in="design">
-<div class="sheetcard"><p><i>Bricolage</i> is French for making something new from whatever is at hand. <i>Lore</i> is the knowledge passed down. BricoLore puts them together: make new things from what you already have, and learn the stories behind them.</p></div>
-</section>
-<section class="pop " id="plus" data-title="Free to play, and Plus" data-in="design">
-<div class="sheetcard"><p>Every doll, pattern, lesson and lore entry is free to play, and playing never runs out. Each day you can save or print 3 things for free: doll pictures and print sheets, sewing patterns, home covers, drawings, rug charts and songs. BricoLore Plus, a subscription a grown-up can turn on, makes saving and printing unlimited, at the price shown in the App Store. Kids are never asked to pay: every purchase starts with a grown-up check, and Apple handles the payment. This website does not sell anything.</p></div>
-</section>
-<section class="pop " id="private" data-title="Private and kid-safe" data-in="design">
-<div class="sheetcard"><p>BricoLore is ads-free, and it does not have accounts of its own. Designs stay on your device. Any link that leaves the app asks a grown-up first. <a href="/privacy/#bricolore">Read the privacy policy</a>.</p></div>
-</section>
-<section class="pop " id="about" data-title="About BricoLore" data-in="design">
-<p class="tagl">Hats off to what you already have.</p><div class="group"><a class="set" href="#daily"><span class="em">🌈</span><span><b>Something new every day</b><small>A widget for your Home Screen</small></span></a><a class="set" href="#watch"><span class="em">⌚</span><span><b>On your Apple Watch</b><small>Runway theme, craft steps, row counter</small></span></a><a class="set" href="#why"><span class="em">💡</span><span><b>Why "BricoLore"?</b><small>Make new from what you have</small></span></a><a class="set" href="#plus"><span class="em">✨</span><span><b>Free to play, and Plus</b><small>For grown-ups</small></span></a><a class="set" href="#private"><span class="em">🔒</span><span><b>Private and kid-safe</b><small>Ads-free, designs stay on your device</small></span></a><a class="set" href="support/"><span class="em">💬</span><span><b>Help</b><small>Questions and contact</small></span></a></div>
-</section>
-</div>
-<footer class="legal"><b>Coming soon to iPhone, iPad and Apple Watch.</b> <b>On Android or a Chromebook? Look around right here, free. Designing is in the iPhone and iPad app.</b> Sewing and crafts need a grown-up nearby: scissors, needles, irons and sewing machines can hurt. Never mix bleach with ammonia or vinegar. <a href="/bricolore/support/">Help</a> · <a href="/privacy/#bricolore">Privacy</a> · part of <a href="/">BrunchLore</a>. This page does not use ads, trackers or cookies.</footer>
-<script src="/assets/lore-app.js?v=1"></script>
-<script>
-(function(){ // the pills under a tab: each shows its own page
-function sync(){var id=location.hash.slice(1),p=id&&document.getElementById(id);if(p&&p.classList.contains('scr'))p=p.querySelector('.pane');if(!p||!p.classList.contains('pane')){p=document.querySelector('.scr.on .pane:not([hidden])')}var s=p.closest('.scr');s.querySelectorAll('.pane').forEach(function(x){x.hidden=x!==p});s.querySelectorAll('.p').forEach(function(a){if(a.hash==='#'+p.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
-document.addEventListener('click',function(e){if(e.target.closest('a[href^="#"]'))sync()});addEventListener('popstate',sync);sync();
-document.querySelectorAll('.scr').forEach(function(s){var f=s.querySelector('.p');if(f&&!s.querySelector('.p[aria-current]'))f.setAttribute('aria-current','true')});
-})();</script>
+<footer>
+ <details class="card c-yellow" id="about" hidden><summary>Why is it called BricoLore?</summary><div class="body" style="color:var(--ink)">
+  <p><b>Bricolage</b> (say "bree-ko-LAHZH") is a French word for making something new out of whatever you have on hand: old shirts, scraps, buttons, paper. <b>Lore</b> means the stories and know-how people pass down. So BricoLore is the know-how of making new things from what you already have, and it joins the other Lore apps.</p></div></details>
+ <p>Sizes are typical starting points; always measure. Links go to free resources from 4-H, university extension services, museums and makers.</p>
+ <p><a href="#crossroads">🪧 Crossroads · Sources</a></p>
+ <p class="webfoot"><b>On Android or a Chromebook? Everything here works in your browser.</b> Designs are saved on this device only. Sewing and crafts need a grown-up nearby. Coming soon to iPhone, iPad and Apple Watch.</p>
+ <p class="webfoot"><a href="support/">Help</a> · <a href="/privacy/#bricolore">Privacy</a> · part of <a href="/">BrunchLore</a>. This page does not use ads, trackers or cookies.</p>
+</footer>
+
+<dialog id="dlg"><h3 id="dlgT"></h3><p id="dlgB"></p><div class="row"><button class="btn" id="dlgOk">OK</button></div></dialog>
+<dialog id="intro" aria-label="Welcome to BricoLore">
+ <button type="button" class="introskip" id="introSkip">Skip</button>
+ <div class="introview"><div class="introtrack" id="introTrack">
+  <section class="islide"><img src="icon.svg" alt="" width="120" height="120" class="iicon">
+   <p class="hatline">Hats off to what you already have.</p>
+   <h3>Why "BricoLore"?</h3>
+   <p><b>Bricolage</b> (say "bree-ko-LAHZH") is French for making something new from whatever you have on hand: old shirts, scraps, buttons, paper.</p>
+   <p><b>Lore</b> is the stories and know-how people pass down. Put them together and you get BricoLore.</p></section>
+  <section class="islide"><div class="wmock"><span class="wk">TODAY, MAKE</span><b>Make a T. rex</b><span class="wr"></span><span class="wh">Design &gt; Character &gt; Animals</span></div>
+   <h3>Add the widget</h3>
+   <p>Get a new thing to make every day, right on your Home Screen.</p>
+   <ol class="isteps"><li>Press and hold an empty spot on your Home Screen.</li><li>Tap <b>Edit</b>, then <b>Add Widget</b>.</li><li>Search for <b>BricoLore</b>, pick a size, and tap <b>Add Widget</b>.</li></ol>
+   <p class="small webonly">The widget comes with the BricoLore app for iPhone and iPad.</p></section>
+  <section class="islide"><h3>What can I make?</h3>
+   <ul class="itabs"><li><b>Design</b> Dress a doll or one of 54 characters, draw, and make songs.</li><li><b>Sew</b> Real patterns in your size, covers for chairs, and remakes of old clothes.</li><li><b>Craft</b> Bracelets, knots, string games, plus homemade soap and dyes.</li><li><b>Lore</b> Fashion history, styles and fabrics from around the world.</li></ul>
+   <p class="small">Ask a grown-up before you cut, sew, or use dye or soap. Tap the logo any time to see these cards again.</p>
+   <div class="row" style="justify-content:center;gap:10px;margin-top:6px"><button type="button" class="btn" id="introTour">Take the tour</button><button type="button" class="btn ghost" id="introGo">Start making</button></div></section>
+ </div></div>
+ <div class="introfoot"><button type="button" class="btn ghost sm" id="introBack">Back</button><div class="idots" id="introDots"><i></i><i></i><i></i></div><button type="button" class="btn sm" id="introNext">Next</button></div>
+</dialog>
+<div id="tour" hidden><div class="tourhole" id="tourHole"></div><div class="tourtip" id="tourTip" role="dialog" aria-live="polite"><p id="tourText"></p><div class="row" style="justify-content:space-between;align-items:center"><button type="button" class="btn ghost sm" id="tourEnd">End tour</button><span class="small" id="tourN"></span><button type="button" class="btn sm" id="tourNext">Next</button></div></div></div>
+<dialog id="aboutDlg" aria-labelledby="aboutT"><img src="icon.svg" alt="The BricoLore app icon: a rainbow bucket hat on a microphone, on a wooden stage under a spotlight" width="96" height="96"><p class="hatline">Hats off to what you already have.</p>
+ <h3 id="aboutT">Why is it called BricoLore?</h3>
+ <p><b>Bricolage</b> (say "bree-ko-LAHZH") is a French word for making something new out of whatever you have on hand: old shirts, scraps, buttons, paper. <b>Lore</b> means the stories and know-how people pass down.</p>
+ <p>So <b>BricoLore</b> is the know-how of making new things from what you already have, and it joins the other Lore apps.</p>
+ <p class="small">That rainbow bucket hat is a real pattern here. Find it in Patterns, and make one from an old pair of jeans or a shirt you've outgrown.</p>
+ <div class="row" style="justify-content:center"><button class="btn" id="aboutOk">Let's make something</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<button class="totop" id="toTop" aria-label="Back to top" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<svg id="meas-svg" width="0" height="0" style="position:absolute;left:-9999px" aria-hidden="true"></svg>
+<script src="web.js?v=1"></script>
+<script src="lore.js?v=1"></script>
+<script src="lore2.js?v=1"></script>
+<script src="lore3.js?v=1"></script>
+<script src="crossroads.js?v=1"></script>
+<script src="draw.js?v=1"></script>
+<script src="app.js?v=1"></script>
+<script src="crafts.js?v=1"></script>
+<script src="rugs.js?v=1"></script>
+<script src="covers.js?v=1"></script>
+<script src="music.js?v=1"></script>
+<script src="runway.js?v=1"></script>
+<script src="hair.js?v=1"></script>
+
 <script src="/assets/lore-voice.js" data-app="BricoLore" defer></script>
 <script src="/assets/lore-hint.js?v=1" defer></script>
-</body></html>
+</body>
+</html>
