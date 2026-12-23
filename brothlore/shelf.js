@@ -72,7 +72,7 @@
   const ball = document.getElementById('ball');
   if (!ball) return;
 let on = false;
-  const load = () => { if (on || !ball.offsetParent) return; on = true; const s = document.createElement('script'); s.src = 'globe.js?v=4'; document.body.append(s); };
+  const load = () => { if (on || !ball.offsetParent) return; on = true; const s = document.createElement('script'); s.src = 'globe.js?v=5'; document.body.append(s); };
   new IntersectionObserver(load).observe(ball);
   document.addEventListener('click', () => setTimeout(load, 60)); addEventListener('popstate', () => setTimeout(load, 60));
 })();
