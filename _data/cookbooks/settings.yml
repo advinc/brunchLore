@@ -8,6 +8,6 @@ email: hello@brunchlore.com
 kitchen: { name: ButterLore, url: /butterlore/kitchen/ }
 home: { name: BrunchLore, url: / }
 privacy: /privacy/
-colors: { rim: "#b8361d", ink: "#2b1d0e", soft: "#66543c", ground: "#fff4e0", card: "#ffffff", line: "#f0dcb8", accent: "#ffc93c" }
+colors: { rim: "#ffb457", ink: "#fbf2e4", soft: "#cdbaa0", ground: "#15100c", card: "#231913", line: "#3b2c21", accent: "#ffb457" }
 # The one dish the chef shows off on the table: an id from cooking.yml. What he says is in chef.yml.
 special: { dish: lil-homies, name: "Chef's special", title: "Lil' Donies", tagline: made at homie }

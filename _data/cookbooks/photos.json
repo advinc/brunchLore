@@ -1,0 +1,1255 @@
+{
+ "african": {
+  "file": "nigeria.webp",
+  "dish": "Pounded yam with vegetable soup",
+  "by": "Eugene Kim",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/eekim/2631717302",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/6afe36c6875d3e27.jpg"
+ },
+ "american": {
+  "file": "united-states.webp",
+  "dish": "Cheeseburger",
+  "by": "John Ong",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/puck777/14720934654",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/4b582d77d1d8fe2e.jpg"
+ },
+ "arabic": {
+  "file": "arabic.webp",
+  "dish": "Hummus",
+  "by": "jules",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/stone-soup/8122949121",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/842ad442c68fb258.jpg"
+ },
+ "baking": {
+  "file": "baking.webp",
+  "dish": "Country bread",
+  "by": "Jeremy Keith",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/adactio/34949605",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/0c68c83fccd698ab.jpg"
+ },
+ "book": {
+  "file": "book.webp",
+  "dish": "Cookbook",
+  "by": "Scott Akerman",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/sterlic/11742257435",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/1976c4db345c539e.jpg"
+ },
+ "british": {
+  "file": "england.webp",
+  "dish": "Fish and chips",
+  "by": "Magnus D",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/magnus_d/4933199542/",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/0d75cc3b3c348427.jpg"
+ },
+ "caribbean": {
+  "file": "jamaica.webp",
+  "dish": "Jerk chicken",
+  "by": "Aimee Steen",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/43387439@N02/5420704411",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/49f73d7e0828bc0e.jpg"
+ },
+ "chinese": {
+  "file": "china.webp",
+  "dish": "Jiaozi",
+  "by": "John",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/jrs4/5387244778",
+  "original": "https://open-images-dataset.s3.amazonaws.com/test/dcc215b74e4e2fcb.jpg"
+ },
+ "creole": {
+  "file": "creole.webp",
+  "dish": "Gumbo",
+  "by": "L.A. Foodie",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/lafoodie/8490020652",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/a1688dada06c5438.jpg"
+ },
+ "eastern": {
+  "file": "poland.webp",
+  "dish": "Pierogi",
+  "by": "Alper Çuğun",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/alper/11705859515/",
+  "original": "https://open-images-dataset.s3.amazonaws.com/validation/ed5f8f0d79d4df91.jpg"
+ },
+ "filipino": {
+  "file": "philippines.webp",
+  "dish": "Pork adobo",
+  "by": "pulaw",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/pulaw/11618430414",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/6f0713ccf86cc586.jpg"
+ },
+ "french": {
+  "file": "france.webp",
+  "dish": "Croissants",
+  "by": "Zdenko Zivkovic",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/zivkovic/5547817042",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/339f1e16663cc67e.jpg"
+ },
+ "german": {
+  "file": "germany.webp",
+  "dish": "Pretzels",
+  "by": "Jeremy Keith",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/adactio/8086259935",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/ee1009be4a4f3398.jpg"
+ },
+ "greek": {
+  "file": "greece.webp",
+  "dish": "Souvlaki",
+  "by": "pastitio",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/baklava/5108293810",
+  "original": "https://open-images-dataset.s3.amazonaws.com/test/3516d9f273681716.jpg"
+ },
+ "hero": {
+  "file": "hero.webp",
+  "dish": "Ramen",
+  "by": "George Alexander Ishida Newman",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/takoyaki_king/12286664704",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/f8363f8d31f6b6ed.jpg",
+  "focus": "50% 70%"
+ },
+ "in-afghanistan": {
+  "file": "afghanistan.webp",
+  "dish": "Bolani",
+  "by": "Daniel Chow",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://open-images-dataset.s3.amazonaws.com/test/4f6693f49ed63ca2.jpg",
+  "original": "https://open-images-dataset.s3.amazonaws.com/test/4f6693f49ed63ca2.jpg"
+ },
+ "in-albania": {
+  "file": "albania.webp",
+  "dish": "Tavë kosi",
+  "by": "fugzu",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/70253321@N00/5648689941",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/9d043571e3065f75.jpg"
+ },
+ "in-algeria": {
+  "file": "algeria.webp",
+  "dish": "Couscous",
+  "by": "Jeremy Noble",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/uberculture/1871675480",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/3d15b32a7d5e00fb.jpg"
+ },
+ "in-argentina": {
+  "file": "argentina.webp",
+  "dish": "Asado",
+  "by": "Sebastian Bassi",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/sbassi/2216197639",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/c8e38ff04ae42ec4.jpg"
+ },
+ "in-armenia": {
+  "file": "armenia.webp",
+  "dish": "Dolma",
+  "by": "Carnivore Locavore",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/46722918@N08/7465004696",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/a4bfb8b41dbb13ee.jpg"
+ },
+ "in-australia": {
+  "file": "australia.webp",
+  "dish": "Lamingtons",
+  "by": "Dennis Wong",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/denniswong/3611378946",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/a2607ac13f7dfd21.jpg"
+ },
+ "in-austria": {
+  "file": "austria.webp",
+  "dish": "Wiener schnitzel",
+  "by": "Jennifer Woodard Maderazo",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/jenniferwoodardmaderazo/3974842802",
+  "original": "https://open-images-dataset.s3.amazonaws.com/validation/8d528b78f7e0fa97.jpg"
+ },
+ "in-bahamas": {
+  "file": "bahamas.webp",
+  "dish": "Conch salad",
+  "by": "Mike King",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/maddog78/148389311",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/bca11da2a206aa3e.jpg"
+ },
+ "in-belgium": {
+  "file": "belgium.webp",
+  "dish": "Liège waffle",
+  "by": "Taiwai Yun",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/javasquid/8135792872",
+  "original": "https://open-images-dataset.s3.amazonaws.com/test/83a2ac64aae44602.jpg"
+ },
+ "in-bolivia": {
+  "file": "bolivia.webp",
+  "dish": "Salteñas",
+  "by": "Rodrigo Galindez",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/rodrigogalindez/2204604149",
+  "original": "https://open-images-dataset.s3.amazonaws.com/test/a6ad67293cc5d0fa.jpg"
+ },
+ "in-bosnia-and-herzegovina": {
+  "file": "bosnia-and-herzegovina.webp",
+  "dish": "Burek",
+  "by": "Tom Anderson",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/twic/14532861454",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/6756e723b1cf64dc.jpg"
+ },
+ "in-brazil": {
+  "file": "brazil.webp",
+  "dish": "Moqueca baiana",
+  "by": "Wagner Fontoura",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/boombust/4694229144",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/029984dc49de67b1.jpg"
+ },
+ "in-bulgaria": {
+  "file": "bulgaria.webp",
+  "dish": "Banitsa",
+  "by": "Alex Lovell-Troy",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/farmking/2112036916",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/5f2d70ef502ca9e4.jpg"
+ },
+ "in-cambodia": {
+  "file": "cambodia.webp",
+  "dish": "Khmer grilled chicken",
+  "by": "ssour",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/camusa/1294939459",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/e330f6d902b4033c.jpg"
+ },
+ "in-canada": {
+  "file": "canada.webp",
+  "dish": "Poutine",
+  "by": "Ben Sutherland",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/bensutherland/4927668225",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/57dab5acf83e978a.jpg"
+ },
+ "in-chile": {
+  "file": "chile.webp",
+  "dish": "Curanto",
+  "by": "JCardinal18",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/jcardinal18/371020185",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/20273b2a9c0ed9be.jpg"
+ },
+ "in-china": {
+  "file": "china.webp",
+  "dish": "Jiaozi",
+  "by": "John",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/jrs4/5387244778",
+  "original": "https://open-images-dataset.s3.amazonaws.com/test/dcc215b74e4e2fcb.jpg"
+ },
+ "in-colombia": {
+  "file": "colombia.webp",
+  "dish": "Bandeja paisa",
+  "by": "Chun Yip  So",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/chunso/8323412193",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/d09fbc4b6678f23d.jpg"
+ },
+ "in-costa-rica": {
+  "file": "costa-rica.webp",
+  "dish": "Typical breakfast",
+  "by": "Richie Diesterheft",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/puroticorico/188950013",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/5e58700c492986d1.jpg"
+ },
+ "in-croatia": {
+  "file": "croatia.webp",
+  "dish": "Crni rižot",
+  "by": "ivana",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/kalamita/34021699",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/450f8b16746c66ab.jpg",
+  "focus": "50% 80%"
+ },
+ "in-cuba": {
+  "file": "cuba.webp",
+  "dish": "Cuban sandwich",
+  "by": "Mark Mitchell",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/mmitchell/4270092735",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/dd95f0811aa6355a.jpg"
+ },
+ "in-cyprus": {
+  "file": "cyprus.webp",
+  "dish": "Grilled halloumi",
+  "by": "Christian Heilmann",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/codepo8/4709207560",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/2cc23b8ba8ade08f.jpg"
+ },
+ "in-denmark": {
+  "file": "denmark.webp",
+  "dish": "Stegt flæsk",
+  "by": "Christian Jensen",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/cs-jay/5832591941",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/0195ce339c1d3f4e.jpg"
+ },
+ "in-egypt": {
+  "file": "egypt.webp",
+  "dish": "Koshari",
+  "by": "watashiwani",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/yukochatulapoly/5440563336",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/47b6c26fda871737.jpg"
+ },
+ "in-el-salvador": {
+  "file": "el-salvador.webp",
+  "dish": "Pupusas",
+  "by": "Krista",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/scaredykat/241144255",
+  "original": "https://open-images-dataset.s3.amazonaws.com/test/e7f56adbef2ddb03.jpg"
+ },
+ "in-england": {
+  "file": "england.webp",
+  "dish": "Fish and chips",
+  "by": "Magnus D",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/magnus_d/4933199542/",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/0d75cc3b3c348427.jpg"
+ },
+ "in-eritrea": {
+  "file": "eritrea.webp",
+  "dish": "Alicha on injera",
+  "by": "Gary Stevens",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/garysoup/7347217162",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/624dddc5ec784aae.jpg"
+ },
+ "in-ethiopia": {
+  "file": "ethiopia.webp",
+  "dish": "Vegetable platter on injera",
+  "by": "Jennifer",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/sweetonveg/5002960876",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/cfee8a207b8238b5.jpg"
+ },
+ "in-finland": {
+  "file": "finland.webp",
+  "dish": "Pulla",
+  "by": "Julia",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/melangerbaking/4058931649",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/5ed4a20ac75f3ea5.jpg"
+ },
+ "in-france": {
+  "file": "france.webp",
+  "dish": "Croissants",
+  "by": "Zdenko Zivkovic",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/zivkovic/5547817042",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/339f1e16663cc67e.jpg"
+ },
+ "in-georgia": {
+  "file": "georgia.webp",
+  "dish": "Adjaruli khachapuri",
+  "by": "rugbyxm",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/rugbyxm/817860486",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/299030e7dd010812.jpg"
+ },
+ "in-germany": {
+  "file": "germany.webp",
+  "dish": "Pretzels",
+  "by": "Jeremy Keith",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/adactio/8086259935",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/ee1009be4a4f3398.jpg"
+ },
+ "in-greece": {
+  "file": "greece.webp",
+  "dish": "Souvlaki",
+  "by": "pastitio",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/baklava/5108293810",
+  "original": "https://open-images-dataset.s3.amazonaws.com/test/3516d9f273681716.jpg"
+ },
+ "in-guyana": {
+  "file": "guyana.webp",
+  "dish": "Pepperpot",
+  "by": "Simon Abrams",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/flysi/16135006279",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/b633b34a0b497f30.jpg"
+ },
+ "in-haiti": {
+  "file": "haiti.webp",
+  "dish": "Haitian chicken stew",
+  "by": "Steven Depolo",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/stevendepolo/5460097505",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/5f2bbd682ec4c69b.jpg"
+ },
+ "in-hawaii": {
+  "file": "hawaii.webp",
+  "dish": "Tuna poke",
+  "by": "Sam Howzit",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/aloha75/7111585647",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/b0117e4f303c1b9c.jpg"
+ },
+ "in-hungary": {
+  "file": "hungary.webp",
+  "dish": "Goulash with potatoes",
+  "by": "Yusuke Kawasaki",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/u-suke/3822120689",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/0c643f0aef1ce3c8.jpg"
+ },
+ "in-iceland": {
+  "file": "iceland.webp",
+  "dish": "Skyr",
+  "by": "jayneandd",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/jayneandd/4191103958",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/0604dce730b514a2.jpg"
+ },
+ "in-india": {
+  "file": "india.webp",
+  "dish": "Dosa",
+  "by": "McKay Savage",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/mckaysavage/400552747",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/66951ebcc66f509a.jpg"
+ },
+ "in-indonesia": {
+  "file": "indonesia.webp",
+  "dish": "Nasi goreng",
+  "by": "brando.n",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/bpprice/9598345367/",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/b010405bd74820b1.jpg"
+ },
+ "in-iran": {
+  "file": "iran.webp",
+  "dish": "Koobideh and joojeh kebab",
+  "by": "Arnold Gatilao",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/arndog/7324253262",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/e6c929b0fa31780d.jpg"
+ },
+ "in-iraq": {
+  "file": "iraq.webp",
+  "dish": "Dolma",
+  "by": "Vegan Feast Catering",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/veganfeast/5032444706",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/fee4d2096436b850.jpg"
+ },
+ "in-ireland": {
+  "file": "ireland.webp",
+  "dish": "Irish stew",
+  "by": "jeffreyw",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/jeffreyww/13393166514",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/d088d9a7154641f3.jpg"
+ },
+ "in-israel": {
+  "file": "israel.webp",
+  "dish": "Shakshouka",
+  "by": "George M. Groutas",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/jorge-11/9994918253",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/524743017cfec625.jpg"
+ },
+ "in-italy": {
+  "file": "italy.webp",
+  "dish": "Pizza Margherita",
+  "by": "Gary Stevens",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/garysoup/9337860431",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/15de680016b1d478.jpg"
+ },
+ "in-jamaica": {
+  "file": "jamaica.webp",
+  "dish": "Jerk chicken",
+  "by": "Aimee Steen",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/43387439@N02/5420704411",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/49f73d7e0828bc0e.jpg"
+ },
+ "in-japan": {
+  "file": "japan.webp",
+  "dish": "Nigiri sushi",
+  "by": "Yusuke Kawasaki",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/u-suke/4826751526",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/44eb93d8aefed5ac.jpg"
+ },
+ "in-kyrgyzstan": {
+  "file": "kyrgyzstan.webp",
+  "dish": "Lagman",
+  "by": "Gary Stevens",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/garysoup/3580806403",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/b9586ff31c744db2.jpg"
+ },
+ "in-laos": {
+  "file": "laos.webp",
+  "dish": "Larb",
+  "by": "Krista",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/scaredykat/4430457441",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/66f5b51c2ad6a581.jpg"
+ },
+ "in-latvia": {
+  "file": "latvia.webp",
+  "dish": "Rye bread",
+  "by": "Jarkko Laine",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/jarkkolaine/9408617993",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/4c679b6977977277.jpg"
+ },
+ "in-lebanon": {
+  "file": "lebanon.webp",
+  "dish": "Fattoush",
+  "by": "Beck",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/beckayork/4817761309",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/3a3ee3e0821448f9.jpg"
+ },
+ "in-libya": {
+  "file": "libya.webp",
+  "dish": "Shakshouka",
+  "by": "George M. Groutas",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://flickr.com/22083482@N03/9994907753",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/7cca403007ff68bc.jpg"
+ },
+ "in-liechtenstein": {
+  "file": "liechtenstein.webp",
+  "dish": "Spätzle",
+  "by": "Alper Çuğun",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/alper/16331756118",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/4973bafc07b801a8.jpg"
+ },
+ "in-malaysia": {
+  "file": "malaysia.webp",
+  "dish": "Nasi lemak",
+  "by": "Mo Riza",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/moriza/86314130",
+  "original": "https://open-images-dataset.s3.amazonaws.com/test/896201d44ed970a9.jpg"
+ },
+ "in-mexico": {
+  "file": "mexico.webp",
+  "dish": "Tacos al pastor",
+  "by": "T.Tseng",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/68147320@N02/9115489048",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/2661af16dc6b806b.jpg"
+ },
+ "in-morocco": {
+  "file": "morocco.webp",
+  "dish": "Chicken tagine",
+  "by": "Kate",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://open-images-dataset.s3.amazonaws.com/train/bc1fc6c201c6085a.jpg",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/bc1fc6c201c6085a.jpg"
+ },
+ "in-myanmar": {
+  "file": "myanmar.webp",
+  "dish": "Mohinga",
+  "by": "Gary Stevens",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/garysoup/10682472976",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/9461c9870ede648c.jpg"
+ },
+ "in-native-american": {
+  "file": "native-american.webp",
+  "dish": "Fry bread",
+  "by": "jeffreyw",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/jeffreyww/10560989514",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/0f307f685aef9231.jpg"
+ },
+ "in-nepal": {
+  "file": "nepal.webp",
+  "dish": "Momos",
+  "by": "a.a.sabnis",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/aasabnis/5210212559",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/2f965e69f2d4f2ba.jpg"
+ },
+ "in-netherlands": {
+  "file": "netherlands.webp",
+  "dish": "Stroopwafels",
+  "by": "Jens Ohlig",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/johl/8813562230",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/b9f65d02456ec156.jpg"
+ },
+ "in-new-zealand": {
+  "file": "new-zealand.webp",
+  "dish": "Pavlova",
+  "by": "AnneCN",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/anne-cathrine_nyberg/5402054864",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/27621011a62b3c2c.jpg"
+ },
+ "in-nicaragua": {
+  "file": "nicaragua.webp",
+  "dish": "Vigorón",
+  "by": "Laboratorio Enmovimiento",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/26630539@N04/2715495588",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/7361ef77bf6a6d59.jpg"
+ },
+ "in-nigeria": {
+  "file": "nigeria.webp",
+  "dish": "Pounded yam with vegetable soup",
+  "by": "Eugene Kim",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/eekim/2631717302",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/6afe36c6875d3e27.jpg"
+ },
+ "in-north-korea": {
+  "file": "north-korea.webp",
+  "dish": "Hamhung naengmyeon",
+  "by": "Gregor Samsa",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/beingnomennescio/4522444685",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/c511e91f9f9cf8ee.jpg"
+ },
+ "in-north-macedonia": {
+  "file": "north-macedonia.webp",
+  "dish": "Skopje kebabs",
+  "by": "amanderson2",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/amanderson/10312788506",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/b288138df544907b.jpg"
+ },
+ "in-northern-ireland": {
+  "file": "northern-ireland.webp",
+  "dish": "Ulster fry",
+  "by": "Jeremy Keith",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/adactio/8193293678",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/bca117153756b927.jpg"
+ },
+ "in-norway": {
+  "file": "norway.webp",
+  "dish": "Almond cake",
+  "by": "Shimelle Laine",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/shimelle/3497468247",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/bddb3314bbd7fffe.jpg"
+ },
+ "in-pakistan": {
+  "file": "pakistan.webp",
+  "dish": "Pakistani curry",
+  "by": "Ari Helminen",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/picsoflife/7214339156",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/ae623797dac5747e.jpg"
+ },
+ "in-palestine": {
+  "file": "palestine.webp",
+  "dish": "Kanafeh from Nablus",
+  "by": "Guillaume Paumier",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/gpaumier/6155338657",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/ec2a16cc88a99ac0.jpg"
+ },
+ "in-panama": {
+  "file": "panama.webp",
+  "dish": "Lobster with patacones",
+  "by": "Rinaldo Wurglitsch",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/wurglitsch/3878077565",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/7c0e8068d69ba405.jpg"
+ },
+ "in-peru": {
+  "file": "peru.webp",
+  "dish": "Lomo saltado",
+  "by": "Martin Garcia",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/martix/2928296118",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/6642b5b75f939e81.jpg"
+ },
+ "in-philippines": {
+  "file": "philippines.webp",
+  "dish": "Pork adobo",
+  "by": "pulaw",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/pulaw/11618430414",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/6f0713ccf86cc586.jpg"
+ },
+ "in-poland": {
+  "file": "poland.webp",
+  "dish": "Pierogi",
+  "by": "Alper Çuğun",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/alper/11705859515/",
+  "original": "https://open-images-dataset.s3.amazonaws.com/validation/ed5f8f0d79d4df91.jpg"
+ },
+ "in-portugal": {
+  "file": "portugal.webp",
+  "dish": "Pastéis de nata",
+  "by": "Meg Zimbeck",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/mufoo/2190048674",
+  "original": "https://open-images-dataset.s3.amazonaws.com/test/6b8d3d4ced312fc6.jpg"
+ },
+ "in-puerto-rico": {
+  "file": "puerto-rico.webp",
+  "dish": "Shrimp mofongo",
+  "by": "Aaron Perkins",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/aaronperkins/4619030079",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/db419f057fcae51f.jpg"
+ },
+ "in-romania": {
+  "file": "romania.webp",
+  "dish": "Cozonac",
+  "by": "nicktmro",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/phn/4483886808",
+  "original": "https://open-images-dataset.s3.amazonaws.com/test/6f420bd4b5ecaec2.jpg"
+ },
+ "in-russia": {
+  "file": "russia.webp",
+  "dish": "Blini",
+  "by": "Foodista",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/foodista/3540746965",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/5c923d0387840626.jpg"
+ },
+ "in-rwanda": {
+  "file": "rwanda.webp",
+  "dish": "Brochettes",
+  "by": "Burgermac",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/burgermac/1392754766",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/2531424a3f6844e5.jpg"
+ },
+ "in-scotland": {
+  "file": "scotland.webp",
+  "dish": "Haggis",
+  "by": "Tess Watson",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/tessawatson/369389063",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/d2f90ee593f9274f.jpg"
+ },
+ "in-serbia": {
+  "file": "serbia.webp",
+  "dish": "Ćevapčići",
+  "by": "Seph Swain",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/seph_swain/4850144763",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/d134f00578a819f1.jpg"
+ },
+ "in-singapore": {
+  "file": "singapore.webp",
+  "dish": "Laksa",
+  "by": "Krista",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/scaredykat/118531137",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/7b9c6af3700db2fd.jpg"
+ },
+ "in-south-africa": {
+  "file": "south-africa.webp",
+  "dish": "Bobotie",
+  "by": "Frank Steiner",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/franksteiner/6983030010",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/42255a759e3b27ea.jpg"
+ },
+ "in-south-korea": {
+  "file": "south-korea.webp",
+  "dish": "Dolsot bibimbap",
+  "by": "Arnold Gatilao",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/arndog/14735280048",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/27ae76df4d0e2e8a.jpg"
+ },
+ "in-spain": {
+  "file": "spain.webp",
+  "dish": "Paella",
+  "by": "Imágenes Gratis Online",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/130481724@N06/16762790391",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/e90e7a27b9aaa485.jpg"
+ },
+ "in-sri-lanka": {
+  "file": "sri-lanka.webp",
+  "dish": "Kottu",
+  "by": "Brian Chow",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/free-stuff/19192371213",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/f4aff6339dfafdab.jpg"
+ },
+ "in-sweden": {
+  "file": "sweden.webp",
+  "dish": "Semla",
+  "by": "Frugan",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/frugan/382693637",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/28eabbeda04d6810.jpg"
+ },
+ "in-switzerland": {
+  "file": "switzerland.webp",
+  "dish": "Cheese fondue",
+  "by": "Heather Cowper",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/heatheronhertravels/4968169486",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/784fcf0fc0fa249f.jpg"
+ },
+ "in-syria": {
+  "file": "syria.webp",
+  "dish": "Fried kibbeh",
+  "by": "Hungry Dudes",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/twohungrydudes/5380196080",
+  "original": "https://open-images-dataset.s3.amazonaws.com/validation/aa367a0586408b7d.jpg"
+ },
+ "in-taiwan": {
+  "file": "taiwan.webp",
+  "dish": "Taiwanese beef noodle soup",
+  "by": "Gary Stevens",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/garysoup/14361560045",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/5a6702e6b9f653aa.jpg"
+ },
+ "in-thailand": {
+  "file": "thailand.webp",
+  "dish": "Pad thai",
+  "by": "rick",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/spine/1246849983",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/3e202a56e9319917.jpg"
+ },
+ "in-tibet": {
+  "file": "tibet.webp",
+  "dish": "Egg thukpa",
+  "by": "Sharada Prasad CS",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/sharadaprasad/8903437478",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/9e773030a0eab181.jpg"
+ },
+ "in-togo": {
+  "file": "togo.webp",
+  "dish": "Fufu with palm nut soup",
+  "by": "benketaro",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/misskei/5614834827",
+  "original": "https://open-images-dataset.s3.amazonaws.com/test/32d72ef96ec2a7eb.jpg"
+ },
+ "in-tunisia": {
+  "file": "tunisia.webp",
+  "dish": "Brik",
+  "by": "Rusty Clark - On the Air M-F 8am-noon",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/rusty_clark/7810335270",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/d81095018464c0bc.jpg"
+ },
+ "in-turkey": {
+  "file": "turkey.webp",
+  "dish": "İskender kebap",
+  "by": "babeltravel",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/babeltravel/2905377984",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/66a4ca80189111c8.jpg"
+ },
+ "in-ukraine": {
+  "file": "ukraine.webp",
+  "dish": "Borscht",
+  "by": "Masayuki (Yuki) Kawagishi",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/_yuki_k_/15868234805",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/6fe41ecd9e8a22e4.jpg"
+ },
+ "in-united-states": {
+  "file": "united-states.webp",
+  "dish": "Cheeseburger",
+  "by": "John Ong",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/puck777/14720934654",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/4b582d77d1d8fe2e.jpg"
+ },
+ "in-uruguay": {
+  "file": "uruguay.webp",
+  "dish": "Chivito",
+  "by": "edkohler",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/edkohler/3231785371",
+  "original": "https://open-images-dataset.s3.amazonaws.com/validation/c9eb20fd8498d181.jpg"
+ },
+ "in-vatican-city": {
+  "file": "vatican-city.webp",
+  "dish": "Pasta alla carbonara",
+  "by": "gaku.",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/gaku/2731501672",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/9670588b93655885.jpg"
+ },
+ "in-venezuela": {
+  "file": "venezuela.webp",
+  "dish": "Pabellón criollo",
+  "by": "Krista",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/scaredykat/388844102",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/70be4d8ae15ca126.jpg"
+ },
+ "in-vietnam": {
+  "file": "vietnam.webp",
+  "dish": "Phở bò tái",
+  "by": "Tim Lucas",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/toolmantim/7236668036",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/973a08b1c27065e4.jpg"
+ },
+ "in-wales": {
+  "file": "wales.webp",
+  "dish": "Welsh cakes",
+  "by": "zingyyellow...!",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/zingyyellow/3316090246",
+  "original": "https://open-images-dataset.s3.amazonaws.com/test/b0ee571515565de3.jpg"
+ },
+ "in-yemen": {
+  "file": "yemen.webp",
+  "dish": "Yemeni bread",
+  "by": "Rick McCharles",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/rickmccharles/8297059445",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/8f169b3d61e17d54.jpg"
+ },
+ "indian": {
+  "file": "india.webp",
+  "dish": "Dosa",
+  "by": "McKay Savage",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/mckaysavage/400552747",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/66951ebcc66f509a.jpg"
+ },
+ "indonesian": {
+  "file": "indonesia.webp",
+  "dish": "Nasi goreng",
+  "by": "brando.n",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/bpprice/9598345367/",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/b010405bd74820b1.jpg"
+ },
+ "iranian": {
+  "file": "iran.webp",
+  "dish": "Koobideh and joojeh kebab",
+  "by": "Arnold Gatilao",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/arndog/7324253262",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/e6c929b0fa31780d.jpg"
+ },
+ "italian": {
+  "file": "italy.webp",
+  "dish": "Pizza Margherita",
+  "by": "Gary Stevens",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/garysoup/9337860431",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/15de680016b1d478.jpg"
+ },
+ "japanese": {
+  "file": "japan.webp",
+  "dish": "Nigiri sushi",
+  "by": "Yusuke Kawasaki",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/u-suke/4826751526",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/44eb93d8aefed5ac.jpg"
+ },
+ "jewish": {
+  "file": "jewish.webp",
+  "dish": "Challah",
+  "by": "Rebecca Siegel",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/grongar/7974138250",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/93fb5c9eba776415.jpg"
+ },
+ "knife": {
+  "file": "knife.webp",
+  "dish": "Chopped vegetables",
+  "by": "Mah Ta",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/mah-ta/8612896910",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/5df03b895388d46e.jpg"
+ },
+ "korean": {
+  "file": "south-korea.webp",
+  "dish": "Dolsot bibimbap",
+  "by": "Arnold Gatilao",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/arndog/14735280048",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/27ae76df4d0e2e8a.jpg"
+ },
+ "meat": {
+  "file": "meat.webp",
+  "dish": "Prime rib roast",
+  "by": "Chun Yip  So",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/chunso/5030096108/",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/3ab80f252eef3c63.jpg"
+ },
+ "mexican": {
+  "file": "mexico.webp",
+  "dish": "Tacos al pastor",
+  "by": "T.Tseng",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/68147320@N02/9115489048",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/2661af16dc6b806b.jpg"
+ },
+ "preserving": {
+  "file": "preserving.webp",
+  "dish": "Fall canning",
+  "by": "Tom Head",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/tomhead/4005284013",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/0182446ba4febecd.jpg"
+ },
+ "sauces": {
+  "file": "sauces.webp",
+  "dish": "Hollandaise",
+  "by": "Stacy Spensley",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/notahipster/5237117618",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/762bf6a3b225f4c0.jpg"
+ },
+ "scandinavian": {
+  "file": "denmark.webp",
+  "dish": "Stegt flæsk",
+  "by": "Christian Jensen",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/cs-jay/5832591941",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/0195ce339c1d3f4e.jpg"
+ },
+ "soup": {
+  "file": "soup.webp",
+  "dish": "Beef stew",
+  "by": "slgckgc",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/slgc/11843498285",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/0fd5010dc37b7124.jpg"
+ },
+ "south-american": {
+  "file": "peru.webp",
+  "dish": "Lomo saltado",
+  "by": "Martin Garcia",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/martix/2928296118",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/6642b5b75f939e81.jpg"
+ },
+ "spanish": {
+  "file": "spain.webp",
+  "dish": "Paella",
+  "by": "Imágenes Gratis Online",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/130481724@N06/16762790391",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/e90e7a27b9aaa485.jpg"
+ },
+ "spices": {
+  "file": "spices.webp",
+  "dish": "Spices in Egypt",
+  "by": "EmsiProduction",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/emsiproduction/8191301458",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/dd180c9a11c7b0c5.jpg"
+ },
+ "technique": {
+  "file": "knife.webp",
+  "dish": "Chopped vegetables",
+  "by": "Mah Ta",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/mah-ta/8612896910",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/5df03b895388d46e.jpg"
+ },
+ "thai": {
+  "file": "thailand.webp",
+  "dish": "Pad thai",
+  "by": "rick",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/spine/1246849983",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/3e202a56e9319917.jpg"
+ },
+ "turkish": {
+  "file": "turkey.webp",
+  "dish": "İskender kebap",
+  "by": "babeltravel",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/babeltravel/2905377984",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/66a4ca80189111c8.jpg"
+ },
+ "vietnamese": {
+  "file": "vietnam.webp",
+  "dish": "Phở bò tái",
+  "by": "Tim Lucas",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/toolmantim/7236668036",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/973a08b1c27065e4.jpg"
+ },
+ "world": {
+  "file": "spices.webp",
+  "dish": "Spices in Egypt",
+  "by": "EmsiProduction",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/emsiproduction/8191301458",
+  "original": "https://open-images-dataset.s3.amazonaws.com/train/dd180c9a11c7b0c5.jpg"
+ }
+}

@@ -15,8 +15,8 @@
       if (!list) { a.className = 'set'; return a; }
       const li = document.createElement('li'); li.append(a); return li;
     }));
-    if (words.length && !found.length) { const p = document.createElement(list ? 'li' : 'div'), box = document.createElement('div'), chef = new Image(94, 109), says = document.createElement('p'), tip = document.createElement('p');
-      if (!lost) misses++; box.className = 'says'; chef.className = 'chefart'; chef.src = 'img/chef.svg'; chef.alt = ''; says.className = 'say'; says.textContent = grumbles[misses % grumbles.length]; box.append(chef, says);
+    if (words.length && !found.length) { const p = document.createElement(list ? 'li' : 'div'), box = document.createElement('div'), chef = new Image(108, 120), says = document.createElement('p'), tip = document.createElement('p');
+      if (!lost) misses++; box.className = 'says'; chef.className = 'chefart'; chef.src = 'img/chef-face.webp'; chef.alt = ''; says.className = 'say'; says.textContent = grumbles[misses % grumbles.length]; box.append(chef, says);
       p.className = 'none'; tip.textContent = 'Nothing on the shelf matches that yet. Try a cuisine, such as Thai.'; p.append(box, tip); hits.append(p); }
     lost = words.length > 0 && !found.length;
   });
@@ -62,8 +62,9 @@
   names.forEach((n, i) => n.addEventListener('click', () => go(i)));
   turns.forEach(t => t.addEventListener('click', () => go(Math.min(parts.length - 1, Math.max(0, at + +t.dataset.d)))));
   cloth.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
-  // The rest of the flags load quietly once the page is up, so turning the table never shows a gap.
-  addEventListener('load', () => setTimeout(() => cloth.querySelectorAll('[loading]').forEach(i => { i.loading = 'eager'; }), 600));
+  // The pictures of the next two parts load quietly, so turning the table never shows a gap.
+  const ready = () => parts.slice(at, at + 4).forEach(p => p.querySelectorAll('[loading]').forEach(i => { i.loading = 'eager'; }));
+  addEventListener('load', () => setTimeout(ready, 400)); cloth.addEventListener('scroll', () => { clearTimeout(cloth.t); cloth.t = setTimeout(ready, 150); }, { passive: true });
 })();
 
 // The globe loads only when the World page is opened.
@@ -71,7 +72,7 @@
   const ball = document.getElementById('ball');
   if (!ball) return;
 let on = false;
-  const load = () => { if (on || !ball.offsetParent) return; on = true; const s = document.createElement('script'); s.src = 'globe.js?v=2'; document.body.append(s); };
+  const load = () => { if (on || !ball.offsetParent) return; on = true; const s = document.createElement('script'); s.src = 'globe.js?v=3'; document.body.append(s); };
   new IntersectionObserver(load).observe(ball);
   document.addEventListener('click', () => setTimeout(load, 60)); addEventListener('popstate', () => setTimeout(load, 60));
 })();

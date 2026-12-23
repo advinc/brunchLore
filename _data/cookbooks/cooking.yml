@@ -16,7 +16,7 @@
   says: "Small donuts. Big job. Eat them warm or explain yourself."
   recipe: { name: "Get the recipe from Chef Butter", url: "/butterlore/kitchen/#fly/Lil%20Homies" }
   media:
-    - { kind: drawing, src: /brothlore/img/lil-homies.svg, alt: "Drawing of three mini donuts with pink icing and sprinkles beside a jar of strawberry jam" }
+    - { kind: drawing, src: /brothlore/img/lil-homies.webp, alt: "Illustration of mini donuts with strawberry icing and sprinkles on a plate beside a jar of strawberry jam" }
   # The recipe on the chef's table. It is Chef Butter's own, so change it here when his changes (butterlore/kitchen/kitchen-knowledge.json).
   card:
     makes: "12 to 24 minis"

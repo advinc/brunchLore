@@ -1,0 +1,250 @@
+{
+ "french": [
+  {
+   "name": "Hollandaise",
+   "url": "/butterlore/kitchen/#fly/Hollandaise"
+  },
+  {
+   "name": "Steak with a shallot pan sauce",
+   "url": "/butterlore/kitchen/#fly/Pan-seared%20steak%20with%20a%20shallot%20pan%20sauce"
+  },
+  {
+   "name": "Béchamel",
+   "url": "/butterlore/kitchen/#fly/bechamel"
+  }
+ ],
+ "creole": [
+  {
+   "name": "Shrimp Creole",
+   "url": "/butterlore/kitchen/#fly/Shrimp%20Creole"
+  },
+  {
+   "name": "Roux",
+   "url": "/butterlore/kitchen/#fly/Roux"
+  }
+ ],
+ "korean": [
+  {
+   "name": "Bulgogi",
+   "url": "/butterlore/kitchen/#fly/Bulgogi"
+  }
+ ],
+ "chinese": [
+  {
+   "name": "Tomato and egg stir-fry",
+   "url": "/butterlore/kitchen/#fly/Tomato%20and%20egg%20stir-fry"
+  },
+  {
+   "name": "Stir-fry sauce",
+   "url": "/butterlore/kitchen/#fly/Basic%20stir-fry%20sauce"
+  }
+ ],
+ "japanese": [
+  {
+   "name": "Teriyaki chicken",
+   "url": "/butterlore/kitchen/#fly/Teriyaki%20chicken"
+  }
+ ],
+ "vietnamese": [
+  {
+   "name": "Lemongrass chicken",
+   "url": "/butterlore/kitchen/#fly/Lemongrass%20chicken"
+  }
+ ],
+ "thai": [
+  {
+   "name": "Pad kra pao",
+   "url": "/butterlore/kitchen/#fly/Pad%20kra%20pao"
+  }
+ ],
+ "american": [
+  {
+   "name": "Pot roast",
+   "url": "/butterlore/kitchen/#fly/Pot%20roast"
+  },
+  {
+   "name": "Pancakes",
+   "url": "/butterlore/kitchen/#fly/Pancakes"
+  },
+  {
+   "name": "Chocolate chip cookies",
+   "url": "/butterlore/kitchen/#fly/Chocolate%20chip%20cookies"
+  }
+ ],
+ "italian": [
+  {
+   "name": "Risotto",
+   "url": "/butterlore/kitchen/#fly/Risotto"
+  }
+ ],
+ "german": [
+  {
+   "name": "Schnitzel",
+   "url": "/butterlore/kitchen/#fly/Schnitzel"
+  }
+ ],
+ "arabic": [
+  {
+   "name": "Mujaddara",
+   "url": "/butterlore/kitchen/#fly/Mujaddara"
+  }
+ ],
+ "iranian": [
+  {
+   "name": "Rice with tahdig",
+   "url": "/butterlore/kitchen/#fly/Tahdig"
+  }
+ ],
+ "sauces": [
+  {
+   "name": "Hollandaise",
+   "url": "/butterlore/kitchen/#fly/Hollandaise"
+  },
+  {
+   "name": "Béchamel",
+   "url": "/butterlore/kitchen/#fly/bechamel"
+  },
+  {
+   "name": "Velouté",
+   "url": "/butterlore/kitchen/#fly/veloute"
+  },
+  {
+   "name": "Pan sauce",
+   "url": "/butterlore/kitchen/#fly/Pan%20sauce"
+  }
+ ],
+ "baking": [
+  {
+   "name": "White yeast bread",
+   "url": "/butterlore/kitchen/#fly/White%20yeast%20bread"
+  },
+  {
+   "name": "Biscuits",
+   "url": "/butterlore/kitchen/#fly/Biscuits"
+  },
+  {
+   "name": "Pie crust",
+   "url": "/butterlore/kitchen/#fly/Pie%20crust"
+  },
+  {
+   "name": "Fudgy brownies",
+   "url": "/butterlore/kitchen/#fly/Fudgy%20brownies"
+  }
+ ],
+ "meat": [
+  {
+   "name": "Pan-seared steak",
+   "url": "/butterlore/kitchen/#fly/Pan-seared%20steak%20with%20a%20shallot%20pan%20sauce"
+  },
+  {
+   "name": "Pot roast",
+   "url": "/butterlore/kitchen/#fly/Pot%20roast"
+  },
+  {
+   "name": "Beef jerky",
+   "url": "/butterlore/kitchen/#fly/Beef%20jerky"
+  }
+ ],
+ "preserving": [
+  {
+   "name": "Strawberry freezer jam",
+   "url": "/butterlore/kitchen/#fly/Homemade%20strawberry%20jam"
+  },
+  {
+   "name": "Beef jerky",
+   "url": "/butterlore/kitchen/#fly/Beef%20jerky"
+  }
+ ],
+ "in-france": [
+  {
+   "name": "Hollandaise",
+   "url": "/butterlore/kitchen/#fly/Hollandaise"
+  },
+  {
+   "name": "Steak with a shallot pan sauce",
+   "url": "/butterlore/kitchen/#fly/Pan-seared%20steak%20with%20a%20shallot%20pan%20sauce"
+  },
+  {
+   "name": "Béchamel",
+   "url": "/butterlore/kitchen/#fly/bechamel"
+  }
+ ],
+ "in-south-korea": [
+  {
+   "name": "Bulgogi",
+   "url": "/butterlore/kitchen/#fly/Bulgogi"
+  }
+ ],
+ "in-china": [
+  {
+   "name": "Tomato and egg stir-fry",
+   "url": "/butterlore/kitchen/#fly/Tomato%20and%20egg%20stir-fry"
+  },
+  {
+   "name": "Stir-fry sauce",
+   "url": "/butterlore/kitchen/#fly/Basic%20stir-fry%20sauce"
+  }
+ ],
+ "in-japan": [
+  {
+   "name": "Teriyaki chicken",
+   "url": "/butterlore/kitchen/#fly/Teriyaki%20chicken"
+  }
+ ],
+ "in-vietnam": [
+  {
+   "name": "Lemongrass chicken",
+   "url": "/butterlore/kitchen/#fly/Lemongrass%20chicken"
+  }
+ ],
+ "in-thailand": [
+  {
+   "name": "Pad kra pao",
+   "url": "/butterlore/kitchen/#fly/Pad%20kra%20pao"
+  }
+ ],
+ "in-italy": [
+  {
+   "name": "Risotto",
+   "url": "/butterlore/kitchen/#fly/Risotto"
+  }
+ ],
+ "in-germany": [
+  {
+   "name": "Schnitzel",
+   "url": "/butterlore/kitchen/#fly/Schnitzel"
+  }
+ ],
+ "in-austria": [
+  {
+   "name": "Schnitzel",
+   "url": "/butterlore/kitchen/#fly/Schnitzel"
+  }
+ ],
+ "in-lebanon": [
+  {
+   "name": "Mujaddara",
+   "url": "/butterlore/kitchen/#fly/Mujaddara"
+  }
+ ],
+ "in-iran": [
+  {
+   "name": "Rice with tahdig",
+   "url": "/butterlore/kitchen/#fly/Tahdig"
+  }
+ ],
+ "in-united-states": [
+  {
+   "name": "Pot roast",
+   "url": "/butterlore/kitchen/#fly/Pot%20roast"
+  },
+  {
+   "name": "Pancakes",
+   "url": "/butterlore/kitchen/#fly/Pancakes"
+  },
+  {
+   "name": "Chocolate chip cookies",
+   "url": "/butterlore/kitchen/#fly/Chocolate%20chip%20cookies"
+  }
+ ]
+}

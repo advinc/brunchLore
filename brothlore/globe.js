@@ -2,9 +2,9 @@
 (async () => {
   const $ = id => document.getElementById(id), box = $('globe'), ball = $('ball'), pin = $('pin'), say = $('gsay'), pick = $('pick'), go = $('go');
   const map = await (await fetch('globe.json?v=1')).json(), c = ball.getContext('2d'), D = Math.PI / 180, calm = matchMedia('(prefers-reduced-motion:reduce)');
-  const places = new Map([...document.querySelectorAll('.pop.place')].map(p => [p.id, { id: p.id, flag: p.dataset.flag, nation: p.dataset.title, name: p.dataset.name, by: p.dataset.by.split(': ').pop(), on: 'on' in p.dataset, tint: +p.dataset.tint }]));
+  const places = new Map([...document.querySelectorAll('.pop.place')].map(p => [p.id, { id: p.id, flag: p.dataset.flag, nation: p.dataset.title, name: p.dataset.name, by: p.dataset.by.split(': ').pop(), on: 'on' in p.dataset, photo: p.dataset.photo, dish: p.dataset.dish, tint: +p.dataset.tint }]));
   const byFlag = new Map([...places.values()].filter(p => p.flag).map(p => [p.flag, p]));
-  const tints = ['#ffcf4d', '#ff9f80', '#a9d47f', '#f59aa8', '#ffb84a', '#8ccfae'];
+  const tints = ['#e9b04a', '#d9774e', '#9fb15c', '#c9605a', '#e08f3c', '#6fa58c'];
   const unit = (x, y) => { x *= D; y *= D; const k = Math.cos(y); return [k * Math.sin(x), Math.sin(y), k * Math.cos(x)]; };
   const lands = map.land.flatMap(([flag, ...rings]) => rings.map(r => {
     const deg = [], pts = []; let x = 0, y = 0;
@@ -21,8 +21,8 @@
     if (!W) return;
     const turn = turner(), m = W / 2, Z = R * zoom;
     c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, W); c.save(); c.beginPath(); c.arc(m, m, R, 0, 7); c.clip();
-    const sea = c.createRadialGradient(m - R * .35, m - R * .4, R * .1, m, m, R * 1.05); sea.addColorStop(0, '#dff3ef'); sea.addColorStop(1, '#a5d6d5'); c.fillStyle = sea; c.fillRect(0, 0, W, W);
-    c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 1; c.beginPath();
+    const sea = c.createRadialGradient(m - R * .35, m - R * .4, R * .1, m, m, R * 1.05); sea.addColorStop(0, '#2f6272'); sea.addColorStop(1, '#0c222b'); c.fillStyle = sea; c.fillRect(0, 0, W, W);
+    c.strokeStyle = 'rgba(255,255,255,.09)'; c.lineWidth = 1; c.beginPath();
     for (const l of lines) { let pen = false; for (const p of l) { const q = turn(p); if (q[2] < 0) { pen = false; continue; } pen ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); pen = true; } }
     c.stroke(); c.lineJoin = 'round';
     for (const l of lands) {
@@ -30,11 +30,11 @@
       if (!seen) continue;
       c.beginPath();
       q.forEach((t, i) => { let [x, y, z] = t; if (z < 0) { const dx = x - m, dy = y - m, h = Math.hypot(dx, dy) || 1; x = m + dx / h * Z; y = m + dy / h * Z; } i ? c.lineTo(x, y) : c.moveTo(x, y); });
-      c.closePath(); c.fillStyle = pl && pl === chosen ? '#e5533d' : on ? tints[pl.tint % 6] : '#f4ead3'; c.fill();
-      c.strokeStyle = on ? 'rgba(59,42,26,.7)' : '#dccba6'; c.lineWidth = pl && pl === chosen ? 2.2 : on ? 1 : .8; c.stroke();
+      c.closePath(); c.fillStyle = pl && pl === chosen ? '#fff1d6' : on ? tints[pl.tint % 6] : '#4a4236'; c.fill();
+      c.strokeStyle = on ? 'rgba(20,10,4,.55)' : '#2e2a23'; c.lineWidth = pl && pl === chosen ? 2.2 : on ? 1 : .8; c.stroke();
     }
-    for (const d of dots) { const pl = byFlag.get(d.flag); if (!pl.on && zoom < 2) continue; const t = turn(d.p); if (t[2] < .05) continue; c.beginPath(); c.arc(t[0], t[1], pl.on ? 4.2 : 2.6, 0, 7); c.fillStyle = pl === chosen ? '#e5533d' : pl.on ? tints[pl.tint % 6] : '#f4ead3'; c.fill(); c.strokeStyle = pl.on ? '#3b2a1a' : '#cdb98f'; c.lineWidth = 1.2; c.stroke(); }
-    c.restore(); c.beginPath(); c.arc(m, m, R, 0, 7); c.strokeStyle = '#3b2a1a'; c.lineWidth = 3; c.stroke();
+    for (const d of dots) { const pl = byFlag.get(d.flag); if (!pl.on && zoom < 2) continue; const t = turn(d.p); if (t[2] < .05) continue; c.beginPath(); c.arc(t[0], t[1], pl.on ? 4.2 : 2.6, 0, 7); c.fillStyle = pl === chosen ? '#fff1d6' : pl.on ? tints[pl.tint % 6] : '#4a4236'; c.fill(); c.strokeStyle = pl.on ? '#1a0e06' : '#2e2a23'; c.lineWidth = 1.2; c.stroke(); }
+    const dusk = c.createRadialGradient(m - R * .4, m - R * .45, R * .2, m, m, R); dusk.addColorStop(0, 'rgba(255,236,200,.20)'); dusk.addColorStop(.45, 'rgba(0,0,0,0)'); dusk.addColorStop(1, 'rgba(8,3,0,.62)'); c.fillStyle = dusk; c.fillRect(0, 0, W, W); c.restore(); c.beginPath(); c.arc(m, m, R, 0, 7); c.strokeStyle = 'rgba(255,214,160,.28)'; c.lineWidth = 1.5; c.stroke();
     const at = chosen && map.at[chosen.flag];
     if (at) { const t = turn(unit(...at)), out = Math.hypot(t[0] - m, t[1] - m) > R; pin.hidden = t[2] < .05 || out; pin.style.transform = `translate(${t[0]}px,${t[1]}px)`; } else pin.hidden = true;
   }
@@ -52,7 +52,7 @@
     idle = false; vx = 0; chosen = p; pick.value = p.id; const at = map.at[p.flag];
     if (at) { const dx = ((at[0] - lon) % 360 + 540) % 360 - 180 + 360 * turns, dy = Math.max(-60, Math.min(60, at[1])) - lat; fly = { t: 0, ms: calm.matches ? 1 : 500 + turns * 900, lon, lat, dx, dy }; }
     pin.querySelector('img').src = p.flag ? 'flags/' + p.flag + '.webp' : ''; pin.href = '#' + p.id;
-    say.textContent = p.name + '. ' + p.by + '. ' + (turns && ++spun % 4 === 0 ? line('spins', spun / 4 - 1) : line('chosen', picked++)); go.hidden = false; go.href = '#' + p.id; go.textContent = 'Cook ' + p.nation; wake();
+    say.textContent = p.name + '. ' + p.by + '. ' + (turns && ++spun % 4 === 0 ? line('spins', spun / 4 - 1) : line('chosen', picked++)); go.hidden = false; go.href = '#' + p.id; go.lastChild.textContent = p.dish ? p.dish : 'Cook ' + p.nation; go.firstChild.hidden = !p.photo; if (p.photo) go.firstChild.src = p.photo; wake();
   }
   function tap(e) {
     const r = ball.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, m = W / 2, turn = turner(); if (Math.hypot(x - m, y - m) > R) return;
