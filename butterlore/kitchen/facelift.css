@@ -33,3 +33,4 @@ a{color:var(--rim)}
 .tabbar a{color:#eadac2!important}.tabbar a[aria-current=page]{color:var(--rim)!important;background:rgba(255,201,60,.16)!important}
 .bl-bar{background:transparent!important}
 .photo,.today{border-radius:18px}
+#v-fly .msg.chef a{color:#8a4b00!important}
