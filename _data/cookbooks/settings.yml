@@ -9,11 +9,5 @@ kitchen: { name: ButterLore, url: /butterlore/kitchen/ }
 home: { name: BrunchLore, url: / }
 privacy: /privacy/
 colors: { rim: "#b8361d", ink: "#2b1d0e", soft: "#66543c", ground: "#fff4e0", card: "#ffffff", line: "#f0dcb8", accent: "#ffc93c" }
-chef:
-  hello: "The whole world is at my table. Pick a flag, or tap me and I'll pick."
-  picks: ["Fine. This one:", "Stop scrolling. Cook from this:", "You asked. Don't argue:", "Tonight, we open:", "Trust the mustache:"]
-  skills: "Master one of these and dinner stops scaring you."
-  world: "Spin it. The bright countries are ready to cook."
-  stories: "One name goes on the cover. Now ask me who else was in the kitchen."
-  know: "Read this first. I'm not asking."
-
+# The one dish the chef shows off on the table: an id from cooking.yml. What he says is in chef.yml.
+special: { dish: lil-homies, name: "Chef's special", tagline: made at homie }

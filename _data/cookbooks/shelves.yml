@@ -1,44 +1,46 @@
 cuisines:
-  - { id: french, name: French, flag: fr, dish: "🥐", says: "Learn the sauces first. Then talk to me." }
-  - { id: creole, name: Creole, dish: "🦐", says: "Stir the roux. Do not walk away from it." }
-  - { id: italian, name: Italian, flag: it, dish: "🍝", says: "Few ingredients. Zero shortcuts." }
-  - { id: mexican, name: Mexican, flag: mx, dish: "🌮", says: "Warm the tortilla. I beg you." }
-  - { id: german, name: German, flag: de, dish: "🥨", says: "Come hungry. Leave the diet outside." }
-  - { id: american, name: American, flag: us, dish: "🥧", says: "Two centuries of opinions about pie." }
-  - { id: chinese, name: Chinese, flag: cn, dish: "🥟", says: "Chop everything before you touch the heat." }
-  - { id: japanese, name: Japanese, flag: jp, dish: "🍣", says: "Start with dashi. It is broth. I approve." }
-  - { id: korean, name: Korean, flag: kr, dish: "🍲", says: "Kimchi now. Questions later.", scarce: true }
-  - { id: vietnamese, name: Vietnamese, flag: vn, dish: "🍜", says: "Phở. The broth does the talking.", scarce: true }
-  - { id: thai, name: Thai, flag: th, dish: "🌶️", says: "Pound the paste yourself. Yes, yourself.", scarce: true }
-  - { id: indian, name: Indian, flag: in, dish: "🍛", says: "Bloom the spices in hot fat. Then we talk." }
-  - { id: arabic, name: Arabic, dish: "🧆", says: "Toast the spices. Then we can be friends.", also: "The full books here are Turkish and Armenian, with some Arab dishes. We have not found a full Arabic cookbook in English with an open license yet." }
-  - { id: iranian, name: Iranian, flag: ir, dish: "🍚", says: "The crispy rice at the bottom is mine.", scarce: true }
-  - { id: greek, name: Greek, flag: gr, dish: "🫒", says: "More olive oil. Keep going. Keep going.", scarce: true }
-  - { id: spanish, name: Spanish, flag: es, dish: "🥘", says: "Leave the paella alone. Stop stirring it." }
-  - { id: caribbean, name: Caribbean, dish: "🥥", says: "Bring the heat. I can take it." }
-  - { id: african, name: African, dish: "🥜", says: "A whole continent. Start with one stew." }
-  - { id: filipino, name: Filipino, flag: ph, dish: "🍋", says: "Sour, salty, perfect. I said it once.", scarce: true }
-  - { id: jewish, name: Jewish, dish: "🕯️", says: "The soup cures everything. Ask anyone." }
-  - { id: eastern, name: Eastern European, dish: "🥔", says: "Pinch the pierogi shut. Properly." }
-  - { id: british, name: British and Irish, dish: "🫖", says: "It is not bland. You forgot the salt." }
-  - { id: scandinavian, name: Scandinavian, dish: "🐟", says: "Cold up there. Butter helps." }
-  - { id: turkish, name: Turkish, flag: tr, dish: "🍢", says: "Thin dough. Thinner. There you go." }
-  - { id: indonesian, name: Indonesian, flag: id, dish: "🌴", says: "Rendang takes hours. So sit down.", scarce: true }
-  - { id: south-american, name: South American, dish: "🫘", says: "Fresh lime or nothing." }
-  - { id: world, name: Many countries, dish: "🌍", says: "I cook everywhere. So should you." }
-  - { id: technique, name: Kitchen textbooks, dish: "📚", says: "School is in. Sharpen your knife." }
+  - { id: french, name: French, flag: fr, dish: "🥐", says: "Learn the sauces first. Then you may speak to me." }
+  - { id: creole, name: Creole, dish: "🦐", says: "Stir the roux. Walk away from it and we're finished." }
+  - { id: italian, name: Italian, flag: it, dish: "🍝", says: "Few ingredients. So where exactly do you plan to hide?" }
+  - { id: mexican, name: Mexican, flag: mx, dish: "🌮", says: "Warm the tortilla. I beg you. I never beg." }
+  - { id: german, name: German, flag: de, dish: "🥨", says: "Come hungry. Leave the excuses outside." }
+  - { id: american, name: American, flag: us, dish: "🥧", says: "Two centuries of opinions about pie. Mine is right." }
+  - { id: chinese, name: Chinese, flag: cn, dish: "🥟", says: "Chop everything before you touch the heat. Everything." }
+  - { id: japanese, name: Japanese, flag: jp, dish: "🍣", says: "Start with dashi. It is broth. I approve. Don't get used to it." }
+  - { id: korean, name: Korean, flag: kr, dish: "🍲", says: "Start the kimchi now. You should have started last week.", scarce: true }
+  - { id: vietnamese, name: Vietnamese, flag: vn, dish: "🍜", says: "Phở. Let the broth do the talking. You, hush.", scarce: true }
+  - { id: thai, name: Thai, flag: th, dish: "🌶️", says: "Pound the paste yourself. Yes, yourself. Harder.", scarce: true }
+  - { id: indian, name: Indian, flag: in, dish: "🍛", says: "Bloom the spices in hot fat. Blink and you'll burn them." }
+  - { id: arabic, name: Arabic, dish: "🧆", says: "Toast the spices. Then maybe we can be friends.", also: "The full books here are Turkish and Armenian, with some Arab dishes. We have not found a full Arabic cookbook in English with an open license yet." }
+  - { id: iranian, name: Iranian, flag: ir, dish: "🍚", says: "The crispy rice at the bottom is mine. I'll share. Once.", scarce: true }
+  - { id: greek, name: Greek, flag: gr, dish: "🫒", says: "More olive oil. More. Who told you to stop?", scarce: true }
+  - { id: spanish, name: Spanish, flag: es, dish: "🥘", says: "Leave the paella alone. Put the spoon down. Down." }
+  - { id: caribbean, name: Caribbean, dish: "🥥", says: "Bring the heat. These are not tears." }
+  - { id: african, name: African, dish: "🥜", says: "A whole continent and you can't choose? Start with one stew." }
+  - { id: filipino, name: Filipino, flag: ph, dish: "🍋", says: "Sour, salty, perfect. I said it once. Don't make me repeat it.", scarce: true }
+  - { id: jewish, name: Jewish, dish: "🕯️", says: "The soup cures everything. Even my mood. Nearly." }
+  - { id: eastern, name: Eastern European, dish: "🥔", says: "Pinch the pierogi shut. Properly. I can see the gap." }
+  - { id: british, name: British and Irish, dish: "🫖", says: "It is not bland. You forgot the salt. Again." }
+  - { id: scandinavian, name: Scandinavian, dish: "🐟", says: "Butter to the edges. The edges. Were you raised by toast?" }
+  - { id: turkish, name: Turkish, flag: tr, dish: "🍢", says: "Thinner. Thinner. Hmph. There you go." }
+  - { id: indonesian, name: Indonesian, flag: id, dish: "🌴", says: "Rendang takes hours. So sit down and stop sighing.", scarce: true }
+  - { id: south-american, name: South American, dish: "🫘", says: "Squeeze the lime yourself. The plastic one can leave." }
+  - { id: world, name: Many countries, dish: "🌍", says: "I cook everywhere. You can manage a Tuesday." }
+  - { id: technique, name: Kitchen textbooks, dish: "📚", says: "School is in. Sharpen your knife. Spit out the gum." }
 skills:
-  - { id: sauces, dish: "🥣", name: Sauces, what: "Stocks, gravies, dressings and curry pastes" }
-  - { id: baking, dish: "🍞", name: Baking, what: "Bread, cakes and pastry" }
-  - { id: meat, dish: "🥩", name: Meat, what: "Cuts, roasts and stews" }
-  - { id: preserving, dish: "🫙", name: Preserving, what: "Pickles, ferments and jars" }
+  - { id: sauces, dish: "🥣", name: Sauces, what: "Stocks, gravies, dressings and curry pastes", says: "Stir. Keep stirring. Did I say stop?" }
+  - { id: baking, dish: "🍞", name: Baking, what: "Bread, cakes and pastry", says: "Weigh it. Guessing is for horoscopes." }
+  - { id: meat, dish: "🥩", name: Meat, what: "Cuts, roasts and stews", says: "Let it rest. You could use one too." }
+  - { id: preserving, dish: "🫙", name: Preserving, what: "Pickles, ferments and jars", says: "Follow the jar rules exactly. I like you. Don't test me." }
 licenses:
   - { kind: pd, name: Public domain in the US, what: "Copy it, change it, print it, sell it. Outside the US, check your own country's rules." }
   - { kind: by, name: CC BY, what: "Use it any way you like, even in something you sell, as long as you credit the author." }
   - { kind: sa, name: CC BY-SA, what: "Credit the author, and share your version under the same license." }
   - { kind: nc, name: CC BY-NC-SA, what: "Not for anything you sell. Credit the author, and share your version under the same license." }
   - { kind: nd, name: CC BY-NC-ND, what: "Read it and share it as it is, with credit. Not for anything you sell or change." }
-# The first two parts of the chef's table. Every other part comes from countries.json.
+# The chef's table opens with the chef's special (settings.yml), then these shared kitchens. Every other part comes from countries.json.
 table:
-  - { name: "Chef's favorites", kitchens: [french, creole, italian, mexican, german, american, chinese, japanese, korean, vietnamese, thai, indian, iranian, greek, spanish, filipino, turkish, indonesian] }
   - { name: Shared kitchens, kitchens: [arabic, jewish, caribbean, african, eastern, british, scandinavian, south-american, world, technique] }
+# Kitchens that are not a country but sit with their part of the world.
+guests:
+  north-america: [creole]

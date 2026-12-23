@@ -46,11 +46,13 @@
     draw(); if (fly || held || Math.abs(vx) > .002 || idle) wake();
   }
   const wake = () => { if (!frame && ball.offsetParent && !document.hidden) frame = requestAnimationFrame(tick); };
+  let spun = 0, picked = 0, dug = 0;
+  const line = (kind, n) => { const all = say.dataset[kind].split('|'); return all[n % all.length]; };
   function choose(p, turns = 0) {
     idle = false; vx = 0; chosen = p; pick.value = p.id; const at = map.at[p.flag];
     if (at) { const dx = ((at[0] - lon) % 360 + 540) % 360 - 180 + 360 * turns, dy = Math.max(-60, Math.min(60, at[1])) - lat; fly = { t: 0, ms: calm.matches ? 1 : 500 + turns * 900, lon, lat, dx, dy }; }
     pin.querySelector('img').src = p.flag ? 'flags/' + p.flag + '.webp' : ''; pin.href = '#' + p.id;
-    say.textContent = p.name + '. ' + p.by + '.'; go.hidden = false; go.href = '#' + p.id; go.textContent = 'Cook ' + p.nation; wake();
+    say.textContent = p.name + '. ' + p.by + '. ' + (turns && ++spun % 4 === 0 ? line('spins', spun / 4 - 1) : line('chosen', picked++)); go.hidden = false; go.href = '#' + p.id; go.textContent = 'Cook ' + p.nation; wake();
   }
   function tap(e) {
     const r = ball.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, m = W / 2, turn = turner(); if (Math.hypot(x - m, y - m) > R) return;
@@ -59,7 +61,7 @@
     const la = Math.asin(Y) / D, lo = (Math.atan2(a, Q) / D + lon + 540) % 360, X = (lo + 360) % 360 - 180;
     const hit = lands.find(l => { let on = false; const g = l.deg; for (let i = 0, j = g.length - 1; i < g.length; j = i++) if ((g[i][1] > la) !== (g[j][1] > la) && X < (g[j][0] - g[i][0]) * (la - g[i][1]) / (g[j][1] - g[i][1]) + g[i][0]) on = !on; return on; });
     const land = hit && byFlag.get(hit.flag), p = near && far < 8 ? near : land && land.on ? land : near;
-    if (p) choose(p); else if (land) say.textContent = 'Nothing from ' + land.name + ' yet. I am still digging.';
+    if (p) choose(p); else if (land) say.textContent = line('dig', dug++).replace('{name}', land.name);
   }
   let sx, sy, px, py, moved;
   ball.addEventListener('pointerdown', e => { held = true; idle = false; fly = null; vx = 0; moved = 0; sx = px = e.clientX; sy = py = e.clientY; ball.setPointerCapture(e.pointerId); wake(); });

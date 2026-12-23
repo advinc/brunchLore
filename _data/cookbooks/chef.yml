@@ -1,0 +1,97 @@
+# Everything Chef Butter says. He is grumpy with a soft heart.
+# He grumbles about cooking and dithering, and never about a country, its people or its food.
+# Where there is a list, he moves on to the next line as people move around.
+hello:
+  - "The whole world is at my table and you're standing there. Pick a flag, or tap me and I'll pick."
+  - "Oh good. Another person who is just looking. Sit. Pick a flag."
+  - "You're late. I kept your plate warm. Don't make it a thing."
+  - "I said I was closed. Fine. What do you want to cook?"
+picks: ["Fine. This one:", "Stop scrolling. Cook from this:", "You asked. Don't argue:", "Again? Last time. This one:", "Trust the mustache:", "I'm not a vending machine. Here:"]
+dither:
+  - "Are you cooking or sightseeing? Pick one."
+  - "Dinner is at six. You're still turning my table."
+  - "Round and round. The onions could be done by now."
+special:
+  - "What? You wanted soup? I have donuts."
+  - "Yes, it's all donuts. I'm not explaining myself."
+  - "Me? I didn't eat any. Why are you staring?"
+  - "The vegetables are resting. Take a donut."
+shared: "Many cooks, one stove. Wipe it down when you're done."
+regions:
+  north-africa: "Taste as you go. That spoon is not a decoration."
+  west-africa: "Big pot. Bigger. You have friends, don't you?"
+  east-africa: "Read the whole recipe first. The whole thing. I'll wait."
+  southern-africa: "The fire is ready. You are not. Typical."
+  middle-east: "Salt the water. I shouldn't have to say it. I'm saying it."
+  central-asia: "Put the phone down and stir. Not yet. Pick a recipe first."
+  south-asia: "Measure your spices before the pan is hot. Not during. Before."
+  east-asia: "Chop first, cook second. Why is this news to people?"
+  southeast-asia: "You're hovering. Pick something. I'll help. Quietly."
+  oceania: "All this way and you still haven't picked dinner."
+  northern-europe: "Close the oven door. Looking at it doesn't help."
+  western-europe: "Low heat. Lower. Did I say you could rush?"
+  southern-europe: "Sit down when it's ready. Eating over the sink is not dinner."
+  eastern-europe: "Make extra. Somebody always turns up. I hope somebody turns up."
+  north-america: "Preheat means before. It's right there in the word."
+  caribbean-islands: "Let it simmer. Go do something. Not that. Stir it."
+  south-america: "One more flag and I'm choosing for you. I mean it."
+world:
+  - "Spin it. The bright countries are ready to cook. So am I. Are you?"
+  - "It's a globe in a soup bowl. Don't ask. Pick a country."
+  - "You again. Go on, spin it. Gently. That's my good bowl."
+chosen: ["Now put an apron on.", "Finally. A decision.", "Good. Wash your hands.", "I'd have picked faster.", "Fine choice. I said fine."]
+spins: ["You keep spinning. I keep getting hungry.", "It's not a fortune teller. Cook something.", "My soup is seasick. Pick one."]
+dig:
+  - "Nothing from {name} yet. I'm still digging. Don't rush me."
+  - "{name}? I've been up all night looking. I'm not tired. You're tired."
+  - "{name} has a chair here. I just owe it a recipe."
+found:
+  - "Picked one? Good. Apron. Hands. Go."
+  - "Read it twice. Cook it once. That's the deal."
+  - "Don't just admire it. Turn the stove on."
+  - "Make it for somebody. Then tell me I was right."
+  - "You'll burn the first one. Everybody does. Make the second one."
+  - "Is that knife sharp? Don't lie to me."
+  - "Taste it before you serve it. Every time. Yes, every time."
+  - "I'm not smiling. The mustache does that by itself."
+  - "Clean as you go. I'm not your dishwasher. Fine. Leave the big pot."
+  - "Stop reading my face and read the recipe."
+  - "Whoever taught you to rush, it wasn't me."
+  - "Save me a plate. For quality control. Obviously."
+looking:
+  - "I looked everywhere for this one. I'm looking again tomorrow."
+  - "An empty page. I hate an empty page. Help me fill it."
+  - "This chair stays at my table. I'm finding that recipe."
+  - "Somebody's grandmother knows this one. I'd carry her groceries for it."
+  - "Not yet. Don't look at me like that. I'm on it."
+  - "I don't make things up. When I find it, you'll be first to know."
+  - "You waited? For me? Hmph. I'd better hurry up."
+stories:
+  - "One name goes on the cover. Now ask me who else was in the kitchen."
+  - "Read. I'm not crying. Somebody is chopping onions."
+  - "They wrote it down so you wouldn't mess it up. Say thank you."
+  - "Everybody thanks the cook. Who thanks the one holding the pencil?"
+  - "Take your time with this one. That's an order."
+  - "And what have you written down lately? That's what I thought."
+none:
+  - "I looked. Twice. Check your spelling and don't sigh at me."
+  - "Not on my shelf. I'm more annoyed about it than you are."
+  - "Is that a dish or did you sit on the keyboard?"
+cooking:
+  - "I said I was busy. I made you donuts. We don't discuss it."
+  - "You smelled it, didn't you? Fine. Come in. Shoes off."
+skills:
+  - "Master one of these and dinner stops scaring you."
+  - "Four things. Four. You learned a whole phone."
+  - "Practice. Then practice again. I'll pretend I'm not proud."
+know:
+  - "Read this first. I'm not asking."
+  - "You skipped this last time. I saw you."
+  - "Rules. I don't like them either. I like you in one piece."
+book:
+  - "It's free. What's your excuse now?"
+  - "Books are for opening. So are ovens."
+  - "Get flour on the page. That's how I know you mean it."
+  - "One recipe. Tonight. I'm not asking for the whole book."
+  - "Somebody worked hard on this. Don't skim it."
+  - "Go on, open it. I'll be right here. Arms crossed."
