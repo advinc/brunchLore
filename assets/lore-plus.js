@@ -1,5 +1,5 @@
 /* Lore Plus on the web: the same free amounts and the same plans as the iPhone apps, paid through Stripe.
-   Used by BoneLore, BloomLore, the ButterLore kitchen, BricoLore and BrunchLore.
+   Used by BoneLore, BloomLore, the ButterLore kitchen, BricoLore, BowerLore and BrunchLore.
 
    How it works
    - Counts and the unlock stay in this browser. What a person types, plants, cooks or reads is never sent.
@@ -41,6 +41,13 @@
       plans: [
         { id: 'monthly', price: '$1.99', per: 'a month', trial: '1 week', buy: 'https://buy.stripe.com/eVq3cxgNWdQXcMu4VM8so0c' },
         { id: 'yearly', price: '$19.99', per: 'a year', trial: '1 month', buy: 'https://buy.stripe.com/28EfZjeFOeV1dQy87Y8so0d' }] },
+    // grownups: the app asks a grown-up a sum before it shows the plans (FamilyUnlock.swift), so the website does too.
+    bowerlore: { name: 'BowerLore Plus', emoji: '🌿', home: '/bowerlore/', grownups: true,
+      perks: ['Every daily limit lifted, for the whole family: the lore book, wishes, nature journal, field guide, recipe cards, practice tests and dad jokes', 'All the maths wonders, any day', 'The week ahead: a 7-day forecast, your guess chart, the daylight trend and a spreadsheet to share'],
+      free: 'The passport, the safety notes, the toolbox and today’s weather are always free, and everything you saved always stays.',
+      plans: [
+        { id: 'monthly', price: '$2.99', per: 'a month', trial: '1 week', buy: 'https://buy.stripe.com/3cI8wRcxG14bcMu5ZQ8so0e' },
+        { id: 'yearly', price: '$34.99', per: 'a year', trial: '1 month', buy: 'https://buy.stripe.com/9B69AVdBKeV1cMu4VM8so0f' }] },
     brunchlore: { name: 'Bottomless Trivia', emoji: '🥂', home: '/trivia/play/',
       perks: ['Unlimited rounds, any time', 'Pick your topic, era and place'],
       free: 'Every BrunchLore card, the daily round and friends’ challenges are always free.',
@@ -98,6 +105,21 @@
     if (p.once) return 'One payment. It does not renew.';
     return (p.trial ? 'Free for ' + p.trial + ', then ' : '') + p.price + ' ' + p.per + (p.trial ? '. Cancel before then and you pay nothing.' : ', until you cancel.');
   }
+  var WORDS = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
+  // A sum in words, the same check as the app. `rest` (the plans) shows after the right answer.
+  function gate(A, rest) {
+    var a = 11 + Math.floor(Math.random() * 10), b = 3 + Math.floor(Math.random() * 7);
+    var input = h('input', { type: 'text', inputmode: 'numeric', 'data-novoice': '', 'aria-label': 'Answer in numbers', autocomplete: 'off', required: '' });
+    var note = h('p', { class: 'lp-small', role: 'status' }), form = h('form', {}, input, h('button', {}, 'Continue'));
+    var box = h('div', {}, h('p', {}, h('b', {}, 'For grown-ups'), ': to see ' + A.name + ', type the answer to ' + WORDS[a] + ' plus ' + WORDS[b] + ' in numbers.'), form, note);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (+input.value.trim() !== a + b) { note.textContent = 'That answer is not right. Only a grown-up can open ' + A.name + '.'; return; }
+      box.remove(); rest.hidden = false; rest.querySelector('a').focus();
+    });
+    rest.hidden = true;
+    return box;
+  }
   // Shows the plans. `why` is one sentence saying what ran out.
   function open(app, why) {
     var A = APPS[app]; style();
@@ -111,10 +133,7 @@
         if (got === app) d.close(); else note.textContent = got ? APPS[got].name + ' is unlocked. That link is not for ' + A.name + '.' : 'That link is not active. Check that you copied all of it, or email hello@brunchlore.com.';
       }).catch(function () { note.textContent = 'We could not check that right now. Try again in a minute.'; });
     });
-    var d = h('dialog', { id: 'lore-plus', class: 'lore-plus', 'aria-labelledby': 'lp-h' },
-      h('button', { class: 'lp-x', type: 'button', 'aria-label': 'Close', onclick: function () { d.close(); } }, '×'),
-      h('h2', { id: 'lp-h' }, A.emoji + ' ' + A.name),
-      why ? h('p', {}, why) : null,
+    var rest = h('div', {},
       h('ul', {}, ...A.perks.map(function (x) { return h('li', {}, x); })),
       h('p', { class: 'lp-apart' }, h('b', {}, 'Web plans and App Store plans are separate.'), ' This plan works on the website only. It does not unlock the iPhone or iPad app, and an App Store plan does not unlock the website.'),
       h('div', { class: 'lp-plans' }, ...A.plans.map(function (p) {
@@ -124,6 +143,10 @@
       h('p', { class: 'lp-small' }, 'You pay on Stripe’s secure page. The seller is Adventure, the company behind BrunchLore. Plans renew until you cancel, and sales tax may be added. ',
         h('a', { href: MANAGE, rel: 'noopener' }, 'Manage or cancel'), ' · ', h('a', { href: '/terms/#web-plans' }, 'Terms'), ' · ', h('a', { href: '/privacy/#web-plans' }, 'Privacy')),
       h('details', {}, h('summary', {}, 'Already paid?'), form, note));
+    var d = h('dialog', { id: 'lore-plus', class: 'lore-plus', 'aria-labelledby': 'lp-h' },
+      h('button', { class: 'lp-x', type: 'button', 'aria-label': 'Close', onclick: function () { d.close(); } }, '×'),
+      h('h2', { id: 'lp-h' }, A.emoji + ' ' + A.name),
+      why ? h('p', {}, why) : null, A.grownups ? gate(A, rest) : null, rest);
     d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
     d.addEventListener('close', function () { d.remove(); });
     // BricoLore's Compact view shows the studio in a frame, and Stripe's page does not open inside one.

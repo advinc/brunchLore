@@ -56,7 +56,7 @@ If you buy a [creator plan](/license/), you pay on a page run by Stripe, a payme
 
 ### Plus on the web {#web-plans}
 
-BoneLore, BloomLore, ButterLore, BricoLore and BrunchLore Trivia are free to start on this website, and a paid plan lifts the limits. What you have used today is counted in your own browser and is never sent to us.
+BoneLore, BloomLore, ButterLore, BricoLore, BowerLore and BrunchLore Trivia are free to start on this website, and a paid plan lifts the limits. What you have used today is counted in your own browser and is never sent to us.
 
 If you buy Plus, you pay on Stripe's page, and what Stripe and we can see is the same as for [creator plans](#creator-plans). Stripe then sends you back here with a receipt code. Your browser keeps that code, and about once a day it sends the code, and nothing else about you, to a small checker we run on Cloudflare. The checker asks Stripe whether the plan is still paid and answers yes or no, with an end date. It does not store the code or anything else. Like any web server, Cloudflare sees your IP address while it answers. If you have not bought Plus, your browser never contacts the checker.
 
@@ -121,7 +121,7 @@ The Outside today card in YardLore never asks for your location. If you already 
 
 Game Center is optional. If you are signed in to Apple's Game Center, the achievements you earn (such as a first passport stamp) and two totals, how many nature journal pages you have and how many species you have seen, go to Game Center, where other players can see leaderboard scores with your Game Center nickname. Names, grades and anything your family wrote are never sent there. Game Center is run by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
 
-BowerLore Plus is an optional subscription sold by Apple through the App Store. Apple handles the payment and your Apple Account, so we never see your payment details.
+BowerLore Plus is an optional subscription. In the app it is sold by Apple through the App Store. Apple handles the payment and your Apple Account, so we never see your payment details. On the web it is bought through Stripe, as [Plus on the web](#web-plans) explains.
 
 ### The family clock, compass and sundial
 
