@@ -9,14 +9,14 @@
 #   books: [escoffier]                      optional, ids from books.json
 #   media:                                  optional
 #     - { kind: photo, src: /brothlore/img/short-name.jpg, alt: What the picture shows }   kind: drawing works the same way
-- id: lil-homies
-  title: "Lil' Homies"
+- id: made-at-homie
+  title: Made at homie
   date: 2026-12-22
-  note: "Mini donuts with strawberry on top, called Lil' Homies because they are homemade. Spread them with <a href='/butterlore/kitchen/#fly/Homemade%20strawberry%20jam'>homemade strawberry jam</a>, or do what we did and grab strawberry icing from the store. Smash hit."
+  note: "Mini donuts with strawberry on top, made at homie. Spread them with <a href='/butterlore/kitchen/#fly/Homemade%20strawberry%20jam'>homemade strawberry jam</a>, or do what we did and grab strawberry icing from the store. Smash hit."
   says: "Small donuts. Big job. Eat them warm or explain yourself."
-  recipe: { name: "Get the recipe from Chef Butter", url: "/butterlore/kitchen/#fly/Lil%20Homies" }
+  recipe: { name: "Get the recipe from Chef Butter", url: "/butterlore/kitchen/#fly/Mini%20donuts" }
   media:
-    - { kind: drawing, src: /brothlore/img/lil-homies.webp, alt: "Illustration of mini donuts with strawberry icing and sprinkles on a plate beside a jar of strawberry jam" }
+    - { kind: drawing, src: /brothlore/img/mini-donuts.webp, alt: "Illustration of mini donuts with strawberry icing and sprinkles on a plate beside a jar of strawberry jam" }
   # The recipe on the chef's table. It is Chef Butter's own, so change it here when his changes (butterlore/kitchen/kitchen-knowledge.json).
   card:
     makes: "12 to 24 minis"
