@@ -113,8 +113,8 @@
   name: BrothLore
   emoji: "🍲"
   color: "#F7A62B"
-  accent: "#B8361D"   # red pot in the icon
-  icon: /assets/spread/brothlore.png
+  accent: "#0F6A6C"   # teal cloth in the icon
+  icon: /assets/spread/brothlore.png?v=2
   blurb: "Free, open cookbooks by cuisine"
   url: /brothlore/
   status: live
