@@ -12,6 +12,7 @@ table{width:100%;border-collapse:collapse;font-size:.95em}th{text-align:left;fon
 :root{color-scheme:light;--acc:var(--rim);--on:#fff;--glass:rgba(255,255,255,.9);--edge:#fff;--shade:rgba(20,29,66,.18);--sheet:#fff;--sunk:#e9f0fb;--r:12px}
 h1,h2,.stitle{font-family:"Shelf Title",var(--sans);font-weight:700;letter-spacing:-.005em}h1,h2{color:var(--rim);font-size:34px;line-height:1;padding-top:6px}.stitle{font-size:21px;color:var(--rim)}
 .find label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.find input{min-height:46px;border:2px solid var(--rim)!important;border-radius:12px}
+.top{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px}.top p{color:var(--soft);font-size:16px}
 .shelves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .shelf{display:grid;grid-template-rows:auto auto auto;align-content:end;padding:10px 0 7px;border-radius:12px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 2px 0 var(--line);text-align:center;line-height:1.15;overflow:hidden}
 .shelf b{font-size:15px;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shelf small{font-size:12.5px;color:var(--soft)}

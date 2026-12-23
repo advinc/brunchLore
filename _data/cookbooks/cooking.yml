@@ -7,5 +7,5 @@
 #   steps: [First step, Second step]        optional
 #   books: [escoffier]                      optional, ids from books.json
 #   media:                                  optional
-#     - { kind: photo, src: /cookbooks/img/short-name.jpg, alt: What the picture shows }
+#     - { kind: photo, src: /brothlore/img/short-name.jpg, alt: What the picture shows }
 []

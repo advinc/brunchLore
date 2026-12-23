@@ -1,9 +1,9 @@
 # Name, words, colors and links for this site. The layout reads everything from here.
-name: The Open Cookbook Shelf
-short: Cookbook Shelf
+name: BrothLore
+kind: The open cookbook shelf
 tagline: Free cookbooks you can open, cook from and share.
 description: "A free library of public domain and openly licensed cookbooks, sorted by cuisine and skill, with the license and a working link for each one."
-address: https://brunchlore.com/cookbooks/
+address: https://brunchlore.com/brothlore/
 email: hello@brunchlore.com
 kitchen: { name: ButterLore, url: /butterlore/kitchen/ }
 home: { name: BrunchLore, url: / }
