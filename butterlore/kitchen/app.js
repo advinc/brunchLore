@@ -274,7 +274,9 @@
     ].filter(Boolean);
   };
   const SHELL = ['home', 'picks', 'meal', 'chef', 'fly', 'cook', 'pantry', 'list', 'stores', 'ideas', 'dine', 'ratings', 'dineguides', 'learn', 'holiday', 'showdown', 'me'];
-  const greeting = () => `<a class="hello gloss sp" href="#fly/Made%20at%20Homie"><b>${hello()}</b><span class="date">${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</span><span class="sp-k">Chef’s Special</span><span class="sp-t">Made at Homie</span></a>`;
+  const PUNS = ['Homie close.', 'Homie while I’m warm.', 'Homie tight and donut let go.', 'Homie like you knead me.', 'To have and to homie.'];
+  const homiePun = () => PUNS[Math.floor(Date.now() / 864e5) % PUNS.length];
+  const greeting = () => `<a class="hello gloss sp" href="#fly/Made%20at%20Homie"><b>${hello()}</b><span class="date">${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</span><span class="sp-k">Chef’s Special</span><span class="sp-t">Made at Homie</span><span class="sp-p">${homiePun()}</span></a>`;
   /* Classic: the app's own screens. Compact (compact.html): every part as a dropdown row. */
   const CLASSIC = document.documentElement.classList.contains('cl');
   const ME = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a3.600 3.600 0 1 1 0 7.200A3.600 3.600 0 0 1 12 6zm0 13.600a7.600 7.600 0 0 1-6-2.900c.600-1.700 3.300-2.500 6-2.500s5.400.800 6 2.500a7.600 7.600 0 0 1-6 2.900z"/></svg>';
@@ -282,7 +284,7 @@
   function classicHome() {
     const r = todaysRecipe(), hol = K.holidays ? K.holidays() : [], count = (n, w, c, to, e) => `<a class="stat squish" href="#${to}" style="--c:${c}"><span class="em" aria-hidden="true">${e}</span><b>${n}</b><small>${w} ›</small></a>`;
     return `<header class="ttl"><h1 class="title">ButterLore</h1><a class="round" href="#me" aria-label="My kitchen: videos, my recipes, settings and help">${ME}</a></header>
-      <div class="glam"><a class="hello gloss sp" href="#fly/Made%20at%20Homie"><b>${hello()}</b><span class="date">${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</span><span class="sp-k">Chef’s Special</span><span class="sp-t">Made at Homie</span></a>
+      <div class="glam"><a class="hello gloss sp" href="#fly/Made%20at%20Homie"><b>${hello()}</b><span class="date">${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</span><span class="sp-k">Chef’s Special</span><span class="sp-t">Made at Homie</span><span class="sp-p">${homiePun()}</span></a>
       ${hol.length ? `<div class="hols${hol.length > 1 ? ' two' : ''}" tabindex="0">${hol.map((h) => `<a class="hol gloss live" href="#holiday/${h.id}" style="--a:${h.colors[0]};--b:${h.colors[1]};--d:${h.colors[2]};--e:${h.colors[0]}"><span class="row"><span class="em" aria-hidden="true">${h.emoji}</span><b>${esc(h.title)}</b><span aria-hidden="true">›</span></span><span class="count" data-count="${h.id}">${K.countHTML(h.id)}</span><small>${esc(h.label)}</small></a>`).join('')}</div>` : ''}
       <a class="today gloss shade" href="#recipe/${r.id}" style="--c:${recipeLook(r).color}">${photo('recipe:' + r.id, true)}${pill("✨ Today's recipe")}<b>${esc(r.title)}</b>${r.summary ? `<p>${esc(r.summary)}</p>` : ''}<span class="pills">${pill('🕐 ' + mins(r.minutes))}${pill('🌎 ' + r.cuisine)}</span></a>
       <div class="counts">${count(kitchen.length, 'recipes', C.tomato, 'cook', '🍴')}${count(cuisines().length, 'cuisines', C.herb, 'cuisines', '🌍')}${count(D.guides.length, 'guides', C.plum, 'learn', '📖')}${count(D.history.length, 'moments', C.sky, 'history', '⏳')}</div>
