@@ -616,7 +616,7 @@
       h('div', { class: 'd' }, ...x.lines.map((l) => h('div', {}, l))),
       x.calc ? h('div', { class: 'd' }, 'On a calculator, type: ', h('code', {}, x.calc)) : null)));
     const all = rows.every((x) => x.ok);
-    return h('div', { class: 'card proofcard' }, h('h3', { style: 'margin-top:0' }, 'Proof: check the answer by working backward'), ul,
+    return h('div', { class: 'card proofcard' }, h('h3', { style: 'margin-top:0' }, 'Proof it: check the answer by working backward'), ul,
       h('p', { class: 'small ' + (all ? 'ok' : 'no') }, all ? 'Every check matches, so the answer is right.' : 'A check did not match. Please report this so we can fix it.'));
   }
   const MJ = window.math;
