@@ -949,6 +949,54 @@
   "wilton-donuts": {
    "title": "Wilton: Baked mini cake donuts",
    "url": "https://www.wilton.com/baked-mini-cake-donut/WLRECIP-609.html"
+  },
+  "escoffier": {
+   "title": "Escoffier, A Guide to Modern Cookery (1907, public domain, Project Gutenberg)",
+   "url": "https://www.gutenberg.org/ebooks/71395"
+  },
+  "hearn-creole": {
+   "title": "La Cuisine Créole (1885, public domain, Project Gutenberg)",
+   "url": "https://www.gutenberg.org/ebooks/75027"
+  },
+  "farmer": {
+   "title": "Fannie Farmer, The Boston Cooking-School Cook Book (1896, public domain, Project Gutenberg)",
+   "url": "https://www.gutenberg.org/ebooks/65061"
+  },
+  "gentile": {
+   "title": "Maria Gentile, The Italian Cook Book (1919, public domain, Project Gutenberg)",
+   "url": "https://www.gutenberg.org/ebooks/24407"
+  },
+  "meier": {
+   "title": "Lina Meier, The Art of German Cooking and Baking (1922, public domain, Project Gutenberg)",
+   "url": "https://www.gutenberg.org/ebooks/63883"
+  },
+  "bosse": {
+   "title": "Bosse and Watanabe, Chinese-Japanese Cook Book (1914, public domain, MSU Feeding America)",
+   "url": "https://d.lib.msu.edu/fa/13"
+  },
+  "wb-korea": {
+   "title": "Wikibooks Cookbook: Cuisine of Korea (CC BY-SA)",
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_Korea"
+  },
+  "wb-vietnam": {
+   "title": "Wikibooks Cookbook: Cuisine of Vietnam (CC BY-SA)",
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_Vietnam"
+  },
+  "wb-iran": {
+   "title": "Wikibooks Cookbook: Cuisine of Iran (CC BY-SA)",
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_Iran"
+  },
+  "wb-lebanon": {
+   "title": "Wikibooks Cookbook: Cuisine of Lebanon (CC BY-SA)",
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_Lebanon"
+  },
+  "wb-seasia": {
+   "title": "Wikibooks Cookbook: Southeast Asian cuisine (CC BY-SA)",
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Southeast_Asian_Cuisine"
+  },
+  "fsis-jerky": {
+   "title": "USDA Food Safety and Inspection Service: Jerky and food safety",
+   "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/meat-fish/jerky"
   }
  },
  "scratch": [
@@ -1405,6 +1453,1038 @@
     "fda-flour"
    ],
    "raw": "Don't taste the raw dough or batter; raw flour and eggs can carry germs until baked."
+  },
+  {
+   "id": "saute",
+   "name": "How to sauté",
+   "kind": "technique",
+   "aliases": [
+    "saute",
+    "sauté",
+    "sauteing",
+    "sautéing",
+    "how to saute"
+   ],
+   "makes": "any amount",
+   "oven": "",
+   "time": "a few minutes",
+   "ingredients": [
+    "a wide pan",
+    "1 to 2 Tbsp oil or butter",
+    "food cut the same size, patted dry"
+   ],
+   "steps": [
+    {
+     "heat": "medium-high",
+     "text": "Heat the pan first, then the fat, until it shimmers (butter stops foaming).",
+     "min": 2,
+     "why": "A hot pan sears; a cold one steams."
+    },
+    {
+     "heat": "medium-high",
+     "text": "Add food in one layer with space around each piece. Cook in batches if needed.",
+     "why": "Crowding drops the heat and the food goes gray instead of brown."
+    },
+    {
+     "heat": "medium-high",
+     "text": "Leave it alone 1 to 2 minutes so it browns, then toss or flip.",
+     "min": 2
+    },
+    {
+     "text": "Season near the end, and deglaze the brown bits for a pan sauce."
+    }
+   ],
+   "done": "Browned outside; meat at its safe temperature; veggies bright and just tender.",
+   "src": [
+    "escoffier",
+    "fsis"
+   ]
+  },
+  {
+   "id": "pat-dry-sear",
+   "name": "Pat beef dry and sear it",
+   "kind": "technique",
+   "aliases": [
+    "pat dry",
+    "dry beef",
+    "dry the beef",
+    "dry the meat",
+    "sear",
+    "searing",
+    "sear steak",
+    "how to sear"
+   ],
+   "makes": "any amount",
+   "oven": "",
+   "time": "5 to 10 minutes",
+   "ingredients": [
+    "beef (steak, chunks or roast)",
+    "paper towels",
+    "salt",
+    "high-heat oil"
+   ],
+   "steps": [
+    {
+     "text": "Pat the beef very dry with paper towels. Salt it 40 minutes ahead, or right before it goes in.",
+     "why": "Surface water has to boil off before browning starts, so dry meat browns faster and deeper."
+    },
+    {
+     "heat": "high",
+     "text": "Heat the pan until a drop of water skitters, then add a thin film of oil.",
+     "min": 2
+    },
+    {
+     "heat": "high",
+     "text": "Lay the beef in and don't move it for 2 to 3 minutes, until it releases on its own with a dark crust.",
+     "min": 3
+    },
+    {
+     "heat": "medium-high",
+     "text": "Flip, sear the other side, then finish to temperature.",
+     "min": 3
+    }
+   ],
+   "done": "Deep brown crust. Steaks: 145°F plus a 3-minute rest (USDA). Ground beef: 160°F.",
+   "src": [
+    "escoffier",
+    "fsis"
+   ],
+   "tip": "Meant dried beef you can keep? Ask for beef jerky."
+  },
+  {
+   "id": "beef-jerky",
+   "name": "Beef jerky (dried beef)",
+   "kind": "technique",
+   "aliases": [
+    "jerky",
+    "beef jerky",
+    "dried beef",
+    "dry beef at home",
+    "dehydrate beef",
+    "dehydrator"
+   ],
+   "makes": "about 1/2 pound jerky from 1 1/2 pounds beef",
+   "oven": "",
+   "time": "marinate overnight; dry 4 to 6 hours",
+   "ingredients": [
+    "1 1/2 lb lean beef (eye of round or flank), trimmed of fat",
+    "1/3 cup soy sauce",
+    "1 Tbsp Worcestershire",
+    "1 tsp black pepper",
+    "1 tsp garlic powder",
+    "1/2 tsp onion powder"
+   ],
+   "steps": [
+    {
+     "text": "Freeze the beef 1 hour, then slice 1/4 inch thick across the grain.",
+     "min": 60,
+     "why": "Half-frozen meat slices thin and even."
+    },
+    {
+     "text": "Marinate in the fridge 6 hours to overnight. Throw that marinade away after."
+    },
+    {
+     "heat": "medium",
+     "text": "Heat the strips to 160°F first: simmer them in the marinade or bake at 275°F until a thermometer reads 160°F.",
+     "min": 10,
+     "why": "USDA: drying alone at low heat may not kill germs. Old books skip this step; we don't."
+    },
+    {
+     "text": "Dry on racks at 130°F to 140°F (dehydrator or lowest oven, door propped) 4 to 6 hours.",
+     "min": 240
+    }
+   ],
+   "done": "Dry, leathery and bends before it cracks; no moist spots. Keep 1 to 2 months, airtight.",
+   "src": [
+    "fsis-jerky"
+   ],
+   "tip": "Lean cuts keep longest; fat goes rancid."
+  },
+  {
+   "id": "roux",
+   "name": "Roux (the base of gravy, gumbo and white sauce)",
+   "kind": "sauce",
+   "aliases": [
+    "roux",
+    "dark roux",
+    "brown roux",
+    "blond roux"
+   ],
+   "makes": "enough to thicken 2 to 4 cups",
+   "oven": "",
+   "time": "3 minutes (blond) to 45 minutes (dark)",
+   "ingredients": [
+    "equal parts fat and flour by weight (about 1/4 cup each)"
+   ],
+   "steps": [
+    {
+     "heat": "medium",
+     "text": "Melt the fat, whisk in the flour."
+    },
+    {
+     "heat": "medium-low",
+     "text": "Stir constantly: 3 minutes for blond (white sauce), 10 to 15 for peanut butter brown (gravy), 30 to 45 for chocolate brown (gumbo).",
+     "min": 10,
+     "why": "Darker roux tastes nuttier but thickens less."
+    },
+    {
+     "heat": "medium",
+     "text": "Whisk in warm liquid a little at a time and simmer 5 minutes.",
+     "min": 5
+    }
+   ],
+   "done": "Smooth, no raw-flour taste. Black specks mean it burned: start over.",
+   "src": [
+    "hearn-creole",
+    "escoffier"
+   ],
+   "cuisine": "French and Creole"
+  },
+  {
+   "id": "bechamel",
+   "name": "Béchamel (white sauce)",
+   "kind": "sauce",
+   "aliases": [
+    "bechamel",
+    "béchamel",
+    "white sauce",
+    "cream sauce"
+   ],
+   "makes": "2 cups",
+   "oven": "",
+   "time": "10 minutes",
+   "ingredients": [
+    "3 Tbsp butter",
+    "3 Tbsp flour",
+    "2 cups warm milk",
+    "salt, white pepper, pinch of nutmeg"
+   ],
+   "steps": [
+    {
+     "heat": "medium",
+     "text": "Make a blond roux: butter and flour, stirring 2 to 3 minutes.",
+     "min": 3
+    },
+    {
+     "heat": "medium",
+     "text": "Whisk in the milk a splash at a time.",
+     "why": "Adding it slowly keeps lumps out."
+    },
+    {
+     "heat": "medium-low",
+     "text": "Simmer 5 minutes, stirring, then season.",
+     "min": 5
+    }
+   ],
+   "done": "Coats the back of a spoon; a finger line stays clean.",
+   "src": [
+    "escoffier"
+   ],
+   "cuisine": "French",
+   "tip": "Add cheese off the heat and it's Mornay, for mac and cheese."
+  },
+  {
+   "id": "veloute",
+   "name": "Velouté",
+   "kind": "sauce",
+   "aliases": [
+    "veloute",
+    "velouté"
+   ],
+   "makes": "2 cups",
+   "oven": "",
+   "time": "15 minutes",
+   "ingredients": [
+    "3 Tbsp butter",
+    "3 Tbsp flour",
+    "2 cups warm chicken, fish or veal stock",
+    "salt"
+   ],
+   "steps": [
+    {
+     "heat": "medium",
+     "text": "Make a blond roux, 3 minutes.",
+     "min": 3
+    },
+    {
+     "heat": "medium",
+     "text": "Whisk in the warm stock slowly."
+    },
+    {
+     "heat": "medium-low",
+     "text": "Simmer 10 minutes, skimming.",
+     "min": 10
+    }
+   ],
+   "done": "Silky and coats a spoon.",
+   "src": [
+    "escoffier"
+   ],
+   "cuisine": "French"
+  },
+  {
+   "id": "espagnole",
+   "name": "Brown sauce (espagnole) and gravy",
+   "kind": "sauce",
+   "aliases": [
+    "espagnole",
+    "brown sauce",
+    "brown gravy",
+    "gravy from scratch"
+   ],
+   "makes": "2 cups",
+   "oven": "",
+   "time": "30 to 45 minutes",
+   "ingredients": [
+    "3 Tbsp butter",
+    "3 Tbsp flour",
+    "1/2 cup diced onion, carrot, celery",
+    "1 Tbsp tomato paste",
+    "2 1/2 cups beef stock",
+    "bay leaf, thyme"
+   ],
+   "steps": [
+    {
+     "heat": "medium-high",
+     "text": "Brown the diced vegetables in the butter, 8 minutes.",
+     "min": 8
+    },
+    {
+     "heat": "medium",
+     "text": "Stir in the flour and cook until peanut-butter brown, 8 to 10 minutes. Add the tomato paste.",
+     "min": 8
+    },
+    {
+     "heat": "medium-low",
+     "text": "Whisk in the stock, add herbs and simmer 30 minutes. Strain.",
+     "min": 30
+    }
+   ],
+   "done": "Glossy, coats a spoon, deep brown.",
+   "src": [
+    "escoffier"
+   ],
+   "cuisine": "French"
+  },
+  {
+   "id": "hollandaise",
+   "name": "Hollandaise",
+   "kind": "sauce",
+   "aliases": [
+    "hollandaise",
+    "eggs benedict sauce"
+   ],
+   "makes": "about 1 cup",
+   "oven": "",
+   "time": "10 minutes",
+   "ingredients": [
+    "3 egg yolks",
+    "1 Tbsp water",
+    "1 Tbsp lemon juice",
+    "1/2 cup warm melted butter",
+    "salt, pinch of cayenne"
+   ],
+   "steps": [
+    {
+     "heat": "low",
+     "text": "Whisk the yolks, water and lemon in a bowl over barely simmering water.",
+     "min": 3
+    },
+    {
+     "heat": "low",
+     "text": "When it thickens like pudding, drizzle in the butter slowly, whisking.",
+     "min": 3,
+     "why": "Too fast or too hot and it breaks."
+    },
+    {
+     "text": "Season and serve warm. Hold no more than an hour."
+    }
+   ],
+   "done": "Thick, glossy and pourable. Broke? Whisk a spoon of warm water into a fresh yolk, then whisk the broken sauce in.",
+   "src": [
+    "escoffier"
+   ],
+   "cuisine": "French"
+  },
+  {
+   "id": "pan-sauce",
+   "name": "Pan sauce",
+   "kind": "sauce",
+   "aliases": [
+    "pan sauce",
+    "deglaze",
+    "deglazing"
+   ],
+   "makes": "for 2 to 4 servings",
+   "oven": "",
+   "time": "5 minutes",
+   "ingredients": [
+    "the pan you seared meat in",
+    "1 minced shallot or garlic clove",
+    "1/2 cup wine or stock",
+    "1/2 cup stock",
+    "1 to 2 Tbsp cold butter",
+    "herbs, mustard or lemon"
+   ],
+   "steps": [
+    {
+     "heat": "medium",
+     "text": "Pour off extra fat, add the shallot 1 minute.",
+     "min": 1
+    },
+    {
+     "heat": "medium-high",
+     "text": "Add the wine and scrape up the brown bits; boil until almost gone.",
+     "min": 2,
+     "why": "The brown bits are the flavor."
+    },
+    {
+     "heat": "medium-high",
+     "text": "Add stock and reduce by half.",
+     "min": 3
+    },
+    {
+     "heat": "low",
+     "text": "Off the heat, swirl in the cold butter.",
+     "why": "Cold butter makes it glossy and thick."
+    }
+   ],
+   "done": "Glossy and lightly coats a spoon.",
+   "src": [
+    "escoffier"
+   ],
+   "cuisine": "French"
+  },
+  {
+   "id": "teriyaki-sauce",
+   "name": "Teriyaki sauce",
+   "kind": "sauce",
+   "aliases": [
+    "teriyaki sauce",
+    "teriyaki glaze"
+   ],
+   "makes": "about 1/2 cup",
+   "oven": "",
+   "time": "5 minutes",
+   "ingredients": [
+    "1/4 cup soy sauce",
+    "1/4 cup mirin",
+    "2 Tbsp sake or water",
+    "1 Tbsp sugar"
+   ],
+   "steps": [
+    {
+     "heat": "medium",
+     "text": "Simmer everything until the sugar melts.",
+     "min": 2
+    },
+    {
+     "heat": "medium",
+     "text": "Reduce until syrupy, 2 to 3 minutes.",
+     "min": 3
+    }
+   ],
+   "done": "Coats a spoon like thin syrup; thickens more as it cools.",
+   "src": [
+    "bosse"
+   ],
+   "cuisine": "Japanese"
+  },
+  {
+   "id": "stir-fry-sauce",
+   "name": "Basic stir-fry sauce",
+   "kind": "sauce",
+   "aliases": [
+    "stir fry sauce",
+    "stir-fry sauce",
+    "brown sauce chinese"
+   ],
+   "makes": "for 2 to 3 servings",
+   "oven": "",
+   "time": "2 minutes",
+   "ingredients": [
+    "3 Tbsp soy sauce",
+    "1 Tbsp oyster sauce (optional)",
+    "1 tsp sugar",
+    "1 tsp cornstarch",
+    "1/3 cup water or stock",
+    "1 tsp sesame oil"
+   ],
+   "steps": [
+    {
+     "text": "Stir everything together before you start cooking.",
+     "why": "Stir-frying is fast; the sauce has to be ready."
+    },
+    {
+     "heat": "high",
+     "text": "Pour it in at the end and toss until glossy, 30 to 60 seconds.",
+     "min": 1
+    }
+   ],
+   "done": "Clings to everything and turns glossy.",
+   "src": [
+    "bosse"
+   ],
+   "cuisine": "Chinese"
+  },
+  {
+   "id": "steak-pan-sauce",
+   "name": "Pan-seared steak with a shallot pan sauce",
+   "kind": "dish",
+   "aliases": [
+    "steak au poivre",
+    "pan seared steak",
+    "french steak",
+    "steak frites"
+   ],
+   "makes": "2 servings",
+   "oven": "",
+   "time": "20 minutes",
+   "ingredients": [
+    "2 steaks, 1 inch thick",
+    "salt and cracked pepper",
+    "1 Tbsp oil",
+    "1 shallot",
+    "1/2 cup red wine or stock",
+    "1/2 cup beef stock",
+    "2 Tbsp cold butter"
+   ],
+   "steps": [
+    {
+     "text": "Pat the steaks dry and season well."
+    },
+    {
+     "heat": "high",
+     "text": "Sear 3 to 4 minutes a side without moving them.",
+     "min": 4
+    },
+    {
+     "text": "Rest on a plate 5 minutes while you make the pan sauce.",
+     "min": 5
+    },
+    {
+     "heat": "medium-high",
+     "text": "Shallot 1 minute, wine to deglaze, stock to reduce by half, then butter off the heat.",
+     "min": 4
+    }
+   ],
+   "done": "145°F for medium-rare plus a 3-minute rest (USDA); 160°F if anyone needs it well done.",
+   "src": [
+    "escoffier",
+    "fsis"
+   ],
+   "cuisine": "French"
+  },
+  {
+   "id": "shrimp-creole",
+   "name": "Shrimp Creole",
+   "kind": "dish",
+   "aliases": [
+    "shrimp creole",
+    "creole shrimp",
+    "creole sauce"
+   ],
+   "makes": "4 servings",
+   "oven": "",
+   "time": "45 minutes",
+   "ingredients": [
+    "1 lb shrimp, peeled",
+    "2 Tbsp butter or oil",
+    "2 Tbsp flour",
+    "1 onion, 1 bell pepper, 2 celery ribs (the trinity), diced",
+    "3 garlic cloves",
+    "1 can (14 oz) tomatoes",
+    "1 cup stock",
+    "1 bay leaf",
+    "Creole seasoning, hot sauce",
+    "green onion, rice"
+   ],
+   "steps": [
+    {
+     "heat": "medium",
+     "text": "Make a light brown roux with the butter and flour, 8 minutes.",
+     "min": 8
+    },
+    {
+     "heat": "medium-high",
+     "text": "Add the trinity and cook until soft, 8 minutes; garlic 1 minute.",
+     "min": 8
+    },
+    {
+     "heat": "medium-low",
+     "text": "Add tomatoes, stock, bay leaf and seasoning; simmer 20 minutes.",
+     "min": 20
+    },
+    {
+     "heat": "medium-low",
+     "text": "Add the shrimp for the last 3 to 4 minutes.",
+     "min": 4,
+     "why": "Shrimp turn rubbery if they boil long."
+    }
+   ],
+   "done": "Shrimp pink and opaque, curled into a C (145°F).",
+   "src": [
+    "hearn-creole",
+    "fsis"
+   ],
+   "cuisine": "Creole"
+  },
+  {
+   "id": "bulgogi",
+   "name": "Bulgogi",
+   "kind": "dish",
+   "aliases": [
+    "bulgogi",
+    "korean bbq beef",
+    "korean beef"
+   ],
+   "makes": "4 servings",
+   "oven": "",
+   "time": "30 minutes plus 1 hour marinating",
+   "ingredients": [
+    "1 lb thinly sliced ribeye or sirloin",
+    "1/4 cup soy sauce",
+    "2 Tbsp sugar",
+    "1/2 grated Asian pear or apple",
+    "4 garlic cloves",
+    "1 Tbsp sesame oil",
+    "2 green onions",
+    "sesame seeds, rice, lettuce leaves"
+   ],
+   "steps": [
+    {
+     "text": "Mix everything but the beef, then toss the beef in it. Fridge 1 hour or overnight.",
+     "min": 60,
+     "why": "The pear's enzymes tenderize the beef."
+    },
+    {
+     "heat": "high",
+     "text": "Cook in a very hot pan in small batches, 2 to 3 minutes, until browned at the edges.",
+     "min": 3
+    }
+   ],
+   "done": "Browned edges, no pink left (160°F if ground).",
+   "src": [
+    "wb-korea",
+    "fsis"
+   ],
+   "cuisine": "Korean"
+  },
+  {
+   "id": "tomato-egg",
+   "name": "Tomato and egg stir-fry",
+   "kind": "dish",
+   "aliases": [
+    "tomato egg",
+    "tomato and egg",
+    "egg and tomato stir fry",
+    "chinese tomato egg"
+   ],
+   "makes": "2 servings",
+   "oven": "",
+   "time": "10 minutes",
+   "ingredients": [
+    "4 eggs",
+    "3 tomatoes, in wedges",
+    "1 tsp sugar",
+    "salt",
+    "green onion",
+    "2 Tbsp oil"
+   ],
+   "steps": [
+    {
+     "heat": "medium-high",
+     "text": "Scramble the eggs in oil until just set; set aside.",
+     "min": 1
+    },
+    {
+     "heat": "medium-high",
+     "text": "Cook the tomatoes with sugar and salt until saucy, 3 minutes.",
+     "min": 3
+    },
+    {
+     "heat": "medium",
+     "text": "Return the eggs, fold once, top with green onion.",
+     "min": 1
+    }
+   ],
+   "done": "Saucy tomatoes, soft eggs (no runny egg left).",
+   "src": [
+    "bosse"
+   ],
+   "cuisine": "Chinese"
+  },
+  {
+   "id": "teriyaki-chicken",
+   "name": "Teriyaki chicken",
+   "kind": "dish",
+   "aliases": [
+    "teriyaki chicken",
+    "chicken teriyaki",
+    "teriyaki"
+   ],
+   "makes": "2 to 3 servings",
+   "oven": "",
+   "time": "25 minutes",
+   "ingredients": [
+    "1 lb boneless chicken thighs",
+    "salt",
+    "1 Tbsp oil",
+    "teriyaki sauce: 1/4 cup each soy sauce and mirin, 2 Tbsp sake or water, 1 Tbsp sugar"
+   ],
+   "steps": [
+    {
+     "heat": "medium-high",
+     "text": "Pat dry and cook skin-side down until crisp, 6 to 8 minutes.",
+     "min": 7
+    },
+    {
+     "heat": "medium",
+     "text": "Flip, cook 4 minutes, then pour off the fat.",
+     "min": 4
+    },
+    {
+     "heat": "medium",
+     "text": "Add the sauce and simmer, turning, until it glazes, 2 to 3 minutes.",
+     "min": 3
+    }
+   ],
+   "done": "165°F in the thickest part, glossy glaze.",
+   "src": [
+    "bosse",
+    "fsis"
+   ],
+   "cuisine": "Japanese"
+  },
+  {
+   "id": "lemongrass-chicken",
+   "name": "Lemongrass chicken",
+   "kind": "dish",
+   "aliases": [
+    "lemongrass chicken",
+    "ga xao sa ot",
+    "vietnamese chicken"
+   ],
+   "makes": "3 to 4 servings",
+   "oven": "",
+   "time": "30 minutes plus 30 minutes marinating",
+   "ingredients": [
+    "1 1/2 lb chicken thighs, in bite-size pieces",
+    "2 stalks lemongrass, minced",
+    "3 garlic cloves",
+    "2 Tbsp fish sauce",
+    "1 Tbsp sugar",
+    "1 chili (optional)",
+    "2 Tbsp oil",
+    "rice, cilantro"
+   ],
+   "steps": [
+    {
+     "text": "Mix lemongrass, garlic, fish sauce and sugar; marinate the chicken 30 minutes.",
+     "min": 30
+    },
+    {
+     "heat": "medium-high",
+     "text": "Sear in a hot pan in one layer, 5 to 6 minutes, turning once.",
+     "min": 6
+    },
+    {
+     "heat": "medium",
+     "text": "Splash in 2 Tbsp water and cook until sticky, 2 minutes.",
+     "min": 2
+    }
+   ],
+   "done": "165°F, caramelized edges.",
+   "src": [
+    "wb-vietnam",
+    "fsis"
+   ],
+   "cuisine": "Vietnamese"
+  },
+  {
+   "id": "pad-kra-pao",
+   "name": "Holy basil stir-fry (pad kra pao)",
+   "kind": "dish",
+   "aliases": [
+    "pad kra pao",
+    "pad krapow",
+    "kra pao",
+    "basil chicken",
+    "thai basil chicken"
+   ],
+   "makes": "2 servings",
+   "oven": "",
+   "time": "15 minutes",
+   "ingredients": [
+    "1/2 lb ground or chopped chicken or pork",
+    "4 garlic cloves and 2 to 4 Thai chilies, pounded",
+    "1 Tbsp oyster sauce",
+    "1 tsp soy sauce",
+    "1 tsp fish sauce",
+    "1 tsp sugar",
+    "1 big handful holy basil (or Thai basil)",
+    "rice, fried egg"
+   ],
+   "steps": [
+    {
+     "heat": "high",
+     "text": "Fry the garlic and chilies in oil 20 seconds."
+    },
+    {
+     "heat": "high",
+     "text": "Add the meat and break it up until cooked through, 4 to 5 minutes.",
+     "min": 5
+    },
+    {
+     "heat": "high",
+     "text": "Add the sauces and sugar, toss 1 minute, then the basil until it wilts.",
+     "min": 1
+    }
+   ],
+   "done": "No pink: 165°F for chicken, 160°F for ground pork.",
+   "src": [
+    "wb-seasia",
+    "fsis"
+   ],
+   "cuisine": "Thai"
+  },
+  {
+   "id": "pot-roast",
+   "name": "Pot roast",
+   "kind": "dish",
+   "aliases": [
+    "pot roast",
+    "yankee pot roast",
+    "american pot roast"
+   ],
+   "makes": "6 servings",
+   "oven": "300°F",
+   "time": "3 to 3 1/2 hours",
+   "ingredients": [
+    "3 lb chuck roast",
+    "salt and pepper",
+    "2 Tbsp oil",
+    "2 onions",
+    "4 carrots, 4 potatoes",
+    "2 cups beef stock",
+    "1 Tbsp tomato paste",
+    "thyme, bay leaf"
+   ],
+   "steps": [
+    {
+     "text": "Pat dry and season. Heat the oven to 300°F."
+    },
+    {
+     "heat": "high",
+     "text": "Sear all sides in a heavy pot, 10 to 12 minutes total.",
+     "min": 10
+    },
+    {
+     "heat": "low",
+     "text": "Add onions, tomato paste, stock and herbs; cover and braise in the oven 2 1/2 hours.",
+     "min": 150,
+     "why": "Low, wet heat melts the tough connective tissue."
+    },
+    {
+     "heat": "low",
+     "text": "Add carrots and potatoes for the last hour.",
+     "min": 60
+    }
+   ],
+   "done": "Fork-tender and pulls apart (well past 145°F).",
+   "src": [
+    "farmer",
+    "fsis"
+   ],
+   "cuisine": "American"
+  },
+  {
+   "id": "risotto",
+   "name": "Risotto",
+   "kind": "dish",
+   "aliases": [
+    "risotto",
+    "risotto parmigiano",
+    "italian rice"
+   ],
+   "makes": "4 servings",
+   "oven": "",
+   "time": "30 minutes",
+   "ingredients": [
+    "1 1/2 cups Arborio rice",
+    "5 to 6 cups hot stock",
+    "1 small onion",
+    "1/2 cup white wine (optional)",
+    "3 Tbsp butter",
+    "1/2 cup grated Parmesan"
+   ],
+   "steps": [
+    {
+     "heat": "medium",
+     "text": "Soften the onion in half the butter, 5 minutes.",
+     "min": 5
+    },
+    {
+     "heat": "medium",
+     "text": "Stir in the rice until the edges turn see-through, 2 minutes; add the wine.",
+     "min": 2
+    },
+    {
+     "heat": "medium",
+     "text": "Add hot stock a ladle at a time, stirring, each time it's mostly absorbed, 18 to 20 minutes.",
+     "min": 18,
+     "why": "Stirring rubs off starch for the creamy texture."
+    },
+    {
+     "text": "Off the heat, beat in the rest of the butter and the cheese."
+    }
+   ],
+   "done": "Creamy and flowing like lava, grains tender with a tiny bite.",
+   "src": [
+    "gentile"
+   ],
+   "cuisine": "Italian"
+  },
+  {
+   "id": "schnitzel",
+   "name": "Schnitzel",
+   "kind": "dish",
+   "aliases": [
+    "schnitzel",
+    "wiener schnitzel",
+    "pork schnitzel",
+    "german schnitzel"
+   ],
+   "makes": "4 servings",
+   "oven": "",
+   "time": "25 minutes",
+   "ingredients": [
+    "4 thin pork or veal cutlets",
+    "salt",
+    "1/2 cup flour",
+    "2 eggs, beaten",
+    "1 1/2 cups breadcrumbs",
+    "oil for shallow frying",
+    "lemon"
+   ],
+   "steps": [
+    {
+     "text": "Pound the cutlets 1/4 inch thick and salt them."
+    },
+    {
+     "text": "Dredge in flour, then egg, then crumbs; don't press the crumbs.",
+     "why": "Loose crumbs puff into a wavy crust."
+    },
+    {
+     "heat": "medium-high",
+     "text": "Shallow-fry in 1/2 inch of hot oil, swirling, 2 to 3 minutes a side.",
+     "min": 3
+    }
+   ],
+   "done": "Deep golden; pork 145°F with a 3-minute rest.",
+   "src": [
+    "meier",
+    "fsis"
+   ],
+   "cuisine": "German"
+  },
+  {
+   "id": "mujaddara",
+   "name": "Mujaddara (lentils and rice with crispy onions)",
+   "kind": "dish",
+   "aliases": [
+    "mujaddara",
+    "mujadara",
+    "lentils and rice",
+    "arabic lentils"
+   ],
+   "makes": "4 servings",
+   "oven": "",
+   "time": "50 minutes",
+   "ingredients": [
+    "1 cup brown or green lentils",
+    "1 cup long-grain rice, rinsed",
+    "3 large onions, thinly sliced",
+    "1/3 cup olive oil",
+    "1 tsp cumin",
+    "salt",
+    "yogurt to serve"
+   ],
+   "steps": [
+    {
+     "heat": "medium",
+     "text": "Simmer the lentils in water 15 minutes, until just tender; drain, saving the water.",
+     "min": 15
+    },
+    {
+     "heat": "medium-high",
+     "text": "Fry the onions in the oil until deep brown and crisp, 20 to 25 minutes.",
+     "min": 20,
+     "why": "The dark onions are the flavor."
+    },
+    {
+     "heat": "low",
+     "text": "Combine rice, lentils, cumin, half the onions and 2 cups of the lentil water; cover and cook 18 minutes.",
+     "min": 18
+    },
+    {
+     "text": "Rest 10 minutes, fluff and top with the rest of the onions.",
+     "min": 10
+    }
+   ],
+   "done": "Rice and lentils tender and separate.",
+   "src": [
+    "wb-lebanon"
+   ],
+   "cuisine": "Arabic (Levantine)"
+  },
+  {
+   "id": "tahdig",
+   "name": "Persian rice with tahdig",
+   "kind": "dish",
+   "aliases": [
+    "tahdig",
+    "persian rice",
+    "iranian rice",
+    "chelow"
+   ],
+   "makes": "4 servings",
+   "oven": "",
+   "time": "1 hour 15 minutes",
+   "ingredients": [
+    "2 cups basmati rice, rinsed and soaked 1 hour",
+    "salt",
+    "1/4 cup oil or butter",
+    "pinch of saffron in 2 Tbsp hot water",
+    "2 Tbsp yogurt (optional)"
+   ],
+   "steps": [
+    {
+     "text": "Soak the rice 1 hour in salted water.",
+     "min": 60,
+     "why": "Soaked grains cook long and separate."
+    },
+    {
+     "heat": "high",
+     "text": "Boil in lots of salted water 6 minutes, until soft outside with a firm center; drain.",
+     "min": 6
+    },
+    {
+     "heat": "medium",
+     "text": "Heat the oil in a nonstick pot, add a layer of rice mixed with yogurt and saffron water, then mound the rest."
+    },
+    {
+     "heat": "low",
+     "text": "Poke holes, wrap the lid in a towel and steam 45 minutes on low.",
+     "min": 45,
+     "why": "The towel catches steam so the rice stays fluffy and the bottom crisps."
+    }
+   ],
+   "done": "Fluffy grains on top and a golden crust that flips out whole.",
+   "src": [
+    "wb-iran"
+   ],
+   "cuisine": "Iranian (Persian)"
   }
  ]
 }

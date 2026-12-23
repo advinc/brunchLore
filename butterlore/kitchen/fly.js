@@ -293,8 +293,16 @@
       kb.scratch.filter(function (x) { return x.kind !== r.kind; }).slice(0, 2).forEach(function (x) { c.push(x.name.split(' (')[0]); });
       return c;
     }
+    function isBake(r) { return !/^(technique|sauce|dish)$/.test(r.kind); }
+    var CUISINES = [['French', /\bfrench\b/], ['Creole', /\b(creole|cajun|new orleans|louisiana)\b/], ['Korean', /\bkorean?\b/], ['Chinese', /\bchinese\b/], ['Japanese', /\b(japanese|japan)\b/], ['Vietnamese', /\bvietnamese\b/], ['Thai', /\bthai\b/], ['American', /\bamerican\b/], ['Italian', /\bitalian\b/], ['German', /\bgerman\b/], ['Arabic', /\b(arab|arabic|lebanese|levantine|middle eastern)\b/], ['Iranian', /\b(iranian|persian|iran)\b/]];
+    function cuisineOf(t) { for (var i = 0; i < CUISINES.length; i++) if (CUISINES[i][1].test(t)) return CUISINES[i][0]; return null; }
+    function listMenu(intro, items) {
+      var o = out('<p>' + intro + '</p><ul>' + items.map(function (r) { return '<li>' + esc(r.name) + (r.cuisine && r.kind !== 'technique' ? ' <span class="why">' + esc(r.cuisine) + '</span>' : '') + '</li>'; }).join('') + '</ul><p>Pick one and I\u2019ll walk you through it, with the open cookbook it comes from.</p>', []);
+      o.chips = items.slice(0, 6).map(function (r) { return r.name.split(' (')[0]; }); return o;
+    }
     function bakeAnswer(r, switched) {
-      var html = '<p><b>' + (switched ? 'Switching to ' + esc(r.name.toLowerCase()) + '.' : esc(r.name) + ' from scratch.') + '</b> Makes ' + esc(r.makes) + (r.oven ? '. Oven: ' + esc(r.oven) : '') + '. Time: ' + esc(r.time) + '.</p>' +
+      var head = switched ? 'Switching to ' + esc(r.name.toLowerCase()) + '.' : isBake(r) ? esc(r.name) + ' from scratch.' : esc(r.name) + '.' + (r.cuisine && r.kind !== 'technique' ? ' <span class="why">' + esc(r.cuisine) + '</span>' : '');
+      var html = '<p><b>' + head + '</b> Makes ' + esc(r.makes) + (r.oven ? '. Oven: ' + esc(r.oven) : '') + '. Time: ' + esc(r.time) + '.</p>' +
         '<p><b>You need:</b></p><ul>' + r.ingredients.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>' +
         '<ol>' + r.steps.map(function (st) { return '<li>' + (st.heat ? '<i>' + esc(st.heat) + ':</i> ' : '') + esc(st.text) + (st.why ? ' <span class="why">Why: ' + esc(st.why) + '</span>' : '') + '</li>'; }).join('') + '</ol>' +
         '<p><b>Done when:</b> ' + esc(r.done) + '</p>' + (r.tip ? '<p>Tip: ' + esc(r.tip) + '</p>' : '') + (r.raw ? '<p class="why">' + esc(r.raw) + '</p>' : '');
@@ -303,8 +311,9 @@
       return o;
     }
     function bakeMenu(intro) {
-      var o = out('<p>' + intro + '</p><ul>' + kb.scratch.map(function (r) { return '<li>' + esc(r.name) + '</li>'; }).join('') + '</ul><p>Pick one and I\u2019ll walk you through it.</p>', []);
-      o.chips = kb.scratch.slice(0, 6).map(function (r) { return r.name.split(' (')[0]; }); return o;
+      var bakes = kb.scratch.filter(isBake);
+      var o = out('<p>' + intro + '</p><ul>' + bakes.map(function (r) { return '<li>' + esc(r.name) + '</li>'; }).join('') + '</ul><p>Pick one and I\u2019ll walk you through it.</p>', []);
+      o.chips = bakes.slice(0, 6).map(function (r) { return r.name.split(' (')[0]; }); return o;
     }
 
     function reply(text) {
@@ -315,10 +324,19 @@
       // Baking from scratch: every new ask gets its own answer, and a change of mind starts the new recipe.
       var bk = kb.bake(text);
       var cooking = pan.protein || pan.meatWord || pan.veg.length || pan.plan;
-      if (bk && !p && !/crumb|crouton|stuffing/.test(t) && (!cooking || /scratch|recipe|bake|baking|how (do i|to) make/.test(t)) && (BAKE_ASK.test(t) || t.split(' ').length <= 4 || pan.bake)) {
+      // Techniques and sauces answer even mid-cook (the pan is kept); dishes and bakes start fresh.
+      if (bk && !isBake(bk) && cooking && bk.kind !== 'dish' && /\b(how|recipe|teach|make|making|what is|whats)\b/.test(t)) return bakeAnswer(bk, false);
+      if (bk && (!p || !isBake(bk)) && !/crumb|crouton|stuffing/.test(t) && (!cooking || /scratch|recipe|bake|baking|how (do i|to) make/.test(t)) && (BAKE_ASK.test(t) || t.split(' ').length <= 4 || pan.bake)) {
         var switched = !!pan.bake && pan.bake !== bk.id;
         pan = newPan(); pan.bake = bk.id; return bakeAnswer(bk, switched);
       }
+      var cz = cuisineOf(t);
+      if (cz && !cooking && !kb.veg(text).length && (!p || /\b(cuisine|food|dish|dishes|recipes?|cook|cooking|make)\b/.test(t))) {
+        var inC = kb.scratch.filter(function (r) { return r.cuisine && r.cuisine.indexOf(cz) >= 0; });
+        if (inC.length) return listMenu('<b>' + cz + ' from ButterLore\u2019s open cookbooks:</b>', inC);
+      }
+      if (!cooking && !fx && /\b(sauces|mother sauces|sauce recipes?|make (a )?sauce)\b/.test(t) && !bk) return listMenu('<b>Sauces I can walk you through:</b>', kb.scratch.filter(function (r) { return r.kind === 'sauce'; }));
+      if (!cooking && /\b(techniques?|cuisines?)\b/.test(t) && !bk) return listMenu('<b>Techniques and dishes from open cookbooks:</b>', kb.scratch.filter(function (r) { return r.kind === 'technique' || r.kind === 'dish'; }));
       if (pan.bake && /\b(is it done|done yet|how do i know|how can i tell|ready yet|is it ready|it done)\b/.test(t)) {
         var cur = kb.bakeById(pan.bake), od = out('<p><b>' + esc(cur.name) + ', done when:</b> ' + esc(cur.done) + '</p><p>Not yet? Give it 1 to 2 more minutes and check again.</p>', cur.src || []); od.chips = bakeChips(cur); return od;
       }
@@ -401,7 +419,7 @@
   /* ---------- page: BLFly.mount(el, {starter, pantry, recipes}) ---------- */
   var KEY = 'butterlore.cooknow';
   var KBP = null; // knowledge loads once, then every mount is instant
-  function loadKB() { return KBP || (KBP = fetch('/butterlore/kitchen/kitchen-knowledge.json?v=3').then(function (r) { return r.json(); }).then(KB)); }
+  function loadKB() { return KBP || (KBP = fetch('/butterlore/kitchen/kitchen-knowledge.json?v=4').then(function (r) { return r.json(); }).then(KB)); }
   if (window.requestIdleCallback) requestIdleCallback(loadKB); else setTimeout(loadKB, 800);
 
   var TEMPLATE = '<h1>Cook now 🔥</h1>' +
@@ -457,7 +475,7 @@
       return '<div class="msg chef">' + m.html + (t ? '<div class="tline">' + t + '</div>' : '') + sourceHtml(m.sources || []) + (m.noNwym ? '' : '<button type="button" class="nwym" data-nwym>Not what you meant?</button>') + '</div>';
     }
     function render(scroll) {
-      q('log').innerHTML = log.length ? log.map(bubble).join('') : '<div class="msg chef"><p><b>Cooking right now?</b> Tell me what\u2019s in the pan, where it\u2019s at, and what you want it to become. I\u2019ll keep up with every step: heat, minutes, how to tell it\u2019s done, and why.</p><p>Baking instead? Ask for cookies, brownies, pancakes, biscuits, bread, pie crust or mini donuts from scratch. Or say \u201cpick a dinner\u201d and I\u2019ll pick one.</p></div>';
+      q('log').innerHTML = log.length ? log.map(bubble).join('') : '<div class="msg chef"><p><b>Cooking right now?</b> Tell me what\u2019s in the pan, where it\u2019s at, and what you want it to become. I\u2019ll keep up with every step: heat, minutes, how to tell it\u2019s done, and why.</p><p>Baking instead? Ask for cookies, brownies, pancakes, biscuits, bread, pie crust or mini donuts from scratch. Or say \u201cpick a dinner\u201d and I\u2019ll pick one. I also know how to saut\u00e9, sear, make jerky, the French mother sauces, and dishes from French, Creole, Korean, Chinese, Japanese, Vietnamese, Thai, American, Italian, German, Arabic and Iranian kitchens.</p></div>';
       var pan = chef.pan();
       q('pan').textContent = pan.protein || pan.meatWord || pan.veg.length ? 'In your pan: ' + chef.panName() + (pan.plan ? ' \u00b7 ' + kb.finishById(pan.plan).name : '') : '';
       var lastMsg = log[log.length - 1], ch = lastMsg && lastMsg.chips ? lastMsg.chips : chef.chips();
