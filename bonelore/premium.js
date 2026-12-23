@@ -1,13 +1,6 @@
-/* BoneLore Plus, in the iPhone and iPad app only. The website is completely free: nothing here limits or counts it.
-   In the app: free to use every day up to the limits below, and BoneLore Plus lifts them.
-   EVERY limit number lives in LIMITS, so the owner can change them in one place (Bonelore/BoneloreWebView.swift
-   points here). The numbers are not final.
-   The iPhone and iPad app sells BoneLore Plus through Apple.
-   Always free, never counted: the Daily challenge, the problem and trivia of the day (and any problem opened from
-   a widget, the home page or a link), Wonders, videos, free textbooks, the research library, the calculator
-   guides, printing, Crossroads, Help and Privacy. Counts stay on this device and are never sent anywhere.
-   The iPhone app tells the page whether Plus is on and its prices through window.BonelorePass and a
-   `bonelorepass` event. Prices always come from the App Store (StoreKit displayPrice), never from this file. */
+/* BoneLore is completely free, on the web and in the app (since app version 1.2, build 16, which does not include this file).
+   Nothing here limits or counts anything on the website. The rest of this file only ever ran inside older test
+   builds of the app, which sold a pass; it stays because the pages still call BL_PLUS. */
 (function () {
   'use strict';
 
