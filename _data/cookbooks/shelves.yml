@@ -44,3 +44,22 @@ table:
 # Kitchens that are not a country but sit with their part of the world.
 guests:
   north-america: [creole]
+# The big dish at the top of each part of the table. It needs a photo in photos.json.
+stars:
+  north-america: in-mexico
+  caribbean-islands: in-puerto-rico
+  south-america: in-brazil
+  north-africa: in-morocco
+  west-africa: in-ghana
+  east-africa: in-ethiopia
+  southern-africa: in-south-africa
+  middle-east: in-iran
+  central-asia: in-georgia
+  south-asia: in-bangladesh
+  east-asia: in-japan
+  southeast-asia: in-thailand
+  oceania: in-new-zealand
+  northern-europe: in-ireland
+  western-europe: in-france
+  southern-europe: in-italy
+  eastern-europe: in-romania

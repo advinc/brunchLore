@@ -207,15 +207,6 @@
   "source": "https://www.flickr.com/photos/jenniferwoodardmaderazo/3974842802",
   "original": "https://open-images-dataset.s3.amazonaws.com/validation/8d528b78f7e0fa97.jpg"
  },
- "in-azerbaijan": {
-  "file": "azerbaijan.webp",
-  "dish": "Dolma",
-  "by": "Vegan Feast Catering",
-  "license": "CC BY 2.0",
-  "license_url": "https://creativecommons.org/licenses/by/2.0/",
-  "source": "https://www.flickr.com/photos/veganfeast/5032444706",
-  "original": "https://open-images-dataset.s3.amazonaws.com/train/fee4d2096436b850.jpg"
- },
  "in-bahamas": {
   "file": "bahamas.webp",
   "dish": "Conch salad",
