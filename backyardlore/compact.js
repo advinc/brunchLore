@@ -1,4 +1,5 @@
-/* BeastLore on the web: the app's five tabs as a hash-routed page.
+/* Saved-data keys keep the old 'beastlore.' name, so visitors don't lose their sightings. */
+/* BackyardLore on the web: the app's five tabs as a hash-routed page.
    Sightings live in this browser's localStorage only. Nothing is sent anywhere. */
 (() => {
 'use strict';
@@ -12,9 +13,12 @@ const TABS = [
   ['home', '⌂', 'Home', '#/'],
   ['guide', '▦', 'Field guide', '#/guide'],
   ['tracks', '⁂', 'Games', '#/tracks'],
-  ['sight', '📓', 'Field notes', '#/notes'],
+  ['sight', '📓', 'Notebook', '#/notes'],
   ['lore', '❧', 'Lore', '#/lore'],
 ];
+// The Classic page (the app's look) uses line icons; the Compact page keeps its own.
+const CL = document.body.classList.contains('cl');
+if (CL) TABS.forEach((t, k) => { t[1] = ['<svg class="ic" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></svg>', '<svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg>', '<svg class="ic" viewBox="0 0 24 24"><circle cx="7" cy="9" r="2"/><circle cx="12" cy="6.500" r="2"/><circle cx="17" cy="9" r="2"/><path d="M12 12c-3 0-5.500 3-5.500 5.300 0 3 3 1.700 5.500 1.700s5.500 1.300 5.500-1.700C17.500 15 15 12 12 12z"/></svg>', '<svg class="ic" viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5zM19 15h-5v5M8.500 8.500h7M8.500 12h5"/></svg>', '<svg class="ic" viewBox="0 0 24 24"><path d="M6 3h13v15H6.500A2.500 2.500 0 0 0 4 20.500V5a2 2 0 0 1 2-2zM19 18v3H6.500M8 3v15"/></svg>'][k]; });
 // Lighter copies of img/photos: web/ at full size, thumbs/ 360 px wide for tiles and lists. The originals stay for the iPhone and iPad app.
 const photo = id => `${BASE}img/web/${id}.webp`;
 const thumb = id => `${BASE}img/thumbs/${id}.webp`;
@@ -42,10 +46,11 @@ const animal = id => A.find(a => a.id === id);
 const credit = id => { const c = CR.find(x => x.id === id); return c ? `<p class="credit">Photo: ${esc(c.artist)}, ${esc(c.license)}, ${ext(c.url, 'Wikimedia Commons')}</p>` : ''; };
 const today = () => A[Math.floor(Date.now() / 864e5) % A.length];
 function nb(title, left = '', right = '') {
+  nbEl.classList.toggle('sub', !!left);
   nbEl.innerHTML = `<span>${left}</span><span class="t">${esc(title)}</span><span class="r">${right}</span>`;
 }
 const back = (href, label = 'Back') => `<a href="${href}">‹ ${esc(label)}</a>`;
-const foot = () => `<p class="foot">BeastLore is part of the BrunchLore family of Lore apps. It does not need an account, show ads or track you. <button class="lnk install" data-install>Install BeastLore</button> <a href="${BASE}support/">Support</a> · <a href="${BASE}privacy/">Privacy</a></p>`;
+const foot = () => `<p class="foot"><b>On Android or a Chromebook? Use it right here in your browser, free.</b> ${CL ? 'Free iPhone, iPad and Apple Watch app coming soon to the App Store. ' : ''}BackyardLore is part of the BrunchLore family of Lore apps. It does not need an account, show ads or track you. <button class="lnk install" data-install>Install BackyardLore</button> <a href="${BASE}support/">Support</a> · <a href="${BASE}privacy/">Privacy</a></p>`;
 
 /* ---------- views ---------- */
 const V = {};
@@ -75,7 +80,7 @@ function wxCard() {
   if (!p || wxPlaces) {
     return `<div class="wx" id="wx"><small>FIELD WEATHER</small><div class="h2" style="color:#fff">What's it like out there?</div>
       <p style="margin:2px 0 6px;color:#CFC6B4;font-size:14px">Set your place to see the weather and which animals are likely out.</p>
-      <form data-geo><input id="town" placeholder="Town or city, e.g. Tallahassee" autocomplete="off" aria-label="Town or city"></form>
+      <form data-geo><input id="town" placeholder="Town or city, e.g. Tallahassee" autocomplete="address-level2" aria-label="Town or city"></form>
       <div class="places">${(wxPlaces || []).map((r, i) => `<button data-place="${i}">${esc(r.name)}${r.admin1 ? ', ' + esc(r.admin1) : ''} <span style="color:#9c927d">${esc(r.country || '')}</span></button>`).join('')}</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="gb" data-find>Find</button><button class="gl" data-locate>📍 Use my location</button></div>${att}</div>`;
   }
@@ -103,29 +108,24 @@ const ring = (v, max, label, shown) => { const r = 26, C = 2 * Math.PI * r, f = 
   return `<div class="ring"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}" fill="none" stroke="#EFE6D2" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="#C9A04A" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - f)}" transform="rotate(-90 32 32)"/><text x="32" y="38" text-anchor="middle">${shown ?? v}</text></svg>${label}</div>`; };
 
 V.home = () => {
-  nb('BeastLore');
+  nb('BackyardLore');
   const t = today(), log = store.get(), w = freshWx() && jget(PK, null) ? jget(WK, null) : null;
   const species = new Set(log.map(s => s.aid).filter(Boolean)).size;
   const spots = spotting(w);
   const i = t.sections.idr;
-  return `<div class="planet" style="background-image:url('${BASE}img/planet.webp')"><small>PLANET BEASTLORE</small>
-    <div class="disp">Field notes,<br><em>Beast mode.</em></div><p>Spot it, learn its story, log what you saw and send it to the people who count animals.</p></div>
-  <div class="duo">${wxCard()}
-    <div class="flip" role="button" tabindex="0" data-flip aria-label="Animal of the day: ${esc(t.common)}. Select to flip."><div class="in">
+  return `<div class="planet" style="background-image:url('${BASE}img/planet.webp')"><small>PLANET BACKYARDLORE</small><div class="disp">Meet the neighbors <em>with tails.</em></div></div>
+  <div class="flip aotd" role="button" tabindex="0" data-flip aria-label="Animal of the day: ${esc(t.common)}. Select to flip."><div class="in">
       <div class="fa"><img src="${photo(t.id)}" alt=""><span class="hint">Flip card</span><div><small>ANIMAL OF THE DAY</small><b>${esc(t.common)}</b><i>${esc(t.scientific)}</i></div></div>
-      <div class="ba"><small>QUICK FACTS</small><div class="h2" style="font-size:22px">${esc(t.common)}</div>
-        <p style="margin:4px 0"><b>Size:</b> ${esc(i.traits.size)}</p><p style="margin:4px 0"><b>Eats:</b> ${esc(i.traits.diet)}</p><p style="margin:4px 0"><b>Lives:</b> ${esc(i.traits.lifespan)}</p>
-        <a class="lnk" href="#/animal/${t.id}">Open the full page ›</a></div></div></div></div>
-  ${w ? `<div class="eyb">Spotting forecast · ${esc(w.place)}</div><div class="strip">${spots.map(s => s.warn ? `<div class="spot warn"><b>⛈️ Stay safe</b><span>${esc(s.text)}</span></div>` : `<a class="spot" href="#/animal/${s.id}"><img src="${thumb(s.id)}" alt=""><div><b>${esc(animal(s.id).common)}</b><span>${esc(s.why)}</span></div></a>`).join('') || '<p class="mut">A quiet day. Try a walk at dusk.</p>'}</div>` : ''}
-  <div class="tiles">
-    <a class="tl g" href="#/sightings/new"><i>＋</i><span><b>Log a sighting</b><br><span>Saw something? Save it now.</span></span></a>
-    <a class="tl o" href="#/who"><i>🔎</i><span><b>Who did I see?</b><br><span>Three questions, one answer.</span></span></a>
-    <a class="tl e" href="#/tracks"><i>🐾</i><span><b>Games</b><br><span>Whose track? and more. Best ${best.get()} of 8</span></span></a>
-    <a class="tl f" href="#/notes/weather"><i>📓</i><span><b>Field notes</b><br><span>Weather log and journal</span></span></a>
+      <div class="ba"><small>QUICK FACTS</small><b> ${esc(t.common)}</b><p><b>Size:</b> ${esc(i.traits.size)}</p><p><b>Eats:</b> ${esc(i.traits.diet)}</p><p><b>Lives:</b> ${esc(i.traits.lifespan)}</p>
+        <a class="lnk" href="#/animal/${t.id}">Open the full page ›</a></div></div></div>
+  <div class="tiles four">
+    <a class="tl g" href="#/sightings/new" data-i="＋"><i>＋</i><b>Log a sighting</b></a><a class="tl o" href="#/who" data-i="🔎"><i>🔎</i><b>Who did I see?</b></a>
+    <a class="tl e" href="#/tracks" data-i="🐾"><i>🐾</i><b>Games</b></a><a class="tl f" href="#/notes/weather" data-i="📓"><i>📓</i><b>Notebook</b></a>
   </div>
-  <div class="rings">${ring(species, A.length, 'Species seen', `${species}/${A.length}`)}${ring(log.length, 10, 'Sightings')}${ring(best.get(), 8, 'Tracks best')}${ring(jget(WL, []).length, 10, 'Weather logs')}</div>
-  <div class="banner"><i>🐦</i><span><b>Right now:</b> the Christmas Bird Count runs 14 December to 5 January. ${ext('https://www.audubon.org/community-science/christmas-bird-count', 'Join a count')}</span></div>
+  ${card(w ? `Field weather · ${w.place} · ${Math.round(w.temp)}°` : 'Field weather: who is likely out?', wxCard() + (w ? `<div class="eyb">Spotting forecast</div><div class="strip">${spots.map(s => s.warn ? `<div class="spot warn"><b>⛈️ Stay safe</b><span>${esc(s.text)}</span></div>` : `<a class="spot" href="#/animal/${s.id}"><img src="${thumb(s.id)}" alt=""><div><b>${esc(animal(s.id).common)}</b><span>${esc(s.why)}</span></div></a>`).join('') || '<p class="mut">A quiet day. Try a walk at dusk.</p>'}</div>` : ''), { f: !wxPlaces })}
+  ${card('My progress', `<div class="rings">${ring(species, A.length, 'Species seen', `${species}/${A.length}`)}${ring(log.length, 10, 'Sightings')}${ring(best.get(), 8, 'Tracks best')}${ring(jget(WL, []).length, 10, 'Weather logs')}</div>`, { f: 1 })}
   ${card('Where to report', '<p>From the whole world down to Florida, these groups turn sightings into science.</p>' + Object.values(S).map(s => `<p>${ext(s.url, s.name)}<br><span class="mut">${esc(s.scope)}</span></p>`).join(''), { f: 1 })}
+  ${card('Wildlife counts', `<p>🐦 The Christmas Bird Count runs 14 December to 5 January. ${ext('https://www.audubon.org/community-science/christmas-bird-count', 'Join a count')}</p>`, { f: 1 })}
   ${foot()}`;
 };
 async function refreshWx(force) {
@@ -144,18 +144,19 @@ function logWx() { const w = jget(WK, null); if (!w) return; const l = jget(WL, 
 
 V.guide = (st) => {
   nb('Field guide');
-  return `<input class="search" id="q" type="search" placeholder="Search bear, gator, monarch, Anolis…" value="${esc(st.q)}" aria-label="Search the field guide">
+  return `<input class="search" id="q" type="search" list="names" placeholder="Search bear, gator, monarch…" value="${esc(st.q)}" aria-label="Search the field guide">
   <div class="chips" role="group" aria-label="Filter">${[['', 'All'], ['mammal', 'Mammals'], ['bird', 'Birds'], ['reptile', 'Reptiles'], ['amphibian', 'Amphibians'], ['fish', 'Fish and sea'], ['insect', 'Insects'], ['spider', 'Spiders and kin']].map(([k, l]) => `<button class="${st.cat === k ? 'on' : ''}" data-cat="${k}" aria-pressed="${st.cat === k}">${l}</button>`).join('')}</div>
-  <div class="tiles" style="margin:0 0 12px"><a class="tl o" href="#/insects"><i>🐞</i><span><b>Insect almanac</b><br><span>Bodies, life cycles, month by month</span></span></a><a class="tl e" href="#/tracks"><i>🐾</i><span><b>Identify a track</b><br><span>Upload a photo, get matches</span></span></a></div>
+  <div class="tiles two"><a class="tl o" href="#/insects" data-i="🐞"><i>🐞</i><b>Insect almanac</b></a><a class="tl e" href="#/tracks" data-i="🐾"><i>🐾</i><b>Identify a track</b></a></div>
+  <datalist id="names">${A.map(a => `<option value="${esc(a.common)}">`).join('')}</datalist>
   <p class="mut" id="cnt" style="margin:0 0 8px"></p><div id="hits"></div>
   <p style="margin-top:14px"><a class="lnk" href="#/who">Not sure what it was? Who did I see?</a></p>${foot()}`;
 };
 function drawHits(st) {
   const f = st.q.trim().toLowerCase();
   const hits = A.filter(a => (!st.cat || a.category === st.cat) && (!f || [a.common, a.scientific, ...(a.aliases || [])].some(n => n.toLowerCase().includes(f))));
-  const ce = $('#cnt'); if (ce) ce.textContent = `${hits.length} of ${A.length} animals, all free`;
+  const ce = $('#cnt'); if (ce) ce.textContent = `${hits.length} of ${A.length} animals, all free. Swipe to see more.`;
   $('#hits').innerHTML = hits.length
-    ? `<div class="grid">${hits.map(a => `<a class="tile" href="#/animal/${a.id}"><img src="${thumb(a.id)}" alt="" loading="lazy"><small>${a.category.toUpperCase()} ${pill(a)}</small><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i></a>`).join('')}</div>`
+    ? `<div class="grid slide" tabindex="0">${hits.map(a => `<a class="tile" href="#/animal/${a.id}"><img src="${thumb(a.id)}" alt="" loading="lazy"><small>${a.category.toUpperCase()} ${pill(a)}</small><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i></a>`).join('')}</div>`
     : '<p class="mut">No animals match yet. Try another name.</p>';
 }
 
@@ -212,7 +213,7 @@ V.who = (st) => {
     });
     return [n, a];
   }).filter(([n]) => n > 0).sort((x, y) => y[0] - x[0]);
-  return `${dots}<div class="h2">Best matches</div>${scored.length ? `<div class="grid">${scored.map(([n, a]) => `<a class="tile" href="#/animal/${a.id}"><img src="${thumb(a.id)}" alt=""><small>${n} OF ${K.length} MATCH</small><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i></a>`).join('')}</div>` : '<p class="mut">Nothing in the guide matches yet. Log it anyway as "Not sure" and ask iNaturalist to help name it.</p>'}
+  return `${dots}<div class="h2">Best matches</div>${scored.length ? `<div class="grid slide" tabindex="0">${scored.map(([n, a]) => `<a class="tile" href="#/animal/${a.id}"><img src="${thumb(a.id)}" alt=""><small>${n} OF ${K.length} MATCH</small><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i></a>`).join('')}</div>` : '<p class="mut">Nothing in the guide matches yet. Log it anyway as "Not sure" and ask iNaturalist to help name it.</p>'}
   <div class="btns"><button class="bt s" data-whoreset>Start over</button><a class="bt" href="#/sightings/new">Log it anyway</a></div>`;
 };
 
@@ -233,16 +234,15 @@ const newGame = () => { game = { order: shuffle(TRACKS), r: 0, score: 0, pick: n
 V.tracks = () => {
   nb(game ? 'Whose track?' : 'Games', '', game && game.r > 0 ? '<button data-newgame>Restart</button>' : '');
   if (!game) {
-    return `<div class="gamehub"><div class="eyb">Games</div><div class="tiles"><button class="tl e" data-newgame><i>🐾</i><span><b>Whose track?</b><br><span>Eight tracks in the sand. Best ${best.get()} of 8</span></span></button><a class="tl o" href="#/lore/game"><i>🎲</i><span><b>Fact or fable?</b><br><span>True, or made up?</span></span></a></div>
-    <p class="mut">Every game is free. The iPhone and iPad app also has Daily Track, Look-alike Showdown, Native or Invader?, Lore Match and Beast Cards, with optional Game Center leaderboards and achievements. Its Apple Watch app plays Daily Track too.</p></div>
-    ` + tidView() + `<div class="eyb">Game</div><div class="gamecard"><div class="cover" style="background-image:url('${BASE}img/sand.webp');min-height:220px"><div class="disp">Whose <em>track?</em></div><p>Eight tracks pressed into Florida sand. Read the clue, pick the animal.</p></div>
-    <p class="mut">Best score: <b>${best.get()} of 8</b></p><button class="bt w" data-newgame>Play Whose track?</button>
-    ${card('How to read tracks', ul(['Count the toes. Mammals usually show four or five, birds three or four.', 'Look for claw marks in front of the toes. Cats hide theirs, bears and raccoons do not.', 'Measure the gap between prints. A longer gap means the animal was moving faster.', 'Follow the line. A tail drag or belly slide tells you it was a reptile.']), { f: 1 })}</div>`;
+    return `<div class="tiles two"><button class="tl e" data-newgame data-i="🐾"><i>🐾</i><b>Whose track?</b><span>Eight tracks in the sand. Best ${best.get()} of 8</span></button><a class="tl o" href="#/lore/game" data-i="🎲"><i>🎲</i><b>Fact or fable?</b><span>True, or made up?</span></a></div>
+    ${card('Identify a track photo', tidView(), { f: !(tid.img || Object.values(tid.ans).some(Boolean)) })}
+    ${card('How to read tracks', ul(['Count the toes. Mammals usually show four or five, birds three or four.', 'Look for claw marks in front of the toes. Cats hide theirs, bears and raccoons do not.', 'Measure the gap between prints. A longer gap means the animal was moving faster.', 'Follow the line. A tail drag or belly slide tells you it was a reptile.']), { f: 1 })}
+    ${card('More games in the app', '<p>Every game is free. The iPhone and iPad app also has Daily Track, Look-alike Showdown, Native or Invader?, Lore Match and Animal Cards, with optional Game Center leaderboards and achievements. Its Apple Watch app plays Daily Track too.</p>', { f: 1 })}${foot()}`;
   }
   if (game.r >= game.order.length) {
     if (game.score > best.get()) best.set(game.score);
     const top = game.score >= 6;
-    return `<div class="gamecard" style="text-align:center"><div class="big">${game.score}/8</div><div class="h2">${top ? 'Beast mode.' : 'Good tracking.'}</div>
+    return `<div class="gamecard" style="text-align:center"><div class="big">${game.score}/8</div><div class="h2">${top ? 'The neighbors are impressed.' : 'Good tracking.'}</div>
     <p class="mut">${top ? 'You read the sand like a field biologist.' : 'Every track you miss is one you will spot next time.'} Best score: ${best.get()} of 8.</p>
     <button class="bt w" data-newgame>Play again</button> <button class="bt s" data-endgame>Identify a track photo</button>
     ${card('How to read tracks', ul(['Count the toes. Mammals usually show four or five, birds three or four.', 'Look for claw marks in front of the toes.', 'Measure the gap between prints. A longer gap means a faster animal.', 'Follow the line. A tail drag tells you it was a reptile.']), { f: 1 })}</div>`;
@@ -263,19 +263,19 @@ V.tracks = () => {
 };
 
 /* Sightings */
-/* ---------- Field notes: sightings, weather log, journal ---------- */
+/* ---------- Notebook: sightings, weather log, journal ---------- */
 const SEGS = [['sightings', 'Sightings', '#/notes'], ['weather', 'Weather', '#/notes/weather'], ['journal', 'Notes', '#/notes/journal']];
-const segBar = s => `<nav class="seg" aria-label="Field notes">${SEGS.map(([k, l, h]) => `<a href="${h}" ${k === s ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`;
+const segBar = s => `<nav class="seg" aria-label="Notebook">${SEGS.map(([k, l, h]) => `<a href="${h}" ${k === s ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`;
 V.notes = (st) => {
   const s = st.seg || 'sightings';
-  if (s === 'sightings') { nb('Field notes', '', '<a href="#/sightings/new">＋ New</a>'); return segBar(s) + sightList(); }
-  if (s === 'weather') { nb('Field notes', '', ''); return segBar(s) + weatherView(); }
-  nb('Field notes', '', '<a href="#/notes/journal/new">＋ Note</a>'); return segBar(s) + journalList();
+  if (s === 'sightings') { nb('Notebook', '', '<a href="#/sightings/new">＋ New</a>'); return segBar(s) + sightList(); }
+  if (s === 'weather') { nb('Notebook', '', ''); return segBar(s) + weatherView(); }
+  nb('Notebook', '', '<a href="#/notes/journal/new">＋ Note</a>'); return segBar(s) + journalList();
 };
 function sightList() {
   const log = store.get();
-  if (!log.length) return `<div class="empty"><b>No sightings yet</b><p class="mut">Log what you see. It stays in this browser until you choose to send it.</p><a class="bt" href="#/sightings/new">＋ Log a sighting</a></div>${foot()}`;
-  return log.map(s => `<a class="row" href="#/sightings/${s.id}">${s.img ? `<img src="${s.img}" alt="">` : s.aid ? `<img src="${thumb(s.aid)}" alt="">` : '<span class="ph0">?</span>'}<span><b>${esc(s.name)}</b><br><span class="mut" style="font-size:13px">${esc(fmtDate(s.t))} · ${esc(s.place)}</span>${s.wx ? `<br><span class="mut" style="font-size:12px">${WMO(s.wx.code)[0]} ${esc(wxLabel(s.wx))}</span>` : ''}${s.sent.length ? `<br><span class="sent">✓ Sent to ${s.sent.length}</span>` : ''}</span></a>`).join('') + `<p class="mut" style="font-size:13px;margin-top:14px">Saved only in this browser. Clearing your browser data removes them.</p>${foot()}`;
+  if (!log.length) return `<div class="empty"><b>Your sightings go here</b><p class="mut">Log what you see. It stays in this browser until you choose to send it.</p><a class="bt" href="#/sightings/new">＋ Log a sighting</a></div>${foot()}`;
+  return '<div class="cap">' + log.map(s => `<a class="row" href="#/sightings/${s.id}">${s.img ? `<img src="${s.img}" alt="">` : s.aid ? `<img src="${thumb(s.aid)}" alt="">` : '<span class="ph0">?</span>'}<span><b>${esc(s.name)}</b><br><span class="mut" style="font-size:13px">${esc(fmtDate(s.t))} · ${esc(s.place)}</span>${s.wx ? `<br><span class="mut" style="font-size:12px">${WMO(s.wx.code)[0]} ${esc(wxLabel(s.wx))}</span>` : ''}${s.sent.length ? `<br><span class="sent">✓ Sent to ${s.sent.length}</span>` : ''}</span></a>`).join('') + `</div><p class="mut" style="font-size:13px;margin-top:8px">Saved only in this browser. Clearing your browser data removes them.</p>${foot()}`;
 }
 function chart(l) {
   const pts = l.slice(0, 20).reverse(); if (pts.length < 2) return '<p class="mut">Log the weather on two or more days to see your temperature line.</p>';
@@ -296,7 +296,7 @@ function weatherView() {
   const top = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
   const by = {}; log.forEach(s => { const k = s.wx ? WMO(s.wx.code)[1] : (s.weather ? 'Noted by hand' : null); if (k) by[k] = (by[k] || 0) + 1; });
   const bmax = Math.max(1, ...Object.values(by));
-  return `<div style="margin-bottom:12px">${wxCard()}</div>
+  return `<div>${wxCard()}</div>
   <div class="stat3"><div><b>${l.length}</b><span>Weather logs</span></div><div><b>${avg}</b><span>Average temp</span></div><div><b>${top ? WMO(l.find(e => WMO(e.code)[1] === top[0]).code)[0] : '–'}</b><span>${top ? esc(top[0]) : 'Most common sky'}</span></div></div>
   ${card('Temperature track', chart(l))}
   ${card('Sightings by weather', Object.keys(by).length ? `<div class="bars">${Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div><span>${esc(k)}</span><i style="width:${v / bmax * 100}%"></i><b>${v}</b></div>`).join('')}</div><p class="mut" style="font-size:13px">New sightings pick up the weather on their own once your place is set.</p>` : '<p class="mut">Log a sighting with your place set, and you will see which weather brings out which animals.</p>')}
@@ -306,7 +306,7 @@ function weatherView() {
 function journalList() {
   const j = jget(JK, []);
   if (!j.length) return `<div class="empty"><b>Your field journal</b><p class="mut">Naturalists have kept field notes for 300 years. Write what you noticed, wondered or drew.</p><a class="bt" href="#/notes/journal/new">＋ Write a note</a></div>${foot()}`;
-  return j.map(n => `<a class="row" href="#/notes/journal/${n.id}"><span class="ph0" aria-hidden="true">${n.wx ? WMO(n.wx.code)[0] : '📓'}</span><span><b>${esc(n.title)}</b><br><span class="mut" style="font-size:13px">${esc(fmtDate(n.t))}${n.aid && animal(n.aid) ? ' · ' + esc(animal(n.aid).common) : ''}</span><br><span style="font-size:14px">${esc(n.body.slice(0, 90))}${n.body.length > 90 ? '…' : ''}</span></span></a>`).join('') + foot();
+  return '<div class="cap">' + j.map(n => `<a class="row" href="#/notes/journal/${n.id}"><span class="ph0" aria-hidden="true">${n.wx ? WMO(n.wx.code)[0] : '📓'}</span><span><b>${esc(n.title)}</b><br><span class="mut" style="font-size:13px">${esc(fmtDate(n.t))}${n.aid && animal(n.aid) ? ' · ' + esc(animal(n.aid).common) : ''}</span><br><span style="font-size:14px">${esc(n.body.slice(0, 90))}${n.body.length > 90 ? '…' : ''}</span></span></a>`).join('') + '</div>' + foot();
 }
 V.jform = () => {
   nb('New note', back('#/notes/journal', 'Cancel'), '<button data-jsave>Save</button>');
@@ -330,14 +330,15 @@ V.form = (st) => {
   nb('New sighting', back('#/notes', 'Cancel'), '<button data-save>Save</button>');
   const now = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
   return `<form class="form" id="f" onsubmit="return false">
+  <datalist id="places">${[...new Set(store.get().map(s => s.place))].slice(0, 30).map(p => `<option value="${esc(p)}">`).join('')}</datalist><datalist id="skies">${['Sunny', 'Sunny, cool', 'Hot and humid', 'Cloudy', 'Foggy', 'Light rain', 'After rain', 'Windy', 'Clear night'].map(p => `<option value="${p}">`).join('')}</datalist>
   <div class="sec">What did you see?</div><div class="grp">
     <label>Animal<select id="fa">${A.map(a => `<option value="${a.id}" ${a.id === st.id ? 'selected' : ''}>${esc(a.common)}</option>`).join('')}<option value="" ${st.id ? '' : 'selected'}>Not sure</option></select></label>
     <label>How many<input id="fc" type="number" min="1" value="1" inputmode="numeric"></label></div>
   <div class="sec">Where and when</div><div class="grp">
     <label>When<input id="ft" type="datetime-local" value="${now}"></label>
-    <label>Place<input id="fp" placeholder="Park, street, town" autocomplete="off"></label>
-    <label>Weather<input id="fw" placeholder="Sunny, cool…" value="${esc(wxLabel(freshWx()))}"></label></div>
-  <div class="sec">Field notes</div><div class="grp"><label><textarea id="fb" rows="3" placeholder="What was it doing?"></textarea></label></div>
+    <label>Place<input id="fp" list="places" placeholder="Park, street, town" autocomplete="street-address"></label>
+    <label>Weather<input id="fw" list="skies" placeholder="Sunny, cool…" value="${esc(wxLabel(freshWx()))}"></label></div>
+  <div class="sec">Notebook</div><div class="grp"><label><textarea id="fb" rows="3" placeholder="What was it doing?"></textarea></label></div>
   <div class="sec">Photo</div><div class="grp"><label>Add a photo<input id="fi" type="file" accept="image/*"></label></div><img id="fpv" class="preview" alt="" hidden>
   <p class="mut" style="font-size:13px;margin:10px 4px">Photos and notes stay in this browser. Nothing is sent until you choose a society.</p>
   <button class="bt w" data-save>Save sighting</button></form>`;
@@ -360,7 +361,7 @@ function save() {
   log.unshift(s);
   if (store.set(log)) { toast('Sighting saved'); location.hash = '#/sightings/' + s.id; }
 }
-const record = (s, a) => [`Sighting: ${s.name}${a ? ' (' + a.scientific + ')' : ''}`, `Date and time: ${fmtDate(s.t)}`, `Place: ${s.place}`, `How many: ${s.count}`, s.beh && `What it was doing: ${s.beh}`, s.weather && `Weather: ${s.weather}`, 'Recorded with BeastLore'].filter(Boolean).join('\n');
+const record = (s, a) => [`Sighting: ${s.name}${a ? ' (' + a.scientific + ')' : ''}`, `Date and time: ${fmtDate(s.t)}`, `Place: ${s.place}`, `How many: ${s.count}`, s.beh && `What it was doing: ${s.beh}`, s.weather && `Weather: ${s.weather}`, 'Recorded with BackyardLore'].filter(Boolean).join('\n');
 V.detail = (st) => {
   const s = store.get().find(x => x.id === +st.sid);
   if (!s) { location.hash = '#/notes'; return ''; }
@@ -411,15 +412,15 @@ V.lore = (st) => {
       <button class="bt w ${done.includes(x.id) ? 'done' : ''}" data-practised="${esc(x.id)}">${done.includes(x.id) ? '✓ Practised' : 'I practised this'}</button>
       <div class="stepnav"><button class="bt s" data-skill="-1" ${skillIx ? '' : 'disabled'}>‹ Back</button><span class="mut">${done.length} of ${L.skills.length} practised</span><button class="bt s" data-skill="1" ${skillIx < L.skills.length - 1 ? '' : 'disabled'}>Next ›</button></div></div>`;
   } else if (p === 'origins') {
-    body = `<p class="mut">Choose a card to flip it.</p><div class="fgrid">${L.origins.map((o, i) => `<div class="flip" role="button" tabindex="0" data-flip><div class="in"><div class="fa"><div class="tf c${i % 4 + 1}"><span class="em" aria-hidden="true">${['🐦', '🏷️', '🚢'][i] || '🌍'}</span><b>${esc(o.name)}</b><span>${esc(o.place)} · ${esc(o.when)}</span></div></div><div class="ba"><small>${esc(o.when)}</small><p>${esc(o.story)}</p></div></div></div>`).join('')}</div>`;
+    body = `<p class="mut">Choose a card to flip it.</p><div class="fgrid slide1" tabindex="0">${L.origins.map((o, i) => `<div class="flip" role="button" tabindex="0" data-flip><div class="in"><div class="fa"><div class="tf c${i % 4 + 1}"><span class="em" aria-hidden="true">${['🐦', '🏷️', '🚢'][i] || '🌍'}</span><b>${esc(o.name)}</b><span>${esc(o.place)} · ${esc(o.when)}</span></div></div><div class="ba"><small>${esc(o.when)}</small><p>${esc(o.story)}</p></div></div></div>`).join('')}</div>`;
   } else if (p === 'tales') {
-    body = `<p class="mut">Famous animals from stories told around the world. Flip a card to meet the real animal.</p><div class="fgrid">${L.tales.map((t, i) => `<div class="flip" role="button" tabindex="0" data-flip><div class="in"><div class="fa"><div class="tf c${i % 4 + 1}"><span class="em" aria-hidden="true">${TALE_EMOJI[i] || '📖'}</span><b>${esc(t.title)}</b><span>${esc(t.teller)} · ${esc(t.place)}</span></div></div>
+    body = `<p class="mut">Famous animals from stories told around the world. Flip a card to meet the real animal.</p><div class="fgrid slide1" tabindex="0">${L.tales.map((t, i) => `<div class="flip" role="button" tabindex="0" data-flip><div class="in"><div class="fa"><div class="tf c${i % 4 + 1}"><span class="em" aria-hidden="true">${TALE_EMOJI[i] || '📖'}</span><b>${esc(t.title)}</b><span>${esc(t.teller)} · ${esc(t.place)}</span></div></div>
       <div class="ba"><small>THE REAL ANIMAL</small><p style="font-size:14px">${esc(t.real)}</p><span class="lnk" role="link" tabindex="0" data-tale="${i}">Read the tale ›</span></div></div></div>`).join('')}</div>`;
   } else if (p === 'why') {
-    body = L.why.map(w => `<div class="why"><b>${esc(w.title)}</b><p>${esc(w.body)}</p>${w.examples ? '<ul>' + w.examples.map(e => `<li>${esc(e)}</li>`).join('') + '</ul>' : ''}</div>`).join('');
+    body = '<div class="slide1 whys" tabindex="0">' + L.why.map(w => `<div class="why"><b>${esc(w.title)}</b><p>${esc(w.body)}</p>${w.examples ? '<ul>' + w.examples.map(e => `<li>${esc(e)}</li>`).join('') + '</ul>' : ''}</div>`).join('') + '</div>';
   } else {
     if (!ff) newFF();
-    if (ff.i >= ff.q.length) body = `<div class="ff"><div class="big">${ff.score}/8</div><div class="h2">${ff.score >= 6 ? 'Beast mode.' : 'Myth busting in progress.'}</div><p class="mut">Every fable you catch is one you can set straight for someone else.</p><button class="bt w" data-ffnew>Play again</button></div>`;
+    if (ff.i >= ff.q.length) body = `<div class="ff"><div class="big">${ff.score}/8</div><div class="h2">${ff.score >= 6 ? 'The neighbors are impressed.' : 'Myth busting in progress.'}</div><p class="mut">Every fable you catch is one you can set straight for someone else.</p><button class="bt w" data-ffnew>Play again</button></div>`;
     else { const [q, truth, why] = ff.q[ff.i];
       body = `<div class="ff"><div class="score"><span>${ff.i + 1} of 8</span><span>Score ${ff.score}</span></div><div class="q">“${esc(q)}”</div>
       ${ff.ans === null ? '<div class="two"><button class="fact-b" data-ff="1">Fact</button><button class="fable-b" data-ff="0">Fable</button></div>'
@@ -560,7 +561,7 @@ V.insects = () => {
   <div class="eyb">Out this month · ${new Date().toLocaleString([], { month: 'long' })}</div>
   <div class="strip">${out.map(a => `<a class="spot" href="#/animal/${a.id}"><img src="${thumb(a.id)}" alt=""><div><b>${esc(a.common)}</b><span>${esc(a.sections.spot.fieldMarks[0])}</span></div></a>`).join('') || '<p class="mut">A quiet month. Check warm afternoons.</p>'}</div>
   <div class="eyb">All ${bugs.length} insects and spiders in the guide</div>
-  <div class="grid">${bugs.map(a => `<a class="tile" href="#/animal/${a.id}"><img src="${thumb(a.id)}" alt="" loading="lazy"><small>${a.category === 'spider' ? 'ARACHNID' : 'INSECT'} ${pill(a)}</small><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i></a>`).join('')}</div>
+  <div class="grid slide" tabindex="0">${bugs.map(a => `<a class="tile" href="#/animal/${a.id}"><img src="${thumb(a.id)}" alt="" loading="lazy"><small>${a.category === 'spider' ? 'ARACHNID' : 'INSECT'} ${pill(a)}</small><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i></a>`).join('')}</div>
   ${card('An insect\'s body', `<div class="facts">${I.anatomy.map(([k, v]) => fact(k, v)).join('')}</div><p class="mut">${esc(I.notinsects)}</p>`)}
   ${card('Life cycles', I.cycles.map(([t, s, who, ids]) => `<p><b>${esc(t)}</b><br>${esc(s)}<br><span class="mut">${esc(who)}</span><br>${ids.filter(animal).map(id => `<a class="lnk" href="#/animal/${id}">${esc(animal(id).common)}</a>`).join(' · ')}</p>`).join(''))}
   ${card('The big insect orders', I.orders.map(([o, n, t]) => `<p><b>${esc(n)}</b> <span class="mut">${esc(o)}</span><br>${esc(t)}</p>`).join(''), { f: 1 })}
@@ -626,15 +627,43 @@ function route() {
   else if (a === 'notes') { tab = 'sight'; view = 'notes'; st.seg = b === 'weather' ? 'weather' : 'journal'; }
   else if (a === 'lore') { tab = 'lore'; view = 'lore'; st.part = b; st.sub = c || ''; }
   else if (a === 'insects') { tab = 'guide'; view = 'insects'; }
-  st.view = view;
+  st.view = view; if (view === 'animal') part = 'Overview';
+  if (!L && /^(lore|insects|animal)$/.test(view)) { main.innerHTML = '<p class="mut">Opening the almanac…</p>'; rest.then(route); }
   tabsEl.innerHTML = TABS.map(([k, i, l, h]) => `<a href="${h}" ${k === tab ? 'aria-current="page"' : ''}><i aria-hidden="true">${i}</i>${l}</a>`).join('');
-  render();
+  if (L || !/^(lore|insects|animal)$/.test(view)) render();
+}
+// One page: every card starts closed, one opens at a time, and long lists swipe sideways, so a page always fits the screen.
+function tidy(openWas) {
+  if (/^(animal|insects|notes|detail)$/.test(st.view)) main.querySelectorAll('.card>button.h').forEach(b => fold(b.parentElement, !openWas.includes(b.textContent)));
+  if (st.view === 'animal') groups();
+  if (CL && !openWas.length) main.querySelectorAll(st.view === 'animal' ? '.cards>.card:first-child' : st.view === 'tracks' && !game ? ':scope>.card:nth-of-type(2)' : 'i.none').forEach(c => fold(c, false)); // the app opens the first card
+  if (CL && !openWas.length && innerHeight > 789) main.querySelectorAll(st.view === 'animal' ? '.cards>.card:first-child' : st.view === 'tracks' && !game ? ':scope>.card:nth-of-type(2)' : 'i.none').forEach(c => fold(c, false)); // the app opens the first card
+  main.querySelectorAll('.slide,.slide1').forEach(s => {
+    const n = document.createElement('div'); n.className = 'nudges'; n.innerHTML = '<button data-nudge="-1" aria-label="Earlier">‹</button><button data-nudge="1" aria-label="More">›</button>'; s.after(n);
+  });
+}
+function fold(c, shut) { c.classList.toggle('f', shut); c.querySelector('button.h').setAttribute('aria-expanded', !shut); }
+// The animal page in four parts, the same as the app: Overview, Spot it, Learn, Report it.
+let part = 'Overview';
+function groups() {
+  if (!main.querySelector('.foot')) return; // that animal is not in the guide, and the page is on its way back
+  const box = {}, names = ['Overview', 'Spot it', 'Learn', 'Report it']; let cur = 'Overview';
+  [...main.children].forEach(el => {
+    if (el.matches('.eyb') && ['Spot it', 'Learn', 'Lessons', 'Report it'].includes(el.textContent)) { cur = el.textContent === 'Lessons' ? 'Learn' : el.textContent; el.remove(); return; }
+    if (el.matches('.card')) (box[cur] ||= []).push(el);
+  });
+  const nav = document.createElement('nav'); nav.className = 'seg'; nav.setAttribute('aria-label', 'Parts of this page');
+  nav.innerHTML = names.map(n => `<button data-part="${n}" aria-pressed="${n === part}">${n}</button>`).join('');
+  main.querySelector('.foot').before(nav);
+  names.forEach(n => { const d = document.createElement('div'); d.className = 'cards'; d.dataset.g = n; d.hidden = n !== part; d.append(...(box[n] || [])); main.querySelector('.foot').before(d); });
 }
 function render(keepScroll) {
   const tv = $('#town') && $('#town').value;
   const y = scrollY;
   const was = main.contains(document.activeElement) ? document.activeElement : null;
-  main.innerHTML = V[st.view](st);
+  const openWas = keepScroll ? [...main.querySelectorAll('.card:not(.f)>button.h')].map(b => b.textContent) : [];
+  main.innerHTML = V[st.view](st); main.dataset.view = st.view; document.body.dataset.view = st.view;
+  tidy(openWas);
   if (st.view === 'guide') {
     drawHits(st);
     $('#q').addEventListener('input', e => { st.q = e.target.value; drawHits(st); });
@@ -650,7 +679,7 @@ function render(keepScroll) {
   }
   if (tv && $('#town')) $('#town').value = tv;
   const lbl = st.view === 'animal' ? (animal(st.id) || {}).common : nbEl.querySelector('.t').textContent;
-  document.title = (lbl && lbl !== 'BeastLore' ? lbl + ' · ' : '') + 'BeastLore';
+  document.title = (lbl && lbl !== 'BackyardLore' ? lbl + ' · ' : '') + 'BackyardLore';
   // Redrawing removes the pressed button; give the keyboard the same button back, or the page.
   if (was && !main.contains(document.activeElement)) { const k = JSON.stringify(was.dataset); (k !== '{}' && [...main.querySelectorAll(was.tagName)].find(x => JSON.stringify(x.dataset) === k && !x.disabled) || main).focus({ preventScroll: true }); }
   if (keepScroll) scrollTo(0, y); else scrollTo(0, 0);
@@ -684,7 +713,11 @@ document.addEventListener('click', async e => {
     const w = $('#jw') && $('#jw').checked ? freshWx() : null; const n = { id: Date.now(), t: Date.now(), title: t || 'Field note', body, aid: $('#ja').value, wx: w && { place: w.place, temp: w.temp, code: w.code, wind: w.wind, hum: w.hum } };
     const l = jget(JK, []); l.unshift(n); if (jset(JK, l)) { toast('Note saved'); location.hash = '#/notes/journal/' + n.id; } return; }
   if (d.jdel !== undefined) { if (b.dataset.armed) { jset(JK, jget(JK, []).filter(x => x.id !== +st.jid)); toast('Note deleted'); location.hash = '#/notes/journal'; return; } b.dataset.armed = 1; b.textContent = 'Press again to delete'; return; }
-  if (b.classList.contains('h')) { const c = b.parentElement; c.classList.toggle('f'); b.setAttribute('aria-expanded', !c.classList.contains('f')); return; }
+  if (d.nudge) { const s = b.parentNode.previousElementSibling; s.scrollBy({ left: d.nudge * s.clientWidth * 0.8, behavior: 'smooth' }); return; }
+  if (d.part) { part = d.part; main.querySelectorAll('[data-part]').forEach(x => x.setAttribute('aria-pressed', x === b)); main.querySelectorAll('.cards').forEach(x => { x.hidden = x.dataset.g !== part; }); return; }
+  // Classic: on the home page and in the almanac a closed card opens as a sheet, so the page stays one screen.
+  if (CL && b.classList.contains('h') && /^(home|insects)$/.test(st.view) && !b.parentElement.querySelector('.wx')) { $('#dlgT').textContent = b.firstChild.textContent; $('#dlgB').innerHTML = b.nextElementSibling.innerHTML; $('#dlg').showModal(); $('#dlg').scrollTop = 0; return; }
+  if (b.classList.contains('h')) { const c = b.parentElement, shut = !c.classList.contains('f'); if (!shut) main.querySelectorAll('.card:not(.f)>button.h').forEach(x => fold(x.parentElement, true)); fold(c, shut); if (CL && !shut) c.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
   if (d.cat !== undefined) { st.cat = d.cat; document.querySelectorAll('[data-cat]').forEach(x => { x.classList.toggle('on', x.dataset.cat === st.cat); x.setAttribute('aria-pressed', x.dataset.cat === st.cat); }); drawHits(st); return; }
   if (d.who !== undefined) { st.ans.push(d.who); return render(); }
   if (d.whoreset !== undefined) { st.ans = []; return render(); }
@@ -738,7 +771,14 @@ const goOffline = () => {
 };
 
 /* ---------- boot ---------- */
-Promise.all(['guide', 'lore', 'credits'].map(n => fetch(`${BASE}data/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); })))
-  .then(([g, l, c]) => { G = g; L = l; CR = c; A = g.animals; S = g.societies; route(); goOffline(); })
-  .catch(() => { main.innerHTML = '<p>BeastLore could not load its field guide. Please refresh the page.</p>'; });
+// The guide comes first so the page can show; the lore and the photo credits follow while it is being read.
+const load = n => fetch(`${BASE}data/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); });
+const failed = () => { main.innerHTML = '<p>BackyardLore could not load its field guide. Please refresh the page.</p>'; };
+let rest = null;
+load('guide').then(g => {
+  G = g; A = g.animals; S = g.societies;
+  rest = Promise.all([load('lore'), load('credits')]).then(([l, c]) => { L = l; CR = c; });
+  rest.catch(() => { if (/^(lore|insects|animal)$/.test(st.view)) failed(); });
+  route(); setTimeout(goOffline, 1500);
+}).catch(failed);
 })();

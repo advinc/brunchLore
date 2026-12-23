@@ -1,4 +1,4 @@
-/* BeastLore Classic: made by classic/beast.py from compact.css (first part) plus the app's look (last part). */
+/* BackyardLore Classic: made by classic/beast.py from compact.css (first part) plus the app's look (last part). */
 @font-face{font-family:"BL Sans";src:url(/bloomlore/guide/fonts/sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"BL Serif";src:url(/bloomlore/guide/fonts/serif.woff2) format("woff2");font-weight:200 900;font-display:swap}
 :root{--sans:-apple-system,BlinkMacSystemFont,"BL Sans",system-ui,sans-serif;--serif:ui-serif,"New York","BL Serif",Georgia,serif}
@@ -152,7 +152,7 @@ pre.rec{white-space:pre-wrap;font:14px/1.5 var(--sans);margin:0;background:var(-
 @media (max-width:859px){.toast{bottom:96px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* ---------- planet BeastLore additions ---------- */
+/* ---------- planet BackyardLore additions ---------- */
 .planet{position:relative;border-radius:24px;overflow:hidden;background:#0B2238 center/cover;color:#fff;padding:26px 22px;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;margin:0 0 14px}
 .planet::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,30,0) 30%,rgba(10,16,20,.82))}
 .planet>*{position:relative}.planet small{color:var(--gold);font-weight:700;letter-spacing:.14em;font-size:12px}
@@ -347,3 +347,4 @@ dialog{margin:auto;width:min(680px,calc(100vw - 60px));border-radius:28px}
 @media (max-width:759px) and (max-height:789px){body:not([data-view=home]) .foot{display:none}.planet{height:172px}.aotd,.aotd .in{min-height:172px}.tl{min-height:64px}.slide .tile img{height:74px;aspect-ratio:auto}[data-view=insects] main>.cover{min-height:58px!important}[data-view=insects] main>.cover p{display:none}[data-view=insects] main>.grid.slide .tile img{height:58px}[data-view=insects] main .spot span{display:none}.lore-nav a{padding:4px 2px}}
 @media (min-width:760px){[data-view=insects] main{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+.planet .disp em{white-space:nowrap}

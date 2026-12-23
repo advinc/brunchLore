@@ -1,0 +1,798 @@
+{
+ "intro": "Lore is checked against the sources named on each card. Tell us if something needs fixing.",
+ "naturalists": [
+  {
+   "id": "merian",
+   "name": "Maria Sibylla Merian",
+   "years": "1647–1717",
+   "place": "Germany, Netherlands and Suriname",
+   "headline": "Showed the world that caterpillars become butterflies.",
+   "story": "At a time when many thought insects grew from mud, she raised caterpillars and painted every stage. At 52 she sailed to Suriname with her daughter to study tropical insects.",
+   "legacy": "Her book Metamorphosis of the Insects of Suriname (1705) is still admired by scientists and artists.",
+   "animals": [
+    "monarch"
+   ],
+   "source": "Metamorphosis insectorum Surinamensium, 1705"
+  },
+  {
+   "id": "bartram",
+   "name": "William Bartram",
+   "years": "1739–1823",
+   "place": "Pennsylvania and Florida",
+   "headline": "Wrote the first great travel book about Florida's wildlife.",
+   "story": "He walked and paddled through Florida in the 1770s, drawing plants and animals and recording the Seminole and Muscogee people he met.",
+   "legacy": "His Travels (1791) inspired poets and naturalists for a century.",
+   "animals": [
+    "american-alligator",
+    "gopher-tortoise"
+   ],
+   "source": "Bartram, Travels, 1791"
+  },
+  {
+   "id": "audubon",
+   "name": "John James Audubon",
+   "years": "1785–1851",
+   "place": "Haiti, France and the United States",
+   "headline": "Painted every American bird he could find, life size.",
+   "story": "He travelled the frontier and the Florida Keys painting birds for The Birds of America, 435 hand-coloured plates.",
+   "legacy": "The Audubon societies, founded after his death to stop the plume trade, carry his name.",
+   "animals": [
+    "great-blue-heron"
+   ],
+   "source": "The Birds of America, 1827–1838"
+  },
+  {
+   "id": "darwin",
+   "name": "Charles Darwin",
+   "years": "1809–1882",
+   "place": "England and the voyage of the Beagle",
+   "headline": "Explained how living things change over time.",
+   "story": "Five years at sea gave him notebooks full of finches, tortoises and fossils, and the idea of natural selection.",
+   "legacy": "On the Origin of Species (1859) is the foundation of modern biology.",
+   "animals": [
+    "green-anole"
+   ],
+   "source": "On the Origin of Species, 1859"
+  },
+  {
+   "id": "goodall",
+   "name": "Jane Goodall",
+   "years": "1934–2025",
+   "place": "England and Gombe, Tanzania",
+   "headline": "Watched chimpanzees until they let her into their world.",
+   "story": "With no degree, she began studying wild chimpanzees in 1960 and saw them make and use tools.",
+   "legacy": "Her Roots & Shoots program gets young people doing projects for animals and people in over 60 countries.",
+   "animals": [],
+   "source": "Jane Goodall Institute"
+  },
+  {
+   "id": "carr",
+   "name": "Archie Carr",
+   "years": "1909–1987",
+   "place": "Florida and the Caribbean",
+   "headline": "Florida's sea turtle scientist.",
+   "story": "A University of Florida professor who tagged turtles in Costa Rica to find out where they travel, and wrote warm, funny books about animals.",
+   "legacy": "The Archie Carr National Wildlife Refuge on Florida's east coast protects nesting beaches.",
+   "animals": [
+    "gopher-tortoise",
+    "american-alligator"
+   ],
+   "source": "U.S. Fish and Wildlife Service"
+  }
+ ],
+ "skills": [
+  {
+   "id": "journal",
+   "title": "Keep a field journal",
+   "paragraphs": [
+    "Field scientists have long used the Grinnell method: a daily notebook with date, place, weather and a list of everything seen, plus separate pages of detailed notes on one species.",
+    "Write what you saw, not what you think it was. A sketch with arrows pointing at the field marks is better than a guess."
+   ],
+   "animals": [
+    "great-blue-heron",
+    "monarch"
+   ]
+  },
+  {
+   "id": "tracks",
+   "title": "Read tracks and signs",
+   "paragraphs": [
+    "Most animals hide from you, but they leave tracks, burrows, nests, droppings, chewed leaves and shed skin.",
+    "Count toes, measure the print and note where it leads. Mud and sand after rain are the best pages to read."
+   ],
+   "animals": [
+    "gopher-tortoise",
+    "american-alligator"
+   ]
+  },
+  {
+   "id": "ethics",
+   "title": "Watch without disturbing",
+   "paragraphs": [
+    "If an animal changes what it is doing because of you, you are too close. Back away slowly.",
+    "Never feed wildlife, never chase it for a photo, and leave nests, eggs and burrows alone."
+   ],
+   "animals": [
+    "american-alligator",
+    "great-blue-heron"
+   ]
+  },
+  {
+   "id": "science",
+   "title": "Your sighting is science",
+   "paragraphs": [
+    "A good record answers four questions: what, where, when and how many. A photo makes it checkable.",
+    "Records from families and classes now fill most of the world's biodiversity maps."
+   ],
+   "animals": []
+  }
+ ],
+ "origins": [
+  {
+   "id": "cbc",
+   "name": "The first Christmas Bird Count",
+   "place": "United States and Canada",
+   "when": "25 December 1900",
+   "story": "Ornithologist Frank Chapman suggested counting birds on Christmas Day instead of the old holiday custom of shooting them. 27 people took part. Now tens of thousands do, every year.",
+   "animals": [
+    "great-blue-heron"
+   ],
+   "source": "National Audubon Society"
+  },
+  {
+   "id": "tagging",
+   "name": "Tiny tags, big journeys",
+   "place": "Canada to Mexico",
+   "when": "1952 to today",
+   "story": "Volunteers have stuck small round tags on monarch wings for decades. A tag found in Mexico proves where that butterfly came from.",
+   "animals": [
+    "monarch"
+   ],
+   "source": "Monarch Watch"
+  },
+  {
+   "id": "invasive",
+   "name": "Stowaways",
+   "place": "Florida",
+   "when": "1920s to today",
+   "story": "Ships, plants and the pet trade carried brown anoles, Cuban treefrogs and many others to Florida. Today Florida has more established non-native reptiles and amphibians than anywhere else in the world.",
+   "animals": [
+    "cuban-treefrog",
+    "green-anole"
+   ],
+   "source": "Florida Museum of Natural History"
+  }
+ ],
+ "why": [
+  {
+   "id": "count",
+   "title": "Why count animals?",
+   "body": "You cannot protect what you cannot measure. Counts show which species are rising and which are falling, early enough to help.",
+   "examples": [
+    "The alligator's recovery was tracked by counts.",
+    "Monarch winter counts show how much forest the colonies cover."
+   ],
+   "animals": [
+    "american-alligator",
+    "monarch"
+   ]
+  },
+  {
+   "id": "laws",
+   "title": "Why some animals are protected",
+   "body": "Laws stepped in when hunting, trade or building took too many. Most began because ordinary people noticed and spoke up.",
+   "examples": [
+    "The plume trade led to the Lacey Act (1900).",
+    "Gopher tortoise permits protect burrows in Florida."
+   ],
+   "animals": [
+    "great-blue-heron",
+    "gopher-tortoise"
+   ]
+  }
+ ],
+ "tales": [
+  {
+   "id": "tortoise-hare",
+   "title": "The Tortoise and the Hare",
+   "teller": "Aesop",
+   "place": "Ancient Greece",
+   "when": "About 2,500 years ago",
+   "story": "A boastful hare races a tortoise, runs far ahead and naps by the road. The tortoise never stops walking and crosses the line first.",
+   "real": "Real tortoises really are slow and steady. A gopher tortoise can live for decades, and its burrow shelters hundreds of other kinds of animals.",
+   "animals": [
+    "gopher-tortoise"
+   ],
+   "link": "https://en.wikipedia.org/wiki/The_Tortoise_and_the_Hare"
+  },
+  {
+   "id": "heron",
+   "title": "The Heron",
+   "teller": "Jean de La Fontaine",
+   "place": "France",
+   "when": "1678",
+   "story": "A heron strolls along a river and turns up its beak at every fish as not good enough. By evening the fish are gone, and it is glad to eat a snail.",
+   "real": "Real great blue herons are patient, not picky. They stand still for minutes, then strike at whatever fits in the bill: fish, frogs, even small snakes.",
+   "animals": [
+    "great-blue-heron"
+   ],
+   "link": "https://en.wikipedia.org/wiki/Jean_de_La_Fontaine"
+  },
+  {
+   "id": "monkey-crocodile",
+   "title": "The Monkey and the Crocodile",
+   "teller": "The Panchatantra",
+   "place": "India",
+   "when": "About 2,000 years ago",
+   "story": "A crocodile carries his monkey friend across the river, planning to take its heart. Halfway over, the clever monkey says it left its heart up in the fig tree, and escapes.",
+   "real": "The Panchatantra travelled into Persian and Arabic as Kalila and Dimna, then into Europe. Florida is the only place where alligators and crocodiles live side by side.",
+   "animals": [
+    "american-alligator"
+   ],
+   "link": "https://en.wikipedia.org/wiki/Panchatantra"
+  },
+  {
+   "id": "elephants-child",
+   "title": "The Elephant's Child",
+   "teller": "Rudyard Kipling, Just So Stories",
+   "place": "England and India",
+   "when": "1902",
+   "story": "A young elephant full of questions asks a crocodile what it eats for dinner. The crocodile grabs his short nose and pulls until it stretches into a trunk.",
+   "real": "Crocodilians really do grab and hold. An alligator's bite is one of the strongest of any animal, so keep your distance and never feed one.",
+   "animals": [
+    "american-alligator"
+   ],
+   "link": "https://en.wikipedia.org/wiki/Just_So_Stories"
+  },
+  {
+   "id": "butterfly-dream",
+   "title": "The Butterfly Dream",
+   "teller": "Zhuangzi",
+   "place": "China",
+   "when": "About 2,300 years ago",
+   "story": "The thinker Zhuang Zhou dreams he is a butterfly, happily flitting about. He wakes and wonders: is he a man who dreamed of a butterfly, or a butterfly dreaming it is a man?",
+   "real": "A caterpillar really does turn into something new. Inside the chrysalis, a monarch rebuilds its body in one to two weeks.",
+   "animals": [
+    "monarch"
+   ],
+   "link": "https://en.wikipedia.org/wiki/Zhuangzi_(book)"
+  },
+  {
+   "id": "frog-prince",
+   "title": "The Frog Prince",
+   "teller": "The Brothers Grimm",
+   "place": "Germany",
+   "when": "1812",
+   "story": "A princess drops her golden ball in a well, and a frog fetches it for a promise of friendship. In the oldest version there is no kiss: she throws the frog at the wall and he becomes a prince.",
+   "real": "Don't kiss a real frog. The Cuban treefrog's slimy skin can burn your eyes or a cut, so wash your hands after touching one.",
+   "animals": [
+    "cuban-treefrog"
+   ],
+   "link": "https://en.wikipedia.org/wiki/The_Frog_Prince"
+  },
+  {
+   "id": "anansi",
+   "title": "Anansi and the Pot of Wisdom",
+   "teller": "Akan storytellers",
+   "place": "Ghana, West Africa, and the Caribbean",
+   "when": "Told for centuries",
+   "story": "Anansi the spider gathers all the world's wisdom in a pot and tries to hide it at the top of a tree. His small son shows him a smarter way to climb, the pot falls, and wisdom spreads to everyone.",
+   "real": "Anansi stories crossed the Atlantic with enslaved Africans and are still told in Jamaica and across the Caribbean.",
+   "animals": [],
+   "link": "https://en.wikipedia.org/wiki/Anansi"
+  },
+  {
+   "id": "urashima",
+   "title": "Urashima Taro",
+   "teller": "Japanese folk tale",
+   "place": "Japan",
+   "when": "Written down over 1,200 years ago",
+   "story": "A young fisherman saves a turtle, which carries him to a palace under the sea. When he comes home, hundreds of years have passed on land.",
+   "real": "Turtles and tortoises are among the longest-lived animals with backbones, which may be why so many stories make them wise and timeless.",
+   "animals": [
+    "gopher-tortoise"
+   ],
+   "link": "https://en.wikipedia.org/wiki/Urashima_Tar%C5%8D"
+  },
+  {
+   "id": "moon-hare",
+   "title": "The Hare in the Moon",
+   "teller": "The Jataka tales",
+   "place": "India, and told across Asia and Mexico",
+   "when": "About 2,000 years ago",
+   "story": "A hare has no food to give a hungry traveller, so it offers itself. The traveller is a god in disguise, who paints the hare on the moon so everyone remembers its kindness.",
+   "real": "Look at a full moon. Many people in China, Japan, Korea and Mexico see a rabbit there, not a face.",
+   "animals": [],
+   "link": "https://en.wikipedia.org/wiki/Moon_rabbit"
+  },
+  {
+   "id": "jungle-book",
+   "title": "The Jungle Book",
+   "teller": "Rudyard Kipling",
+   "place": "India",
+   "when": "1894",
+   "story": "Mowgli, a boy raised by wolves, learns the Law of the Jungle from Baloo the bear and Bagheera the panther, and outwits the tiger Shere Khan.",
+   "real": "Our icon is a bear track. Florida's own black bear leaves five toes, a wide heel pad and claw marks, just like Baloo would.",
+   "animals": [],
+   "link": "https://en.wikipedia.org/wiki/The_Jungle_Book"
+  },
+  {
+   "id": "ugly-duckling",
+   "title": "The Ugly Duckling",
+   "teller": "Hans Christian Andersen",
+   "place": "Denmark",
+   "when": "1843",
+   "story": "One chick in the nest is big, grey and teased by everyone. After a hard winter it sees its reflection and finds it has grown into a swan.",
+   "real": "Many young birds look nothing like their parents. Young great blue herons have a dark cap and duller feathers before they grow their adult plumes.",
+   "animals": [
+    "great-blue-heron"
+   ],
+   "link": "https://en.wikipedia.org/wiki/The_Ugly_Duckling"
+  },
+  {
+   "id": "black-beauty",
+   "title": "Black Beauty",
+   "teller": "Anna Sewell",
+   "place": "England",
+   "when": "1877",
+   "story": "A horse tells his own life story, from a kind farm to cruel owners in London and back to a gentle home.",
+   "real": "The book changed how people treated horses and helped the early animal welfare movement. Stories can change laws.",
+   "animals": [],
+   "link": "https://en.wikipedia.org/wiki/Black_Beauty"
+  },
+  {
+   "id": "moby-dick",
+   "title": "Moby-Dick",
+   "teller": "Herman Melville",
+   "place": "United States",
+   "when": "1851",
+   "story": "Captain Ahab chases the great white whale that took his leg, around the world and to his doom.",
+   "real": "It was inspired by a real ship, the Essex, sunk by a sperm whale in 1820. Today people count whales instead of hunting them.",
+   "animals": [],
+   "link": "https://en.wikipedia.org/wiki/Moby-Dick"
+  },
+  {
+   "id": "raven-light",
+   "title": "Raven Steals the Light",
+   "teller": "Haida, Tlingit and other Northwest Coast peoples",
+   "place": "Pacific Northwest of North America",
+   "when": "Told for generations",
+   "story": "The world is dark because a chief keeps the light in a box. Clever Raven tricks his way into the house and sets the sun, moon and stars free.",
+   "real": "Real ravens solve puzzles, use tools and remember faces for years.",
+   "animals": [],
+   "link": "https://en.wikipedia.org/wiki/Ravens_in_Native_American_mythology"
+  }
+ ],
+ "humans": [
+  {
+   "id": "whole",
+   "em": "🦌",
+   "title": "Using the whole animal",
+   "lead": "For most of human history, a hunt fed a family, clothed it and stocked its toolbox.",
+   "body": [
+    "Many Indigenous nations across North America made a point of using nearly every part of the animals they hunted, out of respect and because nothing could be wasted. A white-tailed deer, the most important game animal in the Southeast, became food, clothing, thread, tools and glue.",
+    "Here is how one deer could be used, based on what archaeologists and Native historians describe for Southeastern peoples like the Muscogee (Creek), Timucua, Apalachee and later the Seminole."
+   ],
+   "parts": [
+    [
+     "Meat",
+     "Eaten fresh, or sliced thin and dried or smoked over a slow fire so it kept for months."
+    ],
+    [
+     "Hide",
+     "Scraped, soaked and worked soft with the animal's own brains, then smoked. Buckskin became shirts, leggings, moccasins and bags."
+    ],
+    [
+     "Hair",
+     "Stuffing for pads, and woven or twisted into cord."
+    ],
+    [
+     "Sinew",
+     "Back and leg tendons dried and split into strong thread for sewing and bowstrings."
+    ],
+    [
+     "Bones and antlers",
+     "Awls, needles, fishhooks, scrapers, flaking tools for stone points and handles."
+    ],
+    [
+     "Hooves",
+     "Boiled for glue, or strung as rattles."
+    ],
+    [
+     "Brains",
+     "Used to tan the hide. People say each animal has just enough brain to tan its own skin."
+    ],
+    [
+     "Fat",
+     "Rendered for cooking, waterproofing and skin care."
+    ]
+   ],
+   "animals": [
+    "white-tailed-deer"
+   ],
+   "more": [
+    [
+     "bricolore",
+     "Hide, cord and stitch: how fibers become clothes and rope"
+    ],
+    [
+     "butterlore",
+     "Smoke, dry and cure: food that keeps"
+    ]
+   ]
+  },
+  {
+   "id": "florida",
+   "em": "🐚",
+   "title": "Florida's first peoples and animals",
+   "lead": "Long before cattle and oranges, Florida ran on fish, shell, deer and turtles.",
+   "body": [
+    "The Calusa of southwest Florida built a powerful kingdom without farming. They fished with nets of palm fiber, made hammers and cups from whelk and conch shells, and used shark teeth as knife blades. Their shell mounds still stand on islands like Mound Key.",
+    "The Timucua of northeast Florida hunted deer while wearing deerskin disguises, a scene drawn by the French artist Jacques Le Moyne in 1564.",
+    "Today the Seminole Tribe of Florida and the Miccosukee Tribe keep living traditions tied to the Everglades, including knowledge of alligators, deer, fish and birds."
+   ],
+   "animals": [
+    "white-tailed-deer",
+    "american-alligator",
+    "loggerhead-sea-turtle",
+    "bottlenose-dolphin"
+   ],
+   "links": [
+    [
+     "https://www.floridamuseum.ufl.edu/calusa/",
+     "Florida Museum: the Calusa"
+    ],
+    [
+     "https://www.semtribe.com/",
+     "Seminole Tribe of Florida"
+    ],
+    [
+     "https://www.miccosukee.com/",
+     "Miccosukee Tribe"
+    ]
+   ]
+  },
+  {
+   "id": "preserve",
+   "em": "🔥",
+   "title": "Keeping meat without a fridge",
+   "lead": "Salt, smoke, sun and fat were humanity's first refrigerators.",
+   "body": [
+    "Drying removes the water that germs need. Smoke adds chemicals that slow spoiling and keeps flies away. Salt pulls out water too. Fat seals air out.",
+    "Plains nations pounded dried bison meat with fat and berries into pemmican, which could last for years and fed fur traders on long trips. The word jerky comes from the Quechua word ch'arki, meaning dried meat, from the Andes.",
+    "In Florida, smoked mullet is still a coastal tradition, and Seminole cooks smoked and dried fish and game over open fires."
+   ],
+   "more": [
+    [
+     "butterlore",
+     "More on smoking, curing and food history"
+    ]
+   ]
+  },
+  {
+   "id": "fiber",
+   "em": "🧵",
+   "title": "Fur, feathers and fiber",
+   "lead": "Animals dressed the world long before cotton mills.",
+   "body": [
+    "Wool, silk, leather and fur were among the first materials people wore. Silk comes from the cocoons of silkworm moth caterpillars, first farmed in China about 5,000 years ago.",
+    "Feathers carry deep meaning in many Native cultures. Eagle feathers are sacred, and today US law lets only enrolled members of federally recognized tribes keep them, through a permit system.",
+    "Rope was once twisted from rawhide, hair and sinew as well as plants. Cowboys braided rawhide reatas up to 60 feet long."
+   ],
+   "more": [
+    [
+     "bricolore",
+     "Make, mend and remake: knots, cordage and clothes"
+    ]
+   ]
+  },
+  {
+   "id": "trade",
+   "em": "⚖️",
+   "title": "When trade nearly emptied the woods",
+   "lead": "Demand far away can wipe out animals close to home.",
+   "body": [
+    "In the 1700s, the deerskin trade shipped hundreds of thousands of skins from Southeastern nations through ports like Charleston and Pensacola to Europe, where they became gloves, bookbindings and breeches.",
+    "In the late 1800s, plume hunters shot egrets, spoonbills and herons by the hundreds of thousands for ladies' hats. Warden Guy Bradley was killed protecting a Florida bird colony in 1905.",
+    "Alligators were hunted for leather until they nearly vanished from many areas. Protection let them recover."
+   ],
+   "timeline": [
+    [
+     "1900",
+     "The Lacey Act bans moving illegally killed wildlife across state lines."
+    ],
+    [
+     "1903",
+     "Pelican Island becomes the first National Wildlife Refuge."
+    ],
+    [
+     "1918",
+     "The Migratory Bird Treaty Act protects most native birds."
+    ],
+    [
+     "1973",
+     "The Endangered Species Act becomes law."
+    ]
+   ],
+   "animals": [
+    "great-egret",
+    "roseate-spoonbill",
+    "american-alligator",
+    "snowy-egret"
+   ]
+  },
+  {
+   "id": "taxonomy",
+   "em": "🧬",
+   "title": "Naming every animal: taxonomy",
+   "lead": "Every animal has a two-part scientific name that works in every language.",
+   "body": [
+    "In 1758 the Swedish botanist Carl Linnaeus published the 10th edition of Systema Naturae, giving each animal a genus and species name, like Alligator mississippiensis. Scientists still use his system.",
+    "Animals are sorted into nested groups, from biggest to smallest: Kingdom, Phylum, Class, Order, Family, Genus, Species. A memory trick: King Philip Came Over For Good Soup.",
+    "DNA keeps redrawing the family tree. Birds turned out to be living dinosaurs, horseshoe crabs are closer to spiders than to crabs, and dolphins are cousins of hippos."
+   ],
+   "ranks": [
+    [
+     "Kingdom",
+     "Animalia",
+     "All animals"
+    ],
+    [
+     "Phylum",
+     "Chordata",
+     "Animals with a backbone or nerve cord"
+    ],
+    [
+     "Class",
+     "Reptilia",
+     "Reptiles"
+    ],
+    [
+     "Order",
+     "Crocodilia",
+     "Crocodilians"
+    ],
+    [
+     "Family",
+     "Alligatoridae",
+     "Alligators and caimans"
+    ],
+    [
+     "Genus",
+     "Alligator",
+     "Alligators"
+    ],
+    [
+     "Species",
+     "A. mississippiensis",
+     "American alligator"
+    ]
+   ],
+   "animals": [
+    "american-alligator",
+    "horseshoe-crab",
+    "bottlenose-dolphin"
+   ]
+  },
+  {
+   "id": "museum",
+   "em": "🏛️",
+   "title": "Animals on the wall: taxidermy and museums",
+   "lead": "Preserved animals let people study wildlife up close for centuries.",
+   "body": [
+    "Taxidermy means arranging skin in Greek. A taxidermist removes the skin, preserves it, and fits it over a sculpted form so the animal looks alive. Hunters' trophy mounts on the wall are one kind; museum dioramas are another.",
+    "In 1786 the painter Charles Willson Peale opened one of America's first museums in Philadelphia, with mounted animals in painted habitats. In the early 1900s Carl Akeley made realistic dioramas for the American Museum of Natural History that people still visit today.",
+    "Museum collections are libraries of life. Scientists use century-old specimens to measure how eggshells thinned from DDT, track diseases and pull DNA. The Florida Museum of Natural History in Gainesville holds millions of specimens.",
+    "Today many protected animals, including most native birds and their feathers, nests and eggs, cannot legally be kept or mounted without a permit."
+   ],
+   "links": [
+    [
+     "https://www.floridamuseum.ufl.edu/",
+     "Florida Museum of Natural History"
+    ],
+    [
+     "https://www.amnh.org/exhibitions/permanent/akeley-hall-of-african-mammals",
+     "Akeley Hall, American Museum of Natural History"
+    ]
+   ],
+   "animals": [
+    "bald-eagle",
+    "florida-panther"
+   ]
+  },
+  {
+   "id": "tame",
+   "em": "🐕",
+   "title": "Animals that moved in with us",
+   "lead": "Domestication changed animals and people together.",
+   "body": [
+    "Dogs were the first domestic animals, tamed from wolves more than 15,000 years ago. Sheep, goats, cattle and pigs followed when farming began about 10,000 years ago.",
+    "Honey bees have been kept for thousands of years; Egyptian paintings show beekeeping about 4,500 years ago. Spanish explorers brought pigs and cattle to Florida in the 1500s, and the wild hogs and cracker cattle of today descend from them."
+   ],
+   "animals": [
+    "honey-bee",
+    "wild-hog"
+   ]
+  }
+ ],
+ "insects": {
+  "intro": "Insects are the most successful animals on Earth. Scientists have named about a million kinds, more than all other animals put together, and Florida alone has more than 12,000.",
+  "anatomy": [
+   [
+    "Head",
+    "Eyes, antennae for smell and touch, and mouthparts shaped for chewing, sipping, sucking or piercing."
+   ],
+   [
+    "Thorax",
+    "The middle part, where all six legs and the wings attach."
+   ],
+   [
+    "Abdomen",
+    "The back part, holding the heart, gut, breathing holes called spiracles, and stingers or egg-layers."
+   ],
+   [
+    "Exoskeleton",
+    "A hard outer skeleton made of chitin. Insects shed it (molt) to grow."
+   ]
+  ],
+  "notinsects": "Spiders, ticks and scorpions have eight legs and two body parts, so they are arachnids, not insects. Centipedes and millipedes have many more legs.",
+  "cycles": [
+   [
+    "Complete metamorphosis",
+    "Egg, larva, pupa, adult. The larva looks nothing like the adult.",
+    "Butterflies, moths, beetles, bees, wasps, ants, flies, fireflies",
+    [
+     "monarch",
+     "firefly",
+     "lady-beetle"
+    ]
+   ],
+   [
+    "Incomplete metamorphosis",
+    "Egg, nymph, adult. Nymphs look like small adults without wings.",
+    "Grasshoppers, dragonflies, cicadas, mantises, true bugs",
+    [
+     "eastern-lubber-grasshopper",
+     "cicada",
+     "eastern-pondhawk"
+    ]
+   ]
+  ],
+  "orders": [
+   [
+    "Coleoptera",
+    "Beetles",
+    "Hard wing covers. One in four named animals is a beetle."
+   ],
+   [
+    "Lepidoptera",
+    "Butterflies and moths",
+    "Wings covered in tiny scales."
+   ],
+   [
+    "Hymenoptera",
+    "Bees, wasps and ants",
+    "Narrow waist; many live in colonies."
+   ],
+   [
+    "Diptera",
+    "True flies and mosquitoes",
+    "Only two wings."
+   ],
+   [
+    "Hemiptera",
+    "True bugs and cicadas",
+    "Straw-like mouthparts for sucking sap or blood."
+   ],
+   [
+    "Orthoptera",
+    "Grasshoppers and crickets",
+    "Jumping back legs; many sing."
+   ],
+   [
+    "Odonata",
+    "Dragonflies and damselflies",
+    "Huge eyes; young live underwater."
+   ],
+   [
+    "Mantodea",
+    "Mantises",
+    "Grasping front legs."
+   ]
+  ],
+  "calendar": [
+   [
+    "January",
+    "Lady beetles cluster; mosquitoes slow down. Look under bark for hibernating insects."
+   ],
+   [
+    "February",
+    "First butterflies on warm days; honey bees forage on maple and willow."
+   ],
+   [
+    "March",
+    "Zebra longwings and swallowtails fly; termite swarms after warm rain."
+   ],
+   [
+    "April",
+    "Fireflies begin; lubber nymphs (black with a red stripe) appear."
+   ],
+   [
+    "May",
+    "Lovebug flights; dragonflies over ponds; fireflies peak."
+   ],
+   [
+    "June",
+    "Cicadas start singing; mosquito season rises with the rains."
+   ],
+   [
+    "July",
+    "Peak insect month: cicadas, wasps, beetles at porch lights."
+   ],
+   [
+    "August",
+    "Golden silk orbweavers build big webs; puss caterpillars appear."
+   ],
+   [
+    "September",
+    "Second lovebug flight; monarchs start moving south."
+   ],
+   [
+    "October",
+    "Monarch migration along the Gulf coast; saddleback caterpillars."
+   ],
+   [
+    "November",
+    "Butterflies at the last flowers; fire ant mounds rise after rain."
+   ],
+   [
+    "December",
+    "Quiet but not empty: look for butterflies on warm afternoons in south Florida."
+   ]
+  ],
+  "stings": [
+   [
+    "Bee or wasp sting",
+    "Scrape the stinger out sideways, wash, and use a cold pack. Call 911 for trouble breathing or swelling of the face."
+   ],
+   [
+    "Fire ant stings",
+    "Wash with soap and water and do not pop the white blisters."
+   ],
+   [
+    "Stinging caterpillar",
+    "Press tape on the skin to lift spines, wash, then use a cold pack."
+   ],
+   [
+    "Tick bite",
+    "Grab the tick close to the skin with tweezers and pull straight up. Watch for a rash or fever."
+   ],
+   [
+    "Mosquito bite",
+    "Wash and do not scratch. Dump standing water to stop the next one."
+   ]
+  ],
+  "watch": [
+   "Walk slowly in sunshine between 10 am and 3 pm for butterflies and bees.",
+   "Put a white sheet behind a porch light at night to see moths and beetles.",
+   "Turn over logs gently and put them back the way they were.",
+   "Use a hand lens or your phone camera zoom.",
+   "Plant native flowers and skip pesticides to bring insects in."
+  ],
+  "pollinators": "About three out of four flowering plants, and about a third of the food crops people eat, depend on animals like bees, butterflies, moths, beetles and flies to move pollen.",
+  "links": [
+   [
+    "https://entnemdept.ufl.edu/creatures/",
+    "UF Featured Creatures"
+   ],
+   [
+    "https://bugguide.net/",
+    "BugGuide"
+   ],
+   [
+    "https://www.butterfliesandmoths.org/",
+    "Butterflies and Moths of North America"
+   ]
+  ]
+ }
+}

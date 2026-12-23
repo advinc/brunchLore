@@ -1,0 +1,723 @@
+[
+ {
+  "id": "great-blue-heron",
+  "animal": "Great Blue Heron",
+  "artist": "DallasPenner",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:GreatBlueHeronInARiver.jpg"
+ },
+ {
+  "id": "green-anole",
+  "animal": "Green Anole",
+  "artist": "Paul Hirst",
+  "license": "CC BY-SA 2.5",
+  "url": "https://commons.wikimedia.org/wiki/File:Anole_Lizard_Hilo_Hawaii_edit.jpg"
+ },
+ {
+  "id": "gopher-tortoise",
+  "animal": "Gopher Tortoise",
+  "artist": "Judy Gallagher",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Gopher_Tortoise_-_Gopherus_polyphemus,_Lake_June-in-Winter_Scrub_State_Park,_Lake_Placid,_Florida_-_31527638716.jpg"
+ },
+ {
+  "id": "american-alligator",
+  "animal": "American Alligator",
+  "artist": "Postdlf",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:American_Alligator.jpg"
+ },
+ {
+  "id": "cuban-treefrog",
+  "animal": "Cuban Treefrog",
+  "artist": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cuban_tree_frog_(Osteopilus_septentrionalis)_5.jpg"
+ },
+ {
+  "id": "monarch",
+  "animal": "Monarch",
+  "artist": "Thomas Bresson",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Danaus_plexippus_(7).jpg"
+ },
+ {
+  "id": "northern-cardinal",
+  "animal": "Northern Cardinal",
+  "artist": "Rhododendrites",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Male_northern_cardinal_in_Central_Park_(52612).jpg"
+ },
+ {
+  "id": "northern-mockingbird",
+  "animal": "Northern Mockingbird",
+  "artist": "Rhododendrites",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Mockingbird_in_Bay_Ridge_(85082).jpg"
+ },
+ {
+  "id": "blue-jay",
+  "animal": "Blue Jay",
+  "artist": "Rhododendrites",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Blue_jay_in_PP_(30960).jpg"
+ },
+ {
+  "id": "mourning-dove",
+  "animal": "Mourning Dove",
+  "artist": "Rhododendrites",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Mourning_dove_perched_(61179).jpg"
+ },
+ {
+  "id": "red-bellied-woodpecker",
+  "animal": "Red-bellied Woodpecker",
+  "artist": "Ken Thomas",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Red-bellied_Woodpecker-27527.jpg"
+ },
+ {
+  "id": "carolina-wren",
+  "animal": "Carolina Wren",
+  "artist": "Rhododendrites",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Carolina_wren_(14391).jpg"
+ },
+ {
+  "id": "tufted-titmouse",
+  "animal": "Tufted Titmouse",
+  "artist": "Rhododendrites",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Tufted_titmouse_(84917).jpg"
+ },
+ {
+  "id": "ruby-throated-hummingbird",
+  "animal": "Ruby-throated Hummingbird",
+  "artist": "jeffreyw",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Archilochus_colubris_-flying_-male-8.jpg"
+ },
+ {
+  "id": "osprey",
+  "animal": "Osprey",
+  "artist": "Chuck Homler / Focus On Wildlife",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Osprey_Perched_Snag_Heislerville.jpg"
+ },
+ {
+  "id": "bald-eagle",
+  "animal": "Bald Eagle",
+  "artist": "Andy Morffew from Itchen Abbas, Hampshire, UK",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bald_eagle_about_to_fly_in_Alaska_(2016).jpg"
+ },
+ {
+  "id": "red-shouldered-hawk",
+  "animal": "Red-shouldered Hawk",
+  "artist": "Andy Morffew from Itchen Abbas, Hampshire, UK",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Red-shouldered_Hawk_(Buteo_lineatus)_-_Blue_Cypress_Lake,_Florida.jpg"
+ },
+ {
+  "id": "white-ibis",
+  "animal": "White Ibis",
+  "artist": "Terry Foote",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:American_White_IbisII.jpg"
+ },
+ {
+  "id": "sandhill-crane",
+  "animal": "Florida Sandhill Crane",
+  "artist": "JeffreyGammon",
+  "license": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Sandhill_Crane_JG.jpg"
+ },
+ {
+  "id": "anhinga",
+  "animal": "Anhinga",
+  "artist": "Tim from Ithaca",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Anhinga_anhinga_-Costa_Rica-8.jpg"
+ },
+ {
+  "id": "brown-pelican",
+  "animal": "Brown Pelican",
+  "artist": "Frank Schulenburg",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Brown_pelican_in_flight_(Bodega_Bay).jpg"
+ },
+ {
+  "id": "turkey-vulture",
+  "animal": "Turkey Vulture",
+  "artist": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Turkey_vulture_(Cathartes_aura)_Orange_Walk.jpg"
+ },
+ {
+  "id": "eastern-screech-owl",
+  "animal": "Eastern Screech-Owl",
+  "artist": "Wolfgang Wander",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Eastern_Screech_Owl.jpg"
+ },
+ {
+  "id": "painted-bunting",
+  "animal": "Painted Bunting",
+  "artist": "Dakota L.",
+  "license": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Male_Painted_Bunting_Singing.jpg"
+ },
+ {
+  "id": "roseate-spoonbill",
+  "animal": "Roseate Spoonbill",
+  "artist": "User:Mwanner",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Roseate_Spoonbill_-_Myakka_River_State_Park.jpg"
+ },
+ {
+  "id": "wood-stork",
+  "animal": "Wood Stork",
+  "artist": "Googie man (talk)",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:WoodStorkWhole.JPG"
+ },
+ {
+  "id": "florida-scrub-jay",
+  "animal": "Florida Scrub-Jay",
+  "artist": "VvAndromedavV",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Adult_Florida_scrub_jay.jpg"
+ },
+ {
+  "id": "burrowing-owl",
+  "animal": "Florida Burrowing Owl",
+  "artist": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Southern_burrowing_owl_(Athene_cunicularia_cunicularia)_Colonia.jpg"
+ },
+ {
+  "id": "wild-turkey",
+  "animal": "Wild Turkey",
+  "artist": "Paul Danese",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:20260428_tom_wild_turkey_matthaei_botanical_gardens_PD08952.jpg"
+ },
+ {
+  "id": "barred-owl",
+  "animal": "Barred Owl",
+  "artist": "Andy Reago & Chrissy McClarren",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Barred_Owl_(33795815188).jpg"
+ },
+ {
+  "id": "great-egret",
+  "animal": "Great Egret",
+  "artist": "Chuck Homler (FocusOnWildlife.Me)",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Great_Egret_(Ardea_alba)_in_Breeding_Plumage,_Cape_May_County,_New_Jersey,_USA_(cropped).png"
+ },
+ {
+  "id": "snowy-egret",
+  "animal": "Snowy Egret",
+  "artist": "Chuck Homler d/b/a Focus On Wildlife",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Snowy_Egret_(Egretta_thula)_Edwin_B_Forsythe_NWR,_Galloway,_NJ,_USA.jpg"
+ },
+ {
+  "id": "swallow-tailed-kite",
+  "animal": "Swallow-tailed Kite",
+  "artist": "Andy Morffew from Itchen Abbas, Hampshire, UK",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Swallow-tailed_Kite_(34163638494).jpg"
+ },
+ {
+  "id": "limpkin",
+  "animal": "Limpkin",
+  "artist": "VJAnderson",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Limpkin,_Florida_05.jpg"
+ },
+ {
+  "id": "purple-gallinule",
+  "animal": "Purple Gallinule",
+  "artist": "Turner Brockman",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Porphyrio_martinica_-_Turner_Brockman_-_612949646.jpeg"
+ },
+ {
+  "id": "black-skimmer",
+  "animal": "Black Skimmer",
+  "artist": "Andreas Trepte",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Black_skimmer_Rynchops_niger.jpg"
+ },
+ {
+  "id": "brown-anole",
+  "animal": "Brown Anole",
+  "artist": "Nosferattus",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Brown_Anole_(Anolis_sagrei).jpg"
+ },
+ {
+  "id": "mediterranean-house-gecko",
+  "animal": "Mediterranean House Gecko",
+  "artist": "Konstantinos Kalaentzis",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Konstantinos_Kalaentzis_-_Hemidactylus_turcicus_(A7).jpg"
+ },
+ {
+  "id": "southeastern-five-lined-skink",
+  "animal": "Southeastern Five-lined Skink",
+  "artist": "D. Gordon E. Robertson",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Southeastern_Five-lined_Skink,_adult_male,_FL.jpg"
+ },
+ {
+  "id": "six-lined-racerunner",
+  "animal": "Six-lined Racerunner",
+  "artist": "MH Herpetology",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Six-lined_racerunner_(Aspidoscelis_sexlineatus)_Madden_Haag.jpg"
+ },
+ {
+  "id": "eastern-glass-lizard",
+  "animal": "Eastern Glass Lizard",
+  "artist": "Fl295",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Eastern_Glass_Lizard.jpg"
+ },
+ {
+  "id": "green-iguana",
+  "animal": "Green Iguana",
+  "artist": "Hans Hillewaert",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Iguana_iguana_(male_resting).jpg"
+ },
+ {
+  "id": "southern-black-racer",
+  "animal": "Southern Black Racer",
+  "artist": "Bobyellow",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Coluber_constrictor_ssp._priapus_(Southern_Black_Racer).jpg"
+ },
+ {
+  "id": "eastern-coral-snake",
+  "animal": "Eastern Coral Snake",
+  "artist": "Norman.benton",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Coral_009.jpg"
+ },
+ {
+  "id": "eastern-diamondback-rattlesnake",
+  "animal": "Eastern Diamondback Rattlesnake",
+  "artist": "Caudatejake",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Adult_Crotalus_adamanteus.jpg"
+ },
+ {
+  "id": "dusky-pygmy-rattlesnake",
+  "animal": "Dusky Pygmy Rattlesnake",
+  "artist": "see file page",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Sistrurus_miliaris_miliaris_CDC.png"
+ },
+ {
+  "id": "florida-cottonmouth",
+  "animal": "Florida Cottonmouth",
+  "artist": "ddbrooke",
+  "license": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Agkistrodon_conanti_351127472.jpg"
+ },
+ {
+  "id": "loggerhead-sea-turtle",
+  "animal": "Loggerhead Sea Turtle",
+  "artist": "ukanda",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Loggerhead_sea_turtle.jpg"
+ },
+ {
+  "id": "green-sea-turtle",
+  "animal": "Green Sea Turtle",
+  "artist": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Green_sea_turtle_(Chelonia_mydas)_Moorea.jpg"
+ },
+ {
+  "id": "florida-softshell",
+  "animal": "Florida Softshell Turtle",
+  "artist": "Johnskate17",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Floridasoftshellturtle-cropped.jpg"
+ },
+ {
+  "id": "red-bellied-cooter",
+  "animal": "Florida Red-bellied Cooter",
+  "artist": "JamieS93",
+  "license": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Florida_Redbelly_Turtle.jpg"
+ },
+ {
+  "id": "american-crocodile",
+  "animal": "American Crocodile",
+  "artist": "Tomás Castelazo",
+  "license": "CC BY-SA 2.5",
+  "url": "https://commons.wikimedia.org/wiki/File:Crocodylus_acutus_mexico_02-edit1.jpg"
+ },
+ {
+  "id": "burmese-python",
+  "animal": "Burmese Python",
+  "artist": "Tigerpython",
+  "license": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Brooding_female_Python_molurus_bivittatus.jpg"
+ },
+ {
+  "id": "tegu",
+  "animal": "Argentine Black and White Tegu",
+  "artist": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Argentine_black_and_white_tegu_(Salvator_merianae)_male_Vicente_Lopez.jpg"
+ },
+ {
+  "id": "cane-toad",
+  "animal": "Cane Toad",
+  "artist": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cane_toad_(Rhinella_marina)_Taveuni.jpg"
+ },
+ {
+  "id": "southern-toad",
+  "animal": "Southern Toad",
+  "artist": "Norman.benton",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Bufo_terrestris_0.jpg"
+ },
+ {
+  "id": "green-treefrog",
+  "animal": "Green Treefrog",
+  "artist": "Turner Brockman",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Dryophytes_cinereus_-_Turner_Brockman_-_379427681.jpeg"
+ },
+ {
+  "id": "pig-frog",
+  "animal": "Pig Frog",
+  "artist": "JeffreyGammon",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:PigFrog_Gam.jpg"
+ },
+ {
+  "id": "southern-leopard-frog",
+  "animal": "Southern Leopard Frog",
+  "artist": "Bob Warrick",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Southern_Leopard_Frog,_Missouri_Ozarks.JPG"
+ },
+ {
+  "id": "zebra-longwing",
+  "animal": "Zebra Longwing",
+  "artist": "Nosferattus",
+  "license": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Heliconius_charithonia_2021.jpg"
+ },
+ {
+  "id": "gulf-fritillary",
+  "animal": "Gulf Fritillary",
+  "artist": "Korall",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Agraulis_vanillae_butterfly_from_above.JPG"
+ },
+ {
+  "id": "giant-swallowtail",
+  "animal": "Giant Swallowtail",
+  "artist": "D. Gordon E. Robertson",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Giant_Swallowtail,_Shirleys_Bay.jpg"
+ },
+ {
+  "id": "honey-bee",
+  "animal": "Western Honey Bee",
+  "artist": "Andreas Trepte",
+  "license": "CC BY-SA 2.5",
+  "url": "https://commons.wikimedia.org/wiki/File:Apis_mellifera_Western_honey_bee.jpg"
+ },
+ {
+  "id": "common-eastern-bumble-bee",
+  "animal": "Common Eastern Bumble Bee",
+  "artist": "USGS Bee Inventory and Monitoring Lab from Beltsville, Maryland, USA",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Bombus_impatiens,_f,_queen,_charles_co_(18239590966).jpg"
+ },
+ {
+  "id": "eastern-lubber-grasshopper",
+  "animal": "Eastern Lubber Grasshopper",
+  "artist": "birdphotos.com",
+  "license": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Two_eastern_Lubber_grasshopers_(Romalea_microptera),_mating.jpg"
+ },
+ {
+  "id": "lovebug",
+  "animal": "Lovebug",
+  "artist": "Wikifrosch",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Lovebugs.jpg"
+ },
+ {
+  "id": "firefly",
+  "animal": "Firefly",
+  "artist": "art farmer from evansville indiana, usa",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Photinus_pyralis_Firefly_3.jpg"
+ },
+ {
+  "id": "eastern-pondhawk",
+  "animal": "Eastern Pondhawk",
+  "artist": "D. Gordon E. Robertson",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Eastern_Pondhawk,_male,_Florida.jpg"
+ },
+ {
+  "id": "red-imported-fire-ant",
+  "animal": "Red Imported Fire Ant",
+  "artist": "Stephen Ausmus",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Fire_ants_01.jpg"
+ },
+ {
+  "id": "mosquito",
+  "animal": "Yellow Fever Mosquito",
+  "artist": "Wee Hong",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Aedes_aegypti_on_leaf.jpg"
+ },
+ {
+  "id": "saddleback-caterpillar",
+  "animal": "Saddleback Caterpillar",
+  "artist": "Heatherelle",
+  "license": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Saddleback_Caterpillar_Moth,_Madison_County,_GA,_USA_imported_from_iNaturalist_photo_560684599.jpg"
+ },
+ {
+  "id": "puss-caterpillar",
+  "animal": "Puss Caterpillar",
+  "artist": "Patrick Coin",
+  "license": "CC BY-SA 2.5",
+  "url": "https://commons.wikimedia.org/wiki/File:Megalopyge_opercularisPCCP20040714-5799B.jpg"
+ },
+ {
+  "id": "paper-wasp",
+  "animal": "Paper Wasp",
+  "artist": "Alvesgaspar",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Wasp_May_2008-11.jpg"
+ },
+ {
+  "id": "cicada",
+  "animal": "Annual Cicada",
+  "artist": "Bruce Marlin",
+  "license": "CC BY-SA 2.5",
+  "url": "https://commons.wikimedia.org/wiki/File:Neotibicen_linnei.jpg"
+ },
+ {
+  "id": "carolina-mantis",
+  "animal": "Carolina Mantis",
+  "artist": "Kaldari",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Stagmomantis_carolina_Kaldari_05_cropped.jpg"
+ },
+ {
+  "id": "lady-beetle",
+  "animal": "Convergent Lady Beetle",
+  "artist": "Katja Schulz from Washington, D. C., USA",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Convergent_Ladybeetle_(29666700695).jpg"
+ },
+ {
+  "id": "velvet-ant",
+  "animal": "Eastern Velvet Ant",
+  "artist": "Judy Gallagher",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Dasymutilla_occidentalis_(female).jpg"
+ },
+ {
+  "id": "lone-star-tick",
+  "animal": "Lone Star Tick",
+  "artist": "xpda",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Amblyomma_americanum_P1210455b.jpg"
+ },
+ {
+  "id": "golden-silk-orbweaver",
+  "animal": "Golden Silk Orbweaver",
+  "artist": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Golden_silk_orb-weaver_spider_(Nephila_clavipes)_female.jpg"
+ },
+ {
+  "id": "spinybacked-orbweaver",
+  "animal": "Spinybacked Orbweaver",
+  "artist": "Sam Fraser-Smith from Brisbane, Australia",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Gasteracantha_cancriformis_-_Spiny_backed_orbweaver_(3778044268).jpg"
+ },
+ {
+  "id": "southern-black-widow",
+  "animal": "Southern Black Widow",
+  "artist": "see file page",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Latrodectus_mactans_eating.JPG"
+ },
+ {
+  "id": "florida-bark-scorpion",
+  "animal": "Florida Bark Scorpion",
+  "artist": "Max0rz",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Centruroides_gracilis.jpg"
+ },
+ {
+  "id": "florida-black-bear",
+  "animal": "Florida Black Bear",
+  "artist": "Diginatur",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:01_Schwarzb%C3%A4r.jpg"
+ },
+ {
+  "id": "raccoon",
+  "animal": "Raccoon",
+  "artist": "Rhododendrites",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Raccoon_in_Central_Park_(35264).jpg"
+ },
+ {
+  "id": "white-tailed-deer",
+  "animal": "White-tailed Deer",
+  "artist": "USDA photo by Scott Bauer",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:White-tailed_deer.jpg"
+ },
+ {
+  "id": "florida-panther",
+  "animal": "Florida Panther",
+  "artist": "National Park Service Photo by Rodney Cammauf",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Everglades_National_Park_Florida_Panther.jpg"
+ },
+ {
+  "id": "bobcat",
+  "animal": "Bobcat",
+  "artist": "Becker1999 (Paul and Cathy)",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bobcat_at_Columbus_Zoo_Boo.jpg"
+ },
+ {
+  "id": "nine-banded-armadillo",
+  "animal": "Nine-banded Armadillo",
+  "artist": "Aramburu Carlos",
+  "license": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Dasypus_novemcinctus_en_Zool%C3%B3gico_de_Paraguan%C3%A1.jpg"
+ },
+ {
+  "id": "virginia-opossum",
+  "animal": "Virginia Opossum",
+  "artist": "Cody Pope",
+  "license": "CC BY-SA 2.5",
+  "url": "https://commons.wikimedia.org/wiki/File:Opossum_2.jpg"
+ },
+ {
+  "id": "eastern-gray-squirrel",
+  "animal": "Eastern Gray Squirrel",
+  "artist": "JeffreyGammon",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:EasternGraySquirrel_GAm.jpg"
+ },
+ {
+  "id": "fox-squirrel",
+  "animal": "Sherman's Fox Squirrel",
+  "artist": "USFWS Mountain-Prairie",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Fox_Squirrel_(14539535789).jpg"
+ },
+ {
+  "id": "gray-fox",
+  "animal": "Gray Fox",
+  "artist": "VJAnderson",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Gray_fox.jpg"
+ },
+ {
+  "id": "river-otter",
+  "animal": "North American River Otter",
+  "artist": "USFWS Mountain-Prairie",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Northern_River_Otter_on_Seedskadee_NWR_(22802102984).jpg"
+ },
+ {
+  "id": "manatee",
+  "animal": "West Indian Manatee",
+  "artist": "Galen Rathbun",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Manatee_with_calf.PD_-_colour_corrected.jpg"
+ },
+ {
+  "id": "bottlenose-dolphin",
+  "animal": "Common Bottlenose Dolphin",
+  "artist": "NASA",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01-cropped.jpg"
+ },
+ {
+  "id": "marsh-rabbit",
+  "animal": "Marsh Rabbit",
+  "artist": "Peter Chen 2.0",
+  "license": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Sylvilagus_palustris_-_Peter_Chen_2.0_-_473222718.jpeg"
+ },
+ {
+  "id": "eastern-cottontail",
+  "animal": "Eastern Cottontail",
+  "artist": "StBlueD",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Eastern_cottontail_(Sylvilagus_floridanus)_foraging_on_ground_vegetation.jpg"
+ },
+ {
+  "id": "coyote",
+  "animal": "Coyote",
+  "artist": "Yathin S Krishnappa",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2009-Coyote-Yosemite.jpg"
+ },
+ {
+  "id": "wild-hog",
+  "animal": "Wild Hog",
+  "artist": "NASA or National Aeronautics and Space Administration",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Wild_Pig_KSC02pd0873.jpg"
+ },
+ {
+  "id": "free-tailed-bat",
+  "animal": "Brazilian Free-tailed Bat",
+  "artist": "U.S. Fish and Wildlife Service Headquarters",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Mexican_free-tailed_bat_(8006856842).jpg"
+ },
+ {
+  "id": "largemouth-bass",
+  "animal": "Florida Largemouth Bass",
+  "artist": "USFWS Mountain Prairie",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Largemouth_Bass_(Micropterus_salmoides)_June_2023_(cropped).jpg"
+ },
+ {
+  "id": "florida-gar",
+  "animal": "Florida Gar",
+  "artist": "Infinitysend at English Wikipedia",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Lepisosteus_platyrhincus.JPG"
+ },
+ {
+  "id": "horseshoe-crab",
+  "animal": "Atlantic Horseshoe Crab",
+  "artist": "Hans Hillewaert",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Limulus_polyphemus_(aq.).jpg"
+ }
+]

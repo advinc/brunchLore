@@ -88,15 +88,15 @@
   blurb: "Salty since 1790. Checks names against US trademarks"
   url: ""
   status: soon
-- id: beastlore
+- id: backyardlore
   kind: lore
-  name: BeastLore
+  name: BackyardLore
   emoji: "🐾"
   color: "#C9A04A"
   accent: "#BB9E72"   # main color of the app icon (website menu)
-  icon: /assets/spread/beastlore.png
-  blurb: "Field notes, Beast mode"
-  url: /beastlore/
+  icon: /assets/spread/backyardlore.png
+  blurb: "Meet the neighbors with tails."
+  url: /backyardlore/
   status: app_soon
 - id: bleeplore
   kind: lore

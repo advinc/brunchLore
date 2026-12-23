@@ -12,7 +12,7 @@ description: "BrunchLore privacy policy: the site does not use cookies, analytic
 
 This one policy covers the BrunchLore website and every app published under BrunchLore. Each app has its own section, so you can go straight to the one you use.
 
-**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [Trivia](#trivia) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BeastLore](#beastlore) · [BodyLore](#bodylore) · [BricoLore](#bricolore) · [BleepLore](#bleeplore) · [Children](#children) · [Contact](#contact)
+**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [Trivia](#trivia) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BackyardLore](#backyardlore) · [BodyLore](#bodylore) · [BricoLore](#bricolore) · [BleepLore](#bleeplore) · [Children](#children) · [Contact](#contact)
 
 ## The short version {#short-version}
 
@@ -268,9 +268,9 @@ BricoLore is a paper doll, sewing and crafts app for kids and families. It does 
 - **The widget** shows a daily idea, fact or tip that is built into the app. It does not go online.
 - **Links** to other websites, such as free sewing guides, museums, thrift stores and eBay searches, open in Safari only after a grown-up answers a question. Those sites have their own privacy policies.
 
-## BeastLore, the animal field guide {#beastlore}
+## BackyardLore, the animal field guide {#backyardlore}
 
-BeastLore is a field guide and sighting log. It does not need an account, show ads, use analytics or track anyone. Your sightings, field notes and weather log stay on your iPhone or iPad, or in your own browser on the website. It downloads field guide and lore updates from public files on brunchlore.com, sending nothing about you. Game scores and achievements go to Apple Game Center only if you are signed in to it. Weather is optional: once you set a place, BeastLore asks Open-Meteo for the forecast using the town you typed or a rounded location, with no name or account. A sighting leaves your phone only when you share it through your iPhone's share menu or open a reporting site such as iNaturalist, eBird or the Florida Fish and Wildlife Conservation Commission; those sites have their own privacy policies. BeastLore does not use the camera, and uses your location only if you tap Use my location for the weather. The [BeastLore privacy policy](/beastlore/privacy/) has the full details.
+BackyardLore is a field guide and sighting log. It does not need an account, show ads, use analytics or track anyone. Your sightings, field notes and weather log stay on your iPhone or iPad, or in your own browser on the website. It downloads field guide and lore updates from public files on brunchlore.com, sending nothing about you. Game scores and achievements go to Apple Game Center only if you are signed in to it. Weather is optional: once you set a place, BackyardLore asks Open-Meteo for the forecast using the town you typed or a rounded location, with no name or account. A sighting leaves your phone only when you share it through your iPhone's share menu or open a reporting site such as iNaturalist, eBird or the Florida Fish and Wildlife Conservation Commission; those sites have their own privacy policies. BackyardLore does not use the camera, and uses your location only if you tap Use my location for the weather. The [BackyardLore privacy policy](/backyardlore/privacy/) has the full details.
 
 ## BleepLore, the curse-word bleeper {#bleeplore}
 
@@ -298,7 +298,7 @@ Our cards and apps link to sources such as Wikipedia, dictionaries, textbooks an
 
 ## Children {#children}
 
-BrunchLore, BowerLore, BoneLore, ButterLore, BurrowLore, BeastLore, BodyLore and BricoLore do not collect personal information from anyone, including children under 13. BricoLore is made for kids, and asks a grown-up before any link leaves the app. Its optional online runway contest uses Apple's Game Center, which follows the Screen Time limits a grown-up sets. BowerLore is used by parents; a child's real name is never needed, and whatever a parent types stays on the device. BloomLore is not directed to children under 13 and does not knowingly collect information from them.
+BrunchLore, BowerLore, BoneLore, ButterLore, BurrowLore, BackyardLore, BodyLore and BricoLore do not collect personal information from anyone, including children under 13. BricoLore is made for kids, and asks a grown-up before any link leaves the app. Its optional online runway contest uses Apple's Game Center, which follows the Screen Time limits a grown-up sets. BowerLore is used by parents; a child's real name is never needed, and whatever a parent types stays on the device. BloomLore is not directed to children under 13 and does not knowingly collect information from them.
 
 ## Changes {#changes}
 
