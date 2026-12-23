@@ -1,0 +1,11 @@
+# What is on the stove. Newest first. Copy the block, fill it in, push.
+#
+# - id: short-name            letters and dashes, used in the link
+#   title: The dish
+#   date: 2027-01-05
+#   note: One or two sentences.
+#   steps: [First step, Second step]        optional
+#   books: [escoffier]                      optional, ids from books.json
+#   media:                                  optional
+#     - { kind: photo, src: /cookbooks/img/short-name.jpg, alt: What the picture shows }
+[]

@@ -1,0 +1,11 @@
+# Name, words, colors and links for this site. The layout reads everything from here.
+name: The Open Cookbook Shelf
+short: Cookbook Shelf
+tagline: Free cookbooks you can open, cook from and share.
+description: "A free library of public domain and openly licensed cookbooks, sorted by cuisine and skill, with the license and a working link for each one."
+address: https://brunchlore.com/cookbooks/
+email: hello@brunchlore.com
+kitchen: { name: ButterLore, url: /butterlore/kitchen/ }
+home: { name: BrunchLore, url: / }
+privacy: /privacy/
+colors: { rim: "#1f3fa8", ink: "#141d42", soft: "#4d5678", ground: "#e9f0fb", card: "#ffffff", line: "#c5d2ec", accent: "#d23a2a" }

@@ -1,0 +1,25 @@
+cuisines:
+  - { id: french, name: French }
+  - { id: creole, name: Creole }
+  - { id: italian, name: Italian }
+  - { id: german, name: German }
+  - { id: american, name: American }
+  - { id: chinese, name: Chinese }
+  - { id: japanese, name: Japanese }
+  - { id: korean, name: Korean, scarce: true }
+  - { id: vietnamese, name: Vietnamese, scarce: true }
+  - { id: thai, name: Thai, scarce: true }
+  - { id: arabic, name: Arabic, also: "The full books here are Turkish and Armenian. We have not found a full Arabic cookbook in English with an open license yet." }
+  - { id: iranian, name: Iranian, scarce: true }
+  - { id: world, name: World }
+  - { id: technique, name: Kitchen textbooks }
+skills:
+  - { id: sauces, name: Sauces, what: "Stocks, gravies, dressings and curry pastes" }
+  - { id: baking, name: Baking, what: "Bread, cakes and pastry" }
+  - { id: meat, name: Meat, what: "Cuts, roasts and stews" }
+  - { id: preserving, name: Preserving, what: "Pickles, ferments and jars" }
+licenses:
+  - { kind: pd, name: Public domain in the US, what: "Copy it, change it, print it, sell it. Outside the US, check your own country's rules." }
+  - { kind: by, name: CC BY, what: "Use it any way you like, even in something you sell, as long as you credit the author." }
+  - { kind: sa, name: CC BY-SA, what: "Credit the author, and share your version under the same license." }
+  - { kind: nc, name: CC BY-NC-SA, what: "Not for anything you sell. Credit the author, and share your version under the same license." }

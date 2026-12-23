@@ -1,0 +1,1334 @@
+[
+ {
+  "id": "escoffier",
+  "title": "A Guide to Modern Cookery",
+  "author": "Auguste Escoffier",
+  "year": "1907",
+  "cuisines": [
+   "french"
+  ],
+  "techniques": [
+   "sauces",
+   "basics",
+   "meat"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/71395",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "The professional French kitchen in one book. Start with the chapters on stocks and sauces.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "caron",
+  "title": "French Dishes for American Tables",
+  "author": "Pierre Caron",
+  "year": "1886",
+  "cuisines": [
+   "french",
+   "american"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/45348",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "French home and restaurant dishes rewritten for American kitchens.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "moore",
+  "title": "Twenty-four Little French Dinners",
+  "author": "Cora Moore",
+  "year": "1919",
+  "cuisines": [
+   "french"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/29970",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Small menus planned as whole dinners, with the recipes to cook them.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "margaret-brown",
+  "title": "Margaret Brown's French Cookery Book",
+  "author": "Margaret Brown",
+  "year": "1886",
+  "cuisines": [
+   "french",
+   "american"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/44915",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Tested French and everyday recipes, with quantities for dinners and receptions.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "douglas",
+  "title": "The Soup and Sauce Book",
+  "author": "Elizabeth Douglas",
+  "year": "1903",
+  "cuisines": [
+   "french",
+   "world"
+  ],
+  "techniques": [
+   "sauces"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/68446",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "A whole book of only soups and sauces.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "wb-french",
+  "title": "Wikibooks Cookbook: French recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "french"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:French_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "About 70 community recipes with modern measurements.",
+  "care": [
+   "new"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "hearn",
+  "title": "La Cuisine Creole",
+  "author": "Lafcadio Hearn",
+  "year": "1885",
+  "cuisines": [
+   "creole"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/75027",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "New Orleans recipes gathered from chefs and home cooks.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "eustis",
+  "title": "Cooking in Old Créole Days",
+  "author": "Célestine Eustis",
+  "year": "1904",
+  "cuisines": [
+   "creole",
+   "french"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://d.lib.msu.edu/fa/11",
+  "host": "Michigan State University Libraries",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Louisiana home cooking in English and French.",
+  "care": [
+   "old",
+   "words"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "picayune",
+  "title": "The Picayune Creole Cook Book",
+  "author": "The Times-Picayune",
+  "year": "1922",
+  "cuisines": [
+   "creole"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://archive.org/details/picayunecreolec00unkngoog",
+  "host": "Internet Archive",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "The big New Orleans reference, collected by the city newspaper.",
+  "care": [
+   "old",
+   "words"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "wb-louisiana",
+  "title": "Wikibooks Cookbook: Louisiana recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "creole"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Louisiana_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "Community recipes for Creole and Cajun standards.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Chicken and Andouille Sausage Gumbo",
+   "Seafood Gumbo",
+   "Jambalaya I",
+   "Dirty Rice",
+   "Crawfish Boil",
+   "Smothered Okra"
+  ],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "wb-korean",
+  "title": "Wikibooks Cookbook: Korean recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "korean"
+  ],
+  "techniques": [
+   "basics",
+   "preserving"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Korean_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "Eight community recipes. Openly licensed Korean cookbooks are hard to find, so this is the best start so far.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Bibimbap",
+   "Bulgogi",
+   "Cabbage Kimchi",
+   "Gimbap",
+   "Korean Shortribs"
+  ],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "chan",
+  "title": "The Chinese Cook Book",
+  "author": "Shiu Wong Chan",
+  "year": "1917",
+  "cuisines": [
+   "chinese"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://archive.org/details/chinesecookbook00chan",
+  "host": "Internet Archive, from the Library of Congress",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "More than one hundred recipes by a Chinese author, from everyday food to pastry and candy.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "wong",
+  "title": "Chinese Recipes",
+  "author": "Nellie C. Wong",
+  "year": "1927",
+  "cuisines": [
+   "chinese"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/76573",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Simple home cooking: seafood, meat, vegetables, noodles and dessert.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "galster",
+  "title": "Chinese Cook Book",
+  "author": "Vernon Galster",
+  "year": "1917",
+  "cuisines": [
+   "chinese",
+   "american"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/74369",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Chinese American restaurant dishes such as chop suey and chow mein.",
+  "care": [
+   "old",
+   "words"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "bosse",
+  "title": "Chinese-Japanese Cook Book",
+  "author": "Sara Bosse and Onoto Watanna",
+  "year": "1914",
+  "cuisines": [
+   "chinese",
+   "japanese"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://d.lib.msu.edu/fa/13",
+  "host": "Michigan State University Libraries",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Chinese recipes first, Japanese recipes second, by two sisters of Chinese and English descent.",
+  "care": [
+   "old",
+   "words"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "wb-chinese",
+  "title": "Wikibooks Cookbook: Chinese recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "chinese"
+  ],
+  "techniques": [
+   "basics",
+   "meat"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Chinese_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "About 30 community recipes from several regions.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Mapo Tofu",
+   "Kung Pao Chicken",
+   "Char Siu (Chinese BBQ pork)",
+   "Hot and Sour Soup",
+   "Pot Stickers"
+  ],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "hawaii",
+  "title": "Japanese Foods Commonly Used in Hawaii",
+  "author": "Carey D. Miller, US Department of Agriculture",
+  "year": "1933",
+  "cuisines": [
+   "japanese"
+  ],
+  "techniques": [
+   "basics",
+   "preserving"
+  ],
+  "language": "English",
+  "url": "https://archive.org/details/japanesefoodscom68mill",
+  "host": "Internet Archive, from the National Agricultural Library",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "A food science bulletin on tofu, miso and other Japanese staples.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "wb-japanese",
+  "title": "Wikibooks Cookbook: Japanese recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "japanese"
+  ],
+  "techniques": [
+   "basics",
+   "sauces"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Japanese_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "Close to 40 community recipes, from dashi to dessert.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Dashi (Japanese Soup Stock)",
+   "Sukiyaki",
+   "Okonomiyaki (Japanese Savory Pancake)",
+   "Tonkotsu Ramen",
+   "Tempura",
+   "Teriyaki Sauce"
+  ],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "wb-vietnamese",
+  "title": "Wikibooks Cookbook: Vietnamese recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "vietnamese"
+  ],
+  "techniques": [
+   "basics",
+   "sauces"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Vietnamese_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "About 15 community recipes. We have not found a full Vietnamese cookbook with an open license yet.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Phở Bò (Vietnamese Beef Noodle Soup)",
+   "Phở Gà (Vietnamese Chicken Noodle Soup)",
+   "Bánh Mì",
+   "Summer Rolls",
+   "Vietnamese Fish Dipping Sauce (Nước mắm pha)"
+  ],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "wb-thai",
+  "title": "Wikibooks Cookbook: Thai recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "thai"
+  ],
+  "techniques": [
+   "basics",
+   "sauces"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Thai_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "Close to 40 community recipes, including curry pastes from scratch. We have not found a full Thai cookbook with an open license yet.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Pad Thai",
+   "Tom Kha Kai",
+   "Thai Green Curry Paste",
+   "Thai Red Curry Paste",
+   "Tod Mun (Thai Fish Cakes)"
+  ],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "farmer",
+  "title": "The Boston Cooking-School Cook Book",
+  "author": "Fannie Merritt Farmer",
+  "year": "1910 edition",
+  "cuisines": [
+   "american"
+  ],
+  "techniques": [
+   "basics",
+   "baking",
+   "sauces"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/65061",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "The book that made level measurements normal in American kitchens.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "simmons",
+  "title": "American Cookery",
+  "author": "Amelia Simmons",
+  "year": "1796",
+  "cuisines": [
+   "american"
+  ],
+  "techniques": [
+   "basics",
+   "baking"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/12815",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Often called the first American cookbook.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "randolph",
+  "title": "The Virginia Housewife",
+  "author": "Mary Randolph",
+  "year": "1824",
+  "cuisines": [
+   "american"
+  ],
+  "techniques": [
+   "basics",
+   "preserving"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/12519",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "An early Southern classic.",
+  "care": [
+   "old",
+   "words",
+   "canning"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "whitehouse",
+  "title": "The White House Cook Book",
+  "author": "F. L. Gillette and Hugo Ziemann",
+  "year": "1887",
+  "cuisines": [
+   "american"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/13923",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Recipes, menus and table manners in one very large volume.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "old-south",
+  "title": "Dishes and Beverages of the Old South",
+  "author": "Martha McCulloch-Williams",
+  "year": "1913",
+  "cuisines": [
+   "american"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/28491",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Southern recipes told as a memoir.",
+  "care": [
+   "old",
+   "words"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "good-cheap",
+  "title": "Good and Cheap",
+  "author": "Leanne Brown",
+  "year": "2014",
+  "cuisines": [
+   "american",
+   "world"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://archive.org/details/GoodAndCheap",
+  "host": "Internet Archive",
+  "license": "CC BY-NC-SA 4.0",
+  "license_kind": "nc",
+  "reuse_in_paid_app": false,
+  "about": "A modern cookbook for eating well on four dollars a day.",
+  "care": [
+   "new"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "gentile",
+  "title": "The Italian Cook Book",
+  "author": "Maria Gentile",
+  "year": "1919",
+  "cuisines": [
+   "italian"
+  ],
+  "techniques": [
+   "basics",
+   "sauces"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/24407",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Thrifty Italian home cooking in English, from broth to frozen desserts.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "waters",
+  "title": "The Cook's Decameron",
+  "author": "Mrs. W. G. Waters",
+  "year": "1901",
+  "cuisines": [
+   "italian"
+  ],
+  "techniques": [
+   "basics",
+   "sauces"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/930",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "A story about a cooking class, followed by more than 200 Italian recipes.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "artusi",
+  "title": "La scienza in cucina e l'arte di mangiar bene",
+  "author": "Pellegrino Artusi",
+  "year": "1891, later edition",
+  "cuisines": [
+   "italian"
+  ],
+  "techniques": [
+   "basics",
+   "baking"
+  ],
+  "language": "Italian",
+  "url": "https://www.gutenberg.org/ebooks/59047",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "The classic of Italian home cooking, with 790 recipes.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "wb-italian",
+  "title": "Wikibooks Cookbook: Italian recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "italian"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Italian_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "More than 100 community recipes.",
+  "care": [
+   "new"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "meier",
+  "title": "The Art of German Cooking and Baking",
+  "author": "Lina Meier",
+  "year": "1922",
+  "cuisines": [
+   "german"
+  ],
+  "techniques": [
+   "basics",
+   "baking"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/63883",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "About 1,250 recipes in English, written for beginners.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "davidis",
+  "title": "Henriette Davidis' Practical Cook Book",
+  "author": "Henriette Davidis",
+  "year": "1897",
+  "cuisines": [
+   "german",
+   "american"
+  ],
+  "techniques": [
+   "basics",
+   "baking"
+  ],
+  "language": "English",
+  "url": "https://d.lib.msu.edu/fa/40",
+  "host": "Michigan State University Libraries",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "The best-known German cookbook of its century, in an American edition.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "thomas",
+  "title": "Mary at the Farm",
+  "author": "Edith M. Thomas",
+  "year": "1915",
+  "cuisines": [
+   "german",
+   "american"
+  ],
+  "techniques": [
+   "basics",
+   "baking"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/13545",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Pennsylvania German farm recipes inside a story.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "wb-german",
+  "title": "Wikibooks Cookbook: German recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "german"
+  ],
+  "techniques": [
+   "basics",
+   "baking"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:German_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "More than 20 community recipes.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Spaetzle",
+   "German Potato Salad",
+   "Sauerkraut I",
+   "Nuremberg Gingerbread",
+   "Springerle"
+  ],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "keoleian",
+  "title": "The Oriental Cook Book",
+  "author": "Ardashes H. Keoleian",
+  "year": "1913",
+  "cuisines": [
+   "arabic",
+   "iranian"
+  ],
+  "techniques": [
+   "basics",
+   "meat"
+  ],
+  "language": "English",
+  "url": "https://d.lib.msu.edu/fa/57",
+  "host": "Michigan State University Libraries",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Armenian and Turkish cooking most of all, with some Syrian, Persian and Egyptian dishes.",
+  "care": [
+   "old",
+   "words"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "turabi",
+  "title": "Turkish Cookery Book",
+  "author": "Turabi Efendi",
+  "year": "1864",
+  "cuisines": [
+   "arabic"
+  ],
+  "techniques": [
+   "basics",
+   "meat"
+  ],
+  "language": "English",
+  "url": "https://wellcomecollection.org/works/adw7e3d5",
+  "host": "Wellcome Collection",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Ottoman recipes in English. It is Turkish, not Arabic, but shares many dishes with the Arab table.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "wb-middle-east",
+  "title": "Wikibooks Cookbook: Middle Eastern recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "arabic"
+  ],
+  "techniques": [
+   "basics",
+   "baking"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Middle_Eastern_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "More than 30 community recipes, with Lebanese, Egyptian, Iraqi and Palestinian sections.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Kibbeh",
+   "Tabbouleh I",
+   "Hummus I",
+   "Baba Ganoush",
+   "Baked Chicken with Onions, Sumac and Allspice (Musakhan)"
+  ],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "wb-iranian",
+  "title": "Wikibooks Cookbook: Iranian recipes",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "iranian"
+  ],
+  "techniques": [
+   "basics",
+   "meat"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Category:Iranian_recipes",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "Seven community recipes. We have not found a full Iranian cookbook with an open license yet.",
+  "care": [
+   "new"
+  ],
+  "dishes": [
+   "Ghormeh Sabzi (Iranian Herb Stew)",
+   "Kabab Barg (Persian Grilled Meat)",
+   "Lamb and Okra Stew (Khoresht Bamiye)",
+   "Tahdiq (Crisped Persian Rice)"
+  ],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "wikibooks",
+  "title": "Wikibooks Cookbook",
+  "author": "Wikibooks contributors",
+  "year": "Updated often",
+  "cuisines": [
+   "world"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://en.wikibooks.org/wiki/Cookbook:Table_of_Contents",
+  "host": "Wikibooks",
+  "license": "CC BY-SA 4.0",
+  "license_kind": "sa",
+  "reuse_in_paid_app": false,
+  "about": "The largest open cookbook we know of, sorted by country, ingredient and technique.",
+  "care": [
+   "new"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "allied",
+  "title": "Allied Cookery",
+  "author": "Grace Clergue Harrison and Gertrude Clergue",
+  "year": "1916",
+  "cuisines": [
+   "world",
+   "french",
+   "italian"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/44947",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "British, French, Italian, Belgian and Russian recipes from the First World War.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "greenbaum",
+  "title": "The International Jewish Cook Book",
+  "author": "Florence Kreisler Greenbaum",
+  "year": "1919",
+  "cuisines": [
+   "world"
+  ],
+  "techniques": [
+   "basics",
+   "baking"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/12350",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "1,600 kosher recipes from many countries.",
+  "care": [
+   "old",
+   "canning"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "mexican",
+  "title": "One Hundred and One Mexican Dishes",
+  "author": "May E. Southworth",
+  "year": "1906",
+  "cuisines": [
+   "world"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/68235",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "A short Mexican recipe book from San Francisco.",
+  "care": [
+   "old",
+   "words"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "khaki",
+  "title": "The Khaki Kook Book",
+  "author": "Mary Kennedy Core",
+  "year": "1917",
+  "cuisines": [
+   "world"
+  ],
+  "techniques": [
+   "basics",
+   "sauces"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/25914",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "One hundred budget recipes, mostly from India.",
+  "care": [
+   "old",
+   "words"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "apicius",
+  "title": "Cookery and Dining in Imperial Rome",
+  "author": "Apicius, translated by Joseph Dommers Vehling",
+  "year": "1936 translation",
+  "cuisines": [
+   "world",
+   "italian"
+  ],
+  "techniques": [
+   "sauces"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/29728",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "Ancient Roman recipes, with a chef explaining what they mean.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "meat-cutting",
+  "title": "Meat Cutting and Processing for Food Service",
+  "author": "BC Cook Articulation Committee",
+  "year": "2015",
+  "cuisines": [
+   "technique"
+  ],
+  "techniques": [
+   "meat"
+  ],
+  "language": "English",
+  "url": "https://opentextbc.ca/meatcutting/",
+  "host": "BCcampus",
+  "license": "CC BY 4.0",
+  "license_kind": "by",
+  "reuse_in_paid_app": true,
+  "about": "A modern textbook on cuts of meat, aging, storage and handling.",
+  "care": [
+   "new"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "food-safety",
+  "title": "Food Safety, Sanitation, and Personal Hygiene",
+  "author": "BC Cook Articulation Committee",
+  "year": "2015",
+  "cuisines": [
+   "technique"
+  ],
+  "techniques": [
+   "basics"
+  ],
+  "language": "English",
+  "url": "https://opentextbc.ca/foodsafety/",
+  "host": "BCcampus",
+  "license": "CC BY 4.0",
+  "license_kind": "by",
+  "reuse_in_paid_app": true,
+  "about": "The food safety textbook used in Canadian cook training.",
+  "care": [
+   "new"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "ingredients",
+  "title": "Understanding Ingredients for the Canadian Baker",
+  "author": "BC Cook Articulation Committee",
+  "year": "2015",
+  "cuisines": [
+   "technique"
+  ],
+  "techniques": [
+   "baking"
+  ],
+  "language": "English",
+  "url": "https://opentextbc.ca/ingredients/",
+  "host": "BCcampus",
+  "license": "CC BY 4.0",
+  "license_kind": "by",
+  "reuse_in_paid_app": true,
+  "about": "What flour, fat, sugar and leavening do in a dough.",
+  "care": [
+   "new"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "pastry",
+  "title": "Modern Pastry and Plated Dessert Techniques",
+  "author": "BC Cook Articulation Committee",
+  "year": "2015",
+  "cuisines": [
+   "technique"
+  ],
+  "techniques": [
+   "baking"
+  ],
+  "language": "English",
+  "url": "https://ecampusontario.pressbooks.pub/pastryplateddesserts/",
+  "host": "eCampusOntario",
+  "license": "CC BY 4.0",
+  "license_kind": "by",
+  "reuse_in_paid_app": true,
+  "about": "Frozen desserts, chocolate and plating, taught step by step.",
+  "care": [
+   "new"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "food-lab",
+  "title": "Basic Scientific Food Preparation Lab Manual",
+  "author": "Iowa State University",
+  "year": "2023",
+  "cuisines": [
+   "technique"
+  ],
+  "techniques": [
+   "basics",
+   "baking"
+  ],
+  "language": "English",
+  "url": "https://iastate.pressbooks.pub/foodpreparationlab/",
+  "host": "Iowa State University",
+  "license": "CC BY-NC-SA 4.0",
+  "license_kind": "nc",
+  "reuse_in_paid_app": false,
+  "about": "Kitchen experiments that show why recipes work.",
+  "care": [
+   "new"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "beef-farm",
+  "title": "Beef Slaughtering, Cutting, Preserving, and Cooking on the Farm",
+  "author": "US Department of Agriculture",
+  "year": "1977",
+  "cuisines": [
+   "technique",
+   "american"
+  ],
+  "techniques": [
+   "meat",
+   "preserving"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/62848",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "A government guide to beef from carcass to table.",
+  "care": [
+   "old"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ },
+ {
+  "id": "pickles",
+  "title": "Making Fermented Pickles",
+  "author": "Edwin LeFevre, US Department of Agriculture",
+  "year": "1924",
+  "cuisines": [
+   "technique"
+  ],
+  "techniques": [
+   "preserving"
+  ],
+  "language": "English",
+  "url": "https://www.gutenberg.org/ebooks/48722",
+  "host": "Project Gutenberg",
+  "license": "Public domain in the US",
+  "license_kind": "pd",
+  "reuse_in_paid_app": true,
+  "about": "A short government bulletin on brine and fermentation.",
+  "care": [
+   "old",
+   "canning"
+  ],
+  "dishes": [],
+  "checked": "2026-12-22"
+ }
+]
