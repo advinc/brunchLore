@@ -103,8 +103,8 @@
   kind: lore
   name: BrothLore
   emoji: "🍲"
-  color: "#7FA3F0"
-  accent: "#1F3FA8"   # cobalt rim of the pot in the icon
+  color: "#F7A62B"
+  accent: "#B8361D"   # red pot in the icon
   icon: /assets/spread/brothlore.png
   blurb: "Free, open cookbooks by cuisine"
   url: /brothlore/

@@ -17,3 +17,18 @@
     if (words.length && !found.length) { const p = document.createElement(list ? 'li' : 'p'); p.className = 'none'; p.textContent = 'Nothing on the shelf matches that yet. Try a cuisine, such as Thai.'; hits.append(p); }
   });
 })();
+
+// Tap Chef Butter and he picks a book for you.
+(() => {
+  const chef = document.getElementById('chef'), say = document.getElementById('say');
+  if (!chef) return;
+  const books = [...document.querySelectorAll('.pop.book')], lines = say.dataset.picks.split('|');
+  let last = -1, n = 0;
+  chef.addEventListener('click', () => {
+    let i; do i = Math.floor(Math.random() * books.length); while (i === last); last = i;
+    const a = document.createElement('a');
+    a.href = '#' + books[i].id; a.textContent = books[i].dataset.title;
+    say.replaceChildren(lines[n++ % lines.length], a);
+    chef.classList.remove('nod'); void chef.offsetWidth; chef.classList.add('nod');
+  });
+})();
