@@ -1,5 +1,5 @@
 /* Lore Plus on the web: the same free amounts and the same plans as the iPhone apps, paid through Stripe.
-   Used by BoneLore, BloomLore, the ButterLore kitchen and BrunchLore.
+   Used by BoneLore, BloomLore, the ButterLore kitchen, BricoLore and BrunchLore.
 
    How it works
    - Counts and the unlock stay in this browser. What a person types, plants, cooks or reads is never sent.
@@ -35,6 +35,12 @@
       plans: [
         { id: 'monthly', price: '$5.99', per: 'a month', trial: '1 week', buy: 'https://buy.stripe.com/28E8wRcxGbIPbIqgEu8so08' },
         { id: 'yearly', price: '$53.99', per: 'a year', trial: '1 month', buy: 'https://buy.stripe.com/fZubJ3cxGcMTcMugEu8so09' }] },
+    bricolore: { name: 'BricoLore Plus', emoji: '🎨', home: '/bricolore/',
+      perks: ['Unlimited saving and printing: patterns, print sheets, doll pictures, home covers, drawings, rug charts and songs'],
+      free: 'Every doll, pattern, lesson and lore entry is free to play, and playing never runs out.',
+      plans: [
+        { id: 'monthly', price: '$1.99', per: 'a month', trial: '1 week', buy: 'https://buy.stripe.com/eVq3cxgNWdQXcMu4VM8so0c' },
+        { id: 'yearly', price: '$19.99', per: 'a year', trial: '1 month', buy: 'https://buy.stripe.com/28EfZjeFOeV1dQy87Y8so0d' }] },
     brunchlore: { name: 'Bottomless Trivia', emoji: '🥂', home: '/trivia/play/',
       perks: ['Unlimited rounds, any time', 'Pick your topic, era and place'],
       free: 'Every BrunchLore card, the daily round and friends’ challenges are always free.',
@@ -120,6 +126,8 @@
       h('details', {}, h('summary', {}, 'Already paid?'), form, note));
     d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
     d.addEventListener('close', function () { d.remove(); });
+    // BricoLore's Compact view shows the studio in a frame, and Stripe's page does not open inside one.
+    if (window.top !== window) d.querySelectorAll('a[href]').forEach(function (a) { a.target = '_top'; });
     document.body.append(d); d.showModal();
   }
 

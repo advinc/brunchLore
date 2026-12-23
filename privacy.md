@@ -52,7 +52,7 @@ If you buy a [creator plan](/license/), you pay on a page run by Stripe, a payme
 
 ### Plus on the web {#web-plans}
 
-BoneLore, BloomLore, ButterLore and BrunchLore Trivia are free to start on this website, and a paid plan lifts the limits. What you have used today is counted in your own browser and is never sent to us.
+BoneLore, BloomLore, ButterLore, BricoLore and BrunchLore Trivia are free to start on this website, and a paid plan lifts the limits. What you have used today is counted in your own browser and is never sent to us.
 
 If you buy Plus, you pay on Stripe's page, and what Stripe and we can see is the same as for [creator plans](#creator-plans). Stripe then sends you back here with a receipt code. Your browser keeps that code, and about once a day it sends the code, and nothing else about you, to a small checker we run on Cloudflare. The checker asks Stripe whether the plan is still paid and answers yes or no, with an end date. It does not store the code or anything else. Like any web server, Cloudflare sees your IP address while it answers. If you have not bought Plus, your browser never contacts the checker.
 
@@ -252,7 +252,7 @@ BodyLore is for general fitness. It is not medical advice.
 
 ## BricoLore, the paper doll, sewing and crafts app {#bricolore}
 
-BricoLore is a paper doll, sewing and crafts app for kids and families. It does not need an account of its own, show ads, use analytics or track anyone, and playing is free. BricoLore Plus is an optional subscription sold by Apple through the App Store; buying always starts with a grown-up check, and Apple handles the payment, so we never see payment details. The iPhone and iPad app does not send anything to us; it doesn't have a server of its own. It checks at most every 6 hours for new lore in a public file at brunchlore.com/bricolore/data/, sending nothing about you.
+BricoLore is a paper doll, sewing and crafts app for kids and families. It does not need an account of its own, show ads, use analytics or track anyone, and playing is free. BricoLore Plus is an optional subscription, and buying always starts with a grown-up check. In the app it is sold by Apple through the App Store, and Apple handles the payment, so we never see payment details. On the web it is bought through Stripe, as [Plus on the web](#web-plans) explains. The iPhone and iPad app does not send anything to us; it doesn't have a server of its own. It checks at most every 6 hours for new lore in a public file at brunchlore.com/bricolore/data/, sending nothing about you.
 
 - **Designs** you make, your saved songs and your settings stay on your device. Deleting the app deletes them.
 - **Photos** you choose, for example a drawing for a "My own" character, are used on screen and stay on your device. BricoLore uses the camera or your photo library only when you pick a picture, and saves to Photos only when you ask.
