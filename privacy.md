@@ -32,7 +32,11 @@ Nothing. This site does not have accounts, comments, sign-up forms, ads, analyti
 
 ### The weather on the BowerLore page
 
-The [BowerLore page](/bowerlore/) can show today's weather, but only if you ask for it. When you choose a city, or tap "Use where I am" and allow it, your browser sends that place to the U.S. National Weather Service (weather.gov) to get the forecast. Your own location is rounded to about 7 miles (11 km) first. Like any web server, theirs also sees your IP address. We never receive or keep your location.
+The [BowerLore page](/bowerlore/) can show today's weather, but only if you ask for it. The town or ZIP code you type is looked up on the page itself, and is not sent anywhere. Your browser then sends only a rough spot, rounded to about 7 miles (11 km), to the U.S. National Weather Service (weather.gov) to get the forecast. "Use where I am" works the same way, after you allow it. Like any web server, theirs also sees your IP address. We never receive or keep your location.
+
+### What you write on the BowerLore page
+
+BowerLore also works on this website. Children's names or nicknames, stamps, notes, journal pages, dinners, recipes, the Lore book, wishes and the family clock picture are kept only in your own browser and are never sent to us. The compass and the sundial work on your device too. You can save a copy or erase everything under "What you have written" on the page, and clearing your browser's data also erases it.
 
 ### Voice typing
 
