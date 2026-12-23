@@ -68,11 +68,25 @@
   const setSetting = (k, v) => { S.set[k] = v; save('settings', S.set); };
 
   /* ---------- small building blocks ---------- */
-  const pic = (key) => D.pictures[key];
-  const photo = (key, big) => { const p = pic(key); return p ? `<img class="photo" src="img/${big ? '' : 's/'}${p}" alt="" ${big ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>` : ''; };
+  /* Own photos: a picture the person picks for a recipe, shrunk to 1200 px and kept in this browser (IndexedDB) only. */
+  const OWN = {};
+  const ownDB = () => new Promise((res, rej) => { const q = indexedDB.open('butterlore-photos', 1); q.onupgradeneeded = () => q.result.createObjectStore('p'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
+  const ownTx = (mode, fn) => ownDB().then((db) => new Promise((res, rej) => { const t = db.transaction('p', mode), st = t.objectStore('p'), r = fn(st); t.oncomplete = () => res(r && r.result); t.onerror = () => rej(t.error); }));
+  const ownLoad = () => { try { return ownDB().then((db) => new Promise((res) => { const st = db.transaction('p').objectStore('p'), c = st.openCursor(); c.onsuccess = () => { const k = c.result; if (k) { OWN[k.key] = URL.createObjectURL(k.value); k.continue(); } else res(); }; c.onerror = () => res(); })).catch(() => {}); } catch (e) { return Promise.resolve(); } };
+  const ownSave = (id, file) => new Promise((res, rej) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => { const s = Math.min(1, 1200 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      c.toBlob((b) => { if (!b) return rej(); ownTx('readwrite', (st) => st.put(b, id)).then(() => { if (OWN[id]) URL.revokeObjectURL(OWN[id]); OWN[id] = URL.createObjectURL(b); res(); }, rej); }, 'image/jpeg', 0.85); };
+    img.onerror = () => { URL.revokeObjectURL(u); rej(); }; img.src = u; });
+  const ownDrop = (id) => ownTx('readwrite', (st) => st.delete(id)).then(() => { if (OWN[id]) URL.revokeObjectURL(OWN[id]); delete OWN[id]; });
+  const pic = (key) => (key.startsWith('recipe:') && OWN[key.slice(7)] ? 'own:' + key.slice(7) : D.pictures[key]);
+  const picSrc = (p, big) => (p.startsWith('own:') ? OWN[p.slice(4)] : 'img/' + (big ? '' : 's/') + p);
+  const photo = (key, big) => { const p = pic(key); return p ? `<img class="photo" src="${picSrc(p, big)}" alt="" ${big ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>` : ''; };
   const pill = (text, cls, color) => `<span class="pill ${cls || ''}"${color ? ` style="--c:${color}"` : ''}>${esc(text)}</span>`;
   const out = (url, html, cls) => `<a href="${esc(url)}" target="_blank" rel="noopener"${cls ? ` class="${cls}"` : ''}>${html}</a>`;
   const credit = (key) => {
+    if (key.startsWith('recipe:') && OWN[key.slice(7)]) return '';
     const p = D.credits[key]; if (!p || (!p.a && !p.s)) return '';
     const t = 'Photo: ' + esc(p.a || p.t) + (p.l ? ' · ' + esc(p.l) : '');
     return `<p class="credit">${p.s ? out(p.s, t) : t}</p>`;
@@ -422,7 +436,7 @@
       r.ingredients.map((i, n) => { const has = haveIt(i), sw = swapsFor(r, i).length, inf = infoFor(i); return `<div class="ing"><span class="o${has ? ' on' : ''}">${has ? '✓<span class="sr">in your pantry</span>' : ''}</span><span class="nm">${esc(line(i, r.servings, sv))}</span>${inf ? `<a class="ib" href="#ingredient/${inf.id}" aria-label="About ${esc(inf.name)}">i</a>` : ''}${sw ? `<button class="ib" data-act="swap" data-n="${n}" aria-label="Swap ${esc(i.name)}">⇄</button>` : ''}</div>`; }).join('') +
       `<div class="pills" style="margin-top:14px"><button class="btn" style="--c:${C.herb}" data-act="shoprecipe" data-v="missing"${missing ? '' : ' disabled'}>🛒 ${missing ? 'Add ' + missing + ' missing to my list' : 'You have everything'}</button><button class="btn soft" style="--c:${C.herb}" data-act="shoprecipe" data-v="all">Add it all</button></div>`;
     const mainC = l.color;
-    return `<header class="hero gloss${pic(key) ? ' shade' : ' solid'}" style="--c:${mainC}">${photo(key, true)}<div class="bar"><div>${back()}</div><div><button class="round" data-act="share" aria-label="Share">⇪</button><button class="round" data-act="heart" aria-pressed="${saved}" aria-label="Save this recipe">${saved ? '💛' : '♡'}</button></div></div>${pic(key) ? '' : `<span class="em" aria-hidden="true">${l.emoji}</span>`}<h1>${esc(r.title)}</h1><span class="pills">${pill('🕐 ' + mins(r.minutes))}${pill(look(r.cuisine).emoji + ' ' + r.cuisine)}${(r.diets || []).slice(0, 2).map((d) => pill('🌿 ' + d)).join('')}</span></header>${credit(key)}
+    return `<header class="hero gloss${pic(key) ? ' shade' : ' solid'}" style="--c:${mainC}">${photo(key, true)}<div class="bar"><div>${back()}</div><div><button class="round" data-act="share" aria-label="Share">⇪</button><button class="round" data-act="heart" aria-pressed="${saved}" aria-label="Save this recipe">${saved ? '💛' : '♡'}</button></div></div>${pic(key) ? '' : `<span class="em" aria-hidden="true">${l.emoji}</span>`}<h1>${esc(r.title)}</h1><span class="pills">${pill('🕐 ' + mins(r.minutes))}${pill(look(r.cuisine).emoji + ' ' + r.cuisine)}${(r.diets || []).slice(0, 2).map((d) => pill('🌿 ' + d)).join('')}</span></header>${credit(key)}<p class="ownph"><label class="chip">📷 ${OWN[r.id] ? 'Change my photo' : 'Use my photo'}<input type="file" accept="image/*" data-change="ownphoto" hidden></label>${OWN[r.id] ? '<button class="chip" data-act="ownreset">↩ Back to the original photo</button><small>Your photo stays in this browser on this device.</small>' : ''}</p>
       <div class="stack tight recipe">${r.summary ? `<p>${esc(r.summary)}</p>` : ''}
       <div class="cookbar"><button class="btn wide" style="--c:${mainC}" data-act="cookmode">🔥 Let's cook, step by step</button></div>
       ${card('Ingredients', '🧺', C.herb, ing, true)}
@@ -436,6 +450,7 @@
   };
   acts.serv = (el) => { const r = byId(arg); S.servings[r.id] = Math.min(24, Math.max(1, (S.servings[r.id] || r.servings) + +el.dataset.v)); keepFolds(() => draw(true)); };
   acts.heart = () => { const i = S.saved.indexOf(arg); if (i < 0 && !plus.fits(S.saved.length, FREE.saved, `You can keep ${FREE.saved} saved recipes free, and they all stay. Save as many as you like with Plus.`)) return; if (i < 0) S.saved.unshift(arg); else S.saved.splice(i, 1); save('saved', S.saved); keepFolds(() => draw(true)); toast(i < 0 ? 'Saved. Find it in Cook.' : 'Removed from Saved.'); };
+  acts.ownreset = () => { ownDrop(arg).then(() => draw(true)); };
   acts.share = () => { const r = byId(arg); share(r.title + ' · ButterLore\nhttps://brunchlore.com/butterlore/kitchen/#recipe/' + r.id, 'Link copied.'); };
   acts.shoprecipe = (el) => { const r = byId(arg), n = shopRecipe(r, S.servings[r.id] || r.servings, el.dataset.v === 'missing'); toast('Added ' + plural(n, 'item') + ' to your shopping list'); };
   acts.timer = (el) => addTimer(+el.dataset.v, arg && byId(arg) ? byId(arg).title : '');
@@ -547,7 +562,7 @@
   /* Ideas */
   routes.ideas = () => {
     const all = matches(3), ready = all.filter((m) => !m.missing.length), near = all.filter((m) => m.missing.length);
-    const row = (m) => { const l = recipeLook(m.r), p = pic('recipe:' + m.r.id); return `<a class="rowcard" href="#recipe/${m.r.id}" style="--c:${l.color}"><span class="fi" aria-hidden="true" style="overflow:hidden">${p ? `<img src="img/s/${p}" alt="" loading="lazy" style="width:48px;height:48px;object-fit:cover">` : l.emoji}</span><span class="mid"><b>${esc(m.r.title)}</b><small>${mins(m.r.minutes)} · ${m.missing.length ? 'Missing ' + esc(m.missing.map((i) => i.name.split(',')[0]).join(', ')) : 'You have everything'}</small></span><span class="go" aria-hidden="true">›</span></a>`; };
+    const row = (m) => { const l = recipeLook(m.r), p = pic('recipe:' + m.r.id); return `<a class="rowcard" href="#recipe/${m.r.id}" style="--c:${l.color}"><span class="fi" aria-hidden="true" style="overflow:hidden">${p ? `<img src="${picSrc(p)}" alt="" loading="lazy" style="width:48px;height:48px;object-fit:cover">` : l.emoji}</span><span class="mid"><b>${esc(m.r.title)}</b><small>${mins(m.r.minutes)} · ${m.missing.length ? 'Missing ' + esc(m.missing.map((i) => i.name.split(',')[0]).join(', ')) : 'You have everything'}</small></span><span class="go" aria-hidden="true">›</span></a>`; };
     const soon = useItUp();
     return pantryBar('') + `<div class="stack">
       ${soon.length ? shelf('Use it up', '⏰', soon.map(recipeCard)) : ''}
@@ -570,6 +585,7 @@
   $('#cookMode').addEventListener('close', () => { $('#cookMode').innerHTML = ''; cooking = null; if (wake) { wake.release().catch(() => {}); wake = null; } });
   document.addEventListener('submit', (e) => { const f = e.target; if (f.dataset.form && forms[f.dataset.form]) { e.preventDefault(); forms[f.dataset.form](f); } });
   const changes = { cuisine: (v) => { Object.assign(state.cook, { cuisine: v, q: '' }); draw(true); }, cooktime: (v) => { state.cook.time = v; draw(true); } };
+  changes.ownphoto = (v, el) => { const f = el.files && el.files[0], id = arg; if (!f) return; ownSave(id, f).then(() => draw(true), () => toast('That picture could not be used. Try another one.')); };
   document.addEventListener('change', (e) => { const k = e.target.dataset.change; if (k && changes[k]) changes[k](e.target.type === 'checkbox' ? e.target.checked : e.target.value, e.target); });
   // Opening a fold closes the others beside it, so the page stays short. 'toggle' does not bubble, so listen on the way down.
   document.addEventListener('toggle', (e) => {
@@ -614,6 +630,7 @@
       seedPantry();
       if (K.dress) K.dress();
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      await Promise.race([ownLoad(), new Promise((ok) => setTimeout(ok, 400))]);
       go();
       // Let the first screen finish before fetching the long text, unless this page needs it now.
       if (!NEEDS.includes(route)) await new Promise((ok) => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 1200 }) : setTimeout(ok, 300)));

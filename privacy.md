@@ -8,7 +8,7 @@ description: "BrunchLore privacy policy: the site does not use cookies, analytic
 
 # Privacy policy
 
-*Last updated December 22, 2026*
+*Last updated December 23, 2026*
 
 This one policy covers the BrunchLore website and every app published under BrunchLore. Each app has its own section, so you can go straight to the one you use.
 
@@ -197,6 +197,8 @@ The rest happens only when you use these features:
 ### Camera, microphone and photos
 
 ButterLore asks for these only when you record or pick a photo or video for your chef portfolio. They are saved inside the app on your device and leave it only when you tap Share.
+
+You can also pick your own photo for any recipe. ButterLore uses the system photo picker, so it does not ask for access to your photo library and sees only the photo you choose. It shrinks the photo, removes its location and camera details, and keeps it on your device (and in your own iCloud or computer backups). On the website it stays in your browser. It is never sent to us or anyone else, and "Back to the original photo" deletes it.
 
 ButterLore also uses the microphone, with Apple's speech recognition, when you tap Talk in "Ask the chef" or the microphone button on a text box. Your speech is turned into text on your iPhone or iPad, and the sound is not saved or sent anywhere. Once you have spoken, listening stops by itself after a pause of a few seconds, and in the chef chat your words then go to the chef inside the app. If you speak a restaurant or grocery search, the words go to Apple Maps, the same as if you had typed them.
 

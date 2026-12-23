@@ -65,3 +65,4 @@ a{color:var(--rim)}
 }
 @media (max-width:799px){main.home::before{background-image:linear-gradient(180deg,rgba(18,9,4,.12),transparent 25%),url(img/header-seasons-tall.webp?v=1)}}
 @media (min-width:800px){html.nav-corners main{padding-top:64px!important}html.nav-corners h1.title{cursor:pointer}}
+.ownph{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 0}.ownph .chip{cursor:pointer;background:var(--card2)!important;color:var(--ivory)!important;border:1px solid var(--line)}.ownph small{width:100%;color:var(--soft)}
