@@ -9,8 +9,8 @@
    - Until LIVE is true nobody is limited, the same as in the apps while there is not anything to buy yet. */
 (function () {
   'use strict';
-  var LIVE = false;                       // turn on only when the Stripe links and the checker both work
-  var CHECKER = '';                       // the checker's address, such as https://plus.example.workers.dev/check
+  var LIVE = true;                        // false switches every web limit off
+  var CHECKER = 'https://lore-check.brunchlore.workers.dev/check'; // the payment checker, a Cloudflare Worker
   var MANAGE = 'https://billing.stripe.com/p/login/9B6cN7gNWeV1fYG73U8so00';
   var DAY = 864e5;
 
