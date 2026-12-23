@@ -53,6 +53,9 @@
   acts.shopmenu = (el) => { let n = 0; pages(HOL[el.dataset.v].core).forEach((r) => { n += shopRecipe(r, r.servings); }); toast('Added ' + plural(n, 'item') + ' to your shopping list'); el.disabled = true; $('b', el).textContent = 'Added to your shopping list'; };
   changes.dinner = (v) => { if (v) { setSetting('dinner', v); draw(true); } };
   changes.festive = (v) => { setSetting('festive', v); K.dress(); };
+  // Four-corner tabs: the ButterLore title is the way Home.
+  document.addEventListener('click', (e) => { if (document.documentElement.classList.contains('nav-corners') && e.target.closest('h1.title')) location.hash = '#home'; });
+  changes.corners = (v) => { setSetting('corners', v); document.documentElement.classList.toggle('nav-corners', !!v); };
 
   /* The doodle wallpaper and, in season, light snow. Both are drawn here so they do not cost a download. */
   const SHAPES = {
@@ -243,7 +246,7 @@
     return `<div class="counts" style="grid-template-columns:repeat(3,1fr)">${stat(S.saved.length, 'saved', '💛', C.butterDeep)}${stat(clips, 'videos', '🎬', C.berry, 'clipCount')}${stat(S.ratings.length, 'ratings', '⭐️', C.sky)}</div><div class="stack tight">
       ${card('My chef portfolio', '👩‍🍳', C.tomato, `<p class="muted">Film yourself at the stove. The video is saved only on this device.</p><video id="cam" class="cam" playsinline muted hidden></video><p class="pills" style="margin-top:12px"><button class="btn" style="--c:${C.tomato}" id="camOn">Turn on camera</button><button class="btn" style="--c:${C.berry}" id="camRec" hidden>● Record</button><button class="btn soft" id="camFlip" hidden>Flip camera</button></p><p class="small" id="camNote" role="status"></p><div class="clips" id="clips"></div>`, false, 'me:cam')}
       ${card('My recipes', '✍️', C.berry, K.myRecipes(), false, 'me:recipes')}
-      ${card('Settings', '⚙️', C.herb, `<label class="toggle">❄️ Festive look in season<input type="checkbox" data-change="festive"${setting('festive', true) ? ' checked' : ''}></label><label class="toggle">🍸 Show Bar &amp; glazes (21+)<input type="checkbox" data-change="showbar"${setting('showBar', true) ? ' checked' : ''}></label><label class="toggle">🎙️ Voice typing<input type="checkbox" data-change="voice"${setting('voice', false) ? ' checked' : ''}></label><p class="small">With voice on, your browser turns speech into text. Some browsers send the sound to their own service to do that.</p>`, false, 'me:settings')}
+      ${card('Settings', '⚙️', C.herb, `<label class="toggle">❄️ Festive look in season<input type="checkbox" data-change="festive"${setting('festive', true) ? ' checked' : ''}></label><label class="toggle">↖️ Tabs in the four corners (iPad and wide screens)<input type="checkbox" data-change="corners"${setting('corners', false) ? ' checked' : ''}></label><label class="toggle">🍸 Show Bar &amp; glazes (21+)<input type="checkbox" data-change="showbar"${setting('showBar', true) ? ' checked' : ''}></label><label class="toggle">🎙️ Voice typing<input type="checkbox" data-change="voice"${setting('voice', false) ? ' checked' : ''}></label><p class="small">With voice on, your browser turns speech into text. Some browsers send the sound to their own service to do that.</p>`, false, 'me:settings')}
       <button class="rowcard" data-act="install" style="--c:${C.sky}"><span class="fi" aria-hidden="true">📲</span><span class="mid"><b>Keep ButterLore on my Home Screen</b><small>Opens like an app and works offline</small></span></button>${link('/butterlore/', '🧈', 'About the ButterLore app', 'iPhone, iPad and Apple Watch', C.butterDeep)}</div>`;
   };
   changes.showbar = (v) => setSetting('showBar', v); changes.voice = (v) => setSetting('voice', v);
