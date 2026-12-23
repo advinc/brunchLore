@@ -29,7 +29,7 @@
      "count": 0,
      "found": false,
      "flag": "bz",
-     "lore": "The only national flag with people on it: two workers in front of a mahogany tree.",
+     "lore": "Two workers stand in front of a mahogany tree, for the logging trade that brought British settlers.",
      "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/bh.json#L664",
      "dishes": []
     },
@@ -2259,7 +2259,7 @@
      "count": 1,
      "found": true,
      "flag": "kh",
-     "lore": "The only national flag built around a real building you can visit: Angkor Wat.",
+     "lore": "The building in the middle is real, and you can visit it: Angkor Wat.",
      "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/east-n-southeast-asia/cb.json#L691",
      "dishes": [
       {
