@@ -93,3 +93,13 @@ main { max-width: 1100px; margin: 0 auto; padding: 16px 20px 32px; outline: none
 }
 /* Keyboard: focused items stop below the sticky bar and above the tabs. */
 html { scroll-padding: 84px 0 80px; }
+
+/* The Classic / Compact switch, and Compact: one page of dropdowns without the tab bar. Long lists and cards scroll inside their own box. */
+.bar .back:not([hidden]) ~ .bl-view { display: none; }
+@media (max-width: 380px) { .bar h1 { font-size: 20px; } .bl-view.bl-view a { padding: 0 8px; } }
+.cp .tabs { display: none; } .cp body { padding: 0 0 env(safe-area-inset-bottom); } .cp main { max-width: 900px; padding: 8px 16px 14px; }
+.cp .small { font-size: 13px; margin: 8px 0 0; } .cp .toast { bottom: 20px; }
+.cp .in .card { padding: 14px 18px; border-radius: 16px; } .cp .in .card h2 { font-size: 24px; margin: 6px 0; } .cp .in .actions { margin: 10px 0 0; } .cp .in .row { padding: 10px 0; }
+.cp .in .set { padding: 10px 0; } .cp .in .set:first-child { border-top: 0; } .cp .in .playlink { display: inline-flex; align-items: center; text-decoration: none; } .cp .in .tile { min-height: 0; padding: 12px; } .cp .in .tiles { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.cp main > .list, .cp .article .body { overflow-y: auto; scrollbar-width: thin; } .cp main > .list { max-height: calc(100vh - 190px); } .cp .article .body { max-height: 44vh; padding-right: 6px; }
+.cp .article > .card { padding: 14px 18px !important; } .cp .article .card h2 { font-size: 24px; margin: 6px 0 0; } .cp .article .starterbox { margin: 12px 0; padding: 12px 16px; } .cp .article .date { margin: 8px 0 0; } .cp .sources ul { margin: 4px 0; }

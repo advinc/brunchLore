@@ -12,6 +12,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="apple-itunes-app" content="app-id=6847823691">
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="/assets/one-page.css?v=1">
+<link rel="stylesheet" href="/assets/lore-view.css?v=1">
+<script src="/assets/lore-view.js?v=1"></script>
 <link rel="canonical" href="https://brunchlore.com/app/">
 <meta property="og:title" content="BrunchLore">
 <meta property="og:description" content="BrunchLore: a card a day of history, food, words and clever fixes. Install it on your Android phone, tablet or Chromebook from Chrome.">
@@ -27,6 +30,7 @@
 <header class="bar">
   <button class="back" id="back" hidden aria-label="Back">&#8249;</button>
   <h1 id="title">BrunchLore</h1>
+  <span class="bl-view" role="group" aria-label="Page layout"><a href="./" data-view="classic" aria-current="page">Classic</a><a href="./" data-view="compact">Compact</a></span>
   <button class="icon" id="searchBtn" aria-label="Search all cards"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
 </header>
 <main id="view" tabindex="-1"><p class="muted center pad">Setting the table&hellip;</p></main>
@@ -39,5 +43,6 @@
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
+<script src="/assets/lore-hint.js?v=1" defer></script>
 </body>
 </html>

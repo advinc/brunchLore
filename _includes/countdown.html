@@ -2,7 +2,7 @@
 The browser marks today's card and hides the box after December 26; nothing is sent anywhere. {%- endcomment -%}
 {%- assign cd = site.posts | where: "series", "Christmas Countdown" | sort: "date" -%}
 {%- if cd.size > 0 -%}
-<section class="countdown" aria-labelledby="cd-h" data-countdown>
+<section class="countdown" aria-labelledby="cd-h" data-fold="The Christmas Countdown" data-em="🎄" data-small="One tale a day until the big one" data-countdown>
   <h2 id="cd-h">The Christmas Countdown</h2>
   <p class="cd-lede" data-cd-lede>Scandalous, hilarious and heartwarming Christmas tales, one a day until the big one.</p>
   <ol>

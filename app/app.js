@@ -111,11 +111,31 @@
     // Today's card is the newest one dated on or before now; the site publishes cards ahead, one per day.
     var list = visible(), now = new Date(), p = list.filter(function (x) { return x.date <= now; })[0] || list[list.length - 1];
     if (!p) return '<p class="when">' + esc(currentPalette().when + ": " + currentPalette().name) + '</p>' + emptyState(loadError || "There is not a card yet. Check back soon.");
-    var favs = favorites.map(function (id) { return list.filter(function (x) { return x.id === id; })[0]; }).filter(function (x) { return x && x.id !== p.id; }).slice(0, 5);
+    var favs = favoriteCards(list, p);
     return '<p class="when">' + esc(currentPalette().when + ": " + currentPalette().name) + '</p>' +
       '<div class="today"><div>' + cardHTML(p, "Today\u2019s card", true) + actionsHTML(p) + '</div>' +
       (favs.length ? '<section class="list"><h3>Reader favorites this week</h3>' + favs.map(function (f, i) { return rowHTML(f, i + 1); }).join("") + '</section>' : "") + '</div>' +
       (installHTML() || (standalone ? "" : '<p class="muted center">On Android or a Chromebook? Use it right here in your browser, free.</p>'));
+  }
+  function favoriteCards(list, p) { return favorites.map(function (id) { return list.filter(function (x) { return x.id === id; })[0]; }).filter(function (x) { return x && x.id !== p.id; }).slice(0, 5); }
+
+  // ---------- Compact view: the same screens as dropdowns on one page ----------
+  var FOLDS = ["today", "favorites", "topics", "trivia", "saved", "spread", "settings"];
+  function compactPage(open) {
+    var list = visible(), now = new Date(), p = list.filter(function (x) { return x.date <= now; })[0] || list[list.length - 1];
+    if (!p) return emptyState(loadError || "There is not a card yet. Check back soon.");
+    function fold(id, em, title, small, body) {
+      return '<details class="r" id="f-' + id + '"' + (open === id ? " open" : "") + '><summary data-row="' + id + '"><span class="em" aria-hidden="true">' + em + '</span><span class="tx"><b>' + title + '</b><small>' + esc(small) + '</small></span></summary><div class="in">' + (open === id ? body() : "") + '</div></details>';
+    }
+    return '<div class="rows">' +
+      fold("today", "\uD83E\uDD42", "Today\u2019s card", p.title, function () { return cardHTML(p, "", true) + actionsHTML(p); }) +
+      fold("favorites", "\u2B50", "Reader favorites", "Five to pass around this week", function () { return favoriteCards(list, p).map(function (f, i) { return rowHTML(f, i + 1); }).join(""); }) +
+      fold("topics", "\uD83D\uDCDA", "Topics", "Search and browse every card", topics) +
+      fold("trivia", "\u265B", "Trivia", "Ten questions a day, free", function () { return '<p>Ten questions, twenty seconds each. Everyone gets the same ones today.</p><a class="btn primary playlink" href="/trivia/play/">Play today\u2019s free round</a>'; }) +
+      fold("saved", "\u2605", "Saved", saved.length ? saved.length + (saved.length === 1 ? " card" : " cards") : "Cards you keep", savedPage) +
+      fold("spread", "\uD83C\uDF7D\uFE0F", "The Spread", "The rest of the family", spreadHTML) +
+      fold("settings", "\u2699\uFE0F", "Settings", "Colors, privacy and install", function () { return settingsPage(true); }) +
+      '</div>' + (standalone ? "" : '<p class="muted center small">On Android or a Chromebook? Use it right here in your browser, free.</p>');
   }
   function topics() {
     var ts = TOPICS.filter(function (t) { return settings.afterHours || !t.cheeky; });
@@ -171,7 +191,7 @@
     if (!saved.length) return emptyState("Choose Save under any card to keep it here, even offline.");
     return '<p class="muted">Saved cards stay on this device and work offline.</p><section class="list">' + saved.map(function (p) { return rowHTML(p); }).join("") + '</section>';
   }
-  function settingsPage() {
+  function settingsPage(folded) {
     var opts = [{ id: "brunchOClock", name: "Brunch o\u2019clock", note: "Colors follow your clock: Sunrise, Midday, Golden hour, Midnight snack." }].concat(PALETTES.map(function (p) { return { id: p.id, name: p.name, note: "Always " + p.name, p: p }; }));
     return installHTML(true) +
       '<div class="set"><h3>Theme</h3>' + opts.map(function (o) {
@@ -182,7 +202,7 @@
       '<p>After Hours is the cheeky side of history: royal affairs and Victorian scandals. Never explicit.</p></div>' +
       '<div class="set"><h3>Your privacy</h3><p>You do not need an account. Likes, saves and settings stay in this browser on this device, and BrunchLore does not use trackers, ads or cookies.</p>' +
       '<p><a href="/privacy/">Privacy policy</a> \u00B7 <a href="/support/">Help</a> \u00B7 <a href="/">BrunchLore.com</a></p></div>' +
-      spreadHTML() +
+      (folded ? "" : spreadHTML()) +
       '<div class="set"><h3>On an iPhone or iPad?</h3><p><a href="https://apps.apple.com/us/app/brunchlore/id6847823691">Get BrunchLore free on the App Store</a>.</p></div>';
   }
 
@@ -191,7 +211,7 @@
   function loadSpread() {
     fetch("/spread.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
       spread = (j.items || []).filter(function (s) { return s.kind === "lore" && s.status !== "soon" && s.url; });
-      if (route().name === "settings") render();
+      if (route().name === "settings" || route().name === "spread") render();
     }).catch(function () {});
   }
   function local(u) { try { var x = new URL(u, location.href); return /(^|\.)brunchlore\.com$/.test(x.hostname) ? x.pathname + x.search : x.href; } catch (e) { return ""; } }
@@ -228,8 +248,10 @@
   var TITLES = { today: "BrunchLore", topics: "Topics", all: "All past cards", saved: "Saved", settings: "Settings", search: "Search", card: "BrunchLore" };
   var TAB_OF = { today: "today", card: "today", topics: "topics", topic: "topics", all: "topics", search: "topics", saved: "saved", settings: "settings" };
   function render() {
-    var r = route(), html;
-    if (!loaded && r.name !== "settings" && r.name !== "saved") { view.innerHTML = emptyState("Setting the table\u2026"); }
+    var r = route(), html, compact = LoreView.compact();
+    if (!compact && ["favorites", "spread", "trivia"].indexOf(r.name) >= 0) r.name = r.name === "spread" ? "settings" : "today"; // these rows only exist in Compact
+    if (compact && loaded && FOLDS.indexOf(r.name) >= 0) html = compactPage(location.hash.length > 1 ? r.name : "");
+    else if (!loaded && r.name !== "settings" && r.name !== "saved") { view.innerHTML = emptyState("Setting the table\u2026"); }
     else switch (r.name) {
       case "topics": html = topics(); break;
       case "topic": html = topicList(r.arg); break;
@@ -252,7 +274,7 @@
     }
   }
   var lastHash = location.hash;
-  window.addEventListener("hashchange", function () { render(); var r = route(); if (r.name !== "search") { window.scrollTo(0, 0); view.focus({ preventScroll: true }); } lastHash = location.hash; });
+  window.addEventListener("hashchange", function () { render(); var r = route(); if (r.name !== "search") { window.scrollTo(0, 0); (view.querySelector(".r[open] > summary") || view).focus({ preventScroll: true }); } lastHash = location.hash; });
 
   // ---------- Taps ----------
   document.getElementById("back").addEventListener("click", function () { if (history.length > 1) history.back(); else location.hash = "#today"; });
@@ -279,6 +301,14 @@
       deferredInstall.prompt(); deferredInstall.userChoice.then(function () { deferredInstall = null; render(); });
     }
   });
+  // Compact rows: opening one is a step you can go Back from.
+  document.addEventListener("click", function (e) {
+    var s = e.target.closest("summary[data-row]"); if (!s) return;
+    e.preventDefault(); var id = s.dataset.row;
+    if (s.parentNode.open) { history.pushState(null, "", location.pathname + location.search); render(); scrollTo(0, 0); view.querySelector('[data-row="' + id + '"]').focus({ preventScroll: true }); }
+    else location.hash = "#" + id;
+  });
+  document.addEventListener("lore-view", render);
   document.addEventListener("change", function (e) {
     if (e.target.name === "theme") { settings.theme = e.target.value; store("settings", settings); applyTheme(); }
     if (e.target.id === "ah") { settings.afterHours = e.target.checked; store("settings", settings); }

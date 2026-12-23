@@ -1,5 +1,5 @@
 {%- comment -%} One rotating promo. Without JavaScript the first one shows. Picked in the browser; nothing is sent anywhere. {%- endcomment -%}
-<div class="promos" data-promos>
+<div class="promos" data-promos data-fold="From the kitchen" data-em="🍳" data-small="Something new to try">
 {%- for p in site.data.promos %}
   <aside class="promo"{% unless forloop.first %} hidden{% endunless %} data-weight="{{ p.weight | default: 1 }}" data-id="{{ p.id }}">
     <h2>From the kitchen</h2>

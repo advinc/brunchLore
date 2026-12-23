@@ -34,12 +34,17 @@
 <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
 <script src="{{ '/assets/theme.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-</head>
+{% if page.views %}<link rel="stylesheet" href="/assets/one-page.css?v=1">
+<link rel="stylesheet" href="/assets/lore-view.css?v=1">
+<script src="/assets/lore-view.js?v=1"></script>
+<script src="/assets/lore-hint.js?v=1" defer></script>
+{% endif %}</head>
 <body>
 <a class="skip" href="#main">Skip to the card</a>
 <header class="top">
   <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/spread/brunchlore.png' | relative_url }}" alt="" width="34" height="34">{{ site.title }}</a>
   <div class="when" id="when">Brunch o'clock</div>
+  {% if page.views %}<span class="bl-view" role="group" aria-label="Page layout"><a href="./" data-view="classic" aria-current="page">Classic</a><a href="./" data-view="compact">Compact</a></span>{% endif %}
   <nav aria-label="Main">
     <a href="{{ '/' | relative_url }}">Today</a>
     <a href="{{ '/archive/' | relative_url }}">Topics</a>
