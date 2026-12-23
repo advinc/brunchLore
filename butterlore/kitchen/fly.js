@@ -330,7 +330,7 @@
       return '<p><b>Technique tips:</b></p><ul>' + tt.tips.map(function (q) { return '<li>Step ' + q.step + ', ' + esc(q.x.name.split(':')[0].toLowerCase()) + ': ' + esc(q.x.why) + (q.x.safety ? ' <b>Safety:</b> ' + esc(q.x.safety) : '') + '</li>'; }).join('') + '</ul>';
     }
     function bakeAnswer(r, switched) {
-      var head = switched ? 'Switching to ' + esc(r.name.toLowerCase()) + '.' : isBake(r) ? esc(r.name) + ' from scratch.' : esc(r.name) + '.' + (r.cuisine && r.kind !== 'technique' ? ' <span class="why">' + esc(r.cuisine) + '</span>' : '');
+      var head = switched ? 'Switching to ' + esc(r.featured ? r.name.split(' (')[0] : r.name.toLowerCase()) + '.' : isBake(r) ? esc(r.name) + ' from scratch.' : esc(r.name) + '.' + (r.cuisine && r.kind !== 'technique' ? ' <span class="why">' + esc(r.cuisine) + '</span>' : '');
       var html = '<p><b>' + head + '</b> Makes ' + esc(r.makes) + (r.oven ? '. Oven: ' + esc(r.oven) : '') + '. Time: ' + esc(r.time) + '.</p>' +
         '<p><b>You need:</b></p><ul>' + r.ingredients.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>' +
         '<ol>' + r.steps.map(function (st) { return '<li>' + (st.heat ? '<i>' + esc(st.heat) + ':</i> ' : '') + esc(st.text) + (st.why ? ' <span class="why">Why: ' + esc(st.why) + '</span>' : '') + '</li>'; }).join('') + '</ol>' +
@@ -513,7 +513,7 @@
       return '<div class="msg chef">' + m.html + (t ? '<div class="tline">' + t + '</div>' : '') + sourceHtml(m.sources || []) + (m.noNwym ? '' : '<button type="button" class="nwym" data-nwym>Not what you meant?</button>') + '</div>';
     }
     function render(scroll) {
-      q('log').innerHTML = log.length ? log.map(bubble).join('') : '<p class="cs-h">Chef\u2019s Special</p><button type="button" class="cs-card" data-ask="Lil\u2019 Donies"><img src="/butterlore/kitchen/img/special-lil-donies.webp" alt="" title="Photo: Evan-Amos, public domain (Wikimedia Commons)"><span>Lil\u2019 Donies, made at homie</span></button><div class="msg chef"><p><b>Cooking right now?</b> Tell me what\u2019s in the pan, where it\u2019s at, and what you want it to become. I\u2019ll keep up with every step: heat, minutes, how to tell it\u2019s done, and why.</p><p>Baking instead? Ask for cookies, brownies, pancakes, biscuits, bread, pie crust or mini donuts from scratch. Or say \u201cpick a dinner\u201d and I\u2019ll pick one. I also know how to saut\u00e9, sear, make jerky, the French mother sauces, and dishes from French, Creole, Korean, Chinese, Japanese, Vietnamese, Thai, American, Italian, German, Arabic and Iranian kitchens. Ask how to braise, blanch, temper eggs or thaw safely, or \u201ctips for\u201d any recipe.</p><p>\ud83d\udcda <a href="/brothlore/">Chef Butter\u2019s bookshelf: free, open cookbooks on BrothLore</a></p></div>';
+      q('log').innerHTML = log.length ? log.map(bubble).join('') : '<div class="msg chef"><p><b>Cooking right now?</b> Tell me what\u2019s in the pan, where it\u2019s at, and what you want it to become. I\u2019ll keep up with every step: heat, minutes, how to tell it\u2019s done, and why.</p><p>Baking instead? Ask for cookies, brownies, pancakes, biscuits, bread, pie crust or mini donuts from scratch. Or say \u201cpick a dinner\u201d and I\u2019ll pick one. I also know how to saut\u00e9, sear, make jerky, the French mother sauces, and dishes from French, Creole, Korean, Chinese, Japanese, Vietnamese, Thai, American, Italian, German, Arabic and Iranian kitchens. Ask how to braise, blanch, temper eggs or thaw safely, or \u201ctips for\u201d any recipe.</p><p>\ud83d\udcda <a href="/brothlore/">Chef Butter\u2019s bookshelf: free, open cookbooks on BrothLore</a></p></div>';
       var pan = chef.pan();
       q('pan').textContent = pan.protein || pan.meatWord || pan.veg.length ? 'In your pan: ' + chef.panName() + (pan.plan ? ' \u00b7 ' + kb.finishById(pan.plan).name : '') : '';
       var lastMsg = log[log.length - 1], ch = lastMsg && lastMsg.chips ? lastMsg.chips : chef.chips();
@@ -587,7 +587,6 @@
 
     q('form').addEventListener('submit', function (e) { e.preventDefault(); send(q('ask').value); });
     q('chips').addEventListener('click', function (e) { var b = e.target.closest('.chip'); if (b) send(b.textContent, true); });
-    q('log').addEventListener('click', function (e) { var b = e.target.closest('.cs-card'); if (b) send(b.getAttribute('data-ask'), true); });
     q('new').addEventListener('click', function () { send('Start over'); });
     q('planner').addEventListener('toggle', function () { if (this.open && kb) buildPlanner(); });
     el.addEventListener('change', function (e) {
