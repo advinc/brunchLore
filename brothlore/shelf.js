@@ -22,7 +22,7 @@
   });
 })();
 
-// Tap Chef Butter and he picks a book for you.
+// Tap Chef de Lore and he picks a book for you.
 (() => {
   const chef = document.getElementById('chef'), say = document.getElementById('say');
   if (!chef) return;
@@ -46,7 +46,7 @@ document.querySelectorAll('.region').forEach(sheet => {
   if (!bar) return;
   const row = bar.querySelector('.names'), names = [...row.children], turns = bar.querySelectorAll('.turn');
   const calm = matchMedia('(prefers-reduced-motion:reduce)'), how = () => calm.matches ? 'auto' : 'smooth';
-  // Chef Butter has something to say about every part, and more when you keep turning.
+  // Chef de Lore has something to say about every part, and more when you keep turning.
   const say = sheet.querySelector('.say'), dither = cloth.dataset.dither.split('|');
   let at = 0, turned = 0, soon;
   const grumble = () => { say.textContent = ++turned % 6 ? parts[at].dataset.say : dither[(turned / 6 - 1) % dither.length]; };
@@ -87,7 +87,7 @@ let on = false;
   addEventListener('hashchange', () => setTimeout(open)); addEventListener('load', () => setTimeout(open));
 })();
 
-// Chef Butter never says the same thing twice in a row: his next line is ready by the time you come back.
+// Chef de Lore never says the same thing twice in a row: his next line is ready by the time you come back.
 (() => {
   const lines = el => el.dataset.lines.split('|'), next = el => { const all = lines(el); el.dataset.at = (+(el.dataset.at || 0) + 1) % all.length; el.textContent = all[el.dataset.at]; };
   const seen = new WeakSet(), eye = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => { if (isIntersecting) seen.add(target); else if (seen.delete(target)) next(target); }));
@@ -101,7 +101,7 @@ let on = false;
   tales.addEventListener('scroll', () => { clearTimeout(soon); soon = setTimeout(() => { const now = Math.round(tales.scrollLeft / tales.firstElementChild.offsetWidth); if (now !== page) { page = now; next(say); } }, 200); }, { passive: true });
 })();
 
-// The little donuts are a crew. Tap one: it jumps, its friends look over, and Chef Butter is not impressed.
+// The little donuts are a crew. Tap one: it jumps, its friends look over, and Chef de Lore is not impressed.
 (() => {
   const crew = document.getElementById('crew');
   if (!crew) return;

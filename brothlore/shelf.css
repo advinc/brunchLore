@@ -26,7 +26,7 @@ h1,h2,.stitle{font-family:var(--show);font-weight:400;letter-spacing:0}h1,h2{fon
 .back{position:absolute;z-index:-1;left:50%;top:-34px;width:100vw;max-width:none;height:440px;margin-left:-50vw;object-fit:cover;pointer-events:none;-webkit-mask-image:linear-gradient(#000 46%,transparent);mask-image:linear-gradient(#000 46%,transparent);filter:brightness(.66) saturate(1.06)}
 .find label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.find input{min-height:48px;border:1px solid rgba(255,226,184,.32)!important;border-radius:24px!important;padding-left:20px!important;font-weight:700!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .set b,.btn,.tabbar a{font-weight:800}.group{border:1px solid var(--line)}
-/* ---- one big dish, Chef Butter, and a calm row of kitchens ---- */
+/* ---- one big dish, Chef de Lore, and a calm row of kitchens ---- */
 #shelf{position:relative;isolation:isolate;gap:0}#shelf h1{grid-row:1;font-size:clamp(54px,16vw,76px);padding-top:4px}
 .scene{position:absolute;z-index:-1;left:50%;top:-34px;width:100vw;height:min(62vh,540px);margin-left:-50vw;overflow:hidden;pointer-events:none}.scene img{width:100%;height:100%;object-fit:cover}.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--ground) 3%,rgba(21,16,12,.55) 34%,rgba(21,16,12,0) 62%),linear-gradient(180deg,rgba(21,16,12,.72),rgba(21,16,12,0) 34%)}
 .tonight{grid-area:2/1;margin-top:clamp(120px,24vh,220px)}.tonight p{font-weight:800;font-size:16px;color:var(--rim);text-shadow:0 1px 10px #000}#shelf .tonight h2{font-size:clamp(36px,11vw,46px);padding:0;margin:0 0 12px}.tonight .btn{min-height:46px;padding:0 24px;border-radius:23px;font-size:16.5px}.tonight .more{display:none}

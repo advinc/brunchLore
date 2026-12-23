@@ -16,10 +16,10 @@
   note: "Mini donuts with strawberry on top, Made at Homie. Spread them with <a href='/butterlore/kitchen/#fly/Homemade%20strawberry%20jam'>homemade strawberry jam</a>, or do what we did and grab strawberry icing from the store. Smash hit."
   says: "\"Homie like you knead me.\" The donuts said it. I only make them."
   line: To have and to homie.
-  recipe: { name: "Get the recipe from Chef Butter", url: "/butterlore/kitchen/#fly/Mini%20donuts" }
+  recipe: { name: "Get the recipe from Chef de Lore", url: "/butterlore/kitchen/#fly/Mini%20donuts" }
   media:
     - { kind: drawing, src: /brothlore/img/mini-donuts.webp, alt: "Illustration of mini donuts with strawberry icing and sprinkles on a plate beside a jar of strawberry jam" }
-  # The recipe on the chef's table. It is Chef Butter's own, so change it here when his changes (butterlore/kitchen/kitchen-knowledge.json).
+  # The recipe on the chef's table. It is Chef de Lore's own, so change it here when his changes (butterlore/kitchen/kitchen-knowledge.json).
   card:
     makes: "12 to 24 minis"
     needs:
