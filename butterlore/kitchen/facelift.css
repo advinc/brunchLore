@@ -1,0 +1,35 @@
+/* ButterLore facelift (2026-12): BrothLore's dark, warm look with butter accents; the season sets the tint and the photo behind the title. */
+@font-face{font-family:"Gloock";src:url(fonts/gloock-ext.woff2) format("woff2");font-display:swap;unicode-range:U+0100-02BA,U+1E00-1EFF,U+2C60-2C7F}
+@font-face{font-family:"Gloock";src:url(fonts/gloock.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+:root{--show:"Gloock",Georgia,serif;--night:#1b1008;--card:#231913;--card2:#2d2118;--ivory:#f8eedd;--soft:#cdbaa0;--rim:#ffc93c;
+  --tint:rgba(122,36,52,.55);--hero:url(img/recipe-french-onion-soup.webp);
+  --cream:var(--night);--paper:var(--night);--ink:var(--ivory);--muted:var(--soft);--line:#3b2c21;color-scheme:dark}
+html[data-season=spring]{--night:#0f1a0e;--card:#18241a;--card2:#203022;--line:#2c3d2c;--tint:rgba(63,163,77,.45);--hero:url(img/recipe-spring-rolls-fresh.webp)}
+html[data-season=summer]{--night:#1d0d06;--card:#2a160c;--card2:#341d10;--tint:rgba(255,138,30,.45);--hero:url(img/recipe-elote.webp)}
+html[data-season=fall]{--night:#1a0c05;--card:#26160c;--card2:#311d10;--tint:rgba(224,138,0,.45);--hero:url(img/recipe-apple-crumble.webp)}
+html,body{background:var(--night)!important;color:var(--ivory)}
+body::before,body::after,#snow{display:none!important}
+main.home{position:relative}
+main.home::before{content:"";position:absolute;z-index:-1;left:50%;transform:translateX(-50%);top:-70px;width:100vw;height:430px;
+  background:linear-gradient(180deg,rgba(18,9,4,.25),transparent 30%,var(--night) 97%),url(img/header-seasons.webp?v=3) center top/100% auto no-repeat}
+main{isolation:isolate}
+h1.title,h1,h2,h3,.hello b,.banner b,.today b,.rowcard b,.shot b{font-family:var(--show)!important;font-weight:400!important;letter-spacing:0}
+h1.title{color:var(--ivory)}h2,h3{color:var(--ivory)!important}
+p,.muted,small{color:inherit}.muted{color:var(--soft)!important}
+a{color:var(--rim)}
+/* Cards: dark and warm; each card keeps a hint of its own color */
+.card,.rowcard,.stat,.visa,.plain,.plainbox,.pick,.find,.bub,.basket div,.menu>div,.nudge,.peek span,main>.foldh,dialog,.round,.pillbtn,footer nav a,.times .chip,
+#v-fly .fly-chat,#v-fly .fly-chips .chip,#v-fly .fly-plan li,#v-fly .fly-planner{background:var(--card)!important;color:var(--ivory)!important;box-shadow:0 10px 26px -14px rgba(0,0,0,.7)!important;border-color:var(--line)!important}
+.tint{background:color-mix(in srgb,var(--c) 14%,var(--card))!important}.tint>h3{color:color-mix(in srgb,var(--c) 45%,var(--ivory))!important}
+.sec{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 22%,var(--card)),var(--card))!important;color:var(--ivory)!important}
+.gloss.live,.banner,.live{background:linear-gradient(120deg,color-mix(in srgb,var(--a,var(--butter)) 30%,var(--card)),var(--card) 70%)!important;box-shadow:0 12px 30px -14px rgba(0,0,0,.8)!important}
+.gloss::after{background:none!important;box-shadow:inset 0 0 0 1px rgba(255,226,184,.08)!important}
+.banner .em:not(:has(img)),.hello .mood,.stat .em,.count i{display:none!important}
+.stat b,.stat strong{color:var(--rim)!important}
+.field input,.field select,.field textarea,.line input,.askbar input,#v-fly .fly-field select,input,select,textarea{background:var(--card2)!important;color:var(--ivory)!important;border-color:var(--line)!important}
+#v-fly .msg.chef{background:var(--ivory)!important;color:var(--night)!important}
+#v-fly .msg.chef b{font-family:var(--sans,Nunito)}
+.tabbar{background:rgba(60,42,28,.82)!important;box-shadow:0 10px 30px -8px rgba(0,0,0,.6)!important}
+.tabbar a{color:#eadac2!important}.tabbar a[aria-current=page]{color:var(--rim)!important;background:rgba(255,201,60,.16)!important}
+.bl-bar{background:transparent!important}
+.photo,.today{border-radius:18px}
