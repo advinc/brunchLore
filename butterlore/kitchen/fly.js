@@ -457,7 +457,7 @@
   /* ---------- page: BLFly.mount(el, {starter, pantry, recipes}) ---------- */
   var KEY = 'butterlore.cooknow';
   var KBP = null; // knowledge loads once, then every mount is instant
-  function loadKB() { return KBP || (KBP = fetch('/butterlore/kitchen/kitchen-knowledge.json?v=8').then(function (r) { return r.json(); }).then(KB)); }
+  function loadKB() { return KBP || (KBP = fetch('/butterlore/kitchen/kitchen-knowledge.json?v=9').then(function (r) { return r.json(); }).then(KB)); }
   if (window.requestIdleCallback) requestIdleCallback(loadKB); else setTimeout(loadKB, 800);
 
   var TEMPLATE = '<h1>Cook now 🔥</h1>' +
