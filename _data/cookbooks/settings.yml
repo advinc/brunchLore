@@ -10,9 +10,9 @@ home: { name: BrunchLore, url: / }
 privacy: /privacy/
 colors: { rim: "#b8361d", ink: "#2b1d0e", soft: "#66543c", ground: "#fff4e0", card: "#ffffff", line: "#f0dcb8", accent: "#ffc93c" }
 chef:
-  hello: "Everything starts with the broth. Pick a kitchen, or tap me and I'll pick."
+  hello: "The whole world is at my table. Pick a flag, or tap me and I'll pick."
   picks: ["Fine. This one:", "Stop scrolling. Cook from this:", "You asked. Don't argue:", "Tonight, we open:", "Trust the mustache:"]
   skills: "Master one of these and dinner stops scaring you."
-  world: "Pick a corner of the map. I am still digging for the rest."
+  world: "Spin it. The bright countries are ready to cook."
   know: "Read this first. I'm not asking."
 

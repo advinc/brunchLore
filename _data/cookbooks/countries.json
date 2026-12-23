@@ -1,137 +1,413 @@
 {
- "found": 117,
+ "found": 135,
  "total": 205,
  "regions": [
   {
    "id": "north-africa",
    "name": "North Africa",
    "dish": "🫓",
-   "have": [
+   "places": [
     {
+     "id": "in-algeria",
      "name": "Algeria",
+     "nation": "Algerian",
      "words": "algerian",
-     "link": "https://en.wikibooks.org/wiki/Category:Algerian_recipes",
-     "count": 19
+     "count": 19,
+     "found": true,
+     "flag": "dz",
+     "lore": "The horns of the crescent curve in closer than on other flags. Algerians hold that long horns bring happiness.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/ag.json#L703",
+     "dishes": [
+      {
+       "name": "Kesra",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Kesra_(Algerian_Semolina_Flatbread)"
+      },
+      {
+       "name": "Hlib Tmer",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Hlib_Tmer_(Algerian_Date_Milk)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Algerian_recipes"
     },
     {
+     "id": "in-egypt",
      "name": "Egypt",
+     "nation": "Egyptian",
      "words": "egyptian",
-     "link": "https://en.wikibooks.org/wiki/Category:Egyptian_recipes",
-     "count": 27
+     "count": 27,
+     "found": true,
+     "flag": "eg",
+     "lore": "The gold eagle in the middle is the Eagle of Saladin, and it carries the country's name on a scroll.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/eg.json#L729",
+     "dishes": [
+      {
+       "name": "Koshari",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Koshari_(Egyptian_Rice_with_Pasta_and_Lentils)"
+      },
+      {
+       "name": "Ful Medames",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Ful_Medames_(Egyptian_Fava_Beans)"
+      },
+      {
+       "name": "Basbousa",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Basbousa_(Egyptian_Semolina_Cake)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Egyptian_recipes"
     },
     {
+     "id": "in-libya",
      "name": "Libya",
+     "nation": "Libyan",
      "words": "libyan",
-     "link": "https://en.wikibooks.org/wiki/Category:Libyan_recipes",
-     "count": 14
+     "count": 14,
+     "found": true,
+     "flag": "ly",
+     "lore": "Each stripe is a region: red for Fezzan, black for Cyrenaica, green for Tripolitania. This older flag came back in 2011 to replace one that was plain green.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/ly.json#L561",
+     "dishes": [
+      {
+       "name": "Bazeen bil Lahm",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Bazeen_bil_Lahm_(Libyan_Meat_Bazeen)"
+      },
+      {
+       "name": "Couscous bil Khodra",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Couscous_bil_Khodra_(Libyan_Vegetable_Couscous)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Libyan_recipes"
     },
     {
+     "id": "in-morocco",
      "name": "Morocco",
+     "nation": "Moroccan",
      "words": "moroccan",
-     "link": "https://en.wikibooks.org/wiki/Category:Moroccan_recipes",
-     "count": 5
+     "count": 5,
+     "found": true,
+     "flag": "ma",
+     "lore": "The green star is the seal of Solomon. The design dates to 1912.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/mo.json#L708",
+     "dishes": [
+      {
+       "name": "Moroccan Couscous",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Moroccan_Couscous"
+      },
+      {
+       "name": "Preserved Lemon",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Preserved_Lemon"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Moroccan_recipes"
     },
     {
+     "id": "in-sudan",
      "name": "Sudan",
+     "nation": "Sudanese",
      "words": "sudanese",
-     "link": "https://en.wikibooks.org/wiki/Category:Sudanese_recipes",
-     "count": 3
+     "count": 3,
+     "found": true,
+     "flag": "sd",
+     "lore": "The colors come from the flag of the Arab Revolt in World War I. Green stands for Islam, farming and prosperity.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/su.json#L582",
+     "dishes": [
+      {
+       "name": "Kisra",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Kisra_(Sudanese_Bread)"
+      },
+      {
+       "name": "Sudanese Ful Medames",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Sudanese_Ful_Medames"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Sudanese_recipes"
     },
     {
+     "id": "in-tunisia",
      "name": "Tunisia",
+     "nation": "Tunisian",
      "words": "tunisian",
-     "link": "https://en.wikibooks.org/wiki/Cookbook:Chorba_Frik_(Freekeh_Soup)",
-     "count": 1
+     "count": 1,
+     "found": true,
+     "flag": "tn",
+     "lore": "It looks a lot like the old Ottoman flag, a nod to Tunisia's centuries in that empire.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/ts.json#L694",
+     "dishes": [
+      {
+       "name": "Chorba Frik",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Chorba_Frik_(Freekeh_Soup)"
+      }
+     ]
     }
-   ],
-   "looking": []
+   ]
   },
   {
    "id": "west-africa",
    "name": "West Africa",
    "dish": "🥜",
-   "have": [
+   "places": [
     {
-     "name": "Cape Verde",
-     "words": "cabo verde verdean",
-     "link": "https://en.wikibooks.org/wiki/Cookbook:Cachupa_(Cape_Verdean_Corn_Stew)",
-     "count": 1
-    },
-    {
-     "name": "Gambia",
-     "words": "gambian",
-     "link": "https://en.wikibooks.org/wiki/Category:Gambian_recipes",
-     "count": 16
-    },
-    {
-     "name": "Ghana",
-     "words": "ghanaian",
-     "link": "https://en.wikibooks.org/wiki/Category:Ghanaian_recipes",
-     "count": 5
-    },
-    {
-     "name": "Ivory Coast",
-     "words": "cote d'ivoire ivorian",
-     "link": "https://en.wikibooks.org/wiki/Cookbook:Ivorian_Grilled_Chicken",
-     "count": 1
-    },
-    {
-     "name": "Liberia",
-     "words": "liberian",
-     "link": "https://en.wikibooks.org/wiki/Category:Liberian_recipes",
-     "count": 18
-    },
-    {
-     "name": "Nigeria",
-     "words": "nigerian yoruba igbo hausa",
-     "link": "#wb-nigerian",
-     "count": 113
-    },
-    {
-     "name": "Senegal",
-     "words": "senegalese",
-     "link": "https://en.wikibooks.org/wiki/Category:Senegalese_recipes",
-     "count": 8
-    },
-    {
-     "name": "Togo",
-     "words": "togolese",
-     "link": "https://en.wikibooks.org/wiki/Category:Togolese_recipes",
-     "count": 3
-    }
-   ],
-   "looking": [
-    {
+     "id": "in-benin",
      "name": "Benin",
-     "words": ""
+     "nation": "Beninese",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "bj",
+     "lore": "Green is for hope, yellow for wealth and red for courage, in the shared colors of the Pan-African movement.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/bn.json#L675",
+     "dishes": []
     },
     {
-     "name": "Burkina Faso",
-     "words": ""
-    },
-    {
-     "name": "Guinea",
-     "words": ""
-    },
-    {
+     "id": "in-guinea-bissau",
      "name": "Guinea-Bissau",
-     "words": ""
+     "nation": "Bissau-Guinean",
+     "words": "",
+     "count": 1,
+     "found": true,
+     "flag": "gw",
+     "lore": "Ghana's flag was a big influence here, black star included.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/pu.json#L616",
+     "dishes": [
+      {
+       "name": "Bolinhos de mandioca com mel",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Bolinhos_de_mandioca_com_mel"
+      }
+     ]
     },
     {
+     "id": "in-burkina-faso",
+     "name": "Burkina Faso",
+     "nation": "Burkinabé",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "bf",
+     "lore": "The yellow star stands for the riches under the ground.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/uv.json#L646",
+     "dishes": []
+    },
+    {
+     "id": "in-cape-verde",
+     "name": "Cape Verde",
+     "nation": "Cape Verdean",
+     "words": "cabo verde verdean",
+     "count": 1,
+     "found": true,
+     "flag": "cv",
+     "lore": "Ten stars for the ten big islands, in a ring on the sea.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/cv.json#L637",
+     "dishes": [
+      {
+       "name": "Cachupa",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Cachupa_(Cape_Verdean_Corn_Stew)"
+      }
+     ]
+    },
+    {
+     "id": "in-gambia",
+     "name": "Gambia",
+     "nation": "Gambian",
+     "words": "gambian",
+     "count": 16,
+     "found": true,
+     "flag": "gm",
+     "lore": "The blue stripe is the Gambia River, running between the sunny savannah and the green fields.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/ga.json#L637",
+     "dishes": [
+      {
+       "name": "Domoda",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Domoda_(Gambian_Peanut_Stew)"
+      },
+      {
+       "name": "Benachin",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Benachin_(Gambian_Rice_with_Meat_and_Vegetables)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Gambian_recipes"
+    },
+    {
+     "id": "in-ghana",
+     "name": "Ghana",
+     "nation": "Ghanaian",
+     "words": "ghanaian",
+     "count": 5,
+     "found": true,
+     "flag": "gh",
+     "lore": "The black star is said to be the guiding star of African freedom.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/gh.json#L672",
+     "dishes": [
+      {
+       "name": "Ghanaian Peanut Soup",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Ghanaian_Peanut_Soup_(Nkatenkwan)"
+      },
+      {
+       "name": "Waakye",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Waakye_(Ghanian_Rice_and_Beans)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Ghanaian_recipes"
+    },
+    {
+     "id": "in-guinea",
+     "name": "Guinea",
+     "nation": "Guinean",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "gn",
+     "lore": "Read it backwards and you have the flag of its neighbor Mali.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/gv.json#L634",
+     "dishes": []
+    },
+    {
+     "id": "in-ivory-coast",
+     "name": "Ivory Coast",
+     "nation": "Ivorian",
+     "words": "cote d'ivoire ivorian",
+     "count": 1,
+     "found": true,
+     "flag": "ci",
+     "lore": "Orange is the savannah and green is the southern forest. Flip it around and it looks like Ireland's flag, only shorter.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/iv.json#L707",
+     "dishes": [
+      {
+       "name": "Ivorian Grilled Chicken",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Ivorian_Grilled_Chicken"
+      }
+     ]
+    },
+    {
+     "id": "in-liberia",
+     "name": "Liberia",
+     "nation": "Liberian",
+     "words": "liberian",
+     "count": 18,
+     "found": true,
+     "flag": "lr",
+     "lore": "Modeled on the US flag. Its 11 stripes stand for the signers of Liberia's Declaration of Independence.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/li.json#L660",
+     "dishes": [
+      {
+       "name": "Liberian Butter Rice",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Liberian_Butter_Rice"
+      },
+      {
+       "name": "Liberian Cassava Leaf Soup",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Liberian_Cassava_Leaf_Soup"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Liberian_recipes"
+    },
+    {
+     "id": "in-mali",
      "name": "Mali",
-     "words": ""
+     "nation": "Malian",
+     "words": "",
+     "count": 2,
+     "found": true,
+     "flag": "ml",
+     "lore": "The same three colors as Senegal next door, without the star.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/ml.json#L653",
+     "dishes": [
+      {
+       "name": "Maffé",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Maffé_(West_African_Peanut_Stew)_I"
+      },
+      {
+       "name": "Maffé",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Maffé_(West_African_Peanut_Stew)_III"
+      }
+     ]
     },
     {
+     "id": "in-mauritania",
      "name": "Mauritania",
-     "words": ""
+     "nation": "Mauritanian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "mr",
+     "lore": "The yellow is the sand of the Sahara.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/mr.json#L664",
+     "dishes": []
     },
     {
+     "id": "in-nigeria",
+     "name": "Nigeria",
+     "nation": "Nigerian",
+     "words": "nigerian yoruba igbo hausa",
+     "count": 113,
+     "found": true,
+     "flag": "ng",
+     "lore": "Two bands of green for the forests, with peace and unity in white between them.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/ni.json#L705",
+     "dishes": [],
+     "book": "wb-nigerian",
+     "title": "Wikibooks Cookbook: Nigerian recipes"
+    },
+    {
+     "id": "in-niger",
      "name": "Niger",
-     "words": ""
+     "nation": "Nigerien",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "ne",
+     "lore": "Orange for the Sahara in the north, green for the farmland and the Niger River, and a sun in the middle.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/ng.json#L665",
+     "dishes": []
     },
     {
+     "id": "in-senegal",
+     "name": "Senegal",
+     "nation": "Senegalese",
+     "words": "senegalese",
+     "count": 8,
+     "found": true,
+     "flag": "sn",
+     "lore": "The small green star stands for unity and hope.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/sg.json#L680",
+     "dishes": [
+      {
+       "name": "Yassa Poulet",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Yassa_Poulet_(Senegalese_Chicken)"
+      },
+      {
+       "name": "Dibi",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Dibi_(Senegalese_Grilled_Meat)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Senegalese_recipes"
+    },
+    {
+     "id": "in-sierra-leone",
      "name": "Sierra Leone",
-     "words": ""
+     "nation": "Sierra Leonean",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "sl",
+     "lore": "The blue stripe stands for the sea and for Freetown's natural harbor.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/sl.json#L636",
+     "dishes": []
+    },
+    {
+     "id": "in-togo",
+     "name": "Togo",
+     "nation": "Togolese",
+     "words": "togolese",
+     "count": 3,
+     "found": true,
+     "flag": "tg",
+     "lore": "Five stripes for the country's five regions.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/to.json#L697",
+     "dishes": [
+      {
+       "name": "Ewa Aganyin",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Ewa_Aganyin_(Togolese_Mashed_Beans_and_Special_Sauce)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Togolese_recipes"
     }
    ]
   },
@@ -139,76 +415,242 @@
    "id": "east-africa",
    "name": "East Africa",
    "dish": "☕",
-   "have": [
+   "places": [
     {
-     "name": "Ethiopia",
-     "words": "ethiopian",
-     "link": "#wb-ethiopian",
-     "count": 37
-    },
-    {
-     "name": "Kenya",
-     "words": "kenyan",
-     "link": "https://en.wikibooks.org/wiki/Category:Kenyan_recipes",
-     "count": 8
-    },
-    {
-     "name": "Rwanda",
-     "words": "rwandan",
-     "link": "https://en.wikibooks.org/wiki/Category:Rwandan_recipes",
-     "count": 20
-    },
-    {
-     "name": "Somalia",
-     "words": "somali",
-     "link": "https://en.wikibooks.org/wiki/Category:Somali_recipes",
-     "count": 3
-    },
-    {
-     "name": "Tanzania",
-     "words": "tanzanian zanzibar",
-     "link": "https://en.wikibooks.org/wiki/Category:Tanzanian_recipes",
-     "count": 4
-    },
-    {
-     "name": "Uganda",
-     "words": "ugandan",
-     "link": "https://en.wikibooks.org/wiki/Category:Ugandan_recipes",
-     "count": 13
-    }
-   ],
-   "looking": [
-    {
+     "id": "in-burundi",
      "name": "Burundi",
-     "words": ""
+     "nation": "Burundian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "bi",
+     "lore": "The three stars stand for the Hutu, Twa and Tutsi peoples, and also for unity, work and progress.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/by.json#L688",
+     "dishes": [],
+     "guide": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_Burundi"
     },
     {
+     "id": "in-comoros",
      "name": "Comoros",
-     "words": ""
+     "nation": "Comorian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "km",
+     "lore": "Four stripes and four stars, one of each for every main island.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/cn.json#L591",
+     "dishes": []
     },
     {
+     "id": "in-djibouti",
      "name": "Djibouti",
-     "words": ""
+     "nation": "Djiboutian",
+     "words": "",
+     "count": 1,
+     "found": true,
+     "flag": "dj",
+     "lore": "Blue stands for the Issa Somali people as well as the sea and sky. Green stands for the Afar people as well as the earth.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/dj.json#L615",
+     "dishes": [
+      {
+       "name": "Maraq",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Maraq"
+      }
+     ]
     },
     {
+     "id": "in-eritrea",
      "name": "Eritrea",
-     "words": ""
+     "nation": "Eritrean",
+     "words": "",
+     "count": 3,
+     "found": true,
+     "flag": "er",
+     "lore": "The red triangle copies the shape of the country.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/er.json#L569",
+     "dishes": [
+      {
+       "name": "Injera",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Injera_(Ethiopian_Teff_Flatbread)"
+      },
+      {
+       "name": "Berbere",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Berbere"
+      },
+      {
+       "name": "Shahan ful",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Shahan_ful"
+      }
+     ]
     },
     {
+     "id": "in-ethiopia",
+     "name": "Ethiopia",
+     "nation": "Ethiopian",
+     "words": "ethiopian",
+     "count": 37,
+     "found": true,
+     "flag": "et",
+     "lore": "The star in the blue circle stands for the unity and equality of the country's peoples. It was added in 1996.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/et.json#L700",
+     "dishes": [],
+     "book": "wb-ethiopian",
+     "title": "Wikibooks Cookbook: Ethiopian recipes"
+    },
+    {
+     "id": "in-kenya",
+     "name": "Kenya",
+     "nation": "Kenyan",
+     "words": "kenyan",
+     "count": 8,
+     "found": true,
+     "flag": "ke",
+     "lore": "A Maasai warrior's shield and crossed spears stand guard in the middle.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/ke.json#L701",
+     "dishes": [
+      {
+       "name": "Irio",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Irio_(Kenyan_Mashed_Potatoes_with_Veggies)"
+      },
+      {
+       "name": "Githeri",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Githeri"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Kenyan_recipes"
+    },
+    {
+     "id": "in-madagascar",
      "name": "Madagascar",
-     "words": ""
+     "nation": "Malagasy",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "mg",
+     "lore": "Red for sovereignty, green for hope and white for purity.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/ma.json#L673",
+     "dishes": []
     },
     {
+     "id": "in-mauritius",
      "name": "Mauritius",
-     "words": ""
+     "nation": "Mauritian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "mu",
+     "lore": "The only national flag made of four level stripes in four colors.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/mp.json#L619",
+     "dishes": [],
+     "guide": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_Mauritius"
     },
     {
+     "id": "in-rwanda",
+     "name": "Rwanda",
+     "nation": "Rwandan",
+     "words": "rwandan",
+     "count": 20,
+     "found": true,
+     "flag": "rw",
+     "lore": "The sun in the corner has 24 rays, for unity and enlightenment.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/rw.json#L692",
+     "dishes": [
+      {
+       "name": "Ibihaza",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Ibihaza_(Rwandan_Beans)"
+      },
+      {
+       "name": "Akabenz",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Akabenz_(Rwandan_Fried_Chicken)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Rwandan_recipes"
+    },
+    {
+     "id": "in-seychelles",
      "name": "Seychelles",
-     "words": ""
+     "nation": "Seychellois",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "sc",
+     "lore": "The bands fan out from one corner to show a young country on the move.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/se.json#L582",
+     "dishes": []
     },
     {
+     "id": "in-somalia",
+     "name": "Somalia",
+     "nation": "Somali",
+     "words": "somali",
+     "count": 3,
+     "found": true,
+     "flag": "so",
+     "lore": "The blue was first inspired by the United Nations flag. The five points of the star are five places where Somali people live.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/so.json#L625",
+     "dishes": [
+      {
+       "name": "Canjeero",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Canjeero_(Somali_Pancake)"
+      },
+      {
+       "name": "Suqaar",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Suqaar_(Somali_Spiced_Meat_Stir-fry)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Somali_recipes"
+    },
+    {
+     "id": "in-south-sudan",
      "name": "South Sudan",
-     "words": ""
+     "nation": "South Sudanese",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "ss",
+     "lore": "The blue triangle is the Nile, and the gold star is the unity of the states.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/od.json#L585",
+     "dishes": []
+    },
+    {
+     "id": "in-tanzania",
+     "name": "Tanzania",
+     "nation": "Tanzanian",
+     "words": "tanzanian zanzibar",
+     "count": 4,
+     "found": true,
+     "flag": "tz",
+     "lore": "Two flags in one: the colors of Tanganyika and Zanzibar were joined together.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/tz.json#L699",
+     "dishes": [
+      {
+       "name": "Nyama Choma",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Nyama_Choma_(Tanzanian_Barbecue)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Tanzanian_recipes"
+    },
+    {
+     "id": "in-uganda",
+     "name": "Uganda",
+     "nation": "Ugandan",
+     "words": "ugandan",
+     "count": 13,
+     "found": true,
+     "flag": "ug",
+     "lore": "The bird is the grey crowned crane, the national symbol.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/ug.json#L639",
+     "dishes": [
+      {
+       "name": "Katogo",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Katogo_(Ugandan_Mixed_Breakfast_Vegetables)"
+      },
+      {
+       "name": "Gonja",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Gonja_(Ugandan_Fried_Plantains)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Ugandan_recipes"
     }
    ]
   },
@@ -216,96 +658,296 @@
    "id": "southern-africa",
    "name": "Central and Southern Africa",
    "dish": "🌽",
-   "have": [
+   "places": [
     {
+     "id": "in-angola",
      "name": "Angola",
+     "nation": "Angolan",
      "words": "angolan",
-     "link": "https://en.wikibooks.org/wiki/Category:Angolan_recipes",
-     "count": 1
+     "count": 1,
+     "found": true,
+     "flag": "ao",
+     "lore": "Half a cogwheel for the workers and a machete for the farmers.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/ao.json#L665",
+     "dishes": [
+      {
+       "name": "Funje",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Funje_(Cassava_Flour_Pudding)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Angolan_recipes"
     },
     {
-     "name": "Cameroon",
-     "words": "cameroonian",
-     "link": "https://en.wikibooks.org/wiki/Category:Cameroonian_recipes",
-     "count": 10
-    },
-    {
-     "name": "Chad",
-     "words": "chadian",
-     "link": "https://en.wikibooks.org/wiki/Category:Chadian_recipes",
-     "count": 5
-    },
-    {
-     "name": "DR Congo",
-     "words": "congolese kinshasa",
-     "link": "https://en.wikibooks.org/wiki/Cookbook:Fumbua_(Wild_Spinach_Stew)",
-     "count": 1
-    },
-    {
-     "name": "Malawi",
-     "words": "malawian",
-     "link": "https://en.wikibooks.org/wiki/Category:Malawian_recipes",
-     "count": 6
-    },
-    {
-     "name": "South Africa",
-     "words": "south african cape malay",
-     "link": "https://en.wikibooks.org/wiki/Category:South_African_recipes",
-     "count": 13
-    },
-    {
-     "name": "Zambia",
-     "words": "zambian",
-     "link": "https://en.wikibooks.org/wiki/Category:Zambian_recipes",
-     "count": 16
-    },
-    {
-     "name": "Zimbabwe",
-     "words": "zimbabwean",
-     "link": "https://en.wikibooks.org/wiki/Category:Zimbabwean_recipes",
-     "count": 3
-    }
-   ],
-   "looking": [
-    {
-     "name": "Botswana",
-     "words": ""
-    },
-    {
-     "name": "Central African Republic",
-     "words": ""
-    },
-    {
-     "name": "Equatorial Guinea",
-     "words": ""
-    },
-    {
-     "name": "Eswatini",
-     "words": "swaziland swazi"
-    },
-    {
-     "name": "Gabon",
-     "words": ""
-    },
-    {
+     "id": "in-lesotho",
      "name": "Lesotho",
-     "words": ""
+     "nation": "Basotho",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "ls",
+     "lore": "The black shape is a mokorotlo, the Basotho straw hat. The flag was redesigned in 2006 for 40 years of independence.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/lt.json#L667",
+     "dishes": []
     },
     {
-     "name": "Mozambique",
-     "words": ""
+     "id": "in-cameroon",
+     "name": "Cameroon",
+     "nation": "Cameroonian",
+     "words": "cameroonian",
+     "count": 10,
+     "found": true,
+     "flag": "cm",
+     "lore": "The yellow star has a name: the star of unity.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/cm.json#L715",
+     "dishes": [
+      {
+       "name": "Ndole",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Ndole_(Cameroonian_Bitter_Leaf_and_Peanut_Soup)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Cameroonian_recipes"
     },
     {
-     "name": "Namibia",
-     "words": ""
+     "id": "in-central-african-republic",
+     "name": "Central African Republic",
+     "nation": "Central African",
+     "words": "",
+     "count": 2,
+     "found": true,
+     "flag": "cf",
+     "lore": "It mixes the colors of France with the Pan-African colors, tied together by one red band.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/ct.json#L628",
+     "dishes": [
+      {
+       "name": "Kanda",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Kanda_(Peanut_Stew)"
+      },
+      {
+       "name": "M'batata",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:M'batata_(Sweet_Potato_And_Peanut_Soup)"
+      }
+     ]
     },
     {
+     "id": "in-chad",
+     "name": "Chad",
+     "nation": "Chadian",
+     "words": "chadian",
+     "count": 5,
+     "found": true,
+     "flag": "td",
+     "lore": "Almost a twin of Romania's flag, with a darker blue.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/cd.json#L708",
+     "dishes": [
+      {
+       "name": "La Boule",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:La_Boule_(Steamed_Millet_Bread)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Chadian_recipes"
+    },
+    {
+     "id": "in-republic-of-the-congo",
      "name": "Republic of the Congo",
-     "words": "congolese brazzaville"
+     "nation": "Congolese (Brazzaville)",
+     "words": "congolese brazzaville",
+     "count": 0,
+     "found": false,
+     "flag": "cg",
+     "lore": "Green for the farms and forests, yellow for the friendship and nobility of the people.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/cf.json#L637",
+     "dishes": []
     },
     {
+     "id": "in-dr-congo",
+     "name": "DR Congo",
+     "nation": "Congolese (Kinshasa)",
+     "words": "congolese kinshasa",
+     "count": 1,
+     "found": true,
+     "flag": "cd",
+     "lore": "Sky blue for peace and hope, with a star for a bright, united future.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/cg.json#L708",
+     "dishes": [
+      {
+       "name": "Fumbua",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Fumbua_(Wild_Spinach_Stew)"
+      }
+     ]
+    },
+    {
+     "id": "in-equatorial-guinea",
+     "name": "Equatorial Guinea",
+     "nation": "Equatoguinean",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "gq",
+     "lore": "Six stars for the mainland and five islands, above a silk-cotton tree.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/ek.json#L597",
+     "dishes": []
+    },
+    {
+     "id": "in-gabon",
+     "name": "Gabon",
+     "nation": "Gabonese",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "ga",
+     "lore": "The gold stripe is the equator and the sun, between the forest and the sea.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/gb.json#L672",
+     "dishes": []
+    },
+    {
+     "id": "in-malawi",
+     "name": "Malawi",
+     "nation": "Malawian",
+     "words": "malawian",
+     "count": 6,
+     "found": true,
+     "flag": "mw",
+     "lore": "The rising sun stands for the hope of freedom across Africa.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/mi.json#L657",
+     "dishes": [
+      {
+       "name": "Zitumbuwa",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Zitumbuwa_(Malawian_Banana_Pancakes)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Malawian_recipes"
+    },
+    {
+     "id": "in-botswana",
+     "name": "Botswana",
+     "nation": "Motswana",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "bw",
+     "lore": "The blue is rainwater.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/bc.json#L647",
+     "dishes": [],
+     "guide": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_Botswana"
+    },
+    {
+     "id": "in-mozambique",
+     "name": "Mozambique",
+     "nation": "Mozambican",
+     "words": "",
+     "count": 2,
+     "found": true,
+     "flag": "mz",
+     "lore": "Look for the open book: it stands for the importance of education. The hoe is for farming.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/mz.json#L673",
+     "dishes": [
+      {
+       "name": "Bolinhos de mandioca com mel",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Bolinhos_de_mandioca_com_mel"
+      },
+      {
+       "name": "Nsima",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Nsima_(Cornmeal_Swallow)"
+      }
+     ]
+    },
+    {
+     "id": "in-namibia",
+     "name": "Namibia",
+     "nation": "Namibian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "na",
+     "lore": "The gold sun has 12 rays and stands for power and life.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/wa.json#L685",
+     "dishes": []
+    },
+    {
+     "id": "in-sao-tome-and-principe",
      "name": "São Tomé and Príncipe",
-     "words": ""
+     "nation": "São Toméan",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "st",
+     "lore": "The yellow stripe is for cocoa. Yes, a flag with chocolate in it.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/tp.json#L624",
+     "dishes": []
+    },
+    {
+     "id": "in-south-africa",
+     "name": "South Africa",
+     "nation": "South African",
+     "words": "south african cape malay",
+     "count": 13,
+     "found": true,
+     "flag": "za",
+     "lore": "The colors have not been given an official meaning. The Y shape is many peoples meeting and taking one road together.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/sf.json#L712",
+     "dishes": [
+      {
+       "name": "Chakalaka",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Chakalaka_(South_African_Vegetable_Stew)"
+      },
+      {
+       "name": "Boerewors",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Boerewors_(South_African_Sausage)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:South_African_recipes"
+    },
+    {
+     "id": "in-eswatini",
+     "name": "Eswatini",
+     "nation": "Swazi",
+     "words": "swaziland swazi",
+     "count": 0,
+     "found": false,
+     "flag": "sz",
+     "lore": "The black and white of the shield stands for people living side by side in peace.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/wz.json#L642",
+     "dishes": []
+    },
+    {
+     "id": "in-zambia",
+     "name": "Zambia",
+     "nation": "Zambian",
+     "words": "zambian",
+     "count": 16,
+     "found": true,
+     "flag": "zm",
+     "lore": "The orange eagle stands for the people's power to rise above their problems.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/za.json#L641",
+     "dishes": [
+      {
+       "name": "Chikanda",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Chikanda_(Zambian_Orchid_Sausage)"
+      },
+      {
+       "name": "Braai",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Braai_(Zambian_Barbecue)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Zambian_recipes"
+    },
+    {
+     "id": "in-zimbabwe",
+     "name": "Zimbabwe",
+     "nation": "Zimbabwean",
+     "words": "zimbabwean",
+     "count": 3,
+     "found": true,
+     "flag": "zw",
+     "lore": "The yellow bird stands for the country's long history.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/africa/zi.json#L672",
+     "dishes": [
+      {
+       "name": "Sadza",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Sadza_(Zimbabwean_Corn_Porridge)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Zimbabwean_recipes"
     }
    ]
   },
@@ -313,90 +955,274 @@
    "id": "middle-east",
    "name": "Middle East",
    "dish": "🧆",
-   "have": [
+   "places": [
     {
-     "name": "Cyprus",
-     "words": "cypriot",
-     "link": "https://en.wikibooks.org/wiki/Category:Cypriot_recipes",
-     "count": 1
-    },
-    {
-     "name": "Iran",
-     "words": "iranian persian",
-     "link": "#wb-iranian",
-     "count": 7
-    },
-    {
-     "name": "Iraq",
-     "words": "iraqi",
-     "link": "https://en.wikibooks.org/wiki/Category:Iraqi_recipes",
-     "count": 1
-    },
-    {
-     "name": "Israel",
-     "words": "israeli",
-     "link": "https://en.wikibooks.org/wiki/Category:Israeli_recipes",
-     "count": 9
-    },
-    {
-     "name": "Jordan",
-     "words": "jordanian",
-     "link": "https://en.wikibooks.org/wiki/Category:Jordanian_recipes",
-     "count": 1
-    },
-    {
-     "name": "Lebanon",
-     "words": "lebanese",
-     "link": "https://en.wikibooks.org/wiki/Category:Lebanese_recipes",
-     "count": 4
-    },
-    {
-     "name": "Palestine",
-     "words": "palestinian",
-     "link": "https://en.wikibooks.org/wiki/Category:Palestinian_recipes",
-     "count": 4
-    },
-    {
-     "name": "Turkey",
-     "words": "turkish turkiye",
-     "link": "#wb-turkish",
-     "count": 18
-    },
-    {
-     "name": "Yemen",
-     "words": "yemeni yemenite",
-     "link": "https://en.wikibooks.org/wiki/Category:Jewish_Yemenite_recipes",
-     "count": 8
-    }
-   ],
-   "looking": [
-    {
+     "id": "in-bahrain",
      "name": "Bahrain",
-     "words": ""
+     "nation": "Bahraini",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "bh",
+     "lore": "Five white points for the five pillars of Islam. There were eight until 2002, when it kept being mistaken for Qatar's flag.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/middle-east/ba.json#L647",
+     "dishes": []
     },
     {
-     "name": "Kuwait",
-     "words": ""
+     "id": "in-cyprus",
+     "name": "Cyprus",
+     "nation": "Cypriot",
+     "words": "cypriot",
+     "count": 1,
+     "found": true,
+     "flag": "cy",
+     "lore": "A copper-colored map of the island over two olive branches, for peace between Greek and Turkish Cypriots.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/cy.json#L656",
+     "dishes": [
+      {
+       "name": "Cypriot Salad",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Cypriot_Salad"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Cypriot_recipes"
     },
     {
-     "name": "Oman",
-     "words": ""
-    },
-    {
-     "name": "Qatar",
-     "words": ""
-    },
-    {
-     "name": "Saudi Arabia",
-     "words": ""
-    },
-    {
-     "name": "Syria",
-     "words": ""
-    },
-    {
+     "id": "in-united-arab-emirates",
      "name": "United Arab Emirates",
-     "words": "emirati uae"
+     "nation": "Emirati",
+     "words": "emirati uae",
+     "count": 1,
+     "found": true,
+     "flag": "ae",
+     "lore": "Red was already on every emirate's own flag before they joined together.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/middle-east/ae.json#L667",
+     "dishes": [
+      {
+       "name": "Shitha",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Shitha"
+      }
+     ]
+    },
+    {
+     "id": "in-iran",
+     "name": "Iran",
+     "nation": "Iranian",
+     "words": "iranian persian",
+     "count": 7,
+     "found": true,
+     "flag": "ir",
+     "lore": "The red emblem spells Allah in the shape of a tulip.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/middle-east/ir.json#L651",
+     "dishes": [],
+     "shelf": "iranian",
+     "books": 2
+    },
+    {
+     "id": "in-iraq",
+     "name": "Iraq",
+     "nation": "Iraqi",
+     "words": "iraqi",
+     "count": 1,
+     "found": true,
+     "flag": "iq",
+     "lore": "This version was agreed in 2008 as a compromise, to replace the flag of the Saddam years.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/middle-east/iz.json#L663",
+     "dishes": [
+      {
+       "name": "Charoset",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Charoset"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Iraqi_recipes"
+    },
+    {
+     "id": "in-israel",
+     "name": "Israel",
+     "nation": "Israeli",
+     "words": "israeli",
+     "count": 9,
+     "found": true,
+     "flag": "il",
+     "lore": "The white with blue stripes looks like a tallit, the traditional prayer shawl.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/middle-east/is.json#L662",
+     "dishes": [
+      {
+       "name": "Sabich",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Sabich_(Vegetable_and_Pita_Sandwich)"
+      },
+      {
+       "name": "Israeli Salad",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Israeli_Salad"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Israeli_recipes"
+    },
+    {
+     "id": "in-jordan",
+     "name": "Jordan",
+     "nation": "Jordanian",
+     "words": "jordanian",
+     "count": 1,
+     "found": true,
+     "flag": "jo",
+     "lore": "The star has seven points, for the seven verses that open the Quran.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/middle-east/jo.json#L696",
+     "dishes": [
+      {
+       "name": "Baked Chicken with Onions, Sumac and Allspice",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Baked_Chicken_with_Onions,_Sumac_and_Allspice_(Musakhan)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Jordanian_recipes"
+    },
+    {
+     "id": "in-kuwait",
+     "name": "Kuwait",
+     "nation": "Kuwaiti",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "kw",
+     "lore": "Green for fertile fields, in the colors of the Arab Revolt flag.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/middle-east/ku.json#L610",
+     "dishes": []
+    },
+    {
+     "id": "in-lebanon",
+     "name": "Lebanon",
+     "nation": "Lebanese",
+     "words": "lebanese",
+     "count": 4,
+     "found": true,
+     "flag": "lb",
+     "lore": "The cedar tree stands for eternity, and some of the white is for snow on the mountains.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/middle-east/le.json#L640",
+     "dishes": [
+      {
+       "name": "Toum",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Toum_(Lebanese_Garlic_Sauce)"
+      },
+      {
+       "name": "Lentils and Rice",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Lentils_and_Rice_(Mjeddrah)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Lebanese_recipes"
+    },
+    {
+     "id": "in-oman",
+     "name": "Oman",
+     "nation": "Omani",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "om",
+     "lore": "The emblem is a khanjar, a curved dagger, resting on two swords. Green is for the Green Mountains.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/middle-east/mu.json#L676",
+     "dishes": []
+    },
+    {
+     "id": "in-palestine",
+     "name": "Palestine",
+     "nation": "Palestinian",
+     "words": "palestinian",
+     "count": 4,
+     "found": true,
+     "flag": "ps",
+     "dishes": [
+      {
+       "name": "Musakhan",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Musakhan_(Palestinian_Spiced_Chicken)"
+      },
+      {
+       "name": "Maklubi",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Maklubi_(Rice_with_Meat_and_Vegetables)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Palestinian_recipes"
+    },
+    {
+     "id": "in-qatar",
+     "name": "Qatar",
+     "nation": "Qatari",
+     "words": "",
+     "count": 1,
+     "found": true,
+     "flag": "qa",
+     "lore": "Nine points along the edge, because Qatar was the ninth of the emirates joined by treaty with Britain.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/middle-east/qa.json#L613",
+     "dishes": [
+      {
+       "name": "Shitha",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Shitha"
+      }
+     ]
+    },
+    {
+     "id": "in-saudi-arabia",
+     "name": "Saudi Arabia",
+     "nation": "Saudi",
+     "words": "",
+     "count": 1,
+     "found": true,
+     "flag": "sa",
+     "lore": "The two sides are made differently, so that the writing always reads the right way.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/middle-east/sa.json#L661",
+     "dishes": [
+      {
+       "name": "Shitha",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Shitha"
+      }
+     ]
+    },
+    {
+     "id": "in-syria",
+     "name": "Syria",
+     "nation": "Syrian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "sy",
+     "lore": "A new flag that is an old one: the same design flew from 1932 to 1958 and again in the early 1960s.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/middle-east/sy.json#L596",
+     "dishes": [],
+     "guide": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_Syria"
+    },
+    {
+     "id": "in-turkey",
+     "name": "Turkey",
+     "nation": "Turkish",
+     "words": "turkish turkiye",
+     "count": 18,
+     "found": true,
+     "flag": "tr",
+     "lore": "The crescent and star come almost straight from the flag of the Ottoman Empire.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/middle-east/tu.json#L683",
+     "dishes": [],
+     "shelf": "turkish",
+     "books": 3
+    },
+    {
+     "id": "in-yemen",
+     "name": "Yemen",
+     "nation": "Yemeni",
+     "words": "yemeni yemenite",
+     "count": 8,
+     "found": true,
+     "flag": "ye",
+     "lore": "Three stripes from the Arab Liberation flag, moving from a hard past to a bright future.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/middle-east/ym.json#L658",
+     "dishes": [
+      {
+       "name": "Jahnun",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Jahnun_(Yemenite_Layered_Pastry)"
+      },
+      {
+       "name": "Malawach",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Malawach_(Flaky_Flatbread)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Jewish_Yemenite_recipes"
     }
    ]
   },
@@ -404,58 +1230,156 @@
    "id": "central-asia",
    "name": "Central Asia, Caucasus",
    "dish": "🐎",
-   "have": [
+   "places": [
     {
+     "id": "in-afghanistan",
      "name": "Afghanistan",
+     "nation": "Afghan",
      "words": "afghan",
-     "link": "https://en.wikibooks.org/wiki/Category:Afghan_recipes",
-     "count": 3
+     "count": 3,
+     "found": true,
+     "flag": "af",
+     "lore": "Wheat circles the mosque, and the date below it is 1298 in the solar calendar: 1919, the year of independence.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-asia/af.json#L595",
+     "dishes": [
+      {
+       "name": "Afghan Bread",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Afghan_Bread"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Afghan_recipes"
     },
     {
+     "id": "in-armenia",
      "name": "Armenia",
+     "nation": "Armenian",
      "words": "armenian",
-     "link": "https://en.wikibooks.org/wiki/Category:Armenian_recipes",
-     "count": 2
+     "count": 2,
+     "found": true,
+     "flag": "am",
+     "lore": "Orange is for the land and the courage of the people who farm it.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-asia/am.json#L657",
+     "dishes": [
+      {
+       "name": "Kanachi",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Kanachi_(Armenian_Herb_Salad)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Armenian_recipes"
     },
     {
+     "id": "in-azerbaijan",
      "name": "Azerbaijan",
+     "nation": "Azerbaijani",
      "words": "azerbaijani",
-     "link": "https://en.wikibooks.org/wiki/Category:Azerbaijani_recipes",
-     "count": 1
+     "count": 1,
+     "found": true,
+     "flag": "az",
+     "lore": "The star has eight points, for eight Turkic peoples.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-asia/aj.json#L658",
+     "dishes": [
+      {
+       "name": "Dovga",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Dovga_(Azerbaijani_Yogurt_Soup)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Azerbaijani_recipes"
     },
     {
+     "id": "in-georgia",
      "name": "Georgia",
+     "nation": "Georgian",
      "words": "georgian",
-     "link": "https://en.wikibooks.org/wiki/Category:Georgian_recipes",
-     "count": 1
+     "count": 1,
+     "found": true,
+     "flag": "ge",
+     "lore": "Called the Five-Cross Flag, it goes back to a banner from the 1300s.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-asia/gg.json#L663",
+     "dishes": [
+      {
+       "name": "Khachapuri",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Khachapuri_(Georgian_Cheese_Bread)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Georgian_recipes"
     },
     {
-     "name": "Mongolia",
-     "words": "mongolian",
-     "link": "https://en.wikibooks.org/wiki/Category:Mongolian_recipes",
-     "count": 1
-    }
-   ],
-   "looking": [
-    {
+     "id": "in-kazakhstan",
      "name": "Kazakhstan",
-     "words": ""
+     "nation": "Kazakh",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "kz",
+     "lore": "The sun's rays are shaped like grain. The gold pattern on the edge is called the horns of the ram.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-asia/kz.json#L690",
+     "dishes": []
     },
     {
+     "id": "in-kyrgyzstan",
      "name": "Kyrgyzstan",
-     "words": ""
+     "nation": "Kyrgyz",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "kg",
+     "lore": "The circle in the sun is a tunduk, the opening at the top of a yurt.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-asia/kg.json#L646",
+     "dishes": []
     },
     {
+     "id": "in-mongolia",
+     "name": "Mongolia",
+     "nation": "Mongolian",
+     "words": "mongolian",
+     "count": 1,
+     "found": true,
+     "flag": "mn",
+     "lore": "The gold symbol is the soyombo: fire, sun, moon, earth and water in one drawing.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/east-n-southeast-asia/mg.json#L681",
+     "dishes": [
+      {
+       "name": "Buuz",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Buuz_(Mongolian_Meat_Dumplings)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Mongolian_recipes"
+    },
+    {
+     "id": "in-tajikistan",
      "name": "Tajikistan",
-     "words": ""
+     "nation": "Tajik",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "tj",
+     "lore": "White stands for cotton and mountain snow. The number seven, counted in stars, stands for happiness.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-asia/ti.json#L666",
+     "dishes": []
     },
     {
+     "id": "in-turkmenistan",
      "name": "Turkmenistan",
-     "words": ""
+     "nation": "Turkmen",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "tm",
+     "lore": "Five carpet patterns run down the side of this flag.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-asia/tx.json#L676",
+     "dishes": []
     },
     {
+     "id": "in-uzbekistan",
      "name": "Uzbekistan",
-     "words": ""
+     "nation": "Uzbek",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "uz",
+     "lore": "Twelve stars for the months of the year.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-asia/uz.json#L704",
+     "dishes": []
     }
    ]
   },
@@ -463,46 +1387,120 @@
    "id": "south-asia",
    "name": "South Asia",
    "dish": "🍛",
-   "have": [
+   "places": [
     {
+     "id": "in-bangladesh",
      "name": "Bangladesh",
+     "nation": "Bangladeshi",
      "words": "bengali bangladeshi",
-     "link": "https://en.wikibooks.org/wiki/Category:Bengali_recipes",
-     "count": 7
+     "count": 7,
+     "found": true,
+     "flag": "bd",
+     "lore": "The red sun sits a little to the left on purpose. The green is the lush countryside.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-asia/bg.json#L656",
+     "dishes": [
+      {
+       "name": "Mishti Doi",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Mishti_Doi_(Bengali_Sweetened_Yogurt)"
+      },
+      {
+       "name": "Bhuna Khichuri",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Bhuna_Khichuri_(Bengali_Rice_and_Lentils)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Bengali_recipes"
     },
     {
-     "name": "India",
-     "words": "indian",
-     "link": "#wb-indian",
-     "count": 149
-    },
-    {
-     "name": "Nepal",
-     "words": "nepali",
-     "link": "https://en.wikibooks.org/wiki/Category:Nepali_recipes",
-     "count": 4
-    },
-    {
-     "name": "Pakistan",
-     "words": "pakistani",
-     "link": "https://en.wikibooks.org/wiki/Category:Pakistani_recipes",
-     "count": 16
-    },
-    {
-     "name": "Sri Lanka",
-     "words": "sri lankan ceylon",
-     "link": "#santiagoe",
-     "count": 61
-    }
-   ],
-   "looking": [
-    {
+     "id": "in-bhutan",
      "name": "Bhutan",
-     "words": ""
+     "nation": "Bhutanese",
+     "words": "",
+     "count": 1,
+     "found": true,
+     "flag": "bt",
+     "lore": "That is Druk, the Thunder Dragon, holding jewels in his claws.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-asia/bt.json#L615",
+     "dishes": [
+      {
+       "name": "Butter Tea",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Butter_Tea"
+      }
+     ]
     },
     {
+     "id": "in-india",
+     "name": "India",
+     "nation": "Indian",
+     "words": "indian",
+     "count": 149,
+     "found": true,
+     "flag": "in",
+     "lore": "The blue wheel has 24 spokes and stands for life in movement.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-asia/in.json#L724",
+     "dishes": [],
+     "shelf": "indian",
+     "books": 5
+    },
+    {
+     "id": "in-maldives",
      "name": "Maldives",
-     "words": ""
+     "nation": "Maldivian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "mv",
+     "lore": "Green for peace and prosperity, framed in red for those who gave their lives.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-asia/mv.json#L636",
+     "dishes": []
+    },
+    {
+     "id": "in-nepal",
+     "name": "Nepal",
+     "nation": "Nepali",
+     "words": "nepali",
+     "count": 4,
+     "found": true,
+     "flag": "np",
+     "lore": "Two stacked triangles instead of a rectangle. They began as two pennants for the Himalaya.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-asia/np.json#L688",
+     "dishes": [
+      {
+       "name": "Tibetan Meat Momos",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Tibetan_Meat_Momos"
+      },
+      {
+       "name": "Chukauni",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Chukauni_(Nepalese_Potato_Salad)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Nepali_recipes"
+    },
+    {
+     "id": "in-pakistan",
+     "name": "Pakistan",
+     "nation": "Pakistani",
+     "words": "pakistani",
+     "count": 16,
+     "found": true,
+     "flag": "pk",
+     "lore": "The white band is there for the country's religious minorities.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-asia/pk.json#L726",
+     "dishes": [],
+     "more": "https://en.wikibooks.org/wiki/Category:Pakistani_recipes"
+    },
+    {
+     "id": "in-sri-lanka",
+     "name": "Sri Lanka",
+     "nation": "Sri Lankan",
+     "words": "sri lankan ceylon",
+     "count": 61,
+     "found": true,
+     "flag": "lk",
+     "lore": "A lion with a sword, and four bo leaves for kindness, friendliness, happiness and a steady mind.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-asia/ce.json#L654",
+     "dishes": [],
+     "book": "santiagoe",
+     "title": "The Curry Cook's Assistant"
     }
    ]
   },
@@ -510,110 +1508,282 @@
    "id": "east-asia",
    "name": "East Asia",
    "dish": "🥢",
-   "have": [
+   "places": [
     {
+     "id": "in-china",
      "name": "China",
+     "nation": "Chinese",
      "words": "chinese",
-     "link": "#wb-chinese",
-     "count": 30
+     "count": 30,
+     "found": true,
+     "flag": "cn",
+     "lore": "One big star and four small ones: social classes united under the party.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/east-n-southeast-asia/ch.json#L711",
+     "dishes": [],
+     "shelf": "chinese",
+     "books": 5
     },
     {
+     "id": "in-japan",
      "name": "Japan",
+     "nation": "Japanese",
      "words": "japanese",
-     "link": "#wb-japanese",
-     "count": 38
+     "count": 38,
+     "found": true,
+     "flag": "jp",
+     "lore": "A sun flag has flown in Japan since at least 1184.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/east-n-southeast-asia/ja.json#L675",
+     "dishes": [],
+     "shelf": "japanese",
+     "books": 3
     },
     {
+     "id": "in-north-korea",
      "name": "North Korea",
+     "nation": "North Korean",
      "words": "korean",
-     "link": "#wb-korean",
-     "count": 8
+     "count": 8,
+     "found": true,
+     "flag": "kp",
+     "lore": "The wide red band stands for revolution, the blue for peace and friendship.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/east-n-southeast-asia/kn.json#L596",
+     "dishes": [],
+     "shelf": "korean",
+     "books": 1
     },
     {
+     "id": "in-south-korea",
      "name": "South Korea",
+     "nation": "South Korean",
      "words": "korean",
-     "link": "#wb-korean",
-     "count": 8
+     "count": 8,
+     "found": true,
+     "flag": "kr",
+     "lore": "It is called Taegukki. The circle is yin and yang, and the bars come from an ancient book, the I Ching.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/east-n-southeast-asia/ks.json#L647",
+     "dishes": [],
+     "shelf": "korean",
+     "books": 1
     },
     {
+     "id": "in-taiwan",
      "name": "Taiwan",
+     "nation": "Taiwanese",
      "words": "taiwanese",
-     "link": "https://en.wikibooks.org/wiki/Category:Taiwanese_recipes",
-     "count": 2
+     "count": 2,
+     "found": true,
+     "flag": "tw",
+     "lore": "The sun has 12 rays. Each one is a month, and also two hours of the day.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/east-n-southeast-asia/tw.json#L489",
+     "dishes": [
+      {
+       "name": "Bubble Tea",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Bubble_Tea"
+      },
+      {
+       "name": "Tea Eggs",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Tea_Eggs"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Taiwanese_recipes"
     },
     {
+     "id": "in-tibet",
      "name": "Tibet",
+     "nation": "Tibetan",
      "words": "tibetan",
-     "link": "https://en.wikibooks.org/wiki/Category:Tibetan_recipes",
-     "count": 2
+     "count": 2,
+     "found": true,
+     "icon": "🫖",
+     "dishes": [
+      {
+       "name": "Butter Tea",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Butter_Tea"
+      },
+      {
+       "name": "Tibetan Meat Momos",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Tibetan_Meat_Momos"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Tibetan_recipes"
     }
-   ],
-   "looking": []
+   ]
   },
   {
    "id": "southeast-asia",
    "name": "Southeast Asia",
    "dish": "🍜",
-   "have": [
+   "places": [
     {
-     "name": "Cambodia",
-     "words": "cambodian khmer",
-     "link": "https://en.wikibooks.org/wiki/Cookbook:Egg_Soda",
-     "count": 1
-    },
-    {
-     "name": "Indonesia",
-     "words": "indonesian",
-     "link": "#wb-indonesian",
-     "count": 31
-    },
-    {
-     "name": "Malaysia",
-     "words": "malaysian",
-     "link": "https://en.wikibooks.org/wiki/Category:Malaysian_recipes",
-     "count": 14
-    },
-    {
-     "name": "Myanmar",
-     "words": "burma burmese",
-     "link": "https://en.wikibooks.org/wiki/Category:Burmese_recipes",
-     "count": 1
-    },
-    {
-     "name": "Philippines",
-     "words": "filipino",
-     "link": "#wb-filipino",
-     "count": 22
-    },
-    {
-     "name": "Thailand",
-     "words": "thai",
-     "link": "#wb-thai",
-     "count": 37
-    },
-    {
-     "name": "Vietnam",
-     "words": "vietnamese",
-     "link": "#wb-vietnamese",
-     "count": 15
-    }
-   ],
-   "looking": [
-    {
+     "id": "in-brunei",
      "name": "Brunei",
-     "words": ""
+     "nation": "Bruneian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "bn",
+     "lore": "The two hands in the emblem are the government's pledge to look after its people.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/east-n-southeast-asia/bx.json#L610",
+     "dishes": []
     },
     {
-     "name": "East Timor",
-     "words": "timor-leste timorese"
+     "id": "in-myanmar",
+     "name": "Myanmar",
+     "nation": "Burmese",
+     "words": "burma burmese",
+     "count": 1,
+     "found": true,
+     "flag": "mm",
+     "lore": "The three stripes bring back colors first used in the 1940s.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/east-n-southeast-asia/bm.json#L667",
+     "dishes": [
+      {
+       "name": "Mohingha",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Mohingha_(Burmese_Fish_Noodle_Soup)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Burmese_recipes"
     },
     {
+     "id": "in-cambodia",
+     "name": "Cambodia",
+     "nation": "Cambodian",
+     "words": "cambodian khmer",
+     "count": 1,
+     "found": true,
+     "flag": "kh",
+     "lore": "The only national flag built around a real building you can visit: Angkor Wat.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/east-n-southeast-asia/cb.json#L691",
+     "dishes": [
+      {
+       "name": "Egg Soda",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Egg_Soda"
+      }
+     ]
+    },
+    {
+     "id": "in-philippines",
+     "name": "Philippines",
+     "nation": "Filipino",
+     "words": "filipino",
+     "count": 22,
+     "found": true,
+     "flag": "ph",
+     "lore": "Three stars for Luzon, the Visayas and Mindanao. In wartime the flag is flown upside down, red on top.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/east-n-southeast-asia/rp.json#L718",
+     "dishes": [],
+     "shelf": "filipino",
+     "books": 2
+    },
+    {
+     "id": "in-indonesia",
+     "name": "Indonesia",
+     "nation": "Indonesian",
+     "words": "indonesian",
+     "count": 31,
+     "found": true,
+     "flag": "id",
+     "lore": "Red and white come from the banner of the Majapahit Empire, hundreds of years ago.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/east-n-southeast-asia/id.json#L700",
+     "dishes": [],
+     "shelf": "indonesian",
+     "books": 1
+    },
+    {
+     "id": "in-laos",
      "name": "Laos",
-     "words": ""
+     "nation": "Lao",
+     "words": "",
+     "count": 1,
+     "found": true,
+     "flag": "la",
+     "lore": "A full moon over the Mekong River.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/east-n-southeast-asia/la.json#L653",
+     "dishes": [
+      {
+       "name": "Goong Ten",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Goong_Ten_(Raw_Shrimp_Salad)"
+      }
+     ]
     },
     {
+     "id": "in-malaysia",
+     "name": "Malaysia",
+     "nation": "Malaysian",
+     "words": "malaysian",
+     "count": 14,
+     "found": true,
+     "flag": "my",
+     "lore": "It is nicknamed Stripes of Glory. There are 14 stripes and 14 points on the star.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/east-n-southeast-asia/my.json#L682",
+     "dishes": [
+      {
+       "name": "Kuih Lapis",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Kuih_Lapis_(Malaysian_Layered_Steamed_Confection)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Malaysian_recipes"
+    },
+    {
+     "id": "in-singapore",
      "name": "Singapore",
-     "words": ""
+     "nation": "Singaporean",
+     "words": "",
+     "count": 2,
+     "found": true,
+     "flag": "sg",
+     "lore": "The young moon is a young nation on the way up.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/east-n-southeast-asia/sn.json#L636",
+     "dishes": [
+      {
+       "name": "Prata",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Prata"
+      },
+      {
+       "name": "Hainanese Chicken Rice",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Hainanese_Chicken_Rice"
+      }
+     ]
+    },
+    {
+     "id": "in-thailand",
+     "name": "Thailand",
+     "nation": "Thai",
+     "words": "thai",
+     "count": 37,
+     "found": true,
+     "flag": "th",
+     "lore": "Red for the nation, white for religion, blue for the monarchy.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/east-n-southeast-asia/th.json#L723",
+     "dishes": [],
+     "shelf": "thai",
+     "books": 1
+    },
+    {
+     "id": "in-east-timor",
+     "name": "East Timor",
+     "nation": "Timorese",
+     "words": "timor-leste timorese",
+     "count": 0,
+     "found": false,
+     "flag": "tl",
+     "lore": "The white star stands for peace and a guiding light.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/east-n-southeast-asia/tt.json#L633",
+     "dishes": []
+    },
+    {
+     "id": "in-vietnam",
+     "name": "Vietnam",
+     "nation": "Vietnamese",
+     "words": "vietnamese",
+     "count": 15,
+     "found": true,
+     "flag": "vn",
+     "lore": "The five points are farmers, workers, thinkers, traders and soldiers.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/east-n-southeast-asia/vm.json#L694",
+     "dishes": [],
+     "shelf": "vietnamese",
+     "books": 1
     }
    ]
   },
@@ -621,74 +1791,215 @@
    "id": "oceania",
    "name": "Oceania",
    "dish": "🥝",
-   "have": [
+   "places": [
     {
+     "id": "in-australia",
      "name": "Australia",
+     "nation": "Australian",
      "words": "australian",
-     "link": "https://en.wikibooks.org/wiki/Category:Australian_recipes",
-     "count": 15
+     "count": 15,
+     "found": true,
+     "flag": "au",
+     "lore": "The big star has seven points: six for the first states, and one for all the territories.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/australia-oceania/as.json#L688",
+     "dishes": [
+      {
+       "name": "Damper",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Damper_(Australian_Campfire_Bread)"
+      },
+      {
+       "name": "Lamington",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Lamington"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Australian_recipes"
     },
     {
-     "name": "Hawaii",
-     "words": "hawaiian",
-     "link": "https://en.wikibooks.org/wiki/Category:Hawaiian_recipes",
-     "count": 3
-    },
-    {
-     "name": "New Zealand",
-     "words": "new zealander kiwi",
-     "link": "https://en.wikibooks.org/wiki/Category:New_Zealand_recipes",
-     "count": 9
-    }
-   ],
-   "looking": [
-    {
+     "id": "in-fiji",
      "name": "Fiji",
-     "words": ""
+     "nation": "Fijian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "fj",
+     "lore": "A flag with a menu: the shield shows sugarcane, a coconut and a bunch of bananas.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/australia-oceania/fj.json#L624",
+     "dishes": []
     },
     {
+     "id": "in-hawaii",
+     "name": "Hawaii",
+     "nation": "Hawaiian",
+     "words": "hawaiian",
+     "count": 3,
+     "found": true,
+     "flag": "hi",
+     "dishes": [
+      {
+       "name": "Haupia",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Haupia_(Hawaiian_Coconut_Pudding)"
+      },
+      {
+       "name": "Loco Moco",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Loco_Moco_(Rice_with_Egg_and_Hamburger)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Hawaiian_recipes"
+    },
+    {
+     "id": "in-kiribati",
      "name": "Kiribati",
-     "words": ""
+     "nation": "I-Kiribati",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "ki",
+     "lore": "A frigatebird flies over the Pacific at sunrise. The sun's 17 rays are 16 islands plus one more.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/australia-oceania/kr.json#L604",
+     "dishes": []
     },
     {
+     "id": "in-marshall-islands",
      "name": "Marshall Islands",
-     "words": ""
+     "nation": "Marshallese",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "mh",
+     "lore": "Orange for the sunset island chain and white for the sunrise one.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/australia-oceania/rm.json#L602",
+     "dishes": []
     },
     {
+     "id": "in-micronesia",
      "name": "Micronesia",
-     "words": ""
+     "nation": "Micronesian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "fm",
+     "lore": "Four stars on the ocean: Chuuk, Kosrae, Pohnpei and Yap.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/australia-oceania/fm.json#L538",
+     "dishes": [],
+     "guide": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_Chuuk"
     },
     {
+     "id": "in-nauru",
      "name": "Nauru",
-     "words": ""
+     "nation": "Nauruan",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "nr",
+     "lore": "It is a map. The gold line is the equator, and the star sits where Nauru is, just below it.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/australia-oceania/nr.json#L530",
+     "dishes": []
     },
     {
-     "name": "Palau",
-     "words": ""
+     "id": "in-new-zealand",
+     "name": "New Zealand",
+     "nation": "New Zealander",
+     "words": "new zealander kiwi",
+     "count": 9,
+     "found": true,
+     "flag": "nz",
+     "lore": "The four red stars are the Southern Cross.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/australia-oceania/nz.json#L653",
+     "dishes": [
+      {
+       "name": "Pavlova",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Pavlova"
+      },
+      {
+       "name": "Lolly Cake",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Lolly_Cake"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:New_Zealand_recipes"
     },
     {
-     "name": "Papua New Guinea",
-     "words": ""
-    },
-    {
-     "name": "Samoa",
-     "words": ""
-    },
-    {
-     "name": "Solomon Islands",
-     "words": ""
-    },
-    {
-     "name": "Tonga",
-     "words": ""
-    },
-    {
-     "name": "Tuvalu",
-     "words": ""
-    },
-    {
+     "id": "in-vanuatu",
      "name": "Vanuatu",
-     "words": ""
+     "nation": "Ni-Vanuatu",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "vu",
+     "lore": "The curl is a boar's tusk, a symbol of prosperity, around two fern leaves for peace.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/australia-oceania/nh.json#L596",
+     "dishes": []
+    },
+    {
+     "id": "in-palau",
+     "name": "Palau",
+     "nation": "Palauan",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "pw",
+     "lore": "That is a full moon, not a sun. It stands for peace, love and calm.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/australia-oceania/ps.json#L613",
+     "dishes": []
+    },
+    {
+     "id": "in-papua-new-guinea",
+     "name": "Papua New Guinea",
+     "nation": "Papua New Guinean",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "pg",
+     "lore": "A bird of paradise soars over the Southern Cross.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/east-n-southeast-asia/pp.json#L641",
+     "dishes": []
+    },
+    {
+     "id": "in-samoa",
+     "name": "Samoa",
+     "nation": "Samoan",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "ws",
+     "lore": "The five white stars are the Southern Cross.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/australia-oceania/ws.json#L610",
+     "dishes": []
+    },
+    {
+     "id": "in-solomon-islands",
+     "name": "Solomon Islands",
+     "nation": "Solomon Islander",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "sb",
+     "lore": "Five stars for the main island groups, with sunshine between the sea and the land.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/australia-oceania/bp.json#L573",
+     "dishes": []
+    },
+    {
+     "id": "in-tonga",
+     "name": "Tonga",
+     "nation": "Tongan",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "to",
+     "lore": "The red cross on white stands for the country's Christian faith.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/australia-oceania/tn.json#L615",
+     "dishes": []
+    },
+    {
+     "id": "in-tuvalu",
+     "name": "Tuvalu",
+     "nation": "Tuvaluan",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "tv",
+     "lore": "The nine stars are a map, one for each atoll.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/australia-oceania/tv.json#L581",
+     "dishes": []
     }
    ]
   },
@@ -696,84 +2007,211 @@
    "id": "northern-europe",
    "name": "Northern Europe",
    "dish": "🐟",
-   "have": [
+   "places": [
     {
+     "id": "in-denmark",
      "name": "Denmark",
+     "nation": "Danish",
      "words": "danish",
-     "link": "#wb-danish",
-     "count": 8
+     "count": 8,
+     "found": true,
+     "flag": "dk",
+     "lore": "One of the oldest national flags there is. Legend says it fell from the sky during a battle.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/da.json#L662",
+     "dishes": [],
+     "book": "wb-danish",
+     "title": "Wikibooks Cookbook: Danish recipes"
     },
     {
+     "id": "in-england",
      "name": "England",
+     "nation": "English",
      "words": "english britain uk",
-     "link": "#wb-english",
-     "count": 45
+     "count": 45,
+     "found": true,
+     "flag": "gb-eng",
+     "lore": "The red cross belongs to Saint George, the patron saint of England.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/uk.json#L680",
+     "dishes": [],
+     "book": "wb-english",
+     "title": "Wikibooks Cookbook: English recipes"
     },
     {
+     "id": "in-estonia",
      "name": "Estonia",
+     "nation": "Estonian",
      "words": "estonian",
-     "link": "https://en.wikibooks.org/wiki/Category:Estonian_recipes",
-     "count": 1
+     "count": 1,
+     "found": true,
+     "flag": "ee",
+     "lore": "White is for birch bark, snow and nights lit by the midnight sun.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/en.json#L650",
+     "dishes": [
+      {
+       "name": "Egg Butter",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Egg_Butter"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Estonian_recipes"
     },
     {
+     "id": "in-finland",
      "name": "Finland",
+     "nation": "Finnish",
      "words": "finnish",
-     "link": "https://en.wikibooks.org/wiki/Category:Finnish_recipes",
-     "count": 7
+     "count": 7,
+     "found": true,
+     "flag": "fi",
+     "lore": "Blue for thousands of lakes, white for the snow.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/fi.json#L657",
+     "dishes": [
+      {
+       "name": "Maitorieska",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Maitorieska_(Finnish_Barley_Flatbread)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Finnish_recipes"
     },
     {
+     "id": "in-iceland",
      "name": "Iceland",
+     "nation": "Icelandic",
      "words": "icelandic",
-     "link": "https://en.wikibooks.org/wiki/Category:Icelandic_recipes",
-     "count": 1
+     "count": 1,
+     "found": true,
+     "flag": "is",
+     "lore": "Red for the volcanoes, white for the ice and blue for the ocean.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/ic.json#L626",
+     "dishes": [
+      {
+       "name": "Rosehip Soup",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Rosehip_Soup"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Icelandic_recipes"
     },
     {
+     "id": "in-ireland",
      "name": "Ireland",
+     "nation": "Irish",
      "words": "irish",
-     "link": "#wb-irish",
-     "count": 13
+     "count": 13,
+     "found": true,
+     "flag": "ie",
+     "lore": "White is read as a lasting truce between the green tradition and the orange one.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/ei.json#L666",
+     "dishes": [],
+     "book": "wb-irish",
+     "title": "Wikibooks Cookbook: Irish recipes"
     },
     {
-     "name": "Lithuania",
-     "words": "lithuanian",
-     "link": "https://en.wikibooks.org/wiki/Category:Lithuanian_recipes",
-     "count": 2
-    },
-    {
-     "name": "Northern Ireland",
-     "words": "northern irish ulster uk",
-     "link": "https://en.wikibooks.org/wiki/Category:Northern_Irish_recipes",
-     "count": 3
-    },
-    {
-     "name": "Norway",
-     "words": "norwegian",
-     "link": "#wb-norwegian",
-     "count": 5
-    },
-    {
-     "name": "Scotland",
-     "words": "scottish uk",
-     "link": "#wb-scottish",
-     "count": 12
-    },
-    {
-     "name": "Sweden",
-     "words": "swedish",
-     "link": "#wb-swedish",
-     "count": 12
-    },
-    {
-     "name": "Wales",
-     "words": "welsh uk",
-     "link": "https://en.wikibooks.org/wiki/Category:Welsh_recipes",
-     "count": 6
-    }
-   ],
-   "looking": [
-    {
+     "id": "in-latvia",
      "name": "Latvia",
-     "words": ""
+     "nation": "Latvian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "lv",
+     "lore": "A chronicle from around 1280 already describes a red banner with a white stripe.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/lg.json#L620",
+     "dishes": [],
+     "guide": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_Latvia"
+    },
+    {
+     "id": "in-lithuania",
+     "name": "Lithuania",
+     "nation": "Lithuanian",
+     "words": "lithuanian",
+     "count": 2,
+     "found": true,
+     "flag": "lt",
+     "lore": "Yellow for the sun on golden fields, green for the forests.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/lh.json#L648",
+     "dishes": [
+      {
+       "name": "Kugelis",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Kugelis_(Lithuanian_Baked_Potato_Pudding)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Lithuanian_recipes"
+    },
+    {
+     "id": "in-northern-ireland",
+     "name": "Northern Ireland",
+     "nation": "Northern Irish",
+     "words": "northern irish ulster uk",
+     "count": 3,
+     "found": true,
+     "flag": "gb-nir",
+     "dishes": [
+      {
+       "name": "Champ",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Champ_(Irish_Mashed_Potato_with_Scallion)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Northern_Irish_recipes"
+    },
+    {
+     "id": "in-norway",
+     "name": "Norway",
+     "nation": "Norwegian",
+     "words": "norwegian",
+     "count": 5,
+     "found": true,
+     "flag": "no",
+     "lore": "The colors remember old unions: red and white from Denmark, blue from Sweden.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/no.json#L668",
+     "dishes": [],
+     "book": "wb-norwegian",
+     "title": "Wikibooks Cookbook: Norwegian recipes"
+    },
+    {
+     "id": "in-scotland",
+     "name": "Scotland",
+     "nation": "Scottish",
+     "words": "scottish uk",
+     "count": 12,
+     "found": true,
+     "flag": "gb-sct",
+     "lore": "The white cross belongs to Saint Andrew, the patron saint of Scotland.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/uk.json#L680",
+     "dishes": [],
+     "book": "wb-scottish",
+     "title": "Wikibooks Cookbook: Scottish recipes"
+    },
+    {
+     "id": "in-sweden",
+     "name": "Sweden",
+     "nation": "Swedish",
+     "words": "swedish",
+     "count": 12,
+     "found": true,
+     "flag": "se",
+     "lore": "Blue and gold come from the Swedish coat of arms.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/sw.json#L656",
+     "dishes": [],
+     "book": "wb-swedish",
+     "title": "Wikibooks Cookbook: Swedish recipes"
+    },
+    {
+     "id": "in-wales",
+     "name": "Wales",
+     "nation": "Welsh",
+     "words": "welsh uk",
+     "count": 6,
+     "found": true,
+     "flag": "gb-wls",
+     "dishes": [
+      {
+       "name": "Welsh Cakes",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Welsh_Cakes"
+      },
+      {
+       "name": "Welsh Rarebit",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Welsh_Rarebit"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Welsh_recipes"
     }
    ]
   },
@@ -781,56 +2219,160 @@
    "id": "western-europe",
    "name": "Western Europe",
    "dish": "🧀",
-   "have": [
+   "places": [
     {
+     "id": "in-austria",
      "name": "Austria",
+     "nation": "Austrian",
      "words": "austrian",
-     "link": "https://en.wikibooks.org/wiki/Category:Austrian_recipes",
-     "count": 30
+     "count": 30,
+     "found": true,
+     "flag": "at",
+     "lore": "Legend says a duke's white coat was stained in battle in 1191, except for the band under his sash.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/au.json#L668",
+     "dishes": [
+      {
+       "name": "Kaiserschmarrn",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Kaiserschmarrn_(Austrian_Shredded_Pancake)"
+      },
+      {
+       "name": "Buchteln",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Buchteln_(Austrian_Sweet_Buns)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Austrian_recipes"
     },
     {
+     "id": "in-belgium",
      "name": "Belgium",
+     "nation": "Belgian",
      "words": "belgian",
-     "link": "https://en.wikibooks.org/wiki/Category:Belgian_recipes",
-     "count": 5
+     "count": 5,
+     "found": true,
+     "flag": "be",
+     "lore": "The black, yellow and red come from a duke's coat of arms: a yellow lion with red claws.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/be.json#L682",
+     "dishes": [
+      {
+       "name": "Waterzooi",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Waterzooi"
+      },
+      {
+       "name": "Stoofvlees",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Stoofvlees_(Flemish_Beef_Stew)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Belgian_recipes"
     },
     {
-     "name": "France",
-     "words": "french",
-     "link": "#wb-french",
-     "count": 68
-    },
-    {
-     "name": "Germany",
-     "words": "german",
-     "link": "#wb-german",
-     "count": 23
-    },
-    {
+     "id": "in-netherlands",
      "name": "Netherlands",
+     "nation": "Dutch",
      "words": "dutch holland",
-     "link": "https://en.wikibooks.org/wiki/Category:Dutch_recipes",
-     "count": 7
+     "count": 7,
+     "found": true,
+     "flag": "nl",
+     "lore": "The top stripe used to be orange, but the dye kept turning red. In the end they kept the red.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/nl.json#L699",
+     "dishes": [
+      {
+       "name": "Hutspot",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Hutspot_(Dutch_Mashed_Vegetables)"
+      },
+      {
+       "name": "Hachee",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Hachee_(Dutch_Beef_Stew)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Dutch_recipes"
     },
     {
-     "name": "Switzerland",
-     "words": "swiss",
-     "link": "https://en.wikibooks.org/wiki/Category:Swiss_recipes",
-     "count": 3
-    }
-   ],
-   "looking": [
+     "id": "in-france",
+     "name": "France",
+     "nation": "French",
+     "words": "french",
+     "count": 68,
+     "found": true,
+     "flag": "fr",
+     "lore": "For its first four years the order was the other way around: red, white, blue.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/fr.json#L733",
+     "dishes": [],
+     "shelf": "french",
+     "books": 8
+    },
     {
+     "id": "in-germany",
+     "name": "Germany",
+     "nation": "German",
+     "words": "german",
+     "count": 23,
+     "found": true,
+     "flag": "de",
+     "lore": "The colors go back to a black eagle with a red beak on gold, on a medieval emperor's banner.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/gm.json#L701",
+     "dishes": [],
+     "shelf": "german",
+     "books": 4
+    },
+    {
+     "id": "in-liechtenstein",
      "name": "Liechtenstein",
-     "words": ""
+     "nation": "Liechtensteiner",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "li",
+     "lore": "The crown was added in 1937, to tell it apart from Haiti's flag.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/ls.json#L507",
+     "dishes": []
     },
     {
+     "id": "in-luxembourg",
      "name": "Luxembourg",
-     "words": ""
+     "nation": "Luxembourgish",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "lu",
+     "lore": "The colors come from the Grand Duke's coat of arms.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/lu.json#L628",
+     "dishes": [],
+     "guide": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_Luxembourg"
     },
     {
+     "id": "in-monaco",
      "name": "Monaco",
-     "words": ""
+     "nation": "Monégasque",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "mc",
+     "lore": "The Grimaldi family's colors, in use since 1339.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/mn.json#L534",
+     "dishes": [],
+     "guide": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_Monaco"
+    },
+    {
+     "id": "in-switzerland",
+     "name": "Switzerland",
+     "nation": "Swiss",
+     "words": "swiss",
+     "count": 3,
+     "found": true,
+     "flag": "ch",
+     "lore": "In 1863 the Red Cross took this flag and swapped the colors.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/sz.json#L685",
+     "dishes": [
+      {
+       "name": "Rosti",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Rosti_(Swiss_Potato_Patties)"
+      },
+      {
+       "name": "Fondue Neuchateloise",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Fondue_Neuchateloise"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Swiss_recipes"
     }
    ]
   },
@@ -838,96 +2380,258 @@
    "id": "southern-europe",
    "name": "Southern Europe",
    "dish": "🫒",
-   "have": [
+   "places": [
     {
+     "id": "in-albania",
      "name": "Albania",
+     "nation": "Albanian",
      "words": "albanian",
-     "link": "https://en.wikibooks.org/wiki/Category:Albanian_recipes",
-     "count": 14
+     "count": 14,
+     "found": true,
+     "flag": "al",
+     "lore": "Albanians call themselves the sons of the eagle, and here is the eagle, with two heads.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/al.json#L675",
+     "dishes": [
+      {
+       "name": "Albanian Vegetable Pie",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Albanian_Vegetable_Pie"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Albanian_recipes"
     },
     {
-     "name": "Croatia",
-     "words": "croatian",
-     "link": "https://en.wikibooks.org/wiki/Category:Croatian_recipes",
-     "count": 1
-    },
-    {
-     "name": "Gibraltar",
-     "words": "gibraltarian",
-     "link": "https://en.wikibooks.org/wiki/Category:Gibraltarian_recipes",
-     "count": 8
-    },
-    {
-     "name": "Greece",
-     "words": "greek",
-     "link": "#wb-greek",
-     "count": 17
-    },
-    {
-     "name": "Italy",
-     "words": "italian",
-     "link": "#wb-italian",
-     "count": 123
-    },
-    {
-     "name": "Malta",
-     "words": "maltese",
-     "link": "https://en.wikibooks.org/wiki/Category:Maltese_recipes",
-     "count": 2
-    },
-    {
-     "name": "Portugal",
-     "words": "portuguese",
-     "link": "https://en.wikibooks.org/wiki/Category:Portuguese_recipes",
-     "count": 4
-    },
-    {
-     "name": "Serbia",
-     "words": "serbian",
-     "link": "https://en.wikibooks.org/wiki/Category:Serbian_recipes",
-     "count": 2
-    },
-    {
-     "name": "Slovenia",
-     "words": "slovenian",
-     "link": "https://en.wikibooks.org/wiki/Category:Slovenian_recipes",
-     "count": 2
-    },
-    {
-     "name": "Spain",
-     "words": "spanish",
-     "link": "#wb-spanish",
-     "count": 23
-    }
-   ],
-   "looking": [
-    {
+     "id": "in-andorra",
      "name": "Andorra",
-     "words": ""
+     "nation": "Andorran",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "ad",
+     "lore": "Blue and red from France, red and yellow from Spain: the two neighbors who protected it.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/an.json#L572",
+     "dishes": []
     },
     {
+     "id": "in-bosnia-and-herzegovina",
      "name": "Bosnia and Herzegovina",
-     "words": ""
+     "nation": "Bosnian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "ba",
+     "lore": "The yellow triangle is roughly the shape of the country.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/bk.json#L656",
+     "dishes": []
     },
     {
+     "id": "in-croatia",
+     "name": "Croatia",
+     "nation": "Croatian",
+     "words": "croatian",
+     "count": 1,
+     "found": true,
+     "flag": "hr",
+     "lore": "The crown over the checkerboard is five small shields, one for each historic region.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/hr.json#L626",
+     "dishes": [
+      {
+       "name": "Arambasici",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Arambasici_(Croatian_Sour_Cabbage_Rolls)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Croatian_recipes"
+    },
+    {
+     "id": "in-gibraltar",
+     "name": "Gibraltar",
+     "nation": "Gibraltarian",
+     "words": "gibraltarian",
+     "count": 8,
+     "found": true,
+     "flag": "gi",
+     "lore": "The key hanging from the castle is the key to the Mediterranean.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/gi.json#L425",
+     "dishes": [
+      {
+       "name": "Calentita",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Calentita_(Gibraltarian_Chickpea_Bread)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Gibraltarian_recipes"
+    },
+    {
+     "id": "in-greece",
+     "name": "Greece",
+     "nation": "Greek",
+     "words": "greek",
+     "count": 17,
+     "found": true,
+     "flag": "gr",
+     "lore": "The exact shade of blue has never been set, so it has drifted from light to dark over the years.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/gr.json#L652",
+     "dishes": [],
+     "shelf": "greek",
+     "books": 1
+    },
+    {
+     "id": "in-italy",
+     "name": "Italy",
+     "nation": "Italian",
+     "words": "italian",
+     "count": 123,
+     "found": true,
+     "flag": "it",
+     "lore": "Red and white from Milan, plus the green of its civic guard's uniforms.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/it.json#L702",
+     "dishes": [],
+     "shelf": "italian",
+     "books": 7
+    },
+    {
+     "id": "in-kosovo",
      "name": "Kosovo",
-     "words": ""
+     "nation": "Kosovar",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "xk",
+     "lore": "A gold map of the country, with six stars for its major ethnic groups.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/kv.json#L484",
+     "dishes": []
     },
     {
-     "name": "Montenegro",
-     "words": ""
-    },
-    {
+     "id": "in-north-macedonia",
      "name": "North Macedonia",
-     "words": ""
+     "nation": "Macedonian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "mk",
+     "lore": "The gold sun has a name: the Sun of Liberty.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/mk.json#L634",
+     "dishes": []
     },
     {
+     "id": "in-malta",
+     "name": "Malta",
+     "nation": "Maltese",
+     "words": "maltese",
+     "count": 2,
+     "found": true,
+     "flag": "mt",
+     "lore": "The cross in the corner is the George Cross, awarded to the islanders for bravery in World War II.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/mt.json#L621",
+     "dishes": [
+      {
+       "name": "Maltese Rabbit Stew",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Maltese_Rabbit_Stew_(Stuffat_tal-Fenek)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Maltese_recipes"
+    },
+    {
+     "id": "in-montenegro",
+     "name": "Montenegro",
+     "nation": "Montenegrin",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "me",
+     "lore": "The two-headed eagle stands for church and state together.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/mj.json#L658",
+     "dishes": []
+    },
+    {
+     "id": "in-portugal",
+     "name": "Portugal",
+     "nation": "Portuguese",
+     "words": "portuguese",
+     "count": 4,
+     "found": true,
+     "flag": "pt",
+     "lore": "The round gold frame behind the shield is an armillary sphere.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/po.json#L656",
+     "dishes": [
+      {
+       "name": "Salt Cod and Potato Casserole",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Salt_Cod_and_Potato_Casserole_(Bacalhau_à_Gomes_de_Sá)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Portuguese_recipes"
+    },
+    {
+     "id": "in-san-marino",
      "name": "San Marino",
-     "words": ""
+     "nation": "Sammarinese",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "sm",
+     "lore": "Three towers for the three castles on Mount Titano.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/sm.json#L523",
+     "dishes": []
     },
     {
+     "id": "in-serbia",
+     "name": "Serbia",
+     "nation": "Serbian",
+     "words": "serbian",
+     "count": 2,
+     "found": true,
+     "flag": "rs",
+     "lore": "Nobody is quite sure where the four curved white symbols on the shield came from.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/ri.json#L675",
+     "dishes": [
+      {
+       "name": "Proja",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Proja_(Serbian_Cornbread)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Serbian_recipes"
+    },
+    {
+     "id": "in-slovenia",
+     "name": "Slovenia",
+     "nation": "Slovenian",
+     "words": "slovenian",
+     "count": 2,
+     "found": true,
+     "flag": "si",
+     "lore": "The white peak is Triglav, the highest mountain in the country.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/si.json#L660",
+     "dishes": [
+      {
+       "name": "Poticza",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Poticza"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Slovenian_recipes"
+    },
+    {
+     "id": "in-spain",
+     "name": "Spain",
+     "nation": "Spanish",
+     "words": "spanish",
+     "count": 23,
+     "found": true,
+     "flag": "es",
+     "lore": "The two columns are the Pillars of Hercules, one on each side of the Strait of Gibraltar.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/sp.json#L706",
+     "dishes": [],
+     "shelf": "spanish",
+     "books": 5
+    },
+    {
+     "id": "in-vatican-city",
      "name": "Vatican City",
-     "words": ""
+     "nation": "Vatican",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "va",
+     "lore": "The crossed keys belong to Saint Peter.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/vt.json#L324",
+     "dishes": []
     }
    ]
   },
@@ -935,62 +2639,179 @@
    "id": "eastern-europe",
    "name": "Eastern Europe",
    "dish": "🥔",
-   "have": [
+   "places": [
     {
-     "name": "Bulgaria",
-     "words": "bulgarian",
-     "link": "https://en.wikibooks.org/wiki/Category:Bulgarian_recipes",
-     "count": 13
-    },
-    {
-     "name": "Czech Republic",
-     "words": "czechia czech bohemian",
-     "link": "https://en.wikibooks.org/wiki/Category:Czech_recipes",
-     "count": 3
-    },
-    {
-     "name": "Hungary",
-     "words": "hungarian",
-     "link": "#wb-hungarian",
-     "count": 12
-    },
-    {
-     "name": "Poland",
-     "words": "polish",
-     "link": "#wb-polish",
-     "count": 13
-    },
-    {
-     "name": "Romania",
-     "words": "romanian",
-     "link": "https://en.wikibooks.org/wiki/Category:Romanian_recipes",
-     "count": 6
-    },
-    {
-     "name": "Russia",
-     "words": "russian",
-     "link": "#wb-russian",
-     "count": 12
-    },
-    {
-     "name": "Ukraine",
-     "words": "ukrainian",
-     "link": "https://en.wikibooks.org/wiki/Category:Ukrainian_recipes",
-     "count": 4
-    }
-   ],
-   "looking": [
-    {
+     "id": "in-belarus",
      "name": "Belarus",
-     "words": ""
+     "nation": "Belarusian",
+     "words": "",
+     "count": 1,
+     "found": true,
+     "flag": "by",
+     "lore": "The pattern down the side is a traditional Belarusian design.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/bo.json#L685",
+     "dishes": [
+      {
+       "name": "Vareniki",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Vareniki"
+      }
+     ]
     },
     {
+     "id": "in-bulgaria",
+     "name": "Bulgaria",
+     "nation": "Bulgarian",
+     "words": "bulgarian",
+     "count": 13,
+     "found": true,
+     "flag": "bg",
+     "lore": "It began in 1879 as the Russian flag with green in place of blue.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/bu.json#L649",
+     "dishes": [
+      {
+       "name": "Snezhanka",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Snezhanka_(Bulgarian_Cucumber_and_Yogurt_Salad)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Bulgarian_recipes"
+    },
+    {
+     "id": "in-czech-republic",
+     "name": "Czech Republic",
+     "nation": "Czech",
+     "words": "czechia czech bohemian",
+     "count": 3,
+     "found": true,
+     "flag": "cz",
+     "lore": "White and red from Bohemia, with blue from Moravia.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/ez.json#L679",
+     "dishes": [
+      {
+       "name": "Kyselo",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Kyselo_(Czech_Sourdough_Mushroom_Soup)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Czech_recipes"
+    },
+    {
+     "id": "in-hungary",
+     "name": "Hungary",
+     "nation": "Hungarian",
+     "words": "hungarian",
+     "count": 12,
+     "found": true,
+     "flag": "hu",
+     "lore": "Folklore says red for strength, white for faithfulness and green for hope.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/hu.json#L656",
+     "dishes": [],
+     "book": "wb-hungarian",
+     "title": "Wikibooks Cookbook: Hungarian recipes"
+    },
+    {
+     "id": "in-moldova",
      "name": "Moldova",
-     "words": ""
+     "nation": "Moldovan",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "md",
+     "lore": "The horned head on the shield is an aurochs, a kind of wild ox.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/md.json#L638",
+     "dishes": [],
+     "guide": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_Moldova"
     },
     {
+     "id": "in-poland",
+     "name": "Poland",
+     "nation": "Polish",
+     "words": "polish",
+     "count": 13,
+     "found": true,
+     "flag": "pl",
+     "lore": "The colors come from the national emblem, a white eagle on red.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/pl.json#L709",
+     "dishes": [],
+     "book": "wb-polish",
+     "title": "Wikibooks Cookbook: Polish recipes"
+    },
+    {
+     "id": "in-romania",
+     "name": "Romania",
+     "nation": "Romanian",
+     "words": "romanian",
+     "count": 6,
+     "found": true,
+     "flag": "ro",
+     "lore": "Two principalities, Walachia and Moldavia, put their colors together when they united in 1862.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/ro.json#L727",
+     "dishes": [
+      {
+       "name": "Sarmale",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Sarmale_(Romanian_Cabbage_Rolls)"
+      },
+      {
+       "name": "Zacusca",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Zacusca_(Romanian_Vegetable_Spread)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Romanian_recipes"
+    },
+    {
+     "id": "in-russia",
+     "name": "Russia",
+     "nation": "Russian",
+     "words": "russian",
+     "count": 12,
+     "found": true,
+     "flag": "ru",
+     "lore": "It began as a flag for ships, when Russia built its first navy.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-asia/rs.json#L739",
+     "dishes": [],
+     "book": "wb-russian",
+     "title": "Wikibooks Cookbook: Russian recipes"
+    },
+    {
+     "id": "in-slovakia",
      "name": "Slovakia",
-     "words": ""
+     "nation": "Slovak",
+     "words": "",
+     "count": 2,
+     "found": true,
+     "flag": "sk",
+     "lore": "The shield shows a double cross standing on three blue hills.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/lo.json#L646",
+     "dishes": [
+      {
+       "name": "Bryndzové Halušky",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Bryndzové_Halušky_(Slovak_Dumplings_with_Cheese)"
+      },
+      {
+       "name": "Nut Roll",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Nut_Roll"
+      }
+     ]
+    },
+    {
+     "id": "in-ukraine",
+     "name": "Ukraine",
+     "nation": "Ukrainian",
+     "words": "ukrainian",
+     "count": 4,
+     "found": true,
+     "flag": "ua",
+     "lore": "People often see a field of grain under a blue sky.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/europe/up.json#L677",
+     "dishes": [
+      {
+       "name": "Borscht",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Borscht"
+      },
+      {
+       "name": "Cabbage Rolls in Tomato Sauce",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Cabbage_Rolls_in_Tomato_Sauce_(Holubtsi)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Ukrainian_recipes"
     }
    ]
   },
@@ -998,66 +2819,183 @@
    "id": "north-america",
    "name": "North America",
    "dish": "🌮",
-   "have": [
+   "places": [
     {
-     "name": "Canada",
-     "words": "canadian",
-     "link": "https://en.wikibooks.org/wiki/Category:Canadian_recipes",
-     "count": 17
-    },
-    {
-     "name": "Costa Rica",
-     "words": "costa rican",
-     "link": "https://en.wikibooks.org/wiki/Category:Costa_Rican_recipes",
-     "count": 1
-    },
-    {
-     "name": "El Salvador",
-     "words": "salvadoran",
-     "link": "https://en.wikibooks.org/wiki/Category:Salvadoran_recipes",
-     "count": 1
-    },
-    {
-     "name": "Mexico",
-     "words": "mexican",
-     "link": "#wb-mexican",
-     "count": 50
-    },
-    {
-     "name": "Native American",
-     "words": "indigenous first nations chickasaw",
-     "link": "https://en.wikibooks.org/wiki/Category:Native_American_recipes",
-     "count": 21
-    },
-    {
-     "name": "Panama",
-     "words": "panamanian",
-     "link": "https://en.wikibooks.org/wiki/Category:Panamanian_recipes",
-     "count": 1
-    },
-    {
+     "id": "in-united-states",
      "name": "United States",
+     "nation": "American",
      "words": "american usa",
-     "link": "#american",
-     "count": 0
-    }
-   ],
-   "looking": [
+     "count": 0,
+     "found": true,
+     "flag": "us",
+     "lore": "Fifty stars for the states, thirteen stripes for the first colonies. Its nickname is Old Glory.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/north-america/us.json#L681",
+     "dishes": [],
+     "shelf": "american",
+     "books": 12
+    },
     {
+     "id": "in-belize",
      "name": "Belize",
-     "words": ""
+     "nation": "Belizean",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "bz",
+     "lore": "The only national flag with people on it: two workers in front of a mahogany tree.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/bh.json#L664",
+     "dishes": []
     },
     {
+     "id": "in-canada",
+     "name": "Canada",
+     "nation": "Canadian",
+     "words": "canadian",
+     "count": 17,
+     "found": true,
+     "flag": "ca",
+     "lore": "The maple leaf has 11 points. Count them.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/north-america/ca.json#L699",
+     "dishes": [
+      {
+       "name": "Butter Tart",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Butter_Tart"
+      },
+      {
+       "name": "French Canadian Shepherd's Pie",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:French_Canadian_Shepherd's_Pie_(Pâté_Chinois)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Canadian_recipes"
+    },
+    {
+     "id": "in-costa-rica",
+     "name": "Costa Rica",
+     "nation": "Costa Rican",
+     "words": "costa rican",
+     "count": 1,
+     "found": true,
+     "flag": "cr",
+     "lore": "The red stripe was added in 1848, inspired by the revolutions in Europe and the French flag.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/cs.json#L643",
+     "dishes": [
+      {
+       "name": "Gallo Pinto",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Gallo_Pinto_(Costa_Rican_Rice_and_Beans)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Costa_Rican_recipes"
+    },
+    {
+     "id": "in-guatemala",
      "name": "Guatemala",
-     "words": ""
+     "nation": "Guatemalan",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "gt",
+     "lore": "The green and red bird is a quetzal, the national bird, beside the date of independence.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/gt.json#L669",
+     "dishes": []
     },
     {
+     "id": "in-honduras",
      "name": "Honduras",
-     "words": ""
+     "nation": "Honduran",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "hn",
+     "lore": "Five stars for the five countries that once formed one Central American republic.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/ho.json#L665",
+     "dishes": []
     },
     {
+     "id": "in-mexico",
+     "name": "Mexico",
+     "nation": "Mexican",
+     "words": "mexican",
+     "count": 50,
+     "found": true,
+     "flag": "mx",
+     "lore": "An eagle on a cactus, with a snake in its beak.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/north-america/mx.json#L755",
+     "dishes": [],
+     "shelf": "mexican",
+     "books": 3
+    },
+    {
+     "id": "in-native-american",
+     "name": "Native American",
+     "nation": "Native American",
+     "words": "indigenous first nations chickasaw",
+     "count": 21,
+     "found": true,
+     "icon": "🌽",
+     "dishes": [
+      {
+       "name": "Three Sisters Soup",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Three_Sisters_Soup"
+      },
+      {
+       "name": "Fry Bread I",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Fry_Bread_I"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Native_American_recipes"
+    },
+    {
+     "id": "in-nicaragua",
      "name": "Nicaragua",
-     "words": ""
+     "nation": "Nicaraguan",
+     "words": "",
+     "count": 1,
+     "found": true,
+     "flag": "ni",
+     "lore": "The white is the land, and the blue on each side is an ocean and a sea.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/nu.json#L598",
+     "dishes": [
+      {
+       "name": "Gallo Pinto",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Gallo_Pinto_(Costa_Rican_Rice_and_Beans)"
+      }
+     ]
+    },
+    {
+     "id": "in-panama",
+     "name": "Panama",
+     "nation": "Panamanian",
+     "words": "panamanian",
+     "count": 1,
+     "found": true,
+     "flag": "pa",
+     "lore": "Blue and red were the two main political parties. White is the peace between them.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/pm.json#L648",
+     "dishes": [
+      {
+       "name": "Panamanian Ropa Vieja",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Panamanian_Ropa_Vieja"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Panamanian_recipes"
+    },
+    {
+     "id": "in-el-salvador",
+     "name": "El Salvador",
+     "nation": "Salvadoran",
+     "words": "salvadoran",
+     "count": 1,
+     "found": true,
+     "flag": "sv",
+     "lore": "The two blue bands are the Pacific Ocean and the Caribbean Sea.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/es.json#L655",
+     "dishes": [
+      {
+       "name": "Pupusas",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Pupusas"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Salvadoran_recipes"
     }
    ]
   },
@@ -1065,74 +3003,202 @@
    "id": "caribbean-islands",
    "name": "Caribbean islands",
    "dish": "🥥",
-   "have": [
+   "places": [
     {
-     "name": "Cuba",
-     "words": "cuban",
-     "link": "#wb-cuban",
-     "count": 6
-    },
-    {
-     "name": "Dominican Republic",
-     "words": "dominican",
-     "link": "https://en.wikibooks.org/wiki/Category:Dominican_recipes",
-     "count": 3
-    },
-    {
-     "name": "Jamaica",
-     "words": "jamaican",
-     "link": "#wb-jamaican",
-     "count": 10
-    },
-    {
-     "name": "Puerto Rico",
-     "words": "puerto rican",
-     "link": "#wb-puerto-rican",
-     "count": 13
-    },
-    {
-     "name": "Trinidad and Tobago",
-     "words": "trinidadian tobagonian",
-     "link": "https://en.wikibooks.org/wiki/Category:Trinidadian_and_Tobagonian_recipes",
-     "count": 6
-    }
-   ],
-   "looking": [
-    {
+     "id": "in-antigua-and-barbuda",
      "name": "Antigua and Barbuda",
-     "words": ""
+     "nation": "Antiguan",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "ag",
+     "lore": "The sun is the dawn of a new era, and the V shape stands for victory.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/ac.json#L589",
+     "dishes": []
     },
     {
+     "id": "in-bahamas",
      "name": "Bahamas",
-     "words": ""
+     "nation": "Bahamian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "bs",
+     "lore": "A golden beach between two strips of blue-green sea.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/bf.json#L578",
+     "dishes": [],
+     "guide": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_the_Bahamas"
     },
     {
+     "id": "in-barbados",
      "name": "Barbados",
-     "words": ""
+     "nation": "Bajan",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "bb",
+     "lore": "The broken trident is a break with the past.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/bb.json#L602",
+     "dishes": []
     },
     {
+     "id": "in-cuba",
+     "name": "Cuba",
+     "nation": "Cuban",
+     "words": "cuban",
+     "count": 6,
+     "found": true,
+     "flag": "cu",
+     "lore": "The star is called the Lone Star, and it was inspired by the flag of Texas.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/cu.json#L671",
+     "dishes": [],
+     "book": "wb-cuban",
+     "title": "Wikibooks Cookbook: Cuban recipes"
+    },
+    {
+     "id": "in-dominican-republic",
+     "name": "Dominican Republic",
+     "nation": "Dominican",
+     "words": "dominican",
+     "count": 3,
+     "found": true,
+     "flag": "do",
+     "lore": "There is an open Bible on the shield.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/dr.json#L700",
+     "dishes": [
+      {
+       "name": "Habichuela con Dulce",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Habichuela_con_Dulce_(Dominican_Sweet_Beans)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Dominican_recipes"
+    },
+    {
+     "id": "in-dominica",
      "name": "Dominica",
-     "words": ""
+     "nation": "Dominican (Dominica)",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "dm",
+     "lore": "That is a Sisserou parrot, in a ring of ten stars for the ten parishes.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/do.json#L528",
+     "dishes": []
     },
     {
+     "id": "in-grenada",
      "name": "Grenada",
-     "words": ""
+     "nation": "Grenadian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "gd",
+     "lore": "The little yellow and red shape on the left is a nutmeg. A flag with a spice on it.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/gj.json#L565",
+     "dishes": []
     },
     {
+     "id": "in-haiti",
      "name": "Haiti",
-     "words": ""
+     "nation": "Haitian",
+     "words": "",
+     "count": 1,
+     "found": true,
+     "flag": "ht",
+     "lore": "Blue and red were taken from the French flag, for the union of the people.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/ha.json#L685",
+     "dishes": [
+      {
+       "name": "Soup Joumou",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Soup_Joumou_(Haitian_Beef_and_Squash_Soup)"
+      }
+     ]
     },
     {
+     "id": "in-jamaica",
+     "name": "Jamaica",
+     "nation": "Jamaican",
+     "words": "jamaican",
+     "count": 10,
+     "found": true,
+     "flag": "jm",
+     "lore": "Green for hope and farming, black for hardship overcome, yellow for sunshine.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/jm.json#L651",
+     "dishes": [],
+     "book": "wb-jamaican",
+     "title": "Wikibooks Cookbook: Jamaican recipes"
+    },
+    {
+     "id": "in-saint-kitts-and-nevis",
      "name": "Saint Kitts and Nevis",
-     "words": ""
+     "nation": "Kittitian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "kn",
+     "lore": "Two stars, one for each island.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/sc.json#L528",
+     "dishes": []
     },
     {
+     "id": "in-puerto-rico",
+     "name": "Puerto Rico",
+     "nation": "Puerto Rican",
+     "words": "puerto rican",
+     "count": 13,
+     "found": true,
+     "flag": "pr",
+     "lore": "It is Cuba's flag with the colors of the stripes and the triangle swapped.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/rq.json#L547",
+     "dishes": [],
+     "book": "wb-puerto-rican",
+     "title": "Wikibooks Cookbook: Puerto Rican recipes"
+    },
+    {
+     "id": "in-saint-lucia",
      "name": "Saint Lucia",
-     "words": ""
+     "nation": "Saint Lucian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "lc",
+     "lore": "The triangles are the Pitons, two cone-shaped peaks on the island.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/st.json#L610",
+     "dishes": []
     },
     {
+     "id": "in-trinidad-and-tobago",
+     "name": "Trinidad and Tobago",
+     "nation": "Trinidadian",
+     "words": "trinidadian tobagonian",
+     "count": 6,
+     "found": true,
+     "flag": "tt",
+     "lore": "Three colors for earth, water and fire.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/td.json#L630",
+     "dishes": [
+      {
+       "name": "Macaroni Pie",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Macaroni_Pie"
+      },
+      {
+       "name": "Doubles",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Doubles_(Trinidadian_Bread_with_Curried_Chickpeas)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Trinidadian_and_Tobagonian_recipes"
+    },
+    {
+     "id": "in-saint-vincent-and-the-grenadines",
      "name": "Saint Vincent and the Grenadines",
-     "words": ""
+     "nation": "Vincentian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "vc",
+     "lore": "The three diamonds form a V, for Vincent.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/vc.json#L535",
+     "dishes": []
     }
    ]
   },
@@ -1140,70 +3206,219 @@
    "id": "south-america",
    "name": "South America",
    "dish": "🫘",
-   "have": [
+   "places": [
     {
+     "id": "in-argentina",
      "name": "Argentina",
+     "nation": "Argentine",
      "words": "argentine argentinian",
-     "link": "https://en.wikibooks.org/wiki/Category:Argentine_recipes",
-     "count": 5
+     "count": 5,
+     "found": true,
+     "flag": "ar",
+     "lore": "The Sun of May has a face. It looks like Inti, the Inca god of the sun.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/ar.json#L701",
+     "dishes": [
+      {
+       "name": "Chimichurri",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Chimichurri"
+      },
+      {
+       "name": "Choripán",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Choripán_(Argentine_Chorizo_Sandwich)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Argentine_recipes"
     },
     {
-     "name": "Brazil",
-     "words": "brazilian",
-     "link": "#wb-brazilian",
-     "count": 11
-    },
-    {
-     "name": "Chile",
-     "words": "chilean",
-     "link": "https://en.wikibooks.org/wiki/Category:Chilean_recipes",
-     "count": 2
-    },
-    {
-     "name": "Colombia",
-     "words": "colombian",
-     "link": "https://en.wikibooks.org/wiki/Category:Colombian_recipes",
-     "count": 10
-    },
-    {
-     "name": "Peru",
-     "words": "peruvian",
-     "link": "#wb-peruvian",
-     "count": 10
-    },
-    {
-     "name": "Suriname",
-     "words": "surinamese",
-     "link": "https://en.wikibooks.org/wiki/Category:Surinamese_recipes",
-     "count": 3
-    },
-    {
-     "name": "Venezuela",
-     "words": "venezuelan",
-     "link": "https://en.wikibooks.org/wiki/Category:Venezuelan_recipes",
-     "count": 8
-    }
-   ],
-   "looking": [
-    {
+     "id": "in-bolivia",
      "name": "Bolivia",
-     "words": ""
+     "nation": "Bolivian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "bo",
+     "lore": "Since 2009 it flies beside a second flag, the wiphala, a square of many colors.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/bl.json#L710",
+     "dishes": []
     },
     {
+     "id": "in-brazil",
+     "name": "Brazil",
+     "nation": "Brazilian",
+     "words": "brazilian",
+     "count": 11,
+     "found": true,
+     "flag": "br",
+     "lore": "The stars are the sky over Rio de Janeiro on the morning of 15 November 1889.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/br.json#L733",
+     "dishes": [],
+     "book": "wb-brazilian",
+     "title": "Wikibooks Cookbook: Brazilian recipes"
+    },
+    {
+     "id": "in-chile",
+     "name": "Chile",
+     "nation": "Chilean",
+     "words": "chilean",
+     "count": 2,
+     "found": true,
+     "flag": "cl",
+     "lore": "White for the snowy Andes, blue for the sky.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/ci.json#L699",
+     "dishes": [
+      {
+       "name": "Empanada",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Empanada"
+      },
+      {
+       "name": "Cola de Mono",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Cola_de_Mono"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Chilean_recipes"
+    },
+    {
+     "id": "in-colombia",
+     "name": "Colombia",
+     "nation": "Colombian",
+     "words": "colombian",
+     "count": 10,
+     "found": true,
+     "flag": "co",
+     "lore": "One reading: yellow for the country's gold, blue for the sea.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/co.json#L714",
+     "dishes": [
+      {
+       "name": "Cornmeal Pancakes",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Cornmeal_Pancakes_(Arepa)"
+      },
+      {
+       "name": "Hogao",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Hogao_(Colombian_Scallion_Tomato_Sauce)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Colombian_recipes"
+    },
+    {
+     "id": "in-ecuador",
      "name": "Ecuador",
-     "words": ""
+     "nation": "Ecuadorian",
+     "words": "",
+     "count": 1,
+     "found": true,
+     "flag": "ec",
+     "lore": "The wide yellow stripe is sunshine, grain and mineral wealth.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/ec.json#L689",
+     "dishes": [
+      {
+       "name": "Shrimp and Sea Bass Ceviche",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Shrimp_and_Sea_Bass_Ceviche"
+      }
+     ]
     },
     {
+     "id": "in-guyana",
      "name": "Guyana",
-     "words": ""
+     "nation": "Guyanese",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "gy",
+     "lore": "Green for the forest, and a thin white line for the rivers.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/gy.json#L658",
+     "dishes": [],
+     "guide": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_Guyana"
     },
     {
+     "id": "in-paraguay",
      "name": "Paraguay",
-     "words": ""
+     "nation": "Paraguayan",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "py",
+     "lore": "The front and the back are different. Turn it over and you find a lion.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/pa.json#L694",
+     "dishes": []
     },
     {
+     "id": "in-peru",
+     "name": "Peru",
+     "nation": "Peruvian",
+     "words": "peruvian",
+     "count": 10,
+     "found": true,
+     "flag": "pe",
+     "lore": "The full version adds a shield with a cinchona tree, where quinine comes from.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/pe.json#L693",
+     "dishes": [],
+     "book": "wb-peruvian",
+     "title": "Wikibooks Cookbook: Peruvian recipes"
+    },
+    {
+     "id": "in-suriname",
+     "name": "Suriname",
+     "nation": "Surinamese",
+     "words": "surinamese",
+     "count": 3,
+     "found": true,
+     "flag": "sr",
+     "lore": "The yellow star stands for the unity of its peoples.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/ns.json#L635",
+     "dishes": [
+      {
+       "name": "Surinamese Chicken Pot Pie",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Surinamese_Chicken_Pot_Pie_(Pastei)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Surinamese_recipes"
+    },
+    {
+     "id": "in-uruguay",
      "name": "Uruguay",
-     "words": ""
+     "nation": "Uruguayan",
+     "words": "",
+     "count": 3,
+     "found": true,
+     "flag": "uy",
+     "lore": "Nine stripes for the nine original departments, and the same May sun as Argentina.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/uy.json#L717",
+     "dishes": [
+      {
+       "name": "Ensalada Rusa",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Ensalada_Rusa_(Uruguayan_Potato_Salad)"
+      },
+      {
+       "name": "Chivito",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Chivito_(Uruguayan_Beef_Sandwich)"
+      },
+      {
+       "name": "Faina",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Faina_(Chickpea_Flatbread)"
+      }
+     ]
+    },
+    {
+     "id": "in-venezuela",
+     "name": "Venezuela",
+     "nation": "Venezuelan",
+     "words": "venezuelan",
+     "count": 8,
+     "found": true,
+     "flag": "ve",
+     "lore": "It had seven stars until 2006, when an eighth was added.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/ve.json#L603",
+     "dishes": [
+      {
+       "name": "Hallaca",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Hallaca_(Venezuelan_Stuffed_Corn_Dough)"
+      },
+      {
+       "name": "Cachapa",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Cachapa_(Venezuelan_Corn_Pancakes)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Venezuelan_recipes"
     }
    ]
   }

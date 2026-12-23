@@ -33,14 +33,40 @@
   });
 })();
 
-// On a phone the pot holds two ladlefuls of cuisines. Stirring brings up the other one.
+// The chef's table: one part of the world after another, with the names along the edge to jump between them.
 (() => {
-  const broth = document.getElementById('broth'), stir = document.getElementById('stir');
-  if (!stir) return;
-  stir.hidden = false;
-  stir.addEventListener('click', () => {
-    const two = broth.classList.toggle('two');
-    stir.lastElementChild.textContent = two ? 'Stir back' : 'Stir for more';
-    broth.classList.remove('swirl'); void broth.offsetWidth; broth.classList.add('swirl');
-  });
+  const cloth = document.getElementById('cloth'), bar = document.getElementById('places');
+  if (!cloth) return;
+  const parts = [...cloth.children], row = bar.querySelector('.names'), names = [...row.children], turns = bar.querySelectorAll('.turn');
+  const calm = matchMedia('(prefers-reduced-motion:reduce)'), how = () => calm.matches ? 'auto' : 'smooth';
+  let at = -1;
+  const go = i => cloth.scrollTo({ left: parts[i].offsetLeft - parts[0].offsetLeft, behavior: how() });
+  const mark = () => {
+    if (!cloth.clientWidth) return;
+    const end = cloth.scrollLeft + cloth.clientWidth >= cloth.scrollWidth - 2, x = cloth.scrollLeft + parts[0].offsetLeft + 20;
+    let i = parts.findLastIndex(p => p.offsetLeft <= x); if (i < 0) i = 0;
+    turns[0].disabled = cloth.scrollLeft < 2; turns[1].disabled = end;
+    if (i === at) return; at = i;
+    names.forEach((n, k) => n.toggleAttribute('aria-current', k === i));
+    row.scrollTo({ left: names[i].offsetLeft - row.offsetLeft - (row.clientWidth - names[i].offsetWidth) / 2, behavior: how() });
+  };
+  names.forEach((n, i) => n.addEventListener('click', () => go(i)));
+  turns.forEach(t => t.addEventListener('click', () => go(Math.min(parts.length - 1, Math.max(0, at + +t.dataset.d)))));
+  cloth.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
+  // The rest of the flags load quietly once the page is up, so turning the table never shows a gap.
+  addEventListener('load', () => setTimeout(() => cloth.querySelectorAll('[loading]').forEach(i => { i.loading = 'eager'; }), 600));
+})();
+
+// The globe loads only when the World page is opened.
+(() => {
+  const ball = document.getElementById('ball');
+  if (!ball) return;
+  new IntersectionObserver((e, me) => { if (!e.some(x => x.isIntersecting)) return; me.disconnect(); const s = document.createElement('script'); s.src = 'globe.js?v=1'; document.body.append(s); }).observe(ball);
+})();
+
+// In the Compact view a country sits two dropdowns deep, so a link to one opens both.
+(() => {
+  if (!document.querySelector('.spot')) return;
+  const open = () => { const el = location.hash.startsWith('#in-') && document.getElementById(location.hash.slice(1)); if (!el) return; for (let d = el; d; d = d.parentElement.closest('details')) d.open = true; el.scrollIntoView({ block: 'nearest' }); };
+  addEventListener('hashchange', () => setTimeout(open)); addEventListener('load', () => setTimeout(open));
 })();
