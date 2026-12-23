@@ -249,7 +249,7 @@
     const h = K.holidayNow && K.holidayNow(), buy = S.shop.filter((x) => !x.d).length;
     return [
       ['picks', '✨', 'What should I make?', "Today's picks, quick meals, date night", C.tangerine, ['picks', 'meal']],
-      ['chef', '👩‍🍳', 'Ask the chef', 'Heat, minutes, doneness and swaps', C.plum, ['chef', 'fly']],
+      ['chef', '<img src="/butterlore/kitchen/img/chef-butter.svg" alt="" style="width:1.25em;height:1.25em;vertical-align:middle">', 'Ask Chef Butter', 'Grumpy, but he won’t guess: heat, minutes, doneness', C.plum, ['chef', 'fly']],
       ['cook', '🍳', 'Cook', kitchen.length + ' recipes from ' + cuisines().length + ' cuisines', C.tomato, ['cook']],
       ['pantry', '🧺', 'Pantry', S.pantry.length + ' in stock · ' + buy + ' to buy · stores', C.herb, ['pantry', 'list', 'stores', 'ideas']],
       ['dine', '🍽️', 'Dine', 'Places, tips, dress codes, ratings', C.berry, ['dine', 'ratings', 'dineguides']],
@@ -272,7 +272,7 @@
       ${hol.length ? `<div class="hols${hol.length > 1 ? ' two' : ''}" tabindex="0">${hol.map((h) => `<a class="hol gloss live" href="#holiday/${h.id}" style="--a:${h.colors[0]};--b:${h.colors[1]};--d:${h.colors[2]};--e:${h.colors[0]}"><span class="row"><span class="em" aria-hidden="true">${h.emoji}</span><b>${esc(h.title)}</b><span aria-hidden="true">›</span></span><span class="count" data-count="${h.id}">${K.countHTML(h.id)}</span><small>${esc(h.label)}</small></a>`).join('')}</div>` : ''}
       <a class="today gloss shade" href="#recipe/${r.id}" style="--c:${recipeLook(r).color}">${photo('recipe:' + r.id, true)}${pill("✨ Today's recipe")}<b>${esc(r.title)}</b>${r.summary ? `<p>${esc(r.summary)}</p>` : ''}<span class="pills">${pill('🕐 ' + mins(r.minutes))}${pill('🌎 ' + r.cuisine)}</span></a>
       <div class="counts">${count(kitchen.length, 'recipes', C.tomato, 'cook', '🍴')}${count(cuisines().length, 'cuisines', C.herb, 'cuisines', '🌍')}${count(D.guides.length, 'guides', C.plum, 'learn', '📖')}${count(D.history.length, 'moments', C.sky, 'history', '⏳')}</div>
-      <div class="go3">${banner('#picks', '🍝', 'What should I make?', "Today's picks, quick meals and date night", [C.tomato, C.berry, C.tangerine])}${banner('#chef', '👩‍🍳', 'Ask the chef', 'Heat, minutes, doneness and swaps', [C.plum, C.berry, C.sky], '✨')}${banner('#showdown', '🏆', 'Chef showdown', 'Mystery basket, a timer, friends score', [C.tangerine, C.tomato, C.butterDeep], '🏁')}</div></div>${foot()}`;
+      <div class="go3">${banner('#picks', '🍝', 'What should I make?', "Today's picks, quick meals and date night", [C.tomato, C.berry, C.tangerine])}${banner('#chef', '<img src="/butterlore/kitchen/img/chef-butter.svg" alt="" style="width:1.25em;height:1.25em;vertical-align:middle">', 'Ask Chef Butter', 'Grumpy, but he won’t guess: heat, minutes, doneness', [C.plum, C.berry, C.sky], '✨')}${banner('#showdown', '🏆', 'Chef showdown', 'Mystery basket, a timer, friends score', [C.tangerine, C.tomato, C.butterDeep], '🏁')}</div></div>${foot()}`;
   }
   function classicPage(now) {
     if (!now) return classicHome();
