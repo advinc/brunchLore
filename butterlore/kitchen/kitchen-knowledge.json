@@ -1065,6 +1065,14 @@
   "gentile-pasta": {
    "title": "Maria Gentile, The Italian Cook Book (1919, public domain, Project Gutenberg)",
    "url": "https://www.gutenberg.org/ebooks/24407"
+  },
+  "sdsu-jam": {
+   "title": "South Dakota State University Extension: Freezer berry jam",
+   "url": "https://extension.sdstate.edu/freezer-berry-jam"
+  },
+  "nchfp-jam-store": {
+   "title": "National Center for Home Food Preservation: storing jams and jellies",
+   "url": "https://nchfp.uga.edu/how/make-jam-jelly/jams-jellies-general-information/storing-home-canned-jams-and-jellies/"
   }
  },
  "scratch": [
@@ -1472,7 +1480,7 @@
   },
   {
    "id": "mini-donuts",
-   "name": "Mini cake donuts (donut maker or oven)",
+   "name": "Lil' Homies (mini cake donuts)",
    "kind": "donuts",
    "aliases": [
     "donut",
@@ -1482,7 +1490,14 @@
     "mini donuts",
     "donut maker",
     "cake donuts",
-    "baked donuts"
+    "baked donuts",
+    "lil homies",
+    "lil' homies",
+    "lil homie",
+    "lil' homie",
+    "homies",
+    "featured recipe",
+    "showcase recipe"
    ],
    "makes": "about 12 to 24 minis",
    "oven": "425°F (or your donut maker)",
@@ -1515,12 +1530,61 @@
     }
    ],
    "done": "Golden and the tops spring back when you touch them.",
-   "tip": "Toss them warm in cinnamon sugar, or dip in a glaze of powdered sugar and a splash of milk. Times vary by maker, so check the first batch.",
+   "tip": "Lil' Homies, because they're made from home. Best with homemade strawberry jam (ask for it). Short on time? Store-bought strawberry icing works too: warm it a few seconds and dip the tops. Or toss them warm in cinnamon sugar. Times vary by maker, so check the first batch.",
    "src": [
     "wilton-donuts",
     "fda-flour"
    ],
-   "raw": "Don't taste the raw dough or batter; raw flour and eggs can carry germs until baked."
+   "raw": "Don't taste the raw dough or batter; raw flour and eggs can carry germs until baked.",
+   "featured": true
+  },
+  {
+   "id": "strawberry-jam",
+   "name": "Homemade strawberry jam (freezer jam)",
+   "kind": "preserve",
+   "aliases": [
+    "strawberry jam",
+    "jam",
+    "freezer jam",
+    "homemade jam",
+    "strawberry preserves"
+   ],
+   "makes": "about 5 half-pint jars",
+   "oven": "",
+   "time": "20 minutes plus 24 hours to set",
+   "ingredients": [
+    "2 cups crushed ripe strawberries (about 1 quart whole)",
+    "4 cups sugar",
+    "1 package (1.75 oz) powdered pectin",
+    "1 cup water"
+   ],
+   "steps": [
+    {
+     "text": "Rinse, hull and crush the berries. Stir them with the sugar in a big bowl and let stand 20 minutes, stirring now and then.",
+     "min": 20,
+     "why": "The sugar draws out juice and must fully dissolve so the jam isn't gritty."
+    },
+    {
+     "heat": "high",
+     "text": "Stir the pectin into the water in a small pot, bring it to a boil and boil hard 1 minute.",
+     "min": 1
+    },
+    {
+     "text": "Pour the hot pectin into the berries and stir 2 minutes.",
+     "min": 2
+    },
+    {
+     "text": "Ladle into clean jars or freezer containers, leaving 1/2 inch of space at the top. Lid them and let them stand at room temperature 24 hours to set.",
+     "why": "Freezer jam expands as it freezes; the space keeps jars from cracking."
+    }
+   ],
+   "done": "Set and spoonable after 24 hours. Keep it in the fridge up to 3 weeks or the freezer up to a year; once opened, keep it cold and use it within a few days.",
+   "src": [
+    "sdsu-jam",
+    "nchfp-jam-store"
+   ],
+   "cuisine": "American",
+   "tip": "Don't cut the sugar in this one; it's what makes it set. Freezer jam isn't shelf-stable, so it always lives cold. Spoon it on Lil' Homies."
   },
   {
    "id": "saute",
@@ -6210,6 +6274,16 @@
     "thermometer"
    ]
   ],
+  "scratch:strawberry-jam": [
+   [
+    1,
+    "simmer"
+   ],
+   [
+    3,
+    "temper"
+   ]
+  ],
   "scratch:saute": [
    [
     3,
@@ -6524,5 +6598,6 @@
     "steam"
    ]
   ]
- }
+ },
+ "featured": "mini-donuts"
 }
