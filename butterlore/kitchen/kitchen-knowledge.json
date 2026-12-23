@@ -952,47 +952,58 @@
   },
   "escoffier": {
    "title": "Escoffier, A Guide to Modern Cookery (1907, public domain, Project Gutenberg)",
-   "url": "https://www.gutenberg.org/ebooks/71395"
+   "url": "https://www.gutenberg.org/ebooks/71395",
+   "brothlore": "https://brunchlore.com/brothlore/#escoffier"
   },
   "hearn-creole": {
    "title": "La Cuisine Créole (1885, public domain, Project Gutenberg)",
-   "url": "https://www.gutenberg.org/ebooks/75027"
+   "url": "https://www.gutenberg.org/ebooks/75027",
+   "brothlore": "https://brunchlore.com/brothlore/#hearn"
   },
   "farmer": {
    "title": "Fannie Farmer, The Boston Cooking-School Cook Book (1896, public domain, Project Gutenberg)",
-   "url": "https://www.gutenberg.org/ebooks/65061"
+   "url": "https://www.gutenberg.org/ebooks/65061",
+   "brothlore": "https://brunchlore.com/brothlore/#farmer"
   },
   "gentile": {
    "title": "Maria Gentile, The Italian Cook Book (1919, public domain, Project Gutenberg)",
-   "url": "https://www.gutenberg.org/ebooks/24407"
+   "url": "https://www.gutenberg.org/ebooks/24407",
+   "brothlore": "https://brunchlore.com/brothlore/#gentile"
   },
   "meier": {
    "title": "Lina Meier, The Art of German Cooking and Baking (1922, public domain, Project Gutenberg)",
-   "url": "https://www.gutenberg.org/ebooks/63883"
+   "url": "https://www.gutenberg.org/ebooks/63883",
+   "brothlore": "https://brunchlore.com/brothlore/#meier"
   },
   "bosse": {
    "title": "Bosse and Onoto Watanna, Chinese-Japanese Cook Book (1914, public domain, MSU Feeding America)",
-   "url": "https://d.lib.msu.edu/fa/13"
+   "url": "https://d.lib.msu.edu/fa/13",
+   "brothlore": "https://brunchlore.com/brothlore/#bosse"
   },
   "wb-korea": {
    "title": "Wikibooks Cookbook: Cuisine of Korea (CC BY-SA)",
-   "url": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_Korea"
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_Korea",
+   "brothlore": "https://brunchlore.com/brothlore/#wb-korean"
   },
   "wb-vietnam": {
    "title": "Wikibooks Cookbook: Vietnamese recipes (CC BY-SA)",
-   "url": "https://en.wikibooks.org/wiki/Category:Vietnamese_recipes"
+   "url": "https://en.wikibooks.org/wiki/Category:Vietnamese_recipes",
+   "brothlore": "https://brunchlore.com/brothlore/#wb-vietnamese"
   },
   "wb-iran": {
    "title": "Wikibooks Cookbook: Cuisine of Iran (CC BY-SA)",
-   "url": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_Iran"
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_Iran",
+   "brothlore": "https://brunchlore.com/brothlore/#wb-iranian"
   },
   "wb-lebanon": {
    "title": "Wikibooks Cookbook: Cuisine of Lebanon (CC BY-SA)",
-   "url": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_Lebanon"
+   "url": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_Lebanon",
+   "brothlore": "https://brunchlore.com/brothlore/#wb-middle-east"
   },
   "wb-seasia": {
    "title": "Wikibooks Cookbook: Thai recipes (CC BY-SA)",
-   "url": "https://en.wikibooks.org/wiki/Category:Thai_recipes"
+   "url": "https://en.wikibooks.org/wiki/Category:Thai_recipes",
+   "brothlore": "https://brunchlore.com/brothlore/#wb-thai"
   },
   "fsis-jerky": {
    "title": "USDA Food Safety and Inspection Service: Jerky and food safety",
@@ -1036,35 +1047,43 @@
   },
   "bc-ingredients": {
    "title": "Understanding Ingredients for the Canadian Baker (BCcampus open textbook, CC BY)",
-   "url": "https://opentextbc.ca/ingredients/"
+   "url": "https://opentextbc.ca/ingredients/",
+   "brothlore": "https://brunchlore.com/brothlore/#ingredients"
   },
   "bc-meat": {
    "title": "Meat Cutting and Processing for Food Service (BCcampus open textbook, CC BY)",
-   "url": "https://opentextbc.ca/meatcutting/"
+   "url": "https://opentextbc.ca/meatcutting/",
+   "brothlore": "https://brunchlore.com/brothlore/#meat-cutting"
   },
   "bc-foodsafety": {
    "title": "Food Safety, Sanitation, and Personal Hygiene (BCcampus open textbook, CC BY)",
-   "url": "https://opentextbc.ca/foodsafety/"
+   "url": "https://opentextbc.ca/foodsafety/",
+   "brothlore": "https://brunchlore.com/brothlore/#food-safety"
   },
   "bc-pastry": {
    "title": "Modern Pastry and Plated Dessert Techniques (BCcampus open textbook, CC BY)",
-   "url": "https://opentextbc.ca/modernpastryandplateddesserts/"
+   "url": "https://opentextbc.ca/modernpastryandplateddesserts/",
+   "brothlore": "https://brunchlore.com/brothlore/#pastry"
   },
   "douglas": {
    "title": "Douglas, The Soup and Sauce Book (1903, public domain, Project Gutenberg)",
-   "url": "https://www.gutenberg.org/ebooks/68446"
+   "url": "https://www.gutenberg.org/ebooks/68446",
+   "brothlore": "https://brunchlore.com/brothlore/#douglas"
   },
   "beeton": {
    "title": "Mrs Beeton, The Book of Household Management (1861, public domain, Project Gutenberg)",
-   "url": "https://www.gutenberg.org/ebooks/10136"
+   "url": "https://www.gutenberg.org/ebooks/10136",
+   "brothlore": "https://brunchlore.com/brothlore/#beeton"
   },
   "pickles-1924": {
    "title": "USDA, Making Fermented Pickles (1924, public domain, Project Gutenberg)",
-   "url": "https://www.gutenberg.org/ebooks/48722"
+   "url": "https://www.gutenberg.org/ebooks/48722",
+   "brothlore": "https://brunchlore.com/brothlore/#pickles"
   },
   "gentile-pasta": {
    "title": "Maria Gentile, The Italian Cook Book (1919, public domain, Project Gutenberg)",
-   "url": "https://www.gutenberg.org/ebooks/24407"
+   "url": "https://www.gutenberg.org/ebooks/24407",
+   "brothlore": "https://brunchlore.com/brothlore/#gentile"
   },
   "sdsu-jam": {
    "title": "South Dakota State University Extension: Freezer berry jam",

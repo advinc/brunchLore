@@ -457,7 +457,7 @@
   /* ---------- page: BLFly.mount(el, {starter, pantry, recipes}) ---------- */
   var KEY = 'butterlore.cooknow';
   var KBP = null; // knowledge loads once, then every mount is instant
-  function loadKB() { return KBP || (KBP = fetch('/butterlore/kitchen/kitchen-knowledge.json?v=9').then(function (r) { return r.json(); }).then(KB)); }
+  function loadKB() { return KBP || (KBP = fetch('/butterlore/kitchen/kitchen-knowledge.json?v=10').then(function (r) { return r.json(); }).then(KB)); }
   if (window.requestIdleCallback) requestIdleCallback(loadKB); else setTimeout(loadKB, 800);
 
   var TEMPLATE = '<h1>Cook now 🔥</h1>' +
@@ -504,7 +504,7 @@
 
     function sourceHtml(ids) {
       var seen = {}, items = [];
-      ids.forEach(function (id) { var s = kb.sources[id]; if (!s || seen[id]) return; seen[id] = 1; items.push(s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + '</a>' : esc(s.title)); });
+      ids.forEach(function (id) { var s = kb.sources[id]; if (!s || seen[id]) return; seen[id] = 1; items.push(s.brothlore ? '<a href="' + esc(s.brothlore) + '">' + esc(s.title) + '</a> <span class="why">on BrothLore</span>' : s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + '</a>' : esc(s.title)); });
       return items.length ? '<details class="src"><summary>Sources</summary><ul><li>' + items.join('</li><li>') + '</li></ul></details>' : '';
     }
     function bubble(m) {
@@ -513,7 +513,7 @@
       return '<div class="msg chef">' + m.html + (t ? '<div class="tline">' + t + '</div>' : '') + sourceHtml(m.sources || []) + (m.noNwym ? '' : '<button type="button" class="nwym" data-nwym>Not what you meant?</button>') + '</div>';
     }
     function render(scroll) {
-      q('log').innerHTML = log.length ? log.map(bubble).join('') : '<div class="msg chef"><p><b>\u2b50 Showcase: Lil\u2019 Homies.</b> Mini cake donuts made from home, with homemade strawberry jam. Tap \u201cLil\u2019 Homies\u201d below.</p><p><b>Cooking right now?</b> Tell me what\u2019s in the pan, where it\u2019s at, and what you want it to become. I\u2019ll keep up with every step: heat, minutes, how to tell it\u2019s done, and why.</p><p>Baking instead? Ask for cookies, brownies, pancakes, biscuits, bread, pie crust or mini donuts from scratch. Or say \u201cpick a dinner\u201d and I\u2019ll pick one. I also know how to saut\u00e9, sear, make jerky, the French mother sauces, and dishes from French, Creole, Korean, Chinese, Japanese, Vietnamese, Thai, American, Italian, German, Arabic and Iranian kitchens. Ask how to braise, blanch, temper eggs or thaw safely, or \u201ctips for\u201d any recipe.</p></div>';
+      q('log').innerHTML = log.length ? log.map(bubble).join('') : '<div class="msg chef"><p><b>\u2b50 Showcase: Lil\u2019 Homies.</b> Mini cake donuts made from home, with homemade strawberry jam. Tap \u201cLil\u2019 Homies\u201d below.</p><p><b>Cooking right now?</b> Tell me what\u2019s in the pan, where it\u2019s at, and what you want it to become. I\u2019ll keep up with every step: heat, minutes, how to tell it\u2019s done, and why.</p><p>Baking instead? Ask for cookies, brownies, pancakes, biscuits, bread, pie crust or mini donuts from scratch. Or say \u201cpick a dinner\u201d and I\u2019ll pick one. I also know how to saut\u00e9, sear, make jerky, the French mother sauces, and dishes from French, Creole, Korean, Chinese, Japanese, Vietnamese, Thai, American, Italian, German, Arabic and Iranian kitchens. Ask how to braise, blanch, temper eggs or thaw safely, or \u201ctips for\u201d any recipe.</p><p>\ud83d\udcda <a href="/brothlore/">Chef Butter\u2019s bookshelf: free, open cookbooks on BrothLore</a></p></div>';
       var pan = chef.pan();
       q('pan').textContent = pan.protein || pan.meatWord || pan.veg.length ? 'In your pan: ' + chef.panName() + (pan.plan ? ' \u00b7 ' + kb.finishById(pan.plan).name : '') : '';
       var lastMsg = log[log.length - 1], ch = lastMsg && lastMsg.chips ? lastMsg.chips : chef.chips();
