@@ -26,8 +26,8 @@
 (() => {
   const chef = document.getElementById('chef'), say = document.getElementById('say');
   if (!chef) return;
-  const books = [...document.querySelectorAll('.pop.book')], lines = say.dataset.picks.split('|'), hello = say.dataset.hello.split('|');
-  say.textContent = hello[Math.floor(Math.random() * hello.length)];
+  const books = [...document.querySelectorAll('.pop.book')], lines = say.dataset.picks.split('|');
+  say.textContent = document.querySelector('.tonight:not([hidden])').dataset.say;
   let last = -1, n = 0;
   chef.addEventListener('click', () => {
     let i; do i = Math.floor(Math.random() * books.length); while (i === last); last = i;
@@ -38,34 +38,37 @@
   });
 })();
 
-// The chef's table: one part of the world after another, with the names along the edge to jump between them.
-(() => {
-  const cloth = document.getElementById('cloth'), bar = document.getElementById('places');
-  if (!cloth) return;
-  const parts = [...cloth.children], row = bar.querySelector('.names'), names = [...row.children], turns = bar.querySelectorAll('.turn');
+// A region's sheet: one part of the world after another, with the names on top to jump between them.
+document.querySelectorAll('.region').forEach(sheet => {
+  const cloth = sheet.querySelector('.cloth'), bar = sheet.querySelector('.places'), parts = [...cloth.children];
+  const ready = i => parts.slice(i, i + 2).forEach(p => p.querySelectorAll('[loading]').forEach(x => { x.loading = 'eager'; }));
+  sheet.addEventListener('shown', () => ready(0));
+  if (!bar) return;
+  const row = bar.querySelector('.names'), names = [...row.children], turns = bar.querySelectorAll('.turn');
   const calm = matchMedia('(prefers-reduced-motion:reduce)'), how = () => calm.matches ? 'auto' : 'smooth';
-  // Chef Butter has something to say about every part of the table, and more when you keep turning it.
-  const say = document.getElementById('say'), dither = cloth.dataset.dither.split('|');
-  let at = -1, turned = 0, soon;
-  const grumble = () => { const his = parts[at].dataset.say.split('|'); say.textContent = ++turned % 6 ? his[turned % his.length] : dither[(turned / 6 - 1) % dither.length]; };
-  const go = i => cloth.scrollTo({ left: parts[i].offsetLeft - parts[0].offsetLeft, behavior: how() });
-  const mark = () => {
-    if (!cloth.clientWidth) return;
-    const end = cloth.scrollLeft + cloth.clientWidth >= cloth.scrollWidth - 2, x = cloth.scrollLeft + parts[0].offsetLeft + 20;
-    let i = parts.findLastIndex(p => p.offsetLeft <= x); if (i < 0) i = 0;
-    turns[0].disabled = cloth.scrollLeft < 2; turns[1].disabled = end;
-    if (i === at) return; if (at >= 0) { clearTimeout(soon); soon = setTimeout(grumble, 220); } at = i;
-    cloth.closest('.kitchen').classList.toggle('walkin', parts[i].classList.contains('special'));
+  // Chef Butter has something to say about every part, and more when you keep turning.
+  const say = sheet.querySelector('.say'), dither = cloth.dataset.dither.split('|');
+  let at = 0, turned = 0, soon;
+  const grumble = () => { say.textContent = ++turned % 6 ? parts[at].dataset.say : dither[(turned / 6 - 1) % dither.length]; };
+  const go = (i, behavior = how()) => cloth.scrollTo({ left: parts[i].offsetLeft - parts[0].offsetLeft, behavior });
+  const show = i => {
+    turns[0].disabled = !i; turns[1].disabled = i === parts.length - 1;
     names.forEach((n, k) => n.toggleAttribute('aria-current', k === i));
     row.scrollTo({ left: names[i].offsetLeft - row.offsetLeft - (row.clientWidth - names[i].offsetWidth) / 2, behavior: how() });
+    ready(i);
+  };
+  const mark = () => {
+    if (!cloth.clientWidth) return;
+    const i = Math.round(cloth.scrollLeft / cloth.clientWidth);
+    if (i === at) return;
+    at = i; clearTimeout(soon); soon = setTimeout(grumble, 220); show(i);
   };
   names.forEach((n, i) => n.addEventListener('click', () => go(i)));
   turns.forEach(t => t.addEventListener('click', () => go(Math.min(parts.length - 1, Math.max(0, at + +t.dataset.d)))));
-  cloth.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
-  // The pictures of the next two parts load quietly, so turning the table never shows a gap.
-  const ready = () => parts.slice(at, at + 4).forEach(p => p.querySelectorAll('[loading]').forEach(i => { i.loading = 'eager'; }));
-  addEventListener('load', () => setTimeout(ready, 400)); cloth.addEventListener('scroll', () => { clearTimeout(cloth.t); cloth.t = setTimeout(ready, 150); }, { passive: true });
-})();
+  cloth.addEventListener('scroll', mark, { passive: true });
+  // Coming back from a country lands on the part you left.
+  sheet.addEventListener('shown', () => { const i = at; go(i, 'instant'); show(i); });
+});
 
 // The globe loads only when the World page is opened.
 (() => {
@@ -100,8 +103,9 @@ let on = false;
 
 // The little donuts are a crew. Tap one: it jumps, its friends look over, and Chef Butter is not impressed.
 (() => {
-  const crew = document.getElementById('crew'), say = document.getElementById('say');
+  const crew = document.getElementById('crew');
   if (!crew) return;
+  const say = crew.closest('.pop').querySelector('.say');
   const pals = [...crew.querySelectorAll('.pal')], says = crew.dataset.says.split('|');
   let n = 0;
   const play = (el, name) => { el.classList.remove('hop', 'look'); void el.offsetWidth; el.classList.add(name); };

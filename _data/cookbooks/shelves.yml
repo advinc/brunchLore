@@ -38,7 +38,7 @@ licenses:
   - { kind: sa, name: CC BY-SA, what: "Credit the author, and share your version under the same license." }
   - { kind: nc, name: CC BY-NC-SA, what: "Not for anything you sell. Credit the author, and share your version under the same license." }
   - { kind: nd, name: CC BY-NC-ND, what: "Read it and share it as it is, with credit. Not for anything you sell or change." }
-# The chef's table opens with the chef's special (settings.yml), then these shared kitchens. Every other part comes from countries.json.
+# Kitchens many places share. They open from their own circle on the front page.
 table:
   - { name: Shared kitchens, kitchens: [arabic, jewish, caribbean, african, eastern, british, scandinavian, south-american, world, technique] }
 # Kitchens that are not a country but sit with their part of the world.
@@ -63,3 +63,23 @@ stars:
   western-europe: in-france
   southern-europe: in-italy
   eastern-europe: in-romania
+# One big dish leads the front page, a different one each day of the week. The photo comes from photos.json, the recipe is an open one.
+tonight:
+  - { day: Sunday, photo: in-spain, dish: Paella, recipe: "Paella Valenciana", place: in-spain, says: "Don't stir it. Hands where I can see them." }
+  - { day: Monday, photo: in-jamaica, dish: Jerk chicken, focus: "50% 0%", recipe: "Jamaican Jerk Chicken", place: in-jamaica, says: "Marinate it overnight. Plan ahead for once." }
+  - { day: Tuesday, photo: in-south-korea, dish: Bibimbap, recipe: "Bibimbap", place: in-south-korea, says: "Let the rice get crisp. Stop poking it." }
+  - { day: Wednesday, photo: hero, dish: Ramen, recipe: "Tonkotsu Ramen", place: in-japan, says: "It's soup. Sit down." }
+  - { day: Thursday, photo: in-vietnam, dish: Phở, recipe: "Phở Bò (Vietnamese Beef Noodle Soup)", place: in-vietnam, says: "The broth takes hours. So do your excuses. Start." }
+  - { day: Friday, photo: jewish, dish: Challah, recipe: "Challah", place: jewish, says: "Braid it. Badly is fine. I'll look away." }
+  - { day: Saturday, photo: in-new-zealand, dish: Pavlova, recipe: "Pavlova", place: in-new-zealand, says: "Dessert first. I didn't see anything." }
+# The circles under it. Each opens its parts of the world, from countries.json.
+circles:
+  - { id: north-america, name: North America, photo: in-mexico, parts: [north-america] }
+  - { id: caribbean-islands, name: Caribbean, photo: in-jamaica, parts: [caribbean-islands] }
+  - { id: south-america, name: South America, photo: in-peru, parts: [south-america] }
+  - { id: africa, name: Africa, photo: in-ethiopia, parts: [north-africa, west-africa, east-africa, southern-africa] }
+  - { id: middle-east, name: Middle East, photo: in-israel, parts: [middle-east] }
+  - { id: asia, name: Asia, photo: in-thailand, parts: [central-asia, south-asia, east-asia, southeast-asia] }
+  - { id: europe, name: Europe, photo: in-italy, parts: [northern-europe, western-europe, southern-europe, eastern-europe] }
+  - { id: oceania, name: Oceania, photo: in-new-zealand, parts: [oceania] }
+  - { id: shared-kitchens, name: Shared kitchens, photo: baking, parts: [] }
