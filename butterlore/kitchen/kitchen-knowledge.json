@@ -997,6 +997,74 @@
   "fsis-jerky": {
    "title": "USDA Food Safety and Inspection Service: Jerky and food safety",
    "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/meat-fish/jerky"
+  },
+  "fsis-temps": {
+   "title": "USDA FSIS: Safe minimum internal temperature chart",
+   "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart"
+  },
+  "fsis-thaw": {
+   "title": "USDA FSIS: The big thaw, safe defrosting methods",
+   "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/big-thaw-safe-defrosting-methods"
+  },
+  "fsis-chicken": {
+   "title": "USDA FSIS: Chicken from farm to table (do not wash raw chicken)",
+   "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/poultry/chicken-farm-table"
+  },
+  "fsis-fry": {
+   "title": "USDA FSIS: Deep fat frying and food safety",
+   "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/deep-fat-frying"
+  },
+  "fsis-leftovers": {
+   "title": "USDA FSIS: Leftovers and food safety",
+   "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety"
+  },
+  "fsis-thermo": {
+   "title": "USDA FSIS: Food thermometers",
+   "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/food-thermometers"
+  },
+  "nchfp-canners": {
+   "title": "National Center for Home Food Preservation (USDA-funded, Univ. of Georgia): boiling water and pressure canners",
+   "url": "https://nchfp.uga.edu/how/can/general-information/recommended-canners/"
+  },
+  "nchfp-safe": {
+   "title": "National Center for Home Food Preservation: ensuring safe canned foods",
+   "url": "https://nchfp.uga.edu/how/can/general-information/ensuring-safe-canned-foods/"
+  },
+  "bc-kitchen": {
+   "title": "Basic Kitchen and Food Service Management (BCcampus open textbook, CC BY)",
+   "url": "https://opentextbc.ca/basickitchenandfoodservicemanagement/"
+  },
+  "bc-ingredients": {
+   "title": "Understanding Ingredients for the Canadian Baker (BCcampus open textbook, CC BY)",
+   "url": "https://opentextbc.ca/ingredients/"
+  },
+  "bc-meat": {
+   "title": "Meat Cutting and Processing for Food Service (BCcampus open textbook, CC BY)",
+   "url": "https://opentextbc.ca/meatcutting/"
+  },
+  "bc-foodsafety": {
+   "title": "Food Safety, Sanitation, and Personal Hygiene (BCcampus open textbook, CC BY)",
+   "url": "https://opentextbc.ca/foodsafety/"
+  },
+  "bc-pastry": {
+   "title": "Modern Pastry and Plated Dessert Techniques (BCcampus open textbook, CC BY)",
+   "url": "https://opentextbc.ca/modernpastryandplateddesserts/"
+  },
+  "douglas": {
+   "title": "Douglas, The Soup and Sauce Book (1903, public domain, Project Gutenberg)",
+   "url": "https://www.gutenberg.org/ebooks/68446"
+  },
+  "beeton": {
+   "title": "Mrs Beeton, The Book of Household Management (1861, public domain, Project Gutenberg)",
+   "url": "https://www.gutenberg.org/ebooks/10136"
+  },
+  "pickles-1924": {
+   "title": "USDA, Making Fermented Pickles (1924, public domain, Project Gutenberg)",
+   "url": "https://www.gutenberg.org/ebooks/48722"
+  },
+  "gentile-pasta": {
+   "title": "Maria Gentile, The Italian Cook Book (1919, public domain, Project Gutenberg)",
+   "url": "https://www.gutenberg.org/ebooks/24407"
   }
  },
  "scratch": [
@@ -2486,5 +2554,3975 @@
    ],
    "cuisine": "Iranian (Persian)"
   }
- ]
+ ],
+ "techniques": [
+  {
+   "id": "knife",
+   "name": "Knife work: chop, dice, mince",
+   "aliases": [
+    "knife",
+    "knife skills",
+    "dice",
+    "dicing",
+    "mince",
+    "mincing",
+    "chop",
+    "chopping",
+    "julienne",
+    "how to cut"
+   ],
+   "match": "\\b(dice|diced|chop|chopped|mince|minced|julienne|slice|sliced|cube|cubed)\\b",
+   "how": "Keep the knife sharp and the board steady (a damp towel underneath). Curl your fingertips under, knuckles against the blade, and rock or slice forward. Same-size pieces cook evenly.",
+   "why": "A sharp knife slips less than a dull one, and even pieces finish at the same time.",
+   "src": [
+    "bc-kitchen"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "season",
+   "name": "Seasoning to taste",
+   "aliases": [
+    "season to taste",
+    "how much salt",
+    "seasoning",
+    "salt to taste"
+   ],
+   "match": "\\b(season|to taste|salt and pepper)\\b",
+   "how": "Salt in small pinches through the cook, then taste at the end and adjust. Too flat? Salt. Too heavy? A splash of acid (lemon or vinegar).",
+   "why": "Salt added early gets into the food; a final taste catches what's missing.",
+   "src": [
+    "farmer"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "toast",
+   "name": "Toasting spices and nuts",
+   "aliases": [
+    "toast spices",
+    "toast nuts",
+    "toasting",
+    "bloom spices"
+   ],
+   "match": "\\btoast",
+   "how": "Dry pan on medium, keep them moving, and pull them the moment they smell nutty, 1 to 3 minutes. Tip them onto a plate so they stop cooking.",
+   "why": "Heat wakes up the oils that carry flavor, but they burn fast once they're hot.",
+   "src": [
+    "bc-kitchen"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "saute",
+   "name": "Sautéing",
+   "aliases": [
+    "saute",
+    "sauté",
+    "sauteing",
+    "sautéing"
+   ],
+   "match": "\\bsaut",
+   "how": "Hot pan first, then a thin film of fat. One layer with space around each piece, and let it brown before you toss.",
+   "why": "Crowding traps steam, so food turns gray instead of brown.",
+   "src": [
+    "escoffier",
+    "bc-kitchen"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "sear",
+   "name": "Searing",
+   "aliases": [
+    "sear",
+    "searing",
+    "brown the meat",
+    "browning meat",
+    "pat dry"
+   ],
+   "match": "\\b(sear|seared|brown(ed)? (the|on|all)|until browned)\\b",
+   "how": "Pat the surface dry, heat the pan until a drop of water skitters, and don't move the food until it releases on its own.",
+   "why": "Water on the surface has to boil off before browning starts; dry meat browns deeper and faster.",
+   "src": [
+    "bc-meat",
+    "escoffier"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "sweat",
+   "name": "Softening onions and aromatics",
+   "aliases": [
+    "sweat onions",
+    "soften onions",
+    "translucent",
+    "aromatics",
+    "mirepoix",
+    "trinity",
+    "sofrito"
+   ],
+   "match": "\\b(soften|softened|sweat|translucent|until soft)\\b",
+   "how": "Medium or medium-low with a pinch of salt, stirring now and then, until soft and see-through, 5 to 8 minutes. Add garlic last; it burns in under a minute.",
+   "why": "Salt pulls out moisture so onions soften without browning; burnt garlic turns bitter.",
+   "src": [
+    "escoffier",
+    "bc-kitchen"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "caramelize",
+   "name": "Caramelizing onions",
+   "aliases": [
+    "caramelize onions",
+    "caramelized onions",
+    "caramelise"
+   ],
+   "match": "\\bcarameli[sz]",
+   "how": "Low to medium heat, plenty of fat, stir every few minutes for 30 to 45 minutes. If the pan browns too fast, splash in water and scrape.",
+   "why": "Real caramelizing is slow sugar browning; high heat only scorches the outside.",
+   "src": [
+    "bc-kitchen"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "roast",
+   "name": "Roasting",
+   "aliases": [
+    "roast",
+    "roasting",
+    "oven roast",
+    "roast vegetables"
+   ],
+   "match": "\\broast",
+   "how": "Hot oven (400 to 450°F for vegetables), oil lightly, spread out on the pan, and turn once halfway. Meat: use a thermometer, not the clock.",
+   "why": "Space lets moisture escape so edges brown; a crowded tray steams.",
+   "src": [
+    "farmer",
+    "fsis-temps"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "broil",
+   "name": "Broiling",
+   "aliases": [
+    "broil",
+    "broiling",
+    "under the broiler"
+   ],
+   "match": "\\bbroil",
+   "how": "Rack 4 to 6 inches from the heat, door watched the whole time. Most things need only 2 to 5 minutes a side.",
+   "why": "The broiler is intense top heat, so food goes from golden to burnt in under a minute.",
+   "src": [
+    "farmer"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "grill",
+   "name": "Grilling",
+   "aliases": [
+    "grill",
+    "grilling",
+    "barbecue",
+    "bbq"
+   ],
+   "match": "\\bgrill",
+   "how": "Clean, oiled grates and a hot zone plus a cooler zone. Sear over the hot side, finish over the cool side with the lid down.",
+   "why": "Two zones let thick pieces cook through without burning outside.",
+   "src": [
+    "bc-meat",
+    "fsis-temps"
+   ],
+   "kind": "method",
+   "safety": "Use a clean plate for cooked food, never the one that held raw meat."
+  },
+  {
+   "id": "stir-fry",
+   "name": "Stir-frying",
+   "aliases": [
+    "stir fry",
+    "stir-fry",
+    "stir frying",
+    "wok"
+   ],
+   "match": "\\b(stir.?fr|wok)",
+   "how": "Cut everything first and mix the sauce before you turn on the heat. Highest heat, small batches, keep it moving; sauce goes in last.",
+   "why": "Stir-frying takes minutes, so there isn't any time to chop once the pan is hot.",
+   "src": [
+    "bc-kitchen"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "pan-fry",
+   "name": "Pan-frying and shallow-frying",
+   "aliases": [
+    "pan fry",
+    "pan-fry",
+    "shallow fry",
+    "shallow-fry",
+    "fry cutlets"
+   ],
+   "match": "\\b(pan.?fr|shallow.?fr|fry .*until golden|fry in)\\b",
+   "how": "About 1/4 to 1/2 inch of oil, hot enough that a crumb sizzles right away. Lay food away from you, don't crowd, flip once.",
+   "why": "Oil that's too cool soaks into the food and makes it greasy.",
+   "src": [
+    "farmer",
+    "fsis-fry"
+   ],
+   "kind": "method",
+   "safety": "Never pour water on a grease fire; slide a lid on and turn off the heat."
+  },
+  {
+   "id": "deep-fry",
+   "name": "Deep-frying",
+   "aliases": [
+    "deep fry",
+    "deep-fry",
+    "deep frying",
+    "how hot should oil be",
+    "oil temperature"
+   ],
+   "match": "\\b(deep.?fr|oil (to|reaches) \\d{3}|hot oil|fry in batches)\\b",
+   "how": "Use a heavy, deep pot no more than half full and a thermometer: 350 to 375°F for most foods. Dry the food, fry in small batches, and let the oil come back up to heat between batches.",
+   "why": "Small batches keep the oil hot so the outside crisps before the inside soaks up oil.",
+   "src": [
+    "fsis-fry"
+   ],
+   "kind": "method",
+   "safety": "Keep water away from hot oil, never leave it unattended, and never put water on a grease fire (lid on, heat off, call 911 if it spreads)."
+  },
+  {
+   "id": "simmer",
+   "name": "Simmering versus boiling",
+   "aliases": [
+    "simmer",
+    "simmering",
+    "boil",
+    "boiling",
+    "rolling boil",
+    "what is a simmer"
+   ],
+   "match": "\\b(simmer|boil)",
+   "how": "A boil is big, fast bubbles. A simmer is small bubbles breaking now and then. Bring it to a boil, then turn down until it just trembles.",
+   "why": "A hard boil toughens meat and clouds stocks; a gentle simmer keeps them tender and clear.",
+   "src": [
+    "escoffier",
+    "farmer"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "pasta",
+   "name": "Cooking pasta",
+   "aliases": [
+    "cook pasta",
+    "boil pasta",
+    "pasta water",
+    "al dente"
+   ],
+   "match": "\\b(pasta|spaghetti|noodles|penne|linguine|macaroni|rigatoni|fettuccine)\\b",
+   "how": "Plenty of well-salted water at a rolling boil. Stir the first minute so it doesn't stick, taste a minute before the box time, and save a cup of the starchy water before draining.",
+   "why": "Starchy pasta water helps the sauce cling and turn creamy.",
+   "src": [
+    "gentile-pasta"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "rice",
+   "name": "Cooking rice",
+   "aliases": [
+    "cook rice",
+    "rice ratio",
+    "fluffy rice",
+    "how to cook rice"
+   ],
+   "match": "\\brice\\b(?! (vinegar|wine|paper|noodle|flour))",
+   "how": "Rinse until the water runs mostly clear. Long-grain white: about 1 1/2 to 2 cups water per cup, simmer covered 15 to 18 minutes, then rest 10 minutes off the heat with the lid on.",
+   "why": "Rinsing removes loose starch that makes rice gummy; resting lets the moisture even out.",
+   "src": [
+    "farmer"
+   ],
+   "kind": "method",
+   "safety": "Cool leftover rice fast and refrigerate within 2 hours."
+  },
+  {
+   "id": "blanch",
+   "name": "Blanching and shocking",
+   "aliases": [
+    "blanch",
+    "blanching",
+    "shock",
+    "ice bath"
+   ],
+   "match": "\\b(blanch|ice water|ice bath|shock)",
+   "how": "Drop vegetables into heavily salted boiling water for 1 to 3 minutes until bright, then straight into ice water. Drain well.",
+   "why": "The ice stops the cooking so green vegetables stay bright and crisp.",
+   "src": [
+    "bc-kitchen"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "steam",
+   "name": "Steaming",
+   "aliases": [
+    "steam",
+    "steaming",
+    "steamer"
+   ],
+   "match": "\\bsteam",
+   "how": "An inch of water at a simmer under a basket, lid on, food not touching the water. Check early; most vegetables take 3 to 8 minutes.",
+   "why": "Steam cooks gently and keeps more color and texture than boiling.",
+   "src": [
+    "farmer"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "poach",
+   "name": "Poaching",
+   "aliases": [
+    "poach",
+    "poaching",
+    "poached egg",
+    "poach chicken"
+   ],
+   "match": "\\bpoach",
+   "how": "Liquid barely moving, about 160 to 180°F, with only a few small bubbles. For eggs, a splash of vinegar and a gentle swirl help them hold together.",
+   "why": "Low, wet heat keeps delicate foods tender instead of rubbery.",
+   "src": [
+    "escoffier"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "braise",
+   "name": "Braising and stewing",
+   "aliases": [
+    "braise",
+    "braising",
+    "stew",
+    "stewing",
+    "pot roast",
+    "low and slow"
+   ],
+   "match": "\\b(brais|stew|cover(ed)? and (cook|simmer).{0,30}hour|until (fork.)?tender)",
+   "how": "Sear first, then add liquid partway up, cover, and keep it at a bare simmer (or a 300 to 325°F oven) until a fork slides in, usually 1 1/2 to 3 hours.",
+   "why": "Long, wet, gentle heat melts tough connective tissue into gelatin.",
+   "src": [
+    "bc-meat",
+    "escoffier"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "reduce",
+   "name": "Reducing",
+   "aliases": [
+    "reduce",
+    "reducing",
+    "reduction",
+    "thicken by reducing"
+   ],
+   "match": "\\b(reduce|reduced|until (thick|syrupy)|cook down)\\b",
+   "how": "Simmer uncovered in a wide pan until it coats a spoon. Season after reducing, not before.",
+   "why": "Water evaporates and flavor concentrates, and so does the salt.",
+   "src": [
+    "escoffier"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "deglaze",
+   "name": "Deglazing",
+   "aliases": [
+    "deglaze",
+    "deglazing",
+    "scrape up the brown bits",
+    "fond"
+   ],
+   "match": "\\b(deglaz|scrape up|brown(ed)? bits)\\b",
+   "how": "Pour off extra fat, add a splash of wine, stock or water to the hot pan, and scrape up the brown bits with a wooden spoon.",
+   "why": "Those brown bits are concentrated flavor that becomes the base of a pan sauce.",
+   "src": [
+    "escoffier"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "thicken",
+   "name": "Thickening: roux and slurry",
+   "aliases": [
+    "thicken sauce",
+    "slurry",
+    "cornstarch",
+    "roux",
+    "thickening"
+   ],
+   "match": "\\b(roux|cornstarch|corn starch|slurry|thicken)",
+   "how": "Roux: equal fat and flour cooked a few minutes, then whisk in warm liquid. Slurry: 1 Tbsp cornstarch in 2 Tbsp cold water, stirred into a boiling sauce for 1 minute.",
+   "why": "Starch needs to reach a boil to thicken; cold water first keeps cornstarch from lumping.",
+   "src": [
+    "escoffier",
+    "douglas"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "emulsify",
+   "name": "Emulsifying: vinaigrette, mayo, butter sauces",
+   "aliases": [
+    "emulsify",
+    "emulsion",
+    "vinaigrette",
+    "dressing",
+    "mayonnaise",
+    "broken sauce"
+   ],
+   "match": "\\b(emulsi|vinaigrette|dressing|mayonnaise|drizzle in|whisk in .*oil)",
+   "how": "Start with the water side (vinegar, lemon, yolk or mustard), then add fat slowly while whisking. Broken? Whisk it a teaspoon at a time into a fresh spoon of mustard or yolk.",
+   "why": "Oil and water only mix as tiny droplets held apart by an emulsifier like mustard or egg yolk.",
+   "src": [
+    "escoffier",
+    "bc-ingredients"
+   ],
+   "kind": "method",
+   "safety": "Raw-egg sauces: use pasteurized eggs for young kids, pregnant people, older adults or anyone with a weak immune system."
+  },
+  {
+   "id": "temper",
+   "name": "Tempering eggs",
+   "aliases": [
+    "temper eggs",
+    "tempering",
+    "custard",
+    "curdled custard"
+   ],
+   "match": "\\b(temper|custard|whisk.{0,30}hot (milk|cream))",
+   "how": "Whisk a little hot liquid into the eggs first, then pour the warmed eggs back into the pot over low heat, stirring until it coats a spoon (about 170°F).",
+   "why": "Warming eggs slowly keeps them from scrambling.",
+   "src": [
+    "bc-pastry"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "cream",
+   "name": "Creaming butter and sugar",
+   "aliases": [
+    "cream butter",
+    "creaming",
+    "cream butter and sugar"
+   ],
+   "match": "\\b(cream(ed)? (the )?butter|beat .{0,20}butter .{0,20}sugar|light and fluffy)\\b",
+   "how": "Soft butter (it dents but isn't greasy), beaten with the sugar 2 to 4 minutes until pale and fluffy. Scrape the bowl.",
+   "why": "Sugar crystals cut air pockets into the butter, which helps cakes and cookies rise.",
+   "src": [
+    "bc-ingredients"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "fold",
+   "name": "Folding",
+   "aliases": [
+    "fold",
+    "folding",
+    "fold in"
+   ],
+   "match": "\\bfold",
+   "how": "Cut down through the middle with a spatula, sweep along the bottom and up the side, turn the bowl, repeat. Stop as soon as the streaks are gone.",
+   "why": "Folding mixes without knocking out the air you whipped in.",
+   "src": [
+    "bc-pastry"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "whip",
+   "name": "Whipping cream and egg whites",
+   "aliases": [
+    "whip cream",
+    "whipped cream",
+    "egg whites",
+    "stiff peaks",
+    "soft peaks",
+    "meringue"
+   ],
+   "match": "\\b(whip|peaks|meringue|beat .{0,15}whites)",
+   "how": "Cold cream, or room-temperature whites in a spotless bowl. Soft peaks flop over; stiff peaks stand straight up. Stop there; overbeaten cream turns to butter.",
+   "why": "Any fat or yolk in the bowl keeps egg whites from foaming.",
+   "src": [
+    "bc-pastry",
+    "bc-ingredients"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "cut-in",
+   "name": "Cutting in butter (biscuits, pie crust)",
+   "aliases": [
+    "cut in butter",
+    "cut in",
+    "pea-sized",
+    "flaky crust",
+    "flaky"
+   ],
+   "match": "\\b(cut in|pea.?sized|rub .{0,15}butter|cold butter)\\b",
+   "how": "Very cold butter worked into flour with a pastry cutter or fingertips until pea-size bits remain. Add ice water a spoon at a time, and stop when it just holds together.",
+   "why": "Cold bits of butter melt in the oven and leave flaky layers; warm butter makes it tough.",
+   "src": [
+    "bc-ingredients",
+    "farmer"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "knead",
+   "name": "Kneading dough",
+   "aliases": [
+    "knead",
+    "kneading",
+    "windowpane"
+   ],
+   "match": "\\bknead",
+   "how": "Push the dough away with the heel of your hand, fold it back, turn a quarter, repeat, 8 to 10 minutes, until smooth and springy. A thin piece should stretch without tearing.",
+   "why": "Kneading builds gluten, the stretchy net that traps gas and lets bread rise.",
+   "src": [
+    "bc-ingredients"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "proof",
+   "name": "Yeast and rising",
+   "aliases": [
+    "proof yeast",
+    "rise",
+    "rising",
+    "proofing",
+    "dough won't rise",
+    "yeast"
+   ],
+   "match": "\\b(yeast|proof|rise|doubled)",
+   "how": "Water or milk should feel just warm (about 105 to 110°F); hotter can kill yeast. Let dough rise covered somewhere warm until doubled; poke it, and a slow spring-back means it's ready.",
+   "why": "Yeast makes gas fastest when it's warm, not hot.",
+   "src": [
+    "bc-ingredients"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "measure",
+   "name": "Measuring flour for baking",
+   "aliases": [
+    "measure flour",
+    "how to measure flour",
+    "spoon and level"
+   ],
+   "match": "\\b(cups? (of )?flour|flour)\\b",
+   "how": "Spoon flour into the cup and level it with a knife; scooping packs in extra. A scale is best (a cup of all-purpose flour is about 120 to 125 g).",
+   "why": "Too much flour is the most common reason for dry cookies and tough cakes.",
+   "src": [
+    "bc-ingredients"
+   ],
+   "kind": "method",
+   "safety": "Raw flour and raw egg can carry germs: don't eat raw dough or batter, even a lick."
+  },
+  {
+   "id": "rest",
+   "name": "Resting meat and grains",
+   "aliases": [
+    "rest meat",
+    "resting",
+    "let it rest",
+    "carryover cooking"
+   ],
+   "match": "\\b(let (it |them |the \\w+ )?rest|rest(ing)? (for |about )?\\d|to rest|resting|rest (it|them|covered|off))\\b",
+   "how": "Meat: rest steaks and chops at least 3 minutes, roasts 10 to 20, loosely covered; the temperature keeps rising a few degrees. Rice, grains and batters: a covered rest lets moisture even out.",
+   "why": "Resting lets juices settle so they stay in the meat instead of on the board.",
+   "src": [
+    "fsis-temps",
+    "bc-meat"
+   ],
+   "kind": "method"
+  },
+  {
+   "id": "marinate",
+   "name": "Marinating",
+   "aliases": [
+    "marinate",
+    "marinating",
+    "marinade"
+   ],
+   "match": "\\bmarinad|marinat",
+   "how": "Marinate in the fridge in a covered dish or bag: 30 minutes to a few hours for fish and chicken, up to a day for beef. Acidic marinades turn fish mushy after about an hour.",
+   "why": "Marinades flavor the surface; salt and acid do most of the work.",
+   "src": [
+    "fsis-temps",
+    "bc-meat"
+   ],
+   "kind": "method",
+   "safety": "Marinate in the fridge, never on the counter. Don't reuse a raw-meat marinade unless you boil it first."
+  },
+  {
+   "id": "brine",
+   "name": "Brining",
+   "aliases": [
+    "brine",
+    "brining",
+    "dry brine"
+   ],
+   "match": "\\bbrin(e|ing)\\b",
+   "how": "Wet brine: about 1/4 cup kosher salt per quart of water, in the fridge, 1 hour per pound up to about 12. Dry brine: salt the meat and leave it uncovered in the fridge overnight.",
+   "why": "Salt loosens the muscle proteins so meat holds on to more juice.",
+   "src": [
+    "bc-meat"
+   ],
+   "kind": "method",
+   "safety": "Keep brining meat at 40°F or colder."
+  },
+  {
+   "id": "thermometer",
+   "name": "Checking doneness with a thermometer",
+   "aliases": [
+    "thermometer",
+    "safe temperature",
+    "internal temperature",
+    "is chicken done",
+    "what temp"
+   ],
+   "match": "\\b(chicken|turkey|poultry|pork|beef|steak|lamb|ground|burger|sausage|fish|salmon|shrimp|eggs?)\\b",
+   "how": "Push the probe into the thickest part, away from bone and fat. USDA safe minimums: poultry 165°F; ground beef and pork 160°F; steaks, chops and roasts 145°F plus a 3-minute rest; fish 145°F; egg dishes 160°F; leftovers 165°F.",
+   "why": "Color and juices can fool you; temperature can't.",
+   "src": [
+    "fsis-temps",
+    "fsis-thermo"
+   ],
+   "kind": "safety",
+   "safety": "Trust a thermometer, not color: 165°F for poultry, 160°F for ground meat and egg dishes."
+  },
+  {
+   "id": "thaw",
+   "name": "Thawing safely",
+   "aliases": [
+    "thaw",
+    "defrost",
+    "thawing",
+    "frozen chicken",
+    "frozen meat"
+   ],
+   "match": "\\b(thaw|defrost|frozen)\\b",
+   "how": "Three safe ways: in the fridge (plan a day per 4 to 5 pounds), in cold water in a sealed bag changed every 30 minutes, or in the microwave and then cook right away. You can also cook from frozen; it takes about 50% longer.",
+   "why": "Food left on the counter sits in the danger zone (40 to 140°F), where germs multiply fast.",
+   "src": [
+    "fsis-thaw"
+   ],
+   "kind": "safety",
+   "safety": "Never thaw meat on the counter or in hot water."
+  },
+  {
+   "id": "no-wash",
+   "name": "Don't wash raw chicken",
+   "aliases": [
+    "wash chicken",
+    "rinse chicken",
+    "washing chicken",
+    "rinse meat"
+   ],
+   "match": "\\b(rinse|wash)\\b.{0,30}\\b(chicken|turkey|poultry|meat|beef|pork|lamb)\\b|\\b(chicken|turkey|poultry|meat|beef|pork|lamb)\\b.{0,30}\\b(rinse|wash)",
+   "how": "Skip rinsing raw poultry or meat. Pat it dry with paper towels, throw them away, and wash your hands and the sink area.",
+   "why": "Rinsing splashes germs around the kitchen; cooking to temperature is what makes it safe.",
+   "src": [
+    "fsis-chicken"
+   ],
+   "kind": "safety",
+   "safety": "Wash hands for 20 seconds after touching raw meat, and use separate boards for raw meat and ready-to-eat food."
+  },
+  {
+   "id": "leftovers",
+   "name": "Cooling and storing leftovers",
+   "aliases": [
+    "leftovers",
+    "store leftovers",
+    "how long does it keep",
+    "reheat"
+   ],
+   "match": "\\b(leftover|refrigerat|fridge|store|reheat|keeps? (for|up to))\\b",
+   "how": "Refrigerate within 2 hours (1 hour if it's over 90°F out). Split big batches into shallow containers so they cool fast. Eat within 3 to 4 days, and reheat to 165°F.",
+   "why": "Shallow containers cool through quickly, before germs can grow.",
+   "src": [
+    "fsis-leftovers"
+   ],
+   "kind": "safety",
+   "safety": "When in doubt, throw it out."
+  },
+  {
+   "id": "smoke",
+   "name": "Smoking meat",
+   "aliases": [
+    "smoke",
+    "smoking meat",
+    "smoker",
+    "smoked"
+   ],
+   "match": "\\bsmok(e|ed|ing|er)\\b",
+   "how": "Keep the smoker at 225 to 300°F, use a thermometer in the meat, and cook to the same safe temperatures as any other method.",
+   "why": "Smoke adds flavor, but heat is what makes it safe.",
+   "src": [
+    "fsis-temps"
+   ],
+   "kind": "method",
+   "safety": "Smoking flavor does not make meat safe: cook to USDA temperatures."
+  },
+  {
+   "id": "ferment",
+   "name": "Fermenting and quick pickling",
+   "aliases": [
+    "ferment",
+    "fermenting",
+    "pickle",
+    "pickling",
+    "sauerkraut",
+    "kimchi",
+    "quick pickles"
+   ],
+   "match": "\\b(ferment|pickl|kimchi|sauerkraut)",
+   "how": "Quick pickles: vinegar brine, kept in the fridge, eaten within a few weeks. Fermented pickles: follow a tested recipe for salt amount, keep vegetables under the brine, and ferment at 70 to 75°F.",
+   "why": "Salt and acid keep out the germs that spoil food while good bacteria make it sour.",
+   "src": [
+    "nchfp-safe",
+    "pickles-1924"
+   ],
+   "kind": "method",
+   "safety": "Use tested salt ratios (old books can be off). Soft, slimy or bad-smelling ferments go in the trash."
+  },
+  {
+   "id": "canning",
+   "name": "Home canning",
+   "aliases": [
+    "canning",
+    "can tomatoes",
+    "jarring",
+    "preserve in jars",
+    "pressure canner",
+    "water bath"
+   ],
+   "match": "\\b(canning|canner|seal(ed)? (the )?jars|preserv)",
+   "how": "Use only tested recipes from current sources. High-acid foods (fruit, pickles, most jams) go in a boiling-water canner; low-acid foods (vegetables, beans, meat, soup) must go in a pressure canner.",
+   "why": "Botulism spores survive boiling water; only a pressure canner gets hot enough for low-acid food.",
+   "src": [
+    "nchfp-canners",
+    "nchfp-safe"
+   ],
+   "kind": "safety",
+   "safety": "Never can low-acid foods in a water bath or oven, and don't use canning steps from old cookbooks."
+  }
+ ],
+ "stepTech": {
+  "cacio-e-pepe": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    1,
+    "pasta"
+   ],
+   [
+    2,
+    "toast"
+   ],
+   [
+    2,
+    "pasta"
+   ],
+   [
+    3,
+    "pasta"
+   ]
+  ],
+  "roast-chicken": [
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "season"
+   ],
+   [
+    1,
+    "cut-in"
+   ],
+   [
+    2,
+    "roast"
+   ],
+   [
+    3,
+    "thermometer"
+   ]
+  ],
+  "flatbread": [
+   [
+    0,
+    "knead"
+   ]
+  ],
+  "scallion-noodles": [
+   [
+    3,
+    "pasta"
+   ]
+  ],
+  "black-bean-tacos": [
+   [
+    0,
+    "knife"
+   ],
+   [
+    0,
+    "sweat"
+   ]
+  ],
+  "shakshuka": [
+   [
+    0,
+    "sweat"
+   ],
+   [
+    1,
+    "simmer"
+   ],
+   [
+    1,
+    "reduce"
+   ],
+   [
+    2,
+    "thermometer"
+   ]
+  ],
+  "miso-salmon": [
+   [
+    0,
+    "broil"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "broil"
+   ],
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "knife"
+   ]
+  ],
+  "lentil-soup": [
+   [
+    0,
+    "sweat"
+   ],
+   [
+    2,
+    "simmer"
+   ]
+  ],
+  "old-fashioned": [
+   [
+    1,
+    "knife"
+   ]
+  ],
+  "mojito": [
+   [
+    2,
+    "stir-fry"
+   ]
+  ],
+  "bitter-spritz": [
+   [
+    2,
+    "knife"
+   ]
+  ],
+  "penne-vodka": [
+   [
+    0,
+    "pasta"
+   ],
+   [
+    1,
+    "sweat"
+   ],
+   [
+    2,
+    "simmer"
+   ],
+   [
+    3,
+    "pasta"
+   ]
+  ],
+  "wine-mussels": [
+   [
+    0,
+    "sweat"
+   ],
+   [
+    1,
+    "simmer"
+   ],
+   [
+    2,
+    "steam"
+   ]
+  ],
+  "bourbon-glaze": [
+   [
+    1,
+    "simmer"
+   ]
+  ],
+  "coffee-chocolate-glaze": [
+   [
+    0,
+    "knife"
+   ],
+   [
+    0,
+    "steam"
+   ]
+  ],
+  "choc-chip-cookies": [
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "measure"
+   ]
+  ],
+  "lemon-olive-oil-cake": [
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "fold"
+   ],
+   [
+    2,
+    "measure"
+   ]
+  ],
+  "mango-sticky-rice": [
+   [
+    0,
+    "rice"
+   ],
+   [
+    1,
+    "rice"
+   ],
+   [
+    1,
+    "steam"
+   ],
+   [
+    1,
+    "braise"
+   ],
+   [
+    2,
+    "rice"
+   ],
+   [
+    3,
+    "knife"
+   ]
+  ],
+  "hot-chocolate": [
+   [
+    0,
+    "steam"
+   ],
+   [
+    1,
+    "knife"
+   ]
+  ],
+  "congee-sweet-potato": [
+   [
+    0,
+    "sear"
+   ],
+   [
+    1,
+    "sweat"
+   ],
+   [
+    2,
+    "thermometer"
+   ]
+  ],
+  "chicken-tikka-masala": [
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "sear"
+   ],
+   [
+    1,
+    "broil"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "sweat"
+   ],
+   [
+    4,
+    "simmer"
+   ],
+   [
+    4,
+    "reduce"
+   ],
+   [
+    5,
+    "simmer"
+   ],
+   [
+    5,
+    "thermometer"
+   ],
+   [
+    6,
+    "season"
+   ],
+   [
+    6,
+    "rice"
+   ]
+  ],
+  "dal-tadka": [
+   [
+    1,
+    "simmer"
+   ],
+   [
+    2,
+    "season"
+   ],
+   [
+    5,
+    "rice"
+   ]
+  ],
+  "palak-paneer": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    0,
+    "blanch"
+   ],
+   [
+    2,
+    "sear"
+   ],
+   [
+    3,
+    "sweat"
+   ],
+   [
+    4,
+    "simmer"
+   ],
+   [
+    5,
+    "season"
+   ],
+   [
+    5,
+    "rice"
+   ]
+  ],
+  "chana-masala": [
+   [
+    3,
+    "simmer"
+   ],
+   [
+    3,
+    "thicken"
+   ]
+  ],
+  "bibimbap": [
+   [
+    0,
+    "sear"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "saute"
+   ],
+   [
+    1,
+    "blanch"
+   ],
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "rice"
+   ],
+   [
+    3,
+    "thermometer"
+   ],
+   [
+    4,
+    "thermometer"
+   ]
+  ],
+  "bulgogi": [
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "sear"
+   ],
+   [
+    1,
+    "steam"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "rice"
+   ]
+  ],
+  "kimchi-fried-rice": [
+   [
+    0,
+    "caramelize"
+   ],
+   [
+    0,
+    "ferment"
+   ],
+   [
+    1,
+    "stir-fry"
+   ],
+   [
+    1,
+    "rice"
+   ],
+   [
+    1,
+    "ferment"
+   ],
+   [
+    2,
+    "thicken"
+   ],
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "rice"
+   ],
+   [
+    3,
+    "thermometer"
+   ]
+  ],
+  "pad-thai": [
+   [
+    0,
+    "pasta"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "stir-fry"
+   ],
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "sweat"
+   ],
+   [
+    3,
+    "pasta"
+   ],
+   [
+    3,
+    "thermometer"
+   ]
+  ],
+  "green-curry": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "simmer"
+   ],
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "season"
+   ],
+   [
+    3,
+    "rice"
+   ],
+   [
+    3,
+    "thermometer"
+   ]
+  ],
+  "pho-ga": [
+   [
+    0,
+    "broil"
+   ],
+   [
+    1,
+    "toast"
+   ],
+   [
+    2,
+    "simmer"
+   ],
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "season"
+   ],
+   [
+    3,
+    "thermometer"
+   ],
+   [
+    4,
+    "simmer"
+   ],
+   [
+    4,
+    "pasta"
+   ],
+   [
+    4,
+    "thermometer"
+   ]
+  ],
+  "banh-mi": [
+   [
+    0,
+    "marinate"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "ferment"
+   ],
+   [
+    2,
+    "knife"
+   ],
+   [
+    2,
+    "sear"
+   ],
+   [
+    2,
+    "grill"
+   ],
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "thermometer"
+   ],
+   [
+    3,
+    "ferment"
+   ]
+  ],
+  "mapo-tofu": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    1,
+    "sear"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "simmer"
+   ],
+   [
+    3,
+    "thicken"
+   ]
+  ],
+  "kung-pao-chicken": [
+   [
+    0,
+    "thicken"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    2,
+    "deep-fry"
+   ],
+   [
+    3,
+    "stir-fry"
+   ],
+   [
+    3,
+    "thermometer"
+   ]
+  ],
+  "fried-rice": [
+   [
+    0,
+    "stir-fry"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    0,
+    "smoke"
+   ],
+   [
+    1,
+    "toast"
+   ],
+   [
+    1,
+    "stir-fry"
+   ],
+   [
+    1,
+    "rice"
+   ],
+   [
+    2,
+    "steam"
+   ]
+  ],
+  "teriyaki-chicken": [
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "knife"
+   ],
+   [
+    3,
+    "rice"
+   ]
+  ],
+  "katsu-curry": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    0,
+    "braise"
+   ],
+   [
+    1,
+    "simmer"
+   ],
+   [
+    1,
+    "reduce"
+   ],
+   [
+    1,
+    "thicken"
+   ],
+   [
+    2,
+    "measure"
+   ],
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "pan-fry"
+   ],
+   [
+    4,
+    "knife"
+   ],
+   [
+    4,
+    "rice"
+   ]
+  ],
+  "okonomiyaki": [
+   [
+    0,
+    "fold"
+   ],
+   [
+    0,
+    "measure"
+   ],
+   [
+    0,
+    "thermometer"
+   ]
+  ],
+  "adobo": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    1,
+    "simmer"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "reduce"
+   ],
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "rice"
+   ]
+  ],
+  "pancit": [
+   [
+    0,
+    "stir-fry"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    2,
+    "simmer"
+   ],
+   [
+    3,
+    "pasta"
+   ]
+  ],
+  "spaghetti-bolognese": [
+   [
+    0,
+    "sweat"
+   ],
+   [
+    2,
+    "simmer"
+   ],
+   [
+    3,
+    "simmer"
+   ]
+  ],
+  "chicken-parm": [
+   [
+    1,
+    "measure"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "pan-fry"
+   ],
+   [
+    4,
+    "thermometer"
+   ]
+  ],
+  "risotto-mushroom": [
+   [
+    0,
+    "sear"
+   ],
+   [
+    1,
+    "toast"
+   ],
+   [
+    1,
+    "sweat"
+   ],
+   [
+    1,
+    "rice"
+   ],
+   [
+    3,
+    "rest"
+   ]
+  ],
+  "coq-au-vin-blanc": [
+   [
+    0,
+    "season"
+   ],
+   [
+    0,
+    "sear"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "sear"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "simmer"
+   ],
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "simmer"
+   ]
+  ],
+  "ratatouille": [
+   [
+    1,
+    "sear"
+   ],
+   [
+    2,
+    "sweat"
+   ],
+   [
+    2,
+    "reduce"
+   ],
+   [
+    3,
+    "simmer"
+   ],
+   [
+    4,
+    "temper"
+   ]
+  ],
+  "steak-frites": [
+   [
+    0,
+    "roast"
+   ],
+   [
+    2,
+    "season"
+   ],
+   [
+    2,
+    "sear"
+   ],
+   [
+    3,
+    "rest"
+   ]
+  ],
+  "enchiladas-verdes": [
+   [
+    0,
+    "sweat"
+   ],
+   [
+    0,
+    "simmer"
+   ],
+   [
+    2,
+    "thermometer"
+   ]
+  ],
+  "pozole-rojo": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    0,
+    "braise"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    2,
+    "simmer"
+   ],
+   [
+    3,
+    "knife"
+   ]
+  ],
+  "carnitas": [
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "simmer"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "pan-fry"
+   ],
+   [
+    2,
+    "thermometer"
+   ]
+  ],
+  "cuban-picadillo": [
+   [
+    0,
+    "sear"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "sweat"
+   ],
+   [
+    2,
+    "simmer"
+   ],
+   [
+    3,
+    "rice"
+   ]
+  ],
+  "ropa-vieja": [
+   [
+    0,
+    "sear"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "simmer"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "thermometer"
+   ]
+  ],
+  "jerk-chicken": [
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "marinate"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    1,
+    "leftovers"
+   ],
+   [
+    2,
+    "roast"
+   ],
+   [
+    2,
+    "grill"
+   ],
+   [
+    3,
+    "rice"
+   ]
+  ],
+  "curry-goat": [
+   [
+    0,
+    "marinate"
+   ],
+   [
+    1,
+    "toast"
+   ],
+   [
+    1,
+    "sear"
+   ],
+   [
+    1,
+    "deep-fry"
+   ],
+   [
+    2,
+    "simmer"
+   ],
+   [
+    2,
+    "braise"
+   ],
+   [
+    3,
+    "thicken"
+   ]
+  ],
+  "lomo-saltado": [
+   [
+    0,
+    "sear"
+   ],
+   [
+    0,
+    "stir-fry"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    0,
+    "smoke"
+   ],
+   [
+    1,
+    "stir-fry"
+   ],
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "rice"
+   ],
+   [
+    3,
+    "fold"
+   ]
+  ],
+  "aji-de-gallina": [
+   [
+    0,
+    "poach"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    2,
+    "sweat"
+   ],
+   [
+    3,
+    "thermometer"
+   ],
+   [
+    4,
+    "rice"
+   ],
+   [
+    4,
+    "thermometer"
+   ]
+  ],
+  "feijoada": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    1,
+    "sear"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "simmer"
+   ],
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "saute"
+   ],
+   [
+    3,
+    "rice"
+   ]
+  ],
+  "moqueca": [
+   [
+    0,
+    "marinate"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "simmer"
+   ],
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "rice"
+   ]
+  ],
+  "doro-wat": [
+   [
+    2,
+    "simmer"
+   ],
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "braise"
+   ],
+   [
+    3,
+    "thermometer"
+   ]
+  ],
+  "misir-wat": [
+   [
+    0,
+    "sweat"
+   ],
+   [
+    2,
+    "simmer"
+   ],
+   [
+    2,
+    "reduce"
+   ],
+   [
+    3,
+    "season"
+   ],
+   [
+    3,
+    "rice"
+   ]
+  ],
+  "jollof-rice": [
+   [
+    2,
+    "reduce"
+   ],
+   [
+    2,
+    "proof"
+   ],
+   [
+    3,
+    "rice"
+   ]
+  ],
+  "egusi-soup": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    0,
+    "braise"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    3,
+    "simmer"
+   ],
+   [
+    3,
+    "thermometer"
+   ]
+  ],
+  "shawarma-chicken": [
+   [
+    0,
+    "marinate"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "roast"
+   ],
+   [
+    3,
+    "knife"
+   ],
+   [
+    3,
+    "thermometer"
+   ],
+   [
+    3,
+    "ferment"
+   ]
+  ],
+  "mujadara": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    2,
+    "rice"
+   ]
+  ],
+  "chicken-souvlaki": [
+   [
+    0,
+    "marinate"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "grill"
+   ]
+  ],
+  "moussaka": [
+   [
+    0,
+    "sweat"
+   ],
+   [
+    0,
+    "roast"
+   ],
+   [
+    1,
+    "sear"
+   ],
+   [
+    1,
+    "simmer"
+   ],
+   [
+    2,
+    "reduce"
+   ],
+   [
+    2,
+    "measure"
+   ]
+  ],
+  "paella": [
+   [
+    0,
+    "sear"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    2,
+    "simmer"
+   ],
+   [
+    2,
+    "rice"
+   ],
+   [
+    3,
+    "simmer"
+   ],
+   [
+    3,
+    "rice"
+   ],
+   [
+    4,
+    "rest"
+   ]
+  ],
+  "goulash": [
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "simmer"
+   ],
+   [
+    3,
+    "sweat"
+   ],
+   [
+    3,
+    "simmer"
+   ]
+  ],
+  "schnitzel": [
+   [
+    0,
+    "season"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "measure"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "pan-fry"
+   ]
+  ],
+  "fish-and-chips": [
+   [
+    0,
+    "sweat"
+   ],
+   [
+    1,
+    "measure"
+   ],
+   [
+    2,
+    "pan-fry"
+   ],
+   [
+    2,
+    "measure"
+   ],
+   [
+    2,
+    "thermometer"
+   ]
+  ],
+  "mac-and-cheese": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    0,
+    "pasta"
+   ],
+   [
+    1,
+    "reduce"
+   ],
+   [
+    1,
+    "measure"
+   ],
+   [
+    3,
+    "pasta"
+   ],
+   [
+    3,
+    "fold"
+   ]
+  ],
+  "gumbo": [
+   [
+    0,
+    "thicken"
+   ],
+   [
+    0,
+    "measure"
+   ],
+   [
+    1,
+    "sweat"
+   ],
+   [
+    2,
+    "simmer"
+   ],
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "simmer"
+   ],
+   [
+    3,
+    "braise"
+   ],
+   [
+    3,
+    "thermometer"
+   ],
+   [
+    4,
+    "rice"
+   ]
+  ],
+  "smash-burger": [
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "season"
+   ],
+   [
+    1,
+    "smoke"
+   ],
+   [
+    3,
+    "toast"
+   ],
+   [
+    3,
+    "ferment"
+   ]
+  ],
+  "bbq-pulled-pork": [
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "roast"
+   ]
+  ],
+  "salmon-sheet-pan": [
+   [
+    0,
+    "roast"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "roast"
+   ],
+   [
+    2,
+    "thermometer"
+   ]
+  ],
+  "shrimp-scampi": [
+   [
+    0,
+    "pasta"
+   ],
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "pasta"
+   ]
+  ],
+  "tagine-chicken": [
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "sear"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "simmer"
+   ],
+   [
+    2,
+    "braise"
+   ],
+   [
+    3,
+    "simmer"
+   ],
+   [
+    3,
+    "thicken"
+   ],
+   [
+    3,
+    "canning"
+   ]
+  ],
+  "persian-kebab": [
+   [
+    0,
+    "marinate"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "grill"
+   ],
+   [
+    2,
+    "grill"
+   ],
+   [
+    2,
+    "rice"
+   ]
+  ],
+  "garlic-naan": [
+   [
+    0,
+    "knead"
+   ],
+   [
+    0,
+    "proof"
+   ],
+   [
+    0,
+    "measure"
+   ],
+   [
+    1,
+    "proof"
+   ]
+  ],
+  "jeera-rice": [
+   [
+    0,
+    "rice"
+   ],
+   [
+    2,
+    "simmer"
+   ],
+   [
+    2,
+    "rice"
+   ],
+   [
+    3,
+    "rest"
+   ]
+  ],
+  "garlic-green-beans": [
+   [
+    0,
+    "deep-fry"
+   ]
+  ],
+  "miso-soup": [
+   [
+    0,
+    "steam"
+   ],
+   [
+    1,
+    "simmer"
+   ]
+  ],
+  "elote": [
+   [
+    0,
+    "grill"
+   ]
+  ],
+  "mexican-rice": [
+   [
+    1,
+    "pan-fry"
+   ],
+   [
+    1,
+    "rice"
+   ],
+   [
+    3,
+    "braise"
+   ],
+   [
+    3,
+    "rest"
+   ]
+  ],
+  "guacamole": [
+   [
+    1,
+    "season"
+   ],
+   [
+    1,
+    "fold"
+   ]
+  ],
+  "black-beans-cuban": [
+   [
+    0,
+    "sweat"
+   ],
+   [
+    1,
+    "simmer"
+   ],
+   [
+    1,
+    "reduce"
+   ]
+  ],
+  "maduros": [
+   [
+    0,
+    "knife"
+   ],
+   [
+    1,
+    "pan-fry"
+   ]
+  ],
+  "rice-and-peas": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    1,
+    "rice"
+   ],
+   [
+    1,
+    "braise"
+   ]
+  ],
+  "tabbouleh": [
+   [
+    1,
+    "knife"
+   ]
+  ],
+  "hummus": [
+   [
+    1,
+    "blanch"
+   ],
+   [
+    2,
+    "season"
+   ]
+  ],
+  "patatas-bravas": [
+   [
+    0,
+    "roast"
+   ],
+   [
+    1,
+    "simmer"
+   ],
+   [
+    1,
+    "reduce"
+   ]
+  ],
+  "gratin-dauphinois": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    2,
+    "braise"
+   ]
+  ],
+  "haricots-verts": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    1,
+    "sear"
+   ]
+  ],
+  "caesar-salad": [
+   [
+    1,
+    "emulsify"
+   ]
+  ],
+  "collard-greens": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    0,
+    "smoke"
+   ],
+   [
+    1,
+    "knife"
+   ],
+   [
+    1,
+    "simmer"
+   ]
+  ],
+  "cornbread": [
+   [
+    1,
+    "thermometer"
+   ]
+  ],
+  "roast-veg": [
+   [
+    1,
+    "roast"
+   ]
+  ],
+  "farofa": [
+   [
+    0,
+    "sweat"
+   ],
+   [
+    1,
+    "toast"
+   ],
+   [
+    1,
+    "measure"
+   ]
+  ],
+  "papaya-salad": [
+   [
+    1,
+    "thermometer"
+   ]
+  ],
+  "injera-style-greens": [
+   [
+    0,
+    "sweat"
+   ],
+   [
+    1,
+    "knife"
+   ],
+   [
+    1,
+    "braise"
+   ]
+  ],
+  "tom-kha-gai": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    1,
+    "simmer"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "season"
+   ],
+   [
+    2,
+    "thermometer"
+   ]
+  ],
+  "tortilla-soup": [
+   [
+    0,
+    "toast"
+   ],
+   [
+    1,
+    "simmer"
+   ],
+   [
+    1,
+    "reduce"
+   ],
+   [
+    2,
+    "thermometer"
+   ]
+  ],
+  "french-onion-soup": [
+   [
+    1,
+    "simmer"
+   ],
+   [
+    2,
+    "toast"
+   ],
+   [
+    2,
+    "broil"
+   ]
+  ],
+  "minestrone": [
+   [
+    0,
+    "sweat"
+   ],
+   [
+    1,
+    "simmer"
+   ],
+   [
+    2,
+    "pasta"
+   ]
+  ],
+  "chicken-noodle": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "simmer"
+   ],
+   [
+    2,
+    "braise"
+   ],
+   [
+    3,
+    "pasta"
+   ],
+   [
+    3,
+    "thermometer"
+   ]
+  ],
+  "tomato-soup": [
+   [
+    0,
+    "roast"
+   ],
+   [
+    1,
+    "simmer"
+   ]
+  ],
+  "sopa-de-lentejas": [
+   [
+    0,
+    "sweat"
+   ],
+   [
+    1,
+    "sweat"
+   ],
+   [
+    1,
+    "simmer"
+   ]
+  ],
+  "sinigang": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    0,
+    "braise"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "simmer"
+   ],
+   [
+    2,
+    "season"
+   ],
+   [
+    2,
+    "thermometer"
+   ]
+  ],
+  "caldo-verde": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    2,
+    "simmer"
+   ],
+   [
+    2,
+    "braise"
+   ],
+   [
+    3,
+    "sear"
+   ],
+   [
+    3,
+    "thermometer"
+   ]
+  ],
+  "congee": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    0,
+    "rice"
+   ],
+   [
+    1,
+    "thermometer"
+   ]
+  ],
+  "pancakes": [
+   [
+    1,
+    "rest"
+   ]
+  ],
+  "french-toast": [
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "knife"
+   ]
+  ],
+  "huevos-rancheros": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    0,
+    "reduce"
+   ],
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "thermometer"
+   ]
+  ],
+  "chilaquiles": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    3,
+    "thermometer"
+   ]
+  ],
+  "breakfast-tacos": [
+   [
+    1,
+    "sear"
+   ],
+   [
+    2,
+    "thermometer"
+   ]
+  ],
+  "eggs-benedict": [
+   [
+    0,
+    "season"
+   ],
+   [
+    0,
+    "reduce"
+   ],
+   [
+    1,
+    "simmer"
+   ],
+   [
+    1,
+    "poach"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "toast"
+   ],
+   [
+    3,
+    "thermometer"
+   ]
+  ],
+  "shakshuka-green": [
+   [
+    0,
+    "sweat"
+   ],
+   [
+    1,
+    "thermometer"
+   ]
+  ],
+  "avocado-toast": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    0,
+    "blanch"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "toast"
+   ],
+   [
+    2,
+    "thermometer"
+   ]
+  ],
+  "tamagoyaki": [
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "knife"
+   ]
+  ],
+  "sweet-potato-hash": [
+   [
+    0,
+    "sear"
+   ],
+   [
+    1,
+    "sweat"
+   ],
+   [
+    2,
+    "thermometer"
+   ]
+  ],
+  "menemen": [
+   [
+    0,
+    "sweat"
+   ],
+   [
+    1,
+    "reduce"
+   ],
+   [
+    2,
+    "thermometer"
+   ]
+  ],
+  "arepas": [
+   [
+    0,
+    "knead"
+   ],
+   [
+    0,
+    "rest"
+   ]
+  ],
+  "gyoza": [
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    2,
+    "pan-fry"
+   ],
+   [
+    3,
+    "steam"
+   ]
+  ],
+  "spring-rolls-fresh": [
+   [
+    0,
+    "sweat"
+   ],
+   [
+    1,
+    "pasta"
+   ],
+   [
+    1,
+    "fold"
+   ],
+   [
+    1,
+    "thermometer"
+   ]
+  ],
+  "samosas": [
+   [
+    1,
+    "fold"
+   ]
+  ],
+  "pakoras": [
+   [
+    0,
+    "rest"
+   ],
+   [
+    1,
+    "measure"
+   ]
+  ],
+  "empanadas": [
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "fold"
+   ],
+   [
+    2,
+    "thermometer"
+   ]
+  ],
+  "bruschetta": [
+   [
+    1,
+    "toast"
+   ],
+   [
+    1,
+    "grill"
+   ]
+  ],
+  "deviled-eggs": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    0,
+    "blanch"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "ferment"
+   ]
+  ],
+  "edamame": [
+   [
+    0,
+    "simmer"
+   ]
+  ],
+  "baba-ganoush": [
+   [
+    0,
+    "broil"
+   ]
+  ],
+  "pico-de-gallo": [
+   [
+    0,
+    "knife"
+   ]
+  ],
+  "popcorn-furikake": [
+   [
+    0,
+    "deep-fry"
+   ]
+  ],
+  "tostones": [
+   [
+    0,
+    "sweat"
+   ],
+   [
+    1,
+    "pan-fry"
+   ]
+  ],
+  "tres-leches": [
+   [
+    0,
+    "reduce"
+   ],
+   [
+    0,
+    "fold"
+   ],
+   [
+    0,
+    "whip"
+   ],
+   [
+    0,
+    "measure"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    3,
+    "whip"
+   ]
+  ],
+  "flan": [
+   [
+    1,
+    "thermometer"
+   ]
+  ],
+  "churros": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    0,
+    "measure"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "pan-fry"
+   ]
+  ],
+  "gulab-jamun": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    1,
+    "measure"
+   ]
+  ],
+  "baklava": [
+   [
+    3,
+    "simmer"
+   ]
+  ],
+  "tiramisu": [
+   [
+    0,
+    "whip"
+   ]
+  ],
+  "mochi": [
+   [
+    1,
+    "sweat"
+   ],
+   [
+    1,
+    "measure"
+   ],
+   [
+    2,
+    "thicken"
+   ]
+  ],
+  "banana-pudding": [
+   [
+    0,
+    "reduce"
+   ],
+   [
+    0,
+    "thicken"
+   ],
+   [
+    2,
+    "temper"
+   ],
+   [
+    2,
+    "whip"
+   ]
+  ],
+  "apple-crumble": [
+   [
+    0,
+    "knife"
+   ],
+   [
+    1,
+    "measure"
+   ]
+  ],
+  "horchata": [
+   [
+    0,
+    "rice"
+   ]
+  ],
+  "chai": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    1,
+    "simmer"
+   ]
+  ],
+  "hibiscus-tea": [
+   [
+    0,
+    "simmer"
+   ]
+  ],
+  "cafe-de-olla": [
+   [
+    0,
+    "simmer"
+   ]
+  ],
+  "golden-milk": [
+   [
+    0,
+    "steam"
+   ]
+  ],
+  "sorrel": [
+   [
+    0,
+    "simmer"
+   ]
+  ],
+  "sweet-tea": [
+   [
+    0,
+    "simmer"
+   ]
+  ],
+  "molten-chocolate-cakes": [
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "fold"
+   ],
+   [
+    3,
+    "measure"
+   ],
+   [
+    5,
+    "rest"
+   ]
+  ],
+  "seared-scallops": [
+   [
+    1,
+    "season"
+   ]
+  ],
+  "caprese-salad": [
+   [
+    1,
+    "season"
+   ]
+  ],
+  "herb-turkey-breast": [
+   [
+    0,
+    "thaw"
+   ],
+   [
+    0,
+    "leftovers"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    4,
+    "roast"
+   ],
+   [
+    4,
+    "thermometer"
+   ],
+   [
+    5,
+    "roast"
+   ]
+  ],
+  "glazed-ham": [
+   [
+    1,
+    "roast"
+   ],
+   [
+    3,
+    "simmer"
+   ],
+   [
+    3,
+    "reduce"
+   ]
+  ],
+  "crispy-roast-potatoes": [
+   [
+    0,
+    "roast"
+   ],
+   [
+    1,
+    "simmer"
+   ],
+   [
+    2,
+    "steam"
+   ],
+   [
+    3,
+    "deep-fry"
+   ],
+   [
+    4,
+    "roast"
+   ]
+  ],
+  "cranberry-sauce": [
+   [
+    1,
+    "simmer"
+   ],
+   [
+    1,
+    "thicken"
+   ]
+  ],
+  "herb-stuffing": [
+   [
+    1,
+    "sweat"
+   ],
+   [
+    2,
+    "season"
+   ],
+   [
+    3,
+    "fold"
+   ],
+   [
+    3,
+    "thermometer"
+   ]
+  ],
+  "pan-gravy": [
+   [
+    0,
+    "proof"
+   ],
+   [
+    1,
+    "measure"
+   ],
+   [
+    3,
+    "simmer"
+   ],
+   [
+    4,
+    "season"
+   ]
+  ],
+  "gingerbread-cookies": [
+   [
+    0,
+    "measure"
+   ],
+   [
+    1,
+    "cream"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "measure"
+   ]
+  ],
+  "cooked-eggnog": [
+   [
+    1,
+    "steam"
+   ]
+  ],
+  "blini-smoked-salmon": [
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    4,
+    "thermometer"
+   ]
+  ],
+  "gougeres": [
+   [
+    1,
+    "simmer"
+   ],
+   [
+    2,
+    "measure"
+   ],
+   [
+    4,
+    "thermometer"
+   ]
+  ],
+  "hoppin-john": [
+   [
+    0,
+    "sear"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "sweat"
+   ],
+   [
+    2,
+    "season"
+   ],
+   [
+    2,
+    "rice"
+   ],
+   [
+    3,
+    "simmer"
+   ],
+   [
+    3,
+    "rice"
+   ],
+   [
+    4,
+    "rest"
+   ]
+  ],
+  "lucky-lentils": [
+   [
+    0,
+    "sear"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "sweat"
+   ],
+   [
+    3,
+    "simmer"
+   ],
+   [
+    4,
+    "season"
+   ]
+  ],
+  "shrimp-cocktail": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "blanch"
+   ],
+   [
+    4,
+    "thermometer"
+   ]
+  ],
+  "sparkling-cranberry-punch": [
+   [
+    2,
+    "thaw"
+   ]
+  ],
+  "scratch:chocolate-chip-cookies": [
+   [
+    1,
+    "cream"
+   ],
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "measure"
+   ]
+  ],
+  "scratch:sugar-cookies": [
+   [
+    0,
+    "cream"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "measure"
+   ]
+  ],
+  "scratch:oatmeal-cookies": [
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "measure"
+   ]
+  ],
+  "scratch:brownies": [
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "measure"
+   ]
+  ],
+  "scratch:pancakes": [
+   [
+    1,
+    "measure"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    3,
+    "proof"
+   ]
+  ],
+  "scratch:biscuits": [
+   [
+    1,
+    "cut-in"
+   ],
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "knead"
+   ]
+  ],
+  "scratch:bread": [
+   [
+    0,
+    "proof"
+   ],
+   [
+    1,
+    "measure"
+   ],
+   [
+    2,
+    "knead"
+   ],
+   [
+    3,
+    "proof"
+   ],
+   [
+    4,
+    "proof"
+   ]
+  ],
+  "scratch:pie-crust": [
+   [
+    0,
+    "cut-in"
+   ],
+   [
+    0,
+    "measure"
+   ],
+   [
+    1,
+    "blanch"
+   ]
+  ],
+  "scratch:mini-donuts": [
+   [
+    1,
+    "thermometer"
+   ]
+  ],
+  "scratch:saute": [
+   [
+    3,
+    "season"
+   ],
+   [
+    3,
+    "deglaze"
+   ]
+  ],
+  "scratch:pat-dry-sear": [
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    2,
+    "thermometer"
+   ],
+   [
+    3,
+    "sear"
+   ],
+   [
+    3,
+    "temper"
+   ]
+  ],
+  "scratch:beef-jerky": [
+   [
+    0,
+    "knife"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "marinate"
+   ],
+   [
+    1,
+    "leftovers"
+   ],
+   [
+    2,
+    "simmer"
+   ],
+   [
+    2,
+    "marinate"
+   ]
+  ],
+  "scratch:roux": [
+   [
+    0,
+    "measure"
+   ],
+   [
+    2,
+    "simmer"
+   ]
+  ],
+  "scratch:bechamel": [
+   [
+    0,
+    "thicken"
+   ],
+   [
+    0,
+    "measure"
+   ],
+   [
+    2,
+    "season"
+   ],
+   [
+    2,
+    "simmer"
+   ]
+  ],
+  "scratch:veloute": [
+   [
+    0,
+    "thicken"
+   ],
+   [
+    2,
+    "simmer"
+   ]
+  ],
+  "scratch:espagnole": [
+   [
+    0,
+    "knife"
+   ],
+   [
+    0,
+    "sear"
+   ],
+   [
+    1,
+    "measure"
+   ],
+   [
+    2,
+    "simmer"
+   ]
+  ],
+  "scratch:hollandaise": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    1,
+    "thicken"
+   ],
+   [
+    1,
+    "emulsify"
+   ],
+   [
+    2,
+    "season"
+   ]
+  ],
+  "scratch:pan-sauce": [
+   [
+    1,
+    "simmer"
+   ],
+   [
+    1,
+    "deglaze"
+   ],
+   [
+    2,
+    "reduce"
+   ],
+   [
+    3,
+    "cut-in"
+   ]
+  ],
+  "scratch:teriyaki-sauce": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    1,
+    "reduce"
+   ]
+  ],
+  "scratch:steak-pan-sauce": [
+   [
+    0,
+    "season"
+   ],
+   [
+    1,
+    "sear"
+   ],
+   [
+    3,
+    "reduce"
+   ]
+  ],
+  "scratch:shrimp-creole": [
+   [
+    0,
+    "thicken"
+   ],
+   [
+    0,
+    "measure"
+   ],
+   [
+    1,
+    "sweat"
+   ],
+   [
+    2,
+    "simmer"
+   ],
+   [
+    3,
+    "thermometer"
+   ]
+  ],
+  "scratch:bulgogi": [
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    0,
+    "leftovers"
+   ],
+   [
+    1,
+    "sear"
+   ]
+  ],
+  "scratch:tomato-egg": [
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    2,
+    "fold"
+   ],
+   [
+    2,
+    "thermometer"
+   ]
+  ],
+  "scratch:teriyaki-chicken": [
+   [
+    2,
+    "simmer"
+   ]
+  ],
+  "scratch:lemongrass-chicken": [
+   [
+    0,
+    "marinate"
+   ],
+   [
+    0,
+    "thermometer"
+   ],
+   [
+    1,
+    "sear"
+   ]
+  ],
+  "scratch:pot-roast": [
+   [
+    0,
+    "season"
+   ],
+   [
+    1,
+    "sear"
+   ],
+   [
+    2,
+    "braise"
+   ]
+  ],
+  "scratch:risotto": [
+   [
+    0,
+    "sweat"
+   ],
+   [
+    1,
+    "rice"
+   ]
+  ],
+  "scratch:schnitzel": [
+   [
+    1,
+    "measure"
+   ],
+   [
+    1,
+    "thermometer"
+   ],
+   [
+    2,
+    "pan-fry"
+   ],
+   [
+    2,
+    "deep-fry"
+   ]
+  ],
+  "scratch:mujaddara": [
+   [
+    0,
+    "simmer"
+   ],
+   [
+    2,
+    "rice"
+   ]
+  ],
+  "scratch:tahdig": [
+   [
+    0,
+    "rice"
+   ],
+   [
+    1,
+    "sweat"
+   ],
+   [
+    1,
+    "simmer"
+   ],
+   [
+    2,
+    "rice"
+   ],
+   [
+    3,
+    "steam"
+   ]
+  ]
+ }
 }
