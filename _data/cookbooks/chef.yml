@@ -17,6 +17,14 @@ special:
   - "Me? I didn't eat any. Why are you staring?"
   - "The vegetables are resting. Take a donut."
 shared: "Many cooks, one stove. Wipe it down when you're done."
+# What he says when somebody taps the little donuts.
+crew:
+  - "Don't encourage them."
+  - "They've been like this all day."
+  - "I turned my back for one minute. Now they're a crew."
+  - "Fist bumps. In my kitchen. Without washing up."
+  - "They finish each other's sprinkles. I can't watch."
+  - "Fine. They're good kids. Don't tell them."
 regions:
   north-africa: "Taste as you go. That spoon is not a decoration."
   west-africa: "Big pot. Bigger. You have friends, don't you?"

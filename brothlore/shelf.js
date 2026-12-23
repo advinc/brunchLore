@@ -47,7 +47,7 @@
   // Chef Butter has something to say about every part of the table, and more when you keep turning it.
   const say = document.getElementById('say'), dither = cloth.dataset.dither.split('|');
   let at = -1, turned = 0, soon;
-  const grumble = () => { if (!parts[at].dataset.say) return; say.textContent = ++turned % 6 ? parts[at].dataset.say : dither[(turned / 6 - 1) % dither.length]; };
+  const grumble = () => { const his = parts[at].dataset.say.split('|'); say.textContent = ++turned % 6 ? his[turned % his.length] : dither[(turned / 6 - 1) % dither.length]; };
   const go = i => cloth.scrollTo({ left: parts[i].offsetLeft - parts[0].offsetLeft, behavior: how() });
   const mark = () => {
     if (!cloth.clientWidth) return;
@@ -87,7 +87,7 @@ let on = false;
 (() => {
   const lines = el => el.dataset.lines.split('|'), next = el => { const all = lines(el); el.dataset.at = (+(el.dataset.at || 0) + 1) % all.length; el.textContent = all[el.dataset.at]; };
   const seen = new WeakSet(), eye = new IntersectionObserver(list => list.forEach(({ target, isIntersecting }) => { if (isIntersecting) seen.add(target); else if (seen.delete(target)) next(target); }));
-  document.querySelectorAll('.says .say[data-lines], .scene .say').forEach(el => eye.observe(el));
+  document.querySelectorAll('.says .say[data-lines]').forEach(el => eye.observe(el));
   const hero = document.getElementById('hero');
   if (hero) document.querySelectorAll('.rows > details').forEach(d => d.addEventListener('toggle', () => { if (d.open) next(hero); }));
   // On the stories he comments as you turn the pages.
@@ -95,4 +95,19 @@ let on = false;
   if (!tales || !say) return;
   let page = 0, soon;
   tales.addEventListener('scroll', () => { clearTimeout(soon); soon = setTimeout(() => { const now = Math.round(tales.scrollLeft / tales.firstElementChild.offsetWidth); if (now !== page) { page = now; next(say); } }, 200); }, { passive: true });
+})();
+
+// The little donuts are a crew. Tap one: it jumps, its friends look over, and Chef Butter is not impressed.
+(() => {
+  const crew = document.getElementById('crew'), say = document.getElementById('say');
+  if (!crew) return;
+  const pals = [...crew.querySelectorAll('.pal')], says = crew.dataset.says.split('|');
+  let n = 0;
+  const play = (el, name) => { el.classList.remove('hop', 'look'); void el.offsetWidth; el.classList.add(name); };
+  crew.addEventListener('animationend', e => { if (/^(hop|look)$/.test(e.animationName)) e.target.closest('.pal').classList.remove('hop', 'look'); });
+  crew.addEventListener('click', e => {
+    const i = Math.max(0, pals.indexOf(e.target.closest('.pal') || pals[n % 5]));
+    play(pals[i], 'hop'); [pals[i - 1], pals[i + 1]].forEach(p => p && play(p, 'look'));
+    say.textContent = says[n++ % says.length];
+  });
 })();

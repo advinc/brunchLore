@@ -3,6 +3,613 @@
  "total": 205,
  "regions": [
   {
+   "id": "north-america",
+   "name": "North America",
+   "dish": "🌮",
+   "places": [
+    {
+     "id": "in-united-states",
+     "name": "United States",
+     "nation": "American",
+     "words": "american usa",
+     "count": 0,
+     "found": true,
+     "flag": "us",
+     "lore": "Fifty stars for the states, thirteen stripes for the first colonies. Its nickname is Old Glory.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/north-america/us.json#L681",
+     "dishes": [],
+     "shelf": "american",
+     "books": 13
+    },
+    {
+     "id": "in-belize",
+     "name": "Belize",
+     "nation": "Belizean",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "bz",
+     "lore": "The only national flag with people on it: two workers in front of a mahogany tree.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/bh.json#L664",
+     "dishes": []
+    },
+    {
+     "id": "in-canada",
+     "name": "Canada",
+     "nation": "Canadian",
+     "words": "canadian",
+     "count": 17,
+     "found": true,
+     "flag": "ca",
+     "lore": "The maple leaf has 11 points. Count them.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/north-america/ca.json#L699",
+     "dishes": [
+      {
+       "name": "Butter Tart",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Butter_Tart"
+      },
+      {
+       "name": "French Canadian Shepherd's Pie",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:French_Canadian_Shepherd's_Pie_(Pâté_Chinois)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Canadian_recipes"
+    },
+    {
+     "id": "in-costa-rica",
+     "name": "Costa Rica",
+     "nation": "Costa Rican",
+     "words": "costa rican",
+     "count": 1,
+     "found": true,
+     "flag": "cr",
+     "lore": "The red stripe was added in 1848, inspired by the revolutions in Europe and the French flag.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/cs.json#L643",
+     "dishes": [
+      {
+       "name": "Gallo Pinto",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Gallo_Pinto_(Costa_Rican_Rice_and_Beans)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Costa_Rican_recipes"
+    },
+    {
+     "id": "in-guatemala",
+     "name": "Guatemala",
+     "nation": "Guatemalan",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "gt",
+     "lore": "The green and red bird is a quetzal, the national bird, beside the date of independence.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/gt.json#L669",
+     "dishes": []
+    },
+    {
+     "id": "in-honduras",
+     "name": "Honduras",
+     "nation": "Honduran",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "hn",
+     "lore": "Five stars for the five countries that once formed one Central American republic.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/ho.json#L665",
+     "dishes": []
+    },
+    {
+     "id": "in-mexico",
+     "name": "Mexico",
+     "nation": "Mexican",
+     "words": "mexican",
+     "count": 50,
+     "found": true,
+     "flag": "mx",
+     "lore": "An eagle on a cactus, with a snake in its beak.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/north-america/mx.json#L755",
+     "dishes": [],
+     "shelf": "mexican",
+     "books": 3
+    },
+    {
+     "id": "in-native-american",
+     "name": "Native American",
+     "nation": "Native American",
+     "words": "indigenous first nations chickasaw",
+     "count": 21,
+     "found": true,
+     "icon": "🌽",
+     "dishes": [
+      {
+       "name": "Three Sisters Soup",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Three_Sisters_Soup"
+      },
+      {
+       "name": "Fry Bread I",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Fry_Bread_I"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Native_American_recipes"
+    },
+    {
+     "id": "in-nicaragua",
+     "name": "Nicaragua",
+     "nation": "Nicaraguan",
+     "words": "",
+     "count": 1,
+     "found": true,
+     "flag": "ni",
+     "lore": "The white is the land, and the blue on each side is an ocean and a sea.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/nu.json#L598",
+     "dishes": [
+      {
+       "name": "Gallo Pinto",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Gallo_Pinto_(Costa_Rican_Rice_and_Beans)"
+      }
+     ]
+    },
+    {
+     "id": "in-panama",
+     "name": "Panama",
+     "nation": "Panamanian",
+     "words": "panamanian",
+     "count": 1,
+     "found": true,
+     "flag": "pa",
+     "lore": "Blue and red were the two main political parties. White is the peace between them.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/pm.json#L648",
+     "dishes": [
+      {
+       "name": "Panamanian Ropa Vieja",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Panamanian_Ropa_Vieja"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Panamanian_recipes"
+    },
+    {
+     "id": "in-el-salvador",
+     "name": "El Salvador",
+     "nation": "Salvadoran",
+     "words": "salvadoran",
+     "count": 1,
+     "found": true,
+     "flag": "sv",
+     "lore": "The two blue bands are the Pacific Ocean and the Caribbean Sea.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/es.json#L655",
+     "dishes": [
+      {
+       "name": "Pupusas",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Pupusas"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Salvadoran_recipes"
+    }
+   ]
+  },
+  {
+   "id": "caribbean-islands",
+   "name": "Caribbean islands",
+   "dish": "🥥",
+   "places": [
+    {
+     "id": "in-antigua-and-barbuda",
+     "name": "Antigua and Barbuda",
+     "nation": "Antiguan",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "ag",
+     "lore": "The sun is the dawn of a new era, and the V shape stands for victory.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/ac.json#L589",
+     "dishes": []
+    },
+    {
+     "id": "in-bahamas",
+     "name": "Bahamas",
+     "nation": "Bahamian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "bs",
+     "lore": "A golden beach between two strips of blue-green sea.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/bf.json#L578",
+     "dishes": [],
+     "guide": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_the_Bahamas"
+    },
+    {
+     "id": "in-barbados",
+     "name": "Barbados",
+     "nation": "Bajan",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "bb",
+     "lore": "The broken trident is a break with the past.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/bb.json#L602",
+     "dishes": []
+    },
+    {
+     "id": "in-cuba",
+     "name": "Cuba",
+     "nation": "Cuban",
+     "words": "cuban",
+     "count": 6,
+     "found": true,
+     "flag": "cu",
+     "lore": "The star is called the Lone Star, and it was inspired by the flag of Texas.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/cu.json#L671",
+     "dishes": [],
+     "book": "wb-cuban",
+     "title": "Wikibooks Cookbook: Cuban recipes"
+    },
+    {
+     "id": "in-dominican-republic",
+     "name": "Dominican Republic",
+     "nation": "Dominican",
+     "words": "dominican",
+     "count": 3,
+     "found": true,
+     "flag": "do",
+     "lore": "There is an open Bible on the shield.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/dr.json#L700",
+     "dishes": [
+      {
+       "name": "Habichuela con Dulce",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Habichuela_con_Dulce_(Dominican_Sweet_Beans)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Dominican_recipes"
+    },
+    {
+     "id": "in-dominica",
+     "name": "Dominica",
+     "nation": "Dominican (Dominica)",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "dm",
+     "lore": "That is a Sisserou parrot, in a ring of ten stars for the ten parishes.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/do.json#L528",
+     "dishes": []
+    },
+    {
+     "id": "in-grenada",
+     "name": "Grenada",
+     "nation": "Grenadian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "gd",
+     "lore": "The little yellow and red shape on the left is a nutmeg. A flag with a spice on it.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/gj.json#L565",
+     "dishes": []
+    },
+    {
+     "id": "in-haiti",
+     "name": "Haiti",
+     "nation": "Haitian",
+     "words": "",
+     "count": 1,
+     "found": true,
+     "flag": "ht",
+     "lore": "Blue and red were taken from the French flag, for the union of the people.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/ha.json#L685",
+     "dishes": [
+      {
+       "name": "Soup Joumou",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Soup_Joumou_(Haitian_Beef_and_Squash_Soup)"
+      }
+     ]
+    },
+    {
+     "id": "in-jamaica",
+     "name": "Jamaica",
+     "nation": "Jamaican",
+     "words": "jamaican",
+     "count": 10,
+     "found": true,
+     "flag": "jm",
+     "lore": "Green for hope and farming, black for hardship overcome, yellow for sunshine.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/jm.json#L651",
+     "dishes": [],
+     "book": "wb-jamaican",
+     "title": "Wikibooks Cookbook: Jamaican recipes"
+    },
+    {
+     "id": "in-saint-kitts-and-nevis",
+     "name": "Saint Kitts and Nevis",
+     "nation": "Kittitian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "kn",
+     "lore": "Two stars, one for each island.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/sc.json#L528",
+     "dishes": []
+    },
+    {
+     "id": "in-puerto-rico",
+     "name": "Puerto Rico",
+     "nation": "Puerto Rican",
+     "words": "puerto rican",
+     "count": 13,
+     "found": true,
+     "flag": "pr",
+     "lore": "It is Cuba's flag with the colors of the stripes and the triangle swapped.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/rq.json#L547",
+     "dishes": [],
+     "book": "wb-puerto-rican",
+     "title": "Wikibooks Cookbook: Puerto Rican recipes"
+    },
+    {
+     "id": "in-saint-lucia",
+     "name": "Saint Lucia",
+     "nation": "Saint Lucian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "lc",
+     "lore": "The triangles are the Pitons, two cone-shaped peaks on the island.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/st.json#L610",
+     "dishes": []
+    },
+    {
+     "id": "in-trinidad-and-tobago",
+     "name": "Trinidad and Tobago",
+     "nation": "Trinidadian",
+     "words": "trinidadian tobagonian",
+     "count": 6,
+     "found": true,
+     "flag": "tt",
+     "lore": "Three colors for earth, water and fire.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/td.json#L630",
+     "dishes": [
+      {
+       "name": "Macaroni Pie",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Macaroni_Pie"
+      },
+      {
+       "name": "Doubles",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Doubles_(Trinidadian_Bread_with_Curried_Chickpeas)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Trinidadian_and_Tobagonian_recipes"
+    },
+    {
+     "id": "in-saint-vincent-and-the-grenadines",
+     "name": "Saint Vincent and the Grenadines",
+     "nation": "Vincentian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "vc",
+     "lore": "The three diamonds form a V, for Vincent.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/vc.json#L535",
+     "dishes": []
+    }
+   ]
+  },
+  {
+   "id": "south-america",
+   "name": "South America",
+   "dish": "🫘",
+   "places": [
+    {
+     "id": "in-argentina",
+     "name": "Argentina",
+     "nation": "Argentine",
+     "words": "argentine argentinian",
+     "count": 5,
+     "found": true,
+     "flag": "ar",
+     "lore": "The Sun of May has a face. It looks like Inti, the Inca god of the sun.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/ar.json#L701",
+     "dishes": [
+      {
+       "name": "Chimichurri",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Chimichurri"
+      },
+      {
+       "name": "Choripán",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Choripán_(Argentine_Chorizo_Sandwich)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Argentine_recipes"
+    },
+    {
+     "id": "in-bolivia",
+     "name": "Bolivia",
+     "nation": "Bolivian",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "bo",
+     "lore": "Since 2009 it flies beside a second flag, the wiphala, a square of many colors.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/bl.json#L710",
+     "dishes": []
+    },
+    {
+     "id": "in-brazil",
+     "name": "Brazil",
+     "nation": "Brazilian",
+     "words": "brazilian",
+     "count": 11,
+     "found": true,
+     "flag": "br",
+     "lore": "The stars are the sky over Rio de Janeiro on the morning of 15 November 1889.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/br.json#L733",
+     "dishes": [],
+     "book": "wb-brazilian",
+     "title": "Wikibooks Cookbook: Brazilian recipes"
+    },
+    {
+     "id": "in-chile",
+     "name": "Chile",
+     "nation": "Chilean",
+     "words": "chilean",
+     "count": 2,
+     "found": true,
+     "flag": "cl",
+     "lore": "White for the snowy Andes, blue for the sky.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/ci.json#L699",
+     "dishes": [
+      {
+       "name": "Empanada",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Empanada"
+      },
+      {
+       "name": "Cola de Mono",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Cola_de_Mono"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Chilean_recipes"
+    },
+    {
+     "id": "in-colombia",
+     "name": "Colombia",
+     "nation": "Colombian",
+     "words": "colombian",
+     "count": 10,
+     "found": true,
+     "flag": "co",
+     "lore": "One reading: yellow for the country's gold, blue for the sea.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/co.json#L714",
+     "dishes": [
+      {
+       "name": "Cornmeal Pancakes",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Cornmeal_Pancakes_(Arepa)"
+      },
+      {
+       "name": "Hogao",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Hogao_(Colombian_Scallion_Tomato_Sauce)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Colombian_recipes"
+    },
+    {
+     "id": "in-ecuador",
+     "name": "Ecuador",
+     "nation": "Ecuadorian",
+     "words": "",
+     "count": 1,
+     "found": true,
+     "flag": "ec",
+     "lore": "The wide yellow stripe is sunshine, grain and mineral wealth.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/ec.json#L689",
+     "dishes": [
+      {
+       "name": "Shrimp and Sea Bass Ceviche",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Shrimp_and_Sea_Bass_Ceviche"
+      }
+     ]
+    },
+    {
+     "id": "in-guyana",
+     "name": "Guyana",
+     "nation": "Guyanese",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "gy",
+     "lore": "Green for the forest, and a thin white line for the rivers.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/gy.json#L658",
+     "dishes": [],
+     "guide": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_Guyana"
+    },
+    {
+     "id": "in-paraguay",
+     "name": "Paraguay",
+     "nation": "Paraguayan",
+     "words": "",
+     "count": 0,
+     "found": false,
+     "flag": "py",
+     "lore": "The front and the back are different. Turn it over and you find a lion.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/pa.json#L694",
+     "dishes": []
+    },
+    {
+     "id": "in-peru",
+     "name": "Peru",
+     "nation": "Peruvian",
+     "words": "peruvian",
+     "count": 10,
+     "found": true,
+     "flag": "pe",
+     "lore": "The full version adds a shield with a cinchona tree, where quinine comes from.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/pe.json#L693",
+     "dishes": [],
+     "book": "wb-peruvian",
+     "title": "Wikibooks Cookbook: Peruvian recipes"
+    },
+    {
+     "id": "in-suriname",
+     "name": "Suriname",
+     "nation": "Surinamese",
+     "words": "surinamese",
+     "count": 3,
+     "found": true,
+     "flag": "sr",
+     "lore": "The yellow star stands for the unity of its peoples.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/ns.json#L635",
+     "dishes": [
+      {
+       "name": "Surinamese Chicken Pot Pie",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Surinamese_Chicken_Pot_Pie_(Pastei)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Surinamese_recipes"
+    },
+    {
+     "id": "in-uruguay",
+     "name": "Uruguay",
+     "nation": "Uruguayan",
+     "words": "",
+     "count": 3,
+     "found": true,
+     "flag": "uy",
+     "lore": "Nine stripes for the nine original departments, and the same May sun as Argentina.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/uy.json#L717",
+     "dishes": [
+      {
+       "name": "Ensalada Rusa",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Ensalada_Rusa_(Uruguayan_Potato_Salad)"
+      },
+      {
+       "name": "Chivito",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Chivito_(Uruguayan_Beef_Sandwich)"
+      },
+      {
+       "name": "Faina",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Faina_(Chickpea_Flatbread)"
+      }
+     ]
+    },
+    {
+     "id": "in-venezuela",
+     "name": "Venezuela",
+     "nation": "Venezuelan",
+     "words": "venezuelan",
+     "count": 8,
+     "found": true,
+     "flag": "ve",
+     "lore": "It had seven stars until 2006, when an eighth was added.",
+     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/ve.json#L603",
+     "dishes": [
+      {
+       "name": "Hallaca",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Hallaca_(Venezuelan_Stuffed_Corn_Dough)"
+      },
+      {
+       "name": "Cachapa",
+       "url": "https://en.wikibooks.org/wiki/Cookbook:Cachapa_(Venezuelan_Corn_Pancakes)"
+      }
+     ],
+     "more": "https://en.wikibooks.org/wiki/Category:Venezuelan_recipes"
+    }
+   ]
+  },
+  {
    "id": "north-africa",
    "name": "North Africa",
    "dish": "🫓",
@@ -2812,613 +3419,6 @@
       }
      ],
      "more": "https://en.wikibooks.org/wiki/Category:Ukrainian_recipes"
-    }
-   ]
-  },
-  {
-   "id": "north-america",
-   "name": "North America",
-   "dish": "🌮",
-   "places": [
-    {
-     "id": "in-united-states",
-     "name": "United States",
-     "nation": "American",
-     "words": "american usa",
-     "count": 0,
-     "found": true,
-     "flag": "us",
-     "lore": "Fifty stars for the states, thirteen stripes for the first colonies. Its nickname is Old Glory.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/north-america/us.json#L681",
-     "dishes": [],
-     "shelf": "american",
-     "books": 13
-    },
-    {
-     "id": "in-belize",
-     "name": "Belize",
-     "nation": "Belizean",
-     "words": "",
-     "count": 0,
-     "found": false,
-     "flag": "bz",
-     "lore": "The only national flag with people on it: two workers in front of a mahogany tree.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/bh.json#L664",
-     "dishes": []
-    },
-    {
-     "id": "in-canada",
-     "name": "Canada",
-     "nation": "Canadian",
-     "words": "canadian",
-     "count": 17,
-     "found": true,
-     "flag": "ca",
-     "lore": "The maple leaf has 11 points. Count them.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/north-america/ca.json#L699",
-     "dishes": [
-      {
-       "name": "Butter Tart",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Butter_Tart"
-      },
-      {
-       "name": "French Canadian Shepherd's Pie",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:French_Canadian_Shepherd's_Pie_(Pâté_Chinois)"
-      }
-     ],
-     "more": "https://en.wikibooks.org/wiki/Category:Canadian_recipes"
-    },
-    {
-     "id": "in-costa-rica",
-     "name": "Costa Rica",
-     "nation": "Costa Rican",
-     "words": "costa rican",
-     "count": 1,
-     "found": true,
-     "flag": "cr",
-     "lore": "The red stripe was added in 1848, inspired by the revolutions in Europe and the French flag.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/cs.json#L643",
-     "dishes": [
-      {
-       "name": "Gallo Pinto",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Gallo_Pinto_(Costa_Rican_Rice_and_Beans)"
-      }
-     ],
-     "more": "https://en.wikibooks.org/wiki/Category:Costa_Rican_recipes"
-    },
-    {
-     "id": "in-guatemala",
-     "name": "Guatemala",
-     "nation": "Guatemalan",
-     "words": "",
-     "count": 0,
-     "found": false,
-     "flag": "gt",
-     "lore": "The green and red bird is a quetzal, the national bird, beside the date of independence.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/gt.json#L669",
-     "dishes": []
-    },
-    {
-     "id": "in-honduras",
-     "name": "Honduras",
-     "nation": "Honduran",
-     "words": "",
-     "count": 0,
-     "found": false,
-     "flag": "hn",
-     "lore": "Five stars for the five countries that once formed one Central American republic.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/ho.json#L665",
-     "dishes": []
-    },
-    {
-     "id": "in-mexico",
-     "name": "Mexico",
-     "nation": "Mexican",
-     "words": "mexican",
-     "count": 50,
-     "found": true,
-     "flag": "mx",
-     "lore": "An eagle on a cactus, with a snake in its beak.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/north-america/mx.json#L755",
-     "dishes": [],
-     "shelf": "mexican",
-     "books": 3
-    },
-    {
-     "id": "in-native-american",
-     "name": "Native American",
-     "nation": "Native American",
-     "words": "indigenous first nations chickasaw",
-     "count": 21,
-     "found": true,
-     "icon": "🌽",
-     "dishes": [
-      {
-       "name": "Three Sisters Soup",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Three_Sisters_Soup"
-      },
-      {
-       "name": "Fry Bread I",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Fry_Bread_I"
-      }
-     ],
-     "more": "https://en.wikibooks.org/wiki/Category:Native_American_recipes"
-    },
-    {
-     "id": "in-nicaragua",
-     "name": "Nicaragua",
-     "nation": "Nicaraguan",
-     "words": "",
-     "count": 1,
-     "found": true,
-     "flag": "ni",
-     "lore": "The white is the land, and the blue on each side is an ocean and a sea.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/nu.json#L598",
-     "dishes": [
-      {
-       "name": "Gallo Pinto",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Gallo_Pinto_(Costa_Rican_Rice_and_Beans)"
-      }
-     ]
-    },
-    {
-     "id": "in-panama",
-     "name": "Panama",
-     "nation": "Panamanian",
-     "words": "panamanian",
-     "count": 1,
-     "found": true,
-     "flag": "pa",
-     "lore": "Blue and red were the two main political parties. White is the peace between them.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/pm.json#L648",
-     "dishes": [
-      {
-       "name": "Panamanian Ropa Vieja",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Panamanian_Ropa_Vieja"
-      }
-     ],
-     "more": "https://en.wikibooks.org/wiki/Category:Panamanian_recipes"
-    },
-    {
-     "id": "in-el-salvador",
-     "name": "El Salvador",
-     "nation": "Salvadoran",
-     "words": "salvadoran",
-     "count": 1,
-     "found": true,
-     "flag": "sv",
-     "lore": "The two blue bands are the Pacific Ocean and the Caribbean Sea.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/es.json#L655",
-     "dishes": [
-      {
-       "name": "Pupusas",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Pupusas"
-      }
-     ],
-     "more": "https://en.wikibooks.org/wiki/Category:Salvadoran_recipes"
-    }
-   ]
-  },
-  {
-   "id": "caribbean-islands",
-   "name": "Caribbean islands",
-   "dish": "🥥",
-   "places": [
-    {
-     "id": "in-antigua-and-barbuda",
-     "name": "Antigua and Barbuda",
-     "nation": "Antiguan",
-     "words": "",
-     "count": 0,
-     "found": false,
-     "flag": "ag",
-     "lore": "The sun is the dawn of a new era, and the V shape stands for victory.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/ac.json#L589",
-     "dishes": []
-    },
-    {
-     "id": "in-bahamas",
-     "name": "Bahamas",
-     "nation": "Bahamian",
-     "words": "",
-     "count": 0,
-     "found": false,
-     "flag": "bs",
-     "lore": "A golden beach between two strips of blue-green sea.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/bf.json#L578",
-     "dishes": [],
-     "guide": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_the_Bahamas"
-    },
-    {
-     "id": "in-barbados",
-     "name": "Barbados",
-     "nation": "Bajan",
-     "words": "",
-     "count": 0,
-     "found": false,
-     "flag": "bb",
-     "lore": "The broken trident is a break with the past.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/bb.json#L602",
-     "dishes": []
-    },
-    {
-     "id": "in-cuba",
-     "name": "Cuba",
-     "nation": "Cuban",
-     "words": "cuban",
-     "count": 6,
-     "found": true,
-     "flag": "cu",
-     "lore": "The star is called the Lone Star, and it was inspired by the flag of Texas.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/cu.json#L671",
-     "dishes": [],
-     "book": "wb-cuban",
-     "title": "Wikibooks Cookbook: Cuban recipes"
-    },
-    {
-     "id": "in-dominican-republic",
-     "name": "Dominican Republic",
-     "nation": "Dominican",
-     "words": "dominican",
-     "count": 3,
-     "found": true,
-     "flag": "do",
-     "lore": "There is an open Bible on the shield.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/dr.json#L700",
-     "dishes": [
-      {
-       "name": "Habichuela con Dulce",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Habichuela_con_Dulce_(Dominican_Sweet_Beans)"
-      }
-     ],
-     "more": "https://en.wikibooks.org/wiki/Category:Dominican_recipes"
-    },
-    {
-     "id": "in-dominica",
-     "name": "Dominica",
-     "nation": "Dominican (Dominica)",
-     "words": "",
-     "count": 0,
-     "found": false,
-     "flag": "dm",
-     "lore": "That is a Sisserou parrot, in a ring of ten stars for the ten parishes.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/do.json#L528",
-     "dishes": []
-    },
-    {
-     "id": "in-grenada",
-     "name": "Grenada",
-     "nation": "Grenadian",
-     "words": "",
-     "count": 0,
-     "found": false,
-     "flag": "gd",
-     "lore": "The little yellow and red shape on the left is a nutmeg. A flag with a spice on it.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/gj.json#L565",
-     "dishes": []
-    },
-    {
-     "id": "in-haiti",
-     "name": "Haiti",
-     "nation": "Haitian",
-     "words": "",
-     "count": 1,
-     "found": true,
-     "flag": "ht",
-     "lore": "Blue and red were taken from the French flag, for the union of the people.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/ha.json#L685",
-     "dishes": [
-      {
-       "name": "Soup Joumou",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Soup_Joumou_(Haitian_Beef_and_Squash_Soup)"
-      }
-     ]
-    },
-    {
-     "id": "in-jamaica",
-     "name": "Jamaica",
-     "nation": "Jamaican",
-     "words": "jamaican",
-     "count": 10,
-     "found": true,
-     "flag": "jm",
-     "lore": "Green for hope and farming, black for hardship overcome, yellow for sunshine.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/jm.json#L651",
-     "dishes": [],
-     "book": "wb-jamaican",
-     "title": "Wikibooks Cookbook: Jamaican recipes"
-    },
-    {
-     "id": "in-saint-kitts-and-nevis",
-     "name": "Saint Kitts and Nevis",
-     "nation": "Kittitian",
-     "words": "",
-     "count": 0,
-     "found": false,
-     "flag": "kn",
-     "lore": "Two stars, one for each island.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/sc.json#L528",
-     "dishes": []
-    },
-    {
-     "id": "in-puerto-rico",
-     "name": "Puerto Rico",
-     "nation": "Puerto Rican",
-     "words": "puerto rican",
-     "count": 13,
-     "found": true,
-     "flag": "pr",
-     "lore": "It is Cuba's flag with the colors of the stripes and the triangle swapped.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/rq.json#L547",
-     "dishes": [],
-     "book": "wb-puerto-rican",
-     "title": "Wikibooks Cookbook: Puerto Rican recipes"
-    },
-    {
-     "id": "in-saint-lucia",
-     "name": "Saint Lucia",
-     "nation": "Saint Lucian",
-     "words": "",
-     "count": 0,
-     "found": false,
-     "flag": "lc",
-     "lore": "The triangles are the Pitons, two cone-shaped peaks on the island.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/st.json#L610",
-     "dishes": []
-    },
-    {
-     "id": "in-trinidad-and-tobago",
-     "name": "Trinidad and Tobago",
-     "nation": "Trinidadian",
-     "words": "trinidadian tobagonian",
-     "count": 6,
-     "found": true,
-     "flag": "tt",
-     "lore": "Three colors for earth, water and fire.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/td.json#L630",
-     "dishes": [
-      {
-       "name": "Macaroni Pie",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Macaroni_Pie"
-      },
-      {
-       "name": "Doubles",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Doubles_(Trinidadian_Bread_with_Curried_Chickpeas)"
-      }
-     ],
-     "more": "https://en.wikibooks.org/wiki/Category:Trinidadian_and_Tobagonian_recipes"
-    },
-    {
-     "id": "in-saint-vincent-and-the-grenadines",
-     "name": "Saint Vincent and the Grenadines",
-     "nation": "Vincentian",
-     "words": "",
-     "count": 0,
-     "found": false,
-     "flag": "vc",
-     "lore": "The three diamonds form a V, for Vincent.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/central-america-n-caribbean/vc.json#L535",
-     "dishes": []
-    }
-   ]
-  },
-  {
-   "id": "south-america",
-   "name": "South America",
-   "dish": "🫘",
-   "places": [
-    {
-     "id": "in-argentina",
-     "name": "Argentina",
-     "nation": "Argentine",
-     "words": "argentine argentinian",
-     "count": 5,
-     "found": true,
-     "flag": "ar",
-     "lore": "The Sun of May has a face. It looks like Inti, the Inca god of the sun.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/ar.json#L701",
-     "dishes": [
-      {
-       "name": "Chimichurri",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Chimichurri"
-      },
-      {
-       "name": "Choripán",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Choripán_(Argentine_Chorizo_Sandwich)"
-      }
-     ],
-     "more": "https://en.wikibooks.org/wiki/Category:Argentine_recipes"
-    },
-    {
-     "id": "in-bolivia",
-     "name": "Bolivia",
-     "nation": "Bolivian",
-     "words": "",
-     "count": 0,
-     "found": false,
-     "flag": "bo",
-     "lore": "Since 2009 it flies beside a second flag, the wiphala, a square of many colors.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/bl.json#L710",
-     "dishes": []
-    },
-    {
-     "id": "in-brazil",
-     "name": "Brazil",
-     "nation": "Brazilian",
-     "words": "brazilian",
-     "count": 11,
-     "found": true,
-     "flag": "br",
-     "lore": "The stars are the sky over Rio de Janeiro on the morning of 15 November 1889.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/br.json#L733",
-     "dishes": [],
-     "book": "wb-brazilian",
-     "title": "Wikibooks Cookbook: Brazilian recipes"
-    },
-    {
-     "id": "in-chile",
-     "name": "Chile",
-     "nation": "Chilean",
-     "words": "chilean",
-     "count": 2,
-     "found": true,
-     "flag": "cl",
-     "lore": "White for the snowy Andes, blue for the sky.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/ci.json#L699",
-     "dishes": [
-      {
-       "name": "Empanada",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Empanada"
-      },
-      {
-       "name": "Cola de Mono",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Cola_de_Mono"
-      }
-     ],
-     "more": "https://en.wikibooks.org/wiki/Category:Chilean_recipes"
-    },
-    {
-     "id": "in-colombia",
-     "name": "Colombia",
-     "nation": "Colombian",
-     "words": "colombian",
-     "count": 10,
-     "found": true,
-     "flag": "co",
-     "lore": "One reading: yellow for the country's gold, blue for the sea.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/co.json#L714",
-     "dishes": [
-      {
-       "name": "Cornmeal Pancakes",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Cornmeal_Pancakes_(Arepa)"
-      },
-      {
-       "name": "Hogao",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Hogao_(Colombian_Scallion_Tomato_Sauce)"
-      }
-     ],
-     "more": "https://en.wikibooks.org/wiki/Category:Colombian_recipes"
-    },
-    {
-     "id": "in-ecuador",
-     "name": "Ecuador",
-     "nation": "Ecuadorian",
-     "words": "",
-     "count": 1,
-     "found": true,
-     "flag": "ec",
-     "lore": "The wide yellow stripe is sunshine, grain and mineral wealth.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/ec.json#L689",
-     "dishes": [
-      {
-       "name": "Shrimp and Sea Bass Ceviche",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Shrimp_and_Sea_Bass_Ceviche"
-      }
-     ]
-    },
-    {
-     "id": "in-guyana",
-     "name": "Guyana",
-     "nation": "Guyanese",
-     "words": "",
-     "count": 0,
-     "found": false,
-     "flag": "gy",
-     "lore": "Green for the forest, and a thin white line for the rivers.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/gy.json#L658",
-     "dishes": [],
-     "guide": "https://en.wikibooks.org/wiki/Cookbook:Cuisine_of_Guyana"
-    },
-    {
-     "id": "in-paraguay",
-     "name": "Paraguay",
-     "nation": "Paraguayan",
-     "words": "",
-     "count": 0,
-     "found": false,
-     "flag": "py",
-     "lore": "The front and the back are different. Turn it over and you find a lion.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/pa.json#L694",
-     "dishes": []
-    },
-    {
-     "id": "in-peru",
-     "name": "Peru",
-     "nation": "Peruvian",
-     "words": "peruvian",
-     "count": 10,
-     "found": true,
-     "flag": "pe",
-     "lore": "The full version adds a shield with a cinchona tree, where quinine comes from.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/pe.json#L693",
-     "dishes": [],
-     "book": "wb-peruvian",
-     "title": "Wikibooks Cookbook: Peruvian recipes"
-    },
-    {
-     "id": "in-suriname",
-     "name": "Suriname",
-     "nation": "Surinamese",
-     "words": "surinamese",
-     "count": 3,
-     "found": true,
-     "flag": "sr",
-     "lore": "The yellow star stands for the unity of its peoples.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/ns.json#L635",
-     "dishes": [
-      {
-       "name": "Surinamese Chicken Pot Pie",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Surinamese_Chicken_Pot_Pie_(Pastei)"
-      }
-     ],
-     "more": "https://en.wikibooks.org/wiki/Category:Surinamese_recipes"
-    },
-    {
-     "id": "in-uruguay",
-     "name": "Uruguay",
-     "nation": "Uruguayan",
-     "words": "",
-     "count": 3,
-     "found": true,
-     "flag": "uy",
-     "lore": "Nine stripes for the nine original departments, and the same May sun as Argentina.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/uy.json#L717",
-     "dishes": [
-      {
-       "name": "Ensalada Rusa",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Ensalada_Rusa_(Uruguayan_Potato_Salad)"
-      },
-      {
-       "name": "Chivito",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Chivito_(Uruguayan_Beef_Sandwich)"
-      },
-      {
-       "name": "Faina",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Faina_(Chickpea_Flatbread)"
-      }
-     ]
-    },
-    {
-     "id": "in-venezuela",
-     "name": "Venezuela",
-     "nation": "Venezuelan",
-     "words": "venezuelan",
-     "count": 8,
-     "found": true,
-     "flag": "ve",
-     "lore": "It had seven stars until 2006, when an eighth was added.",
-     "source": "https://github.com/factbook/factbook.json/blob/144d6977b2b01ac1cbd220de754c0a005616760b/south-america/ve.json#L603",
-     "dishes": [
-      {
-       "name": "Hallaca",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Hallaca_(Venezuelan_Stuffed_Corn_Dough)"
-      },
-      {
-       "name": "Cachapa",
-       "url": "https://en.wikibooks.org/wiki/Cookbook:Cachapa_(Venezuelan_Corn_Pancakes)"
-      }
-     ],
-     "more": "https://en.wikibooks.org/wiki/Category:Venezuelan_recipes"
     }
    ]
   }
