@@ -1,0 +1,31 @@
+{
+ "name": "BodyLore",
+ "short_name": "BodyLore",
+ "description": "Train like a god. Short Trials, led by the god you choose.",
+ "id": "/bodylore/",
+ "start_url": "/bodylore/",
+ "scope": "/bodylore/",
+ "display": "standalone",
+ "background_color": "#0B0A16",
+ "theme_color": "#0B0A16",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
