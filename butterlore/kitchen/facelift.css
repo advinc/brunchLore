@@ -41,7 +41,7 @@ a{color:var(--rim)}
 /* Cards all share BrothLore's quiet rim; color stays as a soft wash */
 .card,.rowcard,.stat,.visa,.plain,.plainbox,.pick,.find,.sec,.banner,.hol,.tint{border:1px solid rgba(255,226,184,.09)!important}
 .hol::before{display:none!important}
-.hol{background:linear-gradient(120deg,color-mix(in srgb,var(--a,#1f7a4d) 34%,var(--card)),var(--card) 75%)!important}
+.hol{background:linear-gradient(120deg,color-mix(in srgb,var(--butter-deep) 30%,var(--card)),var(--card) 75%)!important}
 .stat{background:color-mix(in srgb,var(--card) 82%,transparent)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .foot a{text-decoration:none!important;color:var(--soft)!important}.foot a:hover{color:var(--rim)!important}
 .anyw{color:var(--soft)!important}
