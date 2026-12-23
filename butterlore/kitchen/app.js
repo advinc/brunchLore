@@ -278,7 +278,7 @@
   const homiePun = () => PUNS[Math.floor(Date.now() / 864e5) % PUNS.length];
   let LORE = [];
   const loreFor = (id) => LORE.find((l) => l.recipes.includes(id));
-  const loreTease = (id) => { const l = loreFor(id); return l ? `<a class="lore-t" href="/butterlore/breads/#${l.id}"><span>Bread intended</span>${esc(l.tease)} ›</a>` : ''; };
+  const loreTease = (id) => LORE.filter((l) => l.recipes.includes(id)).map((l) => `<a class="lore-t" href="/butterlore/breads/#${l.id}"><span>${esc(l.label || 'Loaf Lore')}</span>${esc(l.tease)} ›</a>`).join(' ');
   const naanCard = () => `<a class="naan gloss shade" href="#recipe/garlic-naan">${photo('recipe:garlic-naan', true)}<span class="sp-k">Pan intended</span><b class="sp-t">Na’an of your bread.</b><span class="nn">Naan is the Persian word for bread. Pan is bread in Spanish, and in Japanese it came from the Portuguese pão. Different roots, same loaf, and you make this one in a pan.</span><span class="nn chef">Chef de Lore: “Hot, dry skillet. Flip it when it bubbles. Don’t poke it.”</span></a><a class="lore-t" href="/butterlore/breads/"><span>Bread intended</span>Little breads of the world, and what their names mean ›</a>`;
   const greeting = () => `<a class="hello gloss sp" href="#fly/Made%20at%20Homie"><b>${hello()}</b><span class="date">${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</span><span class="sp-k">Chef’s Special</span><span class="sp-t">Made at Homie</span><span class="sp-p">${homiePun()}</span></a>${naanCard()}`;
   /* Classic: the app's own screens. Compact (compact.html): every part as a dropdown row. */
@@ -636,7 +636,7 @@
       seedPantry();
       if (K.dress) K.dress();
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      await Promise.race([Promise.all([ownLoad(), get('content/lore.json?v=5').then((l) => { LORE = l; }).catch(() => {})]), new Promise((ok) => setTimeout(ok, 400))]);
+      await Promise.race([Promise.all([ownLoad(), get('content/lore.json?v=6').then((l) => { LORE = l; }).catch(() => {})]), new Promise((ok) => setTimeout(ok, 400))]);
       go();
       // Let the first screen finish before fetching the long text, unless this page needs it now.
       if (!NEEDS.includes(route)) await new Promise((ok) => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 1200 }) : setTimeout(ok, 300)));

@@ -87,6 +87,170 @@
   ]
  },
  {
+  "id": "apostrophe-or-not",
+  "recipes": [
+   "garlic-naan"
+  ],
+  "tease": "Apostrophe or not to apostrophe?",
+  "title": "Apostrophe or not to apostrophe? That is the question.",
+  "beats": [
+   "In words like za’atar, the apostrophe stands for a real letter, the Arabic ayn. Naan doesn’t have one: its double a is just a long vowel, nān.",
+   "Apostrophes started out marking missing letters, as in walk’d, and back in 1770 a grammarian was already asking why anyone would put one where nothing is missing.",
+   "So the one in “Na’an of your bread” is pure showmanship. Apostrophe intended."
+  ],
+  "label": "Loaf Lore",
+  "sources": [
+   {
+    "title": "Merriam-Webster: za’atar",
+    "publisher": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/za'atar",
+    "checked": "2026-12-23"
+   },
+   {
+    "title": "Library of Congress: Arabic romanization table",
+    "publisher": "Library of Congress",
+    "url": "https://www.loc.gov/catdir/cpso/romanization/arabic.pdf",
+    "checked": "2026-12-23"
+   },
+   {
+    "title": "Merriam-Webster: History and use of the apostrophe",
+    "publisher": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/grammar/history-and-use-of-the-apostrophe",
+    "checked": "2026-12-23"
+   },
+   {
+    "title": "Merriam-Webster: naan",
+    "publisher": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/naan",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "naan-and-naan",
+  "recipes": [],
+  "tease": "The apostrophe that names a farm.",
+  "title": "Na’an the farm, naan the bread.",
+  "beats": [
+   "Na’an is also a kibbutz, founded in 1930, and its apostrophe earns its keep: it stands for the Hebrew letter ayin. The two words aren’t related, just look-alikes.",
+   "Kibbutz comes from a Hebrew word for “gathering.” Members shared the dining hall and took turns on kitchen duty, and Na’an grew citrus, avocados and field crops, kept dairy cows and made irrigation equipment.",
+   "Different word, different language, same idea we cook by: grow it, share it, take your turn at the stove."
+  ],
+  "label": "Loaf Lore",
+  "sources": [
+   {
+    "title": "Jewish Virtual Library: Na’an",
+    "publisher": "Jewish Virtual Library",
+    "url": "https://www.jewishvirtuallibrary.org/na-x0027-an",
+    "checked": "2026-12-23"
+   },
+   {
+    "title": "Dictionary.com: kibbutz",
+    "publisher": "Dictionary.com",
+    "url": "https://www.dictionary.com/browse/kibbutz",
+    "checked": "2026-12-23"
+   },
+   {
+    "title": "Jewish Virtual Library: Kibbutz",
+    "publisher": "Jewish Virtual Library",
+    "url": "https://jewishvirtuallibrary.org/jsource/Society_&_Culture/kibbutz.html",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "bread-bread",
+  "recipes": [
+   "garlic-naan"
+  ],
+  "tease": "Naan bread is technically bread bread.",
+  "title": "Naan bread? That’s bread bread.",
+  "beats": [
+   "Naan already means bread, so “naan bread” says it twice.",
+   "Merriam-Webster takes your side anyway: in English, naan names one kind of bread, so the extra word is allowed.",
+   "Say it twice. It’s that good."
+  ],
+  "label": "Loaf Lore",
+  "sources": [
+   {
+    "title": "Merriam-Webster: Redundancies",
+    "publisher": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/wordplay/redundancies",
+    "checked": "2026-12-23"
+   },
+   {
+    "title": "Duolingo: Double names",
+    "publisher": "Duolingo",
+    "url": "https://blog.duolingo.com/double-names-chai-tea-naan-bread",
+    "checked": "2026-12-23"
+   },
+   {
+    "title": "Merriam-Webster: naan",
+    "publisher": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/naan",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "naked-bread",
+  "recipes": [],
+  "tease": "Naan probably once meant naked.",
+  "title": "The naked bread.",
+  "beats": [
+   "The Persian nān probably comes from an old Iranian word for “naked.”",
+   "The idea is that it baked uncovered in an oven instead of buried in the ashes. Scholars still debate it, so the “probably” stays.",
+   "Nothing to hide. Just butter."
+  ],
+  "label": "Loaf Lore",
+  "sources": [
+   {
+    "title": "Encyclopaedia Iranica: Bread (Persian nān)",
+    "publisher": "Encyclopaedia Iranica",
+    "url": "https://www.iranicaonline.org/articles/bread-persian-nan",
+    "checked": "2026-12-23"
+   },
+   {
+    "title": "Language Log: naan",
+    "publisher": "Language Log",
+    "url": "https://languagelog.ldc.upenn.edu/nll/?p=23984",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
+  "id": "lord-and-lady",
+  "recipes": [],
+  "tease": "A lord was a loaf keeper.",
+  "title": "Lord and lady are bread words.",
+  "beats": [
+   "Lord comes from old English words for “loaf keeper.”",
+   "Lady probably meant “bread kneader.” Add companion, the one you share bread with, and the whole manor ran on bread.",
+   "Pull up a chair, companion. Pan intended."
+  ],
+  "label": "Loaf Lore",
+  "sources": [
+   {
+    "title": "Merriam-Webster: lord",
+    "publisher": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/lord",
+    "checked": "2026-12-23"
+   },
+   {
+    "title": "Merriam-Webster: lady",
+    "publisher": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/dictionary/lady",
+    "checked": "2026-12-23"
+   },
+   {
+    "title": "Merriam-Webster: Breaking bread with companion",
+    "publisher": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/wordplay/history-of-word-companion",
+    "checked": "2026-12-23"
+   }
+  ]
+ },
+ {
   "id": "sangak",
   "recipes": [],
   "tease": "This bread was baked on soldiers’ pebbles.",
