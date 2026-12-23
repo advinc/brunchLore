@@ -10,4 +10,4 @@ home: { name: BrunchLore, url: / }
 privacy: /privacy/
 colors: { rim: "#ffb457", ink: "#fbf2e4", soft: "#cdbaa0", ground: "#15100c", card: "#231913", line: "#3b2c21", accent: "#ffb457" }
 # The one dish the chef shows off on the table: an id from cooking.yml. What he says is in chef.yml.
-special: { dish: made-at-homie, name: "Chef's special", title: Made at homie, tagline: mini donuts }
+special: { dish: made-at-homie, name: "Chef's special", title: Made at Homie, tagline: mini donuts }

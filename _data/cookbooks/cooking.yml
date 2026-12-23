@@ -10,9 +10,9 @@
 #   media:                                  optional
 #     - { kind: photo, src: /brothlore/img/short-name.jpg, alt: What the picture shows }   kind: drawing works the same way
 - id: made-at-homie
-  title: Made at homie
+  title: Made at Homie
   date: 2026-12-22
-  note: "Mini donuts with strawberry on top, made at homie. Spread them with <a href='/butterlore/kitchen/#fly/Homemade%20strawberry%20jam'>homemade strawberry jam</a>, or do what we did and grab strawberry icing from the store. Smash hit."
+  note: "Mini donuts with strawberry on top, Made at Homie. Spread them with <a href='/butterlore/kitchen/#fly/Homemade%20strawberry%20jam'>homemade strawberry jam</a>, or do what we did and grab strawberry icing from the store. Smash hit."
   says: "Small donuts. Big job. Eat them warm or explain yourself."
   recipe: { name: "Get the recipe from Chef Butter", url: "/butterlore/kitchen/#fly/Mini%20donuts" }
   media:
