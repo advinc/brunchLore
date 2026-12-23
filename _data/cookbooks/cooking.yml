@@ -4,8 +4,15 @@
 #   title: The dish
 #   date: 2027-01-05
 #   note: One or two sentences.
+#   recipe: { name: Who has it, url: /link/ }   optional, when the full recipe lives somewhere else
 #   steps: [First step, Second step]        optional
 #   books: [escoffier]                      optional, ids from books.json
 #   media:                                  optional
-#     - { kind: photo, src: /brothlore/img/short-name.jpg, alt: What the picture shows }
-[]
+#     - { kind: photo, src: /brothlore/img/short-name.jpg, alt: What the picture shows }   kind: drawing works the same way
+- id: lil-homies
+  title: "Lil' Homies"
+  date: 2026-12-22
+  note: "Mini donuts with strawberry on top, called Lil' Homies because they are homemade. Spread them with homemade strawberry jam, or do what we did and grab strawberry icing from the store. Smash hit."
+  recipe: { name: "Get the recipe from Chef Butter", url: /butterlore/kitchen/ }
+  media:
+    - { kind: drawing, src: /brothlore/img/lil-homies.svg, alt: "Drawing of three mini donuts with pink icing and sprinkles beside a jar of strawberry jam" }
