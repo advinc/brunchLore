@@ -61,7 +61,10 @@
 (() => {
   const ball = document.getElementById('ball');
   if (!ball) return;
-  new IntersectionObserver((e, me) => { if (!e.some(x => x.isIntersecting)) return; me.disconnect(); const s = document.createElement('script'); s.src = 'globe.js?v=1'; document.body.append(s); }).observe(ball);
+let on = false;
+  const load = () => { if (on || !ball.offsetParent) return; on = true; const s = document.createElement('script'); s.src = 'globe.js?v=1'; document.body.append(s); };
+  new IntersectionObserver(load).observe(ball);
+  document.addEventListener('click', () => setTimeout(load, 60)); addEventListener('popstate', () => setTimeout(load, 60));
 })();
 
 // In the Compact view a country sits two dropdowns deep, so a link to one opens both.
