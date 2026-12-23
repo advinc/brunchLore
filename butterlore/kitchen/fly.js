@@ -274,7 +274,7 @@
         if (r.mins) why.push('it\u2019s on the table in about ' + r.mins + ' minutes');
         if (pantry.length && x.have) why.push('you already have ' + x.have + ' of its ' + x.needs + ' ingredients');
         else if (x.needs) why.push('it only needs ' + x.needs + ' ingredients');
-        if (r.cuisine) why.push('it\u2019s a ' + r.cuisine + ' favorite');
+        if (r.cuisine) why.push('it\u2019s ' + (/^[AEIOU]/i.test(r.cuisine) ? 'an ' : 'a ') + r.cuisine + ' favorite');
         var o = out('<p><b>Tonight: <a href="#recipe/' + esc(r.id) + '">' + esc(r.name) + '</a>.</b> Why it\u2019s a good one: ' + esc(list(why)) + '.</p><p>Tap it for the full recipe with timers, or say \u201cpick another\u201d.</p>', []);
         o.timers = []; o.chips = ['Pick another', meal === 'dessert' ? 'Pick a dinner' : 'Pick a dessert', 'Bake something from scratch']; return o;
       }
@@ -419,7 +419,7 @@
   /* ---------- page: BLFly.mount(el, {starter, pantry, recipes}) ---------- */
   var KEY = 'butterlore.cooknow';
   var KBP = null; // knowledge loads once, then every mount is instant
-  function loadKB() { return KBP || (KBP = fetch('/butterlore/kitchen/kitchen-knowledge.json?v=5').then(function (r) { return r.json(); }).then(KB)); }
+  function loadKB() { return KBP || (KBP = fetch('/butterlore/kitchen/kitchen-knowledge.json?v=6').then(function (r) { return r.json(); }).then(KB)); }
   if (window.requestIdleCallback) requestIdleCallback(loadKB); else setTimeout(loadKB, 800);
 
   var TEMPLATE = '<h1>Cook now 🔥</h1>' +

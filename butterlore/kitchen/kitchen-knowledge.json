@@ -1581,11 +1581,11 @@
      "why": "Half-frozen meat slices thin and even."
     },
     {
-     "text": "Marinate in the fridge 6 hours to overnight. Throw that marinade away after."
+     "text": "Marinate in the fridge 6 hours to overnight."
     },
     {
      "heat": "medium",
-     "text": "Heat the strips to 160°F first: simmer them in the marinade or bake at 275°F until a thermometer reads 160°F.",
+     "text": "Heat the strips to 160°F before drying: bring the marinade with the strips in it to a boil and simmer, or bake the strips on a rack at 275°F, until a thermometer reads 160°F. Don't reuse that marinade after.",
      "min": 10,
      "why": "USDA: drying alone at low heat may not kill germs. Old books skip this step; we don't."
     },
@@ -1594,7 +1594,7 @@
      "min": 240
     }
    ],
-   "done": "Dry, leathery and bends before it cracks; no moist spots. Keep 1 to 2 months, airtight.",
+   "done": "Dry, leathery and bends before it cracks; without any moist spots. Keep 1 to 2 months, airtight.",
    "src": [
     "fsis-jerky"
    ],
@@ -1633,7 +1633,7 @@
      "min": 5
     }
    ],
-   "done": "Smooth, no raw-flour taste. Black specks mean it burned: start over.",
+   "done": "Smooth, without any raw-flour taste. Black specks mean it burned: start over.",
    "src": [
     "hearn-creole",
     "escoffier"
@@ -1797,7 +1797,7 @@
      "why": "Too fast or too hot and it breaks."
     },
     {
-     "text": "Season and serve warm. Hold no more than an hour."
+     "text": "Season and serve warm. Hold it an hour at most."
     }
    ],
    "done": "Thick, glossy and pourable. Broke? Whisk a spoon of warm water into a fresh yolk, then whisk the broken sauce in.",
@@ -2063,7 +2063,7 @@
      "min": 3
     }
    ],
-   "done": "Browned edges, no pink left (160°F if ground).",
+   "done": "Browned edges, not any pink left (160°F if ground).",
    "src": [
     "wb-korea",
     "fsis"
@@ -2108,7 +2108,7 @@
      "min": 1
     }
    ],
-   "done": "Saucy tomatoes, soft eggs (no runny egg left).",
+   "done": "Saucy tomatoes, soft eggs, with not any runny egg left.",
    "src": [
     "bosse"
    ],
@@ -2241,7 +2241,7 @@
      "min": 1
     }
    ],
-   "done": "No pink: 165°F for chicken, 160°F for ground pork.",
+   "done": "Not any pink left: 165°F for chicken, 160°F for ground pork.",
    "src": [
     "wb-seasia",
     "fsis"
