@@ -1,8 +1,8 @@
-/* BoneLore Plus: free to use every day up to the limits below, and BoneLore Plus lifts them.
+/* BoneLore Plus, in the iPhone and iPad app only. The website is completely free: nothing here limits or counts it.
+   In the app: free to use every day up to the limits below, and BoneLore Plus lifts them.
    EVERY limit number lives in LIMITS, so the owner can change them in one place (Bonelore/BoneloreWebView.swift
    points here). The numbers are not final.
-   The iPhone and iPad app sells BoneLore Plus through Apple. The website sells the same plans through Stripe
-   (/assets/lore-plus.js), with the same free amounts, and counts only once those plans are on sale.
+   The iPhone and iPad app sells BoneLore Plus through Apple.
    Always free, never counted: the Daily challenge, the problem and trivia of the day (and any problem opened from
    a widget, the home page or a link), Wonders, videos, free textbooks, the research library, the calculator
    guides, printing, Crossroads, Help and Privacy. Counts stay on this device and are never sent anywhere.
@@ -33,8 +33,7 @@
   };
 
   const bridge = () => window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.bonelore;
-  const web = !bridge() && window.LorePlus && window.LorePlus.live ? window.LorePlus.app('bonelore') : null;
-  const enforce = !!bridge() || !!web;
+  const enforce = !!bridge();
   const KEY = 'bonelore-plus-uses';
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   function load() {
@@ -43,7 +42,7 @@
   }
   function store(u) { try { localStorage.setItem(KEY, JSON.stringify(u)); } catch (e) { /* private mode */ } }
 
-  const active = () => (web ? web.active() : !!(window.BonelorePass && window.BonelorePass.active));
+  const active = () => !!(window.BonelorePass && window.BonelorePass.active);
   const used = (f) => load().n[f] || 0;
   const left = (f) => (!enforce || active() || !(f in LIMITS) ? Infinity : Math.max(0, LIMITS[f] - used(f)));
   const allowed = (f) => left(f) > 0;
@@ -81,12 +80,7 @@
     kids.flat().forEach((k) => { if (k != null && k !== false && k !== '') el.append(k.nodeType ? k : document.createTextNode(k)); });
     return el;
   };
-  const post = (action) => { const b = bridge(); if (b) b.postMessage({ action }); else if (web) web.open(); };
-  if (web) {
-    const [m, y] = window.LorePlus.apps.bonelore.plans;
-    window.BonelorePass = { monthly: m.price, yearly: y.price, monthlyTrial: m.trial, yearlyTrial: y.trial };
-    window.addEventListener('loreplus', (e) => { if (e.detail.app === 'bonelore') window.dispatchEvent(new Event('bonelorepass')); });
-  }
+  const post = (action) => { const b = bridge(); if (b) b.postMessage({ action }); };
 
   // The upsell card shown when a free limit is reached. `onBack` closes it.
   function card(f, onBack) {
@@ -94,14 +88,14 @@
     return h('div', { class: 'card gpass plus-card', role: 'region', 'aria-label': 'BoneLore Plus' },
       h('h2', { style: 'margin-top:0' }, '⭐ BoneLore Plus'),
       h('p', {}, `You've used today's ${n} free ${name}. They come back tomorrow.`),
-      h('p', {}, 'BoneLore Plus lifts every daily limit: solutions, photos, practice, worksheets, formula tools and every game' + (web ? '.' : ', for your whole family with Family Sharing.')),
+      h('p', {}, 'BoneLore Plus lifts every daily limit: solutions, photos, practice, worksheets, formula tools and every game, for your whole family with Family Sharing.'),
       h('p', {}, 'The Daily challenge, the problem and trivia of the day, Wonders, videos and textbooks are always free.'),
       priceLine() && h('p', { class: 'plus-price' }, h('b', {}, priceLine())),
       trialLine() && h('p', { class: 'small' }, trialLine()),
-      h('p', { class: 'small muted' }, 'A grown-up buys it. It renews on its own until you cancel, any time' + (web ? '.' : ' in Settings.')),
+      h('p', { class: 'small muted' }, 'A grown-up buys it. It renews on its own until you cancel, any time in Settings.'),
       enforce ? h('div', { class: 'row' },
         h('button', { class: 'btn', type: 'button', onclick: () => post('pass') }, 'See BoneLore Plus'),
-        h('button', { class: 'btn ghost', type: 'button', onclick: () => post('restore') }, web ? 'Already paid?' : 'Restore purchases'),
+        h('button', { class: 'btn ghost', type: 'button', onclick: () => post('restore') }, 'Restore purchases'),
         onBack && h('button', { class: 'btn sm ghost', type: 'button', onclick: onBack }, 'Not now'))
         : h('p', { class: 'small muted' }, 'BoneLore Plus is in the BoneLore app for iPhone and iPad.'));
   }
@@ -116,5 +110,5 @@
   // Leave an upsell card once Plus turns on.
   window.addEventListener('bonelorepass', () => { if (active()) document.querySelectorAll('.plus-card').forEach((c) => c.remove()); });
 
-  window.BL_PLUS = { LIMITS, enforce, web: !!web, active, allowed, use, left, card, status, priceLine, trialLine, open: () => post('pass'), restore: () => post('restore') };
+  window.BL_PLUS = { LIMITS, enforce, active, allowed, use, left, card, status, priceLine, trialLine, open: () => post('pass'), restore: () => post('restore') };
 })();

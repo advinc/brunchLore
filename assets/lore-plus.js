@@ -1,5 +1,5 @@
 /* Lore Plus on the web: the same free amounts and the same plans as the iPhone apps, paid through Stripe.
-   Used by BoneLore, BloomLore, the ButterLore kitchen, BricoLore, BowerLore, BodyLore and BrunchLore.
+   Used by BloomLore, the ButterLore kitchen, BricoLore, BowerLore, BodyLore and BrunchLore.
 
    How it works
    - Counts and the unlock stay in this browser. What a person types, plants, cooks or reads is never sent.
@@ -16,12 +16,6 @@
 
   // Prices match App Store Connect. A price change means a new Stripe price and link too.
   var APPS = {
-    bonelore: { name: 'BoneLore Plus', emoji: '⭐', home: '/bonelore/',
-      perks: ['Unlimited step-by-step solutions, practice and worksheets', 'Unlimited homework photos and formula tools', 'Every game, as often as you like'],
-      free: 'The Daily challenge, the problem and trivia of the day, Wonders, videos and textbooks are always free.',
-      plans: [
-        { id: 'monthly', price: '$2.99', per: 'a month', trial: '1 week', buy: 'https://buy.stripe.com/5kQ4gBcxG5kr3bU5ZQ8so03' },
-        { id: 'yearly', price: '$33.99', per: 'a year', trial: '1 month', buy: 'https://buy.stripe.com/7sY5kFgNW28f13M4VM8so04' }] },
     bloomlore: { name: 'BloomLore Plus', emoji: '🌱', home: '/bloomlore/',
       perks: ['As many plants in your garden as you like', 'Unlimited care logs and health checks', 'Every story in Lore'],
       free: 'Plant safety, care plans, the full plant gallery, Lore of the day and the daily riddle are always free.',

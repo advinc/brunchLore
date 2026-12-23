@@ -56,7 +56,7 @@ If you buy a [creator plan](/license/), you pay on a page run by Stripe, a payme
 
 ### Plus on the web {#web-plans}
 
-BoneLore, BloomLore, ButterLore, BricoLore, BowerLore, BodyLore and BrunchLore Trivia are free to start on this website, and a paid plan lifts the limits. What you have used today is counted in your own browser and is never sent to us.
+BloomLore, ButterLore, BricoLore, BowerLore, BodyLore and BrunchLore Trivia are free to start on this website, and a paid plan lifts the limits. What you have used today is counted in your own browser and is never sent to us.
 
 If you buy Plus, you pay on Stripe's page, and what Stripe and we can see is the same as for [creator plans](#creator-plans). Stripe then sends you back here with a receipt code. Your browser keeps that code, and about once a day it sends the code, and nothing else about you, to a small checker we run on Cloudflare. The checker asks Stripe whether the plan is still paid and answers yes or no, with an end date. It does not store the code or anything else. Like any web server, Cloudflare sees your IP address while it answers. If you have not bought Plus, your browser never contacts the checker.
 
@@ -167,7 +167,7 @@ Player names and game history stay on your device, and so do your scores, levels
 
 **Game Center (optional):** if you are signed in to Apple's Game Center on your iPhone or iPad, the achievements you earn and your best game scores and Daily challenge streak go to Game Center, where other players can see leaderboard scores with your Game Center nickname. The problems you type are never sent. Game Center is run by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
 
-On the web, BoneLore Plus is bought through Stripe, as [Plus on the web](#web-plans) explains. In the iPhone app, BoneLore Plus is an auto-renewing subscription sold by Apple through the App Store. Apple handles the payment and your Apple Account, so BoneLore never sees your name, email or payment details. The app only asks Apple whether BoneLore Plus is active on this device. You can cancel or manage it any time in Settings > your name > Subscriptions. Without it, BoneLore is free to use every day up to a daily number of solutions, photos, practice problems, worksheets, formula tool answers and games. Those counts stay on your device and are never sent anywhere.
+On the web, BoneLore is completely free. In the iPhone app, BoneLore Plus is an auto-renewing subscription sold by Apple through the App Store. Apple handles the payment and your Apple Account, so BoneLore never sees your name, email or payment details. The app only asks Apple whether BoneLore Plus is active on this device. You can cancel or manage it any time in Settings > your name > Subscriptions. Without it, BoneLore is free to use every day up to a daily number of solutions, photos, practice problems, worksheets, formula tool answers and games. Those counts stay on your device and are never sent anywhere.
 
 ### Links and videos
 

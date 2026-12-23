@@ -87,9 +87,9 @@
       else {
         const pass = fold('pass', '⭐ Free games left today',
           h('ul', { class: 'small', style: 'margin-top:0' }, ...MODES.filter((m) => m.id in PLUS.LIMITS).map((m) => h('li', {}, `${m.emoji} ${m.name}: ${PLUS.left(m.id)} of ${PLUS.LIMITS[m.id]}`))),
-          h('p', { class: 'small', style: 'margin-top:0;margin-bottom:8px' }, 'The Daily challenge is always free. BoneLore Plus lifts every limit' + (PLUS.web ? '.' : ' for your whole family.')),
+          h('p', { class: 'small', style: 'margin-top:0;margin-bottom:8px' }, 'The Daily challenge is always free. BoneLore Plus lifts every limit for your whole family.'),
           PLUS.priceLine() && h('p', { class: 'small', style: 'margin-top:0;margin-bottom:8px' }, h('b', {}, PLUS.priceLine()), PLUS.trialLine() ? ' · ' + PLUS.trialLine() : ''),
-          h('div', { class: 'row' }, h('button', { class: 'btn sm', type: 'button', onclick: PLUS.open }, '⭐ BoneLore Plus'), h('button', { class: 'btn sm ghost', type: 'button', onclick: PLUS.restore }, PLUS.web ? 'Already paid?' : 'Restore purchases')));
+          h('div', { class: 'row' }, h('button', { class: 'btn sm', type: 'button', onclick: PLUS.open }, '⭐ BoneLore Plus'), h('button', { class: 'btn sm ghost', type: 'button', onclick: PLUS.restore }, 'Restore purchases')));
         pass.classList.add('gpassline'); b.insertBefore(pass, g);
       }
     }
