@@ -2,7 +2,9 @@
 layout: default
 views: true
 ---
-{% assign today = site.posts.first %}
+{%- comment %} Today's card is the newest one dated on or before now, as in the apps. The build picks one, and the script below moves on to the next by the reader's clock, because the site isn't rebuilt every day. {% endcomment -%}
+{%- assign now = site.time | date: "%s" | plus: 0 -%}{%- assign today = site.posts.last -%}
+{%- for p in site.posts -%}{%- assign at = p.date | date: "%s" | plus: 0 -%}{%- if at <= now -%}{%- assign today = p -%}{%- break -%}{%- endif -%}{%- endfor -%}
 <p class="intro">{{ site.tagline }}</p>
 <article class="card" data-fold="Today's card" data-em="🥂" data-small="{{ today.title | strip_html | escape }}">
   <div class="card-top">
@@ -17,6 +19,16 @@ views: true
   </aside>
   <a class="read" href="{{ today.url | relative_url }}">Read the whole card</a>
 </article>
+<script type="application/json" id="next-cards">[{% assign comma = "" %}{% for p in site.posts %}{% if p.url == today.url %}{% break %}{% endif %}{{ comma }}{"at":{{ p.date | date_to_xmlschema | jsonify }},"url":{{ p.url | relative_url | jsonify }},"lane":{{ p.lane | jsonify }},"title":{{ p.title | jsonify }},"dek":{{ p.dek | jsonify }},"starter":{{ p.starter | jsonify }}}{% assign comma = "," %}{% endfor %}]</script>
+<script>
+(function () {
+  var c = JSON.parse(document.getElementById("next-cards").textContent).filter(function (p) { return new Date(p.at) <= new Date(); })[0];
+  if (!c) return;
+  var card = document.querySelector("article.card"), h = card.querySelector("h1 a");
+  h.textContent = c.title; card.dataset.small = c.title; card.querySelector(".chip").textContent = c.lane; card.querySelector(".dek").textContent = c.dek || ""; card.querySelector(".starter p").textContent = c.starter || "";
+  h.href = card.querySelector(".read").href = c.url;
+})();
+</script>
 {% include countdown.html %}
 {% assign crumb = site.data.crumbs | sample %}
 <aside class="crumb" data-fold="Overheard at brunch" data-em="🥐" data-small="A tiny true story" aria-labelledby="crumb-h">
