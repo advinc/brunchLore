@@ -122,6 +122,17 @@
   blurb: "Bleeps curse words, brunch-style"
   url: /bleeplore/
   status: app_soon
+- id: bironylore
+  kind: lore
+  name: b'ironyLore
+  emoji: "🎭"
+  color: "#FF7DB3"
+  accent: "#FF7DB3"   # hot pink page; BrunchLore's alter ego
+  icon: /assets/spread/bironylore.png
+  icon_dark: /assets/spread/bironylore-dark.png   # shown when the reader's device is in dark mode
+  blurb: "Oh, the irony"
+  url: /bironylore/
+  status: live
 - id: brothlore
   kind: lore
   name: BrothLore

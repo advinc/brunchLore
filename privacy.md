@@ -12,7 +12,7 @@ description: "BrunchLore privacy policy: the site does not use cookies, analytic
 
 This one policy covers the BrunchLore website and every app published under BrunchLore. Each app has its own section, so you can go straight to the one you use.
 
-**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [Trivia](#trivia) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BackyardLore](#backyardlore) · [BodyLore](#bodylore) · [BricoLore](#bricolore) · [BleepLore](#bleeplore) · [BilkLore](#bilklore) · [Children](#children) · [Contact](#contact)
+**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [Trivia](#trivia) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BackyardLore](#backyardlore) · [BodyLore](#bodylore) · [BricoLore](#bricolore) · [BleepLore](#bleeplore) · [BilkLore](#bilklore) · [b'ironyLore](#bironylore) · [Children](#children) · [Contact](#contact)
 
 ## The short version {#short-version}
 
@@ -312,6 +312,14 @@ BilkLore checks name ideas against the public list of US trademarks, in an app, 
 - **The Claude plugin (optional):** it is a set of written instructions for Claude and does not use a server of ours, so we never receive the names you check. To check a name, Claude looks it up with the US Patent and Trademark Office, the app stores, web search, and web address and social sites, so those services receive the name. What you type to Claude goes to Anthropic, under [Anthropic's privacy policy](https://www.anthropic.com/legal/privacy).
 - **Kept on your device:** how many free checks you have used today, and, in the app, the names you ask it to wait for, whether Plus is on sale and whether you have it, so the share panel and keyboard know too. Deleting the app, or clearing your browser's data for the web page, erases them.
 - **BilkLore Plus** is an optional subscription in the app. Apple or Google takes the payment, and we never see your payment details. The web page does not sell anything.
+
+## b'ironyLore, the irony one {#bironylore}
+
+b'ironyLore is a web page [on this site](/bironylore/) that you can also install as an app from Chrome. You tell it what's ironic, and it answers with a BrunchLore card. It does not need an account, show ads, use analytics or track anyone.
+
+- **What you type:** your browser downloads our public list of cards and finds a match on your device. What you type is not sent to us or anyone else.
+- **Kept on your device:** your last 50 questions and their answers, in your browser, until you remove them or clear your browser's data.
+- **Sharing:** the share picture is made on your device and goes only where you send it.
 
 ## Links to other sites {#links}
 
