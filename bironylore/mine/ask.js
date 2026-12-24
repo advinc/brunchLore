@@ -32,8 +32,9 @@ export function askInto(box, who, el) {
     const picks = (q.options ?? []).map((option) => {
       const chip = button(option, () => {
         const on = !answer.picks.includes(option);
-        answer.picks = on ? [...answer.picks, option] : answer.picks.filter((p) => p !== option);
-        chip.setAttribute("aria-pressed", on);
+        const others = q.pick === "one" ? [] : answer.picks.filter((p) => p !== option);
+        answer.picks = on ? [...others, option] : others;
+        for (const other of picks) other.setAttribute("aria-pressed", answer.picks.includes(other.textContent));
         save();
       }, "pick");
       chip.setAttribute("aria-pressed", answer.picks.includes(option));
@@ -52,7 +53,7 @@ export function askInto(box, who, el) {
       go(index + 1 < QUESTIONS.length ? index + 1 : "review");
     };
     return card(`${index + 1} of ${QUESTIONS.length}`, q.title,
-      ...(picks.length ? [el("p", { className: "hint", textContent: "Tap all that fit." }), el("div", { className: "acts" }, ...picks)] : []),
+      ...(picks.length ? [el("p", { className: "hint", textContent: q.pick === "one" ? "Tap one." : "Tap all that fit." }), el("div", { className: "acts" }, ...picks)] : []),
       el("label", { htmlFor: "answer", textContent: q.write }), text,
       el("ul", { className: "think" }, ...q.think.map((t) => el("li", { textContent: t }))),
       stop,
@@ -64,7 +65,7 @@ export function askInto(box, who, el) {
   function review() {
     const note = el("p", { className: "stop" });
     note.setAttribute("role", "status");
-    const send = button("Send my answers", async () => {
+    const send = button("Yes, start writing", async () => {
       if (missing(answers) >= 0) return go(missing(answers));
       send.disabled = true;
       note.textContent = "Sending…";
@@ -78,8 +79,8 @@ export function askInto(box, who, el) {
         note.textContent = "Couldn't send that. Check your connection and try again.";
       }
     }, "main");
-    return card("Last look", "Did you leave out the good part?",
-      el("p", { textContent: "More detail makes better cards, and we don't do rewrites. Tap an answer to add to it." }),
+    return card("Last look", "Here's what we heard. Is it right?",
+      el("p", { textContent: "This is what we write from, and we don't do rewrites. Did you leave out the good part? Tap an answer to add to it." }),
       el("ul", { className: "answers" }, ...QUESTIONS.map((q, i) => {
         const { picks = [], text = "" } = answers[q.id] ?? {};
         const edit = button("", () => go(i));

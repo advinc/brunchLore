@@ -46,8 +46,8 @@ These rules apply if you buy BloomLore Plus, ButterLore Plus, BricoLore Plus, Bo
 These rules apply if you subscribe to [b'ironyLore](/bironylore/) cards made for you.
 
 - **What you get.** Each month you pay for, we research and write the number of cards your plan says, about what you tell us on the question cards. Each one lists its sources.
-- **No rewrites.** The cards come as they are, and we don't redo them to taste. If a fact is wrong, tell us and we will fix it.
-- **What we can't make.** We don't write about private people, or anything hateful or unsafe. If we can't make cards from what you asked for, we will email you.
+- **No rewrites.** You look over your answers and say yes before we write. After that the cards come as they are, and we don't redo them to taste. If a fact or a name is wrong, tell us and we will fix it for free.
+- **What we can't make.** We work from what you tell us about your own people, but we don't look up private people. We don't write anything hateful or unsafe. If we can't make cards from what you asked for, we will email you.
 - **Your private link.** It works like a ticket. Keep it somewhere safe. If you lose it, email us from the address you paid with.
 - **Using them.** Use your cards in your own work, such as a show, a class or a trivia night. Please don't resell them as cards.
 - **After you cancel,** no new cards are made, and the ones you have stay on your page.
