@@ -1,131 +1,92 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lore Concierge: websites, apps, brand and research</title>
-<meta name="description" content="Lore Concierge is the studio behind the Lore apps, for hire: website and app development, app management, brand and content, and research. Appointment only, free first appointment, written quote before any work.">
+<title>Lore Concierge: websites and apps, made to order</title>
+<meta name="description" content="Lore Concierge is the studio behind the Lore apps, for hire: websites, iPhone and iPad apps, brand and research, made to order. By appointment, with a written quote before any work.">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://brunchlore.com/concierge/">
 <meta property="og:title" content="Lore Concierge">
-<meta property="og:description" content="Websites, apps, brand and research from the studio behind the Lore apps.">
+<meta property="og:description" content="But of course we can fit you in. Websites and apps, made to order.">
 <meta property="og:url" content="https://brunchlore.com/concierge/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BrunchLore">
-<meta name="theme-color" content="#14213d">
-<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#0b0b0c">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="/assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format("woff2")}
-@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(/assets/fonts/space-grotesk-700-latin.woff2) format("woff2")}
-:root{--ink:#14213d;--paper:#fffdf7;--sun:#ffc300;--mut:#4a5568;--line:#e6e1d3;--card:#fff}
-@media(prefers-color-scheme:dark){:root{--ink:#f3efe4;--paper:#0f1729;--mut:#b4bccb;--line:#26324a;--card:#16213a}}
+@font-face{font-family:"Playfair Display";font-weight:500;font-display:swap;src:url(/assets/fonts/playfair-display-latin.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:500;font-display:swap;src:url(/assets/fonts/playfair-display-italic-latin.woff2) format("woff2")}
+:root{--bg:#0b0b0c;--ink:#f4efe6;--mut:#b3ab9e;--gold:#c9a96e;--line:#2f2b27;--serif:"Playfair Display",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:350 17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-weight:600}
-.top a{text-decoration:none}
-.hero{background:#14213d;color:#fffdf7}
-.hero .wrap{padding-top:10px;padding-bottom:64px}
-.hero .top a{color:#fffdf7}
-.eyebrow{color:var(--sun);font-weight:600;font-size:15px}
-h1{font:700 clamp(40px,7vw,76px)/1.02 "Space Grotesk",system-ui,sans-serif;margin:10px 0 16px;letter-spacing:-1px;max-width:15ch}
-.lede{font-size:clamp(18px,2.2vw,21px);max-width:60ch;color:#e8e4d8;margin:0 0 26px}
-.btn{display:inline-block;background:var(--sun);color:#14213d;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:999px;min-height:44px}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.mail{display:block;margin-top:10px;color:#cfd6e4;font-size:15px}
-.proof{border-bottom:1px solid var(--line)}
-.proof ul{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px 24px}
-.proof b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif}
-.proof span{color:var(--mut);font-size:15px}
-h2{font:700 clamp(28px,4vw,40px)/1.1 "Space Grotesk",sans-serif;margin:56px 0 8px}
-.sub{color:var(--mut);margin:0 0 22px;max-width:62ch}
-.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
-.card h3{font:700 24px/1.15 "Space Grotesk",sans-serif;margin:0 0 4px}
-.card .k{color:var(--mut);font-size:15px;margin:0 0 12px}
-.card ul{margin:0;padding-left:18px}.card li{margin-bottom:8px}
-.card li b{display:block}
-.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px}
-.steps li{border-top:4px solid var(--sun);padding-top:12px}
-.steps li::before{counter-increment:s;content:counter(s);font:700 30px "Space Grotesk",sans-serif;display:block}
-.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
-.ways div{border:1px solid var(--line);border-radius:18px;padding:20px}
-.ways b{font:700 20px "Space Grotesk",sans-serif;display:block;margin-bottom:4px}
-.fine{columns:2 300px;gap:32px}.fine p{break-inside:avoid;margin:0 0 14px}
-.end{background:var(--sun);color:#14213d;margin-top:64px}
-.end .wrap{padding:44px 20px}
-.end h2{margin:0 0 10px}
-.end .btn{background:#14213d;color:#fffdf7}
-.end .mail{color:#14213d}
-footer{padding:26px 0 40px;color:var(--mut);font-size:15px}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
-</style></head><body>
-<header class="hero"><div class="wrap">
-<nav class="top" aria-label="Site"><a href="/"><img src="/assets/spread/brunchlore.png" alt="" width="26" height="26" style="vertical-align:-7px;margin-right:8px;border-radius:7px">BrunchLore</a><a href="mailto:hello@brunchlore.com?subject=Lore%20Concierge">Contact</a></nav>
-<div class="eyebrow">Lore Concierge</div>
-<h1>The studio behind the Lore apps, for hire.</h1>
-<p class="lede">Websites, iPhone and iPad apps, brand and content, and research for small businesses. By appointment only, with a written quote before any work and plain English the whole way.</p>
-<a class="btn" href="mailto:hello@brunchlore.com?subject=Lore%20Concierge%3A%20free%20first%20appointment">Book a free first appointment</a>
-<span class="mail">or write to hello@brunchlore.com · appointment only, phone calls aren't taken</span>
-</div></header>
+a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.w{max-width:880px;margin:0 auto;padding:0 24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-size:15px;color:var(--mut)}
+.top a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.top img{border-radius:7px}
+h1{font:500 clamp(50px,10vw,104px)/1 var(--serif);margin:clamp(56px,12vh,120px) 0 32px;letter-spacing:-.01em;text-wrap:balance}
+h1 em{color:var(--gold)}
+.lede{font-size:clamp(19px,2.4vw,22px);line-height:1.5;max-width:36ch;margin:0 0 32px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:12px 28px;background:var(--gold);color:#0b0b0c;font-weight:600;text-decoration:none}
+.btn:hover{background:#d9bd87}
+.mut{color:var(--mut)}
+.btn+.mut{margin:14px 0 0;font-size:15px}
+h2{font:500 clamp(34px,5vw,48px)/1.08 var(--serif);margin:clamp(88px,15vh,140px) 0 24px;text-wrap:balance}
+.menu{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.menu li{border-bottom:1px solid var(--line);scroll-margin-top:24px}
+.menu a{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px 32px;align-items:baseline;padding:22px 0;text-decoration:none}
+.menu b{font:italic 500 28px/1.2 var(--serif)}
+.menu b::after{content:" ›" / "";color:var(--gold);font-style:normal}
+.menu a:hover b,.menu li:target b{color:var(--gold)}
+.menu span span{display:block;color:var(--mut)}
+.steps{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.steps dt{font:italic 500 24px/1.2 var(--serif);color:var(--gold);margin-bottom:6px}
+.steps dd{margin:0}
+.rules{margin:0;padding:0;list-style:none;max-width:56ch}
+.rules li{margin-bottom:12px}
+footer{margin-top:clamp(88px,15vh,140px);padding:24px 0 40px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+footer p{margin:0 0 8px}
+@media(max-width:600px){.menu a,.steps{grid-template-columns:minmax(0,1fr)}.steps{gap:24px}}
+</style></head><body><div class="w">
+<header>
+<nav class="top" aria-label="Site"><a href="/"><img src="/assets/spread/brunchlore.png" alt="" width="26" height="26">BrunchLore</a><span>Lore Concierge</span></nav>
+<h1>But of course we can <em>fit you in.</em></h1>
+<p class="lede">Websites and apps, made to order by the studio behind the Lore apps. We’re terribly particular, and now we’re yours.</p>
+<a class="btn" href="mailto:hello@brunchlore.com?subject=Lore%20Concierge%3A%20appointment%20request">Request an appointment</a>
+<p class="mut">By appointment only. We don’t take phone calls. We barely take compliments.</p>
+</header>
 
-<section class="proof" aria-label="Work you can see"><div class="wrap"><ul>
-<li><b>9 apps</b><span>designed and built for iPhone and iPad, with BrunchLore on the App Store</span></li>
-<li><b>A website for each</b><span>made for phones and Chromebooks, and installable to work offline</span></li>
-<li><b>A story every day</b><span>researched, sourced and published on brunchlore.com</span></li>
-<li><b>One brand</b><span>names, icons, colours and voice kept consistent across all of it</span></li>
-</ul></div></section>
+<main>
+<h2>What we do, exquisitely</h2>
+<ul class="menu">
+<li id="website"><a href="mailto:hello@brunchlore.com?subject=Lore%20Concierge%3A%20a%20website"><b>A website</b><span>Designed and built for every screen.<span>We’ve been known to lose sleep over a margin.</span></span></a></li>
+<li id="app"><a href="mailto:hello@brunchlore.com?subject=Lore%20Concierge%3A%20an%20app"><b>An app</b><span>iPhone and iPad, from sketch to App Store submission.<span>Your idea deserves better than a template.</span></span></a></li>
+<li id="brand"><a href="mailto:hello@brunchlore.com?subject=Lore%20Concierge%3A%20a%20brand"><b>A brand</b><span>Name, logo, voice, posts and launch.<span>Taste is included. Yours and ours.</span></span></a></li>
+<li id="research"><a href="mailto:hello@brunchlore.com?subject=Lore%20Concierge%3A%20research"><b>Research</b><span>One question, answered in writing, with sources.<span>“I read it somewhere” is not a source, darling.</span></span></a></li>
+<li id="upkeep"><a href="mailto:hello@brunchlore.com?subject=Lore%20Concierge%3A%20upkeep"><b>Upkeep</b><span>Monthly care for your site, app or brand. Cancel any time.<span>You won’t, but it’s sweet to have options.</span></span></a></li>
+</ul>
 
-<main class="wrap">
-<h2>What we do</h2>
-<p class="sub">Three kinds of work, each with a clear start, a clear finish and notes you keep.</p>
-<div class="three">
-<div class="card"><h3>Build</h3><p class="k">Websites and apps</p><ul>
-<li><b>Website design and development</b>Fast, clear sites that work on phones, tablets and Chromebooks, and can be updated without a developer.</li>
-<li><b>iPhone and iPad app development</b>From the first sketch to a TestFlight beta and the App Store submission.</li>
-<li><b>App management</b>Updates, App Store pages and screenshots, subscriptions and in-app purchases, reviews and release notes.</li>
-</ul></div>
-<div class="card"><h3>Brand</h3><p class="k">How people see you</p><ul>
-<li><b>Brand management</b>Names, logos and app icons, colour palettes and a voice that sounds the same everywhere.</li>
-<li><b>Content</b>Social posts and carousels with captions ready to paste, daily or weekly series, and launch announcements.</li>
-<li><b>Launch planning</b>Website, App Store page and social posts lined up so a launch lands on one day.</li>
-</ul></div>
-<div class="card"><h3>Research</h3><p class="k">Answers with sources</p><ul>
-<li><b>Comparisons</b>Options found, compared and summed up, so you can decide in minutes.</li>
-<li><b>Fact-checking</b>Claims checked against trusted sources, with links you can follow.</li>
-<li><b>Short reports</b>A clear page or two on one question, ready to use or share.</li>
-</ul></div>
-</div>
+<h2>How one proceeds</h2>
+<dl class="steps">
+<div><dt>You write.</dt><dd>One sentence will do. We’re already intrigued.</dd></div>
+<div><dt>We meet.</dt><dd>Twenty minutes online, free of charge. You talk, we swoon discreetly.</dd></div>
+<div><dt>We quote.</dt><dd>A fixed price, in writing, before any work. Surprises are for birthdays.</dd></div>
+<div><dt>You’re welcome.</dt><dd>You approve anything public, then keep the work and plain notes on running it.</dd></div>
+</dl>
 
-<h2>How it works</h2>
-<ol class="steps">
-<li><b>Free first appointment.</b> Twenty minutes online, booked ahead, to hear what you need and whether we're the right fit.</li>
-<li><b>Written quote.</b> What we'll do, when, and the price, before any work starts.</li>
-<li><b>The work.</b> Short updates as we go. You approve anything that goes public or costs money.</li>
-<li><b>Handover.</b> Plain notes on what was done and how to keep it running.</li>
-</ol>
+<h2>House rules</h2>
+<ul class="rules">
+<li>We never ask for your passwords. A little mystery suits you.</li>
+<li>We use AI tools. A person with impossible standards checks everything.</li>
+<li>Your files are used for your project only. We don’t gossip about the living.</li>
+<li>If you need someone else, we’ll say so before any work starts. We know all the best people.</li>
+</ul>
 
-<h2>Ways to work together</h2>
-<div class="ways">
-<div><b>Project</b>A website, an app, a brand refresh or a launch, at a fixed price agreed up front.</div>
-<div><b>Monthly care</b>Ongoing app, website or brand management for a set monthly fee, cancel any time.</div>
-<div><b>Research request</b>One question, answered in writing with its sources.</div>
-</div>
-
-<h2>How we work</h2>
-<div class="fine">
-<p><b>Modern tools, checked by a person.</b> We design and build with today's AI tools, which makes work faster and more affordable, and every result is reviewed and tested by a person before you see it.</p>
-<p><b>By appointment.</b> Appointments are booked ahead by email, at hello@brunchlore.com.</p>
-<p><b>Your data stays yours.</b> We never ask for your passwords. Your files are used only for your project.</p>
-<p><b>Honest about limits.</b> If a job needs a different specialist, we'll say so before any work starts.</p>
-<p><b>Privacy built in.</b> The Lore apps collect nothing and don't need an account. We bring the same care to your work.</p>
-</div>
+<h2>Do come in.</h2>
+<a class="btn" href="mailto:hello@brunchlore.com?subject=Lore%20Concierge%3A%20appointment%20request">Request an appointment</a>
+<p class="mut">Or write to <a href="mailto:hello@brunchlore.com">hello@brunchlore.com</a>. Typos are forgiven at the door.</p>
 </main>
-
-<section class="end"><div class="wrap">
-<h2>Tell us what you're working on.</h2>
-<p>A sentence is enough to start. We'll reply by email with times for your free first appointment.</p>
-<a class="btn" href="mailto:hello@brunchlore.com?subject=Lore%20Concierge%3A%20free%20first%20appointment">Book a free first appointment</a>
-<span class="mail">hello@brunchlore.com · appointment only</span>
-</div></section>
-<footer class="wrap"><a href="/">BrunchLore™</a> · <a href="/privacy/">Privacy</a> · Lore Concierge is run by the BrunchLore studio.</footer>
-</body></html>
+<footer><p>The airs are all for show. The welcome is real.</p><p><a href="/">BrunchLore™</a> · <a href="/privacy/">Privacy</a> · Lore Concierge is run by the BrunchLore studio.</p></footer>
+</div></body></html>
