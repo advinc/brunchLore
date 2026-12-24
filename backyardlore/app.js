@@ -45,7 +45,7 @@ function nb(title, left = '', right = '') {
   nbEl.innerHTML = `<span>${left}</span><span class="t">${esc(title)}</span><span class="r">${right}</span>`;
 }
 const back = (href, label = 'Back') => `<a href="${href}">‹ ${esc(label)}</a>`;
-const foot = () => `<p class="foot">BackyardLore is part of the BrunchLore family of Lore apps. It does not need an account, show ads or track you. <button class="lnk install" data-install>Install BackyardLore</button> <a href="${BASE}support/">Support</a> · <a href="${BASE}privacy/">Privacy</a></p>`;
+const foot = () => `<p class="foot">BackyardLore is part of the BrunchLore™ family of Lore apps. It does not need an account, show ads or track you. <button class="lnk install" data-install>Install BackyardLore</button> <a href="${BASE}support/">Support</a> · <a href="${BASE}privacy/">Privacy</a></p>`;
 
 /* ---------- views ---------- */
 const V = {};
