@@ -38,7 +38,10 @@ function viaDeck() {
   let deal;
   return {
     async tell(say, turns) {
-      deal ??= makeDeck(await (await fetch(feed)).json());
+      if (!deal) {
+        const [house, cards] = await Promise.all(["./house.json", feed].map(async (url) => (await fetch(url)).json()));
+        deal = makeDeck({ items: [...house.items, ...cards.items] });
+      }
       const turn = deal(say, turns.map((t) => t.card?.url));
       if (!turn) throw new Error("That's the whole deck. Come back tomorrow for a new card.");
       return turn;
@@ -140,7 +143,7 @@ function drawTurn(chat, turn, index) {
     el("p", { textContent: turn.story }),
     el("p", { className: "twist", textContent: turn.kicker }),
     el("div", { className: "acts" },
-      turn.card && el("a", { href: turn.card.url, target: "_blank", rel: "noopener", textContent: "Read the BrunchLore card" }), check, copy, share),
+      turn.card && el("a", { href: turn.card.url, target: "_blank", rel: "noopener", textContent: turn.card.house ? "See the source" : "Read the BrunchLore card" }), check, copy, share),
     drawReceipt(turn));
 }
 

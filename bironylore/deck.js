@@ -9,6 +9,9 @@ export function words(text) {
 
 const plain = (html) => html.replace(/<[^>]*>/g, " ");
 
+/** Straight quotes to curly ones. Space Grotesk draws every straight quote as a closing one. */
+export const curl = (text) => text.replace(/(^|[\s(["“‘—])"/g, "$1“").replace(/"/g, "”").replace(/(^|[\s(["“‘—])'/g, "$1‘").replace(/'/g, "’");
+
 /** Turns brunchlore.com/feed.json into a searchable deck. Cheeky After Hours cards stay out. */
 export function makeDeck(feed) {
   const cards = feed.items.filter((i) => !i._brunchlore.after_hours && i._brunchlore.starter).map((i) => {
@@ -18,7 +21,11 @@ export function makeDeck(feed) {
     add(i.summary, 2);
     add(i._brunchlore.starter, 2);
     add(plain(i.content_html), 1);
-    return { weight, turn: { story: i.summary, kicker: i._brunchlore.starter, standing: "record", card: { title: i.title, url: i.url } } };
+    return { weight, turn: {
+      story: curl(i.summary), kicker: curl(i._brunchlore.starter), standing: "record",
+      // A house card was written for this app, so it links to its source instead of a BrunchLore page.
+      card: { title: curl(i.title), url: i.url, house: i._brunchlore.house === true },
+    } };
   });
   const rarity = (w) => Math.log(cards.length / (1 + cards.filter((c) => c.weight.has(w)).length));
 

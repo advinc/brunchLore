@@ -1,0 +1,16 @@
+{"items":[{
+  "id": "house-pan-intended",
+  "url": "https://languagelog.ldc.upenn.edu/nll/?p=57602",
+  "title": "Pan intended means bread intended",
+  "summary": "“Pan” is the word for bread in Spanish. It is the word for bread in Japanese too: Portuguese traders and missionaries brought “pão” to Japan in the 1500s, and the name stayed for dinner.",
+  "content_html": "<p>A pun for a bakery slogan, a baker, a loaf, toast or a sandwich.</p>",
+  "_brunchlore": {
+    "lane": "Words",
+    "starter": "So “pan intended” secretly says “bread intended.”",
+    "house": true,
+    "sources": [
+      {"name": "Portuguese words in Japanese, and beyond, Language Log, University of Pennsylvania", "url": "https://languagelog.ldc.upenn.edu/nll/?p=57602"},
+      {"name": "8 common Japanese loanwords and their history, Duolingo", "url": "https://blog.duolingo.com/japanese-loanwords-from-other-languages"}
+    ]
+  }
+}]}
