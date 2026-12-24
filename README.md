@@ -9,4 +9,4 @@ This is the source for the BrunchLore blog, a static site built by GitHub Pages 
 - `feed.json` feeds the iPhone app, so new posts reach the app without an app update. `_data/favorites.yml` sets "Reader favorites this week".
 - Colors follow the reader's clock ("Brunch o'clock"), set in `assets/theme.js`.
 
-Fonts: Inter and Space Grotesk, SIL Open Font License 1.1.
+Fonts: Inter, Space Grotesk and Playfair Display (Lore Concierge only), SIL Open Font License 1.1.
