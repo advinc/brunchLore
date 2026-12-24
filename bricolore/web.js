@@ -44,7 +44,7 @@
   window.BRICO_GROWNUP = function (go) { ask('', 'Plans are for grown-ups.', go); };
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || !/^(https?|mailto):$/.test(a.protocol) || a.origin === location.origin || a.closest('.bl-bar') || a.closest('.lore-plus')) return; // the plans already sit behind the same check
+    if (!a || !/^(https?|mailto):$/.test(a.protocol) || a.origin === location.origin || a.closest('.bl-bar') || a.closest('.lore-plus') || a.closest('#nameDlg')) return; // the name check and the plans already sit behind the same check
     if (a.hostname === 'brunchlore.com') return;
     e.preventDefault(); ask(a.href);
   }, true);
