@@ -1,9 +1,8 @@
 import { system, loreMessages, checkPrompt, readCheck, cleanSources, isLore, STANDINGS, MAX_TURNS, MAX_SAY } from "./lore.js";
-import { api, feed } from "./config.js";
+import { feed } from "./config.js";
 import { makeDeck } from "./deck.js";
 import { canPost, loadPosts, offer, once, postable } from "./board.js";
-import { plans, answersAMonth, manage } from "./plans.js";
-import { allowanceLine, codeIn, forgetUnlock, noteFreeUsed, noteUse, saveUnlock, unlockCode, who } from "./plus.js";
+import { plan } from "./made.js";
 import { canShare, sharePicture } from "./share.js";
 
 const STORE = "bironylore.v1";
@@ -18,31 +17,7 @@ function el(tag, props = {}, ...children) {
 
 // ---- Where replies come from -------------------------------------------------
 
-async function post(path, body) {
-  const res = await fetch(api + path, {
-    method: "POST",
-    headers: { "content-type": "application/json", ...who() },
-    body: JSON.stringify(body),
-  });
-  const { allowance, ...data } = await res.json();
-  if (!res.ok) {
-    if (data.reason === "ended") forgetUnlock(); // Back to one free a day.
-    if (data.reason === "day") noteFreeUsed();
-    throw Object.assign(new Error(data.error), { reason: data.reason });
-  }
-  noteUse(allowance);
-  return data;
-}
-
-const viaServer = {
-  tell: (say, turns) => post("api/tell", {
-    // A stray card has nothing to do with what they said, so there's nothing to build on.
-    say, turns: turns.filter((t) => !t.stray).map(({ story, kicker, standing }) => ({ story, kicker, standing })),
-  }),
-  check: ({ story, kicker, standing }) => post("api/check", { story, kicker, standing }),
-};
-
-/** Deals from BrunchLore's fact-checked cards when there is no live reply service. */
+/** Deals from BrunchLore's fact-checked cards. */
 function viaDeck() {
   let deal;
   return {
@@ -58,7 +33,7 @@ function viaDeck() {
   };
 }
 
-/** When the page is a Claude artifact there is no server, so it asks Claude directly. */
+/** When the page is a Claude artifact it asks Claude, through the viewer's own account. */
 function viaArtifact(sample) {
   return {
     tell(say, turns) {
@@ -73,12 +48,7 @@ function viaArtifact(sample) {
   };
 }
 
-// Cards are free and come first. A better answer is written live, and only when they press for one.
 const inArtifact = Boolean(window.claude?.use);
-const hasBetter = !inArtifact && Boolean(api);
-// Your own computer counts nothing, so everything is on there.
-const canCheck = () => inArtifact || api === "./" || Boolean(unlockCode()) || plans.length > 0;
-
 const deck = viaDeck();
 let artifact;
 async function askArtifact() {
@@ -86,9 +56,9 @@ async function askArtifact() {
   if (!sample) throw new Error("This preview can't reach Claude from here. Open it while signed in to Claude.");
   return viaArtifact(sample);
 }
-async function lore(better) {
+async function lore() {
   if (inArtifact) return (artifact ??= await askArtifact());
-  return better ? viaServer : deck;
+  return deck;
 }
 
 function explain(error) {
@@ -150,7 +120,7 @@ function drawTurn(chat, turn, index) {
     try { await sharePicture({ headline: headline(turn, index), twist: turn.kicker, color }); } catch { share.textContent = "Couldn't share"; }
     share.disabled = false;
   };
-  const check = !turn.check && !turn.card && canCheck() && el("button", {
+  const check = !turn.check && !turn.card && inArtifact && el("button", {
     type: "button", textContent: "Check the receipts", disabled: Boolean(turn.checking), onclick: () => checkTurn(chat, turn),
   });
   const fresh = turn === newest;
@@ -185,8 +155,7 @@ function drawOffer(chat) {
 function drawChat(chat) {
   const told = chat.turns.length;
   const more = !chat.busy && told < MAX_TURNS;
-  const live = told > 0 && !chat.turns.at(-1).card;
-  const button = (textContent, better, main) => el("button", { type: "button", className: main ? "main" : "", textContent, onclick: () => ask(chat, better) });
+  const button = (textContent) => el("button", { type: "button", className: "main", textContent, onclick: () => ask(chat) });
   return el("section", { className: "chat" },
     el("p", { className: "said", textContent: `Hey chat, isn't it ironic that ${chat.say}` }),
     ...chat.turns.map((turn, i) => drawTurn(chat, turn, i)),
@@ -195,54 +164,14 @@ function drawChat(chat) {
       chat.busy && el("p", { className: "note", textContent: "Digging through the archives…" }),
       chat.error && el("p", { className: "note", textContent: chat.error }),
       el("div", { className: "acts" },
-        more && chat.error && !WAITS.has(chat.reason) && button("Try again", chat.better, true),
-        more && !chat.error && button(hasBetter && !live ? "Get a better answer" : "Wait, it gets better", hasBetter, true),
-        more && hasBetter && (!chat.error || chat.better) && button("Another free card", false),
+        more && button(chat.error ? "Try again" : "Wait, it gets better"),
         !chat.busy && el("button", { type: "button", textContent: "Remove", onclick: () => remove(chat) })),
-      more && hasBetter && !chat.error && el("p", { className: "small", textContent: `${allowanceLine()} Asking for one sends what you typed to Claude, an AI, to write it.` }),
-      !chat.busy && OFFERS.has(chat.reason) && plans.length > 0 && drawPlans(chat)));
+      plan && chat === chats[0] && !chat.busy && told > 0 && drawMadeForYou()));
 }
 
-// Asking again right away would get the same answer.
-const WAITS = new Set(["day", "everyone", "month"]);
-// The reasons that more answers would solve. Someone already on Plus has nothing more to buy.
-const OFFERS = new Set(["day", "everyone", "plus"]);
-
-function drawPlans(chat) {
-  const note = el("p", { className: "small" });
-  note.setAttribute("role", "status");
-  const box = el("input", { type: "text", required: true, autocomplete: "off", placeholder: "Paste your unlock link" });
-  box.setAttribute("aria-label", "Your unlock link");
-  const form = el("form", { className: "unlock" }, box, el("button", { textContent: "Unlock" }));
-  form.onsubmit = async (event) => {
-    event.preventDefault();
-    const code = codeIn(box.value);
-    if (!code) { note.textContent = "That doesn't look like an unlock link. Check that you copied all of it."; return; }
-    note.textContent = "Checking…";
-    const before = unlockCode();
-    saveUnlock(code, 0);
-    try {
-      const plan = await post("api/plan", {});
-      if (!plan.active) throw new Error("That link isn't active for b'ironyLore. Email hello@brunchlore.com if you think it should be.");
-      saveUnlock(code, plan.until);
-      noteUse({ plus: true, left: plan.left });
-      chat.error = chat.reason = "";
-      draw();
-    } catch (error) {
-      before ? saveUnlock(before, 0) : forgetUnlock();
-      note.textContent = explain(error);
-    }
-  };
-  const link = (href, textContent) => el("a", { href, target: "_blank", rel: "noopener", textContent });
-  return el("section", { className: "plans" },
-    el("h3", { textContent: "Better answers, on demand" }),
-    el("p", { textContent: `${answersAMonth} better answers a month, written for exactly what you said. You can also check the receipts, which uses 5.` }),
-    el("div", { className: "acts" }, ...plans.map(({ price, per, buy }) =>
-      el("a", { className: "pill yolk", href: buy, target: "_blank", rel: "noopener", textContent: `${price} ${per}` }))),
-    el("p", { className: "small" }, "You pay on Stripe's page. Plans renew until you cancel, and sales tax may be added. This plan is for the website and the Chrome extension, not the iPhone app. ",
-      link(manage, "Manage or cancel"), " · ", link("https://brunchlore.com/terms/#web-plans", "Terms"), " · ", link("https://brunchlore.com/privacy/#bironylore", "Privacy")),
-    el("details", {}, el("summary", { textContent: "Already paid?" }), form, note));
-}
+/** Under the newest chat, while there is a plan to buy. */
+const drawMadeForYou = () => el("p", { className: "small" }, "Want cards made just for you? ",
+  el("a", { href: "#made", textContent: "See how it works" }));
 
 let newest = null;
 function draw() {
@@ -287,14 +216,13 @@ if (canPost) {
 
 // ---- Doing things ------------------------------------------------------------
 
-async function ask(chat, better = false) {
+async function ask(chat) {
   if (chat.busy) return;
   chat.busy = true;
-  chat.better = better;
-  chat.error = chat.reason = "";
+  chat.error = "";
   draw();
   try {
-    const turn = await (await lore(better)).tell(chat.say, chat.turns);
+    const turn = await (await lore()).tell(chat.say, chat.turns);
     if (!isLore(turn)) throw new Error("No good lore on that one. Try saying it another way.");
     chat.turns.push(turn);
     newest = turn;
@@ -302,7 +230,6 @@ async function ask(chat, better = false) {
     $("status").textContent = `${turn.story} ${turn.kicker}`;
   } catch (error) {
     chat.error = explain(error);
-    chat.reason = error.reason ?? "";
     $("status").textContent = chat.error;
   }
   chat.busy = false;
@@ -311,15 +238,13 @@ async function ask(chat, better = false) {
 }
 
 async function checkTurn(chat, turn) {
-  chat.reason = "";
   turn.checking = true;
   turn.checkError = "";
   draw();
   try {
-    turn.check = await (await lore(true)).check(turn);
+    turn.check = await (await lore()).check(turn);
   } catch (error) {
     turn.checkError = explain(error);
-    chat.reason = error.reason ?? "";
   }
   turn.checking = false;
   save();
@@ -376,15 +301,19 @@ async function askFromLink() {
 addEventListener("hashchange", askFromLink);
 askFromLink();
 
+if (plan) {
+  $("made").hidden = false;
+  $("madeCount").textContent = `${plan.cards} cards a month`;
+  $("madeBuy").textContent = `Subscribe for ${plan.price} a month`;
+  $("madeBuy").href = plan.buy;
+}
+
 // ---- Installing, and running somewhere other than a website ---------------------
 
 const inExtension = location.protocol === "chrome-extension:";
 document.documentElement.classList.toggle("app", inExtension);
 if (!inArtifact) {
-  const cards = "It answers from BrunchLore's fact-checked cards, each with its sources.";
-  $("how").textContent = api
-    ? `${cards} Those are free, as many as you like. For a reply about exactly what you said, get a better answer. One a day is free.`
-    : `${cards} What you type stays on your device${canPost ? ", unless you agree to post a question" : ""}.`;
+  $("how").textContent = `It answers from BrunchLore's fact-checked cards, each with its sources. What you type stays on your device${canPost ? ", unless you agree to post a question" : ""}.`;
 }
 if (!window.claude && !inExtension && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 
