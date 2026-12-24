@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BilkLore</title>
+<style>
+/* Black, white, gold and silver. Gold marks what is chosen or pending, silver draws the lines, black carries the answer. */
+:root{color-scheme:light dark;--page:light-dark(#FFFFFF,#0B0B0C);--card:light-dark(#FFFFFF,#141416);--soft:light-dark(#F5F5F6,#1B1B1E);--ink:light-dark(#0B0B0C,#F6F6F7);--muted:light-dark(#5C5F66,#A9ADB5);--line:light-dark(#D3D6DB,#34363B);--silver:light-dark(#7F848D,#8E939C);
+--gold:light-dark(#8A6512,#DDBB63);--plate:#D9B65A;--on-plate:#0B0B0C;--on-ink:light-dark(#FFFFFF,#0B0B0C);--r:6px;
+--body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--head:ui-serif,"New York",Georgia,"Noto Serif","Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 var(--body);-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+.app{min-height:100%}
+.side{padding:calc(14px + env(safe-area-inset-top)) 20px 0;max-width:680px;margin:0 auto}
+.work{max-width:680px;margin:0 auto;padding:18px 20px calc(84px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+.top{display:flex;align-items:center;gap:12px}
+.top img{width:44px;height:44px;border-radius:10px;flex:none}
+.top b{display:block;font:600 22px/1.1 var(--head)}
+.top small{color:var(--muted);font-size:14px}
+.night{display:none}
+@media (prefers-color-scheme:dark){.top .day{display:none}.top .night{display:block}}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tabs{display:flex;margin-top:12px;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;border:0;background:none;min-height:46px;padding:0 6px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);font-weight:650;border-color:var(--plate)}
+.ask{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--silver);border-radius:var(--r);padding:4px 6px 4px 14px}
+.ask:focus-within{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.ask input{flex:1;border:0;background:none;outline:0;font-size:20px;font-weight:600;min-height:50px;width:100%}
+.ask input::placeholder{color:var(--muted);font-weight:400;opacity:1}
+.ask .x{border:0;background:none;min-width:44px;min-height:44px;font-size:22px;color:var(--muted)}
+.pal{flex:none;width:26px;height:26px}
+.go .squash{transform-origin:50% 50%;animation:turn .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes turn{from{transform:rotate(-180deg)}}
+.verdict{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.ink{display:block;background:var(--fill);color:var(--on);padding:18px 18px 16px;font:600 30px/1.15 var(--head);border-bottom:3px solid var(--rule);overflow-wrap:anywhere}
+.ink.hit{animation:ink .25s ease-out}
+@keyframes ink{from{opacity:0}}
+.verdict p{margin:0;padding:14px 18px 16px;max-width:64ch}
+/* One plate per answer: solid for a live mark, gold for close or pending, silver outline for nothing live. */
+.TAKEN,.R{--fill:var(--ink);--on:var(--on-ink);--edge:var(--ink);--rule:var(--plate)}
+.CLOSE,.P{--fill:var(--plate);--on:var(--on-plate);--edge:var(--plate);--rule:light-dark(#0B0B0C,#F6F6F7)}
+.CLEAR,.N,.D{--fill:transparent;--on:var(--ink);--edge:var(--silver);--rule:var(--silver)}
+h2{font-size:16px;font-weight:650;margin:18px 0 8px}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.rows:empty{display:none}
+.rows li{border-bottom:1px solid var(--line)}
+.rows a,.rows button.link{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:12px 2px;min-height:56px;text-decoration:none;color:inherit;border:0;background:none}
+@media (hover:hover){.rows a:hover,.rows button.link:hover{background:var(--soft)}.outs a:hover,.outs button:hover,.uses button:hover{border-color:var(--ink)}}
+.rows .who{flex:1;overflow-wrap:anywhere}
+.rows b{display:block;line-height:1.3;font-weight:600}
+.rows small{color:var(--muted);font-size:14px}
+.pill{flex:none;background:var(--fill,transparent);color:var(--on,var(--muted));border:1px solid var(--edge,var(--line));border-radius:3px;padding:2px 8px;font-weight:600;font-size:13px}
+.more{border:0;background:none;color:var(--gold);font-weight:600;min-height:44px;padding:0;text-align:left}
+.uses{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.uses button{border:1px solid var(--line);background:none;border-radius:var(--r);min-height:40px;padding:0 9px;font-weight:500;font-size:14px;color:var(--muted)}
+.uses button[aria-pressed=true]{border-color:var(--gold);color:var(--ink);box-shadow:inset 0 -2px 0 var(--plate)}
+.outs{display:flex;flex-wrap:wrap;gap:8px}
+.outs a,.outs button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:var(--r);background:none;color:var(--ink);font-weight:550;text-decoration:none}
+.note{color:var(--muted);margin:0 0 8px;font-size:15px}
+details summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--gold)}
+.pick{display:flex;gap:14px;align-items:center;border:1px dashed var(--silver);border-radius:var(--r);padding:16px;cursor:pointer;min-height:96px;font-weight:600}
+.pick:focus-within{border-color:var(--gold)}
+.pick img{width:96px;height:96px;object-fit:contain;border-radius:3px;background:#fff}
+.pick input,.tool input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.logos a{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px;color:#5C5F66;text-decoration:none;font-size:13px;text-align:center;overflow:hidden}
+.logos img{display:block;width:100%;height:84px;object-fit:contain}
+.tune{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;align-items:center}
+.tune span{border:1px solid var(--gold);border-radius:3px;padding:4px 10px;font-weight:600}
+.wire{position:fixed;left:0;right:0;bottom:0;height:calc(56px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 calc(12px + env(safe-area-inset-bottom));pointer-events:none;background:linear-gradient(transparent,var(--page) 60%)}
+.wire button{pointer-events:auto;border:0;background:none;width:min(260px,70vw);height:44px;display:flex;align-items:flex-end;justify-content:center;padding:0;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.wire svg{width:100%;height:30px;overflow:visible}
+.wire path{fill:none;stroke:var(--silver);stroke-width:3;stroke-linecap:round}
+.on .wire path{stroke:var(--gold);stroke-width:4}
+.say{position:fixed;left:50%;translate:-50% 0;bottom:calc(66px + env(safe-area-inset-bottom));background:var(--ink);color:var(--page);padding:10px 16px;border-radius:var(--r);font-size:15px;font-weight:550;width:max-content;max-width:calc(100vw - 32px);text-align:center;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.go .squash,.ink.hit{animation:none}}
+.rows+.note{margin-top:12px}
+#out>*+section{margin-top:22px}
+h1{font:600 28px/1.15 var(--head);margin:0;outline:0}
+.tool{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.field{width:100%;min-height:52px;border:1px solid var(--silver);border-radius:var(--r);background:var(--card);padding:0 14px;font-size:18px;font-weight:500}
+.field::placeholder{color:var(--muted);opacity:1}
+.big{min-height:50px;border:0;border-radius:var(--r);background:var(--ink);color:var(--on-ink);font-weight:600;padding:0 18px}
+.big:disabled{opacity:.4}
+#out .big+.big{margin-top:8px}
+.pad{width:100%;height:auto;background:#fff;border:1px solid var(--silver);border-radius:var(--r);touch-action:none;cursor:crosshair}
+.more.in{padding:0 2px 6px}
+.ballot{border-bottom:1px solid var(--line);padding:6px 0}.ballot b{font:600 20px/1.3 var(--head)}
+.stars{display:flex;margin-left:-10px}.stars button{border:0;background:none;font-size:28px;min-width:48px;min-height:48px;padding:0;color:var(--line)}.stars .lit{color:var(--plate)}
+.tag{width:min(100%,340px);align-self:center}
+.odd{font:600 34px/1.15 var(--head);text-align:center;margin:28px 0;overflow-wrap:anywhere}.mid{justify-content:center}
+.care{border:1px solid var(--line);border-top:3px solid var(--plate);border-radius:var(--r);padding:2px 16px 12px;margin-top:14px}.care p{margin:0 0 6px}.care a{color:var(--gold);font-weight:600}
+.bars{list-style:none;margin:0;padding:0}.bars li{display:grid;grid-template-columns:9em 1fr 2.5em;gap:8px;align-items:center;min-height:32px;font-size:15px}.track{height:8px;background:var(--soft)}.bars i{display:block;height:8px;background:var(--plate)}.bars b{text-align:right;font-weight:600}
+/* The small window on a Mac. */
+@media (max-height:560px) and (max-width:480px){.top img{width:30px;height:30px;border-radius:7px}.top b{font-size:18px}.top small{display:none}.tabs{margin-top:4px}.work{padding-top:12px;gap:10px}}
+/* Computers and wide tablets: a black panel on the left, the work on the right. */
+@media (min-width:880px){
+.app{display:grid;grid-template-columns:248px 1fr}
+.side{max-width:none;margin:0;width:100%;height:100vh;position:sticky;top:0;padding:28px 0;background:#0B0B0C;color:#F6F6F7;border-right:1px solid light-dark(#0B0B0C,#34363B)}
+.top{padding:0 24px}.top small{color:#A9ADB5}.top .day{display:none}.top .night{display:block}
+.tabs{flex-direction:column;border:0;margin-top:32px}
+.tabs button{flex:none;text-align:left;padding:0 24px;color:#C9CCD2;border:0;border-left:3px solid transparent;margin:0}
+.tabs button[aria-selected=true]{color:#fff;border-color:var(--plate);background:#1B1B1E}
+.work{width:100%;max-width:840px;padding:36px 40px 100px}
+.wire{left:248px}.say{left:calc(50% + 124px);max-width:calc(100vw - 300px)}
+.ink{font-size:38px;padding:24px 24px 20px}.verdict p{padding:18px 24px 20px}
+}
+</style>
+<meta name="description" content="Type or say a name and see if it matches or comes close to one on the US trademark list. A register search, not legal clearance.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon-64.png" type="image/png" media="(prefers-color-scheme: light)">
+<link rel="icon" href="icon-dark-64.png" type="image/png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BilkLore">
+<meta property="og:description" content="Type or say a name and see if it matches or comes close to one on the US trademark list. A register search, not legal clearance.">
+<link rel="canonical" href="https://brunchlore.com/bilklore/">
+<meta property="og:url" content="https://brunchlore.com/bilklore/">
+<meta property="og:image" content="https://brunchlore.com/bilklore/preview.jpg">
+<meta property="og:image:alt" content="A tipped glass salt shaker spilling salt, beside the words Taken, Close and Not found">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="app" id="app">
+  <div class="side">
+  <header class="top"><img class="day" src="icon.png" alt=""><img class="night" src="icon-dark.png" alt=""><div><b id="brand"></b><small id="motto"></small></div></header>
+  <div class="tabs" role="tablist" aria-label="What to check">
+    <button role="tab" id="t-name" aria-selected="true" aria-controls="out">Name</button>
+    <button role="tab" id="t-picture" aria-selected="false" aria-controls="out">Picture</button>
+    <button role="tab" id="t-jingle" aria-selected="false" aria-controls="out">Jingle</button>
+    <button role="tab" id="t-more" aria-selected="false" aria-controls="out">More</button>
+  </div>
+  </div>
+  <div class="work">
+  <header class="intro">
+    <h1>Check a name against the US trademark list</h1>
+    <p>Type it, or double tap the line at the bottom to say it. You’ll see if it matches or comes close to one on the list.</p>
+  </header>
+
+
+  <label class="pick" id="pick" hidden>
+    <img id="shot" alt="Your picture" hidden>
+    <span id="pickText">Choose a picture or take one</span>
+    <input type="file" id="file" accept="image/*">
+  </label>
+
+  <form class="ask" id="ask" autocomplete="off">
+    <svg class="pal" id="pal" viewBox="0 0 26 26" aria-hidden="true"><g class="squash" fill="none" stroke="var(--gold)" stroke-width="1.6"><circle cx="13" cy="13" r="11"/><path d="M2 13h22"/></g></svg>
+    <input id="q" type="text" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="Your name idea" aria-label="Your name idea">
+    <button type="button" class="x" id="clear" aria-label="Clear" hidden>&times;</button>
+  </form>
+  <div class="uses" id="uses" role="group" aria-label="What the name is for"></div>
+  <div class="tune" id="tune" aria-live="polite" hidden></div>
+  <main id="out"></main>
+<footer class="about">
+  <h2>What the answers mean</h2>
+  <dl>
+    <dt class="TAKEN">Taken</dt><dd>The same or nearly the same name is registered or pending for the kind of things you picked.</dd>
+    <dt class="CLOSE">Close</dt><dd>A similar name is registered or pending, or the same word is used for other things.</dd>
+    <dt class="CLEAR">We didn’t find a match</dt><dd>Nothing the same or close is registered or pending on the US list. This isn’t legal clearance.</dd>
+  </dl>
+  <p class="gap">Each match says if it is registered, pending (applied for) or closed (filed before and ended).</p>
+  <h2>Before you use a name</h2>
+  <p>This is a search of the US register, not legal clearance. A similar name can block yours too, and a business can have rights in a name it never registered. Ask a trademark lawyer to check your final name before you put money into it.</p>
+  <h2>What’s free</h2>
+  <p>You get 3 free checks a day on this page. The app, which is coming soon, has the same. Plus in the app adds unlimited checks and every tool.</p>
+  <h2>What happens to the names you type</h2>
+  <p>This site doesn’t save the names you type or send them to us. It downloads a part of the public list and compares names on your device. Your browser keeps a count of today’s checks. The buttons and links that look on other sites, such as an app store, send the name there when you tap them. If you speak, your browser may use its maker’s service to turn your voice into words.</p>
+  <p class="gap"><a href="https://brunchlore.com/privacy/#bilklore">Privacy policy</a></p>
+</footer>
+
+  </div>
+  <div class="wire"><button id="line" type="button" aria-label="Speak. Double tap to start or stop."><svg viewBox="0 0 260 30" preserveAspectRatio="none"><path id="wave" d="M20 24H240"/></svg></button></div>
+  <div class="say" id="say" role="status" hidden></div>
+</div>
+<script src="config.js"></script>
+<script src="registries.js"></script>
+<script src="core.js"></script>
+<script src="lookup.js"></script>
+<script src="plus.js"></script>
+<script src="limit.js"></script>
+<script src="app.js"></script>
+<script src="ideas.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
