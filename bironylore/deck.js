@@ -21,7 +21,7 @@ export function makeDeck(feed) {
     add(i.summary, 2);
     add(i._brunchlore.starter, 2);
     add(plain(i.content_html), 1);
-    return { weight, turn: {
+    return { weight, title: new Set(words(i.title)), turn: {
       story: curl(i.summary), kicker: curl(i._brunchlore.starter), standing: "record",
       // A house card was written for this app, so it links to its source instead of a BrunchLore page.
       card: { title: curl(i.title), url: i.url, house: i._brunchlore.house === true },
@@ -29,14 +29,18 @@ export function makeDeck(feed) {
   });
   const rarity = (w) => Math.log(cards.length / (1 + cards.filter((c) => c.weight.has(w)).length));
 
-  /** The best card not told yet. `stray` marks one that has nothing to do with what they said. */
+  /**
+   * The best card not told yet. `stray` marks one that has nothing to do with what they said.
+   * `miss` marks a card that isn't about it: a stray, or one that only mentions their words in passing.
+   */
   return function deal(say, told = [], random = Math.random) {
     const left = cards.filter((c) => !told.includes(c.turn.card.url));
     if (!left.length) return null;
     const asked = [...new Set(words(say))].map((w) => [w, rarity(w)]);
     const score = (c) => asked.reduce((sum, [w, r]) => sum + (c.weight.get(w) ?? 0) * r, 0);
     const best = left.map((c) => [score(c), c]).sort((a, b) => b[0] - a[0])[0];
-    if (best[0] >= 6) return best[1].turn;
-    return { ...left[Math.floor(random() * left.length)].turn, stray: true };
+    if (best[0] < 6) return { ...left[Math.floor(random() * left.length)].turn, stray: true, miss: true };
+    const onTopic = asked.some(([w]) => best[1].title.has(w));
+    return { ...best[1].turn, miss: !onTopic };
   };
 }

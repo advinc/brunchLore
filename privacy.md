@@ -317,7 +317,8 @@ BilkLore checks name ideas against the public list of US trademarks, in an app, 
 
 b'ironyLore is a web page [on this site](/bironylore/) that you can also install as an app from Chrome. You tell it what's ironic, and it answers with a BrunchLore card. It does not need an account, show ads, use analytics or track anyone.
 
-- **What you type:** your browser downloads our public list of cards and finds a match on your device. What you type is not sent to us or anyone else.
+- **What you type:** your browser downloads our public list of cards and finds a match on your device. What you type is not sent to us or anyone else, unless you agree to post a question.
+- **Questions you post:** if no card fits, the page can offer to post your question in its public section, "History is typing…". It shows you the exact words first, and nothing is posted until you press "I agree, post it". Names and contact details are taken out before that, but the filter can miss something, so read it over. Posts travel through a Google Form and are kept in a Google Sheet we run, with the time and nothing about who posted. Google sees your IP address when you post, and when the page loads the section, under [Google's privacy policy](https://policies.google.com/privacy). Anyone can read a post. We take it down when it gets a card, or sooner if you email us its words. We may use Claude, an AI service, to help write the card.
 - **Kept on your device:** your last 50 questions and their answers, in your browser, until you remove them or clear your browser's data.
 - **Sharing:** the share picture is made on your device and goes only where you send it.
 
