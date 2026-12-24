@@ -280,6 +280,10 @@ BleepLore is a browser extension for Chrome and Safari, and an iPhone, iPad and 
 
 Everything BleepLore reads and changes. It looks at the text of the page you have open and at the captions of the video you are watching, and makes its swaps right there on your device. On YouTube, it asks YouTube again for the caption file the video already uses, so it can mute on time. The pages you read, the words you type and the captions are never sent to us or anyone else, and BleepLore does not use any analytics or tracking. Your settings, your own word list, the family PIN (saved only as a scrambled code) and the swear-jar count are kept in your browser's storage. The swear jar saves only a number, never the words. Removing BleepLore erases all of it.
 
+### BleepLore for Claude
+
+BleepLore is also a free add-on for Claude. In Claude Code, it swaps curse words on your own screen, and it keeps your settings, your own word list and the swear-jar count in a file on your computer. In Claude chat, it is a set of written instructions that Claude follows when you ask for a clean version of some text. The add-on does not send anything to us or anyone else. What you write to Claude goes to Anthropic, as it always does, under [Anthropic's privacy policy](https://www.anthropic.com/legal/privacy).
+
 ### BleepLore Plus
 
 BleepLore is free to use. Plus adds seasonal swap packs.
