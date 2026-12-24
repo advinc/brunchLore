@@ -3,16 +3,23 @@
 //
 // The app calls window.tmPlus({ member, onSale, price, trial, plans }) when it opens and after a purchase.
 //   url and urlText are for a website that sends people to the app: a link takes the place of the buttons.
+//   used is the day and number of checks so far, from the phone, which keeps one count for the app, the share panel
+//   and the keyboard. Each new check is told to TMPlus.counted(day). Without it the count is kept in the page.
+//   inside is set in the iPhone's share panel and keyboard, which can't sell anything.
 //   plans is only sent by Android: [{ id, text }], one button each. Apple shows its own sheet of plans.
 // Until the store has answered with something to buy, nothing is limited.
 (function (root) {
   'use strict';
   var FREE = 3, SETTLE = 3000, KEY = 'plusDay';
-  var TM = root.TM, state = {}, last = {}, seen = {}, told = [], wait = null, timer = 0, was = '';
+  var TM = root.TM, state = {}, last = {}, seen = {}, told = [], wait = null, timer = 0, was = '', next = '';
   function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   // Only the day and a number are kept. The names stay in memory until the app closes.
-  function used() { try { var p = (localStorage.getItem(KEY) || '').split(' '); return p[0] === today() ? +p[1] || 0 : 0; } catch (e) { return 0; } }
-  function count() { try { localStorage.setItem(KEY, today() + ' ' + (used() + 1)); } catch (e) { /* private mode: not counted */ } }
+  function kept() { return typeof state.used === 'string'; }
+  function used() { try { var p = ((kept() ? state.used : localStorage.getItem(KEY)) || '').split(' '); return p[0] === today() ? +p[1] || 0 : 0; } catch (e) { return 0; } }
+  function count() {
+    if (kept()) { state.used = today() + ' ' + (used() + 1); root.TMPlus.counted(today()); return; }
+    try { localStorage.setItem(KEY, today() + ' ' + (used() + 1)); } catch (e) { /* private mode: not counted */ }
+  }
   function limited() { return !!state.onSale && !state.member; }
   // A name counts once its answer has been on screen for a moment, so typing toward one doesn't use up several.
   // Adding to the last counted name, or fixing one letter in it, is still the same check.
@@ -24,20 +31,27 @@
     limited: limited,
     left: function () { return Math.max(0, FREE - used() - (wait ? 1 : 0)); },
     state: function () { return state; },
+    counted: function () {},
+    // The next answer was asked for on purpose, not reached by typing: 'count' counts it at once, 'free' doesn't count it.
+    next: function (how) { next = how; },
     // True when this answer may be shown.
     allow: function (kind, text) {
+      var how = next; next = '';
       if (!limited()) return true;
       var name = TM.normalize(text).replace(/ /g, ''), key = today() + kind + ':' + name;
       if (wait && wait.key === key) return true;
       clearTimeout(timer); wait = null;
       if (seen[key]) return true;
       if (same(name, last[kind])) { last[kind] = name; seen[key] = 1; return true; }
+      if (how === 'free') { last[kind] = name; seen[key] = 1; return true; }
       if (used() >= FREE) return false;
-      wait = { kind: kind, name: name, key: key }; timer = setTimeout(settle, SETTLE);
+      wait = { kind: kind, name: name, key: key }; if (how === 'count') settle(); else timer = setTimeout(settle, SETTLE);
       return true;
     },
     // The box was emptied, so whatever comes next is a new check.
     done: function (kind) { if (wait && wait.kind === kind) { clearTimeout(timer); wait = null; } delete last[kind]; },
+    // Lets go of the names, which are only in memory.
+    forget: function () { settle(); last = {}; seen = {}; },
     changed: function (f) { told.push(f); }
   };
   root.tmPlus = function (s) {

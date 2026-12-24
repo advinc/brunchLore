@@ -60,6 +60,8 @@
     }
     return p[b.length];
   }
+  // Beats in a name as it is said: BERRY COLORS has four and BRICOLORE three.
+  function beats(s) { return (spoken(s).match(/[aeiou]+/g) || []).length; }
   // How far apart two names may be said: nearly the same name, and worth showing as similar.
   var NEARLY = 0.2, ALIKE = 0.34;
   var RANK = { R: 0, P: 1, D: 2 };
@@ -77,7 +79,7 @@
         // and short keys, shared by the most words (COPY, CAPE), need closer spelling too.
         var d = distance(mf, flat, 12), near = flat.length > 7 ? 2 : flat.length > 3 ? 1 : 0, far = apart(r[0], n);
         if (d <= near || (soundKey(r[0]) === key && far <= ALIKE && (key.length > 3 || d <= Math.ceil(flat.length * 0.45)))) {
-          r = r.slice(); r.d = d; r.far = far; alike.push(r);
+          r = r.slice(); r.d = d; r.far = far; r.beat = beats(r[0]) === beats(n); alike.push(r);
         }
       }
     });
@@ -103,11 +105,11 @@
     if (n.indexOf(' ') > 0) words.forEach(function (w) { add(w, 'word'); });
     return all;
   }
-  // fetchRows(soundKey) gives the rows that sound like it. forClasses: ['9', '25', ...], or empty for anything.
+  // fetchRows(soundKey, version) gives the rows that sound like it. For a version of kind 'word' only the same word matters. forClasses: ['9', '25', ...], or empty for anything.
   // Throws (code 'unreadable') for a name with letters or digits normalize would drop, even in part (BLORP 東京, SØREN), or with nothing to look up, so it never reads as Clear.
   async function fullCheck(name, forClasses, fetchRows, common) {
     if (!soundKey(name) || /[^\P{L}a-z]|[^\P{N}0-9]/u.test(String(name).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase())) { var bad = new Error('this name has nothing the US list can be searched by'); bad.code = 'unreadable'; throw bad; }
-    var list = versions(name), got = await Promise.all(list.map(function (v) { var k = soundKey(v.text); return k ? fetchRows(k) : []; }));
+    var list = versions(name), got = await Promise.all(list.map(function (v) { var k = soundKey(v.text); return k ? fetchRows(k, v) : []; }));
     var hits = {}, crowded = [];
     function note(r, how, close) {
       var h = hits[r[1]];
@@ -118,7 +120,7 @@
       var j = judge(v.text, got[i]);
       if (v.kind === 'name') {
         j.exact.forEach(function (r) { note(r, i ? 'Singular or plural of your name' : 'Same name', i ? 3 : 4); });
-        j.alike.forEach(function (r) { note(r, 'Sounds or looks close', r.far <= (r.d <= 1 ? 0.25 : NEARLY) ? 3 : 2); });
+        j.alike.forEach(function (r) { note(r, 'Sounds or looks close', (r.d <= 1 ? r.far <= 0.25 : r.far <= NEARLY && r.beat) ? 3 : 2); });
         j.inside.forEach(function (r) { note(r, 'Contains your name', 2); });
       } else {
         j.exact.forEach(function (r) { note(r, 'Same as your word \u201c' + v.text + '\u201d', 1); });

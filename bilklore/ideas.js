@@ -335,11 +335,128 @@
     box.append(note('Blends your words into new ones and shows only those we don’t find on the US list.'), f, btn('Make some', go), ul, msg);
   }
 
+  // Pet names and word origins share two files that are only loaded when one of these tools opens.
+  var loading = {};
+  function load(file) {
+    return loading[file] = loading[file] || new Promise(function (ok, no) {
+      var s = el('script', { src: file }); s.onload = ok; s.onerror = function () { delete loading[file]; s.remove(); no(new Error(file)); }; document.head.append(s);
+    });
+  }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function chips(label, names, chosen, on) {
+    var box = el('div', { class: 'uses', role: 'group', 'aria-label': label });
+    names.forEach(function (n) { box.append(el('button', { type: 'button', 'aria-pressed': n === chosen, text: n, on: function () { box.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b === this); }, this); on(n); } })); });
+    return box;
+  }
+
+  // 11. Pet names with where each comes from. Your own words are blended in when there are any.
+  function petNames(pets, kind, feel, mine, used, n) {
+    var pool = feel === 'Any feel' ? Object.keys(pets.feels).reduce(function (a, k) { return a.concat(pets.feels[k]); }, []) : pets.feels[feel];
+    var fresh = function (a) { var f = shuffle(a).filter(function (r) { return !used[r.name]; }); return f; };
+    var own = mine ? fresh(blends(mine).map(function (b) { return { name: b, from: 'Made from your words' }; })).slice(0, 3) : [];
+    var out = own.concat(fresh(pets.kinds[kind] || []).slice(0, 2)), rest = fresh(pool);
+    while (out.length < n && rest.length) { var r = rest.pop(); if (!out.some(function (o) { return o.name === r.name; })) out.push(r); }
+    out.forEach(function (r) { used[r.name] = 1; });
+    // One gets a grand title, for fun.
+    var at = own.length + Math.floor(Math.random() * Math.max(1, out.length - own.length));
+    return shuffle(out.map(function (r, i) { return i === at ? { name: pets.titles[Math.floor(Math.random() * pets.titles.length)] + ' ' + r.name, from: r.from } : r; }));
+  }
+  function pet(box) {
+    var gone = false, kind = 'Any pet', feel = 'Any feel', used = {};
+    box.append(note('Opening…'));
+    load('names.js').then(function () {
+      if (gone) return;
+      var pets = window.TM_PETS, f = field('Your words, if you like: Sam, beach', 'petWords'), ul = el('ul', { class: 'rows' });
+      function go() {
+        var got = petNames(pets, kind, feel, f.value, used, 8);
+        if (got.length < 4) { used = {}; got = petNames(pets, kind, feel, f.value, used, 8); }
+        ul.replaceChildren.apply(ul, got.map(function (r) { return el('li', {}, [el('button', { type: 'button', class: 'link', on: function () { UI.checkName(r.name); } }, [el('span', { class: 'who' }, [el('b', { text: r.name }), el('small', { text: r.from })]), el('span', { class: 'pill', text: 'Check' })])]); }));
+      }
+      f.addEventListener('change', go); onEnter(f, go);
+      box.replaceChildren(chips('Kind of pet', ['Any pet'].concat(Object.keys(pets.kinds)), kind, function (k) { kind = k; used = {}; go(); }), chips('Feel', ['Any feel'].concat(Object.keys(pets.feels)), feel, function (k) { feel = k; used = {}; go(); }), f, btn('More names', go), ul,
+        note('Your pet can have any name you love, even a registered one. Tap a name to check it if you plan to sell things under it.')); go();
+    }, function () { if (!gone) box.replaceChildren(note('The names couldn’t be opened. Try again.')); });
+    return function () { gone = true; };
+  }
+
+  // 12. Where a word comes from. Everything is on the device, so the word isn't sent.
+  function originsOf(dict, newer) {
+    // The file is one long string, so a word is found by searching for its line instead of building a big table.
+    function get(w) {
+      if (Object.prototype.hasOwnProperty.call(newer, w)) return { word: w, notes: [newer[w]], newer: true };
+      var at = ('\n' + w + '\t'), i = dict.indexOf(at); if (i < 0 && dict.indexOf(w + '\t') === 0) i = -1; else if (i < 0) return null;
+      var end = dict.indexOf('\n', i + 1); return { word: w, notes: dict.slice(i + at.length, end < 0 ? undefined : end).split('\t') };
+    }
+    // moons, baked, saltiest: try the plain word.
+    function stem(w) {
+      var tries = [];
+      [[/ies$/, 'y'], [/(?:es|s)$/, ''], [/s$/, ''], [/ied$/, 'y'], [/(.)\1(?:ed|ing|er|est|y)$/, '$1'], [/(?:ed|ing|er|est|y)$/, ''], [/(?:ed|ing|er|est|y)$/, 'e'], [/i(?:er|est|ly|ness)$/, 'y'], [/(?:ly|ness|less|ful|ish)$/, '']].forEach(function (r) { var t = w.replace(r[0], r[1]); if (t !== w && t.length > 2) tries.push(t); });
+      for (var i = 0; i < tries.length; i++) { var g = get(tries[i]); if (g) return g; }
+      return null;
+    }
+    // sunflower, or a made-up name like moonpocket: two words side by side, the most even split first.
+    function split(w) {
+      var cuts = []; for (var i = 3; i <= w.length - 3; i++) cuts.push(i);
+      cuts.sort(function (a, b) { return Math.abs(a - w.length / 2) - Math.abs(b - w.length / 2); });
+      for (var k = 0; k < cuts.length; k++) { var a = get(w.slice(0, cuts[k])), b = a && (get(w.slice(cuts[k])) || stem(w.slice(cuts[k]))); if (a && b) return [a, b]; }
+      return null;
+    }
+    return function (text) {
+      var words = String(text).replace(/([a-zà-þ])([A-Z])/g, '$1 $2').toLowerCase().replace(/[’`]/g, "'").split(/[^a-zà-þ'-]+/).filter(Boolean).slice(0, 6);
+      return words.map(function (w) {
+        var g = get(w) || get(w.replace(/['-]/g, '')) || get(w.replace(/'s$/, '')); if (g) return { word: w, parts: [g] };
+        g = stem(w); if (g) return { word: w, parts: [g], from: g.word };
+        var two = split(w); return two ? { word: w, parts: two, split: true } : { word: w, parts: [] };
+      });
+    };
+  }
+  function related(notes, has) {
+    var out = [];
+    notes.join(' ').replace(/\b(?:See|see|Compare|compare)\s+([^.;)]*)/g, function (_, s) { (s.match(/\b[A-Z][a-zà-þ]+/g) || []).forEach(function (w) { w = w.toLowerCase(); if (out.indexOf(w) < 0 && has(w)) out.push(w); }); return ''; });
+    return out.slice(0, 8);
+  }
+  function origin(box) {
+    var gone = false;
+    box.append(note('Opening…'));
+    Promise.all([load('names.js'), load('origins.js')]).then(function () {
+      if (gone) return;
+      var look = originsOf(window.TM_ORIGINS, window.TM_NEWER), f = field('Any word or name: moon, sandwich', 'originWord'), res = el('div'), tm = 0;
+      var has = function (w) { var r = look(w)[0]; return !!r && r.parts.length === 1 && r.parts[0].word === w; };
+      function show(w) { f.value = w; go(); }
+      function go() {
+        clearTimeout(tm); var got = look(f.value);
+        res.replaceChildren.apply(res, got.map(function (g) {
+          var kids = [el('h2', { text: g.word })];
+          if (g.split) kids.push(note('We don’t have this as one word. It could be ' + g.parts[0].word + ' and ' + g.parts[1].word + '. That is a guess from the spelling.'));
+          else if (g.from) kids.push(note('We don’t have this form, so here is the closest one: ' + g.from + '.'));
+          if (!g.parts.length) kids.push(note('We don’t know where this one comes from. It may be made up, a person’s or place name, or too new.'));
+          g.parts.forEach(function (p) {
+            if (g.split) kids.push(el('h3', { text: p.word }));
+            p.notes.forEach(function (t) { kids.push(el('p', { text: t })); });
+            if (p.newer) return;
+            if (p.notes.length > 1) kids.push(note('These are different words, or different uses, with one spelling.'));
+            var rel = related(p.notes, has).filter(function (w) { return w !== p.word; });
+            if (rel.length) kids.push(el('div', { class: 'uses', role: 'group', 'aria-label': 'Related words' }, rel.map(function (w) { return el('button', { type: 'button', text: w, on: function () { show(w); } }); })));
+          });
+          kids.push(UI.whose(g.word), UI.link('https://en.wiktionary.org/wiki/' + encodeURIComponent(g.word), { class: 'more', text: 'Look up “' + g.word + '” on Wiktionary' }));
+          return el('section', { class: 'origin' }, kids);
+        }));
+        if (got.length) res.append(note('From Webster’s dictionary of 1913, plus our own notes on newer words. Some of its ideas have been revised since. […] and … mark letters missing from our copy. The Wiktionary link sends the word to that site.'));
+      }
+      f.setAttribute('autocapitalize', 'none'); f.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(go, 350); }); onEnter(f, go);
+      box.replaceChildren(note('Type a word, or double tap the line and say it.'), f, res); f.value = UI.last.name || ''; go();
+      UI.flow(function (t) { show(String(t).trim().replace(/[.?!]+$/, '')); });
+    }, function () { if (!gone) box.replaceChildren(note('The word list couldn’t be opened. Try again.')); });
+    return function () { gone = true; UI.flow(null); };
+  }
+
   UI.tools = [
     ['Check while I talk', 'Think out loud and see each name’s answer', talk],
     ['Say it aloud', 'Hear it in other accents and see how people may spell it', aloud],
     ['Draw a logo', 'Live logos with the same shape show up as you draw', draw],
     ['New names we don’t find on the list', 'Blends your words and drops anything taken or close', more],
+    ['Word origins', 'Where a word comes from', origin],
+    ['Pet names', 'Ideas for any animal, with what each name means', pet],
     ['Let friends vote', 'Stars first, trademark answers after', vote],
     ['Make a tag', 'Name, picture and tune with today’s answer', tag],
     ['Wait for a name', 'See when a taken name may open up', wait],
@@ -348,6 +465,6 @@
     ['Real or made up?', 'Guess which odd name is a real trademark', game]
   ];
   if (typeof module !== 'undefined') module.exports = null;
-  UI.test = { namesIn: namesIn, guess: guess, SHAPES: SHAPES, blends: blends, due: due, heardAs: heardAs, whose: whose };
+  UI.test = { namesIn: namesIn, guess: guess, SHAPES: SHAPES, blends: blends, due: due, heardAs: heardAs, whose: whose, petNames: petNames, originsOf: originsOf, related: related };
   UI.start();
 })();

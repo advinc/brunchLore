@@ -87,8 +87,10 @@
 
   // ---- Plus ----
   var Plus = window.TMPlus;
+  Plus.counted = function (day) { if (native) native.post({ type: 'counted', day: day }); };
   function buy() {
     var s = Plus.state();
+    if (s.inside) return [el('p', { class: 'note', text: 'Open the ' + window.TM_CONFIG.name + ' app to get Plus.' })];
     // The website can't sell Plus, so it sends people to the app instead.
     var go = s.url ? [el('p', {}, [el('a', { class: 'more', href: s.url, target: '_blank', rel: 'noopener', text: s.urlText || 'Get the app' })])] : (s.plans || [{ text: 'See Plus' }]).map(function (p) { return el('button', { type: 'button', class: 'big', text: p.text, on: function () { native.post({ type: 'plus', plan: p.id || '' }); } }); });
     return [s.price ? el('p', { text: s.price }) : null, s.trial ? el('p', { class: 'note', text: s.trial }) : null].concat(go);
@@ -369,7 +371,7 @@
     out(el('ul', { class: 'rows' }, window.TMUI.tools.map(function (t) {
       return el('li', {}, [el('button', { class: 'link', type: 'button', on: function () { if (locked) offer(t); else tool(t); } }, [el('span', { class: 'who' }, [el('b', { text: t[0] }), el('small', { text: t[1] })]), locked ? el('span', { class: 'pill', text: 'Plus' }) : null])]);
     })), locked ? el('section', {}, [el('h2', { text: 'Plus: unlimited checks and every tool' })].concat(buy())) :
-      s.member ? el('section', {}, [el('h2', { text: 'Plus is on. Thank you!' }), el('button', { class: 'more', type: 'button', text: 'Manage my plan', on: function () { native.post({ type: 'plan' }); } })]) : null);
+      s.member ? el('section', {}, [el('h2', { text: 'Plus is on. Thank you!' }), s.inside ? null : el('button', { class: 'more', type: 'button', text: 'Manage my plan', on: function () { native.post({ type: 'plan' }); } })]) : null);
   }
   function offer(t) {
     out.apply(null, [el('button', { class: 'more', type: 'button', text: '‹ All tools', on: function () { pick('more'); } }), el('h1', { text: t[0], tabindex: '-1' }), el('p', { class: 'note', text: t[1] + '. This tool comes with Plus.' })].concat(buy()));
