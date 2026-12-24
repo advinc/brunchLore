@@ -272,7 +272,7 @@ function submit(text) {
   justAsked.add(chat);
   chats.unshift(chat);
   $("say").value = "";
-  ask(chat);
+  return ask(chat).then(() => chat);
 }
 
 $("ask").onsubmit = (event) => { event.preventDefault(); submit($("say").value); };
@@ -286,6 +286,23 @@ const shared = new URLSearchParams(location.search).get("say");
 if (shared) $("say").value = shared.slice(0, MAX_SAY);
 
 draw();
+
+// The iPhone app links to "#ask=…" when its card didn't fit, so the offer to post shows right away. It never posts by itself.
+// The question is after the "#" so that it isn't sent to the website, and it's cleared so a reload doesn't ask again.
+async function askFromLink() {
+  if (!location.hash.startsWith("#ask=")) return;
+  const [, text] = location.hash.split(/=(.*)/s);
+  history.replaceState(null, "", location.pathname + location.search);
+  let say = "";
+  try { say = decodeURIComponent(text).slice(0, MAX_SAY); } catch { return; } // A broken link just opens the page.
+  const chat = await submit(say);
+  if (!chat?.turns[0]?.card) return;
+  chat.turns[0].miss = true;
+  save();
+  draw();
+}
+addEventListener("hashchange", askFromLink);
+askFromLink();
 
 // ---- Installing, and running somewhere other than a website ---------------------
 
