@@ -125,7 +125,7 @@
   accent: "#FF7DB3"   # hot pink page; BrunchLore's alter ego
   icon: /assets/spread/bironylore.png
   icon_dark: /assets/spread/bironylore-dark.png   # shown when the reader's device is in dark mode
-  blurb: "Oh, the irony. Then it gets better"
+  blurb: "Oh, the irony"
   url: /bironylore/
   status: live
 - id: brothlore
