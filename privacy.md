@@ -306,7 +306,9 @@ BilkLore checks name ideas against the public list of US trademarks, in an app a
 - **Humming and pictures:** a tune you hum and a picture you choose are read on your device and are not saved.
 - **Looking elsewhere:** the buttons and links for app stores, web addresses, search pages, social sites and official registers send your name idea to that company when you tap them. Those sites have their own privacy policies.
 - **Logos** in the results load from the US Patent and Trademark Office, whose server sees your IP address and which logos were shown.
-- **Kept on your device:** how many free checks you have used today, and, in the app, the names you ask it to wait for. Deleting the app, or clearing your browser's data for the web page, erases them.
+- **The share panel (optional):** when you share text, a link or a picture to BilkLore from another app, it is read on your device to find the name to check, and is not saved.
+- **The keyboard (optional):** what you type goes straight into the app you are typing in, and is never saved or sent to us. To offer names to check, the keyboard reads the last few words before the cursor, or the words you selected. It looks one up only when you tap it, and skips password boxes. On iPhone, checking needs "Allow Full Access", because the keyboard has to download the public list. Typing works without it.
+- **Kept on your device:** how many free checks you have used today, and, in the app, the names you ask it to wait for, whether Plus is on sale and whether you have it, so the share panel and keyboard know too. Deleting the app, or clearing your browser's data for the web page, erases them.
 - **BilkLore Plus** is an optional subscription in the app. Apple or Google takes the payment, and we never see your payment details. The web page does not sell anything.
 
 ## Links to other sites {#links}
