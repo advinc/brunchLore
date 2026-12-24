@@ -12,7 +12,7 @@ description: "BrunchLore terms of service: the plain rules for using the website
 
 These terms cover brunchlore.com, the apps published under BrunchLore, BleepLore, and anything you buy from us directly. BrunchLore is run by Adventure ("we" and "us"). By using them or buying from us, you agree to these terms. If you do not agree, please don't use them.
 
-**Jump to:** [Using BrunchLore](#using) · [Creator plans](#creator-plans) · [Web plans](#web-plans) · [Payments and canceling](#payments) · [Apps](#apps) · [The shop](#shop) · [Accuracy](#accuracy) · [The legal part](#legal) · [Contact](#contact)
+**Jump to:** [Using BrunchLore](#using) · [Creator plans](#creator-plans) · [Web plans](#web-plans) · [Cards made for you](#made-for-you) · [Payments and canceling](#payments) · [Apps](#apps) · [The shop](#shop) · [Accuracy](#accuracy) · [The legal part](#legal) · [Contact](#contact)
 
 ## Using BrunchLore {#using}
 
@@ -41,12 +41,23 @@ These rules apply if you buy BloomLore Plus, ButterLore Plus, BricoLore Plus, Bo
 - **Free trials.** ButterLore, BricoLore, BowerLore and BodyLore plans start with a free week (monthly) or a free month (yearly). We ask for a card up front, and it is charged when the trial ends unless you cancel first. Trials are for people who have not had one before.
 - **Your unlock link.** It works like a ticket. Use it on your own devices and please don't share or post it. We may switch off a link that is being passed around, and we will email you if we do.
 
+## Cards made for you {#made-for-you}
+
+These rules apply if you subscribe to [b'ironyLore](/bironylore/) cards made for you.
+
+- **What you get.** Each month you pay for, we research and write the number of cards your plan says, about what you told us at checkout. Each one lists its sources.
+- **No rewrites.** The cards come as they are, and we don't redo them to taste. If a fact is wrong, tell us and we will fix it.
+- **What we can't make.** We don't write about private people, or anything hateful or unsafe. If we can't make cards from what you asked for, we will email you.
+- **Your private link.** It works like a ticket. Keep it somewhere safe. If you lose it, email us from the address you paid with.
+- **Using them.** Use your cards in your own work, such as a show, a class or a trivia night. Please don't resell them as cards.
+- **After you cancel,** no new cards are made, and the ones you have stay on your page.
+
 ## Payments and canceling {#payments}
 
-- **Creator plans** and **Plus on the web** are paid through Stripe. **BleepLore Plus in Chrome** is paid through ExtensionPay and Stripe. You need to be 18 or older, or have a parent or guardian buy for you.
+- **Creator plans**, **Plus on the web** and **b'ironyLore cards made for you** are paid through Stripe. **BleepLore Plus in Chrome** is paid through ExtensionPay and Stripe. You need to be 18 or older, or have a parent or guardian buy for you.
 - **Prices** are in US dollars and are shown before you pay. Sales tax may be added where the law asks for it.
 - **Subscriptions renew by themselves** each month or year, at the price shown when you bought, until you cancel.
-- **Cancel any time.** You keep what you paid for until the end of that month or year, and you will not be charged again. For a creator plan or Plus on the web, use the [manage your plan](https://billing.stripe.com/p/login/9B6cN7gNWeV1fYG73U8so00) page or email us.
+- **Cancel any time.** You keep what you paid for until the end of that month or year, and you will not be charged again. For any plan paid through Stripe on this website, use the [manage your plan](https://billing.stripe.com/p/login/9B6cN7gNWeV1fYG73U8so00) page or email us.
 - **Price changes.** We will email you before a new price applies to your plan, so you can cancel first.
 - **Refunds.** If something went wrong with a purchase, email us and we will look into it. Nothing here takes away refund rights the law gives you.
 

@@ -2,6 +2,7 @@ import { system, loreMessages, checkPrompt, readCheck, cleanSources, isLore, STA
 import { feed } from "./config.js";
 import { makeDeck } from "./deck.js";
 import { canPost, loadPosts, offer, once, postable } from "./board.js";
+import { plan } from "./made.js";
 import { canShare, sharePicture } from "./share.js";
 
 const STORE = "bironylore.v1";
@@ -165,16 +166,12 @@ function drawChat(chat) {
       el("div", { className: "acts" },
         more && button(chat.error ? "Try again" : "Wait, it gets better"),
         !chat.busy && el("button", { type: "button", textContent: "Remove", onclick: () => remove(chat) })),
-      !chat.busy && told > 0 && drawMadeForYou(chat)));
+      plan && chat === chats[0] && !chat.busy && told > 0 && drawMadeForYou()));
 }
 
-/** Answers made for one person are worked out with them by email. Their own mail app opens, and nothing goes until they send it. */
-function drawMadeForYou(chat) {
-  const body = `Isn't it ironic that ${chat.say}\n\nWhat I'd like made for me: `;
-  return el("p", { className: "small" }, "Want one made just for you? ",
-    el("a", { href: `mailto:hello@brunchlore.com?subject=${encodeURIComponent("Made for me: b'ironyLore")}&body=${encodeURIComponent(body)}`, textContent: "Email us" }),
-    " and we'll work it out together.");
-}
+/** Under the newest chat, while there is a plan to buy. */
+const drawMadeForYou = () => el("p", { className: "small" }, "Want cards made just for you? ",
+  el("a", { href: "#made", textContent: "See how it works" }));
 
 let newest = null;
 function draw() {
@@ -303,6 +300,13 @@ async function askFromLink() {
 }
 addEventListener("hashchange", askFromLink);
 askFromLink();
+
+if (plan) {
+  $("made").hidden = false;
+  $("madeCount").textContent = `${plan.cards} cards a month`;
+  $("madeBuy").textContent = `Subscribe for ${plan.price} a month`;
+  $("madeBuy").href = plan.buy;
+}
 
 // ---- Installing, and running somewhere other than a website ---------------------
 
