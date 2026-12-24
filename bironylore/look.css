@@ -1,0 +1,113 @@
+/* b'ironyLore's look: BrunchLore's alter ego. Same card, bright page, and a new color every time it gets better. */
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(fonts/space-grotesk-700-latin.woff2) format("woff2")}
+@font-face{font-family:Shrikhand;font-display:swap;src:url(fonts/shrikhand-latin.woff2) format("woff2")}
+
+:root{
+  color-scheme:light dark;
+  --ink:#2b1038;--yolk:#ffc300;--mint:#5fe3b1;--lilac:#c9b0ff;--orange:#ff9147;
+  --page:light-dark(#ff7db3,#2b1038);--on:light-dark(#2b1038,#fff);
+  --ask:light-dark(#2b1038,#4b2163);--surface:light-dark(#fff6dc,#1d0928);
+  --main:light-dark(#2b1038,#ffc300);--on-main:light-dark(#fff,#2b1038);
+  --display:"Space Grotesk",Inter,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--on);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--on);outline-offset:3px}
+.wrap{max-width:1120px;margin:auto;padding-inline:20px}
+
+button,.pill{font:700 15px/1.2 Inter,system-ui,sans-serif;min-height:44px;padding:8px 16px;border:0;border-radius:22px;display:inline-flex;align-items:center;cursor:pointer;text-align:left;text-decoration:none;background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+button:disabled{opacity:.55;cursor:default}
+.main{background:var(--main);color:var(--on-main);box-shadow:none}
+.yolk{background:var(--yolk);color:var(--ink);box-shadow:none}
+
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-top:22px}
+h1{font:700 28px/1.2 var(--display);display:flex;align-items:center;gap:10px}
+h1 img{flex:none;width:38px;height:38px;border-radius:10px;box-shadow:0 0 0 2.5px var(--on)}
+.clock{font-size:14px;flex:1}
+.sub{margin:8px 0 18px;font-size:18px}
+
+.stage{display:grid;grid-template-columns:minmax(0,660px) minmax(0,1fr);gap:36px;align-items:end}
+.stage main{padding-bottom:48px}
+.bust{position:sticky;bottom:0}
+.bust svg{display:block;width:100%;max-height:92vh}
+.brow{transition:transform .35s}
+.better .brow{transform:translateY(-12px)}
+
+form{position:relative;background:var(--ask);color:#fff;border-radius:24px;padding:20px 22px}
+form:focus-within{outline:3px solid var(--yolk);outline-offset:3px}
+label{display:block;font:700 20px/1.3 var(--display)}
+textarea{display:block;width:100%;min-height:76px;max-height:240px;padding:8px 0;border:0;outline:0;background:none;color:#fff;font:500 20px/1.4 Inter,system-ui,sans-serif;resize:none;field-sizing:content}
+textarea::placeholder{color:#fff;opacity:.65}
+.end{display:flex;justify-content:flex-end}
+
+#ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#ideas button{font-weight:600;box-shadow:inset 0 0 0 1.5px currentColor}
+
+.chat{margin-top:34px;overflow-wrap:anywhere}
+.said{font-weight:700;margin-left:10px}
+.card{position:relative;background:var(--c);color:var(--ink);border-radius:24px;padding:24px;margin:16px 0 0 10px;box-shadow:-10px 10px 0 -2px color-mix(in srgb,var(--c) 45%,var(--page))}
+.card+.card{margin-top:28px}
+.card:nth-of-type(4n+1){--c:var(--yolk)}
+.card:nth-of-type(4n+2){--c:var(--mint)}
+.card:nth-of-type(4n+3){--c:var(--lilac)}
+.card:nth-of-type(4n){--c:var(--orange)}
+.card :focus-visible{outline-color:var(--ink)}
+.card:focus{outline:0}
+.card.new{animation:drop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes drop{from{transform:translateY(-26px) rotate(-2.5deg);opacity:0}}
+.row,.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row{justify-content:space-between}
+.depth{font-size:14px;font-weight:700}
+.chip{background:var(--ink);color:var(--c);font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px}
+.chip.disputed{background:none;color:var(--ink);outline:2px dashed var(--ink);outline-offset:-2px}
+.chip.gossip{background:#fff;color:var(--ink)}
+.card h2{font:400 clamp(30px,5.4vw,42px)/1.05 Shrikhand,Georgia,serif;margin:14px 0 8px}
+.twist{border-top:2px dashed var(--ink);margin:16px 0;padding-top:14px;font:700 22px/1.25 var(--display)}
+.card .acts a{font-weight:700;font-size:15px;padding-block:10px}
+.after{margin:24px 0 0 10px}
+.note{margin:0 0 12px 10px;font-weight:600}
+
+/* The receipts really are a receipt. */
+.receipt{background:#fff;color:var(--ink);margin-top:18px;padding:18px 18px 30px;font-size:16px;--z:12px;
+  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(2*var(--z)) var(--z) repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - var(--z) + 1px) no-repeat}
+.receipt h3{font:700 20px/1.2 var(--display);margin-bottom:6px}
+.receipt ul{list-style:none;padding:0}
+.receipt li{border-top:2px dashed var(--ink);margin-top:10px;padding-top:10px}
+
+.about{background:var(--surface);padding-block:44px 28px}
+.about h2{font:700 28px/1.1 var(--display);margin-bottom:22px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.trio>div{background:var(--c);color:var(--ink);border-radius:24px;padding:22px}
+.trio h3{font:700 21px/1.2 var(--display);margin-bottom:6px}
+.trio button{margin-top:14px}
+.sure{list-style:none;padding:0}
+.sure li{margin-top:12px}
+.sure .chip{display:inline-block;margin-right:6px}
+.legal{margin-top:32px;font-size:14px}
+
+#status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Installed, or in the Chrome side panel, it's just the app. */
+.app .about{display:none}
+@media(display-mode:standalone){.about{display:none}}
+
+@media(max-width:820px){
+  .stage{display:block;position:relative}
+  .bust{position:absolute;right:-14px;top:-112px;width:132px}
+  form{z-index:1}
+  .sub{padding-right:118px;font-size:16px}
+  h1{font-size:25px;flex:1}
+  .clock{flex-basis:100%;order:3}
+  .trio{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:360px){.bust{display:none}.sub{padding-right:0}.wrap{padding-inline:16px}h1{font-size:21px;gap:8px}h1 img{width:32px;height:32px}}
+.app .bust{display:none}
+.app .stage{display:block}
+.app .sub{padding-right:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
