@@ -54,7 +54,8 @@
     if ((m.rules || 1) !== TM.RULES) throw Object.assign(new Error('the list was built with other matching rules'), { code: 'rules' });
     return m;
   }
-  function rows(m) { return function (key) { return part('names/' + pad(TM.shard(key, m.nameShards), 5) + '.gz'); }; }
+  // Separate words are common ones, like SUNNY, whose sound groups are the largest files, so they have small files of their own.
+  function rows(m) { return function (key, v) { return v && v.kind === 'word' && m.wordShards ? part('words/' + pad(TM.shard(v.text, m.wordShards), 5) + '.gz') : part('names/' + pad(TM.shard(key, m.nameShards), 5) + '.gz'); }; }
   function loading() { return Object.assign(new Error('the list is still loading'), { code: 'partial' }); }
   TM.manifest = manifest;
   TM.check = async function (name, forClasses) {
