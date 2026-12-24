@@ -98,7 +98,7 @@
   // Shown in place of an answer when today's free checks are used up. The official sites stay free.
   function wall(name) {
     face('');
-    out.apply(null, [el('h1', { text: 'You’ve used today’s ' + Plus.FREE + ' free checks' }), el('p', { class: 'note', text: 'You get ' + Plus.FREE + ' more tomorrow. Plus has unlimited checks and all ' + window.TMUI.tools.length + ' tools.' })].concat(buy(), [registries(name)]));
+    out.apply(null, [el('h1', { text: 'You’ve used today’s ' + Plus.FREE + ' free checks' }), el('p', { class: 'note', text: 'You get ' + Plus.FREE + ' more tomorrow. Plus has unlimited checks and all ' + window.TMUI.tools.length + ' tools.' })].concat(buy(), [books(name), registries(name)]));
   }
   function left() {
     if (!Plus.limited()) return null;
@@ -140,7 +140,7 @@
     var v = verdict(c.group, { TAKEN: 'Taken', CLOSE: 'Close', CLEAR: 'We didn’t find a match' }[c.group], [same, why, 'US list as of ' + day(c.asOf) + (c.partial ? ', still loading, so there may be closer ones.' : '.')].filter(Boolean).join(' '));
     var busy = c.crowded.map(function (w) { return el('p', { class: 'note', text: '“' + w.word + '” is in ' + w.count.toLocaleString() + ' live US marks, so it is a crowded word.' }); });
     var dead = c.hits.filter(function (h) { return !h.live; });
-    out.apply(null, [v, left(), window.TMUI.whose(name), crowd(c.live), list('Live marks to look at', c.live, 5)].concat(busy, [list('Closed ones', dead, 3), outside(name), registries(name),
+    out.apply(null, [v, left(), window.TMUI.whose(name), crowd(c.live), list('Live marks to look at', c.live, 5)].concat(busy, [list('Closed ones', dead, 3), outside(name), books(name), registries(name),
       el('p', { class: 'note', text: 'Checked: ' + c.versions.map(function (x) { return x.text; }).join(', ') + ', and names that sound like them. ' + CAUTION }),
       el('button', { class: 'more', type: 'button', text: 'Copy this result', on: function () { copy(report(name, c)); say('Result copied', 2000); } })]));
   }
@@ -168,6 +168,33 @@
       ['Instagram', 'https://www.instagram.com/' + tag + '/'], ['TikTok', 'https://www.tiktok.com/@' + tag], ['YouTube', 'https://www.youtube.com/@' + tag], ['X', 'https://x.com/' + tag]
     ].map(function (l) { return link(l[1], { text: l[0] }); })));
     return el('section', {}, [el('h2', { text: 'Look outside the list' }), el('p', { class: 'note', text: 'Tapping one of these sends the name to that site.' }), row, res]);
+  }
+  // Reference sites, folded into one line. {q}, {-}, {_} and {+} are the word with its spaces written the way that site wants.
+  var BOOKS = [
+    ['Thesauruses', [['Thesaurus.com', 'https://www.thesaurus.com/browse/{q}'], ['Merriam-Webster', 'https://www.merriam-webster.com/thesaurus/{q}'], ['Cambridge', 'https://dictionary.cambridge.org/thesaurus/{-}'], ['Collins', 'https://www.collinsdictionary.com/dictionary/english-thesaurus/{-}'],
+      ['Power Thesaurus', 'https://www.powerthesaurus.org/{_}/synonyms'], ['WordHippo', 'https://www.wordhippo.com/what-is/another-word-for/{_}.html'], ['OneLook', 'https://www.onelook.com/thesaurus/?s={q}'], ['Reverso', 'https://synonyms.reverso.net/synonym/en/{q}'],
+      ['Free Thesaurus', 'https://www.freethesaurus.com/{+}'], ['YourDictionary', 'https://thesaurus.yourdictionary.com/{-}'], ['Synonym.com', 'https://www.synonym.com/synonyms/{-}'], ['Related Words', 'https://relatedwords.org/relatedto/{q}']]],
+    ['Encyclopedias', [['Wikipedia', 'https://en.wikipedia.org/w/index.php?search={q}'], ['Simple Wikipedia', 'https://simple.wikipedia.org/w/index.php?search={q}'], ['Britannica', 'https://www.britannica.com/search?query={q}'], ['Encyclopedia.com', 'https://www.encyclopedia.com/gsearch?q={q}'],
+      ['Free Dictionary', 'https://encyclopedia.thefreedictionary.com/{+}'], ['New World', 'https://www.newworldencyclopedia.org/entry/Special:Search?search={q}'], ['World History', 'https://www.worldhistory.org/search/?q={q}'], ['Canadian', 'https://www.thecanadianencyclopedia.ca/en/search?search={q}'],
+      ['Jewish', 'https://www.jewishencyclopedia.com/search?keywords={q}'], ['Stanford Philosophy', 'https://plato.stanford.edu/search/searcher.py?query={q}']]],
+    ['Dictionaries', [['Merriam-Webster', 'https://www.merriam-webster.com/dictionary/{q}'], ['Dictionary.com', 'https://www.dictionary.com/browse/{q}'], ['American Heritage', 'https://www.ahdictionary.com/word/search.html?q={q}'], ['Wiktionary', 'https://en.wiktionary.org/w/index.php?search={q}'],
+      ['Wordnik', 'https://www.wordnik.com/words/{q}'], ['Etymonline', 'https://www.etymonline.com/search?q={q}']]]
+  ];
+  // These books list single words, so a name of several words starts on its first one.
+  function books(name) {
+    var whole = name.trim().replace(/\s+/g, ' '), words = whole.replace(/([a-z])([A-Z])/g, '$1 $2').split(/[^\p{L}\p{N}'’]+/u).filter(function (w) { return w.length > 2; }).slice(0, 4);
+    if (words.length > 1) words.push(whole); else words = [whole];
+    var picks = el('div', { class: 'uses', role: 'group', 'aria-label': 'Word to look up' }), rows = el('div', {});
+    function show(w) {
+      picks.replaceChildren.apply(picks, words.length < 2 ? [] : words.map(function (x) { return el('button', { type: 'button', 'aria-pressed': x === w, text: x, on: function () { show(x); } }); }));
+      rows.replaceChildren.apply(rows, BOOKS.map(function (b) {
+        return el('p', { class: 'refs' }, [el('b', { text: b[0] })].concat(b[1].map(function (l) {
+          return link(l[1].replace(/\{(.)\}/, function (_, how) { return encodeURIComponent(how === 'q' ? w : w.toLowerCase()).replace(/%20/g, how === 'q' ? '%20' : how); }), { text: l[0] });
+        })));
+      }));
+    }
+    show(words[0]);
+    return el('details', {}, [el('summary', { text: 'Thesaurus and encyclopedia links' }), el('p', { class: 'note', text: 'Tapping one of these sends the word to that site.' }), picks, rows]);
   }
   async function stores(name, tag, box) {
     box.replaceChildren(el('p', { class: 'note', text: 'Checking…' }));
@@ -238,7 +265,7 @@
     $('tune').replaceChildren.apply($('tune'), notes.map(function (n) { return el('span', { text: TM.noteName(n) }); }));
     $('tune').hidden = !notes.length;
     var sites = registries(words);
-    if (!ts.length && notes.length < 3) { Plus.done('jingle'); face(''); out(el('p', { class: 'note', text: notes.length ? 'Keep going, three notes or more.' : 'Double tap the line below and hum your jingle, or type its words.' }), notes.length ? null : soundFile()); return; }
+    if (!ts.length && notes.length < 3) { Plus.done('jingle'); face(''); out(el('p', { class: 'note', text: notes.length ? 'Keep going, three notes or more.' : 'Press the microphone and hum your jingle, or type its words.' }), notes.length ? null : soundFile()); return; }
     var all;
     try { all = await TM.sounds(); } catch (e) { if (me === turn) noList(words, e); return; }
     if (me !== turn) return;
@@ -290,6 +317,7 @@
   function setOn(v, text) {
     if (on === v) return;
     on = v; $('app').classList.toggle('on', v); $('line').setAttribute('aria-pressed', v);
+    document.querySelectorAll('.mic').forEach(function (m) { m.setAttribute('aria-pressed', v); });
     say(v ? text : ''); if (v) wave();
   }
   function start() {
@@ -298,27 +326,31 @@
     empties = 0; hear();
   }
   function hear() {
-    if (native && native.speech) { setOn(true, flow ? 'Listening, double tap when done' : 'Listening'); native.post({ type: 'listen' }); return; }
+    if (native && native.speech) { setOn(true, flow ? 'Listening, press again when done' : 'Listening'); native.post({ type: 'listen' }); return; }
     var S = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!S) { $('q').focus(); say('Speaking isn’t available in this browser. Use the mic on your keyboard.', 4000); return; }
+    if (!S) { $('q').focus(); say('Speaking isn’t available in this browser. Try Chrome or Safari, or type it.', 5000); return; }
     rec = new S(); rec.interimResults = true; rec.continuous = !!flow; rec.lang = navigator.language || 'en-US';
     rec.onresult = function (e) { var r = e.results[e.results.length - 1]; level = 0.8; window.tmHeard(r[0].transcript, r.isFinal); };
-    rec.onerror = function (e) { setOn(false); if (e.error !== 'aborted') say(e.error === 'not-allowed' ? 'Microphone access is off for this page.' : 'I didn’t catch that. Double tap to try again.', 4000); };
+    rec.onerror = function (e) { setOn(false); if (e.error !== 'aborted') say({ 'not-allowed': 'Microphone access is off for this page. Allow it in your browser’s settings.', 'service-not-allowed': 'Turn on Dictation in this device’s settings, then try again.', 'audio-capture': 'I can’t find a microphone.', network: 'Speaking isn’t available in this browser. Try Chrome or Safari, or type it.' }[e.error] || 'I didn’t catch that. Press the microphone to try again.', 5000); };
     rec.onend = function () { setOn(false); };
-    setOn(true, flow ? 'Listening, double tap when done' : 'Listening'); rec.start();
+    setOn(true, flow ? 'Listening, press again when done' : 'Listening'); rec.start();
   }
+  var asking = false; // waiting for the person to allow the microphone
   async function hum() {
+    if (asking) return;
     takes++; Plus.done('jingle'); heard = []; tracker = new TM.NoteTracker(); spare = new Float32Array(0); $('q').value = ''; $('clear').hidden = true; checkJingle('');
-    if (native && native.speech) { setOn(true, 'Hum your jingle, double tap when done'); native.post({ type: 'hum' }); return; }
+    if (native && native.speech) { setOn(true, 'Hum your jingle, press again when done'); native.post({ type: 'hum' }); return; }
     try {
+      asking = true;
       var stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } });
       var ctx = new (window.AudioContext || window.webkitAudioContext)(), an = ctx.createAnalyser(), buf;
       await ctx.resume(); an.fftSize = 2048; buf = new Float32Array(an.fftSize);
       ctx.createMediaStreamSource(stream).connect(an);
       audio = { stop: function () { clearInterval(audio.id); stream.getTracks().forEach(function (t) { t.stop(); }); ctx.close(); audio = null; } };
       audio.id = setInterval(function () { an.getFloatTimeDomainData(buf); listenTo(buf, ctx.sampleRate); }, 45);
-      setOn(true, 'Hum your jingle, double tap when done');
+      setOn(true, 'Hum your jingle, press again when done');
     } catch (e) { say('The microphone isn’t available. You can type the words of the jingle instead.', 4000); }
+    asking = false;
   }
   function listenTo(buf, rate) {
     // Voices sit well under 1 kHz, so work at about 11 kHz to keep this light.
@@ -356,7 +388,16 @@
   window.tmLine = function (v) { native.lineOn = v; if (tab === 'name' && !$('q').value) home(); };
   window.tmStart = function (mode) { if (flow) { start(); return; } if (mode && mode !== tab) pick(mode); start(); };
 
-  // Only a double tap starts or stops, so a stray thumb does nothing. Enter or Space works for keyboards and switches.
+  // The microphone people can see: one press starts, the next one stops. The second half of a double press is ignored.
+  function mic(words) {
+    if (native && !native.speech) return null;
+    var b = el('button', { class: words ? 'mic words' : 'mic', type: 'button', 'aria-label': words || 'Speak', 'aria-pressed': 'false', title: words || 'Speak' }), then = 0;
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
+    if (words) b.append(words);
+    b.addEventListener('click', function () { var now = Date.now(); if (now - then < 450) return; then = now; if (on) stop(); else start(); });
+    return b;
+  }
+  // On the line, only a double tap starts or stops, so a stray thumb does nothing. Enter or Space works for keyboards and switches.
   var last = 0;
   $('line').addEventListener('click', function (e) {
     if (e.detail === 0) { if (on) stop(); else start(); return; }
@@ -371,7 +412,9 @@
     out(el('ul', { class: 'rows' }, window.TMUI.tools.map(function (t) {
       return el('li', {}, [el('button', { class: 'link', type: 'button', on: function () { if (locked) offer(t); else tool(t); } }, [el('span', { class: 'who' }, [el('b', { text: t[0] }), el('small', { text: t[1] })]), locked ? el('span', { class: 'pill', text: 'Plus' }) : null])]);
     })), locked ? el('section', {}, [el('h2', { text: 'Plus: unlimited checks and every tool' })].concat(buy())) :
-      s.member ? el('section', {}, [el('h2', { text: 'Plus is on. Thank you!' }), s.inside ? null : el('button', { class: 'more', type: 'button', text: 'Manage my plan', on: function () { native.post({ type: 'plan' }); } })]) : null);
+      s.member ? el('section', {}, [el('h2', { text: 'Plus is on. Thank you!' }), s.inside ? null : el('button', { class: 'more', type: 'button', text: 'Manage my plan', on: function () { native.post({ type: 'plan' }); } })]) : null,
+      // Both stores ask for the policy inside the app, and Google for who the list comes from.
+      native ? el('section', {}, [el('p', { class: 'note', text: 'The list comes from public files of the US Patent and Trademark Office, which doesn\u2019t run or endorse this app.' }), link('https://brunchlore.com/privacy/#bilklore', { class: 'more', text: 'Privacy policy' })]) : null);
   }
   function offer(t) {
     out.apply(null, [el('button', { class: 'more', type: 'button', text: '‹ All tools', on: function () { pick('more'); } }), el('h1', { text: t[0], tabindex: '-1' }), el('p', { class: 'note', text: t[1] + '. This tool comes with Plus.' })].concat(buy()));
@@ -414,12 +457,14 @@
     el: el, link: link, list: list, logos: logos, whyNot: whyNot, classes: classes, read: read, native: native, last: seen, tools: [], whose: function () { return null; },
     checkName: function (n) { window.tmCheck(n); scrollTo(0, 0); },
     flow: function (f) { stop(); flow = f; $('line').parentNode.hidden = !f; },
+    mic: mic, books: books,
     start: boot
   };
   function boot() {
     USES.slice(0, 5).forEach(function (u) { uses[u[0]] = true; }); drawUses();
     document.title = window.TM_CONFIG.name || document.title;
     $('brand').textContent = document.title; $('motto').textContent = window.TM_CONFIG.subtitle || '';
+    if (mic()) $('mic').replaceWith(mic());
     pick('name');
   // index.html#q=Moon%20Pocket opens with the name filled in and checked.
   function fromAddress() {
