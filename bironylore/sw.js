@@ -1,6 +1,6 @@
 // Keeps the app, and BrunchLore's cards once they've been used, so it opens without a connection.
-const CACHE = "bironylore-v3";
-const FILES = ["./", "look.css", "app.js", "lore.js", "deck.js", "plans.js", "plus.js", "config.js", "board.js", "scrub.js", "house.json", "share.js", "manifest.webmanifest", "icons/icon-192.png",
+const CACHE = "bironylore-v4";
+const FILES = ["./", "look.css", "app.js", "lore.js", "deck.js", "config.js", "board.js", "scrub.js", "house.json", "share.js", "manifest.webmanifest", "icons/icon-192.png",
   "fonts/inter-latin.woff2", "fonts/space-grotesk-700-latin.woff2", "fonts/shrikhand-latin.woff2"];
 
 self.addEventListener("install", (event) => {

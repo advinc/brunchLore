@@ -73,15 +73,11 @@ textarea::placeholder{color:#fff;opacity:.65}
 .card .acts a{font-weight:700;font-size:15px;padding-block:10px}
 .after{margin:24px 0 0 10px}
 .small{margin:12px 0 0 10px;font-size:14px}
-.plans{background:var(--surface);border-radius:24px;padding:22px;margin-top:18px}
-.plans h3{font:700 21px/1.2 var(--display)}
-.plans p{margin:8px 0 14px}
-.plans summary{font-weight:700;cursor:pointer;padding-block:10px}
-.unlock{display:flex;flex-wrap:wrap;gap:10px}
-.unlock input{flex:1 1 200px;min-height:44px;padding:8px 14px;border:2px solid currentColor;border-radius:22px;background:none;color:inherit;font:inherit}
 .note{margin:0 0 12px 10px;font-weight:600}
 .offer{margin-bottom:22px}
 .offer .note{margin-left:0;max-width:38em}
+
+.lead+h2{margin-top:56px}
 
 /* The receipts really are a receipt. */
 .receipt{background:#fff;color:var(--ink);margin-top:18px;padding:18px 18px 30px;font-size:16px;--z:12px;
