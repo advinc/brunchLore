@@ -1,6 +1,7 @@
 // A subscriber's private page. Their link opens it, and the cards are unlocked in the browser.
 import { STANDINGS } from "../lore.js";
 import { plan } from "../made.js";
+import { askInto, canAsk } from "./ask.js";
 import { codeIn, nameFor, open } from "../vault.js";
 
 const STORE = "bironylore.mine";
@@ -44,12 +45,14 @@ async function show() {
     catch { $("copy").textContent = "Couldn't copy. Bookmark this page instead."; }
   };
   if (plan) $("manage").replaceChildren(el("a", { href: plan.manage, target: "_blank", rel: "noopener", textContent: "Manage or cancel your plan" }));
+  const name = await nameFor(code);
+  if (canAsk) askInto($("questions"), name, el);
   let packs;
   try {
-    const res = await fetch(`/assets/made/${await nameFor(code)}`, { cache: "no-cache" });
+    const res = await fetch(`/assets/made/${name}`, { cache: "no-cache" });
     if (res.status === 404) {
-      $("title").textContent = "Your cards are being made";
-      $("note").textContent = "They'll show up right here. Bookmark this page or copy your private link now, because it's the only way in.";
+      $("title").textContent = "Welcome in";
+      $("note").textContent = "Your cards will show up right here once they're made. Bookmark this page or copy your private link now, because it's the only way in.";
       return;
     }
     if (!res.ok) throw new Error(res.status);
