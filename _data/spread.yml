@@ -28,7 +28,12 @@
   icon_dark: /assets/spread/bonelore-dark.png   # shown when the reader's device is in dark mode
   blurb: "Step-by-step math helper"
   url: /bonelore/
-  status: app_soon
+  status: live
+  buttons:            # app is on the App Store since 2026-12-24
+    - label: App Store
+      url: https://apps.apple.com/us/app/bonelore/id6848616966
+    - label: Website
+      url: /bonelore/
 - id: bowerlore
   kind: lore
   name: BowerLore

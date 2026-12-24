@@ -27,7 +27,7 @@
 - id: bonelore
   weight: 1
   title: BoneLore, the math helper
-  text: Step-by-step help for the math homework at your kitchen table.
+  text: Step-by-step help for the math homework at your kitchen table. Free on the App Store and on the web.
   button: Visit BoneLore
   url: /bonelore/
 - id: bowerlore
