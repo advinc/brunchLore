@@ -68,8 +68,8 @@
     }).filter(function (p) { return TM.normalize(p).length > 2; });
   }
   function talk(box) {
-    var ul = el('ul', { class: 'rows' }), seen = {}, lead = note('Double tap the line and think out loud. Short phrases, and anything after “called”, get checked as you go. Double tap again to stop.');
-    box.append(lead, ul);
+    var ul = el('ul', { class: 'rows' }), seen = {}, lead = note('Press the microphone and think out loud. Short phrases, and anything after “called”, get checked as you go. Press it again to stop.');
+    box.append.apply(box, [lead, UI.mic('Speak'), ul].filter(Boolean));
     UI.flow(function (text) {
       namesIn(text).forEach(function (n) { var k = TM.normalize(n); if (seen[k]) return; seen[k] = 1; var r = line(n); ul.prepend(r.li); fill(r, n); });
     });
@@ -438,13 +438,13 @@
             var rel = related(p.notes, has).filter(function (w) { return w !== p.word; });
             if (rel.length) kids.push(el('div', { class: 'uses', role: 'group', 'aria-label': 'Related words' }, rel.map(function (w) { return el('button', { type: 'button', text: w, on: function () { show(w); } }); })));
           });
-          kids.push(UI.whose(g.word), UI.link('https://en.wiktionary.org/wiki/' + encodeURIComponent(g.word), { class: 'more', text: 'Look up “' + g.word + '” on Wiktionary' }));
+          kids.push(UI.whose(g.word), UI.link('https://en.wiktionary.org/wiki/' + encodeURIComponent(g.word), { class: 'more', text: 'Look up “' + g.word + '” on Wiktionary' }), UI.books(g.word));
           return el('section', { class: 'origin' }, kids);
         }));
-        if (got.length) res.append(note('From Webster’s dictionary of 1913, plus our own notes on newer words. Some of its ideas have been revised since. […] and … mark letters missing from our copy. The Wiktionary link sends the word to that site.'));
+        if (got.length) res.append(note('From Webster’s dictionary of 1913, plus our own notes on newer words. Some of its ideas have been revised since. […] and … mark letters missing from our copy. The links send the word to those sites.'));
       }
       f.setAttribute('autocapitalize', 'none'); f.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(go, 350); }); onEnter(f, go);
-      box.replaceChildren(note('Type a word, or double tap the line and say it.'), f, res); f.value = UI.last.name || ''; go();
+      box.replaceChildren.apply(box, [note('Type a word, or press the microphone and say it.'), f, UI.mic('Speak'), res].filter(Boolean)); f.value = UI.last.name || ''; go();
       UI.flow(function (t) { show(String(t).trim().replace(/[.?!]+$/, '')); });
     }, function () { if (!gone) box.replaceChildren(note('The word list couldn’t be opened. Try again.')); });
     return function () { gone = true; UI.flow(null); };

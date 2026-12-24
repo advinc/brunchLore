@@ -33,6 +33,12 @@ button{cursor:pointer;touch-action:manipulation}
 .ask input{flex:1;border:0;background:none;outline:0;font-size:20px;font-weight:600;min-height:50px;width:100%}
 .ask input::placeholder{color:var(--muted);font-weight:400;opacity:1}
 .ask .x{border:0;background:none;min-width:44px;min-height:44px;font-size:22px;color:var(--muted)}
+.refs{display:flex;flex-wrap:wrap;gap:0 16px;margin:6px 0 0;font-size:15px}.refs b{flex-basis:100%;font-weight:600}.refs a{color:var(--gold);padding:8px 0;text-decoration:none}
+.mic{flex:none;border:0;background:none;width:44px;height:44px;padding:0;border-radius:var(--r);display:grid;place-items:center;color:var(--gold)}
+.mic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.ask .x:not([hidden]){margin-right:-12px}
+.mic.words{width:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 10px;border:1px solid var(--silver);font-weight:600;margin:0 0 12px}
+.on .mic{background:var(--plate);color:#0B0B0C}
 .pal{flex:none;width:26px;height:26px}
 .go .squash{transform-origin:50% 50%;animation:turn .5s cubic-bezier(.2,.7,.2,1)}
 @keyframes turn{from{transform:rotate(-180deg)}}
@@ -143,7 +149,7 @@ h1{font:600 28px/1.15 var(--head);margin:0;outline:0}
   <div class="work">
   <header class="intro">
     <h1>Check a name against the US trademark list</h1>
-    <p>Type it, or double tap the line at the bottom to say it. You’ll see if it matches or comes close to one on the list.</p>
+    <p>Type it, or press the microphone to say it. You’ll see if it matches or comes close to one on the list.</p>
   </header>
 
 
@@ -157,6 +163,7 @@ h1{font:600 28px/1.15 var(--head);margin:0;outline:0}
     <svg class="pal" id="pal" viewBox="0 0 26 26" aria-hidden="true"><g class="squash" fill="none" stroke="var(--gold)" stroke-width="1.6"><circle cx="13" cy="13" r="11"/><path d="M2 13h22"/></g></svg>
     <input id="q" type="text" enterkeyhint="search" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="Your name idea" aria-label="Your name idea">
     <button type="button" class="x" id="clear" aria-label="Clear" hidden>&times;</button>
+    <span id="mic"></span>
   </form>
   <div class="uses" id="uses" role="group" aria-label="What the name is for"></div>
   <div class="tune" id="tune" aria-live="polite" hidden></div>
