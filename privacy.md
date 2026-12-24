@@ -12,7 +12,7 @@ description: "BrunchLore privacy policy: the site does not use cookies, analytic
 
 This one policy covers the BrunchLore website and every app published under BrunchLore. Each app has its own section, so you can go straight to the one you use.
 
-**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [Trivia](#trivia) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BackyardLore](#backyardlore) · [BodyLore](#bodylore) · [BricoLore](#bricolore) · [BleepLore](#bleeplore) · [Children](#children) · [Contact](#contact)
+**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [Trivia](#trivia) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BackyardLore](#backyardlore) · [BodyLore](#bodylore) · [BricoLore](#bricolore) · [BleepLore](#bleeplore) · [BilkLore](#bilklore) · [Children](#children) · [Contact](#contact)
 
 ## The short version {#short-version}
 
@@ -296,6 +296,18 @@ BleepLore is free to use. Plus adds seasonal swap packs.
 ### Links
 
 Tapping a swapped word shows where it came from, with a plain link to that BrunchLore app's page. It loads nothing until you tap it.
+
+## BilkLore, the trademark name checker {#bilklore}
+
+BilkLore checks name ideas against the public list of US trademarks, in an app and on [its page here](/bilklore/). It does not need an account, show ads, use analytics or track anyone. What you type, say, hum, draw or photograph is not sent to us.
+
+- **Checking a name:** BilkLore downloads numbered parts of the public list from GitHub Pages and compares your name on your device. The name itself is not sent. Like any web server, GitHub's sees your IP address and which parts were asked for, under [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+- **Speech:** the app uses the microphone only after you start it, and turns speech into words on your device. On the web page, your browser does that, and some browsers send the sound to their own service, such as Google or Apple. The sound is not saved, and we never receive it.
+- **Humming and pictures:** a tune you hum and a picture you choose are read on your device and are not saved.
+- **Looking elsewhere:** the buttons and links for app stores, web addresses, search pages, social sites and official registers send your name idea to that company when you tap them. Those sites have their own privacy policies.
+- **Logos** in the results load from the US Patent and Trademark Office, whose server sees your IP address and which logos were shown.
+- **Kept on your device:** how many free checks you have used today, and, in the app, the names you ask it to wait for. Deleting the app, or clearing your browser's data for the web page, erases them.
+- **BilkLore Plus** is an optional subscription in the app. Apple or Google takes the payment, and we never see your payment details. The web page does not sell anything.
 
 ## Links to other sites {#links}
 

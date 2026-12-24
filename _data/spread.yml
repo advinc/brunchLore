@@ -93,8 +93,8 @@
   icon: /assets/spread/bilklore.png
   icon_dark: /assets/spread/bilklore-dark.png   # shown when the reader's device is in dark mode
   blurb: "Salty since 1790. Checks names against US trademarks"
-  url: ""
-  status: soon
+  url: /bilklore/
+  status: app_soon
 - id: backyardlore
   kind: lore
   name: BackyardLore
