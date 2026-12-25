@@ -1,7 +1,7 @@
 // What the iPhone, iPad and Mac app and the Safari extension add to these pages: the App Store's plan, a daily reminder and Apple's share sheet.
 // On the website and in Chrome `native` is null and none of this runs.
 //
-// The app sets window.ironyApp = { post(message) } before the page loads (ios/BironyLore/WebShell.swift) and calls window.ironyShop() with what
+// The app sets window.ironyApp = { post(message) } before the page loads (ios/BironyLore/Pages.swift) and calls window.ironyShop() with what
 // the App Store sells: { member, plans: [{ id, price, per, note }], reminder: minutes after midnight or null, said }.
 // The Safari extension can't sell anything itself, so it asks the app's own copy on this device and opens the app to pay.
 const inSafari = globalThis.location?.protocol === "safari-web-extension:";

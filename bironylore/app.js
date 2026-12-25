@@ -449,6 +449,11 @@ if (plan) {
 const inExtension = location.protocol === "chrome-extension:";
 document.documentElement.classList.toggle("app", inExtension || Boolean(native));
 if ((inExtension || native) && !cameFor) welcome({ onPhone: Boolean(native?.phone) });
+if (native && !native.extension) {
+  // The app keeps its own painting up until the first one here can be seen.
+  const first = document.querySelector(".welcome-art, #stage img");
+  Promise.resolve(first?.decode?.()).catch(() => {}).then(() => requestAnimationFrame(() => requestAnimationFrame(() => native.post({ type: "drawn" }))));
+}
 if (!inArtifact) {
   $("how").textContent = `It answers from BrunchLore's fact-checked cards, each with its sources. What you type stays on your device${canPost ? ", unless you agree to post a question" : ""}.`;
 }

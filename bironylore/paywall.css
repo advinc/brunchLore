@@ -7,7 +7,7 @@
 .pay-view{position:relative;overflow:hidden;margin:var(--f);max-height:calc(100dvh - 2*var(--f))}
 .pay-view img{position:absolute;max-width:none}
 .pay-view::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 34%,color-mix(in srgb,var(--dark) 62%,#0000) 58%,color-mix(in srgb,var(--dark) 94%,#0000) 80%,var(--dark)),linear-gradient(90deg,var(--dark),#0000 9% 91%,var(--dark))}
-.pay-frame{position:sticky;top:0;height:100dvh;pointer-events:none;border:var(--f) solid;border-image:url(art/gallery/frame.webp) 100 round;filter:brightness(.86)}
+.pay-frame{position:sticky;z-index:3;transform:translateZ(0);top:0;height:100dvh;pointer-events:none;border:var(--f) solid;border-image:url(art/gallery/frame.webp) 100 round;filter:brightness(.86)}
 .pay-words{position:relative;align-self:end;padding:calc(var(--f) + 14px) calc(var(--f) + clamp(14px,2vw,30px));text-shadow:0 0 8px #000,0 0 2px #000a}
 .pay-words p{margin:0;max-width:36em}
 .pay h2{margin:0;width:fit-content;max-width:100%;padding:.1em .3em .1em .06em;font:400 clamp(29px,2.8vw,42px)/1.15 Pinyon,"Snell Roundhand",cursive;color:var(--cream)}
@@ -48,3 +48,5 @@
 .welcome .behind{font-style:normal;font-weight:500}
 .welcome-go{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}
 @media(max-aspect-ratio:1/1){.welcome-art{height:76%;mask-image:linear-gradient(#000 56%,#0000)}}
+/* In the app a painting already hangs there, so the first card doesn't rise out of the dark. */
+.app .welcome[open]{animation:none}
