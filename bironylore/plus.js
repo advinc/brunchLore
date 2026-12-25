@@ -8,11 +8,11 @@
 // - While `live` is false nobody is limited and nothing is for sale.
 // - In the iPhone, iPad and Mac app and the Safari extension, `shop` (native.js) takes the place of all that: the App Store sells the plan and knows who paid.
 export const PLUS = {
-  live: false,
+  live: true,
   free: 5,
   plans: [
-    { id: "monthly", price: "$2.99", per: "a month", note: "Cancel any time", then: "every month", buy: "" },
-    { id: "yearly", price: "$19.99", per: "a year", note: "About $1.67 a month", then: "every year", buy: "" },
+    { id: "monthly", price: "$2.99", per: "a month", note: "Cancel any time", then: "every month", buy: "https://buy.stripe.com/4gMfZjapy8wDh2KfAq8so0o" },
+    { id: "yearly", price: "$19.99", per: "a year", note: "About $1.67 a month", then: "every year", buy: "https://buy.stripe.com/cNiaEZgNW28f3bUewm8so0p" },
   ],
   checker: "https://lore-check.brunchlore.workers.dev/check",
   manage: "https://billing.stripe.com/p/login/9B6cN7gNWeV1fYG73U8so00",
@@ -66,6 +66,8 @@ export function makePlus({ config = PLUS, shop = null, storage = globalThis.loca
       const code = codeIn(text);
       if (!code) return "off";
       try {
+        // The checker answers only the website, so the Chrome extension asks the person for access to it, once, when they paste their link.
+        await globalThis.chrome?.permissions?.request({ origins: [`${new URL(config.checker).origin}/*`] });
         const answer = await check(code);
         if (!answer.active || answer.app !== APP) return "off";
         write(PAID, { code, until: answer.until, seen: now() });
