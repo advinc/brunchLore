@@ -1,5 +1,6 @@
 # "From the kitchen": one small promo is shown at a time, picked at random in the reader's browser.
 # weight = how often it shows compared with the others. Only list things that are live.
+# on_home: false = shown under cards, but not on the home page, which already covers it elsewhere.
 - id: widget
   weight: 3
   title: Put BrunchLore on your site
@@ -7,30 +8,35 @@
   button: Get the free widget
   url: /widget/
 - id: creators
+  on_home: false
   weight: 1
   title: Run a trivia night or a newsletter?
   text: Reuse our fact-checked cards in your own work. Creator plans start at $9 a month, or $29 a year for classrooms.
   button: See creator plans
   url: /license/
 - id: iphone
+  on_home: false
   weight: 2
   title: A card a day on your iPhone
   text: BrunchLore is free on the App Store, with a Home Screen widget and an Apple Watch app.
   button: Get the app
   url: https://apps.apple.com/us/app/brunchlore/id6847823691
 - id: bloomlore
+  on_home: false
   weight: 1
   title: BloomLore, the plant guide
   text: Grow it, harvest it, even sell it. Our sister site for plant people.
   button: Visit BloomLore
   url: /bloomlore/
 - id: bonelore
+  on_home: false
   weight: 1
   title: BoneLore, the math helper
   text: Step-by-step help for the math homework at your kitchen table. Free on the App Store and on the web.
   button: Visit BoneLore
   url: /bonelore/
 - id: bowerlore
+  on_home: false
   weight: 1
   title: BowerLore, the family learning passport
   text: A family learning passport. Learn something new together.

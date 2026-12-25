@@ -4,7 +4,7 @@
 .cp{--op-card:color-mix(in srgb,var(--line) 55%,var(--ground));--op-in:var(--ground);--op-line:var(--line);--op-ink:var(--text);--op-soft:var(--muted);--op-acc:var(--num);--op-hf:"Space Grotesk",Inter,sans-serif}
 .cp .rows{padding-left:0;padding-right:0}.cp .rows>.r:first-child:not([open]){background:var(--card);color:var(--ink);--op-soft:var(--ink);--op-acc:var(--ink)}.cp .r>summary:focus-visible{outline:3px solid var(--num);outline-offset:-3px}
 /* home page */
-.cp .top{padding-top:12px}.cp .intro{margin:2px 0 6px;font-size:15px;line-height:1.35}.cp .in .card{margin:0 0 4px;box-shadow:none;padding:18px 18px}.cp .in .card h1{font-size:26px;margin-top:10px}.cp .in :is(.apps,.promo,.crumb,.countdown,.list){margin:0;border:0;padding:0;background:none}.cp .in :is(.apps,.countdown,.promos,.list,.crumb) h2{display:none}
+.cp .top{padding-top:12px}.cp .intro{margin:2px 0 6px;font-size:15px;line-height:1.35}.cp .in .card{margin:0 0 4px;box-shadow:none;padding:18px 18px}.cp .in .card h1{font-size:26px;margin-top:10px}.cp .in :is(.apps,.promo,.crumb,.countdown,.list,.creators){margin:0;border:0;padding:0;background:none}.cp .in :is(.apps,.countdown,.promos,.list,.crumb,.creators) h2{display:none}
 .cp .foot{margin-top:6px;padding-top:8px;font-size:12px;line-height:1.5}.cp .foot p{margin:3px 0}
 .cp main:has(>.rows>[open])>.intro{display:none}
 @media(max-width:759px){.cp .top>.when,.cp .shop-wink{display:none}.cp .top>.bl-view{margin-left:auto}.cp .top~main .r>.in{max-height:min(44vh,380px)}.cp .foot{font-size:11px}}

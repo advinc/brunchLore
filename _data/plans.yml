@@ -4,6 +4,13 @@
 # manage: Stripe's customer portal link, where people cancel or change a card
 open: true
 manage: https://billing.stripe.com/p/login/9B6cN7gNWeV1fYG73U8so00
+# sample: one real question from the trivia pack (c005 in trivia.json, in the December 2026 pack), shown on the home page
+sample:
+  label: "From the December trivia pack"
+  question: The earliest British ketchup recipes were built on which ingredient?
+  choices: "A.&nbsp;Strawberries &nbsp; B.&nbsp;Beets &nbsp; C.&nbsp;Anchovies &nbsp; D.&nbsp;Tomatoes"
+  answer: C. Anchovies
+  fact: Tomatoes did not join ketchup until the early 1800s.
 plans:
   - id: newsletter
     name: Newsletter

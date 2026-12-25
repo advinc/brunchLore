@@ -1,0 +1,20 @@
+{%- comment -%} Creator plans on the home page. Prices and the sample come from _data/plans.yml; it hides itself when open is false. {%- endcomment -%}
+{%- assign shop = site.data.plans -%}
+{%- if shop.open -%}
+<section class="creators" data-fold="Creator plans" data-em="🎤" data-small="For newsletters, trivia nights and classrooms" aria-labelledby="creators-h">
+  <h2 id="creators-h">Creator plans</h2>
+  <p class="promo-title">Run a trivia night or a newsletter?</p>
+  <p>Reuse our fact-checked cards in your own work, with credit to BrunchLore.</p>
+  <ul class="prices">{% for p in shop.plans %}<li><a href="{{ '/license/' | relative_url }}#{{ p.id }}">{{ p.name }}</a> <b>{{ p.price }}</b></li>{% endfor %}</ul>
+  <figure class="sample">
+    <figcaption>{{ shop.sample.label }}</figcaption>
+    <blockquote>
+      <p><b>{{ shop.sample.question }}</b></p>
+      <p>{{ shop.sample.choices }}</p>
+      <p><b>Answer: {{ shop.sample.answer }}.</b> {{ shop.sample.fact }}</p>
+      <p>From BrunchLore</p>
+    </blockquote>
+  </figure>
+  <a class="promo-go" href="{{ '/license/' | relative_url }}">See creator plans</a>
+</section>
+{%- endif -%}
