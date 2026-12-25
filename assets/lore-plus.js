@@ -48,11 +48,13 @@
       plans: [
         { id: 'monthly', price: '$1.99', per: 'a month', trial: '1 week', buy: 'https://buy.stripe.com/aFa28t2X66ovdQy3RI8so0g' },
         { id: 'yearly', price: '$22.99', per: 'a year', trial: '1 month', buy: 'https://buy.stripe.com/4gM6oJ9lu9AHfYG5ZQ8so0h' }] },
-    // Not for sale yet: without plans it stays off /plus/. Its own page counts the free answers (bironylore/plus.js), so prices and links go in both.
+    // Its own page counts the free answers (bironylore/plus.js), so prices and links go in both. The plan also works in the Chrome extension.
     bironylore: { name: 'b’ironyLore Plus', emoji: '🎭', home: '/bironylore/',
       perks: ['As many answers as you like'],
       free: 'Free every day: 5 answers, each with every twist on it. The twelve common questions and the reading pages are always free.',
-      plans: [] },
+      plans: [
+        { id: 'monthly', price: '$2.99', per: 'a month', buy: 'https://buy.stripe.com/4gMfZjapy8wDh2KfAq8so0o' },
+        { id: 'yearly', price: '$19.99', per: 'a year', buy: 'https://buy.stripe.com/cNiaEZgNW28f3bUewm8so0p' }] },
     brunchlore: { name: 'Bottomless Trivia', emoji: '🥂', home: '/trivia/play/',
       perks: ['Unlimited rounds, any time', 'Pick your topic, era and place'],
       free: 'Every BrunchLore card, the daily round and friends’ challenges are always free.',
