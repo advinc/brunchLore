@@ -49,3 +49,8 @@ body[data-tab=home]{background:#20140D}.legal{background:#20140D;max-width:none;
 @media(min-width:900px) and (orientation:landscape){.garden{max-width:min(1500px,150vh);aspect-ratio:2623/617;margin-top:26px}.garden::before{background-image:url(img/app/garden-long.webp)}.rose{width:15%}.land{height:300px;background-size:100% auto}.r0{--x:8%;--y:37%}.r1{--x:27.700%;--y:53%}.r2{--x:43.500%;--y:36%}.r3{--x:59.300%;--y:55%}.r4{--x:75.700%;--y:37%}.r5{--x:91.700%;--y:58%}.planks{grid-template-columns:repeat(5,1fr)}.plank.plank{grid-column:auto}}
 @media(min-width:900px) and (max-height:760px){.garden{margin-top:0}.topbar h1{font-size:60px}.lamp{width:112px;height:112px}.room i{width:62px;height:62px;font-size:28px}.burrow{padding:12px 24px 14px}.planks{margin-top:10px}.plank{min-height:56px}}
 @media(max-width:759px) and (max-height:700px){.rooms{gap:4px}.room i{width:46px;height:46px;font-size:22px}.lamp{width:104px;height:104px}.burrow{padding:10px 14px 12px}.planks{margin-top:8px}.plank{min-height:54px}}
+
+/* Where a picture comes from, beside the picture. */
+.photo{margin:10px 0 0;font-size:14px;line-height:1.4;color:var(--muted)}
+.burrow .photo{color:#F3E3CF;text-align:center}
+.burrow .photo a{color:inherit}

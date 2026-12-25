@@ -1,44 +1,85 @@
-// Better answers: one free a day, more with Plus. The reply service does the counting; this remembers who's asking.
-// The unlock is kept the way brunchlore.com/plus/ saves it, so paying there unlocks the app here.
+// Five free answers a day, then b'ironyLore Plus. This file only counts and checks; paywall.js draws.
+//
+// - An answer is one question, with every twist on it, or one card opened in "Look it up". Seeing the same card again that day is free, and so is
+//   an answer that didn't fit. The twelve common questions and the reading pages are always free.
+// - Only the day, the cards opened that day and who paid are kept, on this device. What people type is never part of it.
+// - Someone who paid has a receipt code from Stripe (cs_…). The family's checker says if it is still paid. The storage keys are the ones
+//   brunchlore.com/assets/lore-plus.js uses, so paying on the website unlocks this page too.
+// - While `live` is false nobody is limited and nothing is for sale.
+// - In the iPhone, iPad and Mac app and the Safari extension, `shop` (native.js) takes the place of all that: the App Store sells the plan and knows who paid.
+export const PLUS = {
+  live: false,
+  free: 5,
+  plans: [
+    { id: "monthly", price: "$2.99", per: "a month", note: "Cancel any time", then: "every month", buy: "" },
+    { id: "yearly", price: "$19.99", per: "a year", note: "About $1.67 a month", then: "every year", buy: "" },
+  ],
+  checker: "https://lore-check.brunchlore.workers.dev/check",
+  manage: "https://billing.stripe.com/p/login/9B6cN7gNWeV1fYG73U8so00",
+};
 
-const UNLOCK = "lore.plus.bironylore";
-const VISITOR = "bironylore.visitor";
-const FREE_DAY = "bironylore.freeday";
+const APP = "bironylore";
+const PAID = `lore.plus.${APP}`;
+const USES = `lore.uses.${APP}`;
+const DAY = 864e5;
 
-const read = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
-const write = (key, value) => { try { value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch { /* Private browsing: not remembered. */ } };
-const today = () => new Date().toLocaleDateString("en-CA");
+/** The code in an unlock link, or the code by itself. */
+export const codeIn = (text) => /cs_(?:live|test)_[A-Za-z0-9]{10,250}/.exec(String(text ?? ""))?.[0] ?? "";
 
-/** The receipt code in an unlock link, or "". */
-export const codeIn = (text) => /cs_(?:live|test)_[A-Za-z0-9]{10,250}/.exec(text ?? "")?.[0] ?? "";
+/** The date on this device, so the free answers come back at midnight here. */
+const dayOf = (time) => {
+  const d = new Date(time);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
 
-export function unlockCode() {
-  try { return codeIn(JSON.parse(read(UNLOCK))?.code); } catch { return ""; }
-}
-export const saveUnlock = (code, until) => write(UNLOCK, JSON.stringify({ code, until, seen: Date.now() }));
-export const forgetUnlock = () => write(UNLOCK, null);
+export function makePlus({ config = PLUS, shop = null, storage = globalThis.localStorage, now = Date.now, get = globalThis.fetch } = {}) {
+  const memory = {}; // For private browsing, where saving can fail.
+  const read = (key) => { try { return JSON.parse(storage.getItem(key)) ?? memory[key] ?? null; } catch { return memory[key] ?? null; } };
+  const write = (key, value) => { memory[key] = value; try { storage.setItem(key, JSON.stringify(value)); } catch { /* Kept until the page closes. */ } };
+  const today = () => {
+    const uses = read(USES);
+    return uses?.day === dayOf(now()) && Array.isArray(uses.cards) ? uses : { day: dayOf(now()), cards: [] };
+  };
+  const active = () => (shop ? shop.member : (read(PAID)?.until ?? 0) > now());
+  const limited = () => (shop ? shop.plans.length > 0 : config.live) && !active();
 
-let visitor;
-/** What goes with a request: the unlock code, or a random number that means nothing outside this app. */
-export function who() {
-  const code = unlockCode();
-  if (code) return { authorization: `Bearer ${code}` };
-  visitor ??= read(VISITOR) ?? crypto.randomUUID();
-  write(VISITOR, visitor);
-  return { "x-visitor": visitor };
-}
+  async function check(code) {
+    const response = await get(`${config.checker}?s=${encodeURIComponent(code)}`, { cache: "no-store", credentials: "omit", referrerPolicy: "no-referrer" });
+    if (!response.ok) throw new Error(`checker ${response.status}`);
+    return response.json();
+  }
 
-let left = null;
-/** Notes what the reply service said is left. */
-export function noteUse(allowance) {
-  if (!allowance) return;
-  if (allowance.plus) left = allowance.left;
-  else write(FREE_DAY, today());
-}
-export const noteFreeUsed = () => write(FREE_DAY, today());
-
-/** One line about what the next better answer takes. */
-export function allowanceLine() {
-  if (unlockCode()) return left === null ? "Better answers are on with Plus." : `${left} better answers left this month.`;
-  return read(FREE_DAY) === today() ? "You've had today's free better answer." : "One better answer a day is free.";
+  return {
+    config, shop, active, limited,
+    /** Free answers left today, or Infinity. */
+    left: () => (limited() ? Math.max(0, config.free - today().cards.length) : Infinity),
+    /** Whether a card can be shown. One already seen today always can. */
+    may: (card) => !limited() || today().cards.includes(card) || today().cards.length < config.free,
+    /** Counts a card as one of today's answers. */
+    count(card) {
+      const uses = today();
+      if (!limited() || uses.cards.includes(card)) return;
+      write(USES, { day: uses.day, cards: [...uses.cards, card] });
+    },
+    /** Resolves to "on", "off" when the code isn't paid, or "offline" when that can't be checked. */
+    async unlock(text) {
+      const code = codeIn(text);
+      if (!code) return "off";
+      try {
+        const answer = await check(code);
+        if (!answer.active || answer.app !== APP) return "off";
+        write(PAID, { code, until: answer.until, seen: now() });
+        return "on";
+      } catch { return "offline"; }
+    },
+    /** Once a day, makes sure the plan is still paid. Being offline never ends it early. */
+    async refresh() {
+      const paid = read(PAID);
+      if (shop || !config.live || !paid?.code || now() - (paid.seen ?? 0) < DAY) return;
+      try {
+        const answer = await check(paid.code);
+        write(PAID, { code: paid.code, until: answer.active && answer.app === APP ? answer.until : 0, seen: now() });
+      } catch { /* Tries again on the next visit. */ }
+    },
+  };
 }

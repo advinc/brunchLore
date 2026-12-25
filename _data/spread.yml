@@ -126,13 +126,13 @@
   kind: lore
   name: b'ironyLore
   emoji: "🎭"
-  color: "#FF7DB3"
-  accent: "#FF7DB3"   # hot pink page; BrunchLore's alter ego
+  color: "#5FB7B4"
+  accent: "#0B7A80"   # teal of the page and the gingham on the app icon
   icon: /assets/spread/bironylore.png
   icon_dark: /assets/spread/bironylore-dark.png   # shown when the reader's device is in dark mode
   blurb: "Oh, the irony"
   url: /bironylore/
-  status: live
+  status: app_soon
 - id: brothlore
   kind: lore
   name: BrothLore

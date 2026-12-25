@@ -1,0 +1,51 @@
+/* The logic pages. Colors and type come from ../look.css. */
+.intro{font-size:21px;max-width:36em}
+.intro+.intro{margin-top:8px}
+
+/* The list of lessons */
+.lessons{list-style:none;padding:0;margin:20px 0 0}
+.lessons a{display:grid;grid-template-columns:auto 1fr auto;gap:4px 18px;align-items:center;padding:14px 0;text-decoration:none;background:var(--hair) 0 0/100% 1px no-repeat}
+.lessons b{font:italic 600 23px/1.25 Cormorant,Georgia,serif;display:block}
+.lessons a:hover b{color:#fff3d2}
+.num{font:400 44px/1 var(--script);min-width:1.2em;color:var(--soft)}
+.done{font-style:italic;font-weight:600;color:var(--warm)}
+
+/* One lesson */
+.length{display:flex;flex-wrap:wrap;gap:0 24px;margin:12px 0}
+.text>*{margin:0 0 16px;max-width:38em}
+.crumb{display:inline-flex;align-items:center;min-height:44px;font-style:italic;font-weight:600}
+.proof{padding:4px 0 4px 22px;background:linear-gradient(#f3e6c866,#f3e6c81a) 0 0/1px 100% no-repeat;font:italic 600 21px/1.4 Cormorant,Georgia,serif}
+.proof small{display:block;font-size:16px;color:var(--soft)}
+.proof .so{margin-top:8px;padding-top:8px;background:var(--hair) 0 0/100% 1px no-repeat;color:#fff3d2}
+
+/* Quizzes */
+.quiz{display:grid;gap:14px;margin-top:10px}
+fieldset{border:0;margin:0;padding:18px 0;background:var(--hair) 0 0/100% 1px no-repeat}
+legend{float:left;width:100%;font:600 22px/1.3 Cormorant,Georgia,serif;padding:0;margin-bottom:6px}
+legend+*{clear:both}
+.pick{display:flex;width:100%;margin:0;gap:10px;justify-content:space-between;text-decoration:none;font-size:20px;line-height:1.3;padding:9px 0}
+.pick:hover:enabled{text-decoration:underline 1px}
+.pick:disabled{opacity:.6}
+.pick.right{opacity:1;color:var(--warm)}
+.pick.wrong{opacity:.85}
+.pick.wrong span{text-decoration:line-through 1px}
+.pick mark{background:none;color:inherit;flex:none}
+.why{margin-top:10px}
+.why:focus{outline:0}
+.quote{font:400 clamp(28px,3.4vw,38px)/1.25 var(--script);margin-bottom:6px}
+
+/* The guidebooks */
+.entry summary{display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline}
+.entry summary::after{margin-left:auto}
+.in dl{margin:12px 0 0;display:grid;gap:12px}
+.in dt{font-style:italic;font-weight:600;font-size:17px;color:var(--soft)}
+.in dd{margin:0}
+.eg{padding-left:18px;background:linear-gradient(#f3e6c866,#f3e6c81a) 0 0/1px 100% no-repeat;font:italic 600 21px/1.4 Cormorant,Georgia,serif}
+.eg cite{display:block;font-size:17px;font-weight:500;margin-top:4px;color:var(--soft)}
+.lore{padding-top:12px;background:var(--hair) 0 0/100% 1px no-repeat}
+.lore p{margin-top:6px}
+.book{padding:12px 0;background:var(--hair) 0 0/100% 1px no-repeat}
+.book a{font:italic 600 22px/1.3 Cormorant,Georgia,serif;display:inline-block;padding-block:6px}
+.book small{display:block;font-size:17px;color:var(--soft)}
+.row2{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}
+@media(max-width:420px){.num{font-size:36px}.lessons a{gap:4px 8px}}

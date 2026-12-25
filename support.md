@@ -22,6 +22,8 @@ description: "Help and contact for BrunchLore, the daily history, science and wo
 
 **How does BrothLore work?** Spin the globe or tap a country to see its flag, story and open recipes. Recipes open on the websites that keep them, so you need a connection to read those. What you mark and the photos you add stay on your device.
 
+**How does b'ironyLore work?** Finish the line “Hey chat, isn't it ironic that…” and it answers with a true story and its source. Press “Wait, it gets better” for another twist. If it says a story is a rumor or that historians argue about it, that is on purpose: it tells you how sure it is.
+
 **Spotted a mistake or need help?** Email [hello@brunchlore.com](mailto:hello@brunchlore.com). Corrections get fixed on the card itself.
 
 </section>
