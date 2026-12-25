@@ -163,7 +163,7 @@ Printing uses your device's own print menu. "Report a mistake" opens your own em
 
 ### Tutoring and math questions {#math-tutoring}
 
-"Schedule a free meet" and "Send a math question", on the BoneLore website and the [Lore Concierge](/concierge/#math) page, open your own email app. Nothing is sent unless you send that email yourself. If you do, we see your email address and what you wrote, and we use them only to answer you and arrange tutoring. If we feature your question on BoneLore, we leave out your name and email address. If you are under 18, please have a parent or guardian write to us.
+"Schedule a free meet" and "Send a math question" on the BoneLore website, and "Book appointment" on the [Lore Concierge](/concierge/#math) page, open your own email app. Nothing is sent unless you send that email yourself. If you do, we see your email address and what you wrote, and we use them only to answer you and arrange tutoring. If we feature your question on BoneLore, we leave out your name and email address. If you are under 18, please have a parent or guardian write to us.
 
 ### Games
 

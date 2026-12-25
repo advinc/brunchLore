@@ -34,7 +34,6 @@ h1 em{color:var(--gold)}
 .mut{color:var(--mut)}
 .btn+.mut{margin:14px 0 0;font-size:15px}
 h2{font:500 clamp(34px,5vw,48px)/1.08 var(--serif);margin:clamp(88px,15vh,140px) 0 24px;text-wrap:balance}
-.say{max-width:56ch;margin:0 0 20px}.say+.btn{margin-top:12px}.ask{margin-top:32px}
 #math{scroll-margin-top:24px}
 .menu{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
 .menu li{border-bottom:1px solid var(--line);scroll-margin-top:24px}
@@ -43,7 +42,7 @@ h2{font:500 clamp(34px,5vw,48px)/1.08 var(--serif);margin:clamp(88px,15vh,140px)
 .menu b::after{content:" ›" / "";color:var(--gold);font-style:normal}
 .menu a:hover b,.menu li:target b{color:var(--gold)}
 .menu span span{display:block;color:var(--mut)}
-.steps{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.steps{margin:clamp(56px,9vh,88px) 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
 .steps dt{font:italic 500 24px/1.2 var(--serif);color:var(--gold);margin-bottom:6px}
 .steps dd{margin:0}
 .rules{margin:0;padding:0;list-style:none;max-width:56ch}
@@ -65,33 +64,29 @@ footer p{margin:0 0 8px}
 <ul class="menu">
 <li id="website"><a href="mailto:hello@brunchlore.com?subject=Lore%20Concierge%3A%20a%20website"><b>A website</b><span>Designed and built for every screen.<span>We’ve been known to lose sleep over a margin.</span></span></a></li>
 <li id="app"><a href="mailto:hello@brunchlore.com?subject=Lore%20Concierge%3A%20an%20app"><b>An app</b><span>iPhone and iPad, from sketch to App Store submission.<span>Your idea deserves better than a template.</span></span></a></li>
-<li id="brand"><a href="mailto:hello@brunchlore.com?subject=Lore%20Concierge%3A%20a%20brand"><b>A brand</b><span>Name, logo, voice, posts and launch.<span>Taste is included. Yours and ours.</span></span></a></li>
-<li id="research"><a href="mailto:hello@brunchlore.com?subject=Lore%20Concierge%3A%20research"><b>Research</b><span>One question, answered in writing, with sources.<span>“I read it somewhere” is not a source, darling.</span></span></a></li>
-<li id="tutoring"><a href="#math"><b>Math tutoring</b><span>One-on-one, online. Your first two meets are free.<span>Use them wisely.</span></span></a></li>
-<li id="upkeep"><a href="mailto:hello@brunchlore.com?subject=Lore%20Concierge%3A%20upkeep"><b>Upkeep</b><span>Monthly care for your site, app or brand. Cancel any time.<span>You won’t, but it’s sweet to have options.</span></span></a></li>
+<li id="brand"><a href="mailto:hello@brunchlore.com?subject=Lore%20Concierge%3A%20a%20brand"><b>A brand</b><span>Name, logo and look.<span>Finished when you say so, or the purse sayeth no.</span></span></a></li>
+<li id="research"><a href="mailto:hello@brunchlore.com?subject=Lore%20Concierge%3A%20research"><b>Research</b><span>One question, answered in writing, with sources.<span>Ask us anything. We’ve already cancelled our evening.</span></span></a></li>
+<li id="tutoring"><a href="#math"><b>Math tutoring</b><span>One-on-one, online. Our first meet is free.<span>We checked the math.</span></span></a></li>
+<li id="upkeep"><a href="mailto:hello@brunchlore.com?subject=Lore%20Concierge%3A%20upkeep"><b>Upkeep</b><span>Monthly care for your site, app or brand. Cancel any time.<span>It runs. You reign.</span></span></a></li>
 </ul>
 
-<h2 id="math">Math, by someone who likes it</h2>
-<p class="say">I do math for fun. On purpose. At brunch, I’m the one who gets excited when the check has to be split seven ways.</p>
-<p class="say">Bring homework, a test you’re dreading or a grudge against fractions. Your first two meets are free, so use them wisely. After that, you get the price in writing before you decide.</p>
-<a class="btn" data-book href="mailto:hello@brunchlore.com?subject=Math%20tutoring%3A%20my%20free%20meet&amp;body=What%20I%27m%20working%20on%3A%20%0D%0AA%20few%20times%20that%20work%2C%20with%20my%20time%20zone%3A%20">Schedule a free meet</a>
-<p class="mut">Under 18? Please have a parent or guardian write to us.</p>
-<p class="say ask">Only have a question? <a href="mailto:hello@brunchlore.com?subject=A%20math%20question%20for%20BoneLore&amp;body=My%20math%20question%3A%20">Send it in</a>. It could be featured on <a href="/bonelore/">BoneLore</a>, our free math app, without your name.</p>
+<h2 id="math">I’ll help you proof it.</h2>
+<a class="btn" data-book href="mailto:hello@brunchlore.com?subject=Math%20tutoring%3A%20book%20an%20appointment&amp;body=What%20I%27m%20working%20on%3A%20%0D%0AA%20few%20times%20that%20work%2C%20with%20my%20time%20zone%3A%20%0D%0A%0D%0A%28Under%2018%3F%20Please%20have%20a%20parent%20or%20guardian%20send%20this.%29">Book appointment</a>
+<p class="mut">Need help faster? Try <a href="/bonelore/">BoneLore</a>, our free math app.</p>
 
-<h2>How it works</h2>
-<dl class="steps">
+<dl class="steps" aria-label="How it works">
 <div><dt>Tell us what you need.</dt><dd>One sentence by email is plenty. “Help, fractions” counts.</dd></div>
-<div><dt>Meet us for free.</dt><dd>Projects get one free twenty-minute meeting online. Math tutoring gets two free meets.</dd></div>
+<div><dt>Meet us for free.</dt><dd>The first meeting is with our compliments. We’ve been expecting you.</dd></div>
 <div><dt>See the price first.</dt><dd>You get a fixed price in writing before any paid work starts. Surprises are for birthdays.</dd></div>
 <div><dt>Keep what we make.</dt><dd>You approve anything public. The finished work is yours, with plain notes on running it. With tutoring, you keep the math.</dd></div>
 </dl>
 
-<h2>House rules</h2>
+<h2>If it please you</h2>
 <ul class="rules">
 <li>We never ask for your passwords. A little mystery suits you.</li>
 <li>We use AI tools. A person with impossible standards checks everything.</li>
 <li>Your files are used for your project only. We don’t gossip about the living.</li>
-<li>If you need someone else, we’ll say so before any work starts. We know all the best people.</li>
+<li>Not the right fit? We’ll find your match, then weep into the hollandaise.</li>
 </ul>
 
 <h2>Do come in.</h2>

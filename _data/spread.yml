@@ -143,7 +143,7 @@
   icon_dark: /assets/spread/brothlore-dark.png?v=2   # shown when the reader's device is in dark mode
   blurb: "Free, open cookbooks by cuisine"
   url: /brothlore/
-  status: live
+  status: app_soon   # once Apple approves the app: status live, plus App Store and Website buttons like BoneLore
 - id: brunchlore-iphone
   kind: brunchlore
   name: BrunchLore
