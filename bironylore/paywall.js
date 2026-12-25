@@ -1,12 +1,12 @@
 import { onShop } from "./native.js";
 
-// The page people see when today's free answers are used up: a painting in a gold frame, with the plans written into it.
+// The page people see when today's free answers are used up: a painting in a gold frame, with the plans under it.
 const COMMONS = "https://commons.wikimedia.org/wiki/File:";
 const WIKI = "https://en.wikipedia.org/wiki/";
 
 // `at` and `phone` are the point of the painting to keep in view, across and down.
 export const PAINTING = {
-  file: "bar", ratio: 1280 / 956, at: [0.5, 0.3], phone: [0.5, 0], alt: "A barmaid with a tired stare behind a marble bar crowded with bottles and oranges",
+  file: "bar", ratio: 1280 / 956, at: [0.5, 0.18], phone: [0.5, 0], alt: "A barmaid with a tired stare behind a marble bar crowded with bottles and oranges",
   line: "Last call.", why: "In the mirror she's chatting with a customer. To your face, she's closing.",
   title: "A Bar at the Folies-Bergère", by: "Édouard Manet, 1882, Courtauld Gallery", picture: "Edouard_Manet,_A_Bar_at_the_Folies-Berg%C3%A8re.jpg", about: "A_Bar_at_the_Folies-Berg%C3%A8re",
 };
@@ -62,12 +62,12 @@ export function openPaywall(plus, { unlocked = () => {}, painting = PAINTING } =
     el("div", { className: "pay-frame" }));
   dialog.setAttribute("aria-labelledby", "pay-title");
 
-  // Keeps the painting covering the frame, with its people in view above the words.
+  // Keeps the painting covering its half of the frame, with its people in view. The words are all below it.
   const place = () => {
-    const w = view.clientWidth, h = view.clientHeight, tall = h > w, [x, y] = tall ? painting.phone : painting.at;
-    const height = Math.max(tall ? h * 0.62 : h, w / painting.ratio) * 1.02, width = height * painting.ratio;
+    const w = view.clientWidth, h = view.clientHeight, [x, y] = h > w ? painting.phone : painting.at;
+    const height = Math.max(h, w / painting.ratio), width = height * painting.ratio;
     Object.assign(art.style, { width: `${width}px`, height: `${height}px`,
-      left: `${Math.min(0, Math.max(w - width, w / 2 - x * width))}px`, top: `${tall ? 0 : Math.min(0, Math.max(h - height, h * 0.32 - y * height))}px` });
+      left: `${Math.min(0, Math.max(w - width, w / 2 - x * width))}px`, top: `${Math.min(0, Math.max(h - height, h * 0.32 - y * height))}px` });
   };
   const watch = new ResizeObserver(place);
   watch.observe(view);

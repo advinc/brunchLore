@@ -1,5 +1,5 @@
 // Looks things up in the free cards. deck.js picks one card for a remark; this lists every card about a subject.
-import { curl, words } from "./deck.js";
+import { words } from "./deck.js";
 
 // Words that shape a question without saying what it's about.
 const ASKING = new Set("called come did explain fact mean meaning means origin people real say start started story tell true word".split(" "));
@@ -73,22 +73,4 @@ export function makeSearch(items) {
     // A card that says the word once in passing is only worth showing when nothing is really about it.
     return { hits: ranked.filter(({ score }) => score >= ranked[0].score * 0.15).map(({ item }) => item), fixed };
   };
-}
-
-/** The whole answer as paragraphs of [text, "strong" | "em" | ""] pieces, without the question each card opens with. */
-export function paragraphs(html) {
-  const body = new DOMParser().parseFromString(html, "text/html").body;
-  return [...body.querySelectorAll("p, li")]
-    .filter((p) => !/^\s*Today['’]s inquiry/i.test(p.textContent))
-    .map((p) => {
-      const pieces = [];
-      const walk = (node, look) => {
-        for (const child of node.childNodes) {
-          if (child.nodeType === 3) pieces.push([curl(child.data), look]);
-          else walk(child, { STRONG: "strong", EM: "em" }[child.nodeName] ?? look);
-        }
-      };
-      walk(p, "");
-      return pieces;
-    });
 }

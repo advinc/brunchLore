@@ -36,6 +36,7 @@
   </nav>
     <a class="pill" href="https://brunchlore.com/">The Spread</a>
   </header>
+  <div class="hold" id="hold">
   <div id="rail" tabindex="0" role="group" aria-label="Paintings, swipe left or right">
     <section class="room">
       <div class="view"><div class="art-in"><img src="art/scenes/home.webp" alt="Philosophers in bright robes talking on the steps of a huge marble hall"></div></div>
@@ -54,18 +55,21 @@
             <a class="pill" href="#look">Look something up</a>
           </div>
         </div>
-        <p class="behind"><a href="https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg" target="_blank" rel="noopener">The School of Athens</a>, Raphael, 1509 to 1511. <a href="https://en.wikipedia.org/wiki/The_School_of_Athens" target="_blank" rel="noopener">Where the stories come from</a></p>
       </div>
     </section>
   </div>
   <div class="frame"></div>
   <button type="button" class="arrow" id="prev" aria-label="Previous painting" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3l-7 9 7 9"/></svg></button>
   <button type="button" class="arrow" id="next" aria-label="Next painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3l7 9-7 9"/></svg></button>
+  </div>
+  <div class="label"><p id="hint"></p><p class="behind" id="caption"><a href="https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg" target="_blank" rel="noopener">The School of Athens</a>, Raphael, 1509 to 1511</p></div>
 </div>
 <main class="wrap">
   <div id="today"></div>
   <div id="chats"></div>
-  <section class="chat" id="example">
+  <details class="fold" id="example">
+    <summary>See an example</summary>
+    <div class="chat">
         <p class="said">Hey chat, isn't it ironic that my bakery's slogan is “Pan intended”</p>
         <div class="wall">
         <article class="card art">
@@ -81,7 +85,8 @@
       <p class="behind"><a href="https://commons.wikimedia.org/wiki/File:George_Caleb_Bingham_-_Raftsmen_Playing_Cards.jpg" target="_blank" rel="noopener">Raftsmen Playing Cards</a>, George Caleb Bingham, 1847. It’s river life in Missouri, where Twain grew up beside the Mississippi.</p>
     </article>
         </div>
-      </section>
+      </div>
+  </details>
   <div id="status" role="status"></div>
 </main>
 <section class="look" id="look">
@@ -91,12 +96,15 @@
       <label for="q">What do you want to know?</label>
       <input type="search" id="q" maxlength="200" autocomplete="off" enterkeyhint="search" placeholder="ketchup, Socrates, straw man">
     </form>
+    <button type="button" id="starters" aria-expanded="false" aria-controls="hits" hidden>Start with these</button>
     <p id="found" role="status"></p>
     <div id="hits"></div>
     <button type="button" class="main" id="moreHits" hidden></button>
   </div>
 </section>
-<nav class="shelf wrap" aria-label="More to read">
+<details class="fold wrap" id="rooms">
+  <summary>Games, the logic course, the greats and more</summary>
+<nav class="shelf" aria-label="More to read">
   <div class="tile"><img class="paint" src="art/scenes/hurston.webp" alt="" loading="lazy" style="--at:60% 40%"><a href="play/index.html"><b>Play with it</b> verdicts, name lore, comeback duels, toasts and history's group chats</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_Hurricane,_Bahamas.jpg" target="_blank" rel="noopener">Hurricane, Bahamas</a>, Winslow Homer, 1898. Hurston collected folklore in the Bahamas, and a hurricane tears through Their Eyes Were Watching God.</p></div>
   <div class="tile"><img class="paint" src="art/scenes/aristotle.webp" alt="" loading="lazy" style="--at:45% 30%"><a href="logic/index.html"><b>Free logic course</b> ten short lessons, a final exam and a diploma to wave around</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Rembrandt_-_Aristotle_with_a_Bust_of_Homer_-_WGA19232.jpg" target="_blank" rel="noopener">Aristotle with a Bust of Homer</a>, Rembrandt, 1653. That’s Aristotle, thinking it over in a gold chain.</p></div>
   <div class="tile"><img class="paint" src="art/scenes/democritus.webp" alt="" loading="lazy" style="--at:55% 25%"><a href="logic/index.html#fallacies"><b>The fallacy guidebook</b> bad arguments, named and shamed, with comebacks</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Utrecht_Moreelse_Democrite.JPG" target="_blank" rel="noopener">Democritus</a>, Johannes Moreelse, around 1630. That’s Democritus, the laughing philosopher, laughing at the world.</p></div>
@@ -107,14 +115,17 @@
   <div class="tile"><img class="paint" src="art/scenes/sophocles.webp" alt="" loading="lazy" style="--at:50% 12%"><a href="irony/index.html"><b>Types of irony</b> settle the “is that even ironic?” fight, with a quiz</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:IngresOdipusAndSphinx.jpg" target="_blank" rel="noopener">Oedipus and the Sphinx</a>, Jean-Auguste-Dominique Ingres, 1808. Oedipus is answering the riddle that makes him king. Sophocles wrote what happened next.</p></div>
   <div class="tile"><img class="paint" src="art/scenes/epimenides.webp" alt="" loading="lazy" style="--at:35% 40%"><a href="paradoxes/index.html"><b>Paradoxes</b> ten good arguments that end in a ditch</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:V%26A_-_Raphael,_St_Paul_Preaching_in_Athens_(1515).jpg" target="_blank" rel="noopener">Saint Paul Preaching in Athens</a>, Raphael, 1515. Paul’s speech there is often said to quote Epimenides.</p></div>
 </nav>
+</details>
 <section class="board" id="board" hidden>
-  <div class="wrap">
+  <div class="wrap scene">
+    <img class="paint" src="art/scenes/murasaki.webp" alt="" loading="lazy" style="--at:50% 22%">
     <h2>History is typing<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></h2>
     <p class="lead">Good questions we haven't cracked yet. Isn't it ironic that…</p>
     <p id="quiet">Nothing open right now. Stump us.</p>
     <ul id="posts"></ul>
     <button type="button" id="allPosts" hidden>Show them all</button>
     <p class="legal">People post these, and we take each one down when it gets a card. Want one gone sooner? Email <a href="mailto:hello@brunchlore.com">hello@brunchlore.com</a>.</p>
+    <p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Murasaki-Shikibu-composing-Genji-Monogatari.png" target="_blank" rel="noopener">Murasaki Shikibu Writing The Tale of Genji</a>, Tosa Mitsuoki, 1600s. That’s Murasaki at her desk.</p>
   </div>
 </section>
 <section class="wrap device" id="device" hidden>
@@ -126,6 +137,8 @@
 </section>
 <section class="about">
   <div class="wrap">
+    <div class="scene">
+    <img class="paint" src="art/scenes/voltaire.webp" alt="" loading="lazy" style="--at:50% 90%">
     <h2>The service you didn't know you needed</h2>
     <p class="lead">You bring the irony. It brings the history nobody asked for and everybody repeats.</p>
     <ul class="who">
@@ -142,6 +155,8 @@
       <li><b>Game night hosts</b> a tiebreaker worth arguing over</li>
       <li><b>Group chats</b> the last word</li>
     </ul>
+    <p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Salon_de_Madame_Geoffrin.jpg" target="_blank" rel="noopener">Reading in the Salon of Madame Geoffrin</a>, Anicet Charles Gabriel Lemonnier, 1812. The party is listening to a play by Voltaire. He’s there as a bust.</p>
+    </div>
     <section id="made" hidden>
       <h2>Cards made just for you</h2>
       <p class="lead">Tell us your show, your class, your trivia night or your very specific grudge. You get <b id="madeCount"></b>, each one built on real historical research, with its sources. They live on a private page only your link opens.</p>
@@ -154,6 +169,8 @@
       <p class="legal">Need a whole website or an app? Ask the <a href="https://brunchlore.com/concierge/">Lore concierge</a>.</p>
       <p class="legal">You pay on Stripe's page. The plan renews every month until you cancel, and sales tax may be added. The free cards stay free. <a href="https://brunchlore.com/terms/#made-for-you">Terms</a></p>
     </section>
+    <div class="scene">
+    <img class="paint" src="art/scenes/lewis-carroll.webp" alt="" loading="lazy" style="--at:50% 30%">
     <h2>Same kitchen as BrunchLore, worse manners</h2>
     <div class="trio">
       <div>
@@ -174,6 +191,8 @@
         <button type="button" class="main" id="install" hidden>Install b'ironyLore</button>
         <p class="web-only">Coming soon to iPhone, iPad, Mac and Apple Watch, to Chrome and Safari, and to Canva, Adobe Express and Figma.</p>
       </div>
+    </div>
+    <p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_25.png" target="_blank" rel="noopener">The Mad Tea Party</a>, John Tenniel, 1865. It’s from Alice’s Adventures in Wonderland, by Lewis Carroll.</p>
     </div>
     <p class="legal"><a href="https://brunchlore.com/privacy/#bironylore">Privacy</a> · part of <a href="https://brunchlore.com/">BrunchLore</a>. The little portraits are engraved from real ones of <a href="greats/index.html#stamps">the greats we owe this to</a>. This page does not use ads, trackers or cookies.</p>
   </div>

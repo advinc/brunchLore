@@ -22,6 +22,16 @@ export const asTurn = (i) => ({
   card: { title: curl(i.title), url: i.url, house: i._brunchlore.house === true },
 });
 
+/**
+ * Puts the summaries written for this app (summaries.json) on BrunchLore's cards: the whole story in a few lines, then the
+ * irony in it. A card that's too new to have one keeps the short text it came with. `short` keeps that text for makeDeck: a
+ * longer story mentions more things in passing, and those would pull the card into remarks it isn't about.
+ */
+export const brief = (items, summaries) => items.map((i) => {
+  const [story, twist] = summaries[i.url.split("/").filter(Boolean).at(-1)] ?? [];
+  return story ? { ...i, summary: story, _brunchlore: { ...i._brunchlore, starter: twist }, short: [i.summary, i._brunchlore.starter] } : i;
+});
+
 /** Turns brunchlore.com/feed.json into a searchable deck. Cheeky After Hours cards stay out. */
 export function makeDeck(feed) {
   const cards = feed.items.filter((i) => !i._brunchlore.after_hours && i._brunchlore.starter).map((i) => {
@@ -31,8 +41,7 @@ export function makeDeck(feed) {
     const about = `${i.title} ${i._brunchlore.tags ?? ""} ${i.ask ?? ""}`;
     add(`${i.title} ${i._brunchlore.tags ?? ""}`, 4);
     if (i.ask) add(i.ask, 4);
-    add(i.summary, 2);
-    add(i._brunchlore.starter, 2);
+    for (const text of i.short ?? [i.summary, i._brunchlore.starter]) add(text, 2);
     add(plain(i.content_html), 1);
     return { weight, about: new Set(words(about)), turn: asTurn(i) };
   });

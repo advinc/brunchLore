@@ -1,13 +1,13 @@
 import { system, loreMessages, checkPrompt, readCheck, cleanSources, isLore, STANDINGS, MAX_TURNS, MAX_SAY } from "./lore.js";
 import { feed } from "./config.js";
-import { asTurn, curl, makeDeck, trimSay } from "./deck.js";
+import { asTurn, brief, curl, makeDeck, trimSay } from "./deck.js";
 import { drawDevice, native, onShop, shop } from "./native.js";
 import { loadPages } from "./pages.js";
 import { canPost, loadPosts, offer, once, postable } from "./board.js";
 import { plan } from "./made.js";
 import { openPaywall } from "./paywall.js";
 import { makePlus } from "./plus.js";
-import { addAsks, makeSearch, paragraphs } from "./search.js";
+import { addAsks, makeSearch } from "./search.js";
 import { canShare, sharePicture } from "./share.js";
 import { hang, pickGreat } from "./stamps.js";
 import { welcome } from "./welcome.js";
@@ -30,8 +30,8 @@ function el(tag, props = {}, ...children) {
 let cards;
 /** Every free card, fetched once. The featured ones carry the common question they answer. */
 function loadCards() {
-  cards ??= Promise.all(["./house.json", feed, "./featured.json"].map(async (url) => (await fetch(url)).json()))
-    .then(([house, brunch, featured]) => ({ items: addAsks([...house.items, ...brunch.items], featured), featured }))
+  cards ??= Promise.all(["./house.json", feed, "./featured.json", "./summaries.json"].map(async (url) => (await fetch(url)).json()))
+    .then(([house, brunch, featured, summaries]) => ({ items: addAsks([...house.items, ...brief(brunch.items, summaries)], featured), featured }))
     .catch((error) => { cards = null; throw error; }); // So the next try asks again.
   return cards;
 }
@@ -142,6 +142,8 @@ function drawReceipt(turn) {
       el("li", {}, el("a", { href: s.url, target: "_blank", rel: "noopener", textContent: s.title })))));
 }
 
+const link = (url, textContent) => el("a", { href: url, target: "_blank", rel: "noopener", textContent });
+
 function drawTurn(chat, turn, index) {
   const head = chat.today ? turn.card.title : headline(turn, index);
   const copy = el("button", { type: "button", textContent: "Copy" });
@@ -170,7 +172,7 @@ function drawTurn(chat, turn, index) {
     el("p", { textContent: turn.story }),
     el("p", { className: "twist", textContent: turn.kicker }),
     el("div", { className: "acts" },
-      turn.card && el("a", { href: turn.card.url, target: "_blank", rel: "noopener", textContent: turn.card.house ? "See the source" : "Read the BrunchLore card" }), check, copy, share),
+      turn.card && el("a", { href: turn.card.url, target: "_blank", rel: "noopener", textContent: turn.card.house ? "See the source" : "Read the whole story" }), check, copy, share),
     drawReceipt(turn)), great);
 }
 
@@ -247,17 +249,14 @@ function drawHit(item) {
   });
   hit.addEventListener("toggle", () => {
     if (!free) { plus.count(id); drawLeft(); }
-    const answer = paragraphs(item.content_html).map((pieces) =>
-      el("p", {}, ...pieces.map(([text, look]) => (look ? el(look, { textContent: text }) : text))));
-    const link = (url, textContent) => el("a", { href: url, target: "_blank", rel: "noopener", textContent });
     hit.append(el("div", { className: "answer" },
       standing && el("span", { className: `chip ${standing}`, textContent: { ...STANDINGS, fake: "Fake quote" }[standing] }),
-      ...(item.page || item._brunchlore.house ? [el("p", { textContent: curl(item.summary) })] : answer),
+      el("p", { textContent: curl(item.summary) }),
       el("p", { className: "twist", textContent: curl(starter) }),
       sources.length > 0 && el("h3", { textContent: "The receipts" }),
       sources.length > 0 && el("ul", {}, ...sources.map((s) => el("li", {}, link(s.url, s.name)))),
       item.page ? el("p", {}, el("a", { href: item.page, textContent: "Open the whole thing" }))
-        : !item._brunchlore.house && el("p", {}, link(item.url, "See it on BrunchLore"))));
+        : !item._brunchlore.house && el("p", {}, link(item.url, "Read the whole story"))));
   }, { once: true });
   return hit;
 }
@@ -267,11 +266,15 @@ function drawHits() {
   const text = $("q").value.trim();
   const { hits, fixed } = text ? library.find(text) : { hits: library.featured, fixed: [] };
   const count = `${hits.length} ${hits.length === 1 ? "card" : "cards"}`;
-  $("found").textContent = !text ? "Start with these:"
+  // The starter questions wait folded until they're asked for. A search always shows.
+  const open = Boolean(text) || $("starters").getAttribute("aria-expanded") === "true";
+  $("starters").hidden = Boolean(text);
+  $("hits").hidden = !open;
+  $("found").textContent = !text ? ""
     : !hits.length ? "No card on that yet."
     : fixed.length ? `${count}, guessing you meant “${fixed.join(" ")}”` : count;
   $("hits").replaceChildren(...hits.slice(0, shown).map(drawHit));
-  $("moreHits").hidden = hits.length > 0 && hits.length <= shown;
+  $("moreHits").hidden = !open || hits.length > 0 && hits.length <= shown;
   $("moreHits").textContent = hits.length ? "Show more" : "Ask it anyway";
   $("moreHits").onclick = () => {
     if (hits.length) {
@@ -296,6 +299,11 @@ async function openLibrary() {
   } catch { $("found").textContent = "Couldn't load the cards. Try again in a moment."; }
 }
 
+$("starters").onclick = () => {
+  $("starters").setAttribute("aria-expanded", $("starters").getAttribute("aria-expanded") !== "true");
+  shown = PAGE;
+  drawHits();
+};
 $("look").hidden = inArtifact; // The preview can't fetch the cards.
 $("q").oninput = () => { shown = PAGE; library ? drawHits() : openLibrary(); };
 $("find").onsubmit = (event) => { event.preventDefault(); $("q").blur(); openLibrary(); };

@@ -81,9 +81,9 @@ export async function drawPicture({ headline, twist, great = pickGreat(`${headli
   ctx.fillStyle = dark;
   ctx.fillRect(0, 0, W, H);
 
-  // The words sit along the bottom, so how tall they are says where the painting sinks into the dark.
+  // The painting comes first and the words go below it, so how tall they are says where the painting ends.
   const about = [great && SCENES[great] && `${SCENES[great].title}, ${SCENES[great].by}`, great && ART[great]?.[2] && `Portrait: ${ART[great][2]}`].filter(Boolean);
-  const story = fit(ctx, twist, "italic 600", 58, 430), title = fit(ctx, headline, "400", 88, 210);
+  const story = fit(ctx, twist, "italic 600", 46, 340), title = fit(ctx, headline, "400", 68, 165);
   const foot = H - F - 48;
   const small = foot - 62 - about.length * 30;
   const storyTop = small - 26 - story.rows.length * story.step;
@@ -91,7 +91,7 @@ export async function drawPicture({ headline, twist, great = pickGreat(`${headli
 
   const scene = sceneUrl(great) && await picture(sceneUrl(great));
   if (scene) {
-    const tall = Math.min(H, titleTop + 330);
+    const tall = titleTop - 34;
     const scale = Math.max(W / scene.width, tall / scene.height);
     const [x, y] = SCENES[great].at.split(" ").map((n) => parseFloat(n) / 100);
     ctx.save();
@@ -101,13 +101,12 @@ export async function drawPicture({ headline, twist, great = pickGreat(`${headli
     ctx.drawImage(scene, (W - scene.width * scale) * x, (tall - scene.height * scale) * y, scene.width * scale, scene.height * scale);
     ctx.restore();
     const fade = ctx.createLinearGradient(0, 0, 0, tall);
-    fade.addColorStop(Math.max(0, (titleTop - 230) / tall), "#020b0d00");
-    fade.addColorStop(titleTop / tall, "#020b0da8");
+    fade.addColorStop(0.82, "#020b0d00");
     fade.addColorStop(1, dark);
     ctx.fillStyle = fade;
     ctx.fillRect(0, 0, W, tall + 1);
   }
-  if (great && hasStamp(great)) await drawFace(ctx, great, W - F - 250, titleTop - 190, 210);
+  if (great && hasStamp(great)) await drawFace(ctx, great, W - F - 250, titleTop - 300, 210);
 
   Object.assign(ctx, { shadowColor: "#000c", shadowBlur: 14 });
   const ink = ctx.createLinearGradient(PAD, 0, W - PAD, 0);
