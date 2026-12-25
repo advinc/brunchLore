@@ -1,5 +1,5 @@
 /* Lore Plus on the web: the same free amounts and the same plans as the iPhone apps, paid through Stripe.
-   Used by BloomLore, the ButterLore kitchen, BricoLore, BowerLore, BodyLore and BrunchLore.
+   Used by BloomLore, the ButterLore kitchen, BricoLore, BowerLore, BodyLore, b’ironyLore and BrunchLore.
 
    How it works
    - Counts and the unlock stay in this browser. What a person types, plants, cooks or reads is never sent.
@@ -48,6 +48,11 @@
       plans: [
         { id: 'monthly', price: '$1.99', per: 'a month', trial: '1 week', buy: 'https://buy.stripe.com/aFa28t2X66ovdQy3RI8so0g' },
         { id: 'yearly', price: '$22.99', per: 'a year', trial: '1 month', buy: 'https://buy.stripe.com/4gM6oJ9lu9AHfYG5ZQ8so0h' }] },
+    // Not for sale yet: without plans it stays off /plus/. Its own page counts the free answers (bironylore/plus.js), so prices and links go in both.
+    bironylore: { name: 'b’ironyLore Plus', emoji: '🎭', home: '/bironylore/',
+      perks: ['As many answers as you like'],
+      free: 'Free every day: 5 answers, each with every twist on it. The twelve common questions and the reading pages are always free.',
+      plans: [] },
     brunchlore: { name: 'Bottomless Trivia', emoji: '🥂', home: '/trivia/play/',
       perks: ['Unlimited rounds, any time', 'Pick your topic, era and place'],
       free: 'Every BrunchLore card, the daily round and friends’ challenges are always free.',

@@ -1,6 +1,7 @@
 // "History is typing…": questions no card fits, posted where everyone can see them until they get a card.
 // Posts go through a Google Form into a Google Sheet, and the page reads them back from there.
 import * as config from "./config.js";
+import { native } from "./native.js";
 import { scrub } from "./scrub.js";
 
 const board = config.board; // Missing or null: the section is hidden, and the app never offers to post.
@@ -47,7 +48,13 @@ async function send(say) {
 /** What to show under a chat, or null: { note, action, run }. */
 export function offer(chat, redraw) {
   const [turn] = chat.turns;
-  if (!canPost || !turn?.card) return null;
+  if (!turn?.card || !(canPost || native)) return null;
+  // In Apple's apps the posting happens on the website, which shows the words again before anything is sent.
+  if (!canPost) return !turn.miss ? { action: "Doesn't fit?", run: () => { turn.miss = true; redraw(); } } : {
+    note: "No card fits that yet. Want us to look into it? You can post it on brunchlore.com. You'll see it there before anything is posted.",
+    action: "Take it to the website",
+    run: () => open(`https://brunchlore.com/bironylore/#ask=${encodeURIComponent(chat.say)}`, "_blank"),
+  };
   if (chat.posted === "sending") return { note: "Posting…" };
   if (chat.posted === "yes") return { note: "Posted. It's under “History is typing…” until it gets a card. Everyone else sees it in a few minutes." };
   if (!turn.miss) return { action: "Doesn't fit?", run: () => { turn.miss = true; redraw(); } };

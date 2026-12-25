@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>b'ironyLore</title>
-<meta name="claude:search" content="An app that answers a remark with a better fact. You finish the line 'hey chat, isn't it ironic that' and it replies 'oh, it gets better' with a short piece of history, word origins or old gossip; each new twist arrives in the next color. Hot pink page, yolk, mint, lilac and orange cards, and a marble bust in fried-egg glasses. Also: irony chatbot, fun fact comeback machine, trivia chat.">
+<meta name="claude:search" content="An app that answers a remark with a better fact. You finish the line 'hey chat, isn't it ironic that' and it replies 'oh, it gets better' with a short piece of history, word origins or old lore; each new twist arrives in the next color. Teal and gingham by day, bottle green and gold by night, with free paintings of the literary greats in gold frames behind the cards, their engraved portraits on stamps, and a slice of toast with a two-mood face under strawberry jam. Also: irony chatbot, fun fact comeback machine, trivia chat.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Tell it what's ironic, and it comes back with true history, word origins and very old gossip. For writers, actors, trivia wizards, comedians, podcasters, teachers, toast givers and anyone who likes the last word.">
+<meta name="description" content="Tell it what's ironic, and it comes back with true history, word origins and very old lore. For writers, actors, trivia wizards, comedians, podcasters, teachers, toast givers and anyone who likes the last word.">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#ff7db3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#2b1038" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#020b0d" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#030a06" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://brunchlore.com/bironylore/">
 <meta property="og:site_name" content="BrunchLore">
 <meta property="og:type" content="website">
@@ -21,42 +21,92 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="paywall.css">
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1><img src="icons/icon-192.png" alt="">b'ironyLore</h1>
-    <span class="clock">Gossip o'clock</span>
-    <a class="pill yolk" href="https://brunchlore.com/">The Spread</a>
+<div class="stage" id="stage">
+  <header class="top">
+  <nav class="menu" aria-label="b'ironyLore">
+    <a href="index.html" aria-current="page">Ask</a>
+    <a href="logic/index.html">Logic</a>
+    <a href="greats/index.html">Greats</a>
+    <a href="irony/index.html">Irony</a>
+    <a href="paradoxes/index.html">Paradoxes</a>
+    <a href="play/index.html">Play</a>
+  </nav>
+    <a class="pill" href="https://brunchlore.com/">The Spread</a>
   </header>
-  <p class="sub">Oh, the irony</p>
-  <div class="stage" id="stage">
-    <main>
-      <form id="ask">
-        <label for="say">Hey chat, isn't it ironic that</label>
-        <textarea id="say" name="say" maxlength="500" rows="2" placeholder="my bakery's slogan is “Pan intended”"></textarea>
-        <div class="end"><button id="send" class="yolk">Tell me</button></div>
-      </form>
-      <div id="ideas" aria-label="Things to try">
-        <button type="button">I burned the naan</button>
-        <button type="button">my salary barely covers salt</button>
-        <button type="button">my cat hates me</button>
+  <div id="rail" tabindex="0" role="group" aria-label="Paintings, swipe left or right">
+    <section class="room">
+      <div class="view"><div class="art-in"><img src="art/scenes/home.webp" alt="Philosophers in bright robes talking on the steps of a huge marble hall"></div></div>
+      <div class="words">
+        <div class="title">
+          <div class="brand"><img class="toast" src="icons/toast.webp" width="880" height="930" alt="A slice of toast on a plate, one half of his face innocent and the other half smirking under strawberry jam"><div><h1>b’ironyLore</h1><p>Oh, the irony</p></div></div>
+          <form id="ask">
+            <label for="say">Hey chat, isn’t it ironic that</label>
+            <div class="line-in"><textarea id="say" name="say" maxlength="500" rows="1" placeholder="my bakery’s slogan is “Pan intended”"></textarea><button id="send" class="main">Tell me</button></div>
+          </form>
+          <p class="left" id="left" hidden></p>
+          <div id="ideas" aria-label="Things to try">
+            <button type="button">I burned the naan</button>
+            <button type="button">my cat hates me</button>
+            <button type="button" data-to="3">this art gallery is really a writing app</button>
+            <a class="pill" href="#look">Look something up</a>
+          </div>
+        </div>
+        <p class="behind"><a href="https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg" target="_blank" rel="noopener">The School of Athens</a>, Raphael, 1509 to 1511. <a href="https://en.wikipedia.org/wiki/The_School_of_Athens" target="_blank" rel="noopener">Where the stories come from</a></p>
       </div>
-      <div id="chats"></div>
-      <section class="chat" id="example">
+    </section>
+  </div>
+  <div class="frame"></div>
+  <button type="button" class="arrow" id="prev" aria-label="Previous painting" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3l-7 9 7 9"/></svg></button>
+  <button type="button" class="arrow" id="next" aria-label="Next painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3l7 9-7 9"/></svg></button>
+</div>
+<main class="wrap">
+  <div id="today"></div>
+  <div id="chats"></div>
+  <section class="chat" id="example">
         <p class="said">Hey chat, isn't it ironic that my bakery's slogan is “Pan intended”</p>
-        <article class="card">
+        <div class="wall">
+        <article class="card art">
+      <img class="paint" src="art/scenes/twain.webp" alt="" loading="lazy" style="--at:40% 60%">
+      <div class="sheet">
+      <a class="stamp" href="greats/index.html#twain"><span><img src="art/twain.webp" alt="" width="360" height="450" loading="lazy"><b>Mark Twain</b><small>1835 to 1910</small></span></a>
           <div class="row"><span class="chip">On the record</span><span class="depth">Example</span></div>
           <h2>Oh, it gets better:</h2>
           <p>“Pan” is the actual word for bread in Spanish and Japanese, and “naan” comes from an old Persian word for bread.</p>
           <p class="twist">So “Pan intended” secretly says “bread intended.”</p>
-        </article>
+        
+      </div>
+      <p class="behind"><a href="https://commons.wikimedia.org/wiki/File:George_Caleb_Bingham_-_Raftsmen_Playing_Cards.jpg" target="_blank" rel="noopener">Raftsmen Playing Cards</a>, George Caleb Bingham, 1847. It’s river life in Missouri, where Twain grew up beside the Mississippi.</p>
+    </article>
+        </div>
       </section>
-      <div id="status" role="status"></div>
-    </main>
-    <div class="bust"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 500" role="img" aria-label="A marble bust in fried-egg glasses, whispering behind its hand" xmlns:c2pa="http://c2pa.org/manifest"><defs><linearGradient id="m" x1="0" x2="1" y1="0" y2=".5"><stop stop-color="#fff"/><stop offset="1" stop-color="#e6ddf7"/></linearGradient><clipPath id="f"><path d="M118 170Q118 82 207 82T298 170V236Q296 322 210 340Q124 322 118 236Z"/></clipPath></defs><path d="M24 500Q28 402 146 382L160 300H262L272 382Q392 402 398 500Z" fill="url(#m)"/><path d="M160 322Q210 366 262 316L268 366Q216 400 154 372Z" fill="#b39ddb"/><path d="M272 382Q392 402 398 500H300Q318 430 246 388Z" fill="#cbbcec"/><path d="M60 500Q82 424 196 402M112 500Q140 440 240 412M176 500Q198 460 292 428" fill="none" stroke="#b39ddb" stroke-width="9" stroke-linecap="round"/><path d="M118 170Q118 82 207 82T298 170V236Q296 322 210 340Q124 322 118 236Z" fill="url(#m)"/><g clip-path="url(#f)"><path d="M250 70H320V350H190Q262 300 250 200Z" fill="#d3c6ef"/></g><g fill="#f8f4ff"><circle cx="122" cy="150" r="27"/><circle cx="134" cy="108" r="30"/><circle cx="172" cy="80" r="32"/><circle cx="218" cy="70" r="33"/></g><g fill="#dacff3"><circle cx="262" cy="86" r="31"/><circle cx="291" cy="120" r="29"/><circle cx="300" cy="160" r="25"/></g><g fill="none" stroke="#b39ddb" stroke-width="6" stroke-linecap="round"><path d="M110 152q12-16 24 0M120 108q14-18 28 0M158 78q14-18 30 0M204 68q16-18 32 0M250 86q14-16 28 2M280 122q12-14 24 4"/></g><path d="M212 214Q202 242 192 256Q206 268 224 258" fill="none" stroke="#b39ddb" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M174 292Q196 276 216 286Q224 298 204 308Q182 310 174 292Z" fill="#ff4f93"/><g class="brow" fill="none" stroke="#2b1038" stroke-width="8" stroke-linecap="round"><path d="M138 150Q162 134 186 146M230 134Q256 118 282 136"/></g><g class="eggs" stroke="#2b1038" stroke-width="7" stroke-linejoin="round"><path d="M202 192Q212 184 224 189" fill="none"/><path d="M116 186Q114 164 136 160Q150 150 170 157Q196 156 202 180Q212 200 196 216Q186 236 160 230Q136 236 126 216Q112 206 116 186Z" fill="#fff"/><path d="M222 182Q222 160 244 157Q262 146 282 157Q304 162 304 184Q312 204 294 216Q282 232 260 225Q236 228 228 208Q218 198 222 182Z" fill="#fff"/></g><g><circle cx="159" cy="194" r="21" fill="#ffc300"/><circle cx="264" cy="189" r="21" fill="#ffc300"/><path d="M138 194A21 21 0 0 1 180 194ZM243 189A21 21 0 0 1 285 189Z" fill="#ff9f1c"/><circle cx="166" cy="201" r="6" fill="#2b1038"/><circle cx="271" cy="196" r="6" fill="#2b1038"/></g><path d="M246 430Q228 366 236 328L238 258Q241 244 253 248Q262 251 261 266L262 246Q264 232 277 235Q288 238 286 254L287 256Q292 244 303 249Q312 254 309 270Q316 264 324 272Q330 280 326 296L316 358Q310 392 322 448Z" fill="#fff"/><path d="M326 296L316 358Q310 392 322 448H290Q286 380 304 338Z" fill="#dacff3"/><path d="M261 266L259 318M286 254L283 318M309 270L304 322" stroke="#b39ddb" stroke-width="6" stroke-linecap="round"/><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmYTI1OGVmMC05Y2QzLTQzNzctODA5OS1lOTcyNjIyMTYyNTUAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFDNF9VS+nW4sy2r+QJKRbIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4ZTM1ODNjZC1kMDA5LTRmOGQtODdiNC01NmZkNDYyNWU2OTNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoYbMPS0PIgodVOQm2DOfiFAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggAZnyEZHpJT9QmVwE3LBHhF4ILlvSJOWAtuhtVt3Hs6OkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLd1JN5ouVVglzjk7h8l1+wAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYII2qma6kh3NE9OCzIN1KLUDQWvwpfMgfNQz16N/LPi2ZZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQvGZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmZhMjU4ZWYwLTljZDMtNDM3Ny04MDk5LWU5NzI2MjIxNjI1NS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmRjNTE2ZDA0LTc2ZGQtNDg1My05YTI4LTk5MjhlMzExNTYyOHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCABmfIRkeklP1CZXATcsEeEXgguW9Ik5YC26G1W3cezo6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg3D6/CHGtvFr2Cv6n3+CwlIfwqC+SAzarH8V1MDFye4qiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggOGHraewByJzDV4CCfrStpYK1xnIOoqP/sMPX7Xh2LhN0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQLhfD0jYj+q20p0oBS5tVzpR39U13Rrv/39TEE5QdTTf1epbnpFFiBzBwvVP8+PWgJDEJQqQofvyrFDRFcQ2T00=</c2pa:manifest></metadata></svg></div>
+  <div id="status" role="status"></div>
+</main>
+<section class="look" id="look">
+  <div class="wrap">
+    <h2>Look it up</h2>
+    <form id="find" role="search">
+      <label for="q">What do you want to know?</label>
+      <input type="search" id="q" maxlength="200" autocomplete="off" enterkeyhint="search" placeholder="ketchup, Socrates, straw man">
+    </form>
+    <p id="found" role="status"></p>
+    <div id="hits"></div>
+    <button type="button" class="main" id="moreHits" hidden></button>
   </div>
-</div>
+</section>
+<nav class="shelf wrap" aria-label="More to read">
+  <div class="tile"><img class="paint" src="art/scenes/hurston.webp" alt="" loading="lazy" style="--at:60% 40%"><a href="play/index.html"><b>Play with it</b> verdicts, name lore, comeback duels, toasts and history's group chats</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_Hurricane,_Bahamas.jpg" target="_blank" rel="noopener">Hurricane, Bahamas</a>, Winslow Homer, 1898. Hurston collected folklore in the Bahamas, and a hurricane tears through Their Eyes Were Watching God.</p></div>
+  <div class="tile"><img class="paint" src="art/scenes/aristotle.webp" alt="" loading="lazy" style="--at:45% 30%"><a href="logic/index.html"><b>Free logic course</b> ten short lessons, a final exam and a diploma to wave around</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Rembrandt_-_Aristotle_with_a_Bust_of_Homer_-_WGA19232.jpg" target="_blank" rel="noopener">Aristotle with a Bust of Homer</a>, Rembrandt, 1653. That’s Aristotle, thinking it over in a gold chain.</p></div>
+  <div class="tile"><img class="paint" src="art/scenes/democritus.webp" alt="" loading="lazy" style="--at:55% 25%"><a href="logic/index.html#fallacies"><b>The fallacy guidebook</b> bad arguments, named and shamed, with comebacks</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Utrecht_Moreelse_Democrite.JPG" target="_blank" rel="noopener">Democritus</a>, Johannes Moreelse, around 1630. That’s Democritus, the laughing philosopher, laughing at the world.</p></div>
+  <div class="tile"><img class="paint" src="art/scenes/twain.webp" alt="" loading="lazy" style="--at:40% 60%"><a href="logic/index.html#spot"><b>Spot the fallacy</b> a quick game with real old ads and speeches</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:George_Caleb_Bingham_-_Raftsmen_Playing_Cards.jpg" target="_blank" rel="noopener">Raftsmen Playing Cards</a>, George Caleb Bingham, 1847. It’s river life in Missouri, where Twain grew up beside the Mississippi.</p></div>
+  <div class="tile"><img class="paint" src="art/scenes/plato.webp" alt="" loading="lazy" style="--at:40% 50%"><a href="greats/index.html"><b>The greats</b> history's most ironic and philosophical writers, with free books</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Anselm_Feuerbach_-_Das_Gastmahl._Nach_Platon_(zweite_Fassung)_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Plato’s Symposium</a>, Anselm Feuerbach, 1871–74. It’s the drinking party Plato wrote about.</p></div>
+  <div class="tile"><img class="paint" src="art/scenes/voltaire.webp" alt="" loading="lazy" style="--at:40% 55%"><a href="greats/index.html#comebacks"><b>The best comebacks</b> perfect replies, with the fake quotes called out</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Salon_de_Madame_Geoffrin.jpg" target="_blank" rel="noopener">Reading in the Salon of Madame Geoffrin</a>, Anicet Charles Gabriel Lemonnier, 1812. The party is listening to a play by Voltaire. He’s there as a bust.</p></div>
+  <div class="tile"><img class="paint" src="art/scenes/socrates.webp" alt="" loading="lazy" style="--at:62% 50%"><a href="greats/index.html#last-words"><b>Famous last words</b> and epitaphs by people who planned ahead</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:David_-_The_Death_of_Socrates.jpg" target="_blank" rel="noopener">The Death of Socrates</a>, Jacques-Louis David, 1787. Socrates is reaching for the poison and still talking.</p></div>
+  <div class="tile"><img class="paint" src="art/scenes/sophocles.webp" alt="" loading="lazy" style="--at:50% 12%"><a href="irony/index.html"><b>Types of irony</b> settle the “is that even ironic?” fight, with a quiz</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:IngresOdipusAndSphinx.jpg" target="_blank" rel="noopener">Oedipus and the Sphinx</a>, Jean-Auguste-Dominique Ingres, 1808. Oedipus is answering the riddle that makes him king. Sophocles wrote what happened next.</p></div>
+  <div class="tile"><img class="paint" src="art/scenes/epimenides.webp" alt="" loading="lazy" style="--at:35% 40%"><a href="paradoxes/index.html"><b>Paradoxes</b> ten good arguments that end in a ditch</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:V%26A_-_Raphael,_St_Paul_Preaching_in_Athens_(1515).jpg" target="_blank" rel="noopener">Saint Paul Preaching in Athens</a>, Raphael, 1515. Paul’s speech there is often said to quote Epimenides.</p></div>
+</nav>
 <section class="board" id="board" hidden>
   <div class="wrap">
     <h2>History is typing<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></h2>
@@ -66,6 +116,13 @@
     <button type="button" id="allPosts" hidden>Show them all</button>
     <p class="legal">People post these, and we take each one down when it gets a card. Want one gone sooner? Email <a href="mailto:hello@brunchlore.com">hello@brunchlore.com</a>.</p>
   </div>
+</section>
+<section class="wrap device" id="device" hidden>
+  <h2>On this device</h2>
+  <p>What you ask stays here. A reminder can bring you one true story a day.</p>
+  <div class="acts"></div>
+  <p role="status"></p>
+  <p class="small"><a href="https://brunchlore.com/privacy/#bironylore" target="_blank" rel="noopener">Privacy</a> · <a href="https://brunchlore.com/support/" target="_blank" rel="noopener">Help</a></p>
 </section>
 <section class="about">
   <div class="wrap">
@@ -80,34 +137,48 @@
       <li><b>Teachers</b> the story that wakes up third period</li>
       <li><b>Toast givers</b> something better than “the dictionary defines love”</li>
       <li><b>Copywriters</b> a slogan that means more than it says</li>
-      <li><b>Tour guides</b> the gossip behind the plaque</li>
+      <li><b>Tour guides</b> the lore behind the plaque</li>
       <li><b>Bartenders</b> a story for every stool</li>
       <li><b>Game night hosts</b> a tiebreaker worth arguing over</li>
       <li><b>Group chats</b> the last word</li>
     </ul>
+    <section id="made" hidden>
+      <h2>Cards made just for you</h2>
+      <p class="lead">Tell us your show, your class, your trivia night or your very specific grudge. You get <b id="madeCount"></b>, each one built on real historical research, with its sources. They live on a private page only your link opens.</p>
+      <ul class="who">
+        <li><b>Tap, then tell</b> question cards help you remember the details that make a card yours</li>
+        <li><b>Get your cards</b> a new set each month you stay subscribed, and the ones you have stay yours</li>
+        <li><b>No rewrites</b> the cards come as they are, but if a fact is wrong we fix it</li>
+      </ul>
+      <a class="pill main" id="madeBuy" target="_blank" rel="noopener"></a>
+      <p class="legal">Need a whole website or an app? Ask the <a href="https://brunchlore.com/concierge/">Lore concierge</a>.</p>
+      <p class="legal">You pay on Stripe's page. The plan renews every month until you cancel, and sales tax may be added. The free cards stay free. <a href="https://brunchlore.com/terms/#made-for-you">Terms</a></p>
+    </section>
     <h2>Same kitchen as BrunchLore, worse manners</h2>
     <div class="trio">
-      <div style="--c:var(--yolk)">
+      <div>
         <h3>Say anything</h3>
-        <p id="how">It comes back with true history, word origins or very old gossip that makes what you said better than you knew. Then it does it again.</p>
+        <p id="how">It comes back with true history, word origins or very old lore that makes what you said better than you knew. Then it does it again.</p>
       </div>
-      <div style="--c:var(--mint)">
+      <div>
         <h3>It says how sure it is</h3>
         <ul class="sure">
           <li><span class="chip">On the record</span> well documented</li>
           <li><span class="chip disputed">Historians argue</span> sources disagree</li>
-          <li><span class="chip gossip">Pure gossip</span> a rumor people really told</li>
+          <li><span class="chip gossip">Rumor has it</span> people really told it, but nobody can prove it</li>
         </ul>
       </div>
-      <div style="--c:var(--lilac)">
+      <div>
         <h3>Keep it on your Chromebook</h3>
         <p id="installHow">In Chrome, open the menu and choose “Install page as app” under Cast, save and share. It gets its own icon and window, and works on Android too.</p>
         <button type="button" class="main" id="install" hidden>Install b'ironyLore</button>
+        <p class="web-only">Coming soon to iPhone, iPad, Mac and Apple Watch, to Chrome and Safari, and to Canva, Adobe Express and Figma.</p>
       </div>
     </div>
-    <p class="legal"><a href="https://brunchlore.com/privacy/#bironylore">Privacy</a> · part of <a href="https://brunchlore.com/">BrunchLore</a>. This page does not use ads, trackers or cookies.</p>
+    <p class="legal"><a href="https://brunchlore.com/privacy/#bironylore">Privacy</a> · part of <a href="https://brunchlore.com/">BrunchLore</a>. The little portraits are engraved from real ones of <a href="greats/index.html#stamps">the greats we owe this to</a>. This page does not use ads, trackers or cookies.</p>
   </div>
 </section>
+<script type="module" src="gallery.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

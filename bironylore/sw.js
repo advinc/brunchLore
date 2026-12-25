@@ -1,7 +1,14 @@
 // Keeps the app, and BrunchLore's cards once they've been used, so it opens without a connection.
-const CACHE = "bironylore-v3";
-const FILES = ["./", "look.css", "app.js", "lore.js", "deck.js", "plans.js", "plus.js", "config.js", "board.js", "scrub.js", "house.json", "share.js", "manifest.webmanifest", "icons/icon-192.png",
-  "fonts/inter-latin.woff2", "fonts/space-grotesk-700-latin.woff2", "fonts/shrikhand-latin.woff2"];
+// Only the front page's pictures are saved up front. The rest are kept as they're seen.
+const CACHE = "bironylore-v21";
+const FILES = ["./", "index.html", "look.css", "app.js", "lore.js", "deck.js", "search.js", "pages.js", "featured.json", "config.js", "native.js", "welcome.js", "board.js", "made.js", "plus.js", "paywall.js", "paywall.css", "scrub.js", "house.json", "share.js", "stamps.js", "gallery.js", "art/list.js", "art/scenes.js",
+  "art/twain.webp", "art/scenes/home.webp", "art/scenes/twain.webp", "art/gallery/frame.webp", "art/gallery/o-hand.webp", "art/gallery/o-man.webp", "art/gallery/o-cap.webp", "art/gallery/o-sky.webp",
+  "manifest.webmanifest", "icons/icon-192.png", "icons/small.webp", "icons/toast.webp",
+  "logic/index.html", "logic/logic.css", "logic/logic.js", "logic/lessons.js", "logic/fallacies.js", "logic/biases.js", "logic/rhetoric.js", "logic/spot.js", "logic/game.js", "logic/books.js",
+  "greats/index.html", "greats/greats.css", "greats/greats.js", "greats/find.js", "greats/people.json", "greats/lines.json",
+  "irony/index.html", "irony/quiz.js", "irony/questions.js", "paradoxes/index.html", "read.css",
+  "play/index.html", "play/play.css", "play/play.js", "play/rules.js", "play/sets.js", "play/lore.json",
+  "fonts/pinyon-latin.woff2", "fonts/cormorant-latin-wght-normal.woff2", "fonts/cormorant-latin-wght-italic.woff2"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(FILES)).then(() => self.skipWaiting()));

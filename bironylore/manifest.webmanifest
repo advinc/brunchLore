@@ -1,13 +1,13 @@
 {
   "name": "b'ironyLore",
   "short_name": "b'ironyLore",
-  "description": "Say what's ironic, and it gets better: true history, word origins and very old gossip.",
+  "description": "Say what's ironic, and it gets better: true history, word origins and very old lore.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#ff7db3",
-  "theme_color": "#ff7db3",
+  "background_color": "#020b0d",
+  "theme_color": "#020b0d",
   "categories": ["entertainment", "education"],
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

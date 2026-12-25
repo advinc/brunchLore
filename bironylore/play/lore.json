@@ -1,0 +1,665 @@
+{
+ "names": [
+  {
+   "name": "Philip",
+   "keys": [
+    "philip",
+    "phillip",
+    "pip"
+   ],
+   "story": "Philip is Greek for “horse-loving.”",
+   "twist": "Prince Philip took up carriage racing at fifty. He just needed time to grow into it.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Philip"
+  },
+  {
+   "name": "Cameron",
+   "keys": [
+    "cameron",
+    "cam"
+   ],
+   "story": "Cameron is usually explained as Scottish Gaelic for “crooked nose.”",
+   "twist": "It’s worn by a lot of people with excellent noses.",
+   "standing": "disputed",
+   "source": "https://en.wikipedia.org/wiki/Cameron_(given_name)"
+  },
+  {
+   "name": "Campbell",
+   "keys": [
+    "campbell"
+   ],
+   "story": "Campbell is Gaelic for “crooked mouth.”",
+   "twist": "Then it went on the front of a soup can.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Campbell_(surname)"
+  },
+  {
+   "name": "Claude",
+   "keys": [
+    "claude",
+    "claudia",
+    "claudette"
+   ],
+   "story": "Claude goes back to a Latin word for limping or lame.",
+   "twist": "The emperor Claudius really did walk with a limp. The name was in the family long before he was.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Claude_(given_name)"
+  },
+  {
+   "name": "Cecilia",
+   "keys": [
+    "cecilia",
+    "cecily",
+    "celia"
+   ],
+   "story": "Cecilia goes back to a Latin word for blind.",
+   "twist": "She’s the patron saint of music, which you can enjoy with your eyes shut.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Cecilia"
+  },
+  {
+   "name": "Barbara",
+   "keys": [
+    "barbara",
+    "barb",
+    "barbra"
+   ],
+   "story": "Barbara means foreign, from the Greek for people whose speech sounded like “bar bar.”",
+   "twist": "It’s the same word that gave us “barbarian.”",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Barbara_(given_name)"
+  },
+  {
+   "name": "Paul",
+   "keys": [
+    "paul",
+    "paula",
+    "pablo",
+    "paolo"
+   ],
+   "story": "Paul means small, from Latin.",
+   "twist": "Paul Bunyan never looked it up.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Paul_(given_name)"
+  },
+  {
+   "name": "Vanessa",
+   "keys": [
+    "vanessa",
+    "nessa"
+   ],
+   "story": "Vanessa was made up by Jonathan Swift, for a poem about his friend Esther Vanhomrigh.",
+   "twist": "He took “Van” from her last name and “Essa” from Esther. A butterfly group is named after it too.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Vanessa_(name)"
+  },
+  {
+   "name": "Wendy",
+   "keys": [
+    "wendy"
+   ],
+   "story": "Wendy was rare as a girl’s name until Peter Pan made it famous.",
+   "twist": "It came from a little girl who called the author J. M. Barrie her “friendy.” She couldn’t say her R’s.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Wendy"
+  },
+  {
+   "name": "Pamela",
+   "keys": [
+    "pamela",
+    "pam"
+   ],
+   "story": "Pamela was invented by the poet Philip Sidney in the 1500s.",
+   "twist": "A made-up name from a made-up country, and now somebody’s aunt.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Pamela_(name)"
+  },
+  {
+   "name": "Jessica",
+   "keys": [
+    "jessica",
+    "jess",
+    "jessie"
+   ],
+   "story": "The oldest known use of Jessica, spelled that way, is in Shakespeare’s The Merchant of Venice.",
+   "twist": "She runs off with her father’s money. It became one of the most popular names in America.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Jessica_(given_name)"
+  },
+  {
+   "name": "Dennis",
+   "keys": [
+    "dennis",
+    "denise",
+    "denis"
+   ],
+   "story": "Dennis comes from Dionysius, a follower of Dionysus, the Greek god of wine.",
+   "twist": "Every Dennis is named for the party.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Dennis"
+  },
+  {
+   "name": "Deborah",
+   "keys": [
+    "deborah",
+    "debra",
+    "debbie",
+    "deb"
+   ],
+   "story": "Deborah is Hebrew for bee.",
+   "twist": "Melissa is Greek for bee. That’s a hive of moms.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Deborah_(given_name)"
+  },
+  {
+   "name": "Melissa",
+   "keys": [
+    "melissa",
+    "mel",
+    "missy"
+   ],
+   "story": "Melissa is Greek for honeybee.",
+   "twist": "Deborah means bee in Hebrew, so they’re the same name with different accents.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Melissa"
+  },
+  {
+   "name": "Rachel",
+   "keys": [
+    "rachel",
+    "rachael",
+    "raquel"
+   ],
+   "story": "Rachel is Hebrew for ewe, a female sheep.",
+   "twist": "In the Bible she’s a shepherd, so she spent her days minding her namesakes.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Rachel_(given_name)"
+  },
+  {
+   "name": "Calvin",
+   "keys": [
+    "calvin",
+    "cal"
+   ],
+   "story": "Calvin goes back to a Latin word for bald.",
+   "twist": "It’s on the waistband of a lot of people with great hair.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Calvin_(given_name)"
+  },
+  {
+   "name": "Portia",
+   "keys": [
+    "portia",
+    "porsha"
+   ],
+   "story": "Portia comes from a Roman family name, usually linked to the Latin for pig.",
+   "twist": "Shakespeare gave it to the smartest person in the courtroom.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Portia_(given_name)"
+  },
+  {
+   "name": "Todd",
+   "keys": [
+    "todd",
+    "tod"
+   ],
+   "story": "Todd comes from an old English word for fox.",
+   "twist": "The fox in The Fox and the Hound is named Tod. That’s just Fox the fox.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Todd_(given_name)"
+  },
+  {
+   "name": "Ursula",
+   "keys": [
+    "ursula"
+   ],
+   "story": "Ursula means little female bear.",
+   "twist": "Disney gave it to an octopus.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Ursula_(name)"
+  },
+  {
+   "name": "George",
+   "keys": [
+    "george",
+    "georgia",
+    "jorge",
+    "georgina"
+   ],
+   "story": "George is Greek for farmer.",
+   "twist": "King George III was mocked as Farmer George for caring so much about farming. They were calling him George George.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/George_(given_name)"
+  },
+  {
+   "name": "Thomas",
+   "keys": [
+    "thomas",
+    "tom",
+    "tommy",
+    "tomas"
+   ],
+   "story": "Thomas is Aramaic for twin.",
+   "twist": "If you know two of them, that finally makes sense.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Thomas_the_Apostle"
+  },
+  {
+   "name": "Isaac",
+   "keys": [
+    "isaac",
+    "ike",
+    "itzhak"
+   ],
+   "story": "Isaac is Hebrew for “he will laugh.”",
+   "twist": "In the Bible his mother laughed when she heard she’d have a baby at ninety. He got named after the joke.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Isaac"
+  },
+  {
+   "name": "Jacob",
+   "keys": [
+    "jacob",
+    "james",
+    "jake",
+    "jaime",
+    "diego"
+   ],
+   "story": "Jacob is explained in the Bible as holding the heel, since he was born gripping his twin’s foot. James is the same name.",
+   "twist": "So every James in history has been a Jacob with a passport.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Jacob_(name)"
+  },
+  {
+   "name": "Madison",
+   "keys": [
+    "madison",
+    "maddie",
+    "maddy"
+   ],
+   "story": "Madison means “son of Maud” or “son of Matthew.”",
+   "twist": "It took off for girls after a mermaid in the 1984 movie Splash read it off a Madison Avenue sign.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Madison_(given_name)"
+  },
+  {
+   "name": "Amanda",
+   "keys": [
+    "amanda",
+    "mandy"
+   ],
+   "story": "Amanda is Latin for “she must be loved.”",
+   "twist": "It isn’t a compliment. It’s an instruction.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Amanda"
+  },
+  {
+   "name": "Cordelia",
+   "keys": [
+    "cordelia",
+    "delia"
+   ],
+   "story": "Cordelia is best known as the daughter in King Lear who won’t gush about how much she loves her father.",
+   "twist": "She’s the only one who did, and she got nothing for it.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Cordelia_(King_Lear)"
+  },
+  {
+   "name": "Fido",
+   "keys": [
+    "fido"
+   ],
+   "story": "Fido goes back to the Latin for trust or faithful.",
+   "twist": "One famous Fido waited fourteen years at an Italian bus stop for an owner who had died.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Fido"
+  },
+  {
+   "name": "Felix",
+   "keys": [
+    "felix",
+    "felicity"
+   ],
+   "story": "Felix is Latin for lucky.",
+   "twist": "It’s a favorite for black cats, who have been blamed for the opposite.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Felix_(name)"
+  },
+  {
+   "name": "Rex",
+   "keys": [
+    "rex",
+    "regina",
+    "reina"
+   ],
+   "story": "Rex is Latin for king.",
+   "twist": "As in Tyrannosaurus, whose name says tyrant lizard king, and whose arms say otherwise.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Tyrannosaurus"
+  },
+  {
+   "name": "Bourbon Street",
+   "keys": [
+    "bourbon street",
+    "bourbon"
+   ],
+   "story": "New Orleans named it for the House of Bourbon, the French royal family.",
+   "twist": "The most famous drinking street in America isn’t named for the drink.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Bourbon_Street"
+  },
+  {
+   "name": "Wall Street",
+   "keys": [
+    "wall street",
+    "wall st"
+   ],
+   "story": "There was a real wall. The Dutch built it across the edge of New Amsterdam in the 1600s.",
+   "twist": "The English pulled it down in 1699. It’s the most famous wall that isn’t there.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Wall_Street"
+  },
+  {
+   "name": "Fleet Street",
+   "keys": [
+    "fleet street",
+    "fleet"
+   ],
+   "story": "London’s newspaper street is named for the River Fleet, not for ships.",
+   "twist": "The river’s still there. They built the city on top of it, which is one way to bury a story.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Fleet_Street"
+  },
+  {
+   "name": "Broadway",
+   "keys": [
+    "broadway"
+   ],
+   "story": "Part of Broadway follows the Wickquasgeck trail, which the Lenape walked long before the Dutch arrived.",
+   "twist": "The great showbiz street is a very old shortcut.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Broadway_(Manhattan)"
+  },
+  {
+   "name": "Penny Lane",
+   "keys": [
+    "penny lane",
+    "penny"
+   ],
+   "story": "The Beatles made it so famous that people kept stealing the signs, so the city gave up and painted the name on the walls.",
+   "twist": "The city took to painting the name on the walls instead.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Penny_Lane,_Liverpool"
+  }
+ ],
+ "places": [
+  {
+   "name": "Croissant",
+   "keys": [
+    "vienna",
+    "croissant",
+    "austria"
+   ],
+   "story": "The croissant takes after the kipferl, an Austrian crescent roll. An Austrian named August Zang opened a Viennese bakery in Paris around 1838.",
+   "twist": "The most French thing in the window is from Vienna.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Croissant",
+   "place": "Vienna"
+  },
+  {
+   "name": "Danish pastry",
+   "keys": [
+    "danish",
+    "denmark",
+    "copenhagen"
+   ],
+   "story": "Danes call a danish wienerbrød, which means Vienna bread. Austrian bakers who came to work during a strike in 1850 usually get the credit.",
+   "twist": "Even the Danish pastry says it isn’t Danish.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Danish_pastry",
+   "place": "Copenhagen"
+  },
+  {
+   "name": "German chocolate cake",
+   "keys": [
+    "german chocolate cake",
+    "germany",
+    "berlin",
+    "chocolate cake"
+   ],
+   "story": "It’s American. Samuel German made a dark baking chocolate, and the cake caught on in Dallas in the 1950s.",
+   "twist": "It was “German’s” chocolate cake until somebody lost the apostrophe.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/German_chocolate_cake",
+   "place": "Dallas"
+  },
+  {
+   "name": "Hawaiian pizza",
+   "keys": [
+    "hawaii",
+    "honolulu",
+    "pineapple pizza",
+    "pizza",
+    "hawaiian pizza",
+    "canada",
+    "ontario"
+   ],
+   "story": "Sam Panopoulos, born in Greece, first put pineapple on a pizza in Canada in 1962.",
+   "twist": "Hawaii wasn’t the idea. It’s named after the brand on the can of pineapple.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Hawaiian_pizza",
+   "place": "Ontario"
+  },
+  {
+   "name": "Panama hat",
+   "keys": [
+    "panama",
+    "panama hat",
+    "hat",
+    "ecuador"
+   ],
+   "story": "Panama hats come from Ecuador. They picked up the name because they were shipped through Panama.",
+   "twist": "It’s named after the layover.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Panama_hat",
+   "place": "Ecuador"
+  },
+  {
+   "name": "Jerusalem artichoke",
+   "keys": [
+    "jerusalem",
+    "artichoke",
+    "jerusalem artichoke",
+    "sunchoke"
+   ],
+   "story": "It isn’t from Jerusalem and it isn’t an artichoke. It’s a North American sunflower.",
+   "twist": "“Jerusalem” may just be English people mangling “girasole,” Italian for sunflower.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Jerusalem_artichoke",
+   "place": "North America"
+  },
+  {
+   "name": "Fortune cookie",
+   "keys": [
+    "fortune cookie",
+    "san francisco",
+    "china",
+    "beijing",
+    "california"
+   ],
+   "story": "The fortune cookie looks more Japanese than Chinese. A cracker like it was made in Kyoto in the 1800s.",
+   "twist": "The cookie that tells your future got its own past wrong.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Fortune_cookie",
+   "place": "Kyoto"
+  },
+  {
+   "name": "Greenland",
+   "keys": [
+    "greenland",
+    "nuuk"
+   ],
+   "story": "Erik the Red had been thrown out of Iceland over some killings. He named his new find Greenland, saying people would come if it had a nice name.",
+   "twist": "It’s mostly ice, and it might be the oldest misleading listing in real estate.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Erik_the_Red",
+   "place": "Greenland"
+  },
+  {
+   "name": "London Bridge",
+   "keys": [
+    "london",
+    "london bridge",
+    "arizona",
+    "lake havasu"
+   ],
+   "story": "London sold its bridge in 1968. The stones were numbered, shipped and put back up in Arizona.",
+   "twist": "London Bridge didn’t fall down. It retired to the desert.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/London_Bridge_(Lake_Havasu_City)",
+   "place": "Lake Havasu City"
+  },
+  {
+   "name": "Eiffel Tower",
+   "keys": [
+    "paris",
+    "france",
+    "eiffel tower"
+   ],
+   "story": "Famous artists signed a protest calling it useless and monstrous. It was only allowed to stand for 20 years.",
+   "twist": "It lasted because it made a good antenna. The artists lost to the radio.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+   "place": "Paris"
+  },
+  {
+   "name": "Leaning Tower",
+   "keys": [
+    "pisa",
+    "italy",
+    "tower"
+   ],
+   "story": "The Tower of Pisa started to lean while they were still building it. War then stopped the work for almost a century.",
+   "twist": "The soil settled in the break. Without the delays, it almost surely would’ve fallen.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa",
+   "place": "Pisa"
+  },
+  {
+   "name": "Chicken tikka masala",
+   "keys": [
+    "chicken tikka masala",
+    "glasgow",
+    "scotland",
+    "india"
+   ],
+   "story": "One popular story puts its invention in Glasgow in the 1970s, by a cook from a Pakistani family. Others say it came from India.",
+   "twist": "A British foreign secretary once called it a true British national dish.",
+   "standing": "disputed",
+   "source": "https://en.wikipedia.org/wiki/Chicken_tikka_masala",
+   "place": "Glasgow"
+  },
+  {
+   "name": "French fries",
+   "keys": [
+    "french fries",
+    "fries",
+    "belgium",
+    "brussels",
+    "chips"
+   ],
+   "story": "Belgium and France still argue over who fried the first one.",
+   "twist": "On one thing they agree: the name shouldn’t settle it.",
+   "standing": "disputed",
+   "source": "https://en.wikipedia.org/wiki/French_fries",
+   "place": "Belgium"
+  },
+  {
+   "name": "Baked Alaska",
+   "keys": [
+    "baked alaska",
+    "alaska"
+   ],
+   "story": "The dessert is ice cream baked in an oven. New York’s Delmonico’s is often linked to the name, around the time America bought Alaska.",
+   "twist": "It’s cold on the inside and hot on the outside, the exact reverse of a good apology.",
+   "standing": "disputed",
+   "source": "https://en.wikipedia.org/wiki/Baked_Alaska",
+   "place": "New York"
+  },
+  {
+   "name": "Caesar salad",
+   "keys": [
+    "caesar salad",
+    "mexico",
+    "tijuana"
+   ],
+   "story": "It’s named for Caesar Cardini, an Italian restaurant owner in Tijuana, Mexico.",
+   "twist": "So the Roman salad is a Mexican dish by an Italian who sold it to Americans.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Caesar_salad",
+   "place": "Tijuana"
+  },
+  {
+   "name": "Ketchup",
+   "keys": [
+    "ketchup",
+    "tomato"
+   ],
+   "story": "Ketchup probably started as a fermented fish sauce, and English cooks later made it from mushrooms.",
+   "twist": "Tomatoes came late to their own party.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Ketchup",
+   "place": "Southeast Asia"
+  },
+  {
+   "name": "The Big Apple",
+   "keys": [
+    "new york",
+    "big apple",
+    "nyc"
+   ],
+   "story": "A sports writer named John J. Fitz Gerald made “the Big Apple” famous in the 1920s, writing about horse races.",
+   "twist": "The apple was a prize for horses.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Big_Apple",
+   "place": "New York"
+  },
+  {
+   "name": "The Windy City",
+   "keys": [
+    "chicago",
+    "windy city"
+   ],
+   "story": "Chicago is windy, but the nickname may also have been a jab at its windy, bragging politicians.",
+   "twist": "It’s about hot air either way.",
+   "standing": "disputed",
+   "source": "https://en.wikipedia.org/wiki/Windy_City_(nickname)",
+   "place": "Chicago"
+  },
+  {
+   "name": "The sandwich",
+   "keys": [
+    "bath",
+    "england",
+    "sandwich"
+   ],
+   "story": "It’s named for the Earl of Sandwich, who’s said to have asked for meat between bread so he could keep playing cards.",
+   "twist": "A place named for its sand is now known for lunch.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Sandwich",
+   "place": "Sandwich, England"
+  },
+  {
+   "name": "Turkey",
+   "keys": [
+    "turkey",
+    "istanbul"
+   ],
+   "story": "The bird is American. The English mixed it up with a fowl that came to Europe by way of Turkey.",
+   "twist": "The French thought it came from India and called it dinde. Everybody blamed somebody else.",
+   "standing": "record",
+   "source": "https://en.wikipedia.org/wiki/Turkey_(bird)",
+   "place": "Turkey"
+  }
+ ]
+}

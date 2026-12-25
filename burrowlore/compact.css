@@ -187,3 +187,6 @@ body:has(.rows>[open]) :is(.garden,.burrow){display:none}body:has(.rows>[open]) 
 .shots2 a{text-decoration:none;color:var(--muted);font-size:.8rem;text-align:center}.shots2 img{width:100%;height:290px;object-fit:cover;object-position:top;border-radius:16px;border:1.5px solid var(--line)}
 .wcard{box-shadow:none;border:0;padding:0}.wpic{font-size:46px;padding:4px 0}.wpic.small{font-size:40px}.wgrid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:7px}.wtile{padding:6px 4px;font-size:.82rem}.wtile i{font-size:26px}
 @media (min-width:760px){.garden{display:grid;grid-template-columns:1fr 1fr;max-width:none}.bed{aspect-ratio:auto;height:230px;background-size:200% auto;background-position:0 78%}.bed.two{margin:0;background-position:100% 78%}.rose{width:20%}.rose b{transform:translateY(20%)}.topbar h1{font-size:3.6rem}.sky{height:150px}.sun,.moon{left:12%}.hello{max-width:1000px;padding-left:200px!important}.rows:not(:has(>[open])){grid-template-columns:repeat(4,1fr)}.r>summary{min-height:52px}.burrow{padding:8px}}
+
+/* Where a picture comes from, beside the picture. */
+.photo{display:block;margin-top:6px;font-size:14px;color:var(--muted)}

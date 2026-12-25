@@ -1,6 +1,5 @@
-Shrikhand: Copyright (c) 2015 Jonny Pinhorn (jonpinhorn.typedesign@gmail.com)
-Inter: Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
-Space Grotesk: Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+Cormorant: Copyright 2015 The Cormorant Project Authors (https://github.com/CatharsisFonts/Cormorant)
+Pinyon Script: Copyright 2024 The Pinyon Project Authors (https://github.com/SorkinType/Pinyon)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

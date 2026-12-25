@@ -32,6 +32,7 @@ description: "The BloomLore, ButterLore, BricoLore, BowerLore and BodyLore websi
 (function () {
   var $ = function (id) { return document.getElementById(id); }, L = window.LorePlus;
   Object.keys(L.apps).forEach(function (id) {
+    if (!L.apps[id].plans.length) return; // not for sale yet
     var A = L.apps[id], d = document.createElement("div"); d.className = "plan"; d.id = id;
     var h = document.createElement("h3"); h.textContent = A.emoji + " " + A.name;
     var p = document.createElement("p"); p.innerHTML = "<strong></strong>"; p.firstChild.textContent = A.plans.map(function (x) { return x.price + (x.once ? " once" : " " + x.per); }).join(" or ");

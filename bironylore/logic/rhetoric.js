@@ -1,0 +1,56 @@
+// How to win an argument: rhetoric. Quotes are from works in the public domain, checked against Standard Ebooks or the King James Bible.
+// from: who said the example. job: what the move does for you.
+
+export const rhetoric = [
+  { name: "The four levers", note: "Aristotle's kit for moving a crowd.", items: [
+    { id: "ethos", name: "Ethos", what: "Winning people over with who you are.",
+      example: "I've been baking for thirty years. Take it out of the oven.", job: "Shows that you know, and that you're on their side. Earn it before you spend it." },
+    { id: "pathos", name: "Pathos", what: "Winning people over with what they feel.",
+      example: "Picture her face when she sees the cake.", job: "Gets people moving. Pair it with a reason, or it's an appeal to emotion." },
+    { id: "logos", name: "Logos", what: "Winning people over with reasons.",
+      example: "It's cheaper, it's closer, and they take reservations.", job: "Holds up the next morning, after the mood has gone. That's what the course is for." },
+    { id: "kairos", name: "Kairos", what: "Picking the right moment.",
+      example: "Ask for the raise after the good quarter, not during the fire drill.", job: "Makes an ordinary line land like a great one." },
+  ] },
+  { name: "Say it again", note: "Repetition, on purpose.", items: [
+    { id: "anaphora", name: "Anaphora", what: "Starting line after line the same way.",
+      example: "It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness…", from: "Charles Dickens, A Tale of Two Cities", job: "Builds a drumbeat." },
+    { id: "epistrophe", name: "Epistrophe", what: "Ending line after line the same way.",
+      example: "When I was a child, I spake as a child, I understood as a child, I thought as a child…", from: "1 Corinthians 13:11, King James Bible", job: "Lands on the same word until nobody can miss it." },
+    { id: "epizeuxis", name: "Epizeuxis", what: "The same word, again and again, with nothing in between.",
+      example: "Never, never, never, never, never!", from: "William Shakespeare, King Lear", job: "Pure force. Use it once a year." },
+    { id: "anadiplosis", name: "Anadiplosis", what: "Starting each step with the word that ended the last one.",
+      example: "…no sooner met but they looked, no sooner looked but they loved, no sooner loved but they sighed…", from: "William Shakespeare, As You Like It", job: "Makes one thing seem to lead to the next. Watch it for slippery slopes." },
+  ] },
+  { name: "Set it against something", note: "Contrast does half the work.", items: [
+    { id: "antithesis", name: "Antithesis", what: "Putting opposites side by side in matching shapes.",
+      example: "I come to bury Caesar, not to praise him.", from: "William Shakespeare, Julius Caesar", job: "Makes a choice look clear. He then praises Caesar for the rest of the speech." },
+    { id: "chiasmus", name: "Chiasmus", what: "Saying it, then saying it backward.",
+      example: "Fair is foul, and foul is fair.", from: "William Shakespeare, Macbeth", job: "Sounds wise even when it isn't, so check it." },
+    { id: "metaphor", name: "Metaphor", what: "Calling one thing another.",
+      example: "It is the east, and Juliet is the sun.", from: "William Shakespeare, Romeo and Juliet", job: "Lends one thing all the feeling of the other. It's an analogy in evening dress." },
+    { id: "zeugma", name: "Zeugma", what: "One verb doing two jobs that don't match.",
+      example: "Miss Bolo… went straight home, in a flood of tears and a sedan-chair.", from: "Charles Dickens, The Pickwick Papers", job: "Gets a laugh without raising its voice." },
+  ] },
+  { name: "Too much, or too little", note: "The truth, adjusted.", items: [
+    { id: "hyperbole", name: "Hyperbole", what: "Exaggerating so much that nobody takes it literally.",
+      example: "Will all great Neptune's ocean wash this blood clean from my hand?", from: "William Shakespeare, Macbeth", job: "Shows how big the feeling is." },
+    { id: "litotes", name: "Litotes", what: "Saying it's good by saying it isn't bad.",
+      example: "…a citizen of no mean city.", from: "Paul, Acts 21:39, King James Bible", job: "Brags politely." },
+    { id: "paralipsis", name: "Paralipsis", aka: "Apophasis", what: "Bringing something up by saying you won't.",
+      example: "Have patience, gentle friends, I must not read it.", from: "Mark Antony, waving Caesar's will at the crowd, in Julius Caesar", job: "Plants the idea and keeps your hands clean. Now you'll notice it everywhere." },
+    { id: "verbal-irony", name: "Verbal irony", what: "Saying one thing so that they hear the opposite.",
+      example: "For Brutus is an honourable man.", from: "Mark Antony again, in Julius Caesar. By the last time, nobody believes it.", job: "Lets the audience reach the insult by themselves.",
+      more: { text: "More kinds of irony", href: "../irony/index.html#verbal" } },
+  ] },
+  { name: "Leave them hanging", note: "Questions and silences.", items: [
+    { id: "rhetorical-question", name: "Rhetorical question", what: "Asking something you don't want answered.",
+      example: "If you prick us, do we not bleed? if you tickle us, do we not laugh?", from: "Shylock, in William Shakespeare's The Merchant of Venice", job: "Makes them say it to themselves." },
+    { id: "hypophora", name: "Hypophora", what: "Asking a question, then answering it yourself.",
+      example: "Who made this quiche? I did. Would I do it again? No.", job: "Keeps you one step ahead of the objections." },
+    { id: "aposiopesis", name: "Aposiopesis", what: "Stopping before the end, as if words failed you.",
+      example: "I will do such things— What they are, yet I know not…", from: "William Shakespeare, King Lear", job: "Lets them imagine worse than you could say. King Lear hadn't got that far himself." },
+    { id: "tricolon", name: "Tricolon", what: "Three of a kind, in the same shape.",
+      example: "Friends, Romans, countrymen, lend me your ears.", from: "William Shakespeare, Julius Caesar", job: "Two feels thin and four feels like a list. Three feels finished." },
+  ] },
+];
