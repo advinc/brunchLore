@@ -95,14 +95,16 @@
     var go = s.url ? [el('p', {}, [el('a', { class: 'more', href: s.url, target: '_blank', rel: 'noopener', text: s.urlText || 'Get the app' })])] : (s.plans || [{ text: 'See Plus' }]).map(function (p) { return el('button', { type: 'button', class: 'big', text: p.text, on: function () { native.post({ type: 'plus', plan: p.id || '' }); } }); });
     return [s.price ? el('p', { text: s.price }) : null, s.trial ? el('p', { class: 'note', text: s.trial }) : null].concat(go);
   }
-  // Shown in place of an answer when today's free checks are used up. The official sites stay free.
+  // One allowance covers everything: a name, picture or jingle checked, or a tool opened. Each answer brings its links along.
+  // Shown in place of an answer when today's free uses are gone. Only the official sites stay open.
+  var MORE = 'You get ' + Plus.FREE + ' more tomorrow. Plus takes the daily limit off checks, tools and links.';
   function wall(name) {
     face('');
-    out.apply(null, [el('h1', { text: 'You’ve used today’s ' + Plus.FREE + ' free checks' }), el('p', { class: 'note', text: 'You get ' + Plus.FREE + ' more tomorrow. Plus has unlimited checks and all ' + window.TMUI.tools.length + ' tools.' })].concat(buy(), [books(name), registries(name)]));
+    out.apply(null, [el('h1', { text: 'You’ve had today’s ' + Plus.FREE + ' free uses' }), el('p', { class: 'note', text: MORE })].concat(buy(), [registries(name)]));
   }
   function left() {
     if (!Plus.limited()) return null;
-    var n = Plus.left(); return el('p', { class: 'note', text: n ? n + ' free ' + (n === 1 ? 'check' : 'checks') + ' left today.' : 'That was your last free check today.' });
+    var n = Plus.left(); return el('p', { class: 'note', text: n ? n + ' free ' + (n === 1 ? 'use' : 'uses') + ' left today.' : 'That was your last free use today.' });
   }
   Plus.changed(function () { if (tab === 'more' && !close) home(); else if (Plus.state().member && $('q').value) run(); });
 
@@ -409,20 +411,20 @@
   // ---- wiring ----
   function tools() {
     var locked = Plus.limited(), s = Plus.state();
-    out(el('ul', { class: 'rows' }, window.TMUI.tools.map(function (t) {
-      return el('li', {}, [el('button', { class: 'link', type: 'button', on: function () { if (locked) offer(t); else tool(t); } }, [el('span', { class: 'who' }, [el('b', { text: t[0] }), el('small', { text: t[1] })]), locked ? el('span', { class: 'pill', text: 'Plus' }) : null])]);
-    })), locked ? el('section', {}, [el('h2', { text: 'Plus: unlimited checks and every tool' })].concat(buy())) :
+    out(locked ? el('p', { class: 'note', text: Plus.left() ? 'Opening a tool is one of your ' + Plus.FREE + ' free uses a day. You have ' + Plus.left() + ' left.' : 'You’ve had today’s ' + Plus.FREE + ' free uses. ' + MORE }) : null, el('ul', { class: 'rows' }, window.TMUI.tools.map(function (t) {
+      return el('li', {}, [el('button', { class: 'link', type: 'button', on: function () { Plus.next('count'); if (Plus.allow('tool', t[0])) tool(t); else offer(t); } }, [el('span', { class: 'who' }, [el('b', { text: t[0] }), el('small', { text: t[1] })])])]);
+    })), locked ? el('section', {}, [el('h2', { text: 'Plus: unlimited checks and tools' })].concat(buy())) :
       s.member ? el('section', {}, [el('h2', { text: 'Plus is on. Thank you!' }), s.inside ? null : el('button', { class: 'more', type: 'button', text: 'Manage my plan', on: function () { native.post({ type: 'plan' }); } })]) : null,
       // Both stores ask for the policy inside the app, and Google for who the list comes from.
       native ? el('section', {}, [el('p', { class: 'note', text: 'The list comes from public files of the US Patent and Trademark Office, which doesn\u2019t run or endorse this app.' }), link('https://brunchlore.com/privacy/#bilklore', { class: 'more', text: 'Privacy policy' })]) : null);
   }
   function offer(t) {
-    out.apply(null, [el('button', { class: 'more', type: 'button', text: '‹ All tools', on: function () { pick('more'); } }), el('h1', { text: t[0], tabindex: '-1' }), el('p', { class: 'note', text: t[1] + '. This tool comes with Plus.' })].concat(buy()));
+    out.apply(null, [el('button', { class: 'more', type: 'button', text: '‹ All tools', on: function () { pick('more'); } }), el('h1', { text: t[0], tabindex: '-1' }), el('p', { class: 'note', text: 'You’ve had today’s ' + Plus.FREE + ' free uses. ' + MORE })].concat(buy()));
     scrollTo(0, 0); $('out').querySelector('h1').focus();
   }
   function tool(t) {
     var box = el('div', { class: 'tool' });
-    out(el('button', { class: 'more', type: 'button', text: '‹ All tools', on: function () { pick('more'); } }), el('h1', { text: t[0], tabindex: '-1' }), box);
+    out(el('button', { class: 'more', type: 'button', text: '‹ All tools', on: function () { pick('more'); } }), el('h1', { text: t[0], tabindex: '-1' }), left(), box);
     close = t[2](box) || null; scrollTo(0, 0); $('out').querySelector('h1').focus();
   }
   function home() {

@@ -1,4 +1,4 @@
-// A few free checks a day here, then a pointer to the app. Nothing is sold on this page.
+// A few free uses a day here, then a pointer to the app. Nothing is sold on this page.
 // Runs before the app starts, so a check opened from a link counts like any other.
 (function () {
   'use strict';

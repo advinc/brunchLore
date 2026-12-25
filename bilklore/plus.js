@@ -1,10 +1,10 @@
-// Plus: a few free checks a day, then a subscription. Only the phone and Mac apps can sell it, so a plain
-// web page never has a limit. Prices always come from the store and are never written here.
+// Plus: a few free uses a day, across names, pictures, jingles and tools, then a subscription. Only the phone and Mac
+// apps can sell it, so a plain web page never has a limit. Prices always come from the store and are never written here.
 //
 // The app calls window.tmPlus({ member, onSale, price, trial, plans }) when it opens and after a purchase.
 //   url and urlText are for a website that sends people to the app: a link takes the place of the buttons.
-//   used is the day and number of checks so far, from the phone, which keeps one count for the app, the share panel
-//   and the keyboard. Each new check is told to TMPlus.counted(day). Without it the count is kept in the page.
+//   used is the day and number of uses so far, from the phone, which keeps one count for the app, the share panel
+//   and the keyboard. Each new use is told to TMPlus.counted(day). Without it the count is kept in the page.
 //   inside is set in the iPhone's share panel and keyboard, which can't sell anything.
 //   plans is only sent by Android: [{ id, text }], one button each. Apple shows its own sheet of plans.
 // Until the store has answered with something to buy, nothing is limited.
