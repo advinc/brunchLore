@@ -287,7 +287,7 @@ BleepLore is also a free add-on for Claude. It is a set of written instructions 
 
 ### BleepLore for Figma, Canva and Adobe Express
 
-While its panel is open, BleepLore for Figma, Canva and Adobe Express reads the text you select, or the text on the current page, so it can find curse words. It changes that text only when you press a Swap button. All of that happens on your device, and BleepLore does not send your text to us or anyone else. It saves the kind of swap you chose, your own words and the Bible word setting on your device, in the storage that the design tool or your browser gives it. Clearing that storage, such as by clearing your browser's data, erases them. Figma, Canva and Adobe have their own privacy policies for their apps and the designs you keep there.
+While its panel is open, BleepLore for Figma, Canva and Adobe Express reads the text you select, or the text on the current page, so it can find curse words. It changes that text only when you press a Swap button. In Canva, when you swap a word in text you selected, it also looks through the current page's text to find the right spot to change. All of that happens on your device, and BleepLore does not send your text to us or anyone else. It saves the kind of swap you chose, your own words and the Bible word setting on your device, in the storage that the design tool or your browser gives it. Clearing that storage, such as by clearing your browser's data, erases them. Figma, Canva and Adobe have their own privacy policies for their apps and the designs you keep there.
 
 ### BleepLore Plus
 
