@@ -1,0 +1,32 @@
+---
+layout: default
+title: Thank you
+permalink: /plus/design/
+sitemap: false
+noindex: true
+description: "What to do after buying Plus for a plugin in Figma, Canva or Adobe Express."
+---
+<!-- Where Stripe sends someone who bought Plus in a design plugin: /plus/design/?s={CHECKOUT_SESSION_ID}. It does not contact
+     anyone. The plugin finds the payment by itself, and the code is here in case it doesn't, and for other computers. -->
+<section class="page plug">
+  <h1>Thank you!</h1>
+  <p>Go back to Figma, Canva or Adobe Express. Plus turns on in the plugin by itself within a couple of minutes. If it doesn’t, press “I’ve paid, check again” there.</p>
+  <div id="have" hidden>
+    <h2>Keep your code</h2>
+    <p><b>Figma and Adobe Express:</b> this code turns Plus on in the same plugin on your other computers. Anyone with it can use your plan, so keep it to yourself.</p>
+    <pre class="code" id="code"></pre>
+    <button class="share" type="button" id="copy">Copy my code</button>
+    <p><b>Canva:</b> you don’t need the code. Plus follows your Canva account. On another computer, press “I’ve paid, check again” there.</p>
+  </div>
+  <p><b>This plan is separate.</b> It works in the design tool you bought it for. It does not unlock our apps, our websites or another design tool.</p>
+  <p>To change or cancel your plan, press the Manage button in the plugin, or open <a href="https://billing.stripe.com/p/login/9B6cN7gNWeV1fYG73U8so00" rel="noopener">Stripe’s plan page</a> with the email address you paid with. Removing the plugin does not cancel your plan. Questions or a refund: <a href="mailto:hello@brunchlore.com">hello@brunchlore.com</a>.</p>
+</section>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, m = /^cs_(live|test)_[A-Za-z0-9]{20,}$/.exec(new URLSearchParams(location.search).get("s") || "");
+  if (!m) return;
+  $("code").textContent = m[0]; $("have").hidden = false;
+  history.replaceState(null, "", location.pathname); // the code is a key, so it shouldn't stay in the address bar or the history
+  $("copy").addEventListener("click", function () { navigator.clipboard.writeText(m[0]).then(function () { $("copy").textContent = "Copied"; }); });
+})();
+</script>

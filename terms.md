@@ -8,11 +8,11 @@ description: "BrunchLore terms of service: the plain rules for using the website
 
 # Terms of service
 
-*Last updated December 22, 2026*
+*Last updated December 25, 2026*
 
 These terms cover brunchlore.com, the apps published under BrunchLore, BleepLore, and anything you buy from us directly. BrunchLore is run by Adventure ("we" and "us"). By using them or buying from us, you agree to these terms. If you do not agree, please don't use them.
 
-**Jump to:** [Using BrunchLore](#using) · [Creator plans](#creator-plans) · [Web plans](#web-plans) · [Payments and canceling](#payments) · [Apps](#apps) · [The shop](#shop) · [Accuracy](#accuracy) · [The legal part](#legal) · [Contact](#contact)
+**Jump to:** [Using BrunchLore](#using) · [Creator plans](#creator-plans) · [Web plans](#web-plans) · [Design tool plans](#design-plus) · [Payments and canceling](#payments) · [Apps](#apps) · [The shop](#shop) · [Accuracy](#accuracy) · [The legal part](#legal) · [Contact](#contact)
 
 ## Using BrunchLore {#using}
 
@@ -41,12 +41,23 @@ These rules apply if you buy BloomLore Plus, ButterLore Plus, BricoLore Plus, Bo
 - **Free trials.** ButterLore, BricoLore, BowerLore and BodyLore plans start with a free week (monthly) or a free month (yearly). We ask for a card up front, and it is charged when the trial ends unless you cancel first. Trials are for people who have not had one before.
 - **Your unlock link.** It works like a ticket. Use it on your own devices and please don't share or post it. We may switch off a link that is being passed around, and we will email you if we do.
 
+## Plus in Figma, Canva and Adobe Express {#design-plus}
+
+These rules apply if you buy BleepLore Plus or BilkLore Plus inside Figma, Canva or Adobe Express.
+
+- **What you get.** BleepLore Plus adds seasonal swap packs, starting with Holiday brunch. BilkLore Plus takes off the daily limit on checking names and logos.
+- **What it costs.** BleepLore Plus is $1.99 a month, or $14.99 once. BilkLore Plus is $1.99 a month or $19.99 a year. The $14.99 plan is one payment and does not renew.
+- **Where it works.** Only in the plugin and design tool you bought it for. It does not unlock another design tool, a browser extension, or an app from the App Store or Google Play, and those plans do not unlock it. It does not change your plan with Figma, Canva or Adobe.
+- **Free trials.** Monthly plans start with a free week, and the yearly plan starts with a free month. We ask for a card up front, and it is charged when the trial ends unless you cancel first. Trials are for people who have not had one before.
+- **On your other computers.** In Canva, Plus follows your Canva account. Press "I've paid, check again" there. In Figma and Adobe Express, enter your purchase code there. The code works like a ticket, so please don't share or post it.
+- **Removing the plugin does not cancel your plan.** Cancel with the Manage button in the plugin, or as explained below.
+
 ## Payments and canceling {#payments}
 
-- **Creator plans** and **Plus on the web** are paid through Stripe. **BleepLore Plus in Chrome** is paid through ExtensionPay and Stripe. You need to be 18 or older, or have a parent or guardian buy for you.
+- **Creator plans**, **Plus on the web** and **Plus in Figma, Canva and Adobe Express** are paid through Stripe. **BleepLore Plus in Chrome** is paid through ExtensionPay and Stripe. You need to be 18 or older, or have a parent or guardian buy for you.
 - **Prices** are in US dollars and are shown before you pay. Sales tax may be added where the law asks for it.
 - **Subscriptions renew by themselves** each month or year, at the price shown when you bought, until you cancel.
-- **Cancel any time.** You keep what you paid for until the end of that month or year, and you will not be charged again. For a creator plan or Plus on the web, use the [manage your plan](https://billing.stripe.com/p/login/9B6cN7gNWeV1fYG73U8so00) page or email us.
+- **Cancel any time.** You keep what you paid for until the end of that month or year, and you will not be charged again. For a creator plan, Plus on the web or Plus in a design tool, use the [manage your plan](https://billing.stripe.com/p/login/9B6cN7gNWeV1fYG73U8so00) page or email us.
 - **Price changes.** We will email you before a new price applies to your plan, so you can cancel first.
 - **Refunds.** If something went wrong with a purchase, email us and we will look into it. Nothing here takes away refund rights the law gives you.
 

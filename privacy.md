@@ -12,13 +12,13 @@ description: "BrunchLore privacy policy: the site does not use cookies, analytic
 
 This one policy covers the BrunchLore website and every app published under BrunchLore. Each app has its own section, so you can go straight to the one you use.
 
-**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [Trivia](#trivia) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BackyardLore](#backyardlore) · [BodyLore](#bodylore) · [BricoLore](#bricolore) · [BleepLore](#bleeplore) · [BilkLore](#bilklore) · [BrothLore](#brothlore) · [b'ironyLore](#bironylore) · [Children](#children) · [Contact](#contact)
+**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [Trivia](#trivia) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BackyardLore](#backyardlore) · [BodyLore](#bodylore) · [BricoLore](#bricolore) · [BleepLore](#bleeplore) · [BilkLore](#bilklore) · [Plus in design tools](#design-plus) · [BrothLore](#brothlore) · [b'ironyLore](#bironylore) · [Children](#children) · [Contact](#contact)
 
 ## The short version {#short-version}
 
 BrunchLore and its apps do not collect anything about you. They do not need an account, show ads, use analytics or track you, and we never sell data. What you put into an app stays on your device, and deleting the app deletes it.
 
-Some optional features use other services, such as Apple Weather, Apple Maps or Game Center, and each app's section below says which ones. BodyLore also has a workout for two, where your name and progress go straight to the phone you pair with. It is explained in the [BodyLore section](#bodylore-pair). Buying BleepLore Plus in Chrome means giving the payment service your email address, as the [BleepLore section](#bleeplore) explains. Buying a [creator plan](#creator-plans) or [Plus on the web](#web-plans) works the same way.
+Some optional features use other services, such as Apple Weather, Apple Maps or Game Center, and each app's section below says which ones. BodyLore also has a workout for two, where your name and progress go straight to the phone you pair with. It is explained in the [BodyLore section](#bodylore-pair). Buying BleepLore Plus in Chrome means giving the payment service your email address, as the [BleepLore section](#bleeplore) explains. Buying a [creator plan](#creator-plans), [Plus on the web](#web-plans) or [Plus in Figma, Canva or Adobe Express](#design-plus) works the same way.
 
 ## Apple Watch {#watch}
 
@@ -291,7 +291,7 @@ BleepLore is also a free add-on for Claude. It is a set of written instructions 
 
 ### BleepLore for Figma, Canva and Adobe Express
 
-While its panel is open, BleepLore for Figma, Canva and Adobe Express reads the text you select, or the text on the current page, so it can find curse words. It changes that text only when you press a Swap button. In Canva, when you swap a word in text you selected, it also looks through the current page's text to find the right spot to change. All of that happens on your device, and BleepLore does not send your text to us or anyone else. It saves the kind of swap you chose, your own words and the Bible word setting on your device, in the storage that the design tool or your browser gives it. Clearing that storage, such as by clearing your browser's data, erases them. Figma, Canva and Adobe have their own privacy policies for their apps and the designs you keep there.
+While its panel is open, BleepLore for Figma, Canva and Adobe Express reads the text you select, or the text on the current page, so it can find curse words. It changes that text only when you press a Swap button. In Canva, when you swap a word in text you selected, it also looks through the current page's text to find the right spot to change. All of that happens on your device, and BleepLore does not send your text to us or anyone else. It saves the kind of swap you chose, your own words, the Bible word setting and, if you ask for Plus, [what it needs to find your purchase](#design-plus) on your device, in the storage that the design tool or your browser gives it. Clearing that storage, such as by clearing your browser's data, erases them. Figma, Canva and Adobe have their own privacy policies for their apps and the designs you keep there.
 
 ### BleepLore Plus
 
@@ -300,6 +300,8 @@ BleepLore is free to use. Plus adds seasonal swap packs.
 **In the Safari app (iPhone, iPad and Mac),** Plus is sold by Apple through the App Store. Apple handles the payment and your Apple Account, so BleepLore never sees your name, email or payment details. The app only asks Apple whether Plus is active.
 
 **In Chrome,** Plus is sold through [ExtensionPay](https://extensionpay.com), a payment service for browser extensions that uses [Stripe](https://stripe.com/privacy) to take the payment. To buy Plus or restore it on another computer, you give ExtensionPay your email address and Stripe your payment details, on their own pages. We can see that email address and your purchase in our ExtensionPay account, so we can help if something goes wrong, and we never use it for anything else. To check whether Plus is active, the extension sends ExtensionPay a random ID it made for your browser, and nothing about the pages you read or the words you type. If you never buy Plus, BleepLore still sends that check, without any email address attached.
+
+**In Figma, Canva and Adobe Express,** Plus is sold through Stripe, as explained in [Plus in Figma, Canva and Adobe Express](#design-plus).
 
 ### Links
 
@@ -320,7 +322,31 @@ BilkLore checks name ideas against the public list of US trademarks, in an app, 
 - **The Figma, Canva and Adobe Express plugins (optional):** they read the text you select or type, or the text on the current page, to find the names in it, and check them when you press a button. They compare those names with the public list on your device, in the same way as the app. To count your free uses each day, each plugin saves the date and a number on your device. The names you checked that day are held in memory only, until you close the plugin. It does not save names, results or pictures, unless you choose to save the picture. Your names, text, pictures and the count are not sent to us. If you choose to check a picture as a logo, Figma and Adobe Express make a copy of it inside the plugin, and Canva gives the plugin a temporary link to it. The picture goes to another site only if you upload it there yourself. Figma, Canva and Adobe have their own privacy policies for their apps.
 - **The Claude plugin (optional):** it is a set of written instructions for Claude and does not use a server of ours, so we never receive the names you check. To check a name, Claude looks it up with the US Patent and Trademark Office, the app stores, web search, and web address and social sites, so those services receive the name. What you type to Claude goes to Anthropic, under [Anthropic's privacy policy](https://www.anthropic.com/legal/privacy).
 - **Kept on your device:** how many free uses you have had today, and, in the app, the names you ask it to wait for, whether Plus is on sale and whether you have it, so the share panel and keyboard know too. Deleting the app, or clearing your browser's data for the web page, erases them.
-- **BilkLore Plus** is an optional subscription in the app. Apple or Google takes the payment, and we never see your payment details. The web page does not sell anything.
+- **BilkLore Plus** is an optional subscription. In the app, Apple or Google takes the payment, and we never see your payment details. In Figma, Canva and Adobe Express, it is sold through Stripe, as explained in [Plus in Figma, Canva and Adobe Express](#design-plus). The web page does not sell anything.
+
+## Plus in Figma, Canva and Adobe Express {#design-plus}
+
+This section covers BleepLore Plus and BilkLore Plus when you buy them inside Figma, Canva or Adobe Express.
+
+**Paying.** You pay on a page run by [Stripe](https://stripe.com/privacy), a payment company. Stripe asks for your email address and payment details, and may ask for a billing address. We can see your name, email address, billing address if you gave one, which plan you bought and the last four digits of your card. We never see the full card number.
+
+**Finding your purchase.** Stripe keeps a reference with your purchase. In Figma and Adobe Express, it is a random number made for that purchase, and it says nothing about you. In Canva, it is made from your Canva user ID, because Plus follows your Canva account. The reference does not show that ID, but someone who already knows it could make the same reference. They could not use it to look up your purchase, because that takes a note signed by Canva.
+
+**Checking that it is paid.** The plugin asks a small checker we run on Cloudflare. It asks:
+
+- up to eight times in the ten minutes after you open the payment page
+- each time you open the plugin in the day after that, then once a day when you open it, for up to 30 days, if your purchase was not paid
+- when you go back to the prices in those 30 days
+- when you press "I've paid, check again" or enter a purchase code
+- while you have Plus, when you open the plugin: about once a day for a monthly or yearly plan, and about once a week if you paid once
+
+It sends the names of the plugin and the design tool and, if needed to find your purchase, when or how long ago you opened the payment page. In Figma and Adobe Express, it also sends the reference or your purchase code. In Canva, it sends a note signed by Canva with your Canva user and team IDs instead. The text, names and pictures in your designs are never part of this.
+
+The checker looks for your purchase in our Stripe account, and does not store or log anything. Cloudflare sees your IP address, and uses it to limit how many requests one address can make in a minute. If you never open the payment page, press "I've paid, check again" or enter a code, the plugin does not contact the checker.
+
+**After you pay,** Stripe sends you to a page on brunchlore.com with your purchase code in its address. The page shows you the code, takes it out of the address bar, and does not save it or send it anywhere. [Our host](#our-host) sees the address when the page loads, like any web server.
+
+**Kept on your device,** in the storage the design tool or your browser gives the plugin: the reference, when you opened the payment page, your plan and its dates, and when the checker was last asked. In Figma and Adobe Express, it also keeps your purchase code, even after the plan ends. Anyone who has that code can use your Plus in that design tool, so keep it to yourself.
 
 ## BrothLore, the open cookbook app {#brothlore}
 
