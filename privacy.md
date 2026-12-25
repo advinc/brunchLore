@@ -275,7 +275,7 @@ BackyardLore is a field guide and sighting log. It does not need an account, sho
 
 ## BleepLore, the curse-word bleeper {#bleeplore}
 
-BleepLore is a browser extension for Chrome and Safari, and an iPhone, iPad and Mac app for Safari. It swaps or mutes curse words on the pages and videos you open.
+BleepLore is a browser extension for Chrome and Safari, and an iPhone, iPad and Mac app for Safari. It swaps or mutes curse words on the pages and videos you open. It also comes as add-ons for Claude, Figma, Canva and Adobe Express, explained below.
 
 ### What stays on your device
 
@@ -283,7 +283,11 @@ Everything BleepLore reads and changes. It looks at the text of the page you hav
 
 ### BleepLore for Claude
 
-BleepLore is also a free add-on for Claude. In Claude Code, it swaps curse words on your own screen, and it keeps your settings, your own word list and the swear-jar count in a file on your computer. In Claude chat, it is a set of written instructions that Claude follows when you ask for a clean version of some text. The add-on does not send anything to us or anyone else. What you write to Claude goes to Anthropic, as it always does, under [Anthropic's privacy policy](https://www.anthropic.com/legal/privacy).
+BleepLore is also a free add-on for Claude. It is a set of written instructions that Claude follows when you turn it on or ask for a clean version of some text. The add-on does not run any code, save anything or send anything to us. What you write to Claude goes to Anthropic, as it always does, under [Anthropic's privacy policy](https://www.anthropic.com/legal/privacy).
+
+### BleepLore for Figma, Canva and Adobe Express
+
+While its panel is open, BleepLore for Figma, Canva and Adobe Express reads the text you select, or the text on the current page, so it can find curse words. It changes that text only when you press a Swap button. All of that happens on your device, and BleepLore does not send your text to us or anyone else. It saves the kind of swap you chose, your own words and the Bible word setting on your device, in the storage that the design tool or your browser gives it. Clearing that storage, such as by clearing your browser's data, erases them. Figma, Canva and Adobe have their own privacy policies for their apps and the designs you keep there.
 
 ### BleepLore Plus
 
