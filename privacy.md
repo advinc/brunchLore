@@ -8,7 +8,7 @@ description: "BrunchLore privacy policy: the site does not use cookies, analytic
 
 # Privacy policy
 
-*Last updated December 24, 2026*
+*Last updated December 25, 2026*
 
 This one policy covers the BrunchLore website and every app published under BrunchLore. Each app has its own section, so you can go straight to the one you use.
 
@@ -161,13 +161,17 @@ The calculator, ruler, compass, sundial, level and angle tool run on the watch. 
 
 Printing uses your device's own print menu. "Report a mistake" opens your own email app with the problem filled in; nothing is sent unless you send that email yourself.
 
+### Tutoring and math questions {#math-tutoring}
+
+"Schedule a free meet" and "Send a math question", on the BoneLore website and the [Lore Concierge](/concierge/#math) page, open your own email app. Nothing is sent unless you send that email yourself. If you do, we see your email address and what you wrote, and we use them only to answer you and arrange tutoring. If we feature your question on BoneLore, we leave out your name and email address. If you are under 18, please have a parent or guardian write to us.
+
 ### Games
 
 Player names and game history stay on your device, and so do your scores, levels and streaks unless you use Game Center. "Copy my result" puts the Daily challenge squares on your clipboard so you can paste them yourself.
 
 **Game Center (optional):** if you are signed in to Apple's Game Center on your iPhone or iPad, the achievements you earn and your best game scores and Daily challenge streak go to Game Center, where other players can see leaderboard scores with your Game Center nickname. The problems you type are never sent. Game Center is run by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
 
-BoneLore is completely free, on the web and in the app. It does not sell anything, so it never asks for payment.
+BoneLore is completely free, on the web and in the app. It does not sell anything, so it never asks for payment. Tutoring with a person is a separate service, arranged by email.
 
 ### Links and videos
 
