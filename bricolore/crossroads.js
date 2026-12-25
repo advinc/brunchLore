@@ -96,7 +96,7 @@ function loreSites(){
 }
 function lorePictures(){
  const ul=el('ul','links');
- (window.LORE||[]).filter(e=>e.img&&e.img.src).forEach(e=>ul.append(el('li',null,el('b',null,String(e.title)),': ',String(e.img.credit||'Credit not listed yet'))));
+ (window.LORE||[]).filter(e=>e.img&&e.img.src).forEach(e=>ul.append(el('li',null,el('b',null,String(e.title)),': ',e.img.link?link(e.img.link,String(e.img.credit)):String(e.img.credit||'Credit not listed yet'))));
  ul.append(el('li','small','Licences: ',link('https://creativecommons.org/publicdomain/mark/1.0/','Public domain'),', ',link('https://creativecommons.org/licenses/by/2.5/','CC BY 2.5'),'.'));
  return ul;
 }

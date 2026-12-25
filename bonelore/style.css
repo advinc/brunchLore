@@ -286,7 +286,8 @@ summary::marker{color:var(--accent);font-size:.8em}
 .banner:not(.home) .tile{aspect-ratio:4/5}
 .bgo{position:absolute;z-index:1;right:24px;bottom:24px;border-radius:999px}
 /* cards of the day */
-.hside,.lore,.wstrip{display:none}
+.hside,.lore,.wstrip,.artline{display:none}
+.pcred a{color:inherit}
 .dcard{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:20px;background:var(--card);padding:16px 18px;color:var(--ink);text-decoration:none;box-shadow:var(--shadow);font:inherit}
 button.dcard,a.dcard{cursor:pointer;transition:transform .12s}button.dcard:hover,a.dcard:hover{transform:translateY(-2px)}
 .dcard.tint{border-color:transparent;box-shadow:none}.dcard.warm{background:var(--pink)}.dcard.cool{background:var(--aqua)}.dcard.sand{background:var(--lilac)}
@@ -295,11 +296,13 @@ button.dcard,a.dcard{cursor:pointer;transition:transform .12s}button.dcard:hover
 .dq{font:700 1.08rem/1.35 Georgia,serif;margin:8px 0}.dcard .gch{min-height:46px;font-size:.95rem;border-width:1.5px}.dwhy:empty{display:none}
 .dcard.pic{padding:0;overflow:hidden}.dcard.pic .tile{aspect-ratio:2.3/1}.dbody{padding:14px 18px 16px}
 .dcard.line1{display:flex;align-items:center;gap:12px}.line1 b{display:block;font-family:Georgia,serif}.line1 .muted{display:block}.demoji{font-size:1.9rem}.dchev{margin-left:auto;font-size:1.6rem;color:var(--accent)}
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.pgrid img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 20%;border-radius:12px;filter:sepia(.15);display:block}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.pgrid figure{margin:0}.pgrid .pcred{margin-top:4px;line-height:1.35}.pgrid img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 20%;border-radius:12px;filter:sepia(.15);display:block}
 .lore2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 10px}.mini{background:var(--card);border-radius:14px;padding:14px;min-width:0}.mini b{font-family:Georgia,serif;font-size:1.08rem;display:block;margin-top:4px}
 .mwho{display:flex;gap:12px;align-items:center;margin-top:8px}.mwho img{width:60px;height:72px;border-radius:12px;object-fit:cover;filter:sepia(.15);flex:none}.meq{overflow-x:auto;padding:10px 0;font-size:1.15rem}
 @media screen and (min-width:700px){
-  .banner{display:block}
+  .banner,.artline{display:block}
+  .artline{margin:-12px 0 16px;line-height:1.5}
+  .cl .artline{margin:-4px 0 10px}
   .big .view>h1,.big .view>p.muted,.big .hmain>.hero,.big .hmain>p.muted{display:none}
   main,.top .in{max-width:1200px}
   main{padding-left:max(22px,env(safe-area-inset-left));padding-right:max(22px,env(safe-area-inset-right))}.top .in{padding-left:22px;padding-right:22px}
@@ -322,11 +325,11 @@ button.dcard,a.dcard{cursor:pointer;transition:transform .12s}button.dcard:hover
 @media screen and (min-width:760px) and (max-width:1000px){.tabs a{padding:8px 11px;font-size:.86rem}.tabs a span{display:none}}
 @media screen and (min-width:820px){
   .big #v-solve.on{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
-  #v-solve>.banner{grid-column:1/-1;margin-bottom:2px}
+  #v-solve>.banner,#v-solve>.artline{grid-column:1/-1;margin-bottom:2px}#v-solve>.artline{margin-top:-10px}
   .hside{grid-template-columns:1fr;margin-top:0}
   /* Wonders: four picture cards, and an open one takes the whole row */
   #v-wonders.on{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-  #v-wonders>.banner,#v-wonders>details[open]{grid-column:1/-1}#v-wonders>.banner{margin-bottom:2px}
+  #v-wonders>.banner,#v-wonders>.artline,#v-wonders>details[open]{grid-column:1/-1}#v-wonders>.artline{margin-block:-10px 0}#v-wonders>.banner{margin-bottom:2px}
   #v-wonders>details.big{margin:0;overflow:hidden}
   #v-wonders>details.big:not([open])>summary{flex-wrap:wrap}#v-wonders>details.big:not([open])>summary::before{display:none}
   #v-wonders>details.big:not([open]) .wstrip{display:flex;gap:3px;flex:1 0 calc(100% + 40px);margin:-18px -20px 12px;height:170px}
@@ -378,7 +381,7 @@ html.site .app-only{display:none!important}
 .cl .hside .pgrid{grid-template-columns:repeat(3,1fr);max-width:260px}.cl details.fold[open]{max-height:min(50vh,430px)}.cl #pt-side>p{display:none}.cl #pt-side>.card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 18px}.cl #pt-side>.card .row{margin:0!important}
 .cl .hdots{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:8px}.cl .hdots button{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}.cl .hdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.cl .hdots .on i{background:var(--accent)}
 .cl .gmode,.cl .gmode:first-child{padding:12px 14px}.cl #v-wonders>details.big:not([open]) .wstrip{height:clamp(80px,15vh,130px)}.cl #v-wonders>details.big[open]{max-height:min(56vh,470px)}.cl #v-wonders:has(>details[open])>details:not([open]) .wstrip{display:none!important}
-.cl #v-solve:has(#out>*)>.banner{display:none}.cl #v-solve:has(#out>*) :is(.keys,.ask>details){display:none}
+.cl #v-solve:has(#out>*)>:is(.banner,.artline){display:none}.cl #v-solve:has(#out>*) :is(.keys,.ask>details){display:none}
 .cl #wsForm>p,.cl #worksheet{display:none}
 }
 .cl .hwrap{min-width:0}@media screen and (max-width:699px){.cl .hwrap{display:none}}

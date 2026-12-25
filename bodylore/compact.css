@@ -58,3 +58,5 @@ header h1{background:linear-gradient(180deg,#fff4d6,#e9b949 85%);-webkit-backgro
 @media(max-width:759px){.rows:not(:has(>[open]))>.half>summary{padding-left:8px;padding-right:6px;gap:7px}.rows:not(:has(>[open]))>.half .tx b{font-size:.86rem}}
 @media(min-width:760px){.rows:not(:has(>[open]))>#private{grid-column:1/-1}}
 @media(max-width:759px){.rows:not(:has(>[open]))>.half .tx b{white-space:normal;line-height:1.1}.rows:not(:has(>[open]))>.half .em{width:28px;flex:0 0 28px;margin:0}}
+
+.artcap{font-size:12px;line-height:1.35;opacity:.85}.artcap a{color:inherit}

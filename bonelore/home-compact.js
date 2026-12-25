@@ -88,8 +88,8 @@
   }
   function peopleCard(n) {
     const free = W.PEOPLE.filter((p) => isFree(p.id));
-    return h('a', { class: 'dcard', href: '#wonders=people' }, eyebrow('Mathematicians', `${W.PEOPLE.length} people`),
-      h('div', { class: 'pgrid' }, [0, 1, 2, 3, 4, 5].map((i) => pick(free, n + i)).map((p) => h('img', { src: `img/people/${p.id}.jpg`, alt: p.name, title: p.name, loading: 'lazy' }))), h('span', { class: 'dgo' }, 'Meet them all →'));
+    return h('div', { class: 'dcard' }, eyebrow('Mathematicians', `${W.PEOPLE.length} people`),
+      h('div', { class: 'pgrid' }, [0, 1, 2, 3, 4, 5].map((i) => pick(free, n + i)).map((p) => h('figure', {}, h('img', { src: `img/people/${p.id}.jpg`, alt: p.name, loading: 'lazy' }), h('figcaption', { class: 'pcred' }, BW.caption(p.id, true))))), h('a', { class: 'dgo', href: '#wonders=people' }, 'Meet them all →'));
   }
   function loreCard(n) {
     const [when, what, url] = pick(W.TIMELINE, n), who = pick(W.PEOPLE, n), eq = pick(W.EQUATIONS, n), credit = P[who.id];
@@ -98,7 +98,7 @@
       h('div', { class: 'lore2' },
         h('div', { class: 'mini' }, eyebrow('Mathematician of the day'),
           h('div', { class: 'mwho' }, credit && h('img', { src: `img/people/${who.id}.jpg`, alt: `Portrait of ${who.name}` }), h('div', {}, h('b', {}, who.name), h('div', { class: 'small muted' }, `${who.years} · ${who.place}`))),
-          h('p', { class: 'small' }, who.did), credit && !isFree(who.id) && h('p', { class: 'muted pcred' }, 'Portrait: ', credit)),
+          h('p', { class: 'small' }, who.did), credit && h('p', { class: 'muted pcred' }, BW.caption(who.id))),
         h('div', { class: 'mini' }, eyebrow('Equation of the day'), h('b', {}, eq.name), h('div', { class: 'meq' }, tex(eq.tex)), h('p', { class: 'small' }, eq.why))),
       h('a', { class: 'small', href: '#wonders' }, 'More in Wonders →'));
   }

@@ -2,7 +2,7 @@
 // A room is any element with data-play. Its script, the words and the marble figure are fetched the first time one opens.
 // Everything a person enters is kept in this browser (localStorage), and nothing is sent anywhere.
 (() => {
-  const BASE = new URL('..', document.currentScript.src).href, V = '?v=1';
+  const BASE = new URL('..', document.currentScript.src).href, V = '?v=2';
   const GUIDES = {   // name, what they say on the Sky, their Trial, minutes
     ares: ['Ares', 'The temple is open. Come to the Trial tonight.', 'Strength', 14], athena: ['Athena', "I have drawn up tonight's plan. Four labors, done well.", 'Form', 13],
     aphrodite: ['Aphrodite', 'Unroll your mat, darling. We move slowly tonight.', 'Mobility', 9], hermes: ['Hermes', 'I am early, as always. Catch up with me at the Trial.', 'Speed', 14],

@@ -30,7 +30,8 @@
     else box.append(h('div', { class: 'tmath' }, tex(id)));
     return box;
   }
-  // Banners use only portraits in the public domain; the others appear with their credit in Wonders and on the day card.
+  // Banners use only portraits in the public domain. The line under each banner says who made them and links to them.
+  const artLine = (ids) => { const own = [...new Set(ids)].filter((id) => P[id]); return own.length ? h('div', { class: 'muted pcred artline noprint' }, 'Portraits: ', own.flatMap((id, i) => [i ? ' · ' : '', BW.caption(id, true)]).flat()) : null; };
   const BANNERS = {
     solve: { tiles: ['golden', 'euler', 'mandelbrot', 'a^2+b^2=c^2', 'sunflower', 'lovelace', 'koch', 'noether', 'ulam', 'e^{i\\pi}+1=0', 'newton', 'lissajous', 'kovalevskaya', 'tiling'] },
     practice: { eyebrow: 'Practice', tiles: ['tiling', 'germain', 'pascal', '3x+5=20', 'koch', 'x^2-9=0', 'gauss'] },
@@ -45,6 +46,8 @@
     const view = $('#v-' + v), b = BANNERS[v], home = v === 'solve';
     const h1 = $('h1', view).textContent, sub = $('p.muted', view).textContent;
     const hour = new Date().getHours(), hello = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+    const line = artLine(b.tiles.concat(v === 'wonders' ? Object.values(STRIPS).flat() : []));
+    if (line) view.prepend(line);
     view.prepend(h('div', { class: 'banner noprint' + (home ? ' home' : '') }, h('div', { class: 'tiles' }, b.tiles.map(tile)),
       h('div', { class: 'btext' },
         h('div', { class: 'eyebrow' }, home ? new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) : b.eyebrow),
@@ -88,8 +91,8 @@
   }
   function peopleCard(n) {
     const free = W.PEOPLE.filter((p) => isFree(p.id));
-    return h('a', { class: 'dcard', href: '#wonders=people' }, eyebrow('Mathematicians', `${W.PEOPLE.length} people`),
-      h('div', { class: 'pgrid' }, [0, 1, 2, 3, 4, 5].map((i) => pick(free, n + i)).map((p) => h('img', { src: `img/people/${p.id}.jpg`, alt: p.name, title: p.name, loading: 'lazy' }))), h('span', { class: 'dgo' }, 'Meet them all →'));
+    return h('div', { class: 'dcard' }, eyebrow('Mathematicians', `${W.PEOPLE.length} people`),
+      h('div', { class: 'pgrid' }, [0, 1, 2, 3, 4, 5].map((i) => pick(free, n + i)).map((p) => h('figure', {}, h('img', { src: `img/people/${p.id}.jpg`, alt: p.name, loading: 'lazy' }), h('figcaption', { class: 'pcred' }, BW.caption(p.id, true))))), h('a', { class: 'dgo', href: '#wonders=people' }, 'Meet them all →'));
   }
   function loreCard(n) {
     const [when, what, url] = pick(W.TIMELINE, n), who = pick(W.PEOPLE, n), eq = pick(W.EQUATIONS, n), credit = P[who.id];
@@ -98,7 +101,7 @@
       h('div', { class: 'lore2' },
         h('div', { class: 'mini' }, eyebrow('Mathematician of the day'),
           h('div', { class: 'mwho' }, credit && h('img', { src: `img/people/${who.id}.jpg`, alt: `Portrait of ${who.name}` }), h('div', {}, h('b', {}, who.name), h('div', { class: 'small muted' }, `${who.years} · ${who.place}`))),
-          h('p', { class: 'small' }, who.did), credit && !isFree(who.id) && h('p', { class: 'muted pcred' }, 'Portrait: ', credit)),
+          h('p', { class: 'small' }, who.did), credit && h('p', { class: 'muted pcred' }, BW.caption(who.id))),
         h('div', { class: 'mini' }, eyebrow('Equation of the day'), h('b', {}, eq.name), h('div', { class: 'meq' }, tex(eq.tex)), h('p', { class: 'small' }, eq.why))),
       h('a', { class: 'small', href: '#wonders' }, 'More in Wonders →'));
   }
@@ -115,7 +118,7 @@
   const wide = window.matchMedia('(min-width:700px)');
   let built = 0;
   function daily(n) {
-    document.querySelectorAll('.banner.home,.hwrap').forEach((x) => x.remove());
+    document.querySelectorAll('.banner.home,#v-solve>.artline,.hwrap').forEach((x) => x.remove());
     banner('solve');
     const view = $('#v-solve');
     const cards = [problemCard(n), patternCard(n), triviaCard(n), loreCard(n), peopleCard(n), gameCard()];
