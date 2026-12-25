@@ -3,7 +3,7 @@
 <title>{{ S.name }}: smells like a good story</title>
 <meta name="description" content="{{ S.description }}">
 <meta name="referrer" content="no-referrer">
-{% if S.app %}<meta name="apple-itunes-app" content="app-id={{ S.app.id }}">
+{% if S.app and S.app.soon != true %}<meta name="apple-itunes-app" content="app-id={{ S.app.id }}">
 {% endif %}<link rel="canonical" href="{{ S.address }}">
 <meta property="og:site_name" content="{{ S.home.name }}">
 <meta property="og:type" content="website">

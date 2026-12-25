@@ -8,8 +8,8 @@ email: hello@brunchlore.com
 kitchen: { name: ButterLore, url: /butterlore/kitchen/ }
 home: { name: BrunchLore, url: / }
 privacy: /privacy/
-# The app on the App Store. Remove this line to hide every link to it.
-app: { id: "6852015154", url: "https://apps.apple.com/us/app/brothlore/id6852015154" }
+# The app on the App Store. While soon is true the pages say it is coming; set it to false once Apple approves it, and every link appears.
+app: { soon: true, id: "6852015154", url: "https://apps.apple.com/us/app/brothlore/id6852015154" }
 colors: { rim: "#ffb457", ink: "#fbf2e4", soft: "#cdbaa0", ground: "#15100c", card: "#231913", line: "#3b2c21", accent: "#ffb457" }
 # The one dish the chef shows off on the table: an id from cooking.yml. What he says is in chef.yml.
 special: { dish: made-at-homie, name: "Chef's special", title: Made at Homie, tagline: "Homie close." }
