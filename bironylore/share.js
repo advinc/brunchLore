@@ -24,12 +24,9 @@ function write(ctx, text, font, size, top, height) {
   return top;
 }
 
-async function bust() {
-  const svg = document.querySelector(".bust svg").cloneNode(true);
-  svg.setAttribute("width", 840);
-  svg.setAttribute("height", 1000);
+async function toast() {
   const image = new Image();
-  image.src = `data:image/svg+xml,${encodeURIComponent(new XMLSerializer().serializeToString(svg))}`;
+  image.src = new URL("icons/toast.webp", import.meta.url);
   await image.decode();
   return image;
 }
@@ -41,7 +38,7 @@ export async function drawPicture({ headline, twist, color }) {
   const ctx = canvas.getContext("2d");
   ctx.fillStyle = color;
   ctx.fillRect(0, 0, W, H);
-  ctx.drawImage(await bust(), W - 560, H - 640, 540, 643);
+  ctx.drawImage(await toast(), W - 590, H - 620, 560, 592);
   ctx.fillStyle = ink;
   const end = write(ctx, headline, { weight: 400, family: "Shrikhand" }, 100, 60, 230);
   write(ctx, twist, { weight: 700, family: '"Space Grotesk"' }, 66, end + 24, H - 640 - end - 40);
