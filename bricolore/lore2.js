@@ -5,7 +5,7 @@ window.LORE.forEach(e=>{if(!e.topic)e.topic='History'});
 window.LORE.push(
 /* ---------------- makeup and perfume: history only (how they were made), no beauty tips ---------------- */
 {id:'kohl',topic:'Makeup and perfume',title:'Kohl in ancient Egypt',when:'About 3100–30 BCE',y:-3100,region:'Africa',kind:'How it was made',
- img:{src:'img/lore/kohl-tube.jpg',alt:'A slim ribbed bronze kohl tube with a small face near the top',credit:'Bronze kohl tube, probably from western Iran rather than Egypt. Los Angeles County Museum of Art, public domain'},
+ img:{src:'img/lore/kohl-tube.jpg',alt:'A slim ribbed bronze kohl tube with a small face near the top',credit:'Bronze kohl tube, western Iran, about 800 to 500 BCE. Los Angeles County Museum of Art, public domain',link:'https://collections.lacma.org/object/4618'},
  text:['Ancient Egyptians, men and women, lined their eyes with dark kohl. Makers ground minerals on stone palettes: black galena (a lead ore) and green malachite (a copper ore). They mixed the powder with fat or oil so it would stick.','Kohl was kept in little tubes and jars of stone, glass or wood, and put on with a thin stick. People believed it protected eyes from the bright desert sun and from illness.'],
  know:'Lead is poisonous, so old-style kohl isn\'t safe. Today the U.S. Food and Drug Administration warns people not to use kohl that contains lead.',
  src:[['FIT Fashion History: Kohl','https://fashionhistory.fitnyc.edu/kohl/'],['U.S. FDA: Kohl, kajal, surma: beware lead poisoning','https://www.fda.gov/cosmetics/products/kohl-kajal-al-kahal-surma-tiro-tozali-or-kwalli-any-name-beware-lead-poisoning']]},
