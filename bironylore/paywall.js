@@ -5,19 +5,11 @@ const COMMONS = "https://commons.wikimedia.org/wiki/File:";
 const WIKI = "https://en.wikipedia.org/wiki/";
 
 // `at` and `phone` are the point of the painting to keep in view, across and down.
-export const PAINTINGS = [
-  { file: "bar", ratio: 1280 / 956, at: [0.5, 0.3], phone: [0.5, 0], alt: "A barmaid with a tired stare behind a marble bar crowded with bottles and oranges",
-    line: "Last call.", why: "In the mirror she's chatting with a customer. To your face, she's closing.",
-    title: "A Bar at the Folies-Bergère", by: "Édouard Manet, 1882, Courtauld Gallery", picture: "Edouard_Manet,_A_Bar_at_the_Folies-Berg%C3%A8re.jpg", about: "A_Bar_at_the_Folies-Berg%C3%A8re" },
-  { file: "cards", ratio: 1280 / 920, at: [0.5, 0.3], phone: [0.3, 0], alt: "Two cheats and a boy playing cards. One cheat hides cards behind his back",
-    line: "You're out of cards. He isn't.", why: "This painting about hidden cards vanished in the 1890s and turned up in 1987.",
-    title: "The Cardsharps", by: "Caravaggio, about 1596, Kimbell Art Museum", picture: "Caravaggio_-_The_Cardsharps_(1596-97)_Kimbell_Art_Museum.jpg", about: "Cardsharps_(Caravaggio)" },
-  { file: "money", ratio: 1280 / 1347, at: [0.5, 0.36], phone: [0.5, 0], alt: "A man weighing coins while his wife looks up from her prayer book to watch",
-    line: "She was praying. Then she heard coins.", why: "The prayer book is still open, and so is the shop.",
-    title: "The Moneylender and His Wife", by: "Quentin Metsys, 1514, Louvre", picture: "Le_pr%C3%AAteur_et_sa_femme_-_Quentin_Metsys_-_Mus%C3%A9e_du_Louvre_Peintures_INV_1444_%3B_MR_821.jpg", about: "The_Money_Changer_and_His_Wife" },
-];
-/** A different painting each day. */
-export const todays = (time = Date.now()) => PAINTINGS[Math.floor(time / 864e5) % PAINTINGS.length];
+export const PAINTING = {
+  file: "bar", ratio: 1280 / 956, at: [0.5, 0.3], phone: [0.5, 0], alt: "A barmaid with a tired stare behind a marble bar crowded with bottles and oranges",
+  line: "Last call.", why: "In the mirror she's chatting with a customer. To your face, she's closing.",
+  title: "A Bar at the Folies-Bergère", by: "Édouard Manet, 1882, Courtauld Gallery", picture: "Edouard_Manet,_A_Bar_at_the_Folies-Berg%C3%A8re.jpg", about: "A_Bar_at_the_Folies-Berg%C3%A8re",
+};
 
 const curly = (text) => text.replace(/'/g, "’");
 
@@ -29,7 +21,7 @@ function el(tag, props = {}, ...children) {
 const out = (href, textContent) => el("a", { href, target: "_blank", rel: "noopener", textContent });
 
 /** Opens the paywall. `unlocked` runs once someone's plan is on. */
-export function openPaywall(plus, { unlocked = () => {}, painting = todays() } = {}) {
+export function openPaywall(plus, { unlocked = () => {}, painting = PAINTING } = {}) {
   const { shop } = plus;
   const { manage, free } = plus.config, plans = shop ? shop.plans : plus.config.plans;
   const status = el("p", { className: "pay-said" });
