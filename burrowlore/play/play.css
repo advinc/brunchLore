@@ -76,3 +76,6 @@
 .web .lv{position:absolute!important;left:50%;top:50%;width:150px;transform:translate(-50%,-50%)}.web .lv .mid.mid{position:static;width:100%;transform:none}.web .lv button{transform:none;max-width:none;padding:0;background:none}
 @media(min-width:760px){.sheetmusic svg{max-height:15vh}.board{height:min(40vh,440px)}}
 @media(min-width:760px){.seeds{transform:scale(1.7)}}
+
+/* The linked caption under the photos. */
+.artcap{margin:14px 0 0;font-size:12.5px;line-height:1.5;color:var(--soft)}.artcap a{color:inherit;font-weight:400;text-decoration:underline;text-underline-offset:2px}.night~.artcap,#goodnight .artcap{color:rgba(255,255,255,.78)}#goodnight .artcap{padding:0 16px}
