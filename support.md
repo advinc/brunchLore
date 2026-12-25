@@ -20,6 +20,8 @@ description: "Help and contact for BrunchLore, the daily history, science and wo
 
 **What is After Hours?** The cheeky side of history: royal affairs, Victorian scandals and odd old words. Witty, never explicit. You can hide it in Settings.
 
+**How does BrothLore work?** Spin the globe or tap a country to see its flag, story and open recipes. Recipes open on the websites that keep them, so you need a connection to read those. What you mark and the photos you add stay on your device.
+
 **Spotted a mistake or need help?** Email [hello@brunchlore.com](mailto:hello@brunchlore.com). Corrections get fixed on the card itself.
 
 </section>

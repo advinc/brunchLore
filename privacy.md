@@ -12,7 +12,7 @@ description: "BrunchLore privacy policy: the site does not use cookies, analytic
 
 This one policy covers the BrunchLore website and every app published under BrunchLore. Each app has its own section, so you can go straight to the one you use.
 
-**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [Trivia](#trivia) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BackyardLore](#backyardlore) · [BodyLore](#bodylore) · [BricoLore](#bricolore) · [BleepLore](#bleeplore) · [BilkLore](#bilklore) · [b'ironyLore](#bironylore) · [Children](#children) · [Contact](#contact)
+**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [Trivia](#trivia) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BackyardLore](#backyardlore) · [BodyLore](#bodylore) · [BricoLore](#bricolore) · [BleepLore](#bleeplore) · [BilkLore](#bilklore) · [BrothLore](#brothlore) · [b'ironyLore](#bironylore) · [Children](#children) · [Contact](#contact)
 
 ## The short version {#short-version}
 
@@ -318,6 +318,18 @@ BilkLore checks name ideas against the public list of US trademarks, in an app, 
 - **Kept on your device:** how many free uses you have had today, and, in the app, the names you ask it to wait for, whether Plus is on sale and whether you have it, so the share panel and keyboard know too. Deleting the app, or clearing your browser's data for the web page, erases them.
 - **BilkLore Plus** is an optional subscription in the app. Apple or Google takes the payment, and we never see your payment details. The web page does not sell anything.
 
+## BrothLore, the open cookbook app {#brothlore}
+
+BrothLore is a bookshelf of free, open cookbooks, in an app and on [its page here](/brothlore/). It does not need an account, show ads, use analytics or track you, and the app does not sell anything.
+
+- **Kept on your device:** the countries and dishes you mark as cooked, your list to cook next, and the photos you add in the app. They stay on your device and in your own backups, and deleting the app deletes them from it. The app sees only the photos you pick, and saves its copy without the photo's location. On the web page, what you mark is kept in your own browser.
+- **Speech:** the app uses the microphone only while you tap it, and turns speech into words on your device. The sound is not saved and we never receive it.
+- **New dishes:** the app downloads a small public list from brunchlore.com. Nothing about you is sent with it; like any website, the server (GitHub Pages) may log the request's IP address.
+- **Books and recipes** open on the websites of the libraries and projects that keep them, such as Project Gutenberg and Wikibooks. Those sites follow their own privacy policies.
+- **Apple Watch:** the countries you have cooked and your list to cook next travel only between your own iPhone and watch.
+- **ButterLore:** "Cook it with Chef de Lore" opens the dish in ButterLore, or in our web kitchen if you do not have the app.
+- **Emails to us (optional):** the email buttons open a draft in your own email app. If you send it, we receive what you wrote and your email address, like any email.
+
 ## b'ironyLore, the irony one {#bironylore}
 
 b'ironyLore is a web page [on this site](/bironylore/) that you can also install as an app from Chrome. You tell it what's ironic, and it answers with a BrunchLore card. It does not need an account, show ads, use analytics or track anyone.
@@ -333,7 +345,7 @@ Our cards and apps link to sources such as Wikipedia, dictionaries, textbooks an
 
 ## Children {#children}
 
-BrunchLore, BowerLore, BoneLore, ButterLore, BurrowLore, BackyardLore, BodyLore and BricoLore do not collect personal information from anyone, including children under 13. BricoLore is made for kids, and asks a grown-up before any link leaves the app. Its optional online runway contest uses Apple's Game Center, which follows the Screen Time limits a grown-up sets. BowerLore is used by parents; a child's real name is never needed, and whatever a parent types stays on the device. BloomLore is not directed to children under 13 and does not knowingly collect information from them.
+BrunchLore, BowerLore, BoneLore, ButterLore, BurrowLore, BackyardLore, BodyLore, BricoLore and BrothLore do not collect personal information from anyone, including children under 13. BricoLore is made for kids, and asks a grown-up before any link leaves the app. Its optional online runway contest uses Apple's Game Center, which follows the Screen Time limits a grown-up sets. BowerLore is used by parents; a child's real name is never needed, and whatever a parent types stays on the device. BloomLore is not directed to children under 13 and does not knowingly collect information from them.
 
 ## Changes {#changes}
 
