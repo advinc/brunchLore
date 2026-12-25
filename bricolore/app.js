@@ -1195,6 +1195,9 @@ $('#rPhoto').addEventListener('change',async e=>{photos=[];$('#rThumbs').innerHT
 const PATNAMES={tee:'T-shirt',longtee:'Long-sleeve top',tunic:'Tunic',dress:'T-shirt dress',skirt:'A-line skirt',gathered:'Gathered skirt',pants:'Pull-on pants',shorts:'Pull-on shorts',hat:'Bucket hat',tote:'Tote bag'};
 const dataBlob=u=>{const[h,b]=u.split(','),bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:h.slice(5,h.indexOf(';'))})};
 function el(tag,txt,cls){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+/* A picture's credit. `link` is the picture's own page, and its name (the words before the first comma or period) carries the link. */
+function imgCredit(box,img){const c=String(img.credit||''),n=c.split(/[,.]/)[0];if(!/^https:\/\//.test(img.link||'')){box.textContent=c;return box}
+ const a=el('a',n);a.href=img.link;a.target='_blank';a.rel='noopener noreferrer';box.append(a,c.slice(n.length));return box}
 function list(items,ordered){const l=el(ordered?'ol':'ul');(Array.isArray(items)?items:[]).filter(Boolean).forEach(s=>l.appendChild(el('li',String(s))));return l}
 function card(title,color,open=true){const d=el('details',null,'card c-'+color);d.open=open;d.appendChild(el('summary',title));const b=el('div',null,'body');d.appendChild(b);return[d,b]}
 function openPattern(p){$('#pType').value=p;drawMeas();location.hash='patterns'}
@@ -1270,7 +1273,7 @@ $('#lTime').addEventListener('click',()=>{loreOrder='time';drawLore()});$('#lAZ'
 $('#loreQ').addEventListener('input',()=>drawLore());
 function loreCard(e){const c=RCOL[e.region]||'indigo',d=el('details',null,'card entry c-'+c);d.id='lore-'+e.id;const s=el('summary');s.appendChild(el('span',String(e.title)));s.appendChild(el('span',String(e.when||''),'when'));d.appendChild(s);
  const b=el('div',null,'body');const p=el('p');p.appendChild(el('span',String(e.kind||'Entry'),'kind'));p.appendChild(el('span',String(e.region||''),'small'));b.appendChild(p);
- if(e.img&&/^img\/lore\/[a-z0-9-]+\.jpg$/.test(e.img.src||'')){const fg=el('figure',null,'loreimg'),im=el('img');im.src=e.img.src;im.alt=String(e.img.alt||'');im.loading='lazy';fg.appendChild(im);fg.appendChild(el('figcaption',String(e.img.credit||''),'small'));b.appendChild(fg)}
+ if(e.img&&/^img\/lore\/[a-z0-9-]+\.jpg$/.test(e.img.src||'')){const fg=el('figure',null,'loreimg'),im=el('img');im.src=e.img.src;im.alt=String(e.img.alt||'');im.loading='lazy';fg.appendChild(im);fg.appendChild(imgCredit(el('figcaption','','small'),e.img));b.appendChild(fg)}
  (e.text||[]).forEach(t=>b.appendChild(el('p',String(t))));
  if(e.draw){const k=el('div',null,'know');k.style.borderColor='var(--red)';k.appendChild(el('b','How to draw it: '));k.appendChild(document.createTextNode(String(e.draw)));b.appendChild(k)}
  if(e.know){const k=el('div',null,'know');k.appendChild(el('b','Did you know? '));k.appendChild(document.createTextNode(String(e.know)));b.appendChild(k)}

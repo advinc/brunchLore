@@ -217,11 +217,25 @@
         h('div', {}, h('div', { class: 'weq' }, tex(p.tex, true)), h('p', {}, p.text), h('p', { class: 'small wlook' }, '👀 ', p.look), links)));
   }
   function initials(n) { return n.replace(/^The /, '').split(/\s+/).filter((x) => /^[A-ZÀ-Ž]/.test(x)).slice(0, 2).map((x) => x[0]).join(''); }
+  /* A portrait's caption: who made it, linked to its page on Wikimedia Commons, and its license. */
+  const LICENSES = { 'CC BY 3.0': 'by/3.0', 'CC BY 4.0': 'by/4.0', 'CC BY-SA 3.0': 'by-sa/3.0', 'CC BY-SA 4.0': 'by-sa/4.0' };
+  function art(id) {
+    const [by = '', license = '', file = ''] = ((window.BL_PORTRAITS || {})[id] || '').split(' \u00b7 ');
+    const name = file.replace(/^Wikimedia Commons: /, ''); if (!name) return null;
+    const maker = by.split('\n')[0].split(' (')[0].replace(/&amp;/g, '&');
+    return { by: !maker || /unknown|auteur:/i.test(maker) ? 'artist unknown' : maker, license, url: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(name) };
+  }
+  // With `named`, the caption starts with who is in the picture. Use it where the name isn't already beside it.
+  function caption(id, named) {
+    const a = art(id); if (!a) return [];
+    const who = named && (W.PEOPLE.find((p) => p.id === id) || {}).name, l = LICENSES[a.license];
+    return [ext(a.url, who ? who.replace(/^The /, '') : 'Portrait'), ', ', a.by, !/public domain|cc0/i.test(a.license) && [', ', l ? ext(`https://creativecommons.org/licenses/${l}/`, a.license) : a.license]].flat().filter(Boolean);
+  }
   function personCard(p, i) {
     const face = h('div', { class: 'face', style: `--fh:${[204, 34, 222, 196, 182, 212][i % 6]}` }, h('span', {}, initials(p.name)));
     const credit = (window.BL_PORTRAITS || {})[p.id];
     if (credit) {
-      const img = h('img', { src: `img/people/${p.id}.jpg`, alt: `Portrait of ${p.name}`, title: credit, loading: 'lazy' });
+      const img = h('img', { src: `img/people/${p.id}.jpg`, alt: `Portrait of ${p.name}`, loading: 'lazy' });
       img.addEventListener('error', () => img.remove()); img.addEventListener('load', () => face.classList.add('has'));
       face.append(img);
     }
@@ -229,7 +243,7 @@
       h('div', { class: 'pbody' }, h('h3', {}, p.name), h('div', { class: 'small muted' }, `${p.years} · ${p.place}`),
         h('div', { class: 'peq' }, tex(p.eq, false)), h('p', { class: 'small' }, p.did),
         h('div', { class: 'small' }, ...p.links.flatMap(([t, u], j) => [j ? ' · ' : '', ext(u, t)]), ' · ', ext(W.brit(p.name.replace(/^The /, '')), 'Britannica')),
-        credit ? h('div', { class: 'small muted pcred' }, 'Portrait: ', credit) : null));
+        credit ? h('div', { class: 'small muted pcred' }, caption(p.id)) : null));
   }
   function build() {
     if (built) return; built = true;
@@ -248,5 +262,5 @@
   // Open patterns are drawn again when the screen turns or the Patterns section opens, since a closed canvas does not have a width.
   function redraw() { document.querySelectorAll('#wPhen details[open]').forEach((d) => { const i = [...d.parentNode.children].indexOf(d); live[i] && live[i](); }); }
   let redrawT; window.addEventListener('resize', () => { clearTimeout(redrawT); redrawT = setTimeout(() => { if (built) redraw(); }, 200); });
-  window.BoneloreWonders = { draw(name, cv, value) { DRAW[name](cv, value, null); }, show(arg) { build(); if (arg) { const d = document.getElementById('wn-' + arg); if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ block: 'center' }), 30); } } } };
+  window.BoneloreWonders = { caption, draw(name, cv, value) { DRAW[name](cv, value, null); }, show(arg) { build(); if (arg) { const d = document.getElementById('wn-' + arg); if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ block: 'center' }), 30); } } } };
 })();
