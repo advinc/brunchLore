@@ -144,6 +144,11 @@
   blurb: "Free, open cookbooks by cuisine"
   url: /brothlore/
   status: live
+  buttons:
+    - label: App Store
+      url: https://apps.apple.com/us/app/brothlore/id6852015154
+    - label: Website
+      url: /brothlore/
 - id: brunchlore-iphone
   kind: brunchlore
   name: BrunchLore
