@@ -286,7 +286,7 @@
       ul.append(el('li', {}, [link(TM.statusUrl(r[1]), {}, [el('span', { class: 'who' }, [el('b', { text: r[0] || r[6] || 'Sound mark ' + r[1] }), el('small', { text: r[7].length > 220 ? r[7].slice(0, 220) + '…' : r[7] })]), el('span', { class: 'pill ' + r[2], text: WORD[r[2]] })])]));
     });
     out(el('h2', { text: hits.length ? 'Sound marks that come close' : 'Nothing close among the US sound marks' }), hits.length ? ul : null,
-      el('p', { class: 'note', text: 'This compares with the written descriptions of ' + all.length.toLocaleString() + ' US sound marks. Many don’t list their notes, and a song can be protected by copyright without being a trademark.' }), sites);
+      el('p', { class: 'note', text: 'This compares with the written descriptions of ' + all.length.toLocaleString() + ' US sound marks. Many don’t list their notes, and a song can be protected by copyright without being a trademark.' }), left(), sites);
   }
 
   // A recording works too. It is opened on the device and only its notes are used.
