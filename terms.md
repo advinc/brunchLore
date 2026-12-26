@@ -49,7 +49,7 @@ These rules apply if you buy BleepLore Plus or BilkLore Plus inside Figma, Canva
 - **What it costs.** BleepLore Plus is $1.99 a month, or $14.99 once. BilkLore Plus is $1.99 a month or $19.99 a year. The $14.99 plan is one payment and does not renew.
 - **Where it works.** Only in the plugin and design tool you bought it for. It does not unlock another design tool, a browser extension, or an app from the App Store or Google Play, and those plans do not unlock it. It does not change your plan with Figma, Canva or Adobe.
 - **Free trials.** Monthly plans start with a free week, and the yearly plan starts with a free month. We ask for a card up front, and it is charged when the trial ends unless you cancel first. Trials are for people who have not had one before.
-- **On your other computers.** In Canva, Plus follows your Canva account. On another computer, press "Check payment" there ("I've paid, check again" in BleepLore). In Figma and Adobe Express, enter your purchase code there. The code works like a ticket, so please don't share or post it.
+- **On your other computers.** In Canva, Plus follows your Canva account. On another computer, press "Check payment" there. In Figma and Adobe Express, enter your purchase code there. The code works like a ticket, so please don't share or post it.
 - **Removing the plugin does not cancel your plan.** Cancel with the Manage button in the plugin, or as explained below.
 
 ## Payments and canceling {#payments}
