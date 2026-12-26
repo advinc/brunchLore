@@ -10,8 +10,9 @@ export const part = ([lead, text]) => make("p", {}, make("b", { textContent: lea
 /**
  * Hangs a curtain in `host`, the framed box. `sides` are the things to read, each { name, title, body }, where body() gives
  * the nodes to show, or a promise of them. `moved` is told whenever the curtain opens, closes or makes room for the painting.
+ * `pull` takes the place of opening it when the tassel is pulled.
  */
-export function hangCurtain(host, { sides, moved = () => {} }) {
+export function hangCurtain(host, { sides, moved = () => {}, pull = null }) {
   const said = make("div", { className: "curtain-words", inert: true, tabIndex: -1 });
   const drapes = ["l", "r"].map((side) => make("i", { className: `drape ${side}`, ariaHidden: "true" }));
   host.append(...drapes, said);
@@ -48,7 +49,7 @@ export function hangCurtain(host, { sides, moved = () => {} }) {
   const shown = () => host.classList.contains("on");
   host.addEventListener("keydown", (event) => { if (event.key === "Escape" && shown()) { event.stopPropagation(); close(); } });
   const cords = hangCords(host, {
-    pull: () => (shown() ? close() : open(sides.length > 1 ? 1 : 0)),
+    pull: () => (shown() ? close() : pull ? pull() : open(sides.length > 1 ? 1 : 0)),
     keep: () => { host.classList.toggle("keep"); say(); moved(); },
   });
   const say = () => cords.show(shown(), host.classList.contains("keep"));

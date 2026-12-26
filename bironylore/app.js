@@ -5,8 +5,7 @@ import { drawDevice, native, onShop, shop } from "./native.js";
 import { loadPages } from "./pages.js";
 import { canPost, loadPosts, offer, once, postable } from "./board.js";
 import { plan } from "./made.js";
-import { openPaywall } from "./paywall.js";
-import { makePlus } from "./plus.js";
+import { onPlus, opened, paywall, plus } from "./gate.js";
 import { addAsks, makeSearch } from "./search.js";
 import { canShare, sharePicture } from "./share.js";
 import { hang, pickGreat } from "./stamps.js";
@@ -100,26 +99,25 @@ function save() {
   try { localStorage.setItem(STORE, JSON.stringify(done)); } catch { /* Still works, just not remembered. */ }
 }
 
-// ---- Free answers and Plus -----------------------------------------------------
+// ---- The free story and Plus -----------------------------------------------------
 
-const plus = makePlus({ shop });
-/** The line under the box: how many free answers are left, once there is a limit. */
+/** The line under the box: whether today's free story is still there, once there is a limit. */
 function drawLeft() {
   const left = plus.left();
-  $("left").hidden = left === Infinity;
+  $("left").hidden = $("oneFree").hidden = left === Infinity;
   if (left === Infinity) return;
-  $("left").replaceChildren(left ? `${left} free ${left === 1 ? "answer" : "answers"} left today. ` : "Today's free answers are gone. ",
-    el("button", { type: "button", textContent: "See Plus", onclick: paywall }));
+  $("oneFree").textContent = left ? "Opening one uses today’s free story." : "You’ve had today’s free story. The next one comes at midnight.";
+  $("left").replaceChildren(left ? "One free story today. " : "You’ve had today’s free story. ",
+    el("button", { type: "button", textContent: "See Plus", onclick: () => paywall() }));
 }
-const paywall = () => openPaywall(plus, { unlocked: drawLeft });
-plus.refresh().then(drawLeft);
-onShop(drawLeft);
+onPlus(drawLeft);
+drawLeft();
 // "See Plus" in the Safari extension opens the app here.
 if (shop && location.hash === "#plus") {
   history.replaceState(null, "", location.pathname);
   const stop = onShop(({ member, plans }) => { if (!plans.length) return; stop(); if (!member) paywall(); });
 }
-if (native) drawDevice($("device"), paywall);
+if (native) drawDevice($("device"), () => paywall());
 
 // ---- Drawing -----------------------------------------------------------------
 
@@ -196,7 +194,11 @@ function drawOffer(chat) {
 function drawChat(chat) {
   const told = chat.turns.length;
   const more = !chat.busy && told < MAX_TURNS;
-  const button = (textContent) => el("button", { type: "button", className: "main", textContent, onclick: () => ask(chat) });
+  const button = (textContent) => {
+    const node = el("button", { type: "button", className: "main", textContent, onclick: () => (plus.left() ? ask(chat) : paywall(() => ask(chat))) });
+    if (!plus.left()) node.append(" ", el("small", { textContent: "with Plus" }));
+    return node;
+  };
   return el("section", { className: "chat" },
     el("p", { className: "said", textContent: `Hey chat, isn’t it ironic that ${curl(chat.say)}` }),
     told > 0 && el("div", { className: "wall" }, ...chat.turns.map((turn, i) => drawTurn(chat, turn, i))),
@@ -241,15 +243,14 @@ function drawHit(item) {
   const { starter, standing, sources = [] } = item._brunchlore;
   const hit = el("details", { className: "hit" }, el("summary", {}, el("span", {}, curl(item.ask ?? item.title), item.kind && el("small", { textContent: item.kind }))));
   // Most are never opened, so the answer is only built when one is.
-  const id = item.page ? null : item.url;
-  const free = !id || item.ask; // Reading pages and the common questions are always free.
+  const id = item.page ?? item.url;
   hit.firstChild.addEventListener("click", (event) => {
-    if (free || hit.open || plus.may(id)) return;
+    if (hit.open || plus.may(id)) return;
     event.preventDefault();
-    paywall();
+    paywall(() => { hit.open = true; });
   });
   hit.addEventListener("toggle", () => {
-    if (!free) { plus.count(id); drawLeft(); }
+    opened(id);
     hit.append(el("div", { className: "answer" },
       standing && el("span", { className: `chip ${standing}`, textContent: { ...STANDINGS, fake: "Fake quote" }[standing] }),
       el("p", { textContent: curl(item.summary) }),
@@ -355,8 +356,8 @@ async function ask(chat) {
   try {
     const turn = await (await lore()).tell(chat.say, chat.turns);
     if (!isLore(turn)) throw new Error("No good lore on that one. Try saying it another way.");
-    // The first card that fits is one of today's free answers. Its twists come with it.
-    if (!chat.turns.length && turn.card && !turn.miss) plus.count(turn.card.url);
+    // One that fits is today's free story, and so is every twist after it.
+    if (turn.card && (chat.turns.length || !turn.miss)) opened(turn.card.url);
     chat.turns.push(turn);
     newest = turn;
     $("stage").classList.toggle("better", chat.turns.length % 2 === 0);
@@ -394,7 +395,7 @@ function remove(chat) {
 function submit(text) {
   const say = trimSay(text);
   if (!say || $("send").disabled) return;
-  if (!plus.left()) return void paywall(); // What they typed stays in the box.
+  if (!plus.left()) return void paywall(() => submit(text)); // What they typed stays in the box.
   const chat = { say, at: Date.now(), turns: [] };
   justAsked.add(chat);
   chats.unshift(chat);
@@ -431,13 +432,18 @@ async function askFromLink() {
 addEventListener("hashchange", askFromLink);
 askFromLink();
 
-// The widget, the watch and the reminder open "#today=" with the address of the day's card. It's always free.
+// The widget, the watch and the reminder open "#today=" with the address of the day's card. It's that day's free story.
 async function openToday() {
   if (!location.hash.startsWith("#today=")) return;
   const url = decodeURIComponent(location.hash.slice(7));
   history.replaceState(null, "", location.pathname + location.search);
   const item = (await loadCards()).items.find((i) => i.url === url);
   if (!item) return;
+  if (!plus.may(url)) return void paywall(() => tellToday(item));
+  opened(url);
+  tellToday(item);
+}
+function tellToday(item) {
   const card = drawTurn({ today: true }, asTurn(item), 0);
   $("today").replaceChildren(card);
   card.scrollIntoView();

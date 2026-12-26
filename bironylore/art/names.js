@@ -178,4 +178,5 @@ export const NAMES = {
   "pbitek": ["Okot p’Bitek", "1931 to 1982"],
   "pratchett": ["Terry Pratchett", "1948 to 2015"],
   "adams": ["Douglas Adams", "1952 to 2001"],
+  "wiredu": ["Kwasi Wiredu", "1931 to 2022"],
 };

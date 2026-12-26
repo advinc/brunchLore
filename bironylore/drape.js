@@ -9,7 +9,7 @@ const cards = [...document.querySelectorAll(".card[id]")].map((card) => {
     rest: [...card.querySelectorAll(".say~*")].filter((node) => !node.matches(".behind, .stamp")), art: card.querySelector(".paint")?.getAttribute("src").match(/([a-z-]+)\.webp/)[1] ?? card.dataset.art };
 });
 const rooms = hangRooms(document.querySelector(".hall"), {
-  label: "On this page",
+  label: "On this page", story: location.pathname.split("/").at(-2),
   rooms: cards.map((c) => ({ id: c.id, name: c.name, art: c.art, groups: [{ items: [{ id: c.id, name: c.name, art: c.art }] }], view: () => [c.row, c.title, c.say] })),
   body(id) { const c = cards.find((x) => x.id === id); return { title: c.title.textContent, nodes: c.rest }; },
 });

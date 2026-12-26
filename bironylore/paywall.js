@@ -1,6 +1,6 @@
 import { onShop } from "./native.js";
 
-// The page people see when today's free answers are used up: a painting in a gold frame, with the plans under it.
+// The page people see when today's free story is used up: a painting in a gold frame, with the plans under it.
 const COMMONS = "https://commons.wikimedia.org/wiki/File:";
 const WIKI = "https://en.wikipedia.org/wiki/";
 
@@ -23,7 +23,7 @@ const out = (href, textContent) => el("a", { href, target: "_blank", rel: "noope
 /** Opens the paywall. `unlocked` runs once someone's plan is on. */
 export function openPaywall(plus, { unlocked = () => {}, painting = PAINTING } = {}) {
   const { shop } = plus;
-  const { manage, free } = plus.config, plans = shop ? shop.plans : plus.config.plans;
+  const { manage } = plus.config, plans = shop ? shop.plans : plus.config.plans;
   const status = el("p", { className: "pay-said" });
   status.setAttribute("role", "status");
   const code = el("input", { type: "text", autocomplete: "off", spellcheck: false, placeholder: "Paste your unlock link" });
@@ -46,13 +46,13 @@ export function openPaywall(plus, { unlocked = () => {}, painting = PAINTING } =
   const dialog = el("dialog", { className: "pay" }, view,
     el("div", { className: "pay-words" },
       el("h2", { id: "pay-title", tabIndex: -1, autofocus: true, textContent: curly(painting.line) }),
-      el("p", {}, `${curly(painting.why)} You’ve had your ${free} free answers today, and ${free} more arrive at midnight. Or stay as long as you like:`),
+      el("p", {}, `${curly(painting.why)} That was today’s free story, and the next one comes at midnight. The gallery is always free. Or have every story:`),
       el("div", { className: "pay-plans" }, ...plans.map((plan) => {
         const link = shop ? el("button", { type: "button", onclick: () => shop.buy(plan.id) }) : out(plan.buy, "");
         link.append(el("b", { textContent: `${plan.price} ${plan.per}` }), el("span", { textContent: plan.note }));
         return link;
       })),
-      shop ? el("p", { className: "pay-small" }, shop.extension ? "Paying opens the b’ironyLore app. " : "", "Unlimited answers. It’s charged to your Apple Account and renews until you cancel. Cancel in your App Store settings at least a day before it renews. ",
+      shop ? el("p", { className: "pay-small" }, shop.extension ? "Paying opens the b’ironyLore app. " : "", "Every story, as many as you like. It’s charged to your Apple Account and renews until you cancel. Cancel in your App Store settings at least a day before it renews. ",
         out("https://www.apple.com/legal/internet-services/itunes/dev/stdeula/", "Terms"), " · ", out("https://brunchlore.com/privacy/#bironylore", "Privacy"))
       : el("p", { className: "pay-small" }, "Renews until you cancel. You pay on Stripe’s page, and sales tax may be added. This plan is for the website and browser extension; the App Store has its own. ",
         out("https://brunchlore.com/terms/#web-plans", "Terms"), " · ", out("https://brunchlore.com/privacy/#web-plans", "Privacy"), " · ", out(manage, "Manage or cancel")),

@@ -1,4 +1,5 @@
 import { curl } from "../deck.js";
+import { door, plus } from "../gate.js";
 import { STANDINGS } from "../lore.js";
 import { canShare, sharePicture } from "../share.js";
 import { hallArt, hang, pickGreat } from "../stamps.js";
@@ -230,6 +231,9 @@ const GAMES = {
   },
 };
 
+// The verdict and your own year have none of our stories in them, so they're always free. Any other game is a story.
+const FREE = ["verdict", "year"];
+
 // The painting at the top of each game.
 const ART = { verdict: "socrates", names: "shakespeare", lie: "democritus", duel: "aeschylus", toast: "plato", chat: "voltaire", passport: "plutarch", year: "murasaki" };
 
@@ -244,6 +248,8 @@ async function open() {
   if (!game) return;
   scrollTo(0, 0);
   const box = $(`game-${game}`).querySelector(".box");
+  const address = `play/index.html#${game}`;
+  if (!FREE.includes(game) && !plus.seen(address)) return box.replaceChildren(el("p", { className: "unread" }, door(address, "Play it", open)));
   try { await GAMES[game](box); } catch { box.replaceChildren("Couldn't load this one. Try again in a moment."); }
 }
 addEventListener("hashchange", open);

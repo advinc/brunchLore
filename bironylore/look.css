@@ -376,11 +376,12 @@ ul.from{padding-left:18px}
   .stage{display:flex;flex-direction:column}#rail{order:1}
   .room .words{width:100%;padding-inline:calc(var(--f) + 14px);padding-bottom:58px}
   .stage>.top{left:calc(var(--f) + 14px);right:calc(var(--f) + 14px);max-width:none;gap:0 10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;bottom:calc(var(--f) + 6px)}
-  .stage>.top .menu{flex-wrap:nowrap;gap:0 12px}.stage>.top .pill{flex:none}
-  .stage>.top .menu a,.stage>.top .pill{font-size:16px;white-space:nowrap}
+  .stage>.top .menu{flex-wrap:nowrap;gap:0 9px}.stage>.top .pill{flex:none}
+  .stage>.top .menu a,.stage>.top .pill{font-size:14.5px;white-space:nowrap}
   .room{min-height:0}
   .face{top:auto;bottom:0}
   .arrow{top:26%}
+  .hall .menu{gap:0 11px;flex-wrap:nowrap}.hall .menu a{font-size:15.5px}
   .hall{--tall:46svh;grid-template-columns:minmax(0,1fr)}.hall .words{order:-1}.hall .home{flex-basis:auto}
   .scene{--tall:210px}
   .sheet>.stamp{--w:80px}
@@ -550,3 +551,10 @@ ul.from{padding-left:18px}
 .curtain-words .row:has(.fake)~blockquote{text-decoration:line-through #e9c98a99 1px}
 .set+.intro,.set~.more{margin-top:34px}
 @media(min-width:701px){.doors{flex-wrap:wrap}}
+
+/* A story that hasn't been read yet: whose it is, and the door to it. The painting beside it is always free. */
+.unread{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px;margin-top:4px}
+.unread[hidden]{display:none}
+.unread b{font:600 22px/1.25 Cormorant,Georgia,serif;color:var(--cream)}
+button>small{font:italic 500 15px/1.2 Cormorant,Georgia,serif;color:var(--soft);margin-left:8px;text-decoration:none;display:inline-block}
+.shut .telling:nth-child(n+3){display:none}

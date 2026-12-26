@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" class="alone">
+<head>
+<meta charset="utf-8">
+<title>Museums and galleries | b'ironyLore</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Museums and art galleries all over the world, on a globe you can turn or in a folded list, each with a link to its own website.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#020b0d" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#030a06" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://brunchlore.com/bironylore/museums/">
+<meta property="og:site_name" content="BrunchLore">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://brunchlore.com/bironylore/museums/">
+<meta property="og:title" content="Museums and galleries">
+<meta property="og:description" content="Museums and art galleries all over the world, on a globe you can turn or in a folded list, each with a link to its own website.">
+<meta property="og:image" content="https://brunchlore.com/bironylore/icons/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="stylesheet" href="../look.css">
+<link rel="stylesheet" href="museums.css">
+<noscript><style>#alone{display:none!important}.alone body{height:auto!important;overflow:auto!important}.alone body>*{visibility:visible!important}</style></noscript>
+</head>
+<body>
+<div id="alone" role="button" tabindex="0" data-art="home" aria-label="The School of Athens, by Raphael. Press Enter for the globe."><div class="alone-box"><img src="../art/whole/home.webp" alt="" draggable="false"></div></div>
+<div class="hall world" data-art="home">
+  <canvas class="sky" aria-hidden="true"></canvas>
+  <canvas class="paint" id="globe" tabindex="0" role="application" aria-label="A globe of museums and galleries. The arrow keys turn it, plus and minus come closer, and Enter picks what is in the middle. Everything on it is in the list too."></canvas>
+  <header class="top">
+    <a class="home" href="../index.html"><img src="../icons/small.webp" alt="">b'ironyLore</a>
+  <nav class="menu" aria-label="b'ironyLore">
+    <a href="../index.html">Ask</a>
+    <a href="../logic/index.html">Logic</a>
+    <a href="../greats/index.html">Greats</a>
+    <a href="../irony/index.html">Irony</a>
+    <a href="../paradoxes/index.html">Paradoxes</a>
+    <a href="../play/index.html">Play</a>
+    <a href="../museums/index.html" aria-current="page">Museums</a>
+  </nav>
+    <a class="pill" href="https://brunchlore.com/">The Spread</a>
+  </header>
+  <div class="words">
+    <div id="title" tabindex="-1"><h1>Museums and galleries</h1></div>
+    <div id="picked" role="status"></div>
+  </div>
+</div>
+<div class="wrap">
+  <main id="page">
+    <label class="ask"><span class="unseen">Find a museum or gallery</span><input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="Museum, city, state or ZIP code"></label>
+    <div id="filters" role="group" aria-label="Filters">
+      <select id="kind" aria-label="Kind"></select>
+      <select id="country" aria-label="Country"></select>
+      <select id="region" aria-label="Region" hidden></select>
+      <select id="town" aria-label="Town" hidden></select>
+      <button type="button" id="clear" hidden>Clear</button>
+      <span class="ways"><button type="button" id="asMap" aria-pressed="true">Map</button><button type="button" id="asList" aria-pressed="false">List</button></span>
+    </div>
+    <p id="note" role="status"></p>
+    <ul id="found" class="names"></ul>
+    <div id="list" hidden></div>
+    <noscript>This page needs JavaScript to unfold the list.</noscript>
+  </main>
+</div>
+<footer class="about foot">
+  <div class="wrap">
+    <p class="legal">Opening picture: <a href="https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg" target="_blank" rel="noopener">The School of Athens</a>, Raphael, 1509 to 1511. Ptolemy, at the lower right, is the one holding a globe.</p>
+    <p class="legal">Names, places and links come from <a href="https://overturemaps.org/" target="_blank" rel="noopener">Overture Maps</a>, December 2026. The sky is drawn from <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">d3-celestial</a>’s star map. Is one missing, closed or wrong? Email <a href="mailto:hello@brunchlore.com">hello@brunchlore.com</a>.</p>
+  </div>
+</footer>
+<script type="module" src="museums.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+/* The museums and galleries: a globe in the frame, or a folded list. */
+.world{--tall:clamp(320px,66svh,720px)}
+.world>.paint{height:var(--tall);left:var(--f);top:var(--f);width:calc(100% - 2*var(--f));mask:none;touch-action:none;outline:0;z-index:1}
+.sky{position:absolute;left:var(--f);top:var(--f);width:calc(100% - 2*var(--f));height:var(--tall);pointer-events:none;mask:linear-gradient(#000 80%,#0000)}
+.world>.paint:focus-visible{outline:1px solid var(--warm);outline-offset:-6px}
+.world .words{min-height:150px;align-self:start}
+.world .top{align-self:start;padding-top:18px}
+.tools{position:absolute;z-index:6;top:calc(var(--f) - 1px);right:calc(var(--f) + clamp(4px,1.2vw,18px) + 46px);display:flex}
+.nearer{position:absolute;z-index:6;right:calc(var(--f) + clamp(4px,1.2vw,18px));top:calc(var(--f) + var(--tall) - 96px);display:grid}
+.nearer button{width:44px;justify-content:center;font:400 30px/1 Cormorant,Georgia,serif;text-decoration:none;color:#e0bd74;opacity:.7}
+.nearer button:hover{opacity:1}
+#picked{min-height:44px}
+#picked p{font-size:16px;font-style:italic;color:var(--soft)}
+.names{list-style:none;padding:0}
+.names a{display:inline-flex;align-items:center;min-height:40px;font:500 18px/1.25 Cormorant,Georgia,serif;text-decoration-color:#0000}
+.names a:hover,.names a:focus-visible{text-decoration-color:var(--warm);color:#fff3d2}
+#picked .names{columns:2;column-gap:26px}
+#picked .names li,#found li{break-inside:avoid}
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#page{padding:20px 0 40px}
+.ask input{width:100%;min-height:54px;border:0;border-radius:0;background:var(--hair) 0 100%/100% 1px no-repeat;color:var(--cream);font:italic 500 24px/1.2 Cormorant,Georgia,serif;padding:6px 0;outline:0;appearance:none}
+.ask input:focus{background-image:linear-gradient(90deg,var(--warm),#0000)}
+.ask input::-webkit-search-cancel-button{appearance:none}
+#filters{display:flex;flex-wrap:wrap;align-items:center;gap:2px 24px;margin-top:10px}
+#filters select{appearance:none;min-height:44px;max-width:min(300px,100%);border:0;border-radius:0;padding:4px 22px 4px 0;color:var(--soft);font:italic 600 19px/1.2 Cormorant,Georgia,serif;cursor:pointer;color-scheme:dark;text-overflow:ellipsis;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23d9b878' stroke-width='1.300'/%3E%3C/svg%3E") 100% 55%/11px no-repeat}
+#filters select:hover{color:var(--cream)}
+#filters option{background:#04120f;color:var(--cream);font-style:normal}
+.ways{display:flex;gap:18px;margin-left:auto}
+.ways button{text-decoration-color:#0000}.ways [aria-pressed=true]{text-decoration-color:var(--warm)}
+/* Letters to jump by, and the way back up. */
+.letters{display:flex;flex-wrap:wrap;margin:2px 0 4px clamp(12px,2.4vw,28px)}
+.letters button{min-width:34px;min-height:40px;justify-content:center;font-size:17px;text-decoration:none}
+#list :is(li,details){scroll-margin-top:58px}
+#list details[open]>summary{position:sticky;top:0;z-index:2}
+#list .stuck{background-color:var(--dark);box-shadow:-90px 0 var(--dark),0 6px 14px #000a}
+#up{position:fixed;z-index:29;right:calc(var(--f) + clamp(4px,1.2vw,18px));bottom:14px;background:radial-gradient(closest-side,#000d 58%,#0000)}
+#note{font-size:16px;font-style:italic;color:var(--soft);margin-top:10px;min-height:24px}
+#found{columns:2 340px;column-gap:34px}
+#found:not(:empty){margin-bottom:22px}
+#found small{color:var(--soft);font-size:15px;margin-left:8px;white-space:normal}
+#found .far{white-space:nowrap}
+/* The list: a continent, a country, a region, a town, each one folded. */
+#list details>summary{display:flex;align-items:center;gap:12px;min-height:50px;cursor:pointer;list-style:none;font:600 24px/1.25 Cormorant,Georgia,serif;background:var(--hair) 0 0/100% 1px no-repeat}
+#list details>summary::after{content:"+";margin-left:auto;font:400 24px/1 Cormorant,Georgia,serif;color:var(--soft)}
+#list details[open]>summary::after{content:"–"}
+#list summary:hover{color:#fff3d2}
+#list summary small{font-size:15px;font-weight:500;color:var(--soft)}
+#list details details{margin-left:clamp(12px,2.4vw,28px)}
+#list details details>summary{font-size:21px;font-weight:500;min-height:46px}
+#list details details details>summary{font-size:19px;font-style:italic;min-height:44px}
+#list .names{columns:3 240px;column-gap:34px;margin:2px 0 16px clamp(12px,2.4vw,28px)}
+#list .names li{break-inside:avoid}
+/* The list keeps only the foot of the frame, with the way back to the globe. */
+.listed .world{--tall:46px}.listed .world .words{min-height:0}
+.listed .world>:is(.paint,.sky),.listed .nearer{display:none}
+@media(max-width:700px){
+  .world{--tall:min(56svh,96vw)}
+  .world .words{order:0;min-height:120px;padding-top:0}
+  .world .top{padding-top:6px}
+  #picked .names{columns:1}
+  .world{align-content:start}
+  #list summary{padding-right:46px}
+}

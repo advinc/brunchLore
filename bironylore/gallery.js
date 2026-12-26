@@ -3,6 +3,7 @@
 // The first painting is in index.html, with the box to ask in, and keeps its words under it so the page still scrolls. The things to tap were cut out of the paintings (art/gallery/o-NAME.webp).
 import { tellAlone } from "./alone.js";
 import { hangCurtain, part, third } from "./curtain.js";
+import { door, onPlus, opened, paywall, plus } from "./gate.js";
 
 const C = "https://commons.wikimedia.org/wiki/File:";
 const W = "https://en.wikipedia.org/wiki/";
@@ -171,6 +172,19 @@ const share = rooms.map(() => 0.69); // How much of the frame the painting keeps
 const step = rooms.map(() => 0);
 const seen = rooms.map(() => null); // Where each painting is hanging right now.
 
+// ---- What is free ----------------------------------------------------------------
+// Every painting, its title and its caption. The story of one is a story like any other: one a day, and the rest with Plus.
+
+const address = (i) => `index.html#painting-${rooms[i].img}`;
+const locked = (i) => !plus.seen(address(i));
+/** Runs `then` once the story of painting `i` may be read. */
+function unlock(i, then) {
+  if (!locked(i)) return then();
+  if (!plus.may(address(i))) return void paywall(then);
+  opened(address(i));
+  then();
+}
+
 // ---- The curtain ---------------------------------------------------------------
 
 const links = (m) => { const p = document.createElement("p"); p.className = "behind"; p.append("Where the stories come from: ", ...m.from.flatMap(([href, textContent], n) => [n ? ", " : "", Object.assign(document.createElement("a"), { href, textContent, target: "_blank", rel: "noopener" })])); return p; };
@@ -179,7 +193,7 @@ const sides = [
   { name: "The story", get title() { return rooms[here].title; }, body: () => [...rooms[here].story.map((s) => part([s[3], s[4]])), links(rooms[here])] },
   { name: "The secret", get title() { return rooms[here].secret[0]; }, body: () => [...rooms[here].secret[1].map(part), links(rooms[here])] },
 ];
-const curtain = hangCurtain(hold, { sides, moved() {
+const curtain = hangCurtain(hold, { sides, pull: () => unlock(here, () => curtain.open(1)), moved() {
   rail.inert = curtain.shown();
   hang();
 } });
@@ -255,6 +269,7 @@ function tell(j) {
   const line = (tag, textContent) => Object.assign(document.createElement(tag), { textContent });
   e.querySelector(".tale").replaceChildren(...(s ? [line("h2", s[3]), line("p", s[4])] : []));
   e.querySelector(".on").textContent = s ? "And then?" : "Look closer";
+  if (locked(0)) e.querySelector(".on").append(" ", line("small", plus.left() ? "today’s free story" : "with Plus"));
   e.querySelector(".off").hidden = !s;
   hang();
 }
@@ -269,11 +284,14 @@ function swiped() {
   prev.disabled = i <= 0;
   next.disabled = i >= rooms.length - 1;
   if (i === here && caption.dataset.of === String(i)) return;
+  arrived(i);
+}
+function arrived(i) {
   here = i;
   caption.dataset.of = i;
   caption.innerHTML = rooms[i].cap.replaceAll("<a ", `<a target="_blank" rel="noopener" `);
   const touch = matchMedia("(pointer:coarse)").matches;
-  hint.textContent = `${i ? (touch ? "Swipe up for the story, or tap" : "Scroll for the story, or click") : (touch ? "Tap" : "Click")} the left, middle or right of the painting`;
+  hint.textContent = `${i ? (touch ? "Swipe up for the story, or tap" : "Scroll for the story, or click") : (touch ? "Tap" : "Click")} the left, middle or right of the painting${!locked(i) ? "" : plus.left() ? ". It’s today’s free story" : ". Stories come with Plus"}`;
   hang();
 }
 
@@ -288,11 +306,11 @@ rail.addEventListener("click", (event) => {
   const { target, clientX: x, clientY: y } = event, i = els.indexOf(target.closest(".room"));
   if (i < 0 || target.closest("a, form, .in, #ideas button:not([data-to])")) return;
   const button = target.closest("button") ?? spotAt(x, y);
-  if (button?.dataset.spot) return show(i, Number(button.dataset.spot));
+  if (button?.dataset.spot) return unlock(i, () => show(i, Number(button.dataset.spot)));
   if (button?.dataset.to) return go(Number(button.dataset.to));
   if (button?.classList.contains("off")) { tell(-1); els[0].querySelector(".on").focus({ preventScroll: true }); return; }
-  if (button?.classList.contains("on")) return tell((open + 1) % rooms[0].story.length);
-  if (!button && y < views[i].getBoundingClientRect().bottom) curtain.open(third(hold.getBoundingClientRect(), x));
+  if (button?.classList.contains("on")) return unlock(0, () => tell((open + 1) % rooms[0].story.length));
+  if (!button && y < views[i].getBoundingClientRect().bottom) unlock(i, () => curtain.open(third(hold.getBoundingClientRect(), x)));
 });
 reels.forEach((reel, i) => {
   if (!reel) return;
@@ -310,7 +328,7 @@ hold.addEventListener("keydown", (event) => {
   if (event.target.closest("textarea") || curtain.shown()) return;
   const by = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
   if (by) { event.preventDefault(); go(Math.max(0, Math.min(rooms.length - 1, here + by))); }
-  else if (event.key === "Enter" && event.target.matches(".reel")) curtain.open(1);
+  else if (event.key === "Enter" && event.target.matches(".reel")) unlock(here, () => curtain.open(1));
 });
 
 // With a mouse: the painting leans a little, the frame catches the light under the part you'd click, and things in the painting wake up.
@@ -337,7 +355,24 @@ tellAlone({
   place: () => ({ box: hold.getBoundingClientRect(), tall: views[here].getBoundingClientRect().height - frameWidth() }),
 });
 
+/** Puts a door under the first words of each painting whose story hasn't been read, in place of the rest of it. */
+function doors() {
+  reels.forEach((reel, i) => {
+    if (!reel) return;
+    els[i].classList.toggle("shut", locked(i));
+    reel.querySelector(".unread")?.remove();
+    if (!locked(i)) return;
+    const line = Object.assign(document.createElement("p"), { className: "unread" });
+    line.append(door(address(i), "Read the story", () => reel.scrollTo({ top: 2 * reel.clientHeight, behavior: still.matches ? "auto" : "smooth" })));
+    reel.querySelectorAll(".in")[0].append(line);
+  });
+  if (!locked(0) || open < 0) tell(open);
+  arrived(here);
+  measure();
+}
+
 swiped();
-tell(-1);
+doors();
+onPlus(doors);
 new ResizeObserver(measure).observe(hold);
 document.fonts?.ready.then(measure);

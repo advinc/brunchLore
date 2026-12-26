@@ -7,6 +7,7 @@ import { biases } from "./biases.js";
 import { rhetoric } from "./rhetoric.js";
 import { lessonReading, shelf } from "./books.js";
 import "../alone.js";
+import { door, plus } from "../gate.js";
 import { hangRooms } from "../rooms.js";
 import { makeRounds } from "./game.js";
 
@@ -96,7 +97,7 @@ function courseView() {
   const row = (href, num, title, note, state) => el("li", {}, el("a", { href },
     el("span", { className: "num", textContent: num }), el("span", {}, el("b", { textContent: title }), note), el("span", { className: "done", textContent: state })));
   return [
-    ...heading("Free logic course", "Ten short lessons on how to be right, and how to spot people who aren't. Each takes about five minutes, or two if you pick the short version. No math, no sign-up, no homework."),
+    ...heading("Logic course", "Ten short lessons on how to be right, and how to spot people who aren't. Each takes about five minutes, or two if you pick the short version. The math and the homework stayed home."),
     el("p", { className: "intro", textContent: finished ? `${finished} of ${lessons.length} lessons done.` : "Start anywhere, but lesson 1 is a good place." }),
     el("ol", { className: "lessons" },
       lessons.map(({ title, hook }, i) => row(`#lesson-${i + 1}`, String(i + 1), title, hook, progress.lessons[i + 1] ? "Done" : "")),
@@ -129,7 +130,8 @@ function drawText({ body, quick }) {
 }
 
 function lessonView(n) {
-  const lesson = lessons[n - 1];
+  const lesson = lessons[n - 1], address = `logic/index.html#lesson-${n}`;
+  if (!plus.seen(address)) return [link("#course", "← All lessons", "crumb"), ...heading(lesson.title, lesson.hook), el("p", { className: "unread" }, door(address, "Take the lesson", show))];
   let left = lesson.quiz.length;
   const answered = () => {
     left -= 1;
@@ -226,10 +228,11 @@ const TRICK_ART = ["heraclitus", "twain", "austen", "cervantes"];
 const RHETORIC_ART = ["epimenides", "shakespeare", "voltaire", "aeschylus", "socrates"];
 const BOOK_ART = ["plato", "murasaki", "plutarch"];
 function roomsView(groups, arts, intro, label, home, more, draw = drawEntry) {
+  const story = draw === drawEntry && "logic"; // The free books stay free.
   const tile = (item) => ({ id: item.id, name: item.name, note: item.aka });
   const all = groups.flatMap((g) => g.items);
   rooms = hangRooms(document.querySelector(".hall"), {
-    label: "Rooms", home,
+    label: "Rooms", home, story,
     rooms: groups.map(({ name, note, items }, i) => ({ id: name, name, note, art: arts[i], groups: [{ items: items.map(tile) }] })),
     body(id) { const item = all.find((it) => it.id === id); return { title: item.name, nodes: [draw(item)] }; },
   });
@@ -300,7 +303,7 @@ const guides = {
     heading("Free books", "Every one of these is free to read. We wrote the course ourselves, and these are where to go when you want the whole meal."), "Find a book", "books", null, drawBook) },
 };
 const views = {
-  course: { title: "Free logic course", view: courseView },
+  course: { title: "Logic course", view: courseView },
   exam: { title: "The final exam", tab: "course", view: examView },
   spot: { title: "Spot the fallacy", view: spotView },
   ...guides,
