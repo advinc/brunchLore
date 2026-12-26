@@ -10,6 +10,7 @@ import { makePlus } from "./plus.js";
 import { addAsks, makeSearch } from "./search.js";
 import { canShare, sharePicture } from "./share.js";
 import { hang, pickGreat } from "./stamps.js";
+import { woken } from "./alone.js";
 import { welcome } from "./welcome.js";
 
 // Somebody who came for one story, from the widget or the address bar, gets it first. The welcome waits for the next time.
@@ -197,7 +198,7 @@ function drawChat(chat) {
   const more = !chat.busy && told < MAX_TURNS;
   const button = (textContent) => el("button", { type: "button", className: "main", textContent, onclick: () => ask(chat) });
   return el("section", { className: "chat" },
-    el("p", { className: "said", textContent: `Hey chat, isn't it ironic that ${chat.say}` }),
+    el("p", { className: "said", textContent: `Hey chat, isn’t it ironic that ${curl(chat.say)}` }),
     told > 0 && el("div", { className: "wall" }, ...chat.turns.map((turn, i) => drawTurn(chat, turn, i))),
     el("div", { className: "after" },
       drawOffer(chat),
@@ -456,10 +457,10 @@ if (plan) {
 
 const inExtension = location.protocol === "chrome-extension:";
 document.documentElement.classList.toggle("app", inExtension || Boolean(native));
-if ((inExtension || native) && !cameFor) welcome({ onPhone: Boolean(native?.phone) });
+if ((inExtension || native) && !cameFor) woken.then(() => welcome({ onPhone: Boolean(native?.phone) }));
 if (native && !native.extension) {
   // The app keeps its own painting up until the first one here can be seen.
-  const first = document.querySelector(".welcome-art, #stage img");
+  const first = document.querySelector(".alone #alone img, #stage img");
   Promise.resolve(first?.decode?.()).catch(() => {}).then(() => requestAnimationFrame(() => requestAnimationFrame(() => native.post({ type: "drawn" }))));
 }
 if (!inArtifact) {

@@ -1,6 +1,7 @@
 // The gallery on the front page: paintings that fill the frame, swiped left and right. Scroll and the story comes up under the
 // painting while it leans in. Click the left, middle or right of it and the curtain draws, with more to read. Some things in them can be tapped.
 // The first painting is in index.html, with the box to ask in, and keeps its words under it so the page still scrolls. The things to tap were cut out of the paintings (art/gallery/o-NAME.webp).
+import { tellAlone } from "./alone.js";
 import { hangCurtain, part, third } from "./curtain.js";
 
 const C = "https://commons.wikimedia.org/wiki/File:";
@@ -141,6 +142,7 @@ const stage = document.getElementById("stage");
 const hold = document.getElementById("hold");
 const rail = document.getElementById("rail");
 const [prev, next, caption, hint] = ["prev", "next", "caption", "hint"].map((id) => document.getElementById(id));
+const across = matchMedia("(min-aspect-ratio:1/1)");
 const still = matchMedia("(prefers-reduced-motion:reduce)");
 const art = (name) => `art/${name}.webp`;
 const WIDE = 1280; // The paintings are laid out this wide, then scaled.
@@ -188,7 +190,8 @@ const curtain = hangCurtain(hold, { sides, moved() {
 function aim(i) {
   const m = rooms[i], W = hold.clientWidth, full = hold.clientHeight, tall = WIDE / m.shape, on = curtain.shown();
   if (on && hold.classList.contains("keep")) {
-    const f = frameWidth(), wide = W > full, w = wide ? W * 0.58 : W, h = wide ? full : full * 0.36, s = Math.min((w - f) / WIDE, (h - f) / tall);
+    const f = frameWidth(), wide = across.matches, // The same rule as the curtain in look.css, or it would cover the painting.
+      w = wide ? W * 0.58 : W, h = wide ? full : full * 0.36, s = Math.min((w - f) / WIDE, (h - f) / tall);
     return { x: f + (w - f - WIDE * s) / 2, y: f + (h - f - tall * s) / 2, s, h: full, p: 0 };
   }
   const reel = reels[i], pos = reel && !on ? reel.scrollTop / reel.clientHeight : 0, p = Math.min(1, pos);
@@ -308,7 +311,6 @@ hold.addEventListener("keydown", (event) => {
   const by = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
   if (by) { event.preventDefault(); go(Math.max(0, Math.min(rooms.length - 1, here + by))); }
   else if (event.key === "Enter" && event.target.matches(".reel")) curtain.open(1);
-  else if (event.key === "Escape") tell(-1);
 });
 
 // With a mouse: the painting leans a little, the frame catches the light under the part you'd click, and things in the painting wake up.
@@ -324,6 +326,16 @@ if (matchMedia("(hover:hover)").matches) {
   });
   hold.addEventListener("pointerleave", () => { lit?.classList.remove("lit"); lit = null; glints.forEach((g) => g.classList.remove("lit")); });
 }
+
+
+// While the paintings are alone on the wall, the page keeps up underneath.
+tellAlone({
+  list: () => rooms.map((m) => m.img),
+  up: () => rooms[here].img,
+  clear: () => { curtain.close(); hold.classList.remove("keep"); },
+  pick(id) { rail.scrollTo({ left: rooms.findIndex((m) => m.img === id) * rail.clientWidth, behavior: "instant" }); swiped(); },
+  place: () => ({ box: hold.getBoundingClientRect(), tall: views[here].getBoundingClientRect().height - frameWidth() }),
+});
 
 swiped();
 tell(-1);

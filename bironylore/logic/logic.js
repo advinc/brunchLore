@@ -6,6 +6,8 @@ import { families } from "./fallacies.js";
 import { biases } from "./biases.js";
 import { rhetoric } from "./rhetoric.js";
 import { lessonReading, shelf } from "./books.js";
+import "../alone.js";
+import { hangRooms } from "../rooms.js";
 import { makeRounds } from "./game.js";
 
 const STORE = "bironylore.logic.v1";
@@ -67,6 +69,21 @@ function drawQuestion({ q, options, answer, why }, title, done, extra) {
     done?.(right);
   }
   box.append(...buttons);
+  return box;
+}
+
+/** Questions one at a time. The next one comes when this one is answered. */
+function oneByOne(list, draw, done) {
+  const box = el("div", { className: "quiz" });
+  function show(i, moved) {
+    const question = draw(list[i], i, (right) => {
+      done(right, list[i]);
+      if (i + 1 < list.length) setTimeout(() => box.append(el("button", { type: "button", className: "main", textContent: "Next question", onclick: () => show(i + 1, true) })));
+    });
+    box.replaceChildren(el("p", { className: "depth", textContent: `${i + 1} of ${list.length}` }), question);
+    if (moved) { question.tabIndex = -1; question.focus({ preventScroll: true }); }
+  }
+  show(0);
   return box;
 }
 
@@ -133,9 +150,9 @@ function lessonView(n) {
       el("p", { textContent: story }), el("p", { className: "twist", textContent: twist }),
       el("div", { className: "acts" }, link(source.url, source.name), also && link(also.url, also.name))), pickGreat(`${story} ${twist}`)),
     el("h2", { textContent: "Your turn" }),
-    el("div", { className: "quiz" }, lesson.quiz.map((q) => drawQuestion(q, null, answered))),
-    el("h2", { textContent: "Read more, free" }),
-    el("ul", { className: "links" }, lessonReading[n - 1].map(([book, part, url]) => el("li", {}, link(url, `${book}: ${part}`)))),
+    oneByOne(lesson.quiz, (q, i, done) => drawQuestion(q, null, done), answered),
+    el("details", { className: "fold" }, el("summary", { textContent: "Read more, free" }),
+      el("ul", { className: "links" }, lessonReading[n - 1].map(([book, part, url]) => el("li", {}, link(url, `${book}: ${part}`))))),
     el("div", { className: "row2" },
       n < lessons.length ? link(`#lesson-${n + 1}`, `Next: ${lessons[n].title}`, "pill main") : link("#exam", "Take the final exam", "pill main"),
       n > 1 && link(`#lesson-${n - 1}`, "Back one", "pill")),
@@ -145,27 +162,29 @@ function lessonView(n) {
 function examView() {
   let score = 0;
   let left = exam.length;
+  const missed = new Set(); // The lessons to look at again.
   const result = el("div");
-  const answered = (right) => {
+  const answered = (right, q) => {
     score += right;
     left -= 1;
+    if (!right) missed.add(q.lesson);
     if (left) return;
     progress.exam = Math.max(progress.exam, score);
     save();
-    result.replaceChildren(drawResult(score));
+    result.replaceChildren(drawResult(score, [...missed].sort((a, b) => a - b)));
     status.textContent += ` That's ${score} out of ${exam.length}.`;
     result.scrollIntoView({ block: "nearest" });
   };
   return [
     link("#course", "← All lessons", "crumb"),
     ...heading("The final exam", `Twelve questions. Get ${PASS} right and you graduate. You can take it as often as you like, which is more than Socrates got.`),
-    el("div", { className: "quiz" }, exam.map((q, i) => drawQuestion(q, `${i + 1}. ${q.q}`, answered,
-      () => el("p", { className: "why" }, link(`#lesson-${q.lesson}`, `From lesson ${q.lesson}: ${lessons[q.lesson - 1].title}`))))),
+    oneByOne(exam, (q, i, done) => drawQuestion(q, null, done,
+      () => el("p", { className: "why" }, link(`#lesson-${q.lesson}`, `From lesson ${q.lesson}: ${lessons[q.lesson - 1].title}`))), answered),
     result,
   ];
 }
 
-function drawResult(score) {
+function drawResult(score, missed) {
   const passed = score >= PASS;
   const again = el("button", { type: "button", className: passed ? "" : "main", textContent: "Take it again", onclick: show });
   const share = passed && canShare && el("button", { type: "button", className: "main", textContent: "Share the diploma" });
@@ -181,7 +200,8 @@ function drawResult(score) {
     el("h2", { textContent: passed ? "Officially logical" : "So close to insufferable" }),
     el("p", { className: "twist", textContent: passed
       ? "You may now correct people at brunch. You won't, because lesson 9 was about charity."
-      : `You need ${PASS}. Each answer above says which lesson to look at again.` }),
+      : `You need ${PASS}. Here is what to look at again.` }),
+    missed.length > 0 && el("ul", { className: "links" }, missed.map((n) => el("li", {}, link(`#lesson-${n}`, `Lesson ${n}: ${lessons[n - 1].title}`)))),
     el("div", { className: "acts" }, share, again)), "aristotle");
 }
 
@@ -189,42 +209,41 @@ function drawResult(score) {
 
 const pair = (name, text) => text && [el("dt", { textContent: name }), el("dd", { textContent: text })];
 
-function drawEntry(item) {
-  const { id, name, aka, what, example, from, say, fair, fix, job, lore, more } = item;
-  const box = el("details", { className: "entry", id: `entry-${id}` },
-    el("summary", {}, el("h3", { textContent: name }), aka && el("small", { textContent: aka })),
-    el("div", { className: "in" },
-      el("p", { textContent: what }),
-      el("p", { className: "eg" }, example, from && el("cite", { textContent: from })),
-      el("dl", {}, [pair("What to say", say), pair("When it's fair", fair), pair("What helps", fix), pair("Why it works", job)].filter(Boolean).map((p) => el("div", {}, p))),
-      lore && drawLore(lore),
-      more && el("p", {}, link(more.href, more.text))));
-  // The address follows what is open, so an entry can be linked to.
-  box.querySelector("summary").addEventListener("click", () => { if (!box.open) history.replaceState(null, "", `#${id}`); });
-  return box;
+function drawEntry({ aka, what, example, from, say, fair, fix, job, lore, more }) {
+  return el("div", { className: "in" },
+    aka && el("p", { className: "depth", textContent: aka }),
+    el("p", { textContent: what }),
+    el("p", { className: "eg" }, example, from && el("cite", { textContent: from })),
+    el("dl", {}, [pair("What to say", say), pair("When it's fair", fair), pair("What helps", fix), pair("Why it works", job)].filter(Boolean).map((p) => el("div", {}, p))),
+    lore && drawLore(lore),
+    more && el("p", {}, link(more.href, more.text)));
 }
 
-function guideView(groups, intro, label, more) {
-  const nothing = el("p", { className: "intro", textContent: "Nothing by that name. Try a plainer word.", hidden: true });
-  const parts = groups.map(({ name, note, items }) => {
-    const entries = items.map((item) => ({ node: drawEntry(item), text: words(item) }));
-    return { entries, node: el("section", { className: "part fam" }, el("h2", { textContent: name }), el("p", { textContent: note }), entries.map((e) => e.node)) };
+// Each group in a guidebook is a room with its own painting.
+const FALLACY_ART = ["democritus", "aristotle", "cervantes", "twain", "lewis-carroll", "epimenides"];
+let rooms;
+const TRICK_ART = ["heraclitus", "twain", "austen", "cervantes"];
+const RHETORIC_ART = ["epimenides", "shakespeare", "voltaire", "aeschylus", "socrates"];
+const BOOK_ART = ["plato", "murasaki", "plutarch"];
+function roomsView(groups, arts, intro, label, home, more, draw = drawEntry) {
+  const tile = (item) => ({ id: item.id, name: item.name, note: item.aka });
+  const all = groups.flatMap((g) => g.items);
+  rooms = hangRooms(document.querySelector(".hall"), {
+    label: "Rooms", home,
+    rooms: groups.map(({ name, note, items }, i) => ({ id: name, name, note, art: arts[i], groups: [{ items: items.map(tile) }] })),
+    body(id) { const item = all.find((it) => it.id === id); return { title: item.name, nodes: [draw(item)] }; },
   });
   const box = el("input", { type: "search", className: "find", placeholder: label, autocomplete: "off" });
   box.setAttribute("aria-label", label);
   box.oninput = () => {
     const want = plain(box.value).split(" ").filter(Boolean);
-    let found = 0;
-    for (const { entries, node } of parts) {
-      for (const e of entries) e.node.hidden = !want.every((w) => e.text.includes(w));
-      const shown = entries.filter((e) => !e.node.hidden).length;
-      node.hidden = shown === 0;
-      found += shown;
-    }
-    nothing.hidden = found > 0;
-    status.textContent = want.length ? `${found} found` : "";
+    if (!want.length) return rooms.find(null);
+    const fits = (item) => want.every((w) => words(item).includes(w));
+    const found = groups.map(({ name, items }) => ({ name, items: items.filter(fits).map(tile) })).filter((g) => g.items.length);
+    rooms.find(found, found.length ? `${all.filter(fits).length} found` : "Nothing by that name. Try a plainer word.");
   };
-  return [...intro, box, nothing, el("div", {}, parts.map((p) => p.node)), more];
+  const [title, ...rest] = intro;
+  return [title, rooms.doors, rooms.set, el("div", { className: "seek" }, box, more), ...rest];
 }
 const plain = (text) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const words = ({ name, aka = "", what, example }) => plain(`${name} ${aka} ${what} ${example}`);
@@ -263,30 +282,27 @@ function spotView() {
 
 // ---- Free books --------------------------------------------------------------------------
 
-function booksView() {
-  return [
-    ...heading("Free books", "Every one of these is free to read. We wrote the course ourselves, and these are where to go when you want the whole meal."),
-    shelf.map(({ name, books }) => el("section", { className: "part" }, el("h2", { textContent: name }),
-      books.map(({ title, by, note, terms, url }) => el("div", { className: "book" }, link(url, title), el("p", { textContent: `${by}. ${note}` }), el("small", { textContent: terms }))))),
-  ];
-}
+const bookRooms = shelf.map(({ name, books }, i) => ({ name, note: `${books.length} to read`, items: books.map((b, n) => ({ ...b, id: `book-${i + 1}-${n + 1}`, name: b.title, aka: b.by, what: b.note, example: "" })) }));
+const drawBook = ({ by, note, terms, url }) => el("div", { className: "in" }, el("p", { className: "depth", textContent: by }), el("p", { textContent: note }),
+  el("p", {}, link(url, "Read it free", "main")), el("p", { className: "behind", textContent: terms }));
 
 // ---- Which page to show ---------------------------------------------------------------------
 
 const guides = {
-  fallacies: { title: "Fallacies", groups: families, view: () => guideView(families,
+  fallacies: { title: "Fallacies", groups: families, view: () => roomsView(families, FALLACY_ART,
     heading("The fallacy guidebook", `${allFallacies.length} bad arguments, named and shamed. Each comes with something to say back, and the times when it's perfectly fair.`),
-    "Find a fallacy, or what they said", el("div", { className: "row2", style: "margin-top:34px" }, link("#spot", "Play Spot the fallacy", "pill main"))) },
-  biases: { title: "Mind tricks", groups: biases, view: () => guideView(biases,
-    heading("Mind tricks", "Cognitive biases, or why smart people believe silly things. Fallacies are what goes wrong in the argument. These go wrong before you open your mouth."), "Find a mind trick") },
-  rhetoric: { title: "Rhetoric", groups: rhetoric, view: () => guideView(rhetoric,
-    heading("How to win an argument", "Rhetoric is making a point land. Logic makes sure that it deserves to. Learn both, and use this half kindly."), "Find a figure of speech") },
+    "Find a fallacy, or what they said", "fallacies", el("div", { className: "row2" }, link("#spot", "Play Spot the fallacy", "pill main"))) },
+  biases: { title: "Mind tricks", groups: biases, view: () => roomsView(biases, TRICK_ART,
+    heading("Mind tricks", "Cognitive biases, or why smart people believe silly things. Fallacies are what goes wrong in the argument. These go wrong before you open your mouth."), "Find a mind trick", "biases") },
+  rhetoric: { title: "Rhetoric", groups: rhetoric, view: () => roomsView(rhetoric, RHETORIC_ART,
+    heading("How to win an argument", "Rhetoric is making a point land. Logic makes sure that it deserves to. Learn both, and use this half kindly."), "Find a figure of speech", "rhetoric") },
+  books: { title: "Free books", groups: bookRooms, view: () => roomsView(bookRooms, BOOK_ART,
+    heading("Free books", "Every one of these is free to read. We wrote the course ourselves, and these are where to go when you want the whole meal."), "Find a book", "books", null, drawBook) },
 };
 const views = {
   course: { title: "Free logic course", view: courseView },
   exam: { title: "The final exam", tab: "course", view: examView },
   spot: { title: "Spot the fallacy", view: spotView },
-  books: { title: "Free books", view: booksView },
   ...guides,
 };
 
@@ -302,10 +318,10 @@ function route() {
   return { tab: "course", ...views.course };
 }
 
-// The painting at the top of each tab.
-const ART = { course: "aristotle", fallacies: "democritus", biases: "heraclitus", rhetoric: "epimenides", spot: "twain", books: "plato" };
+// The painting at the top of the tabs that have no rooms.
+const ART = { course: "aristotle", spot: "twain" };
 
-let first = true;
+let first = true, now = "";
 function show() {
   const { tab, title, view, entry } = route();
   document.title = `${title} · b'ironyLore`;
@@ -313,13 +329,16 @@ function show() {
     if (a.hash === `#${tab}`) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   }
   status.textContent = "";
-  hallArt(ART[tab]);
-  page.replaceChildren(...view().flat().filter(Boolean));
+  if (rooms && now === tab) { if (entry) rooms.open(entry); else rooms.close(); return; }
+  rooms?.remove();
+  rooms = null;
+  now = tab;
+  const parts = view().flat().filter(Boolean);
+  if (!rooms) hallArt(ART[tab]);
+  page.replaceChildren(...parts);
   document.getElementById("title").replaceChildren(page.querySelector("h1")); // The title goes on the painting.
-  const open = entry && document.getElementById(`entry-${entry}`);
-  if (open) open.open = true;
-  if (open) open.scrollIntoView(); else scrollTo(0, 0);
-  if (!first) (open ? open.querySelector("summary") : page).focus({ preventScroll: true });
+  if (rooms && entry) rooms.open(entry); else scrollTo(0, 0);
+  if (!first && !entry) page.focus({ preventScroll: true });
   first = false;
 }
 addEventListener("hashchange", show);

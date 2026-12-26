@@ -2,6 +2,9 @@
 @font-face{font-family:Pinyon;font-display:swap;src:url(fonts/pinyon-latin.woff2) format("woff2")}
 @font-face{font-family:Cormorant;font-weight:300 700;font-display:swap;src:url(fonts/cormorant-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:Cormorant;font-style:italic;font-weight:300 700;font-display:swap;src:url(fonts/cormorant-latin-wght-italic.woff2) format("woff2")}
+/* The rarer accents, as in nān and pāo. A page fetches them only when it shows one. */
+@font-face{font-family:Cormorant;font-weight:300 700;font-display:swap;src:url(fonts/cormorant-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+100-17F,U+1E00-1EFF}
+@font-face{font-family:Cormorant;font-style:italic;font-weight:300 700;font-display:swap;src:url(fonts/cormorant-latin-ext-wght-italic.woff2) format("woff2");unicode-range:U+100-17F,U+1E00-1EFF}
 
 :root{
   color-scheme:light dark;
@@ -414,15 +417,15 @@ ul.from{padding-left:18px}
 
 /* The curtain, in any frame. The painting fades behind it, unless you keep it in view. */
 .drape{display:none;position:absolute;top:0;height:101%;width:50.5%;z-index:2;background:url(art/gallery/curtain.webp) 0 100%/100% 100%;filter:brightness(.8) drop-shadow(0 0 14px #000);transform:scaleX(0);pointer-events:none;transition:transform 1.5s cubic-bezier(.6,.05,.2,1) .15s,width 1s cubic-bezier(.6,.05,.2,1),top 1s cubic-bezier(.6,.05,.2,1),height 1s cubic-bezier(.6,.05,.2,1)}
-.hold .drape,.card.art .drape{display:block}
+.hold .drape,.card.art .drape,.hall .drape{display:block}
 .drape.l{left:0;transform-origin:0 0}.drape.r{right:0;transform-origin:100% 0}
 .on>.drape{transform:none}
 .view,.paint{transition:filter 1.2s}
 .on:not(.keep) .view,.on:not(.keep)>.paint{filter:brightness(.4) saturate(.6)}
-.on .reel,.on .room .words,.on .face,.on>.sheet,.on>.behind,.on>.arrow{opacity:0;pointer-events:none}
+.on .reel,.on .room .words,.on .face,.on>.sheet,.on>.behind,.hold.on>.arrow,.hall.on>.words,.hall.on>.top{opacity:0;pointer-events:none}
 .reel,.room .words,.sheet,.card>.behind{transition:opacity .4s}
 .on .view{position:absolute;inset:0;height:100%!important}.on .room{min-height:var(--full)}
-.card.art::after{z-index:5}
+.card.art::after,.hall::after{z-index:5}
 .card.opens .sheet{cursor:pointer}.card.opens .sheet>*{cursor:auto}
 
 .on .view::after{opacity:0}
@@ -440,11 +443,11 @@ ul.from{padding-left:18px}
   .hold.on.keep>.curtain-words{left:58%;padding-inline:clamp(14px,2vw,30px)}
 }
 @media(min-width:701px){
-  .card.on.keep>.drape.l{transform:scaleX(0)}.card.on.keep>.drape.r{width:44%}
-  .card.on.keep>.curtain-words{left:56%;padding-inline:clamp(14px,2vw,26px)}
-  .card.on.keep>.paint{width:calc(56% - var(--f));left:var(--f);height:100%;object-fit:contain;mask:none}
+  .framed.on.keep>.drape.l{transform:scaleX(0)}.framed.on.keep>.drape.r{width:44%}
+  .framed.on.keep>.curtain-words{left:56%;padding-inline:clamp(14px,2vw,26px)}
+  .framed.on.keep>.paint{width:calc(56% - var(--f));left:var(--f);height:100%;object-fit:contain;mask:none}
 }
-@media(max-aspect-ratio:1/1){
+@media not all and (min-aspect-ratio:1/1){
   .hold.on.keep>.drape{top:36%;height:65%}
   .hold.on.keep>.curtain-words{top:36%;align-content:start}
 }
@@ -455,9 +458,94 @@ ul.from{padding-left:18px}
   .label{grid-area:3/1;padding:0 14px 8px;text-align:left}
   .room{min-height:var(--h)}.room .words{padding-bottom:calc(var(--f) + 10px)}
   .view{min-height:calc(var(--h)*.5)}
-  #ideas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px}#ideas>*{flex:none}
-  .card.on.keep>.drape{top:calc(var(--tall) + var(--f));height:calc(100% - var(--tall) - var(--f) + 6px)}
-  .card.on.keep>.curtain-words{top:calc(var(--tall) + var(--f));align-content:start}
+  #ideas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px;padding-right:44px;mask:linear-gradient(90deg,#000 calc(100% - 60px),#0000 calc(100% - 6px))}#ideas>*{flex:none}
+  .framed.on.keep>.drape{top:calc(var(--tall) + var(--f));height:calc(100% - var(--tall) - var(--f) + 6px)}
+  .framed.on.keep>.curtain-words{top:calc(var(--tall) + var(--f));align-content:start}
   .telling h2{font-size:28px}.telling p,.curtain-words .box{font-size:18px}
   .reads .face{display:none}
 }
+
+/* What works the curtain: small things hung at the top right of the frame, in the frame's own gold. */
+.cords{position:absolute;z-index:6;top:calc(var(--f) - 1px);right:calc(var(--f) + clamp(4px,1.2vw,18px));display:flex;align-items:start;gap:2px}
+.cord{width:44px;height:60px;min-height:0;padding:0;display:grid;place-items:start center;opacity:.8;transition:opacity .4s}
+.cord svg{width:32px;height:48px;fill:#0b0a06a6;stroke:#e0bd74;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 1.5px #000) drop-shadow(0 0 6px #000);transform-origin:50% 0;transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.cord:hover,.cord:focus-visible,.on .cord{opacity:1}
+.cord:hover svg{transform:rotate(5deg)}
+.on .pull svg{transform:translateY(5px)}
+.keep-it[aria-pressed=true] svg{stroke:#ffe2a0}
+.on>.curtain-words{padding-top:56px}
+
+/* A page of rooms: one painting at a time, and under it only the names that belong to it. */
+.rooms-hall{touch-action:pan-y;transition:min-height .8s}
+.rooms-hall>.paint{cursor:pointer}
+.rooms-hall .words{min-height:112px}
+.hall.on>.paint{height:100%;mask:none}
+.hall>.paint.in{animation:up 1.1s ease-out}
+.hall>.arrow{top:calc(var(--f) + var(--tall)/2 - 32px)}
+.arrow.back{left:var(--f)}.arrow.on-to{right:var(--f)}
+.hall.on>.arrow{opacity:.6;top:auto;bottom:calc(var(--f) + 2px);height:44px;z-index:6}
+.doors{display:flex;gap:0 26px;overflow-x:auto;scrollbar-width:none;margin:2px calc(-1*clamp(18px,4vw,32px));padding-inline:clamp(18px,4vw,32px)}
+#page>.doors{max-width:none}
+.doors button{flex:none;font:400 27px/1.2 var(--script);min-height:52px;text-decoration:none;color:var(--soft);opacity:.72}
+.doors [aria-pressed=true]{opacity:1;color:var(--cream);text-decoration:underline var(--warm) 1px;text-underline-offset:9px}
+#page>.set{max-width:none}
+.set>p{font-style:italic;color:var(--soft)}
+.set h3{margin-top:18px;display:flex;align-items:center;gap:10px;min-height:44px}
+.set h3 small{font-size:16px;font-weight:500;color:var(--soft);margin-right:auto}
+.set h3 .slide{width:44px;justify-content:center;font-size:24px;text-decoration:none}
+.line-up{list-style:none;padding:0;margin:0 calc(-1*clamp(18px,4vw,32px));padding-inline:clamp(18px,4vw,32px);display:flex;gap:6px 16px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:clamp(18px,4vw,32px);mask:linear-gradient(90deg,#0000,#000 24px calc(100% - 44px),#0000)}
+.doors::-webkit-scrollbar,.line-up::-webkit-scrollbar{display:none}
+.line-up li{flex:0 0 118px;scroll-snap-align:start}
+.line-up button{display:block;width:100%;height:100%;text-align:center;text-decoration:none;padding:0 0 8px;line-height:1.15}
+.line-up .thumb{width:92px;height:112px;margin:0 auto 4px;font-size:64px;opacity:.6}
+.line-up b{display:block;font-weight:600;font-size:18px;color:var(--cream)}
+.line-up small{display:block;font-size:15px;font-weight:500;margin-top:2px;text-wrap:balance}
+.line-up button:hover b{color:#fff3d2}.line-up button:hover .thumb{opacity:.95}
+.line-up.plain{flex-wrap:wrap;margin-top:10px;mask:none}
+.line-up.plain li{flex:1 1 calc(25% - 16px);max-width:calc(25% - 12px)}
+.line-up.plain button{text-align:left;padding:12px 0;background:var(--hair) 0 0/100% 1px no-repeat}
+.line-up.plain b{font-size:21px}
+.seek{margin-top:34px;padding-top:6px}
+#page>.seek+.intro{margin-top:26px;font-size:19px;color:var(--soft)}
+.seek .filters{margin-top:4px}
+.curtain-words .in{padding:0}
+.curtain-words .in>*+*{margin-top:9px}
+.curtain-words .links a{padding-block:4px}
+@media(max-width:700px){
+  .line-up.plain li{flex-basis:calc(50% - 8px);max-width:calc(50% - 8px)}
+  .seek .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.seek .filters>*{flex:none}
+  .cords{right:calc(var(--f) + 2px)}
+}
+.hall{overflow:clip}
+.curtain-words .twist{font-style:italic;font-weight:600;color:#fff3d2}
+@media(max-width:700px){.line-up .thumb{height:98px;width:82px;font-size:54px}.set h3{margin-top:10px}}
+
+/* The first thing anybody sees: the whole painting in its frame, alone on the wall. */
+#alone{display:none}
+.alone body{overflow:hidden;height:100svh}
+.alone:not(.waking) body>*{visibility:hidden}
+.alone body>#alone{visibility:visible;display:block;position:fixed;inset:0;z-index:50;cursor:pointer;outline:0;touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .65s,background 1s;
+  background:radial-gradient(70% 70% at 50% 45%,color-mix(in srgb,var(--glow) 20%,var(--dark)),var(--dark) 78%)}
+.alone-box{position:absolute;transition:left 1s cubic-bezier(.5,.05,.2,1),top 1s cubic-bezier(.5,.05,.2,1),width 1s cubic-bezier(.5,.05,.2,1),height 1s cubic-bezier(.5,.05,.2,1);box-shadow:0 18px 60px #000c,0 4px 14px #000;background:var(--dark)}
+.alone-box::after{content:"";position:absolute;inset:0;border:var(--f) solid;border-image:url(art/gallery/frame.webp) 100 round;filter:brightness(.84);pointer-events:none}
+.alone-box img{position:absolute;left:var(--f);top:var(--f);width:calc(100% - 2*var(--f));height:var(--art,calc(100% - 2*var(--f)));object-fit:cover;object-position:50% 60%;transition:height 1s cubic-bezier(.5,.05,.2,1)}
+.alone-box .coming{animation:up 1.1s ease-out}
+.waking body>#alone{background:#0000;pointer-events:none}
+.waking .alone-box img{mask:linear-gradient(#000 82%,#0000)}
+#title{outline:0}
+.waking #stage .words,.waking #stage>.top,.waking #stage>.label,.waking .hall>.words,.waking .hall>.top,.waking .hall~*:not(#alone){animation:up 1s 1s both}
+/* The page keeps its own painting hidden until the moving one has landed on it, so there are never two. */
+.waking:not(.woken) :is(#stage,.hall,#just){visibility:hidden}
+.woken body>#alone{opacity:0}
+
+/* Back to just the painting: the little gold picture, in the same corner all the way down the page. */
+#just{position:fixed;z-index:30;top:calc(var(--f) - 1px);right:calc(var(--f) + clamp(4px,1.2vw,18px));opacity:1;background:radial-gradient(closest-side,#000d 58%,#0000);animation:nudge 1.6s 1.4s ease-in-out both}
+@keyframes nudge{0%,100%{transform:none}20%{transform:rotate(7deg)}45%{transform:rotate(-6deg)}70%{transform:rotate(3deg)}}
+#just,#just svg{transform-origin:50% 0}
+#just svg{stroke:#f0cf87;stroke-width:1.5}
+.hold .cords,.hall .cords{right:calc(var(--f) + clamp(4px,1.2vw,18px) + 46px)}
+
+.curtain-words blockquote{margin:10px 0;font:400 clamp(25px,2.5vw,34px)/1.25 var(--script)}
+.curtain-words .row:has(.fake)~blockquote{text-decoration:line-through #e9c98a99 1px}
+.set+.intro,.set~.more{margin-top:34px}
+@media(min-width:701px){.doors{flex-wrap:wrap}}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="alone">
 <head>
 <meta charset="utf-8">
 <title>Play | b'ironyLore</title>
@@ -20,9 +20,11 @@
 <link rel="stylesheet" href="../look.css">
 <link rel="stylesheet" href="../read.css">
 <link rel="stylesheet" href="play.css">
+<noscript><style>#alone{display:none!important}.alone body{height:auto!important;overflow:auto!important}.alone body>*{visibility:visible!important}</style></noscript>
 </head>
 <body class="reading">
-<div class="hall">
+<div id="alone" role="button" tabindex="0" data-art="hurston" aria-label="A painting. Press Enter for the words, or an arrow key for the next one."><div class="alone-box"><img src="../art/whole/hurston.webp" alt="" draggable="false"></div></div>
+<div class="hall" data-art="hurston">
   <img class="paint" src="../art/scenes/hurston.webp" alt="" style="--at:60% 40%">
   <header class="top">
     <a class="home" href="../index.html"><img src="../icons/small.webp" alt="">b'ironyLore</a>
@@ -37,7 +39,7 @@
     <a class="pill" href="https://brunchlore.com/">The Spread</a>
   </header>
   <div class="words">
-    <div id="title"><h1>Play with it</h1><p class="lead">Eight ways to get more out of an ironic world.</p></div>
+    <div id="title" tabindex="-1"><h1>Play with it</h1><p class="lead">Eight ways to get more out of an ironic world.</p></div>
     <p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_Hurricane,_Bahamas.jpg" target="_blank" rel="noopener">Hurricane, Bahamas</a>, Winslow Homer, 1898. Hurston collected folklore in the Bahamas, and a hurricane tears through Their Eyes Were Watching God.</p>
   </div>
 </div>
@@ -109,6 +111,7 @@
     <noscript><p>Turn on JavaScript to play.</p></noscript>
   </main>
 </div>
+<script type="module" src="../alone.js"></script>
 <script type="module" src="play.js"></script>
 </body>
 </html>
