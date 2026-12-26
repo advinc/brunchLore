@@ -88,9 +88,8 @@
   };
 
   /* ---------- the chef ----------
-     fly.js owns the chef: everything inside #v-fly is drawn by BLFly.mount. */
-  routes.chef = routes.fly = () => '<section id="v-fly" class="view"></section>';
-  after.chef = after.fly = (starter) => window.BLFly.mount($('#v-fly'), { starter, pantry: S.pantry, recipes: D.recipes });
+     Chef de Lore, his notes and his swaps are kept out of these public files. This page is where his old links land. */
+  routes.chef = routes.fly = () => page('Chef de Lore', `<div class="plainbox"><p><img src="img/chef-butter-face.webp" alt="" style="width:88px;height:auto;display:block;margin:0 auto 10px"></p><p>The chef has left the free kitchen. He is getting his own table with ButterLore Plus, along with his notes and his ingredient swaps.</p><p>Every recipe, guide and food story here stays free.</p></div>${banner('#cook', '🍳', 'Cook', 'Every recipe, step by step', [C.tomato, C.berry, C.tangerine])}${banner('#guide/methods', '🔥', 'Cooking methods', 'Sauté, sear, braise and more', [C.tangerine, C.butterDeep, C.tomato])}`);
 
   /* ---------- chef showdown ---------- */
   const MODES = {
@@ -205,7 +204,6 @@
     return `<div class="stack tight">${tile('Food through time', '⏳', C.plum, '#history', { wide: 1, photo: h ? 'history:' + h.title : '' })}
       ${Object.keys(COLOR).map((g) => { const l = D.guides.filter((x) => x.group === g); return fold(g, l.length, 'learn:' + g, slide(l.map(guideTile)), false, COLOR[g]); }).join('')}
       ${fold('Watch and read', 6, 'learn:watch', slide(LINKS.map((l) => tile(l[1], l[0], l[3], l[2][0] === '#' ? l[2] : '#sites/' + l[2]))), false, C.butterDeep)}
-      ${fold('Chef tips', window.BL_CHEF_TIPS.length, 'learn:tips', `<div class="plainbox">${pairs(window.BL_CHEF_TIPS)}</div>`, false, C.teal)}
       ${fold('Food stories on BrunchLore', window.BL_CARDS.length, 'learn:cards', rows(window.BL_CARDS.map((c) => link(c[1], '📜', c[0], '', C.plum))), false, C.berry)}</div>`;
   };
   routes.guide = (id) => {
