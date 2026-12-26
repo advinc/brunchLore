@@ -9,6 +9,6 @@ permalink: /:title/
 timezone: America/New_York
 markdown: kramdown
 include: [".well-known"]
-exclude: [README.md, LICENSE, LICENSE-content.md]
+exclude: [README.md, .github, hosting, wrangler.jsonc, .site-out, .wrangler, node_modules, LICENSE, LICENSE-content.md]
 plugins: [jekyll-redirect-from]
 future: true   # publish new cards right away even if their date is later today
