@@ -1,6 +1,6 @@
 // Keeps the app, and BrunchLore's cards once they've been used, so it opens without a connection.
 // Only the front page's pictures are saved up front. The rest are kept as they're seen.
-const CACHE = "bironylore-v30";
+const CACHE = "bironylore-v31";
 const FILES = ["./", "index.html", "look.css", "app.js", "lore.js", "deck.js", "search.js", "pages.js", "featured.json", "config.js", "native.js", "welcome.js", "board.js", "made.js", "plus.js", "paywall.js", "paywall.css", "scrub.js", "house.json", "summaries.json", "share.js", "stamps.js", "gallery.js", "curtain.js", "cords.js", "rooms.js", "alone.js", "drape.js", "art/list.js", "art/scenes.js",
   "art/twain.webp", "art/scenes/home.webp", "art/whole/home.webp", "art/whole/plato.webp", "art/whole/aristotle.webp", "art/whole/sophocles.webp", "art/whole/epimenides.webp", "art/whole/hurston.webp", "art/scenes/twain.webp", "art/gallery/frame.webp", "art/gallery/curtain.webp", "art/gallery/o-hand.webp", "art/gallery/o-man.webp", "art/gallery/o-cap.webp", "art/gallery/o-sky.webp",
   "manifest.webmanifest", "icons/icon-192.png", "icons/small.webp", "icons/toast.webp",
