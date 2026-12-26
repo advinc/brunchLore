@@ -95,7 +95,7 @@
   /* ---------- chef showdown ---------- */
   const MODES = {
     cook: { chip: '🍳 Cook-off', title: '🏆 Chef showdown', sub: "Same mystery basket, same clock. Cook, then score each other's plates.", times: [10, 20, 30, 45], d: 20, c: C.tomato, go: 'Start cooking!', third: '💡 Creativity', hint: 'Use all three. Anything else in the kitchen is fair game.', wins: 'wins the showdown!', tie: 'share the crown', badge: '🏆' },
-    bake: { chip: '🧁 Bake-off', title: '🧁 Bake showdown', sub: "Same mystery basket, same oven clock. Bake, then score each other's treats.", times: [30, 45, 60, 90], d: 45, c: C.plum, go: 'Start baking!', third: '🍰 Bake (rise, crumb, texture)', hint: 'Work all three into your bake. Flour, sugar, butter and eggs are always free.', wins: 'wins the bake-off!', tie: 'share the crown', badge: '🧁' },
+    bake: { chip: '🧁 Bake', title: '🧁 Bake Showdown', sub: "Same mystery basket, same oven clock. Bake, then score each other's treats.", times: [30, 45, 60, 90], d: 45, c: C.plum, go: 'Start baking!', third: '🍰 Bake (rise, crumb, texture)', hint: 'Work all three into your bake. Flour, sugar, butter and eggs are always free.', wins: 'wins the Bake Showdown!', tie: 'share the crown', badge: '🧁' },
     bae: { chip: '💞 Bae', title: '💞 Bae showdown', sub: 'Cook for each other with the same mystery basket, then score each plate with love.', times: [20, 30, 45, 60], d: 30, c: C.berry, go: 'Start cooking for bae!', third: '💘 Romance (the little touches)', hint: 'Use all three, and cook it the way they like it. Plating counts.', wins: 'wins your heart tonight!', tie: 'both win. Obviously. 💕', badge: '💞' }
   };
   let game = null, gameClock = null;
