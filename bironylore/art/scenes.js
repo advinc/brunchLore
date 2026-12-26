@@ -205,4 +205,5 @@ export const SCENES = {
   "adams": { title: "Whalers", by: "J. M. W. Turner, around 1845", why: "In The Hitchhiker’s Guide, a whale has just enough time to wonder what the ground is.", at: "50% 40%", file: "https://www.metmuseum.org/art/collection/search/437854" },
   "amo": { title: "The Adoration of the Magi", by: "Workshop of Cornelis Engebrechtsz., 1515 to 1525", why: "An African king is giving a gift here. Amo was given as one.", at: "50% 40%", file: "https://www.artic.edu/artworks/111441" },
   "rizal": { title: "Costume Plate (Dresses of the Inhabitants of Manilla)", by: "1810", why: "It’s Manila under Spain, 51 years before Rizal was born to write against it.", at: "50% 40%", file: "https://collections.lacma.org/object/49822" },
+  "wiredu": { title: "The First Day of the Yam Custom", by: "Thomas Edward Bowdich, 1819", why: "It’s the great yam festival in Kumasi, the city where Wiredu was born.", at: "60% 45%", file: "https://commons.wikimedia.org/wiki/File:Ashanti_Yam_Ceremony_1817.jpg" },
 };

@@ -6,7 +6,7 @@ const C = "https://commons.wikimedia.org/wiki/File:";
 const cards = (onPhone) => [
   { id: "home", at: "50% 55%", caption: { file: `${C}%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg`, title: "The School of Athens", by: "Raphael, 1509 to 1511" }, toast: true,
     title: "Say what’s ironic.", say: "Finish the line “Hey chat, isn’t it ironic that…” with anything that happened to you." },
-  { id: "socrates", at: "67% 50%", title: "Oh, it gets better.", say: "Back comes a true story in a few lines, with the irony drawn out and a link to more. Swipe for another twist, up to six." },
+  { id: "socrates", at: "67% 50%", title: "Oh, it gets better.", say: "Back comes a true story in a few lines, with the irony drawn out and a link to more. One a day is free." },
   { id: "voltaire", at: "37% 50%", title: "The art talks, too.",
     say: onPhone ? "Swipe up and a painting tells its story. Tap it and the curtain draws. There’s a new one every day on your widget and your wrist." : "Scroll and a painting tells its story. Click it and the curtain draws. Open it again whenever you miss the view." },
 ];

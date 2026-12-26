@@ -92,7 +92,7 @@ async function greats() {
     return button;
   });
   rooms = hangRooms(document.querySelector(".hall"), {
-    label: "When they lived",
+    label: "When they lived", story: "greats",
     rooms: ERAS.map((e) => {
       const here = people.filter((p) => eraOf(p) === e.id);
       return { id: e.id, name: e.name, note: `${here.length} people, ${e.when}`, art: ERA_ART[e.id], groups: byRegion(here) };
@@ -122,7 +122,7 @@ function quoteRooms(entries, arts, home, more = []) {
     .map(([id, name]) => ({ id, name, items: entries.filter((e) => e.standing === id) }));
   const all = [...entries, ...more.flatMap((m) => m.items)];
   rooms = hangRooms(document.querySelector(".hall"), {
-    label: "How far to trust them", home,
+    label: "How far to trust them", home, story: "greats",
     rooms: [...sure, ...more].filter((r) => r.items.length).map(({ id, name, note, items }, i) => ({ id, name, note: note ?? some(items.length), art: arts[i], groups: [{ items: items.map(tile) }] })),
     body(id) { const e = all.find((x) => x.id === id); return { title: e.who, nodes: quoted(e) }; },
   });
