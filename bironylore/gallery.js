@@ -3,6 +3,7 @@
 // The first painting is in index.html, with the box to ask in, and keeps its words under it so the page still scrolls. The things to tap were cut out of the paintings (art/gallery/o-NAME.webp).
 import { tellAlone } from "./alone.js";
 import { hangCurtain, part, third } from "./curtain.js";
+import { fit, full, HEAD, onView, wholeUrl } from "./views.js";
 import { door, onPlus, opened, paywall, plus } from "./gate.js";
 
 const C = "https://commons.wikimedia.org/wiki/File:";
@@ -163,6 +164,12 @@ els.forEach((e, i) => {
   Object.assign(box.style, { width: `${WIDE}px`, height: `${WIDE / rooms[i].shape}px` });
 });
 const views = els.map((e) => e.querySelector(".view"));
+const wholes = views.map((view) => { // The whole painting, for the full gallery on phones.
+  const img = Object.assign(new Image(), { className: "whole-one", alt: "" });
+  img.addEventListener("load", () => measure());
+  view.append(img);
+  return img;
+});
 const boxes = els.map((e) => e.querySelector(".art-in"));
 const reels = els.map((e) => e.querySelector(".reel"));
 let here = 0; // The painting in the frame.
@@ -170,6 +177,7 @@ let open = -1; // The part of the first painting's story that is showing.
 let [mx, my] = [0, 0];
 const share = rooms.map(() => 0.69); // How much of the frame the painting keeps while you read.
 const step = rooms.map(() => 0);
+const hung = rooms.map(() => null); // How big each one hangs whole, in the full gallery on phones.
 const seen = rooms.map(() => null); // Where each painting is hanging right now.
 
 // ---- What is free ----------------------------------------------------------------
@@ -202,17 +210,18 @@ const curtain = hangCurtain(hold, { sides, pull: () => unlock(here, () => curtai
 
 /** Where painting `i` should hang: all of the frame at rest, the top of it while you read, and beside the curtain if you keep it. */
 function aim(i) {
-  const m = rooms[i], W = hold.clientWidth, full = hold.clientHeight, tall = WIDE / m.shape, on = curtain.shown();
+  const m = rooms[i], W = hold.clientWidth, all = hold.clientHeight, tall = WIDE / m.shape, on = curtain.shown();
   if (on && hold.classList.contains("keep")) {
     const f = frameWidth(), wide = across.matches, // The same rule as the curtain in look.css, or it would cover the painting.
-      w = wide ? W * 0.58 : W, h = wide ? full : full * 0.36, s = Math.min((w - f) / WIDE, (h - f) / tall);
-    return { x: f + (w - f - WIDE * s) / 2, y: f + (h - f - tall * s) / 2, s, h: full, p: 0 };
+      w = wide ? W * 0.58 : W, h = wide ? all : all * 0.36, s = Math.min((w - f) / WIDE, (h - f) / tall);
+    return { x: f + (w - f - WIDE * s) / 2, y: f + (h - f - tall * s) / 2, s, h: all, p: 0, w: W, f: 0 };
   }
   const reel = reels[i], pos = reel && !on ? reel.scrollTop / reel.clientHeight : 0, p = Math.min(1, pos);
-  const h = on ? full : reel ? full * (1 - (1 - share[i]) * p) : views[i].clientHeight;
+  const own = !on && hung[i], f = own ? frameWidth() : 0, w = own ? own.w : W;
+  const h = on ? all : own ? own.h : reel ? all * (1 - (1 - share[i]) * p) : views[i].clientHeight;
   const look = on ? null : reel ? m.story[Math.round(pos) - 2] : m.story[open];
-  const [x, y, close] = look ?? [...m.at, 1], s = Math.max(W / WIDE, h / tall) * 1.03 * close, far = (v, low) => Math.min(0, Math.max(low, v));
-  return { x: far(W / 2 - x * WIDE * s + mx * -14, W - WIDE * s), y: far(h / 2 - y * tall * s + my * -10, h - tall * s), s, h, p };
+  const [x, y, close] = look ?? [...m.at, 1], s = Math.max(w / WIDE, h / tall) * 1.03 * close, far = (v, low) => Math.min(0, Math.max(low, v));
+  return { x: f + far(w / 2 - x * WIDE * s + mx * -14, w - WIDE * s), y: f + far(h / 2 - y * tall * s + my * -10, h - tall * s), s, h, p, w, f };
 }
 const frameWidth = () => parseFloat(getComputedStyle(document.querySelector(".frame"), "::after").borderTopWidth) || 20;
 
@@ -223,17 +232,22 @@ function draw() {
   let far = 0;
   for (const k in to) {
     const gap = to[k] - now[k];
-    now[k] += gap * (still.matches || k === "h" || k === "p" ? 1 : 0.075);
+    now[k] += gap * (still.matches || !"xys".includes(k) ? 1 : 0.075);
     far = Math.max(far, Math.abs(gap) * (k === "s" ? 900 : 1));
   }
   // It always covers its space, even while it is still catching up.
   if (!curtain.shown()) {
-    now.s = Math.max(now.s, hold.clientWidth / WIDE, now.h / tall);
-    now.x = Math.min(0, Math.max(hold.clientWidth - WIDE * now.s, now.x));
-    now.y = Math.min(0, Math.max(now.h - tall * now.s, now.y));
+    now.s = Math.max(now.s, now.w / WIDE, now.h / tall);
+    now.x = Math.min(now.f, Math.max(now.f + now.w - WIDE * now.s, now.x));
+    now.y = Math.min(now.f, Math.max(now.f + now.h - tall * now.s, now.y));
   }
   boxes[i].style.transform = `translate(${now.x}px,${now.y}px) scale(${now.s})`;
-  if (reels[i]) { views[i].style.height = `${now.h}px`; els[i].style.setProperty("--p", now.p); }
+  if (hung[i]) {
+    const f = frameWidth(), low = Math.max(HEAD, (hold.clientHeight - hung[i].h - 2 * f) / 2); // In the middle of the wall, and up as they read.
+    views[i].style.cssText = `width:${hung[i].w + 2 * f}px;height:${hung[i].h + 2 * f}px;top:${reels[i] ? low + (HEAD - low) * now.p : 0}px`;
+    els[i].classList.toggle("leans", reels[i] ? now.p > 0.9 : open >= 0);
+  } else views[i].style.cssText = reels[i] ? `height:${now.h}px` : "";
+  if (reels[i]) els[i].style.setProperty("--p", now.p);
   frame = far > 0.3 ? requestAnimationFrame(draw) : 0;
 }
 const hang = () => { frame ||= requestAnimationFrame(draw); };
@@ -241,14 +255,19 @@ const hang = () => { frame ||= requestAnimationFrame(draw); };
 /** Gives the words the room they need, and the painting all the rest. */
 function measure() {
   if (curtain.shown()) return hang();
-  const full = hold.clientHeight;
-  if (!full) return;
-  hold.style.setProperty("--full", `${full}px`); // So the frame keeps its size when the curtain draws.
+  const small = full(), f = frameWidth(), hang1 = (i, tall) => { hung[i] = small ? fit(wholes[i].naturalWidth / wholes[i].naturalHeight || rooms[i].shape, hold.clientWidth - 12 - 2 * f, Math.max(170, tall)) : null; };
+  if (small && !wholes[0].src) wholes.forEach((img, i) => { img.src = wholeUrl(rooms[i].img); });
+  hang1(0, innerHeight * 0.5);
+  views[0].style.cssText = small ? `width:${hung[0].w + 2 * f}px;height:${hung[0].h + 2 * f}px` : ""; // It decides how tall the wall is.
+  const all = hold.clientHeight;
+  if (!all) return;
+  hold.style.setProperty("--full", `${all}px`); // So the frame keeps its size when the curtain draws.
   reels.forEach((reel, i) => {
     if (!reel) return;
     const need = Math.max(...[...reel.querySelectorAll(".in")].map((e) => e.offsetHeight)) + frameWidth() + 34;
-    share[i] = Math.max(0.5, Math.min(0.72, 1 - need / full));
-    reel.style.setProperty("--line", `${full * share[i]}px`);
+    share[i] = Math.max(0.5, Math.min(0.72, 1 - need / all));
+    hang1(i, all - HEAD - need - f);
+    reel.style.setProperty("--line", `${small ? HEAD + hung[i].h + 2 * f : all * share[i]}px`);
     reel.scrollTop = step[i] * reel.clientHeight;
     if (i !== here) seen[i] = null;
   });
@@ -352,7 +371,7 @@ tellAlone({
   up: () => rooms[here].img,
   clear: () => { curtain.close(); hold.classList.remove("keep"); },
   pick(id) { rail.scrollTo({ left: rooms.findIndex((m) => m.img === id) * rail.clientWidth, behavior: "instant" }); swiped(); },
-  place: () => ({ box: hold.getBoundingClientRect(), tall: views[here].getBoundingClientRect().height - frameWidth() }),
+  place: () => (hung[here] ? { box: views[here].getBoundingClientRect(), tall: hung[here].h } : { box: hold.getBoundingClientRect(), tall: views[here].getBoundingClientRect().height - frameWidth() }),
 });
 
 /** Puts a door under the first words of each painting whose story hasn't been read, in place of the rest of it. */
@@ -374,5 +393,6 @@ function doors() {
 swiped();
 doors();
 onPlus(doors);
+onView(() => { curtain.close(); seen.fill(null); measure(); });
 new ResizeObserver(measure).observe(hold);
 document.fonts?.ready.then(measure);

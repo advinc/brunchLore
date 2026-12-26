@@ -9,6 +9,7 @@ export const CORDS = {
   masks: { pull: '<path d="M3 10c5 2.500 11 2.500 16 0 1 9-1.500 17-8 20C4.500 27 2 19 3 10Z"/><path d="M6 16c1-1.300 2.700-1.300 3.700 0M12.300 16c1-1.300 2.700-1.300 3.700 0M6.500 21c2.500 4 6.500 4 9 0-3 1.300-6 1.300-9 0Z"/><path d="M20.500 18c3 .6 6 .2 8.500-1.200 1.500 8.500-1 16.500-6.500 20-4.200-1-7.500-3.800-9-7.300"/><path d="M19.500 24c.8 1 2 1 2.800 0M25 23.300c.8.800 1.800.6 2.500-.4M19.800 31.500c1.700-2.800 4.700-3.200 7-1"/>', keep: GLASSES },
 };
 export const JUST = art(PICTURE);
+export const SWAP = art('<path d="M7 9h18v27H7z"/><path d="M10.500 12.500h11v11h-11z"/><path d="M10.500 27.500h11M10.500 31.500h7"/>');
 const make = (className, onclick) => Object.assign(document.createElement("button"), { type: "button", className, onclick });
 
 /** Hangs the two in `host`. `show(open, kept)` says how the curtain is now. */
