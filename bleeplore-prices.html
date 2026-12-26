@@ -1,0 +1,62 @@
+---
+layout: default
+title: BleepLore Plus prices
+permalink: /bleeplore/prices/
+description: "What BleepLore Plus costs in Canva, Figma and Adobe Express, in your currency."
+---
+<!-- BleepLore's app in Canva links here. The same page as bilklore-prices.html, with BleepLore's plans. Canva wants plans shown in the reader's own currency. The rates come from the European Central Bank
+     by way of patentLore's daily list (index/rates.py there). RATES below is the copy for when that can't be reached. The currency is
+     guessed from the device's time zone and language, on the device, and is not sent or saved. -->
+<style>#cur option { background: #fff; color: #111; }</style>
+<section class="page plug">
+  <h1>BleepLore Plus prices</h1>
+  <p>BleepLore Plus adds seasonal swap packs, starting with Holiday brunch. Everything else in BleepLore is free.</p>
+  <p><label for="cur"><b>Show prices in</b></label><br>
+    <select id="cur" style="font:inherit;max-width:100%;min-height:44px;padding:8px 10px;margin-top:6px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit"><option value="USD">US dollar (USD)</option></select></p>
+  <div aria-live="polite">
+    <h2>Monthly</h2>
+    <p><b id="m">US$1.99 a month</b><br>Free for the first week.</p>
+    <h2>One payment</h2>
+    <p><b id="y">US$14.99 once</b><br>It doesn’t renew.</p>
+    <p id="note">Sales tax may be added where the law asks for it.</p>
+  </div>
+  <h2>How to get it</h2>
+  <p>Open BleepLore in Canva, Figma or Adobe Express, pick “Holiday brunch (Plus)” in the menu and choose a plan. You pay on Stripe’s website, which shows the exact amount before you pay. For the free week we ask for a card up front. Cancel before it ends and you pay nothing. The free week is for your first plan.</p>
+  <p>The monthly plan renews until you cancel. Plus works in the design tool you bought it for, and is separate from your plan with Canva, Figma or Adobe. To cancel, press “Manage BleepLore Plus” there. Read the <a href="/terms/#design-plus">terms and refunds</a>, or write to <a href="mailto:hello@brunchlore.com">hello@brunchlore.com</a>.</p>
+</section>
+<script>
+(function () {
+  "use strict";
+  var MONTH = 1.99, ONCE = 14.99, LIVE = "https://advinc.github.io/patentLore/rates.json";
+  var RATES = {"date":"2026-12-21","usd":{"AUD":1.54264,"BRL":5.67554,"CAD":1.44121,"CHF":0.866443,"CNY":6.70421,"CZK":22.8738,"DKK":6.98207,"EUR":0.933968,"GBP":0.782133,"HKD":7.83039,"HUF":341.272,"IDR":18380.2,"ILS":3.32502,"INR":92.3751,"ISK":127.3,"JPY":161.623,"KRW":1333.26,"MXN":19.9775,"MYR":4.18698,"NOK":9.95003,"NZD":1.86355,"PHP":64.2794,"PLN":4.13309,"RON":4.99561,"SEK":10.5039,"SGD":1.30139,"THB":34.1702,"TRY":51.4381,"ZAR":17.7283}};
+  var LANDS = {AUD:"AU",BRL:"BR",CAD:"CA",CHF:"CH LI",CNY:"CN",CZK:"CZ",DKK:"DK GL FO",EUR:"AT BE BG HR CY EE FI FR DE GR IE IT LV LT LU MT NL PT SK SI ES MC SM VA AD ME XK",GBP:"GB GG JE IM",HKD:"HK",HUF:"HU",IDR:"ID",ILS:"IL",INR:"IN",ISK:"IS",JPY:"JP",KRW:"KR",MXN:"MX",MYR:"MY",NOK:"NO SJ",NZD:"NZ",PHP:"PH",PLN:"PL",RON:"RO",SEK:"SE",SGD:"SG",THB:"TH",TRY:"TR",USD:"US PR",ZAR:"ZA"};
+  // Time zones, by the part after the last slash. A time zone says where someone is, and a language setting often doesn't.
+  var ZONES = {AUD:"Sydney Melbourne Brisbane Perth Adelaide Hobart Darwin Canberra Broken_Hill Lindeman Eucla Lord_Howe",BRL:"Sao_Paulo Bahia Fortaleza Recife Manaus Belem Cuiaba Campo_Grande Porto_Velho Rio_Branco Maceio Araguaina Boa_Vista Santarem Noronha",CAD:"Toronto Vancouver Edmonton Winnipeg Halifax Montreal St_Johns Regina Moncton Whitehorse Yellowknife Glace_Bay",CHF:"Zurich Vaduz",CNY:"Shanghai Urumqi Chongqing",CZK:"Prague",DKK:"Copenhagen Faroe Nuuk Godthab",EUR:"Vienna Brussels Sofia Zagreb Nicosia Tallinn Helsinki Mariehamn Paris Berlin Busingen Athens Dublin Rome Riga Vilnius Luxembourg Malta Amsterdam Lisbon Madeira Azores Bratislava Ljubljana Madrid Canary Ceuta Monaco San_Marino Vatican Andorra Podgorica",GBP:"London Belfast Guernsey Jersey Isle_of_Man",HKD:"Hong_Kong",HUF:"Budapest",IDR:"Jakarta Makassar Jayapura Pontianak",ILS:"Jerusalem Tel_Aviv",INR:"Kolkata Calcutta",ISK:"Reykjavik",JPY:"Tokyo",KRW:"Seoul",MXN:"Mexico_City Monterrey Tijuana Cancun Merida Chihuahua Hermosillo Mazatlan Matamoros Ojinaga Bahia_Banderas Ciudad_Juarez",MYR:"Kuala_Lumpur Kuching",NOK:"Oslo Longyearbyen",NZD:"Auckland Chatham",PHP:"Manila",PLN:"Warsaw",RON:"Bucharest",SEK:"Stockholm",SGD:"Singapore",THB:"Bangkok",TRY:"Istanbul",USD:"New_York Chicago Denver Los_Angeles Phoenix Anchorage Honolulu Detroit Boise Puerto_Rico",ZAR:"Johannesburg"};
+  var $ = function (id) { return document.getElementById(id); }, sel = $("cur");
+  function look(table, what) { return Object.keys(table).find(function (c) { return (" " + table[c] + " ").indexOf(" " + what + " ") >= 0; }); }
+  function guess() {
+    try { var c = look(ZONES, Intl.DateTimeFormat().resolvedOptions().timeZone.split("/").pop()); if (c) return c; } catch (e) {}
+    var region = (navigator.languages || [navigator.language]).map(function (l) { return (/-([A-Z]{2})\b/.exec(l) || [])[1]; }).find(Boolean);
+    return region && look(LANDS, region) || "USD";
+  }
+  function money(n, c) { return new Intl.NumberFormat(navigator.language || "en-US", { style: "currency", currency: c, currencyDisplay: "symbol" }).format(n); }
+  function show() {
+    var c = sel.value, r = RATES.usd[c], us = c === "USD" || !r;
+    $("m").textContent = us ? "US$1.99 a month" : "About " + money(MONTH * r, c) + " a month (US$1.99)";
+    $("y").textContent = us ? "US$14.99 once" : "About " + money(ONCE * r, c) + " once (US$14.99)";
+    var day = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(RATES.date));
+    $("note").textContent = (us ? "" : "Our prices are in US dollars, and these amounts use the European Central Bank’s rates of " + day + ". If you pay in your own currency, Stripe’s rate includes a fee of 2 to 4%. ") + "Sales tax may be added where the law asks for it.";
+  }
+  function fill() {
+    var now = sel.value, name = function (c) { try { return new Intl.DisplayNames("en", { type: "currency" }).of(c) + " (" + c + ")"; } catch (e) { return c; } };
+    var all = Object.keys(RATES.usd).concat("USD").map(function (c) { return [name(c), c]; }).sort(function (a, b) { return a[0] < b[0] ? -1 : 1; });
+    sel.replaceChildren.apply(sel, all.map(function (o) { return new Option(o[0], o[1]); }));
+    sel.value = now; if (!sel.value) sel.value = "USD";
+  }
+  fill(); sel.value = guess(); if (!sel.value) sel.value = "USD";
+  sel.addEventListener("change", show); show();
+  fetch(LIVE, { credentials: "omit", referrerPolicy: "no-referrer" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (r) {
+    if (r && r.usd && r.usd.EUR > 0 && r.date > RATES.date) { RATES = r; fill(); show(); }
+  }).catch(function () { /* then the older rates stay */ });
+})();
+</script>
