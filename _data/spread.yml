@@ -149,9 +149,11 @@
 - id: beforelore
   kind: lore
   name: BeforeLore
-  emoji: "📋"         # stand-in until its icon is picked: then add icon and icon_dark
+  emoji: "🧰"
   color: "#C4281C"
   accent: "#C4281C"
+  icon: /assets/spread/beforelore.png
+  icon_dark: /assets/spread/beforelore-dark.png   # shown when the reader's device is in dark mode
   blurb: "A project planner for people who were never taught how to run a project"
   url: ""            # its page is not up yet: add the address and set status app_soon when it is
   status: soon
