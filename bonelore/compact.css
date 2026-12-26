@@ -1,6 +1,7 @@
 /* BoneLore — shared by the app, privacy and support pages. System fonts only; nothing loads from other sites. */
-:root{--bg:#EFF7FD;--card:#FFFFFF;--ink:#10263A;--muted:#4A5F71;--accent:#0B5C93;--accent-ink:#FFFFFF;--btn:#7CC8F8;--btn-ink:#0E2A40;--warm:#80501A;--good:#286A1D;--bad:#A8340C;--line:#D2E3EF;--chip:#E0EEF8;--code:#E6F1F9;--bar:#7CC8F8;--bar-ink:#0E2A40;--shadow:0 1px 2px rgba(16,38,58,.05),0 8px 24px rgba(16,38,58,.07)}
-@media (prefers-color-scheme:dark){:root{--bg:#0B1A26;--card:#132635;--ink:#EEF6FC;--muted:#AABECE;--accent:#7CC8F8;--accent-ink:#0E2A40;--btn:#7CC8F8;--btn-ink:#0E2A40;--warm:#EBCB9B;--good:#8AD67A;--bad:#FF9A70;--line:#274158;--chip:#1B3347;--code:#172C3E;--bar:#12405F;--bar-ink:#EEF6FC;--shadow:none}}
+/* One look everywhere: the dark blackboard colors, whatever the device is set to. Paper copies print light. */
+:root{color-scheme:dark;--bg:#0B1A26;--card:#132635;--ink:#EEF6FC;--muted:#AABECE;--accent:#7CC8F8;--accent-ink:#0E2A40;--btn:#7CC8F8;--btn-ink:#0E2A40;--warm:#EBCB9B;--good:#8AD67A;--bad:#FF9A70;--line:#274158;--chip:#1B3347;--code:#172C3E;--bar:#12405F;--bar-ink:#EEF6FC;--shadow:none}
+@media print{:root{color-scheme:light;--bg:#EFF7FD;--card:#FFFFFF;--ink:#10263A;--muted:#4A5F71;--accent:#0B5C93;--accent-ink:#FFFFFF;--btn:#7CC8F8;--btn-ink:#0E2A40;--warm:#80501A;--good:#286A1D;--bad:#A8340C;--line:#D2E3EF;--chip:#E0EEF8;--code:#E6F1F9;--bar:#7CC8F8;--bar-ink:#0E2A40;--shadow:0 1px 2px rgba(16,38,58,.05),0 8px 24px rgba(16,38,58,.07)}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 a{color:var(--accent)}button,input,textarea,select{font:inherit;color:inherit}
@@ -271,8 +272,8 @@ summary::marker{color:var(--accent);font-size:.8em}
 }
 
 /* ---------------- Big screens: iPad, Mac and wide windows ---------------- */
-:root{--lilac:#F4E7D0;--aqua:#D3ECFD;--pink:#C2E4FC;--peach:#DDE5FB;--leaf:#D6EFEC}
-@media (prefers-color-scheme:dark){:root{--lilac:#47391F;--aqua:#173A54;--pink:#14486B;--peach:#26376A;--leaf:#16423F}}
+:root{--lilac:#47391F;--aqua:#173A54;--pink:#14486B;--peach:#26376A;--leaf:#16423F}
+@media print{:root{--lilac:#F4E7D0;--aqua:#D3ECFD;--pink:#C2E4FC;--peach:#DDE5FB;--leaf:#D6EFEC}}
 .eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
 /* banner */
 .banner{display:none;position:relative;border-radius:24px;overflow:hidden;margin:4px 0 20px;color:#fff;background:#0B2234;isolation:isolate}
@@ -391,3 +392,7 @@ body.big #v-solve.on,#v-solve.on{display:block}.banner.home{height:104px;min-hei
 @media (max-width:759px){#pt-side>p{display:none}#pt-side>.card{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}#pt-side>.card .row{margin:0!important}#practiceSplit .pane{margin:4px 0}.pane .prob{padding:0}.pane.fold[open]{max-height:calc(40vh - 34px)}#wsForm>p,#worksheet{display:none}}
 @media print{#sheet{max-height:none!important;overflow:visible!important;border:0!important}#out{display:block!important}details.fold[open]{max-height:none;overflow:visible}.hub{display:none}}
 @media screen and (max-width:759px) and (max-height:789px){:is(body:not([data-view]),[data-view=solve],[data-view=more]) .hub:not(#x){grid-template-columns:repeat(4,1fr)}:is(body:not([data-view]),[data-view=solve],[data-view=more]) .hub:not(#x) a{display:flex;font-size:.74rem;padding:5px 3px;text-align:center}:is(body:not([data-view]),[data-view=solve],[data-view=more]) .hub:not(#x) a::after{display:none}.ask .btn{padding:8px 10px;font-size:.92rem}#v-solve .hero{display:none}}
+
+/* Expanded view: a wide window gets a wider page and more math artwork in the picture header. */
+.tiles .xtile{display:none}
+@media screen and (min-width:1400px){main,.top .in{max-width:1560px}.tiles{grid-template-columns:repeat(10,1fr)}.tiles .xtile{display:grid}}

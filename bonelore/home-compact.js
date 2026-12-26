@@ -22,8 +22,8 @@
   /* ---------------- tiles: a pattern drawn here, a portrait, or a line of math ---------------- */
   // Each picture is drawn when it first gets a size, and again when that size changes.
   const seen = new ResizeObserver((all) => all.forEach(({ target: cv }) => { if (cv.clientWidth) cv.paint(); }));
-  function tile(id, i) {
-    const box = h('div', { class: 'tile', style: `--th:${[204, 34, 222, 196, 182, 212, 28][i % 7]}` });
+  function tile(id, i, extra) {
+    const box = h('div', { class: extra ? 'tile xtile' : 'tile', style: `--th:${[204, 34, 222, 196, 182, 212, 28][i % 7]}` });
     const p = W.PHENOMENA.find((x) => x.id === id);
     if (p) { const cv = h('canvas', { 'aria-hidden': 'true' }); box.append(cv); cv.paint = () => BW.draw(p.draw, cv, p.knob.value); seen.observe(cv); }
     else if (P[id]) box.append(h('img', { src: `img/people/${id}.jpg`, alt: '', loading: 'lazy' }));
@@ -32,20 +32,20 @@
   }
   // Banners use only portraits in the public domain; the others appear with their credit in Wonders and on the day card.
   const BANNERS = {
-    solve: { tiles: ['golden', 'euler', 'mandelbrot', 'a^2+b^2=c^2', 'sunflower', 'lovelace', 'koch', 'noether', 'ulam', 'e^{i\\pi}+1=0', 'newton', 'lissajous', 'kovalevskaya', 'tiling'] },
-    practice: { eyebrow: 'Practice', tiles: ['tiling', 'germain', 'pascal', '3x+5=20', 'koch', 'x^2-9=0', 'gauss'] },
-    watch: { eyebrow: 'Lessons', tiles: ['lissajous', 'mandelbrot', 'golden', 'sunflower', 'ulam', 'collatz', 'koch'] },
-    subjects: { eyebrow: 'Free textbooks', tiles: ['sunflower', 'newton', 'golden', 'a^2+b^2=c^2', '\\sin\\theta', 'banneker', 'F=ma'] },
-    calculators: { eyebrow: 'Graphing help', tiles: ['lissajous', 'collatz', 'golden', 'y=x^2', 'pi', 'turing', 'y=\\sin x'] },
-    wonders: { eyebrow: 'Free for everyone, always', tiles: ['mandelbrot', 'golden', 'noether', 'sunflower', 'e^{i\\pi}+1=0', 'archimedes', 'koch'] },
-    game: { eyebrow: 'Game night', tiles: ['tiling', 'sunflower', 'koch', '7\\times 8', 'lissajous', '12\\div 4', 'golden'] },
-    research: { eyebrow: 'Trusted sources', tiles: ['euclid', 'pascal', 'agnesi', '\\zeta(s)', 'riemann', 'ulam', 'johnson'] },
+    solve: { tiles: ['golden', 'euler', 'mandelbrot', 'a^2+b^2=c^2', 'sunflower', 'lovelace', 'koch', 'noether', 'ulam', 'e^{i\\pi}+1=0', 'newton', 'lissajous', 'kovalevskaya', 'tiling'], more: ['gauss', 'collatz', '\\sqrt{2}\\approx 1.414', 'riemann', 'pascal', 'germain'] },
+    practice: { eyebrow: 'Practice', tiles: ['tiling', 'germain', 'pascal', '3x+5=20', 'koch', 'x^2-9=0', 'gauss'], more: ['sunflower', 'descartes', '2x-7=11'] },
+    watch: { eyebrow: 'Lessons', tiles: ['lissajous', 'mandelbrot', 'golden', 'sunflower', 'ulam', 'collatz', 'koch'], more: ['euler', 'tiling', 'pi'] },
+    subjects: { eyebrow: 'Free textbooks', tiles: ['sunflower', 'newton', 'golden', 'a^2+b^2=c^2', '\\sin\\theta', 'banneker', 'F=ma'], more: ['gauss', 'lissajous', 'A=\\pi r^2'] },
+    calculators: { eyebrow: 'Graphing help', tiles: ['lissajous', 'collatz', 'golden', 'y=x^2', 'pi', 'turing', 'y=\\sin x'], more: ['descartes', 'mandelbrot', 'y=2^x'] },
+    wonders: { eyebrow: 'Free for everyone, always', tiles: ['mandelbrot', 'golden', 'noether', 'sunflower', 'e^{i\\pi}+1=0', 'archimedes', 'koch'], more: ['lovelace', 'ulam', 'riemann'] },
+    game: { eyebrow: 'Game night', tiles: ['tiling', 'sunflower', 'koch', '7\\times 8', 'lissajous', '12\\div 4', 'golden'], more: ['pascal', '9\\times 9', 'collatz'] },
+    research: { eyebrow: 'Trusted sources', tiles: ['euclid', 'pascal', 'agnesi', '\\zeta(s)', 'riemann', 'ulam', 'johnson'], more: ['cantor', 'golden', 'leibniz'] },
   };
   function banner(v) {
     const view = $('#v-' + v), b = BANNERS[v], home = v === 'solve';
     const h1 = $('h1', view).textContent, sub = $('p.muted', view).textContent;
     const hour = new Date().getHours(), hello = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
-    view.prepend(h('div', { class: 'banner noprint' + (home ? ' home' : '') }, h('div', { class: 'tiles' }, b.tiles.map(tile)),
+    view.prepend(h('div', { class: 'banner noprint' + (home ? ' home' : '') }, h('div', { class: 'tiles' }, b.tiles.map((id, i) => tile(id, i)), (b.more || []).map((id, i) => tile(id, b.tiles.length + i, true))),
       h('div', { class: 'btext' },
         h('div', { class: 'eyebrow' }, home ? new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) : b.eyebrow),
         h('div', { class: 'btitle', role: 'heading', 'aria-level': '1' }, home ? `${hello}, problem solver.` : h1),
