@@ -42,7 +42,8 @@ a { color: var(--num); }
 .top .spread-menu a.lore:hover .go { background: var(--c); color: #14213D; }
 .spread-menu .lore.duo { padding: 10px 12px; border-radius: 12px; }
 .spread-menu .lore.duo i { grid-row: 1 / span 3; }
-.spread-menu .lore .btns { display: flex; gap: 8px; margin-top: 8px; opacity: 1; }
+.top .spread-menu .lore .btns a { white-space: nowrap; }
+.spread-menu .lore .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; opacity: 1; }
 .top .spread-menu .lore .btns a { display: inline-block; min-height: 0; padding: 6px 12px; border-radius: 999px; background: var(--c); color: #14213D; font-size: 13px; font-weight: 700; text-decoration: none; }
 .top .spread-menu .lore .btns a:hover, .top .spread-menu .lore .btns a:focus-visible { filter: brightness(1.12); }
 .spread-menu .lore.soon { opacity: .75; border-left-style: dashed; }

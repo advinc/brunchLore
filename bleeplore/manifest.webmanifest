@@ -1,0 +1,23 @@
+{
+  "name": "BleepLore",
+  "short_name": "BleepLore",
+  "description": "Bleeps curse words, brunch-style.",
+  "id": "/bleeplore/",
+  "start_url": "/bleeplore/",
+  "scope": "/bleeplore/",
+  "display": "standalone",
+  "background_color": "#FFD54A",
+  "theme_color": "#FFD54A",
+  "icons": [
+    {
+      "src": "img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

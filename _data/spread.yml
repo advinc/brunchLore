@@ -6,6 +6,7 @@
 #   status: live (page is up), app_soon (page is up, app is in publishing), soon (no page yet: shown, not linked)
 #   url: leave empty until the page exists. Paths starting with / are on brunchlore.com.
 #   kind: lore (a sister site) or brunchlore (BrunchLore's own app or social links; apps show only lore + instagram)
+#   buttons, web_label: website only (never in spread.json, so Android wording stays out of the iPhone apps)
 #   hidden: true keeps it off every list (for names that are still a secret)
 - id: bloomlore
   kind: lore
@@ -32,7 +33,7 @@
   buttons:            # app is on the App Store since 2026-12-24
     - label: App Store
       url: https://apps.apple.com/us/app/bonelore/id6848616966
-    - label: Website
+    - label: Android + Chromebook
       url: /bonelore/
 - id: bowerlore
   kind: lore
@@ -120,6 +121,7 @@
   icon: /assets/spread/bleeplore.png
   icon_dark: /assets/spread/bleeplore-dark.png   # shown when the reader's device is in dark mode
   blurb: "Bleeps curse words, brunch-style"
+  web_label: Android + Chromebook demo   # website menu only: the page's demo runs on both, the extension itself does not run on Android phones
   url: /bleeplore/
   status: app_soon
 - id: bironylore
@@ -158,7 +160,7 @@
   buttons:            # website menu shows one BrunchLore row with these two buttons
     - label: App Store
       url: https://apps.apple.com/us/app/brunchlore/id6847823691
-    - label: Android
+    - label: Android + Chromebook
       url: /app/
 - id: brunchlore-android
   kind: brunchlore
