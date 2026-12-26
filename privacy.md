@@ -64,7 +64,7 @@ Your unlock link holds that receipt code, so keep it to yourself. Clearing your 
 
 ### Our host
 
-The site, including the web versions of our apps, is hosted on GitHub Pages. Like any web server, GitHub may record technical details such as your IP address to keep the service running and secure. GitHub's handling of that is described in the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). We don't receive or use those logs.
+The site, including the web versions of our apps, is hosted by Cloudflare. Like any web server, Cloudflare handles technical details such as your IP address to deliver the pages and keep the service running and secure. Its handling of that is described in the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/). We keep our own request logging turned off, and we don't use Cloudflare's visitor analytics script.
 
 ## The BrunchLore iPhone app {#brunchlore-app}
 
@@ -98,7 +98,7 @@ Everything you add to BloomLore: plant names and details, photos, locations you 
 
 - **Apple Weather (WeatherKit) and Apple location services:** the city or place you typed for an outdoor plant, which Apple turns into an approximate location, so BloomLore can log that day's sun, rain and temperature. Handled by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
 - **PubChem** (U.S. National Library of Medicine): the name of a plant compound, such as "linalool", to show its formula and weight. Nothing about you or your plants is sent.
-- **brunchlore.com:** the latest plant guide, lore and photo credits (public files at brunchlore.com/bloomlore/guide/), checked at most every 6 hours. Nothing about you or your plants is sent; like any website, the server (GitHub Pages) may briefly log the request's IP address.
+- **brunchlore.com:** the latest plant guide, lore and photo credits (public files at brunchlore.com/bloomlore/guide/), checked at most every 6 hours. Nothing about you or your plants is sent; like any website, the server (Cloudflare) may briefly log the request's IP address.
 - **Apple App Store:** purchase and subscription information, if you buy BloomLore Plus. Handled by Apple; we never see your payment details.
 - **Game Center (optional):** if you are signed in to Apple's Game Center, your achievements and your Harvests and Watering streak scores go to Game Center, where other players can see leaderboard scores with your Game Center nickname. Handled by Apple.
 - **How-to links:** when you tap a YouTube or wikiHow button, your browser opens a search such as "how to mulch tomato plants". The rest of your plant's record is not in the link.
@@ -115,7 +115,7 @@ Everything you write in BowerLore: children's first names or nicknames, grades, 
 
 ### What leaves your device
 
-Nothing your family writes. BowerLore fetches new lore, state-standards links and Florida species from public files at brunchlore.com/bowerlore/data/, checked at most every 6 hours. Nothing is sent with that request; like any website, the server (GitHub Pages) may briefly log its IP address. Without internet, BowerLore uses the copy it already has. Practice tests are written on the phone, and the Maths wonders pictures are drawn on the phone.
+Nothing your family writes. BowerLore fetches new lore, state-standards links and Florida species from public files at brunchlore.com/bowerlore/data/, checked at most every 6 hours. Nothing is sent with that request; like any website, the server (Cloudflare) may briefly log its IP address. Without internet, BowerLore uses the copy it already has. Practice tests are written on the phone, and the Maths wonders pictures are drawn on the phone.
 
 The Outside today card in YardLore never asks for your location. If you already allowed location, or typed a town or ZIP code, it sends only a rough spot (rounded to about a kilometre) to Apple Weather to get the weather. Nothing else about your family goes with it. Apple Weather is run by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
 
@@ -189,7 +189,7 @@ Everything you add to ButterLore: your pantry and use-by dates, your shopping li
 
 ### What leaves your device, and why
 
-- **Daily food history:** when you open it, the app downloads a public list of food-history moments from brunchlore.com/butterlore/history.json. Nothing about you is sent with it; like any website, the server (GitHub Pages) may briefly log the request's IP address.
+- **Daily food history:** when you open it, the app downloads a public list of food-history moments from brunchlore.com/butterlore/history.json. Nothing about you is sent with it; like any website, the server (Cloudflare) may briefly log the request's IP address.
 
 The rest happens only when you use these features:
 
@@ -358,7 +358,7 @@ BrothLore is a bookshelf of free, open cookbooks, in an app and on [its page her
 
 - **Kept on your device:** the countries and dishes you mark as cooked, your list to cook next, and the photos you add in the app. They stay on your device and in your own backups, and deleting the app deletes them from it. The app sees only the photos you pick, and saves its copy without the photo's location. On the web page, what you mark is kept in your own browser.
 - **Speech:** the app uses the microphone only while you tap it, and turns speech into words on your device. The sound is not saved and we never receive it.
-- **New dishes:** the app downloads a small public list from brunchlore.com. Nothing about you is sent with it; like any website, the server (GitHub Pages) may log the request's IP address.
+- **New dishes:** the app downloads a small public list from brunchlore.com. Nothing about you is sent with it; like any website, the server (Cloudflare) may log the request's IP address.
 - **Books and recipes** open on the websites of the libraries and projects that keep them, such as Project Gutenberg and Wikibooks. Those sites follow their own privacy policies.
 - **Apple Watch:** the countries you have cooked and your list to cook next travel only between your own iPhone and watch.
 - **ButterLore:** "Cook it with Chef de Lore" opens the dish in ButterLore, or in our web kitchen if you do not have the app.
