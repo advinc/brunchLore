@@ -164,20 +164,6 @@ window.BL_SOURCES = {
   chefstore: ['US Foods: CHEF\u2019STORE', 'https://www.usfoods.com/why-us-foods/chef-store']
 };
 
-// Chef tips (house advice).
-window.BL_CHEF_TIPS = [
-  ['Mise en place', 'French for "put in place." Chop, measure and line everything up before the pan gets hot. Restaurant kitchens run on it.'],
-  ['Dry before you sear', 'Pat meat and fish dry. Browning is the Maillard reaction, and surface water keeps the pan too cool for it.'],
-  ['Season the water', 'Pasta water should taste pleasantly salty. It is your one chance to season the noodle itself.'],
-  ['Trust a thermometer', 'Color lies. USDA safe minimums: poultry 165°F, ground meat 160°F, whole cuts of beef, pork and lamb 145°F with a 3-minute rest.'],
-  ['Keep knives sharp', 'A sharp knife goes where you aim it. A dull one slips.'],
-  ['Toast your spices', 'A minute in a dry pan or in hot oil wakes up ground and whole spices.'],
-  ['Taste as you go', 'Salt, acid, fat and heat. If a dish tastes flat, it usually wants a pinch of salt or a squeeze of lemon.'],
-  ['Deglaze the pan', 'Those browned bits stuck to the pan are flavor. Splash in broth, wine or water and scrape them into a sauce.'],
-  ['Cold butter, flaky pastry', 'Keep butter cold for biscuits and pie crust. The little pieces turn to steam in the oven and puff the layers.'],
-  ['Rest the meat', 'Give roasts and steaks a few minutes before slicing so the juices stay put.']
-];
-
 // Appliances worth knowing.
 window.BL_GEAR = [
   ['Induction cooktop', 'Heats the pan itself with a magnetic field, so it reacts as fast as gas. Needs pans a magnet sticks to.', 'Searing, candy, delicate sauces'],

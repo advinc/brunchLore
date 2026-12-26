@@ -32,7 +32,7 @@
   const acts0 = {};
 
   /* ---------- the app's content ---------- */
-  const D = { recipes: [], guides: [], history: [], sites: [], ingredients: [], swaps: { groups: [], recipes: {} }, pictures: {}, credits: {}, tables: {} };
+  const D = { recipes: [], guides: [], history: [], sites: [], ingredients: [], pictures: {}, credits: {}, tables: {} };
   // The first screen needs only content/core.json. The long text (steps, chapters, sources) follows in more.json.
   let full = false; const NEEDS = ['recipe', 'guide', 'history', 'sites', 'ingredients', 'ingredient', 'credits'];
   const HEAT = /\b(bake|baking|boil|simmer|fry|fried|roast|saut|grill|cook|heat|oven|skillet|pan\b|microwave|toast|broil|steam|sear|melt|poach|blanch|braise|smok|griddle|stove|warm|caramel|char|scald|brew|steep|hot\b)/i;
@@ -43,6 +43,7 @@
   const timeOf = (id) => TIMES.find((t) => t[0] === id) || TIMES[2];
 
   let kitchen = [], bar = [], extras = [];
+  const open_ = () => extras.filter((r) => r.makes);   // content/open-recipes.json
   const byId = (id) => D.recipes.find((r) => r.id === id) || extras.find((r) => r.id === id);
   const cuisines = () => Array.from(new Set(kitchen.map((r) => r.cuisine))).sort();
   const today = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
@@ -61,8 +62,8 @@
     ratings: load('ratings', []), battles: load('battles', []), folds: {}, set: load('settings', {}), plan: load('holidayDone', []), servings: {}
   };
   // ButterLore Plus: the same free amounts as the iPhone app (Plus.swift). Paid through Stripe on the web (/assets/lore-plus.js).
-  // What someone already saved is never taken away. Food safety and allergy questions never count.
-  const FREE = { chef: 20, showdowns: 2, saved: 20, mine: 5, clips: 6 };
+  // What someone already saved is never taken away. Chef de Lore, his notes and his swaps are not in these public files.
+  const FREE = { showdowns: 2, saved: 20, mine: 5, clips: 6 };
   const plus = window.LorePlus ? window.LorePlus.app('butterlore') : { limited: () => false, left: () => Infinity, use: () => true, fits: () => true, open() {} };
   const setting = (k, d) => (S.set[k] === undefined ? d : S.set[k]);
   const setSetting = (k, v) => { S.set[k] = v; save('settings', S.set); };
@@ -251,7 +252,7 @@
   const after = {};    // name -> function(argument) run once the page is drawn
   const acts = acts0;     // data-act -> function(element, event)
   let tab = 'home', route = 'home', arg = '', state = { cook: { course: 'Main', cuisine: '', time: '', q: '' } };
-  const TABS = { home: 'home', picks: 'home', meal: 'home', chef: 'home', fly: 'home', holiday: 'home', showdown: 'home', me: 'home', cook: 'cook', pantry: 'pantry', list: 'pantry', stores: 'pantry', ideas: 'pantry', dine: 'dine', ratings: 'dine', dineguides: 'dine', learn: 'learn', history: 'learn', sites: 'learn', ingredients: 'learn' };
+  const TABS = { home: 'home', picks: 'home', meal: 'home', chef: 'cook', fly: 'cook', holiday: 'home', showdown: 'home', me: 'home', cook: 'cook', pantry: 'pantry', list: 'pantry', stores: 'pantry', ideas: 'pantry', dine: 'dine', ratings: 'dine', dineguides: 'dine', learn: 'learn', history: 'learn', sites: 'learn', ingredients: 'learn' };
   // Links that were shared before the redesign keep working.
   const OLD = { kitchen: 'me', speak: 'report', lore: 'learn', shop: 'stores' };
   const scrolls = {}; let clicked = false, current = '';
@@ -263,8 +264,7 @@
     const h = K.holidayNow && K.holidayNow(), buy = S.shop.filter((x) => !x.d).length;
     return [
       ['picks', '✨', 'What should I make?', "Today's picks, quick meals, date night", C.tangerine, ['picks', 'meal']],
-      ['chef', '<img src="/butterlore/kitchen/img/chef-butter-face.webp" alt="" style="width:1.4em;height:1.55em;object-fit:contain;vertical-align:middle">', 'Ask Chef de Lore', 'Grumpy, but he won’t guess: heat, minutes, doneness', C.plum, ['chef', 'fly']],
-      ['cook', '🍳', 'Cook', kitchen.length + ' recipes from ' + cuisines().length + ' cuisines', C.tomato, ['cook']],
+      ['cook', '🍳', 'Cook', (kitchen.length + extras.length) + ' recipes from ' + cuisines().length + ' cuisines', C.tomato, ['cook']],
       ['pantry', '🧺', 'Pantry', S.pantry.length + ' in stock · ' + buy + ' to buy · stores', C.herb, ['pantry', 'list', 'stores', 'ideas']],
       ['dine', '🍽️', 'Dine', 'Places, tips, dress codes, ratings', C.berry, ['dine', 'ratings', 'dineguides']],
       ['learn', '📚', 'Learn', D.guides.length + ' guides · ' + D.history.length + ' moments in history', C.sky, ['learn']],
@@ -273,14 +273,14 @@
       ['me', '👤', 'My kitchen', 'Videos, my recipes, settings, help', C.butterDeep, ['me']]
     ].filter(Boolean);
   };
-  const SHELL = ['home', 'picks', 'meal', 'chef', 'fly', 'cook', 'pantry', 'list', 'stores', 'ideas', 'dine', 'ratings', 'dineguides', 'learn', 'holiday', 'showdown', 'me'];
+  const SHELL = ['home', 'picks', 'meal', 'cook', 'pantry', 'list', 'stores', 'ideas', 'dine', 'ratings', 'dineguides', 'learn', 'holiday', 'showdown', 'me'];
   const PUNS = ['Homie close.', 'Homie while I’m warm.', 'Homie tight and donut let go.', 'Homie like you knead me.', 'To have and to homie.'];
   const homiePun = () => PUNS[Math.floor(Date.now() / 864e5) % PUNS.length];
   let LORE = [];
   const loreFor = (id) => LORE.find((l) => l.recipes.includes(id));
   const loreTease = (id) => LORE.filter((l) => l.recipes.includes(id)).map((l) => `<a class="lore-t" href="/butterlore/breads/#${l.id}"><span>${esc(l.label || 'Loaf Lore')}</span>${esc(l.tease)} ›</a>`).join(' ');
-  const naanCard = () => `<a class="naan gloss shade" href="#recipe/garlic-naan">${photo('recipe:garlic-naan', true)}<span class="sp-k">Pan intended</span><b class="sp-t">Na’an of your bread.</b><span class="nn">Naan is the Persian word for bread. Pan is bread in Spanish, and in Japanese it came from the Portuguese pão. Different roots, same loaf, and you make this one in a pan.</span><span class="nn chef">Chef de Lore: “Hot, dry skillet. Flip it when it bubbles. Don’t poke it.”</span></a><a class="lore-t" href="/butterlore/breads/"><span>Bread intended</span>Little breads of the world, and what their names mean ›</a>`;
-  const greeting = () => `<a class="hello gloss sp" href="#fly/Made%20at%20Homie"><b>${hello()}</b><span class="date">${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</span><span class="sp-k">Chef’s Special</span><span class="sp-t">Made at Homie</span><span class="sp-p">${homiePun()}</span></a>${naanCard()}`;
+  const naanCard = () => `<a class="naan gloss shade" href="#recipe/garlic-naan">${photo('recipe:garlic-naan', true)}<span class="sp-k">Pan intended</span><b class="sp-t">Na’an of your bread.</b><span class="nn">Naan is the Persian word for bread. Pan is bread in Spanish, and in Japanese it came from the Portuguese pão. Different roots, same loaf, and you make this one in a pan.</span></a><a class="lore-t" href="/butterlore/breads/"><span>Bread intended</span>Little breads of the world, and what their names mean ›</a>`;
+  const greeting = () => `<a class="hello gloss sp" href="#recipe/mini-donuts"><b>${hello()}</b><span class="date">${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</span><span class="sp-k">Chef’s Special</span><span class="sp-t">Made at Homie</span><span class="sp-p">${homiePun()}</span></a>${naanCard()}`;
   /* Classic: the app's own screens. Compact (compact.html): every part as a dropdown row. */
   const CLASSIC = document.documentElement.classList.contains('cl');
   const ME = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a3.600 3.600 0 1 1 0 7.200A3.600 3.600 0 0 1 12 6zm0 13.600a7.600 7.600 0 0 1-6-2.900c.600-1.700 3.300-2.500 6-2.500s5.400.800 6 2.500a7.600 7.600 0 0 1-6 2.900z"/></svg>';
@@ -288,11 +288,11 @@
   function classicHome() {
     const r = todaysRecipe(), hol = K.holidays ? K.holidays() : [], count = (n, w, c, to, e) => `<a class="stat squish" href="#${to}" style="--c:${c}"><span class="em" aria-hidden="true">${e}</span><b>${n}</b><small>${w} ›</small></a>`;
     return `<header class="ttl"><h1 class="title">ButterLore</h1><a class="round" href="#me" aria-label="My kitchen: videos, my recipes, settings and help">${ME}</a></header>
-      <div class="glam"><a class="hello gloss sp" href="#fly/Made%20at%20Homie"><b>${hello()}</b><span class="date">${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</span><span class="sp-k">Chef’s Special</span><span class="sp-t">Made at Homie</span><span class="sp-p">${homiePun()}</span></a>${naanCard()}
+      <div class="glam"><a class="hello gloss sp" href="#recipe/mini-donuts"><b>${hello()}</b><span class="date">${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</span><span class="sp-k">Chef’s Special</span><span class="sp-t">Made at Homie</span><span class="sp-p">${homiePun()}</span></a>${naanCard()}
       ${hol.length ? `<div class="hols${hol.length > 1 ? ' two' : ''}" tabindex="0">${hol.map((h) => `<a class="hol gloss live" href="#holiday/${h.id}" style="--a:${h.colors[0]};--b:${h.colors[1]};--d:${h.colors[2]};--e:${h.colors[0]}"><span class="row"><span class="em" aria-hidden="true">${h.emoji}</span><b>${esc(h.title)}</b><span aria-hidden="true">›</span></span><span class="count" data-count="${h.id}">${K.countHTML(h.id)}</span><small>${esc(h.label)}</small></a>`).join('')}</div>` : ''}
       <a class="today gloss shade" href="#recipe/${r.id}" style="--c:${recipeLook(r).color}">${photo('recipe:' + r.id, true)}${pill("✨ Today's recipe")}<b>${esc(r.title)}</b>${r.summary ? `<p>${esc(r.summary)}</p>` : ''}<span class="pills">${pill('🕐 ' + mins(r.minutes))}${pill('🌎 ' + r.cuisine)}</span></a>
-      <div class="counts">${count(kitchen.length, 'recipes', C.tomato, 'cook', '🍴')}${count(cuisines().length, 'cuisines', C.herb, 'cuisines', '🌍')}${count(D.guides.length, 'guides', C.plum, 'learn', '📖')}${count(D.history.length, 'moments', C.sky, 'history', '⏳')}</div>
-      <div class="go3">${banner('#picks', '🍝', 'What should I make?', "Today's picks, quick meals and date night", [C.tomato, C.berry, C.tangerine])}${banner('#chef', '<img src="/butterlore/kitchen/img/chef-butter-face.webp" alt="" style="width:1.4em;height:1.55em;object-fit:contain;vertical-align:middle">', 'Ask Chef de Lore', 'Grumpy, but he won’t guess: heat, minutes, doneness', [C.butterDeep, C.tangerine, C.tomato], '✨')}${banner('#showdown', '🏆', 'Chef showdown', 'Mystery basket, a timer, friends score', [C.tangerine, C.tomato, C.butterDeep], '🏁')}</div></div>${foot()}`;
+      <div class="counts">${count(kitchen.length + extras.length, 'recipes', C.tomato, 'cook', '🍴')}${count(cuisines().length, 'cuisines', C.herb, 'cuisines', '🌍')}${count(D.guides.length, 'guides', C.plum, 'learn', '📖')}${count(D.history.length, 'moments', C.sky, 'history', '⏳')}</div>
+      <div class="go3">${banner('#picks', '🍝', 'What should I make?', "Today's picks, quick meals and date night", [C.tomato, C.berry, C.tangerine])}${banner('/brothlore/', '📚', 'Old cookbooks', 'Whole books, free to read on BrothLore', [C.butterDeep, C.tangerine, C.tomato])}${banner('#showdown', '🏆', 'Chef showdown', 'Mystery basket, a timer, friends score', [C.tangerine, C.tomato, C.butterDeep], '🏁')}</div></div>${foot()}`;
   }
   function classicPage(now) {
     if (!now) return classicHome();
@@ -324,6 +324,7 @@
     let h = decodeURIComponent((location.hash || '#home').slice(1)), i = h.indexOf('/');
     route = i < 0 ? h : h.slice(0, i); arg = i < 0 ? '' : h.slice(i + 1);
     if (OLD[route]) route = OLD[route];
+    if (route === 'fly' || route === 'chef') { const r = dishFor(arg); if (r) { location.replace('#recipe/' + r.id); return; } }
     if (!routes[route]) { route = 'home'; arg = ''; }
     if (K.leave) { K.leave(); K.leave = null; }
     if (TABS[route]) tab = TABS[route];
@@ -396,7 +397,7 @@
       return `<div class="head" style="--c:${C.butterDeep}"><h2>Results</h2><span class="n">${list.length}</span></div>` + (list.length ? pageOf(list) : '<div class="empty"><span class="em" aria-hidden="true">🔍</span><b>Nothing by that name yet.</b><p class="muted">Try one ingredient, like "lemon" or "beans".</p></div>');
     }
     if (c.course === 'bar') return barPage();
-    const list = kitchen.filter((r) => r.course === c.course && (!c.cuisine || r.cuisine === c.cuisine) && (!t || t[3](r)));
+    const list = kitchen.concat(open_()).filter((r) => r.course === c.course && (!c.cuisine || r.cuisine === c.cuisine) && (!t || t[3](r)));
     return `<div class="head" style="--c:${co[3]}"><h2>${co[2]}</h2><span class="n">${list.length}</span><label class="pill t">${t ? t[2] + ' ' + t[1] : '⏱️ Any time'} ▾<select data-change="cooktime" aria-label="Time you have"><option value="">Any time</option>${TIMES.map((x) => `<option value="${x[0]}"${x[0] === c.time ? ' selected' : ''}>${x[1]}</option>`).join('')}</select></label></div>` +
       (list.length ? pageOf(list) : '<div class="empty"><span class="em" aria-hidden="true">🍽️</span><b>Nothing fits that mix yet.</b><p class="muted">Try another cuisine or more time.</p></div>');
   }
@@ -417,7 +418,9 @@
       <div id="results" class="stack tight">${cookResults()}</div>
       ${fold('Saved 💛', saved.length, 'cook:saved', saved.length ? grid(saved.map(recipeCard)) : '<p class="muted">Tap the heart on any recipe and it lands here.</p>', false)}
       ${fold('My recipes ✍️', S.mine.length, 'cook:mine', K.myRecipes(), false, C.berry)}
-      ${fold('Web kitchen extras 🧈', extras.length, 'cook:extras', grid(extras.map(recipeCard)), false, C.teal)}</div>`;
+      ${fold('Baking, sauces and cookbook classics 📖', open_().length, 'cook:open', grid(open_().map(recipeCard)), false, C.butterDeep)}
+      ${fold('Web kitchen extras 🧈', extras.length - open_().length, 'cook:extras', grid(extras.filter((r) => !r.makes).map(recipeCard)), false, C.teal)}
+      ${banner('/brothlore/', '📚', 'Old cookbooks', 'Whole books, free to read on BrothLore', [C.butterDeep, C.tangerine, C.tomato])}</div>`;
   };
   after.cook = () => { $('#cookq').addEventListener('input', (e) => { state.cook.q = e.target.value; $('#results').innerHTML = cookResults(); document.querySelectorAll('.course').forEach((b) => b.setAttribute('aria-pressed', !state.cook.q && b.dataset.v === state.cook.course)); }); };
   acts.course = (el) => { Object.assign(state.cook, { course: el.dataset.v, q: '' }); draw(true); };
@@ -426,20 +429,12 @@
 
   /* One recipe */
   const infoFor = (i) => { const n = norm(i.name); return D.ingredients.find((x) => x.match.some((m) => n.includes(m))); };
-  function swapsFor(r, i) {
-    const k = matchKey(i), n = norm(i.name), own = (D.swaps.recipes[r.id] || {})[k]; if (own) return own;
-    const list = [], w = (t, m) => new RegExp('\\b' + m.replace(/[^\p{L}\p{N} ]/gu, '\\$&') + '\\b', 'u').test(t);
-    if (/peanut butter|butter lettuce|coconut cream|cream of|cream cheese/.test(n) && !D.swaps.groups.some((g) => g.match.includes(k))) return list;
-    const exact = D.swaps.groups.filter((g) => g.match.includes(k)), any = exact.length ? exact : D.swaps.groups.filter((g) => g.match.some((m) => w(k, m)));
-    any.slice(0, 1).forEach((g) => g.options.forEach((o) => { if (!list.some((x) => x.name === o.name)) list.push(o); }));
-    return list;
-  }
   routes.recipe = (id) => {
     const r = byId(id); if (!r) return page('Recipe', '<p>That recipe is not here. <a href="#cook">See every recipe</a>.</p>');
     if (r.alcohol && !setting('age21', false)) { state.cook.course = 'bar'; return page('Bar 21+', barPage()); }
     const l = recipeLook(r), key = 'recipe:' + r.id, sv = S.servings[r.id] || r.servings, saved = S.saved.includes(r.id), missing = r.ingredients.filter((i) => !haveIt(i)).length;
-    const ing = `<div class="serv" style="--c:${l.color}">Servings<span><button class="step-btn" data-act="serv" data-v="-1" aria-label="Fewer servings">−</button>${sv}<button class="step-btn" data-act="serv" data-v="1" aria-label="More servings">+</button></span></div>` +
-      r.ingredients.map((i, n) => { const has = haveIt(i), sw = swapsFor(r, i).length, inf = infoFor(i); return `<div class="ing"><span class="o${has ? ' on' : ''}">${has ? '✓<span class="sr">in your pantry</span>' : ''}</span><span class="nm">${esc(line(i, r.servings, sv))}</span>${inf ? `<a class="ib" href="#ingredient/${inf.id}" aria-label="About ${esc(inf.name)}">i</a>` : ''}${sw ? `<button class="ib" data-act="swap" data-n="${n}" aria-label="Swap ${esc(i.name)}">⇄</button>` : ''}</div>`; }).join('') +
+    const ing = (r.makes ? `<p class="muted">Makes ${esc(r.makes.charAt(0).toLowerCase() + r.makes.slice(1))}</p>` : `<div class="serv" style="--c:${l.color}">Servings<span><button class="step-btn" data-act="serv" data-v="-1" aria-label="Fewer servings">−</button>${sv}<button class="step-btn" data-act="serv" data-v="1" aria-label="More servings">+</button></span></div>`) +
+      r.ingredients.map((i, n) => { const has = haveIt(i), inf = infoFor(i); return `<div class="ing"><span class="o${has ? ' on' : ''}">${has ? '✓<span class="sr">in your pantry</span>' : ''}</span><span class="nm">${esc(line(i, r.servings, sv))}</span>${inf ? `<a class="ib" href="#ingredient/${inf.id}" aria-label="About ${esc(inf.name)}">i</a>` : ''}</div>`; }).join('') +
       `<div class="pills" style="margin-top:14px"><button class="btn" style="--c:${C.herb}" data-act="shoprecipe" data-v="missing"${missing ? '' : ' disabled'}>🛒 ${missing ? 'Add ' + missing + ' missing to my list' : 'You have everything'}</button><button class="btn soft" style="--c:${C.herb}" data-act="shoprecipe" data-v="all">Add it all</button></div>`;
     const mainC = l.color;
     return `<header class="hero gloss${pic(key) ? ' shade' : ' solid'}" style="--c:${mainC}">${photo(key, true)}<div class="bar"><div>${back()}</div><div><button class="round" data-act="share" aria-label="Share">⇪</button><button class="round" data-act="heart" aria-pressed="${saved}" aria-label="Save this recipe">${saved ? '💛' : '♡'}</button></div></div>${pic(key) ? '' : `<span class="em" aria-hidden="true">${l.emoji}</span>`}<h1>${esc(r.title)}</h1><span class="pills">${pill('🕐 ' + mins(r.minutes))}${pill(look(r.cuisine).emoji + ' ' + r.cuisine)}${(r.diets || []).slice(0, 2).map((d) => pill('🌿 ' + d)).join('')}</span></header>${credit(key)}<p class="ownph"><label class="chip">📷 ${OWN[r.id] ? 'Change my photo' : 'Use my photo'}<input type="file" accept="image/*" data-change="ownphoto" hidden></label>${OWN[r.id] ? '<button class="chip" data-act="ownreset">↩ Back to the original photo</button><small>Your photo stays in this browser on this device.</small>' : ''}</p>
@@ -447,11 +442,11 @@
       <div class="cookbar"><button class="btn wide" style="--c:${mainC}" data-act="cookmode">🔥 Let's cook, step by step</button></div>
       ${card('Ingredients', '🧺', C.herb, ing, true)}
       ${card('Steps', '👩‍🍳', C.tomato, `<ol class="steps" style="--c:${C.tomato}">${r.steps.map((s, i) => `<li><span class="num" aria-hidden="true">${i + 1}</span><div>${esc(s.text)}${s.timerMinutes ? `<br><button class="chip" style="--c:${C.tangerine};margin-top:6px" data-act="timer" data-v="${s.timerMinutes}">⏱ ${s.timerMinutes} min</button>` : ''}</div></li>`).join('')}</ol>`)}
-      ${r.tips && r.tips.length ? card('Chef tips', '💡', C.butterDeep, r.tips.map((t) => `<p><b>${esc(t.style)}</b><br>${esc(t.tip)}</p>`).join('')) : ''}
+      ${r.safety && r.safety.length ? card('Food safety', '🌡️', C.tomato, r.safety.map((t) => `<p>${esc(t)}</p>`).join('')) : ''}
       ${r.zeroProof ? card('Zero-proof swap', '🥤', C.teal, `<p>${esc(r.zeroProof)}</p>`) : ''}
       ${r.equipment && r.equipment.length ? card('Equipment', '🍳', C.sky, `<ul class="dots">${r.equipment.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>`) : ''}
       ${r.history ? card('The story', '📜', C.plum, `<p>${esc(r.history)}</p>`) : ''}
-      ${r.sources && r.sources.length ? card('Sources', '🔎', C.berry, sources(r.sources)) : ''}
+      ${r.sources && r.sources.length ? card('Sources', '🔎', C.berry, sources(r.sources) + (r.book ? `<p><a href="${esc(r.book)}">Open the whole cookbook on BrothLore ›</a></p>` : '')) : ''}
 </div>`;
   };
   acts.serv = (el) => { const r = byId(arg); S.servings[r.id] = Math.min(24, Math.max(1, (S.servings[r.id] || r.servings) + +el.dataset.v)); keepFolds(() => draw(true)); };
@@ -463,10 +458,6 @@
   acts.stoptimer = (el) => { timers.splice(+el.dataset.i, 1); tick(); };
   // Redraw a page without losing which cards were open.
   function keepFolds(fn) { const was = Array.from(document.querySelectorAll('#main details')).map((d) => d.open); fn(); document.querySelectorAll('#main details').forEach((d, i) => { if (was[i] !== undefined) d.open = was[i]; }); }
-  acts.swap = (el) => {
-    const r = byId(arg), i = r.ingredients[+el.dataset.n];
-    sheet('Swap ' + esc(i.name.split(',')[0]), `<p class="small">Same dish, a different ingredient. The iPhone app rewrites the steps for you too.</p><div class="rows">${swapsFor(r, i).map((o) => `<div class="rowcard" style="--c:${C.herb}"><span class="fi" aria-hidden="true">${o.emoji}</span><span class="mid"><b>${esc(foodSentence(o.name))}</b><small>${esc(o.why)}</small>${(o.adds || []).length ? `<small>Add ${esc(o.adds.map((a) => [amount(a.amount), a.unit, a.name].filter(Boolean).join(' ') + (a.why ? ' ' + a.why : '')).join('; '))}.</small>` : ''}${o.temp ? `<i>Cook to ${o.temp}°F</i>` : ''}</span>${o.closest ? pill('Closest', 's', C.herb) : ''}${o.allergen ? pill('Has ' + o.allergen, 't', C.tomato) : ''}</div>`).join('')}</div>`);
-  };
   const foodSentence = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
   /* Step-by-step cook mode */
@@ -612,10 +603,18 @@
   const K = window.BLKitchen = {
     plus, FREE,
     $, esc, load, save, norm, enc, plural, apple, C, RAINBOW, D, S, setting, setSetting, look, pic, photo, pill, out, credit, sources, card, fold, recipeCard, tile, guideTile, grid, slide, shelf, banner, bar_, back, page, bloom, foot, mic,
-    toast, copy, share, sheet, closeSheet, addTimer, clock, ring, routes, after, acts, forms, changes, draw, keepFolds, byId, dateKey, dayNumber, foodEmoji, foodTitle, matches, haveIt, swapsFor, addShop, shopRecipe, dateNight, recipeLook, mins, rotate, timed, timeOf, pantryBar, state,
+    toast, copy, share, sheet, closeSheet, addTimer, clock, ring, routes, after, acts, forms, changes, draw, keepFolds, byId, dateKey, dayNumber, foodEmoji, foodTitle, matches, haveIt, addShop, shopRecipe, dateNight, recipeLook, mins, rotate, timed, timeOf, pantryBar, state,
     kitchen: () => kitchen, extras: () => extras, STAPLES, matchKey, amount,
     holidayNow: null, countHTML: () => '', myRecipes: () => '', leave: null
   };
+
+  // The first cooking time in a step, for its timer button.
+  const minutesIn = (t) => { const m = /(\d+(?:\.\d+)?)\s*(?:(?:-|–|to)\s*\d+(?:\.\d+)?\s*)?(min|hour|hr)/i.exec(t); return m ? Math.round(m[1] * (/^h/i.test(m[2]) ? 60 : 1)) : undefined; };
+  // Links to a dish in the chef's chat (#fly/Pot%20roast, from BrothLore and older shares) open that recipe instead.
+  function dishFor(name) {
+    const n = norm(name), all = extras.concat(kitchen), words = n.split(/\s+/).filter((w) => w.length > 3); if (!n) return null;
+    return all.find((r) => norm(r.title) === n || (r.aka || []).includes(n)) || all.find((r) => norm(r.title).includes(n)) || (words.length ? all.find((r) => words.every((w) => norm(r.title).includes(w))) : null);
+  }
 
   let base = [];
   // The app's timeline plus the daily moments that have unlocked so far.
@@ -626,13 +625,14 @@
   async function start() {
     const get = (u, o) => fetch(u, o).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
     try {
-      Object.assign(D, await get('content/core.json?v=3'));
+      const [core, opened] = await Promise.all([get('content/core.json?v=3'), get('content/open-recipes.json?v=1')]);
+      Object.assign(D, core);
       base = D.history; D.history = today_({ items: [] });
       kitchen = D.recipes.filter((r) => !r.alcohol); bar = D.recipes.filter((r) => r.alcohol);
       extras = window.BL_RECIPES.filter((r) => WEB_ONLY[r.id]).map((r) => {
         const w = WEB_ONLY[r.id];
-        return { id: 'web-' + r.id, title: r.name, cuisine: r.from, course: w[1], emoji: w[0], minutes: r.mins, servings: w[2], summary: '', diets: [], ingredients: r.needs.map((n) => ({ name: n, match: n })).concat((r.extras || []).map((n) => ({ name: n + ' (optional)', match: n }))), steps: r.steps.map((t) => ({ text: t, timerMinutes: window.BLFly.minutesIn(t)[0] })), sources: (r.source ? [{ title: r.source[0], url: r.source[1] }] : []).concat(r.card ? [{ title: 'The story behind it, a BrunchLore card', url: r.card }] : []) };
-      });
+        return { id: 'web-' + r.id, title: r.name, cuisine: r.from, course: w[1], emoji: w[0], minutes: r.mins, servings: w[2], summary: '', diets: [], ingredients: r.needs.map((n) => ({ name: n, match: n })).concat((r.extras || []).map((n) => ({ name: n + ' (optional)', match: n }))), steps: r.steps.map((t) => ({ text: t, timerMinutes: minutesIn(t) })), sources: (r.source ? [{ title: r.source[0], url: r.source[1] }] : []).concat(r.card ? [{ title: 'The story behind it, a BrunchLore card', url: r.card }] : []) };
+      }).concat(opened);
       seedPantry();
       if (K.dress) K.dress();
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -640,11 +640,11 @@
       go();
       // Let the first screen finish before fetching the long text, unless this page needs it now.
       if (!NEEDS.includes(route)) await new Promise((ok) => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 1200 }) : setTimeout(ok, 300)));
-      const [more, daily] = await Promise.all([get('content/more.json?v=5'), get('/butterlore/history.json').catch(() => ({ items: [] }))]);
+      const [more, daily] = await Promise.all([get('content/more.json?v=6'), get('/butterlore/history.json').catch(() => ({ items: [] }))]);
       D.recipes.forEach((r) => Object.assign(r, more.recipes[r.id])); D.guides.forEach((g) => Object.assign(g, more.guides[g.id]));
       base.forEach((h) => { h.sources = more.history[h.title]; });
       const had = D.history.length; D.history = today_(daily);
-      D.credits = more.credits; D.sites = more.sites; D.ingredients = more.ingredients; D.swaps = more.swaps;
+      D.credits = more.credits; D.sites = more.sites; D.ingredients = more.ingredients;
       full = true; lists(); if (NEEDS.includes(route) || ((route === 'home' || route === 'learn') && had !== D.history.length)) draw(true);
     } catch (e) {
       console.error(e);
