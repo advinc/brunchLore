@@ -256,7 +256,7 @@ function drawHit(item) {
       el("p", { textContent: curl(item.summary) }),
       el("p", { className: "twist", textContent: curl(starter) }),
       sources.length > 0 && el("h3", { textContent: "The receipts" }),
-      sources.length > 0 && el("ul", {}, ...sources.map((s) => el("li", {}, link(s.url, s.name)))),
+      sources.length > 0 && el("ul", {}, ...sources.map((s) => el("li", {}, s.url ? link(s.url, s.name) : s.name))),
       item.page ? el("p", {}, el("a", { href: item.page, textContent: "Open the whole thing" }))
         : !item._brunchlore.house && el("p", {}, link(item.url, "Read the whole story"))));
   }, { once: true });
