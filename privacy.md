@@ -8,7 +8,7 @@ description: "BrunchLore privacy policy: the site does not use cookies, analytic
 
 # Privacy policy
 
-*Last updated December 25, 2026*
+*Last updated December 26, 2026*
 
 This one policy covers the BrunchLore website and every app published under BrunchLore. Each app has its own section, so you can go straight to the one you use.
 
@@ -92,7 +92,7 @@ The BrunchLore app for AI assistants only reads the public cards on brunchlore.c
 
 ### What stays on your device
 
-Everything you add to BloomLore: plant names and details, photos, locations you type, health checks, care-log entries and imported sensor files. It is stored only in the app on your iPhone or iPad, and deleting the app deletes it. Plant-name suggestions from photos are made on your device with Apple's Vision framework; the photo is not uploaded.
+Everything you add to BloomLore: plant names and details, photos, locations you type, health checks, care-log entries and imported sensor files. It is stored only in the app on your iPhone or iPad, and deleting the app deletes it. Plant-name suggestions and signs of illness in photos come from BloomLore's own model on your device; the photo is not uploaded. The microphone is used only while its button is on. Your speech is turned into text on your device, and the sound is not saved or sent. If you turn on Apple Intelligence on the Ask page, it writes answers on your device.
 
 ### What leaves your device, and why
 
