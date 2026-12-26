@@ -121,12 +121,12 @@ if (native) drawDevice($("device"), () => paywall());
 
 // ---- Drawing -----------------------------------------------------------------
 
-const LINES = ["Oh, it gets better:", "It gets even better:", "Oh, we're not done:"];
+const LINES = ["Oh, the irony:", "The irony continues:", "Oh, we're not done:"];
 
 function headline(turn, index) {
   if (turn.stray) return "Stumped. But this one's good:";
   if (index === MAX_TURNS - 1) return "Last one, I promise:";
-  return LINES[index] ?? "And it gets better:";
+  return LINES[index] ?? "And still more irony:";
 }
 
 function drawReceipt(turn) {
@@ -207,7 +207,7 @@ function drawChat(chat) {
       chat.busy && el("p", { className: "note", textContent: "Digging through the archives…" }),
       chat.error && el("p", { className: "note", textContent: chat.error }),
       el("div", { className: "acts" },
-        more && button(chat.error ? "Try again" : "Wait, it gets better"),
+        more && button(chat.error ? "Try again" : "Wait, more irony"),
         !chat.busy && el("button", { type: "button", textContent: "Remove", onclick: () => remove(chat) })),
       plan && chat === chats[0] && !chat.busy && told > 0 && drawMadeForYou()));
 }

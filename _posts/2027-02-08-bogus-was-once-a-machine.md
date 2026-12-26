@@ -19,9 +19,9 @@ sources:
 
 **Money.** Early on, *bogus* was American underworld slang for [counterfeit coins](https://www.grammarphobia.com/blog/2014/12/bogus-origins.html). Then it became the name of the equipment.
 
-**You could order one, if you knew a guy.** In July 1827 the *Telegraph* in Painesville, Ohio, printed a man's denial that he had ever ["procured the casting of a Bogus at one of our furnaces."](https://www.grammarphobia.com/blog/2014/12/bogus-origins.html) By November the same paper was counting ["eight or ten boguses"](https://languagelog.ldc.upenn.edu/nll/?p=1426) in operation. Painesville was having quite a year.
+**You could order one, if you knew a guy.** In July 1827 the *Telegraph* in Painesville, Ohio, printed a man's denial that he had ever ["procured the casting of a Bogus at one of our furnaces."](https://languagelog.ldc.upenn.edu/nll/?p=1426) By November the same paper was counting ["eight or ten boguses"](https://languagelog.ldc.upenn.edu/nll/?p=1426) in operation. Painesville was having quite a year.
 
-**So how did a machine get that name?** The paper's editor, Eber D. Howe, remembered a crowd gathered around a strange contraption taken from a gang of coin makers. Somebody in the crowd [called it a bogus](https://languagelog.ldc.upenn.edu/nll/?p=1426). He thought it might be short for [*tantrabogus*](https://www.grammarphobia.com/blog/2014/12/bogus-origins.html), a word he knew from childhood.
+**So how did a machine get that name?** The paper's editor, Eber D. Howe, remembered a crowd gathered around a strange contraption taken from a gang of coin makers. Somebody in the crowd [called it a bogus](https://languagelog.ldc.upenn.edu/nll/?p=1426). He thought it might be short for [*tantrabogus*](https://languagelog.ldc.upenn.edu/nll/?p=1426), a word he knew from childhood.
 
 **Is that true?** The word detectives are not convinced. There are other stories too, including one about a forger named Borghese, and one pair of language writers calls the lot of them, naturally, [bogus](https://www.grammarphobia.com/blog/2014/12/bogus-origins.html).
 

@@ -62,7 +62,7 @@ const rooms = [
       [0.24, 0.45, 1.9, "His wife is on the stairs.", "Xanthippe was sent home that morning, crying. Socrates said he sent the women away so nobody would make a scene. Then the men made one.", 2],
       [0.31, 0.55, 1.7, "That’s Plato, looking ancient.", "He was a young man then, and he wasn’t in the room. His own book says so: “Plato, if I am not mistaken, was ill.”", 1],
       [0.68, 0.56, 1.5, "The friend on his leg is Crito.", "He told Socrates there was no hurry. Socrates said he’d feel ridiculous saving a life that was already over. David signed his full name under Crito.", 3],
-      [0.6, 0.5, 1, "Oh, it gets better:", "One of the Trudaine brothers, rich young Parisians, ordered this painting. Seven years after it was finished, the French Revolution executed them both."],
+      [0.6, 0.5, 1, "Oh, the irony:", "One of the Trudaine brothers, rich young Parisians, ordered this painting. Seven years after it was finished, the French Revolution executed them both."],
     ],
     who: [
       ["Socrates", "is the one in white, about 70 and still teaching. David made him fitter than the old statues do."],
@@ -95,7 +95,7 @@ const rooms = [
       [0.3, 0.55, 1.6, "The bill came later.", "She caught a bad cold. Her father sent Millais a letter demanding £50 for the doctor. Millais’s son says he settled for less."],
       [0.4, 0.69, 1.9, "Shakespeare never mentioned the poppy.", "The other flowers match the play. Millais added this one because poppies meant sleep and death. He put the spoiler in the bouquet.", 1],
       [0.09, 0.12, 1.8, "There’s a rat behind the frame.", "Millais painted a water vole swimming beside her. Visitors guessed hare, then rabbit, then dog or cat, so he painted it out. A sketch of it is still in one upper corner, hidden by the frame.", 3],
-      [0.3, 0.55, 1, "Oh, it gets better:", "When it was first shown, The Times said it “makes us think of a dairymaid in a frolic.” Experts now value it at £30 million or more."],
+      [0.3, 0.55, 1, "Oh, the irony:", "When it was first shown, The Times said it “makes us think of a dairymaid in a frolic.” Experts now value it at £30 million or more."],
     ],
     who: [
       ["Ophelia", "is out of her mind with grief. In Hamlet a willow branch breaks under her while she’s hanging flowers on it."],
@@ -111,7 +111,7 @@ const rooms = [
   },
   {
     img: "voltaire", shape: 1280 / 842, at: [0.36, 0.55], face: "voltaire", alt: "A crowd in wigs and silk listening to a reading in a room hung with paintings",
-    title: "An art gallery for a writing app. Is that ironic?", intro: "Yes. And it gets better.",
+    title: "An art gallery for a writing app. Is that ironic?", intro: "Yes. Oh, the irony.",
     cap: `<a href="${C}Salon_de_Madame_Geoffrin.jpg">In the Salon of Madame Geoffrin in 1755</a>, Lemonnier, 1812, Château de Malmaison. Portrait: <a href="${C}Nicolas_de_Largillière_-_Portrait_de_Voltaire_(1694-1778)_en_1718_-_P208_-_musée_Carnavalet_-_5_(cropped).jpg">Voltaire</a>, Nicolas de Largillière, 1718`,
     from: [[`${W}In_the_Salon_of_Madame_Geoffrin_in_1755`, "The painting"], [`${W}Marie_Th%C3%A9r%C3%A8se_Rodet_Geoffrin`, "Madame Geoffrin"], [`${W}Muses`, "The Muses"], [`${W}Montesquieu`, "Montesquieu"], [`${W}L%27Orphelin_de_la_Chine`, "The play"], [`${W}Voltaire`, "Voltaire"]],
     spots: [
@@ -124,7 +124,7 @@ const rooms = [
       [0.36, 0.64, 1.7, "They all came to hear writing.", "He’s reading Voltaire’s play The Orphan of China out loud, in a room covered in paintings. An art gallery for writers. Paris already had one.", 1],
       [0.36, 0.55, 1, "The hostess never went to school.", "Madame Geoffrin wasn’t given an education, so she had the best minds in Paris over twice a week. Mondays were for artists. Wednesdays were for writers."],
       [0.8, 0.4, 1.7, "One guest had a good excuse.", "Montesquieu is in this crowd. He died in February 1755, and the play opened that August. It was painted 57 years later, so who was going to check?", 2],
-      [0.36, 0.55, 1, "Oh, it gets better:", "The writer everybody came to hear couldn’t come. The king had banned Voltaire from Paris the year before, so he sent the play and stayed in Geneva."],
+      [0.36, 0.55, 1, "Oh, the irony:", "The writer everybody came to hear couldn’t come. The king had banned Voltaire from Paris the year before, so he sent the play and stayed in Geneva."],
     ],
     who: [
       ["Madame Geoffrin", "is the hostess. She was up at five every morning and ran her dinners on a schedule."],
