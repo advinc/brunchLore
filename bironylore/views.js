@@ -1,6 +1,8 @@
 // Two ways to see a painting on a phone. The full gallery hangs it whole in its own frame, with the words on the wall under it.
 // The closer view fills a tall frame with part of it, with the words inside. A small gold icon goes from one to the other, and the
-// phone remembers which. Wider screens only have the one view, so there's no icon.
+// phone remembers which. Wider screens only have the one view, so there's no icon. There, a tall painting always hangs whole in a
+// tall frame of its own, since a wide one would cut most of it away.
+import { TALL } from "./art/tall.js";
 import { SWAP } from "./cords.js";
 
 const root = document.documentElement;
@@ -11,6 +13,10 @@ const stored = () => { try { return localStorage.getItem(KEY); } catch { return 
 /** The wall above a painting, where the icons hang. */
 export const HEAD = 66;
 export const full = () => small.matches && root.classList.contains("full");
+const hall = document.querySelector(".hall[data-art]:not(.world)");
+const upright = () => Boolean(hall) && !small.matches && TALL.has(hall.dataset.art);
+/** Whether the painting on this page hangs whole in a frame of its own shape. */
+export const whole = () => full() || upright();
 const told = [];
 /** Calls `then` when somebody picks the other view, and when the screen gets a new size. */
 export const onView = (then) => { told.push(then); };
@@ -25,20 +31,19 @@ export const wholeUrl = (id) => new URL(`art/whole/${id}.webp`, import.meta.url)
 
 root.classList.toggle("full", stored() !== "close");
 
-const hall = document.querySelector(".hall[data-art]:not(.world)");
 if (hall) {
   const img = Object.assign(new Image(), { alt: "", draggable: false });
   const hung = Object.assign(document.createElement("div"), { className: "hung" });
   hung.append(img);
   hall.prepend(hung);
   const size = () => {
-    if (!full()) return;
+    if (!whole()) return;
     const f = parseFloat(getComputedStyle(hung, "::after").borderTopWidth) || 13;
-    const { w, h } = fit(img.naturalWidth / img.naturalHeight || 1.5, innerWidth - 12 - 2 * f, innerHeight * 0.56);
+    const { w, h } = fit(img.naturalWidth / img.naturalHeight || 1.5, innerWidth - 12 - 2 * f, innerHeight * (full() ? 0.56 : 0.66));
     Object.assign(hung.style, { width: `${w + 2 * f}px`, height: `${h + 2 * f}px` });
     hall.style.setProperty("--hung", `${h + 2 * f}px`);
   };
-  const put = () => { if (full() && img.src !== wholeUrl(hall.dataset.art)) img.src = wholeUrl(hall.dataset.art); size(); };
+  const put = () => { hall.classList.toggle("upright", upright()); if (whole() && img.src !== wholeUrl(hall.dataset.art)) img.src = wholeUrl(hall.dataset.art); size(); };
   img.addEventListener("load", size);
   new MutationObserver(put).observe(hall, { attributeFilter: ["data-art"] });
   onView(put);

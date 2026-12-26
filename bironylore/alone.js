@@ -3,7 +3,8 @@
 // with it. The little gold picture in the corner, or Escape, goes back to just the painting from anywhere.
 import { SCENES } from "./art/scenes.js";
 import { JUST } from "./cords.js";
-import { full } from "./views.js";
+import { hallArt } from "./stamps.js";
+import { whole } from "./views.js";
 
 const root = document.documentElement;
 const wall = document.getElementById("alone");
@@ -22,18 +23,21 @@ const frame = () => parseFloat(getComputedStyle(box, "::after").borderTopWidth) 
 const hall = document.querySelector(".hall");
 // What the page says about itself: which paintings to swipe through, which one it has up, what to do when one is chosen,
 // and where the painting goes when the words come.
+const WALL = ["home", "plato", "sophocles", "aristotle", "epimenides", "hurston", "voltaire", "socrates"];
 const page = {
-  list: () => [now],
+  list: () => (WALL.includes(now) ? WALL : [now, ...WALL]),
   up: () => hall?.dataset.art ?? now,
-  pick() {},
+  pick(id) { if (hall && !hall.matches(".world") && SCENES[id]) hallArt(id); },
   clear() {},
   place() {
     const hung = hall.querySelector(".hung");
-    if (full() && hung) { const box = hung.getBoundingClientRect(); return { box, tall: box.height - 2 * frame() }; }
+    if (whole() && hung) { const box = hung.getBoundingClientRect(); return { box, tall: box.height - 2 * frame() }; }
     const art = hall.querySelector(".paint").getBoundingClientRect(), box = hall.getBoundingClientRect(); return { box, tall: art.height - frame() };
   },
 };
-export const tellAlone = (more) => Object.assign(page, more);
+const plain = { ...page };
+/** With nothing to say, the page goes back to the wall it came with. */
+export const tellAlone = (more = plain) => Object.assign(page, more);
 
 /** The biggest the whole painting can hang, with a little wall around it. */
 function hang() {
@@ -66,8 +70,9 @@ async function put(id, fresh) {
   setTimeout(() => old.forEach((node) => node.remove()), 1200);
 }
 function turn(way) {
-  const list = page.list(), n = list.indexOf(now) + way;
-  if (n >= 0 && n < list.length) put(list[n]);
+  const list = page.list(), at = (n) => list[(n + list.length) % list.length], n = list.indexOf(now) + way;
+  put(at(n)); // After the last one comes the first.
+  new Image().src = url(at(n + way));
 }
 
 /** The painting grows into its place on the page, and the page comes up around it. */
@@ -127,7 +132,27 @@ addEventListener("hashchange", () => {
 });
 addEventListener("resize", () => { if (root.classList.contains("alone") && !root.classList.contains("waking")) hangNow(); });
 
-let from = null, swiped = false, rest = 0;
+/**
+ * Hears a swipe on a trackpad. One swipe sends many small pushes, and the first ones often lean the wrong way, so they are added up
+ * until it's clear where it goes. The glide after it doesn't count, but a new push does. `down` runs for a scroll, if there is one.
+ */
+export function onPush(node, side, down) {
+  let x = 0, y = 0, last = 0, size = 0, done = 0;
+  node.addEventListener("wheel", (e) => {
+    const unit = e.deltaMode ? 16 : 1, dx = e.deltaX * unit, dy = e.deltaY * unit, push = Math.max(Math.abs(dx), Math.abs(dy)), time = e.timeStamp;
+    if (down || Math.abs(dx) > Math.abs(dy)) e.preventDefault(); // Or the browser would go back a page.
+    if (time - last > 180 || (done && time - done > 350 && push > size * 1.5 + 8)) x = y = done = 0;
+    last = time;
+    size = push;
+    if (done) return;
+    x += dx;
+    y += dy;
+    if (Math.abs(x) >= 30 && Math.abs(x) > Math.abs(y)) { done = time; side(x > 0 ? 1 : -1); }
+    else if (down && Math.abs(y) >= 60 && Math.abs(y) > Math.abs(x) * 1.5) { done = time; down(); }
+  }, { passive: false });
+}
+
+let from = null, swiped = false;
 wall.addEventListener("pointerdown", (e) => { from = [e.clientX, e.clientY]; swiped = false; });
 wall.addEventListener("pointerup", (e) => {
   if (!from) return;
@@ -137,14 +162,7 @@ wall.addEventListener("pointerup", (e) => {
   else if (Math.abs(dy) > 60) { swiped = true; wake(); }
 });
 wall.addEventListener("click", () => { if (!swiped) wake(); swiped = false; });
-wall.addEventListener("wheel", (e) => {
-  e.preventDefault();
-  // One push on a trackpad sends many of these, so they count once until it rests.
-  const rested = Date.now() - rest > 250;
-  rest = Date.now();
-  if (!rested) return;
-  if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) turn(e.deltaX > 0 ? 1 : -1); else wake();
-}, { passive: false });
+onPush(wall, turn, wake);
 wall.addEventListener("keydown", (e) => {
   if (["Shift", "Control", "Alt", "Meta", "Tab", "Escape"].includes(e.key) || e.metaKey || e.ctrlKey) return;
   e.preventDefault();

@@ -1,6 +1,6 @@
 // A page of rooms. The frame at the top holds one room's painting, and under it are only the names that belong to that room.
 // Tap a name and the curtain draws with their story, and their own painting behind it if they have one.
-import { tellAlone } from "./alone.js";
+import { onPush, tellAlone } from "./alone.js";
 import { hangCurtain } from "./curtain.js";
 import { door, onPlus, opened, plus } from "./gate.js";
 import { behind, hallArt, sceneUrl } from "./stamps.js";
@@ -139,6 +139,8 @@ export function hangRooms(hall, { rooms, body, home, label, story }) {
   }
   hall.append(back, next);
 
+  let gone = false; // The page can take its rooms down and put up others in the same frame.
+  onPush(hall, (way) => { if (!gone) step(way); });
   let from = null;
   const down = (e) => { from = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; };
   const up = (e) => {
@@ -181,7 +183,8 @@ export function hangRooms(hall, { rooms, body, home, label, story }) {
       status.textContent = note;
     },
     remove() {
-      tellAlone({ list: () => [hall.dataset.art], clear() {}, pick() {} });
+      tellAlone();
+      gone = true;
       stop();
       tag.remove();
       curtain.remove();
