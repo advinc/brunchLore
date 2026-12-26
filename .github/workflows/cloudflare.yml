@@ -1,0 +1,32 @@
+# Builds the site and publishes it to Cloudflare after every push.
+# Needs one repository secret, CLOUDFLARE_API_TOKEN. Without it, the publish step is skipped.
+name: Publish to Cloudflare
+on:
+  push:
+    branches: [claude/cloudflare-hosting]
+permissions:
+  contents: read
+concurrency:
+  group: cloudflare
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GEM_HOME: ${{ github.workspace }}/../gems
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Build
+        run: |
+          export PATH="$GEM_HOME/bin:$PATH"
+          bash hosting/build.sh
+      - name: Publish
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "The key isn't saved yet, so nothing was published."; exit 0; fi
+          npx --yes wrangler@4.177.0 deploy
