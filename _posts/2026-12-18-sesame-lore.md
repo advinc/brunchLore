@@ -19,8 +19,8 @@ sources:
     url: https://www.metmuseum.org/essays/epic-of-creation-mesopotamia
   - name: "Bibliothèque nationale de France, The Thousand and One Nights"
     url: https://heritage.bnf.fr/bibliothequesorient/en/thousand-and-one-nights-0
-  - name: "AramcoWorld, The 1001 Tales of Hanna Diyab (2021)"
-    url: https://www.aramcoworld.com/articles/2021/the-1001-tales-of-hanna-diyab
+  - name: "Antoine Galland, University of Kent"
+    url: https://www.kent.ac.uk/ewto/projects/anthology/antoine-galland.html
   - name: "The Paris Review, Open Sesame (2012)"
     url: https://www.theparisreview.org/blog/2012/09/19/open-sesame/
   - name: "Wellcome Collection, Ming illustration: Sesame of Jinzhou"
@@ -38,7 +38,7 @@ Start with how old sesame is. Archaeologists list it among the [crops found at H
 
 **Even the gods drank it.** In the Babylonian creation epic, the gods hold a feast before sending Marduk to fight the sea monster Tiamat, whose body he then [splits to make heaven and earth](https://www.metmuseum.org/essays/epic-of-creation-mesopotamia). In the British Museum's 1921 translation, the order goes out: ["Let them eat bread, let them heat sesame wine,"](https://gutenberg.org/files/9914/9914-h/9914-h.htm) and later, ["They drank themselves drunk."](https://gutenberg.org/files/9914/9914-h/9914-h.htm) (Scholars still argue over exactly what was in the cup.)
 
-**The password.** Ali Baba isn't in the old Arabic manuscripts. Antoine Galland added the tale to his French *Thousand and One Nights* after a Syrian storyteller, [Hanna Dyab](https://heritage.bnf.fr/bibliothequesorient/en/thousand-and-one-nights-0), told it to him in Paris in [1709](https://www.aramcoworld.com/articles/2021/the-1001-tales-of-hanna-diyab). Galland's version has Ali Baba say ["Sésame, ouvre-toi!"](https://www.theparisreview.org/blog/2012/09/19/open-sesame/) Nobody knows why sesame. A popular guess: ripe sesame pods [split open on their own](https://content.ces.ncsu.edu/publication/sesame-production-fact-sheet), the way a cave door should.
+**The password.** Ali Baba isn't in the old Arabic manuscripts. Antoine Galland added the tale to his French *Thousand and One Nights* after a Syrian storyteller, [Hanna Dyab](https://heritage.bnf.fr/bibliothequesorient/en/thousand-and-one-nights-0), told it to him in Paris in [1709](https://www.kent.ac.uk/ewto/projects/anthology/antoine-galland.html). Galland's version has Ali Baba say ["Sésame, ouvre-toi!"](https://www.theparisreview.org/blog/2012/09/19/open-sesame/) Nobody knows why sesame. A popular guess: ripe sesame pods [split open on their own](https://content.ces.ncsu.edu/publication/sesame-production-fact-sheet), the way a cave door should.
 
 **The hair legend.** The early Chinese herbal *Shennong bencao jing* already listed sesame, and later herbals [prized it highly](https://wellcomecollection.org/works/ztr7fzdd). In 1578, Li Shizhen's great [Compendium of Materia Medica](https://www.loc.gov/item/2021666452) gave a recipe for black sesame, steamed and sun-dried nine times, under the heading ["白髮返黑" ("white hair turns black")](https://zh.wikisource.org/wiki/%E6%9C%AC%E8%8D%89%E7%B6%B1%E7%9B%AE/%E7%A9%80%E4%B9%8B%E4%B8%80). Modern science hasn't caught up: one nutrition professor ["could find no scientific studies"](https://www.sciencealert.com/black-sesame-are-the-viral-health-claims-true-heres-the-science) on black sesame and hair color.
 
