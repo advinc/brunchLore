@@ -11,6 +11,15 @@ export const ERAS = [
 /** The era someone was born in. */
 export const eraOf = ({ born }) => ERAS.findLast((era) => born >= era.from).id;
 
+/** The first year in "about 470 to 399 BC" or "300s BC", or null when there isn't one. */
+export function bornIn(years) {
+  const [, year, century] = years.match(/(\d+)(st|nd|rd|th)?/) ?? [];
+  if (!year) return null;
+  const n = century ? Number(year) * 100 - 100 : Number(year);
+  // "470 to 399 BC" is all BC, and "4 BC to 65" says so right away.
+  return /BC/.test(years) && !/AD/.test(years) ? -n : n;
+}
+
 /** Lower case, without accents or punctuation, so "Soren" finds Søren and "Pbitek" finds p'Bitek. */
 export const plain = (text) => text.normalize("NFD").toLowerCase()
   .replace(/[\u0300-\u036f'’‘ʿʾ.]/g, "").replaceAll("ø", "o").replaceAll("ł", "l").replaceAll("æ", "ae").replaceAll("ß", "ss").replaceAll("ı", "i");
