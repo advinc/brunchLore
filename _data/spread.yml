@@ -123,7 +123,11 @@
   blurb: "Bleeps curse words, brunch-style"
   web_label: Android + Chromebook demo   # website menu only: the page's demo runs on both, the extension itself does not run on Android phones
   url: /bleeplore/
-  status: app_soon
+  status: live
+  button_color: "#FFD54A"   # website menu only: its dark accent would hide the button text
+  buttons:   # website menu only
+    - { label: "App Store", url: "https://apps.apple.com/us/app/bleeplore/id6850870657" }
+    - { label: "Android + Chromebook demo", url: /bleeplore/ }
 - id: bironylore
   kind: lore
   name: b'ironyLore
