@@ -558,3 +558,32 @@ ul.from{padding-left:18px}
 .unread b{font:600 22px/1.25 Cormorant,Georgia,serif;color:var(--cream)}
 button>small{font:italic 500 15px/1.2 Cormorant,Georgia,serif;color:var(--soft);margin-left:8px;text-decoration:none;display:inline-block}
 .shut .telling:nth-child(n+3){display:none}
+
+/* The full gallery on phones (views.js): the whole painting in a frame of its own, and the words on the wall under it. */
+.hung,.whole-one,#swap{display:none}
+@media(max-width:700px){
+  #swap{display:grid;position:absolute;z-index:29;top:calc(var(--f) - 1px);right:calc(var(--f) + clamp(4px,1.2vw,18px) + 92px)}
+  body:not(:has(.cords)) #swap{right:calc(var(--f) + clamp(4px,1.2vw,18px) + 46px)}
+  :is(body:has(:is(.hold,.hall).on),.alone body) #swap{display:none}
+  .full :is(.hung,.view)::after{content:"";position:absolute;inset:0;border:var(--f) solid;border-image:url(art/gallery/frame.webp) 100 round;background:none;opacity:1;filter:brightness(.84);pointer-events:none}
+  .full .hold:not(.on) .frame,.full .on .view::after{visibility:hidden}
+  .full .hold:not(.on) .view{flex:none;min-height:0;inset:auto;margin-inline:auto;box-shadow:0 14px 40px #000c,0 4px 14px #000;background:var(--dark)}
+  .full .hold:not(.on) .room:not(.reads) .view{margin-top:66px}
+  .full .hold:not(.on) .reads .view{left:0;right:0}
+  .full .hold:not(.on) .room{min-height:0}
+  .full .hold.on .room{min-height:max(var(--full),calc(100svh - 118px))}
+  .full .on .view{width:auto!important;top:0!important}
+  .full .hold:not(.on) .whole-one{display:block;position:absolute;inset:var(--f);width:calc(100% - 2*var(--f));height:calc(100% - 2*var(--f));pointer-events:none;transition:opacity .7s}
+  .full .hold:not(.on) .leans .whole-one{opacity:0}
+  .full .hold:not(.on) .room:not(.leans) .spot{visibility:hidden}
+  .full .hold:not(.on) .room .words{padding:20px 14px 4px;min-height:280px}
+  .full .hold .arrow{top:35%}
+
+  .full .hall[data-art]:not(.on,.world){padding:0 14px 8px}
+  .full .hall[data-art]:not(.on,.world)::after,.full .hall[data-art]:not(.on,.world)>.paint{display:none}
+  .full .hall[data-art]:not(.on,.world)>.hung{display:block;position:relative;order:-2;justify-self:center;margin:66px -14px 0;box-shadow:0 14px 40px #000c,0 4px 14px #000;background:var(--dark);cursor:pointer}
+  .hung img{position:absolute;inset:var(--f);width:calc(100% - 2*var(--f));height:calc(100% - 2*var(--f))}
+  .full .hall[data-art]:not(.on,.world)>.arrow{top:calc(66px + var(--hung,250px)/2 - 32px)}
+  .full .hall[data-art]:not(.world) .cords,.full .hold .cords{z-index:7}
+  .full.waking .alone-box img{mask:none}
+}

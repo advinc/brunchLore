@@ -6,7 +6,7 @@ import { door, onPlus, opened, plus } from "./gate.js";
 import { behind, hallArt, sceneUrl } from "./stamps.js";
 
 const make = (tag, props = {}, ...children) => { const node = Object.assign(document.createElement(tag), props); node.append(...children.flat().filter(Boolean)); return node; };
-const status = document.getElementById("status");
+const status = document.getElementById("status") ?? document.body.appendChild(make("p", { id: "status", role: "status" })); // The irony and paradoxes pages have none.
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 
 /**
@@ -152,7 +152,7 @@ export function hangRooms(hall, { rooms, body, home, label, story }) {
     if (looking) tag.querySelector("button").click();
     else open(rooms[at].view ? rooms[at].groups[0].items[0].id : id && order.includes(id) ? id : order[0]);
   };
-  const tap = (e) => { if (body && e.target.closest(".paint") && !curtain.shown()) read(); };
+  const tap = (e) => { if (body && e.target.closest(".paint, .hung") && !curtain.shown()) read(); };
   const stop = onPlus(() => {
     if (looking) look(locked(id) && id);
     else if (curtain.shown() && locked(id) && plus.left()) opened(address(id)); // The App Store answered after the story was up.

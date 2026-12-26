@@ -3,6 +3,7 @@
 // with it. The little gold picture in the corner, or Escape, goes back to just the painting from anywhere.
 import { SCENES } from "./art/scenes.js";
 import { JUST } from "./cords.js";
+import { full } from "./views.js";
 
 const root = document.documentElement;
 const wall = document.getElementById("alone");
@@ -26,7 +27,11 @@ const page = {
   up: () => hall?.dataset.art ?? now,
   pick() {},
   clear() {},
-  place: () => { const art = hall.querySelector(".paint").getBoundingClientRect(), box = hall.getBoundingClientRect(); return { box, tall: art.height - frame() }; },
+  place() {
+    const hung = hall.querySelector(".hung");
+    if (full() && hung) { const box = hung.getBoundingClientRect(); return { box, tall: box.height - 2 * frame() }; }
+    const art = hall.querySelector(".paint").getBoundingClientRect(), box = hall.getBoundingClientRect(); return { box, tall: art.height - frame() };
+  },
 };
 export const tellAlone = (more) => Object.assign(page, more);
 
