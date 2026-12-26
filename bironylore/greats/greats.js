@@ -1,8 +1,8 @@
 import { STANDINGS } from "../lore.js";
 import { SCENES } from "../art/scenes.js";
-import { artUrl, hallArt, hasStamp, stamp } from "../stamps.js";
+import { artUrl, behind, hallArt, hasStamp, sceneUrl, stamp } from "../stamps.js";
 import { hangRooms } from "../rooms.js";
-import { ERAS, bornIn, booksLink, borrowLink, eraOf, filterPeople, matches, readRow, wikiLink } from "./find.js";
+import { ERAS, bornIn, bookLink, booksLink, borrowLink, eraOf, filterPeople, matches, readRow, wikiLink } from "./find.js";
 
 const page = document.getElementById("page");
 const status = document.getElementById("status");
@@ -217,9 +217,56 @@ async function everyone() {
   draw();
 }
 
+// ---- The reading list ----------------------------------------------------------
+
+/** One book: its author's painting, and under it the title, the author, and what's ironic about it. The whole tile opens the book. */
+const bookTile = (b) => el("li", { className: "tile", id: b.id },
+  el("img", { className: "paint", src: sceneUrl(b.person), alt: "", loading: "lazy", style: `--at:${SCENES[b.person].at}` }),
+  el("a", { href: bookLink(b), target: "_blank", rel: "noopener" }, el("b", { textContent: b.title }), el("span", { className: "by", textContent: `${b.author}, ${b.when}` }), b.why,
+    el("span", { className: "get", textContent: b.free ? ["Read it free", b.note].filter(Boolean).join(", ") : "Find it at a library" })),
+  behind(b.person));
+
+async function readingList() {
+  const [{ books }, { people }] = await Promise.all([get("books.json"), get("people.json")]);
+  const born = new Map(people.map((p) => [p.id, p]));
+  const some = (n) => `${n} ${n === 1 ? "book" : "books"}`;
+  /** Some books, a few at a time, so a phone never has to scroll past them all. */
+  const shelf = (list, note) => {
+    const tiles = el("ul", { className: "books" });
+    const more = el("button", { type: "button", textContent: "Show more", onclick: () => { const at = tiles.children.length; add(); tiles.children[at]?.querySelector("a").focus(); } });
+    const add = () => { tiles.append(...list.slice(tiles.children.length, tiles.children.length + 6).map(bookTile)); more.hidden = tiles.children.length >= list.length; };
+    add();
+    return [el("p", { textContent: note }), tiles, more];
+  };
+  const arts = { ancient: "sophocles", medieval: "chaucer", early: "cervantes", modern: "austen", recent: "kafka" };
+  let free = false;
+  rooms = hangRooms(document.querySelector(".hall"), {
+    label: "When the author lived",
+    rooms: ERAS.map((e) => ({ ...e, books: books.filter((b) => eraOf(born.get(b.person)) === e.id) }))
+      .map((e) => ({ id: e.id, name: e.name, art: arts[e.id], view: () => shelf(e.books, `${some(e.books.length)} by authors born ${e.when.replace("born ", "")}`) })),
+  });
+  const found = el("section", { className: "set" });
+  const draw = () => {
+    const query = search.value.trim(), on = free || Boolean(query);
+    rooms.set.hidden = on;
+    found.hidden = !on;
+    if (!on) return;
+    const fits = books.filter((b) => (!free || b.free) && matches(`${b.title} ${b.author} ${b.when} ${b.why}`, query));
+    found.replaceChildren(...shelf(fits, fits.length ? `${some(fits.length)}, oldest first` : "That one isn’t on the list yet. Tell us what we missed."));
+  };
+  const search = searchBox("Find a title or an author", later(draw));
+  const only = el("button", { type: "button", textContent: "Free to read", onclick: () => { free = !free; only.setAttribute("aria-pressed", free); draw(); } });
+  only.setAttribute("aria-pressed", "false");
+  rooms.doors.addEventListener("click", () => { search.value = ""; free = false; only.setAttribute("aria-pressed", "false"); draw(); });
+  page.replaceChildren(el("h1", { textContent: "The reading list" }), rooms.doors,
+    el("div", { className: "seek" }, search, el("div", { className: "filters" }, only)), found, rooms.set,
+    el("p", { className: "intro", textContent: `${books.length} books by authors who were famous for their irony. The old ones are free to read. The rest are at a library.` }));
+  draw();
+}
+
 // ---- Finding the way around ----------------------------------------------------
 
-const TABS = { greats, comebacks, "last-words": lastWords, everyone, stamps };
+const TABS = { greats, "reading-list": readingList, comebacks, "last-words": lastWords, everyone, stamps };
 let current = "";
 
 /** Which tab something lives on, so every person and quote has its own address. */

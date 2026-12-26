@@ -121,12 +121,12 @@ if (native) drawDevice($("device"), () => paywall());
 
 // ---- Drawing -----------------------------------------------------------------
 
-const LINES = ["Oh, it gets better:", "It gets even better:", "Oh, we're not done:"];
+const LINES = ["Oh, the irony:", "The irony continues:", "Oh, we're not done:"];
 
 function headline(turn, index) {
   if (turn.stray) return "Stumped. But this one's good:";
   if (index === MAX_TURNS - 1) return "Last one, I promise:";
-  return LINES[index] ?? "And it gets better:";
+  return LINES[index] ?? "And still more irony:";
 }
 
 function drawReceipt(turn) {
@@ -207,7 +207,7 @@ function drawChat(chat) {
       chat.busy && el("p", { className: "note", textContent: "Digging through the archives…" }),
       chat.error && el("p", { className: "note", textContent: chat.error }),
       el("div", { className: "acts" },
-        more && button(chat.error ? "Try again" : "Wait, it gets better"),
+        more && button(chat.error ? "Try again" : "Wait, more irony"),
         !chat.busy && el("button", { type: "button", textContent: "Remove", onclick: () => remove(chat) })),
       plan && chat === chats[0] && !chat.busy && told > 0 && drawMadeForYou()));
 }
@@ -256,7 +256,7 @@ function drawHit(item) {
       el("p", { textContent: curl(item.summary) }),
       el("p", { className: "twist", textContent: curl(starter) }),
       sources.length > 0 && el("h3", { textContent: "The receipts" }),
-      sources.length > 0 && el("ul", {}, ...sources.map((s) => el("li", {}, s.url ? link(s.url, s.name) : s.name))),
+      sources.length > 0 && el("ul", {}, ...sources.map((s) => el("li", {}, link(s.url, s.name)))),
       item.page ? el("p", {}, el("a", { href: item.page, textContent: "Open the whole thing" }))
         : !item._brunchlore.house && el("p", {}, link(item.url, "Read the whole story"))));
   }, { once: true });

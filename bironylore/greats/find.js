@@ -44,3 +44,5 @@ export const wikiLink = (row) => `https://en.wikipedia.org/wiki/${encodeURICompo
 export const booksLink = (id) => `https://www.gutenberg.org/ebooks/author/${id}`;
 /** Where to borrow a book that is still under copyright. */
 export const borrowLink = (name) => `https://openlibrary.org/search?author=${encodeURIComponent(name.replace(/\s*\(.*\)/, "").replaceAll("’", "'"))}`;
+/** Where a book on the reading list opens: free at Project Gutenberg, or a library search while it's under copyright. */
+export const bookLink = ({ free, title, author }) => free ?? `https://openlibrary.org/search?${new URLSearchParams({ title: title.replaceAll("’", "'"), author: author.replaceAll("’", "'") })}`;

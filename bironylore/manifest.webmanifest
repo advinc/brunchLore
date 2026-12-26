@@ -1,7 +1,7 @@
 {
   "name": "b'ironyLore",
   "short_name": "b'ironyLore",
-  "description": "Say what's ironic, and it gets better: true history, word origins and very old lore.",
+  "description": "Say what's ironic. Oh, the irony: true history, word origins and very old lore.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

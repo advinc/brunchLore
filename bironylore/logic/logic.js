@@ -148,7 +148,7 @@ function lessonView(n) {
     lesson.more && el("ul", { className: "links" }, lesson.more.map(({ text, href }) => el("li", {}, link(href, text)))),
     hang(el("article", { className: "card" },
       el("div", { className: "row" }, el("span", { className: `chip ${standing}`, textContent: STANDINGS[standing] }), el("span", { className: "depth", textContent: `Lesson ${n}` })),
-      el("h2", { textContent: "Oh, it gets better:" }),
+      el("h2", { textContent: "Oh, the irony:" }),
       el("p", { textContent: story }), el("p", { className: "twist", textContent: twist }),
       el("div", { className: "acts" }, link(source.url, source.name), also && link(also.url, also.name))), pickGreat(`${story} ${twist}`)),
     el("h2", { textContent: "Your turn" }),
