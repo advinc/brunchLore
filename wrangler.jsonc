@@ -1,0 +1,16 @@
+{
+  // Cloudflare settings for brunchlore.com. "bash hosting/build.sh" fills .site-out first.
+  "name": "brunchlore",
+  "main": "hosting/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "observability": { "enabled": false },   // privacy promise: visits are not logged
+  "assets": {
+    "directory": ".site-out",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // Only these go through the script (it has a daily limit); everything else is free and unlimited.
+    "run_worker_first": ["/*.html", "/*.mp3", "/*.mp4", "/*.m4a", "/*.wav", "/*.pack"]
+  }
+}
