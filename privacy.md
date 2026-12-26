@@ -153,9 +153,13 @@ Only the normal request that loads BoneLore's own files from brunchlore.com on t
 
 When you use "Photo of homework", the text is read on your device and the photo never leaves it. In the iPhone app, Apple's built-in Vision text recognition reads it, and BoneLore asks for camera access only when you choose to take a photo. On the web, a text reader stored with BoneLore (Tesseract) runs in your browser. BoneLore doesn't save the photo.
 
+### Ask BoneLore and voice typing
+
+"Ask in words" answers from notes that come with BoneLore, and shows where each one comes from. If you turn on the Apple Intelligence switch (it is off until you do), Apple's model reads your question on your device; nothing is sent to us or to Apple. The microphone button on a text box listens only while it is on, and your iPhone, iPad or Mac turns your speech into text on the device itself. The sound is not saved or sent. If the notes don't have your answer, "Not what you meant?" offers "Email for a solution": it opens your own email app with your question filled in, and nothing is sent unless you send that email yourself. If you do, we see your email address and what you wrote, and use them only to answer you and to add better notes to BoneLore, without your name or email address.
+
 ### Apple Watch tools {#bonelore-watch}
 
-The calculator, ruler, compass, sundial, level and angle tool run on the watch. The sundial and true north use your location only if you allow it, and the level and angle tool use the motion sensor. Those readings stay on your watch and are never sent to us or anyone else.
+The calculator, tip calculator, ruler, compass, sundial, level and angle tool run on the watch. The sundial and true north use your location only if you allow it, and the level and angle tool use the motion sensor. Those readings stay on your watch and are never sent to us or anyone else.
 
 ### Printing and mistake reports
 
