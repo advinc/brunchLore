@@ -1,17 +1,21 @@
 // The art on the cards: each one is a painting, with a little engraving of the great it belongs to melting into it.
 // art/list.js says who has an engraving, and art/scenes.js who has a painting.
 import { ART } from "./art/list.js";
+import { NAMES } from "./art/names.js";
 import { SCENES } from "./art/scenes.js";
 
 // Last names that are also everyday words or somebody else's first name.
 const COMMON = new Set("More Foot James Adams Bacon Mill Kant Locke Behn Benn Russell Parker Franklin".split(" "));
 const known = Object.entries(ART).map(([id, [name]]) => ({ id, name, last: name.split(" ").at(-1) }));
+// The others only go by their whole name. Horace and Martial could be anybody.
+const others = Object.entries(NAMES).map(([id, [name]]) => ({ id, name })).filter(({ id }) => id !== "horace" && id !== "martial");
 const painted = Object.keys(SCENES).filter((id) => Object.hasOwn(ART, id));
 const says = (text, name) => new RegExp(`(?<![\\p{L}])${name.replace(/[^\p{L}\s]/gu, ".")}(?![\\p{L}])`, "u").test(text);
 
 /** Who goes on a card: the great it talks about, or else always the same one for the same words. */
 export function pickGreat(text) {
-  const named = known.find(({ name }) => says(text, name)) ?? known.find(({ last }) => last.length > 3 && !COMMON.has(last) && says(text, last));
+  const named = known.find(({ name }) => says(text, name)) ?? known.find(({ last }) => last.length > 3 && !COMMON.has(last) && says(text, last))
+    ?? others.find(({ name }) => says(text, name));
   if (named) return named.id;
   let hash = 0;
   for (const letter of text) hash = (hash * 31 + letter.codePointAt(0)) >>> 0;
@@ -59,7 +63,7 @@ export function hang(card, id, options) {
 }
 
 /** An engraving with a name. With `link` it leads to that person's story. Somebody without a picture gets their initial. */
-export function stamp(id, { link = true, name = ART[id]?.[0], years = ART[id]?.[1] } = {}) {
+export function stamp(id, { link = true, name = (ART[id] ?? NAMES[id])?.[0], years = (ART[id] ?? NAMES[id])?.[1] } = {}) {
   const face = hasStamp(id) ? make("img", { src: artUrl(id), alt: "", width: 360, height: 450, loading: "lazy" })
     : make("i", { ariaHidden: "true", textContent: name[0] });
   return make(link ? "a" : "div", link ? { className: "stamp", href: new URL(`greats/index.html#${id}`, import.meta.url).href } : { className: "stamp" },
