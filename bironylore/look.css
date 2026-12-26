@@ -445,7 +445,7 @@ ul.from{padding-left:18px}
 @media(min-width:701px){
   .framed.on.keep>.drape.l{transform:scaleX(0)}.framed.on.keep>.drape.r{width:44%}
   .framed.on.keep>.curtain-words{left:56%;padding-inline:clamp(14px,2vw,26px)}
-  .framed.on.keep>.paint{width:calc(56% - var(--f));left:var(--f);height:100%;object-fit:contain;mask:none}
+  .framed.on.keep>.paint{width:calc(56% - var(--f));left:var(--f);height:100%;object-fit:contain;object-position:50% 50%;mask:none}
 }
 @media not all and (min-aspect-ratio:1/1){
   .hold.on.keep>.drape{top:36%;height:65%}
@@ -461,6 +461,7 @@ ul.from{padding-left:18px}
   #ideas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px;padding-right:44px;mask:linear-gradient(90deg,#000 calc(100% - 60px),#0000 calc(100% - 6px))}#ideas>*{flex:none}
   .framed.on.keep>.drape{top:calc(var(--tall) + var(--f));height:calc(100% - var(--tall) - var(--f) + 6px)}
   .framed.on.keep>.curtain-words{top:calc(var(--tall) + var(--f));align-content:start}
+  .framed.on.keep>.paint{height:calc(var(--tall) + var(--f))}
   .telling h2{font-size:28px}.telling p,.curtain-words .box{font-size:18px}
   .reads .face{display:none}
 }
