@@ -17,7 +17,10 @@ sources:
     url: https://revolution.chnm.org/d/262
   - name: "Emilie Hardman, Lasciviousness, libel, and letters, Houghton Library, Harvard University (2014)"
     url: https://archive.blogs.harvard.edu/houghtonmodern/2014/07/22/lasciviousness-libel-and-letters/
-  - name: "Christine Adams and Tracy Adams, The Rise and Fall of the French Royal Mistress, Age of Revolutions (2021)"
+  - name: "Royal mistresses discussed during PCES lecture, on historian Gail Bossenga, Elizabethtown College (2016)"
+    url: https://news.etown.edu/index.php/2016/03/17/royal-mistresses-discussed-during-pces-lecture-april-5/
+  - name: "Tracy Adams and Christine Adams, The Creation of the French Royal Mistress, Penn State University Press (2020)"
+    url: https://www.psupress.org/books/titles/978-0-271-08597-5.html
   - name: "Execution of the King (21 January 1793), Liberty, Equality, Fraternity, George Mason University and CUNY"
     url: https://www.revolution.chnm.org/d/327
   - name: "The Execution of Louis XVI, Origins, The Ohio State University (2018)"
@@ -25,7 +28,7 @@ sources:
 ---
 **Today's inquiry:** Did a flood of underground pamphlets wreck Louis XVI's good name and walk him to the guillotine?
 
-**The king who broke the pattern.** French kings kept official mistresses the way they kept hunting dogs. Louis XV's favorite, Madame du Barry, was a [frequent target](https://news.harvard.edu/gazette/story/2007/11/darnton-looks-at-the-art-and-politics-of-libel-in-18th-century-france/) of scandal writers. Then came his grandson. Historians Christine and Tracy Adams put it plainly: "Louis XVI, France's last king before the Revolution, did not have a mistress." So the gossip went looking for a new target and found his Austrian wife, Marie Antoinette.
+**The king who broke the pattern.** French kings kept official mistresses the way they kept hunting dogs. Louis XV's favorite, Madame du Barry, was a [frequent target](https://news.harvard.edu/gazette/story/2007/11/darnton-looks-at-the-art-and-politics-of-libel-in-18th-century-france/) of scandal writers. Then came his grandson. Louis XVI ["never took a mistress,"](https://news.etown.edu/index.php/2016/03/17/royal-mistresses-discussed-during-pces-lecture-april-5/) as Elizabethtown College put it when historian Gail Bossenga came to talk about royal mistresses. The gossip landed on his Austrian wife, Marie Antoinette, instead. A Penn State University Press history of the royal mistress ends its story with her, under the title ["Mistress-Queen and the End of a Tradition."](https://www.psupress.org/books/titles/978-0-271-08597-5.html)
 
 **Printed in London, smuggled into France.** French censors were strict, so the nastiest writers moved across the Channel, printed there, and ["smuggle[d] the contraband books into France."](https://news.harvard.edu/gazette/story/2007/11/darnton-looks-at-the-art-and-politics-of-libel-in-18th-century-france/) Historians call these books libelles: court scandal, political smut and, very often, [blackmail](https://eprints.whiterose.ac.uk/1194/1). One London bookseller even ran a shop that [hired French refugees](https://eprints.whiterose.ac.uk/1194/1) to write them. The pamphlets claimed the queen took lovers of both sexes, including her friend the Duchess of Polignac, shown in one book ["behind a conveniently-placed shrubbery"](https://archive.blogs.harvard.edu/houghtonmodern/2014/07/22/lasciviousness-libel-and-letters/) at Versailles. One 1783 book jeered that the king was weak and easy to ["dominate."](https://revolution.chnm.org/d/262)
 
