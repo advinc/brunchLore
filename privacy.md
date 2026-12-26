@@ -337,12 +337,12 @@ This section covers BleepLore Plus and BilkLore Plus when you buy them inside Fi
 - up to eight times in the ten minutes after you open the payment page
 - each time you open the plugin in the day after that, then once a day when you open it, for up to 30 days, if your purchase was not paid
 - when you go back to the prices in those 30 days
-- when you press "I've paid, check again" or enter a purchase code
+- when you press "I've paid, check again" or "Check payment", or enter a purchase code
 - while you have Plus, when you open the plugin: about once a day for a monthly or yearly plan, and about once a week if you paid once
 
 It sends the names of the plugin and the design tool and, if needed to find your purchase, when or how long ago you opened the payment page. In Figma and Adobe Express, it also sends the reference or your purchase code. In Canva, it sends a note signed by Canva with your Canva user and team IDs instead. The text, names and pictures in your designs are never part of this.
 
-The checker looks for your purchase in our Stripe account, and does not store or log anything. Cloudflare sees your IP address, and uses it to limit how many requests one address can make in a minute. If you never open the payment page, press "I've paid, check again" or enter a code, the plugin does not contact the checker.
+The checker looks for your purchase in our Stripe account, and does not store or log anything. Cloudflare sees your IP address, and uses it to limit how many requests one address can make in a minute. If you never open the payment page, press "I've paid, check again" or "Check payment", or enter a code, the plugin does not contact the checker.
 
 **After you pay,** Stripe sends you to a page on brunchlore.com with your purchase code in its address. The page shows you the code, takes it out of the address bar, and does not save it or send it anywhere. [Our host](#our-host) sees the address when the page loads, like any web server.
 
