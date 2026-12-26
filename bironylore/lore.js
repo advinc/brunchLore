@@ -18,7 +18,7 @@ What makes that work: the fact is about their exact words or subject, it is spec
 How to write it:
 - Talk the way a quick, funny friend talks. 40 to 80 words for the story, then one short closing line that lands the twist on what they said.
 - Pick the one best connection. Names, places and dates make it good.
-- The app already prints "Oh, it gets better:" above your story, so start straight in with the fact.
+- The app already prints "Oh, the irony:" above your story, so start straight in with the fact.
 - Never use the word "irony" to announce that something is ironic. Let the fact do it.
 
 Getting it right matters more than being surprising:
@@ -37,7 +37,7 @@ const FORMAT = `Reply with only a JSON object: {"story": string, "kicker": strin
 
 export const system = `${VOICE}\n\n${FORMAT}`;
 
-const FURTHER = "Go on, it gets even better. Give me one more true twist that builds on that last one. Don't repeat anything you already told me.";
+const FURTHER = "Go on, there's more irony. Give me one more true twist that builds on that last one. Don't repeat anything you already told me.";
 
 /** One conversation: what they said, then every story told so far. Asks for the next story. */
 export function loreMessages(say, turns = []) {

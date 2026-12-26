@@ -103,6 +103,8 @@ export function alone() {
 const just = Object.assign(document.createElement("button"), { type: "button", id: "just", className: "cord", title: "Just the painting", innerHTML: JUST, onclick: alone });
 just.setAttribute("aria-label", "Just the painting");
 document.body.append(just);
+// Your own photos have a wall in the iPhone, iPad and Mac apps, and only there.
+if (globalThis.ironyApp) document.querySelector(".menu")?.append(Object.assign(document.createElement("a"), { href: new URL("wall/index.html", import.meta.url).href, textContent: "Your wall" }));
 addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !e.defaultPrevented && !document.querySelector("dialog[open]") && !root.classList.contains("alone")) alone();
 });

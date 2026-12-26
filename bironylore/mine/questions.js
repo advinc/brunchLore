@@ -17,7 +17,7 @@ export const QUESTIONS = [
     id: "Topic", title: "What should we dig into?", pick: "many", need: true,
     options: ["A name", "A hometown or place", "A job", "A hobby", "A family story", "Food or drink", "A person from history", "A time in history", "Words and sayings"],
     write: "Now get specific", placeholder: "Lighthouses on Lake Superior, and the people who kept them",
-    think: ["“Lighthouses on Lake Superior” gets better cards than “the ocean.”", "Which part could you talk about for an hour?", "Name the places, people, years and things you want in there."],
+    think: ["“Lighthouses on Lake Superior” makes better cards than “the ocean.”", "Which part could you talk about for an hour?", "Name the places, people, years and things you want in there."],
   },
   {
     id: "Moment", title: "Tell us about one time",

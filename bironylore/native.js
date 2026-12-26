@@ -35,6 +35,8 @@ const watching = new Set();
 /** Calls `run` whenever the App Store or the reminder changes. Returns how to stop. */
 export function onShop(run) { watching.add(run); return () => watching.delete(run); }
 if (native) globalThis.ironyShop = (news) => { Object.assign(shop, { said: "" }, news); for (const run of [...watching]) run(shop); };
+// The app may have told it before this page was listening, so ask once more.
+if (native && !shop.extension) native.post({ type: "shop" });
 
 const el = (tag, props, ...children) => { const node = Object.assign(document.createElement(tag), props); node.append(...children); return node; };
 

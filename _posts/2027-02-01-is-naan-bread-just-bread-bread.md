@@ -19,7 +19,7 @@ sources:
 
 **Word for word, yes.** *Naan* comes from [a Persian word for bread](https://www.merriam-webster.com/dictionary/naan). Duolingo's language blog translates "naan bread" with a straight face: ["Bread bread."](https://blog.duolingo.com/double-names-chai-tea-naan-bread)
 
-**It gets better at the drinks counter.** *Chai* is [the general word for tea](https://blog.duolingo.com/double-names-chai-tea-naan-bread) in much of the world. So a chai tea is a tea tea. Order both and you have asked for bread bread with a tea tea.
+**There's more at the drinks counter.** *Chai* is [the general word for tea](https://blog.duolingo.com/double-names-chai-tea-naan-bread) in much of the world. So a chai tea is a tea tea. Order both and you have asked for bread bread with a tea tea.
 
 **You can also say it in numbers.** The *N* in PIN already stands for "number," and the *M* in ATM already stands for "machine." Merriam-Webster puts [PIN number and ATM machine](https://www.merriam-webster.com/wordplay/redundancies) on the same list as naan bread.
 

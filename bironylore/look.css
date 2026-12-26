@@ -354,6 +354,14 @@ ul.from{padding-left:18px}
 .hall .words{max-width:none;text-shadow:none;padding-top:24px}
 .hall h1{font-size:34px}.hall .lead{font-size:18px}.hall .behind{font-size:14.5px;margin-top:6px}
 .hall .top{text-shadow:none}.hall .home{flex-basis:100%;font-size:23px}
+/* On an iPad the app's eight links take the same two rows of four as on a phone, beside the words. */
+@media(min-width:701px) and (max-width:1100px){
+  .hall:has(.menu a:nth-child(8)){grid-template-columns:minmax(310px,1fr) minmax(0,500px)}
+  .hall .top:has(.menu a:nth-child(8)) .home{flex-basis:auto}
+  .hall .menu:has(a:nth-child(8)){display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;order:1;flex:0 0 100%}
+  .hall .menu:has(a:nth-child(8)) a{white-space:nowrap}
+  .hall .top:has(.menu a:nth-child(8)) .pill{margin-left:auto}
+}
 .hall>.paint,.card>.paint,.tile>.paint{height:calc(var(--tall) + var(--f));mask:linear-gradient(#000 78%,#0000)}
 
 .card{--tall:clamp(240px,40vw,470px)}
@@ -378,6 +386,11 @@ ul.from{padding-left:18px}
   .stage>.top{left:calc(var(--f) + 14px);right:calc(var(--f) + 14px);max-width:none;gap:0 10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;bottom:calc(var(--f) + 6px)}
   .stage>.top .menu{flex-wrap:nowrap;gap:0 9px}.stage>.top .pill{flex:none}
   .stage>.top .menu a,.stage>.top .pill{font-size:14.5px;white-space:nowrap}
+  /* The app adds an eighth link, "Your wall", so the menu takes two short rows there. */
+  .menu:has(a:nth-child(8)){display:grid!important;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:0 22px!important;flex:none}
+  .menu:has(a:nth-child(8)) a{white-space:nowrap;min-height:36px}
+  .hall .menu:has(a:nth-child(8)){flex:0 0 100%}
+  .stage>.top:has(.menu a:nth-child(8)) .pill{align-self:flex-start;min-height:36px;margin-left:auto}
   .room{min-height:0}
   .face{top:auto;bottom:0}
   .arrow{top:26%}

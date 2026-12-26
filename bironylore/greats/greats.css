@@ -35,3 +35,8 @@ i.thumb{display:grid;place-items:center;font:400 36px/1 var(--script);filter:non
 /* Their painting */
 .painting{--f:clamp(10px,1.3vw,16px);position:relative;margin:18px 0 0;width:100%}
 .painting img{width:100%;height:auto;max-height:440px;object-fit:cover;object-position:var(--at,50% 30%)}
+
+/* The reading list */
+.books{list-style:none;padding:0;margin:18px 0 26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.books .by{display:block;color:var(--cream);font-weight:600;font-style:normal;margin-bottom:6px}
+.books .get{display:block;margin-top:8px;text-decoration:underline;text-underline-offset:4px}
