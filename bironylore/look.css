@@ -572,8 +572,19 @@ ul.from{padding-left:18px}
 button>small{font:italic 500 15px/1.2 Cormorant,Georgia,serif;color:var(--soft);margin-left:8px;text-decoration:none;display:inline-block}
 .shut .telling:nth-child(n+3){display:none}
 
-/* The full gallery on phones (views.js): the whole painting in a frame of its own, and the words on the wall under it. */
 .hung,.whole-one,#swap{display:none}
+/* A tall painting on a wide screen (views.js): the whole of it in a tall frame, and the words on the wall under it. */
+@media(min-width:701px){
+  .hall.upright:not(.on){padding-top:0}
+  .hall.upright:not(.on)::after,.hall.upright:not(.on)>.paint{display:none}
+  .hall.upright:not(.on)>.hung{display:block;position:relative;order:-2;grid-column:1/-1;justify-self:center;margin-top:18px;box-shadow:0 14px 40px #000c,0 4px 14px #000;background:var(--dark);cursor:pointer}
+  .hall.upright:not(.on)>.hung::after{content:"";position:absolute;inset:0;border:var(--f) solid;border-image:url(art/gallery/frame.webp) 100 round;filter:brightness(.84);pointer-events:none}
+  .hall.upright .hung img{position:absolute;inset:var(--f);width:calc(100% - 2*var(--f));height:calc(100% - 2*var(--f))}
+  .hall.upright:not(.on)>.arrow{top:calc(18px + var(--hung,400px)/2 - 32px)}
+  .waking:has(.hall.upright) .alone-box img{mask:none}
+}
+
+/* The full gallery on phones (views.js): the whole painting in a frame of its own, and the words on the wall under it. */
 @media(max-width:700px){
   #swap{display:grid;position:absolute;z-index:29;top:calc(var(--f) - 1px);right:calc(var(--f) + clamp(4px,1.2vw,18px) + 92px)}
   body:not(:has(.cords)) #swap{right:calc(var(--f) + clamp(4px,1.2vw,18px) + 46px)}
