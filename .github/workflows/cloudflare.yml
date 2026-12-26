@@ -29,4 +29,12 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "The key isn't saved yet, so nothing was published."; exit 0; fi
+          # Cloudflare's page offers the key inside a test command. If that whole command was saved, use just the key in it.
+          case "$CLOUDFLARE_API_TOKEN" in *Bearer*)
+            CLOUDFLARE_API_TOKEN=$(printf '%s' "$CLOUDFLARE_API_TOKEN" | tr '\n' ' ' | sed -E 's/.*Bearer +([A-Za-z0-9_-]+).*/\1/') ;;
+          esac
+          CLOUDFLARE_API_TOKEN=$(printf '%s' "$CLOUDFLARE_API_TOKEN" | sed -E 's/^[[:space:]]+|[[:space:]]+$//g')
+          if ! printf '%s' "$CLOUDFLARE_API_TOKEN" | grep -qzE '^[A-Za-z0-9_-]+$'; then echo "::error::The saved key has extra text around it. Save only the key."; exit 1; fi
+          echo "::add-mask::$CLOUDFLARE_API_TOKEN"
+          export CLOUDFLARE_API_TOKEN
           npx --yes wrangler@4.177.0 deploy
