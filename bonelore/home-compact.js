@@ -22,8 +22,8 @@
   /* ---------------- tiles: a pattern drawn here, a portrait, or a line of math ---------------- */
   // Each picture is drawn when it first gets a size, and again when that size changes.
   const seen = new ResizeObserver((all) => all.forEach(({ target: cv }) => { if (cv.clientWidth) cv.paint(); }));
-  function tile(id, i, extra) {
-    const box = h('div', { class: extra ? 'tile xtile' : 'tile', style: `--th:${[204, 34, 222, 196, 182, 212, 28][i % 7]}` });
+  function tile(id, i) {
+    const box = h('div', { class: 'tile', style: `--th:${[204, 34, 222, 196, 182, 212, 28][i % 7]}` });
     const p = W.PHENOMENA.find((x) => x.id === id);
     if (p) { const cv = h('canvas', { 'aria-hidden': 'true' }); box.append(cv); cv.paint = () => BW.draw(p.draw, cv, p.knob.value); seen.observe(cv); }
     else if (P[id]) box.append(h('img', { src: `img/people/${id}.jpg`, alt: '', loading: 'lazy' }));
@@ -32,25 +32,50 @@
   }
   // Banners use only portraits in the public domain; the others appear with their credit in Wonders and on the day card.
   const BANNERS = {
-    solve: { tiles: ['golden', 'euler', 'mandelbrot', 'a^2+b^2=c^2', 'sunflower', 'lovelace', 'koch', 'noether', 'ulam', 'e^{i\\pi}+1=0', 'newton', 'lissajous', 'kovalevskaya', 'tiling'], more: ['gauss', 'collatz', '\\sqrt{2}\\approx 1.414', 'riemann', 'pascal', 'germain'] },
-    practice: { eyebrow: 'Practice', tiles: ['tiling', 'germain', 'pascal', '3x+5=20', 'koch', 'x^2-9=0', 'gauss'], more: ['sunflower', 'descartes', '2x-7=11'] },
-    watch: { eyebrow: 'Lessons', tiles: ['lissajous', 'mandelbrot', 'golden', 'sunflower', 'ulam', 'collatz', 'koch'], more: ['euler', 'tiling', 'pi'] },
-    subjects: { eyebrow: 'Free textbooks', tiles: ['sunflower', 'newton', 'golden', 'a^2+b^2=c^2', '\\sin\\theta', 'banneker', 'F=ma'], more: ['gauss', 'lissajous', 'A=\\pi r^2'] },
-    calculators: { eyebrow: 'Graphing help', tiles: ['lissajous', 'collatz', 'golden', 'y=x^2', 'pi', 'turing', 'y=\\sin x'], more: ['descartes', 'mandelbrot', 'y=2^x'] },
-    wonders: { eyebrow: 'Free for everyone, always', tiles: ['mandelbrot', 'golden', 'noether', 'sunflower', 'e^{i\\pi}+1=0', 'archimedes', 'koch'], more: ['lovelace', 'ulam', 'riemann'] },
-    game: { eyebrow: 'Game night', tiles: ['tiling', 'sunflower', 'koch', '7\\times 8', 'lissajous', '12\\div 4', 'golden'], more: ['pascal', '9\\times 9', 'collatz'] },
-    research: { eyebrow: 'Trusted sources', tiles: ['euclid', 'pascal', 'agnesi', '\\zeta(s)', 'riemann', 'ulam', 'johnson'], more: ['cantor', 'golden', 'leibniz'] },
+    solve: { tiles: ['golden', 'euler', 'mandelbrot', 'a^2+b^2=c^2', 'sunflower', 'lovelace', 'koch', 'noether', 'ulam', 'e^{i\\pi}+1=0', 'newton', 'lissajous', 'kovalevskaya', 'tiling'] },
+    practice: { eyebrow: 'Practice', tiles: ['tiling', 'germain', 'pascal', '3x+5=20', 'koch', 'x^2-9=0', 'gauss'] },
+    watch: { eyebrow: 'Lessons', tiles: ['lissajous', 'mandelbrot', 'golden', 'sunflower', 'ulam', 'collatz', 'koch'] },
+    subjects: { eyebrow: 'Free textbooks', tiles: ['sunflower', 'newton', 'golden', 'a^2+b^2=c^2', '\\sin\\theta', 'banneker', 'F=ma'] },
+    calculators: { eyebrow: 'Graphing help', tiles: ['lissajous', 'collatz', 'golden', 'y=x^2', 'pi', 'turing', 'y=\\sin x'] },
+    wonders: { eyebrow: 'Free for everyone, always', tiles: ['mandelbrot', 'golden', 'noether', 'sunflower', 'e^{i\\pi}+1=0', 'archimedes', 'koch'] },
+    game: { eyebrow: 'Game night', tiles: ['tiling', 'sunflower', 'koch', '7\\times 8', 'lissajous', '12\\div 4', 'golden'] },
+    research: { eyebrow: 'Trusted sources', tiles: ['euclid', 'pascal', 'agnesi', '\\zeta(s)', 'riemann', 'ulam', 'johnson'] },
   };
   function banner(v) {
     const view = $('#v-' + v), b = BANNERS[v], home = v === 'solve';
     const h1 = $('h1', view).textContent, sub = $('p.muted', view).textContent;
     const hour = new Date().getHours(), hello = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
-    view.prepend(h('div', { class: 'banner noprint' + (home ? ' home' : '') }, h('div', { class: 'tiles' }, b.tiles.map((id, i) => tile(id, i)), (b.more || []).map((id, i) => tile(id, b.tiles.length + i, true))),
+    view.prepend(h('div', { class: 'banner noprint' + (home ? ' home' : '') }, h('div', { class: 'tiles' }, b.tiles.map(tile)),
       h('div', { class: 'btext' },
         h('div', { class: 'eyebrow' }, home ? new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) : b.eyebrow),
         h('div', { class: 'btitle', role: 'heading', 'aria-level': '1' }, home ? `${hello}, problem solver.` : h1),
         h('div', { class: 'bsub' }, home ? 'Type any problem and see every step.' : sub)),
       home && h('button', { class: 'btn bgo', type: 'button', onclick: solveToday }, "Solve today's problem")));
+  }
+
+  /* ---------------- wide windows: big math artwork down both sides of the page, behind it ---------------- */
+  const roomy = window.matchMedia('screen and (min-width:1480px)');
+  const SIDE_ART = ['gauss', 'collatz', '\\sqrt{2}\\approx 1.414', 'riemann', 'pascal', 'germain', 'sunflower', 'descartes', '2x-7=11', 'euler', 'tiling', 'pi', 'lissajous', 'A=\\pi r^2', 'mandelbrot', 'y=2^x', 'lovelace', 'ulam', '9\\times 9', 'cantor', 'golden', 'leibniz', 'koch', 'noether'];
+  function artBackground() {
+    const bg = h('div', { class: 'artbg noprint', 'aria-hidden': 'true' }); document.body.prepend(bg);
+    let key = '';
+    const lay = () => {
+      const m = $('main'); if (!roomy.matches || !m) { bg.replaceChildren(); key = ''; return; }
+      const w = Math.round(Math.min(320, (window.innerWidth - 1200) / 2 - 56)), step = Math.round(w * 1.35 + 90);
+      const end = m.getBoundingClientRect().bottom + window.scrollY, n = Math.max(1, Math.ceil((end - 140) / step));
+      bg.style.height = end + 'px';
+      const at = Math.max(0, Object.keys(BANNERS).indexOf((location.hash.slice(1).split('=')[0]) || 'solve')) * 5;
+      if (key === w + ':' + n + ':' + at) return; key = w + ':' + n + ':' + at;
+      bg.replaceChildren(...Array.from({ length: n * 2 }, (_, k) => {
+        const t = tile(SIDE_ART[(k + at) % SIDE_ART.length], k), side = k % 2, row = k >> 1;
+        t.classList.add('atile');
+        t.style.width = w + 'px'; t.style.top = Math.round(130 + row * step + (side ? step / 2 : 0)) + 'px'; t.style[side ? 'right' : 'left'] = '28px';
+        return t;
+      }));
+    };
+    let t; const later = () => { clearTimeout(t); t = setTimeout(lay, 150); };
+    new ResizeObserver(later).observe(document.body); window.addEventListener('resize', later); window.addEventListener('hashchange', later);
+    lay();
   }
 
   /* ---------------- cards of the day ---------------- */
@@ -117,6 +142,7 @@
     if (!wide.matches) return;
     const n = today(); if (built === n) return;
     document.querySelectorAll('.banner.home').forEach((x) => x.remove());
+    if (!built) artBackground();
     built = n; banner('solve'); document.body.classList.add('big');
   }
   let t; const later = () => { clearTimeout(t); t = setTimeout(build, 120); };

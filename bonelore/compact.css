@@ -393,6 +393,7 @@ body.big #v-solve.on,#v-solve.on{display:block}.banner.home{height:104px;min-hei
 @media print{#sheet{max-height:none!important;overflow:visible!important;border:0!important}#out{display:block!important}details.fold[open]{max-height:none;overflow:visible}.hub{display:none}}
 @media screen and (max-width:759px) and (max-height:789px){:is(body:not([data-view]),[data-view=solve],[data-view=more]) .hub:not(#x){grid-template-columns:repeat(4,1fr)}:is(body:not([data-view]),[data-view=solve],[data-view=more]) .hub:not(#x) a{display:flex;font-size:.74rem;padding:5px 3px;text-align:center}:is(body:not([data-view]),[data-view=solve],[data-view=more]) .hub:not(#x) a::after{display:none}.ask .btn{padding:8px 10px;font-size:.92rem}#v-solve .hero{display:none}}
 
-/* Expanded view: a wide window gets a wider page and more math artwork in the picture header. */
-.tiles .xtile{display:none}
-@media screen and (min-width:1400px){main,.top .in{max-width:1560px}.tiles{grid-template-columns:repeat(10,1fr)}.tiles .xtile{display:grid}}
+/* Wide windows: big math artwork down both sides of the page, behind the cards. The header keeps its 14 pictures. */
+.artbg{display:none}
+@media screen and (min-width:1480px){.artbg{display:block;position:absolute;left:0;right:0;top:0;overflow:hidden;pointer-events:none;z-index:0}main{position:relative;z-index:1}
+.atile{position:absolute;aspect-ratio:1;border-radius:22px;opacity:.6;box-shadow:0 10px 40px rgba(0,0,0,.35)}.atile .tmath{font-size:1.6rem}}
