@@ -35,7 +35,10 @@ const dayOf = (time) => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 };
 
-export function makePlus({ config = PLUS, shop = null, storage = globalThis.localStorage, now = Date.now, get = globalThis.fetch } = {}) {
+/** The browser's storage. Asking for it is refused outright where cookies are blocked. */
+const stored = () => { try { return globalThis.localStorage; } catch { return null; } };
+
+export function makePlus({ config = PLUS, shop = null, storage = stored(), now = Date.now, get = globalThis.fetch } = {}) {
   const memory = {}; // For private browsing, where saving can fail.
   const read = (key) => { try { return JSON.parse(storage.getItem(key)) ?? memory[key] ?? null; } catch { return memory[key] ?? null; } };
   const write = (key, value) => { memory[key] = value; try { storage.setItem(key, JSON.stringify(value)); } catch { /* Kept until the page closes. */ } };

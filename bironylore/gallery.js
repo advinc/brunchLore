@@ -1,7 +1,9 @@
 // The gallery on the front page: paintings that fill the frame, swiped left and right. Scroll and the story comes up under the
 // painting while it leans in. Click the left, middle or right of it and the curtain draws, with more to read. Some things in them can be tapped.
 // The first painting is in index.html, with the box to ask in, and keeps its words under it so the page still scrolls. The things to tap were cut out of the paintings (art/gallery/o-NAME.webp).
+import { still } from "./access.js";
 import { tellAlone } from "./alone.js";
+import { SHOWS } from "./art/shows.js";
 import { hangCurtain, part, third } from "./curtain.js";
 import { fit, full, HEAD, onView, wholeUrl } from "./views.js";
 import { door, onPlus, opened, paywall, plus } from "./gate.js";
@@ -45,7 +47,7 @@ const rooms = [
     ]],
   },
   {
-    img: "socrates", shape: 1280 / 841, at: [0.6, 0.5], face: "socrates", alt: "Socrates on a bed, reaching for a cup of poison while his friends cry",
+    img: "socrates", shape: 1280 / 841, at: [0.6, 0.5], face: "socrates",
     title: "He asked too many questions.", intro: "Athens sentenced Socrates to drink poison. He kept teaching right up to the cup.",
     cap: `<a href="${C}David_-_The_Death_of_Socrates.jpg">The Death of Socrates</a>, Jacques-Louis David, 1787, The Met. Portrait: <a href="${C}Socrates_Louvre.jpg">marble head of Socrates</a>, photo by Eric Gaba (Sting), CC BY-SA 2.5`,
     from: [[`${G}1656`, "Plato’s Apology, free to read"], [`${G}1658`, "Plato’s Phaedo, free to read"], [`${W}The_Death_of_Socrates`, "The painting’s history, on Wikipedia"]],
@@ -78,7 +80,7 @@ const rooms = [
     ]],
   },
   {
-    img: "shakespeare", shape: 1127 / 723, at: [0.3, 0.6], face: "shakespeare", alt: "Ophelia floating in a dark stream, holding flowers",
+    img: "shakespeare", shape: 1127 / 723, at: [0.3, 0.6], face: "shakespeare",
     title: "She got sick playing dead.", intro: "Shakespeare’s Ophelia drowns offstage. To paint it, Millais needed somebody to lie in the water.",
     cap: `<a href="${C}John_Everett_Millais_-_Ophelia_-_Google_Art_Project.jpg">Ophelia</a>, John Everett Millais, 1851 to 1852, Tate Britain. Portrait: <a href="${C}William_Shakespeare_by_John_Taylor,_edited.jpg">said to be Shakespeare</a>, attributed to John Taylor, about 1610`,
     from: [[`${W}Ophelia_(Millais)`, "The painting’s history, on Wikipedia"], [`${W}Lizzie_Siddal`, "Elizabeth Siddal, on Wikipedia"]],
@@ -110,7 +112,7 @@ const rooms = [
     ]],
   },
   {
-    img: "voltaire", shape: 1280 / 842, at: [0.36, 0.55], face: "voltaire", alt: "A crowd in wigs and silk listening to a reading in a room hung with paintings",
+    img: "voltaire", shape: 1280 / 842, at: [0.36, 0.55], face: "voltaire",
     title: "An art gallery for a writing app. Is that ironic?", intro: "Yes. Oh, the irony.",
     cap: `<a href="${C}Salon_de_Madame_Geoffrin.jpg">In the Salon of Madame Geoffrin in 1755</a>, Lemonnier, 1812, Château de Malmaison. Portrait: <a href="${C}Nicolas_de_Largillière_-_Portrait_de_Voltaire_(1694-1778)_en_1718_-_P208_-_musée_Carnavalet_-_5_(cropped).jpg">Voltaire</a>, Nicolas de Largillière, 1718`,
     from: [[`${W}In_the_Salon_of_Madame_Geoffrin_in_1755`, "The painting"], [`${W}Marie_Th%C3%A9r%C3%A8se_Rodet_Geoffrin`, "Madame Geoffrin"], [`${W}Muses`, "The Muses"], [`${W}Montesquieu`, "Montesquieu"], [`${W}L%27Orphelin_de_la_Chine`, "The play"], [`${W}Voltaire`, "Voltaire"]],
@@ -145,7 +147,6 @@ const hold = document.getElementById("hold");
 const rail = document.getElementById("rail");
 const [prev, next, caption, hint] = ["prev", "next", "caption", "hint"].map((id) => document.getElementById(id));
 const across = matchMedia("(min-aspect-ratio:1/1)");
-const still = matchMedia("(prefers-reduced-motion:reduce)");
 const art = (name) => `art/${name}.webp`;
 const WIDE = 1280; // The paintings are laid out this wide, then scaled.
 
@@ -153,7 +154,7 @@ const WIDE = 1280; // The paintings are laid out this wide, then scaled.
 const spotHtml = ([x, y, w, h, name, what], j) => `<button type="button" class="spot" data-spot="${j}" aria-label="${what}" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%;--d:${j * -1.7}s"><img src="${art(`gallery/o-${name}`)}" alt="" loading="lazy"></button>`;
 const talk = `<div aria-live="polite"><div class="tale"></div><div class="turns"><button type="button" class="on">Look closer</button><button type="button" class="off" hidden>Just the art</button></div></div>`;
 const telling = (head, text) => `<section class="telling"><div class="in"><h2>${head}</h2><p>${text}</p></div></section>`;
-rail.insertAdjacentHTML("beforeend", rooms.slice(1).map((m) => `<section class="room reads"><div class="view"><div class="art-in"><img src="${art(`scenes/${m.img}`)}" alt="${m.alt}" loading="lazy"></div></div><img class="face" src="${art(`gallery/p-${m.face}`)}" alt="" loading="lazy">
+rail.insertAdjacentHTML("beforeend", rooms.slice(1).map((m) => `<section class="room reads"><div class="view"><div class="art-in"><img src="${art(`scenes/${m.img}`)}" alt="${SHOWS[m.img]}" loading="lazy"></div></div><img class="face" src="${art(`gallery/p-${m.face}`)}" alt="" loading="lazy">
 <div class="reel" tabindex="0" role="group" aria-label="The story. Scroll to read."><section class="telling"></section>${telling(m.title, m.intro)}${m.story.map((s) => telling(s[3], s[4])).join("")}</div></section>`).join(""));
 const els = [...rail.children];
 els[0].querySelector(".title").insertAdjacentHTML("afterend", talk);
@@ -216,7 +217,7 @@ function aim(i) {
       w = wide ? W * 0.58 : W, h = wide ? all : all * 0.36, s = Math.min((w - f) / WIDE, (h - f) / tall);
     return { x: f + (w - f - WIDE * s) / 2, y: f + (h - f - tall * s) / 2, s, h: all, p: 0, w: W, f: 0 };
   }
-  const reel = reels[i], pos = reel && !on ? reel.scrollTop / reel.clientHeight : 0, p = Math.min(1, pos);
+  const reel = reels[i]?.clientHeight ? reels[i] : null, pos = reel && !on ? reel.scrollTop / reel.clientHeight : 0, p = Math.min(1, pos);
   const own = !on && hung[i], f = own ? frameWidth() : 0, w = own ? own.w : W;
   const h = on ? all : own ? own.h : reel ? all * (1 - (1 - share[i]) * p) : views[i].clientHeight;
   const look = on ? null : reel ? m.story[Math.round(pos) - 2] : m.story[open];
@@ -310,7 +311,8 @@ function arrived(i) {
   caption.dataset.of = i;
   caption.innerHTML = rooms[i].cap.replaceAll("<a ", `<a target="_blank" rel="noopener" `);
   const touch = matchMedia("(pointer:coarse)").matches;
-  hint.textContent = `${i ? (touch ? "Swipe up for the story, or tap" : "Scroll for the story, or click") : (touch ? "Tap" : "Click")} the left, middle or right of the painting${!locked(i) ? "" : plus.left() ? ". It’s today’s free story" : ". Stories come with Plus"}`;
+  const scrolls = Boolean(reels[i]?.clientHeight);
+  hint.textContent = `${scrolls ? (touch ? "Swipe up for the story, or tap" : "Scroll for the story, or click") : (touch ? "Tap" : "Click")} the left, middle or right of the painting${!locked(i) ? "" : plus.left() ? ". It’s today’s free story" : ". Stories come with Plus"}`;
   hang();
 }
 
@@ -318,7 +320,8 @@ const spotAt = (x, y) => document.elementsFromPoint(x, y).find((e) => e.classLis
 /** Goes to the part of the story about something in the painting. */
 function show(i, j) {
   const n = rooms[i].story.findIndex((s) => s[5] === j);
-  if (reels[i]) reels[i].scrollTo({ top: (n + 2) * reels[i].clientHeight, behavior: still.matches ? "auto" : "smooth" });
+  if (reels[i] && !reels[i].clientHeight) curtain.open(1); // With larger text the story is on the curtain.
+  else if (reels[i]) reels[i].scrollTo({ top: (n + 2) * reels[i].clientHeight, behavior: still.matches ? "auto" : "smooth" });
   else tell(open === n ? -1 : n);
 }
 rail.addEventListener("click", (event) => {

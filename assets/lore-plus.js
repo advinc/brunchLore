@@ -68,11 +68,11 @@
   // b'ironyLore keeps its own copy of which bundle covers it (bironylore/plus.js).
   var BUNDLES = {
     bundle1: { sites: ['brunchlore', 'bricolore', 'bodylore'], emoji: '🥂', plans: [
-      { id: 'monthly', price: '$3.99', per: 'a month', buy: 'https://buy.stripe.com/B1M' }, { id: 'yearly', price: '$39.99', per: 'a year', buy: 'https://buy.stripe.com/B1Y' }] },
+      { id: 'monthly', price: '$3.99', per: 'a month', buy: 'https://buy.stripe.com/cNieVfeFO9AH3bU2NE8so0r' }, { id: 'yearly', price: '$39.99', per: 'a year', buy: 'https://buy.stripe.com/3cIfZjbtCaEL5k22NE8so0s' }] },
     bundle2: { sites: ['bowerlore', 'bironylore'], emoji: '🌿', grownups: true, plans: [
-      { id: 'monthly', price: '$4.99', per: 'a month', buy: 'https://buy.stripe.com/B2M' }, { id: 'yearly', price: '$44.99', per: 'a year', buy: 'https://buy.stripe.com/B2Y' }] },
+      { id: 'monthly', price: '$4.99', per: 'a month', buy: 'https://buy.stripe.com/bJe7sNdBK28fbIq0Fw8so0t' }, { id: 'yearly', price: '$44.99', per: 'a year', buy: 'https://buy.stripe.com/dRm00l2X6fZ55k2fAq8so0u' }] },
     bundle3: { sites: ['bloomlore', 'butterlore'], emoji: '🧈', plans: [
-      { id: 'monthly', price: '$7.99', per: 'a month', buy: 'https://buy.stripe.com/B3M' }, { id: 'yearly', price: '$66.99', per: 'a year', buy: 'https://buy.stripe.com/B3Y' }] }
+      { id: 'monthly', price: '$7.99', per: 'a month', buy: 'https://buy.stripe.com/7sY6oJeFO7szeUCgEu8so0v' }, { id: 'yearly', price: '$66.99', per: 'a year', buy: 'https://buy.stripe.com/00wbJ3cxG8wD4fYgEu8so0w' }] }
   };
   function short(id) { return APPS[id].name.replace(' Plus', ''); }
   function list(a) { return a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }

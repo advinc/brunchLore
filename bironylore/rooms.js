@@ -1,5 +1,6 @@
 // A page of rooms. The frame at the top holds one room's painting, and under it are only the names that belong to that room.
 // Tap a name and the curtain draws with their story, and their own painting behind it if they have one.
+import { still } from "./access.js";
 import { onPush, tellAlone } from "./alone.js";
 import { hangCurtain } from "./curtain.js";
 import { door, onPlus, opened, plus } from "./gate.js";
@@ -7,7 +8,6 @@ import { behind, hallArt, sceneUrl } from "./stamps.js";
 
 const make = (tag, props = {}, ...children) => { const node = Object.assign(document.createElement(tag), props); node.append(...children.flat().filter(Boolean)); return node; };
 const status = document.getElementById("status") ?? document.body.appendChild(make("p", { id: "status", role: "status" })); // The irony and paradoxes pages have none.
-const still = matchMedia("(prefers-reduced-motion: reduce)");
 
 /**
  * `rooms` are { id, name, note, art, groups }, a group is { name, items } and an item { id, name, note, face, art }.
@@ -81,7 +81,7 @@ export function hangRooms(hall, { rooms, body, home, label, story }) {
     };
     list.addEventListener("scroll", check, { passive: true });
     new ResizeObserver(check).observe(list);
-    return [make("h3", {}, name, make("small", { textContent: items.length }), ...sides), list];
+    return [make("h3", { ariaLevel: "2" }, name, make("small", { textContent: items.length }), ...sides), list];
   }
   function draw(groups, note) {
     order = groups.flatMap((g) => g.items.map((i) => i.id));

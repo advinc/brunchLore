@@ -31,6 +31,7 @@ export function openPaywall(plus, { unlocked = () => {}, painting = PAINTING } =
   const form = el("form", { hidden: true }, code, el("button", { textContent: "Turn it on" }));
   form.onsubmit = async (event) => {
     event.preventDefault();
+    if (!code.value.trim()) { status.textContent = "Paste the link from your receipt first."; code.focus(); return; }
     status.textContent = "Checking…";
     const result = await plus.unlock(code.value);
     if (result === "on") { dialog.close(); unlocked(); return; }

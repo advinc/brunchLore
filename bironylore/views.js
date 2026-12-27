@@ -3,6 +3,7 @@
 // phone remembers which. Wider screens only have the one view, so there's no icon. There, a tall painting always hangs whole in a
 // tall frame of its own, since a wide one would cut most of it away.
 import { TALL } from "./art/tall.js";
+import { SHOWS } from "./art/shows.js";
 import { SWAP } from "./cords.js";
 
 const root = document.documentElement;
@@ -43,7 +44,7 @@ if (hall) {
     Object.assign(hung.style, { width: `${w + 2 * f}px`, height: `${h + 2 * f}px` });
     hall.style.setProperty("--hung", `${h + 2 * f}px`);
   };
-  const put = () => { hall.classList.toggle("upright", upright()); if (whole() && img.src !== wholeUrl(hall.dataset.art)) img.src = wholeUrl(hall.dataset.art); size(); };
+  const put = () => { hall.querySelector(".paint").alt = img.alt = SHOWS[hall.dataset.art] ?? ""; hall.classList.toggle("upright", upright()); if (whole() && img.src !== wholeUrl(hall.dataset.art)) img.src = wholeUrl(hall.dataset.art); size(); };
   img.addEventListener("load", size);
   new MutationObserver(put).observe(hall, { attributeFilter: ["data-art"] });
   onView(put);
