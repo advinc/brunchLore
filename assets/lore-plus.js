@@ -54,8 +54,8 @@
         { id: 'yearly', price: '$22.99', per: 'a year', trial: '1 month', buy: 'https://buy.stripe.com/4gM6oJ9lu9AHfYG5ZQ8so0h' }] },
     // Its own page counts the free answers (bironylore/plus.js), so prices and links go in both. The plan also works in the Chrome extension.
     bironylore: { name: 'b’ironyLore Plus', emoji: '🎭', home: '/bironylore/',
-      perks: ['As many answers as you like'],
-      free: 'Free every day: 5 answers, each with every twist on it. The twelve common questions and the reading pages are always free.',
+      perks: ['Every story, as many as you like'],
+      free: 'One story is free every day, and the next one comes at midnight. The paintings, quizzes, museums and free books are always free.',
       plans: [
         { id: 'monthly', price: '$2.99', per: 'a month', buy: 'https://buy.stripe.com/4gMfZjapy8wDh2KfAq8so0o' },
         { id: 'yearly', price: '$19.99', per: 'a year', buy: 'https://buy.stripe.com/cNiaEZgNW28f3bUewm8so0p' }] },
