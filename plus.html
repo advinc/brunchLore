@@ -2,13 +2,13 @@
 layout: default
 title: Lore Plus on the web
 permalink: /plus/
-description: "The BloomLore, ButterLore, BricoLore, BowerLore, BodyLore and b’ironyLore websites and BrunchLore Trivia are free to start. Plus lifts the limits, with the same plans as the iPhone apps."
+description: "The BloomLore, ButterLore, BricoLore, BowerLore, BodyLore and b’ironyLore websites and BrunchLore Trivia are free to start. Plus lifts the limits, one site at a time or all of them on one plan."
 ---
 <section class="page plug" id="plus-page">
   <div id="plus-buy">
     <h1>Lore Plus on the web</h1>
-    <p>Every site starts free, and most give you a fresh helping each day. Plus lifts the limits, with the same plans as the iPhone apps.</p>
-    <p><b>Web plans and App Store plans are separate.</b> A plan you buy here works on the website only. It does not unlock the iPhone or iPad app, and an App Store plan does not unlock the website.</p>
+    <p>Every site starts free, and most give you a fresh helping each day. Plus lifts the limits. Take one plan for every paid site, or a single plan for the one you use.</p>
+    <p><b>Web plans and App Store plans are separate.</b> A plan you buy here works on our websites only. It does not unlock an iPhone, iPad or Mac app, and an App Store plan does not unlock a website.</p>
     <div class="plans" id="plus-plans"></div>
     <p>Every BrunchLore card is free, and so are the BoneLore, BackyardLore and BurrowLore websites.</p>
     <p>Want to reuse cards in your own work? That is a <a href="{{ '/license/' | relative_url }}">creator plan</a>.</p>
@@ -31,9 +31,9 @@ description: "The BloomLore, ButterLore, BricoLore, BowerLore, BodyLore and b’
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); }, L = window.LorePlus;
-  Object.keys(L.apps).forEach(function (id) {
+  Object.keys(L.apps).sort(function (a, b) { return !!L.apps[b].all - !!L.apps[a].all; }).forEach(function (id) { // the plan for every site first
     if (!L.apps[id].plans.length) return; // not for sale yet
-    var A = L.apps[id], d = document.createElement("div"); d.className = "plan"; d.id = id;
+    var A = L.apps[id], d = document.createElement("div"); d.className = L.apps[id].all ? "plan plan-all" : "plan"; d.id = id;
     var h = document.createElement("h3"); h.textContent = A.emoji + " " + A.name;
     var p = document.createElement("p"); p.innerHTML = "<strong></strong>"; p.firstChild.textContent = A.plans.map(function (x) { return x.price + (x.once ? " once" : " " + x.per); }).join(" or ");
     var ul = document.createElement("ul"); A.perks.forEach(function (x) { var li = document.createElement("li"); li.textContent = x; ul.appendChild(li); });
@@ -47,8 +47,8 @@ description: "The BloomLore, ButterLore, BricoLore, BowerLore, BodyLore and b’
     L.unlock(code).then(function (app) {
       if (!app) { $("plus-title").textContent = "That link is not active"; $("plus-text").textContent = "The plan may have ended. If you just paid, or think this is a mistake, email hello@brunchlore.com and we will sort it out."; return; }
       var A = L.apps[app];
-      $("plus-title").textContent = A.name + " is on"; $("plus-text").textContent = "Thank you! It is unlocked in this browser.";
-      $("plus-go").href = A.home; $("plus-go").textContent = "Go to " + A.name.replace(" Plus", "");
+      $("plus-title").textContent = A.name + " is on"; $("plus-text").textContent = A.all ? "Thank you! Every paid site is unlocked in this browser. If you were paying for a single plan, cancel it on Stripe’s plan page below so you don’t pay twice." : "Thank you! It is unlocked in this browser.";
+      $("plus-go").href = A.home; $("plus-go").textContent = A.all ? "Go to BrunchLore" : "Go to " + A.name.replace(" Plus", "");
       $("plus-link").textContent = location.origin + "/plus/?s=" + code; $("plus-keep").hidden = false;
       history.replaceState(null, "", "/plus/"); // the code is a key, so it should not sit in the address bar or the history
     }).catch(function () {

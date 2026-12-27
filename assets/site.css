@@ -164,6 +164,8 @@ a { color: var(--num); }
 /* Creator plans: buy buttons and the monthly trivia pack */
 .plan { display: flex; flex-direction: column; }
 .plan .promo-go { justify-content: center; margin: auto 0 8px; }
+.plan-all { grid-column: 1 / -1; border-width: 3px; }
+.plan-all .promo-go { align-self: flex-start; }
 .plan-terms { font-size: 13px; color: var(--muted); }
 .pack-bar .promo-go { border: 0; cursor: pointer; font-family: inherit; }
 .pack-bar .promo-go:disabled { opacity: .4; cursor: default; }
