@@ -1,6 +1,6 @@
 """Cloudflare refuses files over 25 MiB and doesn't answer "send me bytes X to Y" by itself.
 Media over 1 MiB is also stored in 1 MiB pieces, so hosting/worker.js can answer those requests."""
-import json, pathlib, sys
+import json, pathlib, re, sys
 
 out = pathlib.Path(sys.argv[1])
 PIECE, LIMIT = 1024 * 1024, 25 * 1024 * 1024
@@ -19,6 +19,13 @@ for f in sorted(p for p in out.rglob("*") if p.is_file() and p.suffix in KINDS):
     sizes["/" + name] = size
     if size > LIMIT:
         f.unlink()   # served from its pieces only
+# Store and plan links that hosting/check-links.py found broken lead to our "help us fix it" page until they work again.
+for link in (pathlib.Path(__file__).parent / "broken-links.txt").read_text().split():
+    exact = re.compile(re.escape(link) + r"(?![\w/%.-]*[\w/%-])")
+    for f in [p for p in out.rglob("*") if p.is_file() and p.suffix in {".html", ".js", ".json"}]:
+        text = f.read_bytes().decode("utf-8", "ignore") if link.encode() in f.read_bytes() else ""
+        if exact.search(text):
+            f.write_text(exact.sub("https://brunchlore.com/fix/", text), encoding="utf-8")
 (out / "_pieces").mkdir(exist_ok=True)
 (out / "_pieces" / "sizes.json").write_text(json.dumps(sizes))
 (out / "CNAME").unlink(missing_ok=True)
