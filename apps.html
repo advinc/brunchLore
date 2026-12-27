@@ -1,0 +1,29 @@
+---
+layout: default
+title: Every BrunchLore app and website
+permalink: /apps/
+description: "Every app and website from the developer BrunchLore: plants, animals, math, cooking, workouts, crafts, family learning, words and trivia."
+about:
+  bloomlore: { what: "A plant guide and garden journal: care, harvest timelines and the history of 103 plants.", links: [["Plants A to Z", "/bloomlore/plants/"]] }
+  bonelore: { what: "A free math helper that shows every step, with practice, videos and graphing calculator help.", links: [["Calculator how-to", "/bonelore/calculators/"]] }
+  bowerlore: { what: "A family learning passport for kindergarten to grade 12, with practice tests and a nature journal.", links: [["What each state teaches", "/bowerlore/states/"]] }
+  burrowlore: { what: "Letters, numbers, stories and first science for little ones, to play with a grown-up.", links: [["Easy experiments", "/burrowlore/experiments/"]] }
+  butterlore: { what: "Recipes, a pantry and shopping lists, dining out, tipping, and the history of food.", links: [["Recipes by cuisine", "/butterlore/recipes/"], ["Kitchen and dining guides", "/butterlore/guides/"], ["The web kitchen", "/butterlore/kitchen/"]] }
+  bodylore: { what: "Home workouts led by the Greek gods, with a coach that counts along.", links: [["Exercises, step by step", "/bodylore/exercises/"]] }
+  bricolore: { what: "Paper dolls, life-size sewing patterns, crafts and fashion history.", links: [["Fashion and sewing history", "/bricolore/fashion-history/"]] }
+  patentlore: { what: "Checks a name against the US trademark list. A search, not legal clearance." }
+  backyardlore: { what: "An animal field guide with tracks, signs and a sighting log.", links: [["Animals A to Z", "/backyardlore/animals/"]] }
+  bleeplore: { what: "Swaps curse words on websites for brunch words, puns and emojis." }
+  bironylore: { what: "Irony explained, with word origins, paradoxes, logic and history's sharpest writers.", links: [["Types of irony", "/bironylore/irony/"], ["Writers on one page", "/bironylore/greats/all/"], ["Paradoxes", "/bironylore/paradoxes/"]] }
+  brothlore: { what: "A free library of public domain and openly licensed cookbooks, by cuisine." }
+---
+<section class="page">
+  <h1>Every BrunchLore app and website</h1>
+  <p>BrunchLore is the developer of a daily card of fact-checked curiosities and a family of small, private apps. Each one also has a website that opens on Android phones, Chromebooks and computers.</p>
+  <h2><a href="/">BrunchLore</a></h2>
+  <p>One curious question a day, answered with history and a source. <a href="https://apps.apple.com/us/app/brunchlore/id6847823691">App Store</a> · <a href="/app/">Android and Chromebook</a> · <a href="/archive/">All the cards</a> · <a href="/trivia/">Trivia</a></p>
+  {% for s in site.data.spread %}{% assign a = page.about[s.id] %}{% if a and s.url != "" and s.hidden != true %}<h2><a href="{% if s.id == 'bloomlore' %}/bloomlore/{% else %}{{ s.url }}{% endif %}">{{ s.name }}</a></h2>
+  <p>{{ a.what }}{% for b in s.buttons %}{% if b.label == "App Store" %} <a href="{{ b.url }}">App Store</a>{% if a.links %} ·{% endif %}{% endif %}{% endfor %}{% for l in a.links %} <a href="{{ l[1] }}">{{ l[0] }}</a>{% unless forloop.last %} ·{% endunless %}{% endfor %}</p>
+  {% endif %}{% endfor %}<h2>Made to order</h2>
+  <p><a href="/concierge/">Lore Concierge</a> builds websites and apps for other people. Browse the <a href="https://shop.brunchlore.com">gift shop</a>, or write to <a href="mailto:hello@brunchlore.com">hello@brunchlore.com</a>.</p>
+</section>
