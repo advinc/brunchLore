@@ -6,6 +6,7 @@
    - After paying, Stripe sends the buyer to /plus/ with a receipt code (cs_...). We ask the small checker at
      CHECKER whether that code is still paid. It asks Stripe, answers yes or no with an end date, and stores nothing.
    - An unlock works offline until its end date. It is checked again once a day, so a canceled or refunded plan ends.
+   - A bundle (bundle1 to bundle3) unlocks the sites in its `sites` list. Its receipt is kept under its own key.
    - Until LIVE is true nobody is limited, the same as in the apps while there is not anything to buy yet. */
 (function () {
   'use strict';
@@ -50,8 +51,8 @@
         { id: 'yearly', price: '$22.99', per: 'a year', trial: '1 month', buy: 'https://buy.stripe.com/4gM6oJ9lu9AHfYG5ZQ8so0h' }] },
     // Its own page counts the free answers (bironylore/plus.js), so prices and links go in both. The plan also works in the Chrome extension.
     bironylore: { name: 'b’ironyLore Plus', emoji: '🎭', home: '/bironylore/',
-      perks: ['As many answers as you like'],
-      free: 'Free every day: 5 answers, each with every twist on it. The twelve common questions and the reading pages are always free.',
+      perks: ['Every story, as many as you like'],
+      free: 'One story is free every day, and the next one comes at midnight. The paintings, quizzes, museums and free books are always free.',
       plans: [
         { id: 'monthly', price: '$2.99', per: 'a month', buy: 'https://buy.stripe.com/4gMfZjapy8wDh2KfAq8so0o' },
         { id: 'yearly', price: '$19.99', per: 'a year', buy: 'https://buy.stripe.com/cNiaEZgNW28f3bUewm8so0p' }] },
@@ -63,6 +64,26 @@
         { id: 'yearly', price: '$18.99', per: 'a year', buy: 'https://buy.stripe.com/3cI3cx9lu14bfYG1JA8so0b' }] }
   };
 
+  // Bundles, cheapest sites together (Yessi, 2026-12-26). There is not one plan for everything, on purpose.
+  // b'ironyLore keeps its own copy of which bundle covers it (bironylore/plus.js).
+  var BUNDLES = {
+    bundle1: { sites: ['brunchlore', 'bricolore', 'bodylore'], emoji: '🥂', plans: [
+      { id: 'monthly', price: '$3.99', per: 'a month', trial: '1 week', buy: 'https://buy.stripe.com/cNieVfeFO9AH3bU2NE8so0r' }, { id: 'yearly', price: '$39.99', per: 'a year', trial: '1 month', buy: 'https://buy.stripe.com/3cIfZjbtCaEL5k22NE8so0s' }] },
+    bundle2: { sites: ['bowerlore', 'bironylore'], emoji: '🌿', grownups: true, plans: [
+      { id: 'monthly', price: '$4.99', per: 'a month', trial: '1 week', buy: 'https://buy.stripe.com/bJe7sNdBK28fbIq0Fw8so0t' }, { id: 'yearly', price: '$44.99', per: 'a year', trial: '1 month', buy: 'https://buy.stripe.com/dRm00l2X6fZ55k2fAq8so0u' }] },
+    bundle3: { sites: ['bloomlore', 'butterlore'], emoji: '🧈', plans: [
+      { id: 'monthly', price: '$7.99', per: 'a month', trial: '1 week', buy: 'https://buy.stripe.com/7sY6oJeFO7szeUCgEu8so0v' }, { id: 'yearly', price: '$66.99', per: 'a year', trial: '1 month', buy: 'https://buy.stripe.com/00wbJ3cxG8wD4fYgEu8so0w' }] }
+  };
+  function short(id) { return APPS[id].name.replace(' Plus', ''); }
+  function list(a) { return a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+  Object.keys(BUNDLES).forEach(function (id) {
+    var B = BUNDLES[id]; B.bundle = true; B.home = '/plus/'; B.name = list(B.sites.map(short));
+    B.perks = B.sites.map(function (x) { return APPS[x].name + ': every limit lifted'; });
+    B.free = 'Already paying for one of these on its own? That plan does not stop by itself, so cancel it on the manage page and you won’t pay twice.';
+    APPS[id] = B;
+  });
+  function bundleOf(app) { return Object.keys(BUNDLES).filter(function (id) { return BUNDLES[id].sites.indexOf(app) >= 0; })[0]; }
+
   function read(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function write(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
   var key = function (app) { return 'lore.plus.' + app; };
@@ -70,7 +91,8 @@
   // Accepts the bare code or the whole unlock link.
   function codeIn(text) { var m = /cs_(?:live|test)_[A-Za-z0-9]{10,250}/.exec(String(text || '')); return m ? m[0] : ''; }
 
-  function active(app) { var u = read(key(app)); return !!(u && u.code && u.until > Date.now()); }
+  function paid(id) { var u = read(key(id)); return !!(u && u.code && u.until > Date.now()); }
+  function active(app) { var b = bundleOf(app); return paid(app) || !!(b && paid(b)); }
   function limited(app) { return LIVE && !active(app); }
 
   // Asks the checker about one receipt code. Resolves to { active, app, until } or rejects when it can't be reached.
@@ -89,11 +111,12 @@
     });
   }
   // Once a day, make sure the plan is still paid. Offline or a checker that is down never locks anyone out early.
-  function refresh(app) {
-    var u = read(key(app)); if (!LIVE || !u || !u.code || Date.now() - (u.seen || 0) < DAY) return;
+  function refresh(app) { renew(app, app); var b = bundleOf(app); if (b) renew(b, app); }
+  function renew(id, app) {
+    var u = read(key(id)); if (!LIVE || !u || !u.code || Date.now() - (u.seen || 0) < DAY) return;
     check(u.code).then(function (a) {
       var was = active(app);
-      write(key(app), { code: u.code, until: a.active && a.app === app ? a.until : 0, seen: Date.now() });
+      write(key(id), { code: u.code, until: a.active && a.app === id ? a.until : 0, seen: Date.now() });
       if (was !== active(app)) tell(app);
     }).catch(function () { /* try again on the next visit */ });
   }
@@ -105,7 +128,7 @@
     kids.forEach(function (k) { if (k != null) el.append(k); });
     return el;
   }
-  var CSS = '.lore-plus{box-sizing:border-box;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;margin:auto;padding:20px;border:0;border-radius:22px;background:#fffdf8;color:#1f1b16;font:400 16px/1.4 system-ui,sans-serif;text-align:left;box-shadow:0 20px 60px rgba(0,0,0,.35)}.lore-plus::backdrop{background:rgba(20,18,15,.55)}.lore-plus *{box-sizing:border-box}.lore-plus h2{all:unset;display:block;font:800 22px/1.2 system-ui,sans-serif;padding-right:40px}.lore-plus p{margin:8px 0;color:inherit;font-size:15px}.lore-plus ul{margin:8px 0;padding-left:20px;font-size:15px}.lore-plus .lp-plans{display:grid;gap:8px;margin:12px 0}.lore-plus a.lp-buy{display:block;padding:11px 14px;border-radius:14px;background:#1f1b16;color:#fff;text-decoration:none;font-weight:700}.lore-plus a.lp-buy small{display:block;font-weight:400;font-size:13px;opacity:.9}.lore-plus a.lp-buy:hover{background:#3a332a}.lore-plus .lp-apart{padding:10px 12px;border-radius:12px;background:#ffe9b0;font-size:14px}.lore-plus .lp-small{font-size:13px;color:#5c5347}.lore-plus .lp-small a{color:#1f4fa3}.lore-plus button{font:inherit;cursor:pointer;color:inherit}.lore-plus .lp-x{position:absolute;display:grid;place-items:center;padding:0;margin:0;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:#eee6d8;font-size:20px;line-height:1}.lore-plus details{margin-top:6px;font-size:14px}.lore-plus summary{cursor:pointer;font-weight:700;padding:6px 0}.lore-plus form{display:flex;gap:8px}.lore-plus input{flex:1;min-width:0;padding:10px;border:1px solid #a89d8c;border-radius:10px;font:inherit;background:#fff;color:#1f1b16}.lore-plus form button{padding:10px 14px;border:0;border-radius:10px;background:#1f1b16;color:#fff;font-weight:700}.lore-plus :focus-visible{outline:3px solid #3b6fe0;outline-offset:2px}';
+  var CSS = '.lore-plus{box-sizing:border-box;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;margin:auto;padding:20px;border:0;border-radius:22px;background:#fffdf8;color:#1f1b16;font:400 16px/1.4 system-ui,sans-serif;text-align:left;box-shadow:0 20px 60px rgba(0,0,0,.35)}.lore-plus::backdrop{background:rgba(20,18,15,.55)}.lore-plus *{box-sizing:border-box}.lore-plus h2{all:unset;display:block;font:800 22px/1.2 system-ui,sans-serif;padding-right:40px}.lore-plus p{margin:8px 0;color:inherit;font-size:15px}.lore-plus ul{margin:8px 0;padding-left:20px;font-size:15px}.lore-plus .lp-plans{display:grid;gap:8px;margin:12px 0}.lore-plus a.lp-buy{display:block;padding:11px 14px;border-radius:14px;background:#1f1b16;color:#fff;text-decoration:none;font-weight:700}.lore-plus a.lp-buy small{display:block;font-weight:400;font-size:13px;opacity:.9}.lore-plus a.lp-buy:hover{background:#3a332a}.lore-plus .lp-apart{padding:10px 12px;border-radius:12px;background:#ffe9b0;font-size:14px}.lore-plus .lp-small{font-size:13px;color:#5c5347}.lore-plus .lp-small a{color:#1f4fa3}.lore-plus button{font:inherit;cursor:pointer;color:inherit}.lore-plus .lp-x{position:absolute;display:grid;place-items:center;padding:0;margin:0;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:#eee6d8;font-size:20px;line-height:1}.lore-plus .lp-all{display:block;width:100%;min-height:44px;margin:0 0 12px;padding:11px 14px;border:2px solid #1f1b16;border-radius:14px;background:none;font-weight:700;text-align:left}.lore-plus .lp-all small{display:block;font-weight:400;font-size:13px}.lore-plus .lp-all:hover{background:#f3ead9}.lore-plus details{margin-top:6px;font-size:14px}.lore-plus summary{cursor:pointer;font-weight:700;padding:6px 0}.lore-plus form{display:flex;gap:8px}.lore-plus input{flex:1;min-width:0;padding:10px;border:1px solid #a89d8c;border-radius:10px;font:inherit;background:#fff;color:#1f1b16}.lore-plus form button{padding:10px 14px;border:0;border-radius:10px;background:#1f1b16;color:#fff;font-weight:700}.lore-plus :focus-visible{outline:3px solid #3b6fe0;outline-offset:2px}';
   function style() { if (!document.getElementById('lore-plus-css')) document.head.append(h('style', { id: 'lore-plus-css' }, CSS)); }
 
   function renews(p) {
@@ -128,8 +151,8 @@
     return box;
   }
   // Shows the plans. `why` is one sentence saying what ran out.
-  function open(app, why) {
-    var A = APPS[app]; style();
+  function open(app, why, passed) { // `passed`: the grown-up sum was already answered
+    var A = APPS[app], B = bundleOf(app); style();
     var old = document.getElementById('lore-plus'); if (old) old.remove();
     var note = h('p', { class: 'lp-small', role: 'status' });
     var input = h('input', { type: 'text', 'data-novoice': '', 'aria-label': 'Your unlock link', placeholder: 'Paste your unlock link', autocomplete: 'off', required: '' });
@@ -137,15 +160,16 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault(); note.textContent = 'Checking…';
       unlock(input.value).then(function (got) {
-        if (got === app) d.close(); else note.textContent = got ? APPS[got].name + ' is unlocked. That link is not for ' + A.name + '.' : 'That link is not active. Check that you copied all of it, or email hello@brunchlore.com.';
+        if (got && (got === app || got === B)) d.close(); else note.textContent = got ? 'That link unlocked ' + APPS[got].name + '. It is not for ' + A.name + '.' : 'That link is not active. Check that you copied all of it, or email hello@brunchlore.com.';
       }).catch(function () { note.textContent = 'We could not check that right now. Try again in a minute.'; });
     });
     var rest = h('div', {},
       h('ul', {}, ...A.perks.map(function (x) { return h('li', {}, x); })),
-      h('p', { class: 'lp-apart' }, h('b', {}, 'Web plans and App Store plans are separate.'), ' This plan works on the website only. It does not unlock the iPhone or iPad app, and an App Store plan does not unlock the website.'),
+      h('p', { class: 'lp-apart' }, h('b', {}, 'Web plans and App Store plans are separate.'), A.bundle ? ' This plan works on these websites only. It does not unlock an iPhone, iPad or Mac app, or a plugin, and an App Store plan does not unlock a website.' : ' This plan works on the website only. It does not unlock the iPhone or iPad app, and an App Store plan does not unlock the website.'),
       h('div', { class: 'lp-plans' }, ...A.plans.map(function (p) {
         return h('a', { class: 'lp-buy', href: p.buy || null, rel: 'noopener' }, p.price + ' ' + p.per, h('small', {}, renews(p)));
       })),
+      B ? h('button', { class: 'lp-all', type: 'button', onclick: function () { open(B, '', true); } }, 'Bundle: ' + APPS[B].name, h('small', {}, APPS[B].plans.map(function (p) { return p.price + ' ' + p.per; }).join(' or '))) : null,
       h('p', { class: 'lp-small' }, A.free),
       h('p', { class: 'lp-small' }, 'You pay on Stripe’s secure page. The seller is Adventure, the company behind BrunchLore. Plans renew until you cancel, and sales tax may be added. ',
         h('a', { href: MANAGE, rel: 'noopener' }, 'Manage or cancel'), ' · ', h('a', { href: '/terms/#web-plans' }, 'Terms'), ' · ', h('a', { href: '/privacy/#web-plans' }, 'Privacy')),
@@ -153,7 +177,7 @@
     var d = h('dialog', { id: 'lore-plus', class: 'lore-plus', 'aria-labelledby': 'lp-h' },
       h('button', { class: 'lp-x', type: 'button', 'aria-label': 'Close', onclick: function () { d.close(); } }, '×'),
       h('h2', { id: 'lp-h' }, A.emoji + ' ' + A.name),
-      why ? h('p', {}, why) : null, A.grownups ? gate(A, rest) : null, rest);
+      why ? h('p', {}, why) : null, A.grownups && !passed ? gate(A, rest) : null, rest);
     d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
     d.addEventListener('close', function () { d.remove(); });
     // BricoLore's Compact view shows the studio in a frame, and Stripe's page does not open inside one.
