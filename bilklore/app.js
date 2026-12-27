@@ -166,7 +166,7 @@
     var q = encodeURIComponent(name), tag = TM.normalize(name).replace(/ /g, '');
     var res = el('div', {}), row = el('div', { class: 'outs' }, [
       el('button', { type: 'button', text: 'App Store and domains', on: function () { this.disabled = true; stores(name, tag, res); } })].concat([
-      [native && native.remind ? 'Other app stores' : 'Google Play', 'https://play.google.com/store/search?c=apps&q=' + q], ['Web', 'https://www.google.com/search?q=%22' + q + '%22'],
+      [window.TM_NATIVE ? 'Other app stores' : 'Google Play', 'https://play.google.com/store/search?c=apps&q=' + q], ['Web', 'https://www.google.com/search?q=%22' + q + '%22'],
       ['Instagram', 'https://www.instagram.com/' + tag + '/'], ['TikTok', 'https://www.tiktok.com/@' + tag], ['YouTube', 'https://www.youtube.com/@' + tag], ['X', 'https://x.com/' + tag]
     ].map(function (l) { return link(l[1], { text: l[0] }); })));
     return el('section', {}, [el('h2', { text: 'Look outside the list' }), el('p', { class: 'note', text: 'Tapping one of these sends the name to that site.' }), row, res]);
@@ -388,7 +388,7 @@
     // While thinking out loud, a pause is not the end.
     if (flow && on && ++empties < 4) { native.post({ type: 'listen' }); return; } setOn(false); if (why) say(why, 5000); };
   window.tmLine = function (v) { native.lineOn = v; if (tab === 'name' && !$('q').value) home(); };
-  window.tmStart = function (mode) { if (flow) { start(); return; } if (mode && mode !== tab) pick(mode); start(); };
+  window.tmStart = function (mode) { hideCards(true); if (flow) { start(); return; } if (mode && mode !== tab) pick(mode); start(); };
 
   // The microphone people can see: one press starts, the next one stops. The second half of a double press is ignored.
   function mic(words) {
@@ -415,6 +415,7 @@
       return el('li', {}, [el('button', { class: 'link', type: 'button', on: function () { Plus.next('count'); if (Plus.allow('tool', t[0])) tool(t); else offer(t); } }, [el('span', { class: 'who' }, [el('b', { text: t[0] }), el('small', { text: t[1] })])])]);
     })), locked ? el('section', {}, [el('h2', { text: 'Plus: unlimited checks and tools' })].concat(buy())) :
       s.member ? el('section', {}, [el('h2', { text: 'Plus is on. Thank you!' }), s.inside ? null : el('button', { class: 'more', type: 'button', text: 'Manage my plan', on: function () { native.post({ type: 'plan' }); } })]) : null,
+      native && native.cards ? el('button', { class: 'more', type: 'button', text: 'How to check from other apps', on: showCards }) : null,
       // Both stores ask for the policy inside the app, and Google for who the list comes from.
       native ? el('section', {}, [el('p', { class: 'note', text: 'The list comes from public files of the US Patent and Trademark Office, which doesn\u2019t run or endorse this app.' }), link('https://brunchlore.com/privacy/#bilklore', { class: 'more', text: 'Privacy policy' })]) : null);
   }
@@ -435,6 +436,42 @@
     }
     if (tab === 'picture') checkPicture(''); if (tab === 'jingle') checkJingle('');
   }
+  // Three cards the first time the iPhone app opens. Sharing comes first: it works from any app. More shows them again.
+  var SEEN = 'bilklore.cards', cards = null;
+  function scene(kids) { return el('div', { class: 'scene', 'aria-hidden': 'true' }, kids); }
+  function showCards() {
+    var app = window.TM_CONFIG.name, name = 'Gwimbleforth', at = 0;
+    var said = function () { return el('div', { class: 'said', text: 'We didn\u2019t find a match' }); };
+    var pen = document.createElement('div'); pen.innerHTML = '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+    var note = el('div', { text: 'What about ' }); note.append(el('mark', { text: name }), ' for the shop?');
+    var keys = ['qwertyuiop', 'asdfghjkl'].map(function (r) { return el('span', {}, r.split('').map(function (c) { return el('i', { text: c }); })); });
+    var all = [
+      ['Check a name from any app', ['Select a name, tap Share, then tap ' + app + '. The answer opens right there. Pictures work too.', 'Don\u2019t see Share? Tap the arrow in the small menu. Don\u2019t see ' + app + '? Swipe along the apps and tap More.'],
+        [note, el('div', { class: 'step', text: 'Share' }), el('div', { class: 'via' }, [el('img', { src: 'icon.png', alt: '' }), el('span', { text: app })]), said()]],
+      ['Say it from your Home Screen', ['Tap the ' + app + ' widget and say your idea. In the app, press the microphone or type it.', 'To add it, touch and hold the Home Screen, tap Edit, then Add Widget, and search for ' + app + '.'],
+        [el('div', { class: 'widget' }, [el('b', { text: 'Check a name' }), el('i')]), el('div', { class: 'typed' }, [el('span', { text: name }), pen.firstChild])]],
+      ['Check while you type', ['Add the ' + app + ' keyboard, and tap a name above the keys to check it.', 'In Settings, open General, Keyboard, Keyboards, Add New Keyboard and pick ' + app + '. Then tap ' + app + ' and turn on Allow Full Access, so it can look at the list.'],
+        [el('div', { text: 'Dear ' + name + ',' }), el('div', { class: 'board' }, [el('b', { text: name })].concat(keys))]]
+    ].map(function (c, i) { return el('section', { class: 'card', 'aria-label': 'Card ' + (i + 1) + ' of 3' }, [el('div', {}, [scene(c[2]), el('h2', { text: c[0], tabindex: '-1' })].concat(c[1].map(function (t) { return el('p', { text: t }); })))]); });
+    var deck = el('div', { class: 'deck' }, all), dots = el('div', { class: 'dots', 'aria-hidden': 'true' }, all.map(function () { return el('i'); }));
+    var next = el('button', { class: 'big', type: 'button', on: function () { if (at === all.length - 1) return hideCards(); turnTo(at + 1); } });
+    function mark(i) {
+      at = i; next.textContent = i === all.length - 1 ? 'Start checking' : 'Next';
+      all.forEach(function (c, k) { c.inert = k !== i; dots.children[k].className = k === i ? 'at' : ''; });
+    }
+    function turnTo(i) { mark(i); deck.scrollTo({ left: i * deck.clientWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); all[i].querySelector('h2').focus({ preventScroll: true }); }
+    var rest = 0; deck.addEventListener('scroll', function () { clearTimeout(rest); rest = setTimeout(function () { var i = Math.round(deck.scrollLeft / deck.clientWidth); if (i !== at) mark(i); }, 120); });
+    cards = el('div', { class: 'cards', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'How ' + app + ' works' }, [el('button', { class: 'more skip', type: 'button', text: 'Skip', on: hideCards }), deck, dots, next]);
+    cards.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideCards(); });
+    $('app').inert = true; document.body.append(cards); mark(0); all[0].querySelector('h2').focus({ preventScroll: true });
+  }
+  // later: the widget or Siri opened the app, so the cards wait for the next opening.
+  function hideCards(later) {
+    if (!cards) return;
+    cards.remove(); cards = null; $('app').inert = false;
+    if (later !== true) try { localStorage.setItem(SEEN, '1'); } catch (e) { /* they show again next time */ }
+  }
+  function firstTime() { try { return !localStorage.getItem(SEEN); } catch (e) { return false; } }
   function run() { clearTimeout(timer); var v = $('q').value.trim(); $('clear').hidden = !v; if (tab === 'name') checkName(v); else if (tab === 'picture') checkPicture(v); else checkJingle(v); }
   function pick(t) {
     stop(); if (close) { close(); close = null; } tab = t; turn++; heard = []; $('ask').hidden = t === 'more'; $('line').parentNode.hidden = t === 'more';
@@ -475,6 +512,7 @@
   }
   window.addEventListener('hashchange', fromAddress); fromAddress();
   window.tmCheck = function (name) { if (tab !== 'name') pick('name'); $('q').value = String(name).trim().slice(0, 120); run(); };
+  if (native && native.cards && firstTime()) showCards();
   if (native) native.post({ type: 'ready' });
   }
 })();
