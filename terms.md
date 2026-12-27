@@ -39,7 +39,7 @@ These rules apply if you buy BloomLore Plus, ButterLore Plus, BricoLore Plus, Bo
 - **What you get.** A single plan takes the free limits off that one site, for as long as you keep the plan. A bundle does the same for each site named in it. BloomLore's lifetime plan is one payment, does not renew, and lasts for as long as we run BloomLore on the web.
 - **Separate from the App Store.** A web plan does not unlock an iPhone or iPad app, and an App Store plan does not unlock a website.
 - **Already have a single plan?** It does not stop by itself when you buy a bundle that includes the same site. Cancel it on the [manage your plan](https://billing.stripe.com/p/login/9B6cN7gNWeV1fYG73U8so00) page so you don't pay for both.
-- **Free trials.** ButterLore, BricoLore, BowerLore and BodyLore single plans start with a free week (monthly) or a free month (yearly). Bundles do not have a free trial. We ask for a card up front, and it is charged when the trial ends unless you cancel first. Trials are for people who have not had one before.
+- **Free trials.** Every bundle, and the single plans for ButterLore, BricoLore, BowerLore and BodyLore, start with a free week (monthly) or a free month (yearly). We ask for a card up front, and it is charged when the trial ends unless you cancel first. Trials are for people who have not had one before.
 - **Your unlock link.** It works like a ticket. Use it on your own devices and please don't share or post it. We may switch off a link that is being passed around, and we will email you if we do.
 
 ## Plus in Figma, Canva and Adobe Express {#design-plus}
