@@ -1,0 +1,43 @@
+---
+layout: default
+title: Ten free trivia questions
+permalink: /license/sample/
+description: "Ten free, fact-checked trivia questions with answers and a fun fact for the host. Print them or read them out loud."
+---
+{% assign ids = "c010,c053,c058,c008,c003,c012,c025,c084,c085,c001" | split: "," %}
+<section class="page plug pack">
+  <h1>Ten free trivia questions</h1>
+  <p class="pack-bar">Try them at your next trivia night, free. <button class="promo-go" type="button" id="pack-print">Print</button></p>
+  <div id="pack"></div>
+  <p>Liked them? The <a href="{{ '/license/' | relative_url }}#trivia">Trivia night plan</a> brings 40 new questions every month for $14.</p>
+  <p class="count">Please tell the room they are "From BrunchLore".</p>
+  <noscript><p>This page needs JavaScript to deal out the questions.</p></noscript>
+</section>
+<script>
+(function () {
+  var ids = {{ ids | jsonify }}, box = document.getElementById("pack");
+  function el(tag, text, parent) { var e = document.createElement(tag); if (text) e.textContent = text; parent.appendChild(e); return e; }
+  // The right answer comes first in the bank, so mix the choices the same way every time (as on /license/pack/).
+  function deal(q) {
+    var n = 0, i, a = q.answers.slice(), right = a[0];
+    for (i = 0; i < q.id.length; i++) n = (n * 31 + q.id.charCodeAt(i)) >>> 0;
+    for (i = a.length - 1; i > 0; i--) { n = (n * 1103515245 + 12345) >>> 0; var j = (n >>> 8) % (i + 1), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return { list: a, letter: "ABCD".charAt(a.indexOf(right)), right: right };
+  }
+  document.getElementById("pack-print").onclick = function () { window.print(); };
+  window.addEventListener("beforeprint", function () { box.querySelectorAll("details").forEach(function (d) { d.open = true; }); });
+  fetch("/trivia.json").then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (j) {
+    var bank = {}; j.questions.forEach(function (q) { bank[q.id] = q; });
+    var qs = ids.map(function (id) { return bank[id]; }).filter(Boolean);
+    [["Questions", 0], ["Answers for the host", 1]].forEach(function (part) {
+      var d = el("details", "", box); d.open = !part[1]; el("summary", part[0], d); var ol = el("ol", "", d);
+      qs.forEach(function (q) {
+        var c = deal(q), li = el("li", "", ol);
+        if (part[1]) { var a = el("p", "", li); el("strong", c.letter + ". " + c.right, a); a.appendChild(document.createTextNode(". " + q.fact + " ")); var l = el("a", "Source", a); l.href = q.source.url; return; }
+        el("p", q.q, li).className = "pack-q";
+        el("p", c.list.map(function (t, i) { return "ABCD".charAt(i) + ". " + t; }).join("   "), li).className = "pack-choices";
+      });
+    });
+  }).catch(function () { box.textContent = "The questions did not load. Check your connection and reload the page."; });
+})();
+</script>
