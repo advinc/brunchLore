@@ -1,0 +1,22 @@
+/* BeatLore's privacy and support pages: the app's plum and gold. Fonts (OFL) are stored here; nothing loads from other sites. */
+@font-face{font-family:Bodoni;src:url(bodoni.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Hanken;src:url(hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--ivory:#f8eedb;--gold:#f0cd82;--brass:#e2b65f;--line:rgba(201,151,63,.34);--w1:#5a1859;--w4:#360d38;--w6:#220824}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;background:var(--w6)}
+body{margin:0;min-height:100vh;background:linear-gradient(var(--w1),var(--w6) 620px);color:var(--ivory);font:17px/1.5 Hanken,system-ui,sans-serif}
+main,.bar{max-width:860px;margin:0 auto;padding:0 16px}main{padding-bottom:28px}
+.bar{display:flex;align-items:center;min-height:44px;font-size:14px;font-weight:600}.bar a{display:flex;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none}.bar img{width:24px;height:24px;border-radius:6px}
+.brand{display:flex;align-items:center;gap:14px;margin:8px 0 12px}.brand img{width:64px;height:64px;border-radius:15px;border:1px solid var(--line)}
+h1{font:600 clamp(28px,7vw,40px)/1.1 Bodoni,Didot,serif;margin:0}.brand p{margin:3px 0 0;color:var(--gold);font-size:15px}
+a{color:var(--gold)}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card,details{background:rgba(34,8,36,.6);border:1px solid var(--line);border-radius:10px}
+.card{padding:12px 16px;margin:0 0 10px}.card p{margin:0}.card p+p{margin-top:8px}
+h2{font:600 21px/1.2 Bodoni,Didot,serif;color:var(--gold);margin:0 0 6px}
+ul{margin:0;padding-left:20px}li{margin:6px 0}li::marker{color:var(--brass)}
+.folds{display:grid;gap:8px;align-items:start}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 16px;font-weight:600;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:8px;height:8px;margin-top:-4px;border:solid var(--brass);border-width:0 2px 2px 0;transform:rotate(45deg)}[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+details p{margin:0;padding:0 16px 14px}details p+p{margin-top:-6px}
+footer{margin-top:16px;font-size:14px;opacity:.85}
+@media(min-width:760px){.folds{grid-template-columns:1fr 1fr}.folds>[open]{grid-column:1/-1}}
+@media print{body,html{background:#fff;color:#000}.card,details{background:none}h2,a,.brand p{color:#000}}
