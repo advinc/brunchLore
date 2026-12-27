@@ -11,36 +11,33 @@
 #   media:                                  optional
 #     - { kind: photo, src: /brothlore/img/short-name.jpg, alt: What the picture shows }   kind: drawing works the same way
 - id: naan-your-bread
-  title: Naan Your Bread
+  title: "Na'an Your Bread"
   date: 2026-12-26
-  note: "Honey garlic naan, soft and blistered from the skillet. Put the same dough in the oven and it becomes a loaf. Goes with the <a href='/brothlore/#made-at-homie'>Made at Homie</a> donuts. Loaf pan and oven temperature: <a href='https://www.kingarthurbaking.com/recipes/malted-wheat-bread-recipe'>King Arthur Baking</a>. Photo: <a href='https://commons.wikimedia.org/wiki/File:Annapurna_Naan.jpg'>snowpea&bokchoi</a>, <a href='https://creativecommons.org/licenses/by/2.0'>CC BY 2.0</a>."
-  says: "Hot, dry skillet. Flip it when it bubbles. Don't poke it."
-  line: Goes with the homies.
+  note: "A regular loaf with a little honey in it, golden on top and soft inside. Good with butter, better with jam. Loaf pan and oven temperature: <a href='https://www.kingarthurbaking.com/recipes/malted-wheat-bread-recipe'>King Arthur Baking</a>. Photo: <a href='https://www.flickr.com/photos/teuobk/2104039823'>Jeff Keacher</a>, <a href='https://creativecommons.org/licenses/by/2.0/'>CC BY 2.0</a>."
+  says: "Let it cool before you slice it. I know. Do it anyway."
+  line: It's a loaf. Honest.
   media:
-    - { kind: photo, src: /brothlore/img/naan-your-bread.jpg, alt: "Blistered naan with chopped garlic and cilantro on top" }
-  # The same recipe as in the ButterLore app (content-src/recipes/20-sides.txt). Change both together.
+    - { kind: photo, src: /brothlore/img/naan-your-bread-loaf.jpg, alt: "A whole golden loaf of bread cooling on a wire rack" }
+  # The chef's own ingredients. Keep them exactly as they are.
   card:
-    makes: "8 naan, or 1 loaf"
+    makes: "1 loaf"
     needs:
       - "1 1/4 cups warm water (105°F to 110°F)"
-      - "2 1/4 tsp active dry or instant yeast"
-      - "1/4 tsp sugar"
-      - "1 1/2 Tbsp honey"
+      - "2 1/4 tsp active dry or instant yeast (1 packet)"
+      - "1/4 tsp sugar and 1 1/2 Tbsp honey"
       - "3 Tbsp olive oil or neutral oil"
-      - "3 1/4 cups all-purpose or bread flour (you may not need it all)"
+      - "3 to 3 1/4 cups all-purpose or bread flour"
       - "1 1/4 tsp salt"
-      - "50 g butter, for brushing"
-      - "3 cloves garlic"
-      - "Cilantro"
     steps:
       - "Stir the yeast, sugar and honey into the warm water. Let it sit until foamy, about 10 minutes."
       - "Add the oil, salt and 3 cups of the flour, and stir into a shaggy dough."
       - "Knead about 8 minutes, until smooth and slightly tacky. Add the last 1/4 cup of flour only if it sticks."
       - "Cover and let rise in a warm spot until doubled, about 60 minutes."
-      - "Punch down and divide into 8 balls. Roll each into an oval about 1/4 inch thick."
-      - "Cook in a very hot, dry skillet until bubbles appear, then flip and cook until spotted, about 2 minutes."
-      - "Brush with melted garlic butter and scatter with cilantro."
-      - "Or make it a loaf: after the first rise, roll the dough up tightly and set it seam side down in a greased 8 1/2 x 4 1/2 inch loaf pan. Let it rise 45 to 60 minutes, until it crowns about 1 inch over the rim. Bake at 350°F for 30 to 35 minutes, until the center reads at least 195°F. Tent it with foil after 20 minutes if it browns fast. Cool 1 hour before slicing. Skip the garlic butter, or brush it on top."
+      - "Press the dough flat, roll it up tightly, and set it seam side down in a greased 8 1/2 x 4 1/2 inch loaf pan."
+      - "Cover and let it rise 45 to 60 minutes, until it crowns about 1 inch over the rim. Heat the oven to 350°F near the end."
+      - "Bake 30 to 35 minutes, until golden and the center reads at least 195°F. Tent it with foil after 20 minutes if it browns fast."
+      - "Turn it out of the pan and cool 1 hour before slicing."
+      - "Or make it naan: after the first rise, roll 8 thin ovals and cook them in a very hot, dry skillet, about 2 minutes, flipping when they bubble."
     care: "Don't taste the raw dough. Raw flour can carry germs until it is baked."
 - id: made-at-homie
   title: Made at Homie
