@@ -8,7 +8,7 @@ Note: Stripe can answer 200 for a payment link that was switched off, so this fi
 import concurrent.futures, pathlib, re, subprocess, sys, time, urllib.error, urllib.request
 
 HOME = "https://brunchlore.com"
-OURS = ["/", "/privacy/", "/terms/", "/support/", "/license/", "/plus/", "/plus/design/", "/manage/", "/whats-new/", "/fix/", "/apps/",
+OURS = ["/", "/privacy/", "/terms/", "/support/", "/license/", "/license/sample/", "/plus/", "/plus/design/", "/manage/", "/whats-new/", "/fix/", "/apps/",
         "/feed.json", "/spread.json", "/bleeplore/canva-walkthrough.mp4", "/bleeplore/figma-walkthrough.mp4"]
 STORES = re.compile(r"https://(?:apps\.apple\.com|chromewebstore\.google\.com|buy\.stripe\.com|billing\.stripe\.com/p/login|shop\.brunchlore\.com/product)/[\w./%-]*[\w%-]")
 # Apps Apple has not released yet: their links answer 404 on purpose. Take an app out of here once it is live.
