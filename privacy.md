@@ -179,7 +179,7 @@ BoneLore is completely free, on the web and in the app. It does not sell anythin
 
 ### Links and videos
 
-BoneLore links to free textbooks (OpenStax), videos (YouTube, Khan Academy, MIT OpenCourseWare), research and tutoring sites, encyclopedias and archives. These are plain links that load nothing until you tap them. Video links open a YouTube search for a channel and a topic name, such as "Khan Academy quadratic equations". Videos never play inside BoneLore, and your own problem is never put in a link.
+BoneLore links to free textbooks (OpenStax), videos (YouTube, Khan Academy, MIT OpenCourseWare), research and tutoring sites, encyclopedias and archives. These are plain links that load nothing until you tap them. When you tap one in the app, version 1.3 and later first asks that site if the page still exists, without cookies or anything about you. If the page is gone, our page for reporting broken links opens instead. YouTube is not asked. Video links open a YouTube search for a channel and a topic name, such as "Khan Academy quadratic equations". Videos never play inside BoneLore, and your own problem is never put in a link.
 
 ## ButterLore, the food app {#butterlore}
 
