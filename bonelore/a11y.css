@@ -79,3 +79,5 @@ html.a11y-keys details.fold>summary:focus-visible,html.a11y-keys .steps :focus-v
   .hugetext :is(#v-solve .ask,#pt-side>.card){display:block!important}
   .bigtext .bl-bar{height:auto;min-height:34px;flex-wrap:wrap;font-size:min(calc(13px*var(--fs)),26px)}.bigtext .bl-bar .bl-view a{font-size:min(calc(12px*var(--fs)),24px);height:auto;line-height:1.6}
 }
+/* A very long word wraps instead of making the page slide sideways. */
+#out p,#out code{overflow-wrap:break-word}
