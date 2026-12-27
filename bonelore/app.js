@@ -340,8 +340,22 @@
     } catch (e) { return null; }
   }
   let gDrawn = false;
+  // Says what is wrong instead of drawing an empty graph.
+  function graphProblem(parts) {
+    if (!parts.length) return 'Type something to graph, such as x^2 - 4.';
+    for (const p of parts) {
+      if (/^x\s*=\s*[^xy=]+$/i.test(p)) return `${p} is a vertical line, and this grapher draws only y in terms of x.`;
+      if (/[=<>≤≥]/.test(p)) return `Couldn't graph ${p}. Type y in terms of x, such as y = 2x + 1.`;
+      let f; try { f = fnOf(E.normalize(p)); f(1); } catch (e) { return `Couldn't graph ${p}. Use x as the variable, such as 2x + 1.`; }
+      let any = false;
+      for (let i = -400; i <= 400 && !any; i++) { try { any = Number.isFinite(f(i / 8 + 0.013)) || Number.isFinite(f(i / 8)) || Number.isFinite(f(i * 25)); } catch (e) { /* not defined here */ } }
+      if (!any) return `Couldn't find any points to graph for ${p}.`;
+    }
+    return '';
+  }
   function drawGraph() {
-    const parts = $('#gExpr').value.split(';').map((x) => x.trim()).filter(Boolean).map((x) => x.replace(/^y\s*=\s*/i, ''));
+    const parts = $('#gExpr').value.split(';').map((x) => x.trim()).filter(Boolean).map((x) => x.replace(/^(?:y|[a-z]\s*\(\s*x\s*\))\s*=\s*/i, ''));
+    const problem = graphProblem(parts); if (problem) return alertMsg($('#gExpr'), problem);
     try { const fns = parts.map((x) => ({ fn: fnOf(E.normalize(x)) })); const c = $('#gCanvas'); const fresh = c.cloneNode(); c.replaceWith(fresh); makePlot(fresh, fns, { sx: 10 }).draw(); }
     catch (e) { alertMsg($('#gExpr'), 'Couldn\'t graph that. Use x as the variable.'); }
   }
@@ -505,6 +519,7 @@
     const add = (title, tx, note) => ol.append(h('li', {}, h('div', { class: 't' }, title), tx ? h('div', { class: 'm' }, math(tx, true)) : null, note ? h('div', { class: 'n' }, note) : null));
     // parse formula with parentheses and hydrates like CuSO4·5H2O
     const parse = (s) => {
+      if (!/[A-Za-z]/.test(s)) throw new Error('Type a chemical formula, such as H2O or Ca(OH)2.');
       const parts = s.replace(/\s/g, '').split(/[·.*]/); const total = {};
       for (const part of parts) {
         const m0 = part.match(/^(\d+)(.*)$/); const mult = m0 ? +m0[1] : 1; const body = m0 ? m0[2] : part;
@@ -512,7 +527,7 @@
         while (i < body.length) {
           const c = body[i];
           if (c === '(' || c === '[') { stack.push({}); i++; continue; }
-          if (c === ')' || c === ']') { i++; let n = ''; while (/\d/.test(body[i] || '')) n += body[i++]; const top = stack.pop(); const k = n ? +n : 1; for (const e in top) stack[stack.length - 1][e] = (stack[stack.length - 1][e] || 0) + top[e] * k; continue; }
+          if (c === ')' || c === ']') { if (stack.length === 1) throw new Error('Check your parentheses.'); i++; let n = ''; while (/\d/.test(body[i] || '')) n += body[i++]; const top = stack.pop(); const k = n ? +n : 1; for (const e in top) stack[stack.length - 1][e] = (stack[stack.length - 1][e] || 0) + top[e] * k; continue; }
           const m = body.slice(i).match(/^([A-Z][a-z]?)(\d*)/); if (!m) throw new Error(`Can't read "${body.slice(i)}". Element symbols start with a capital letter.`);
           if (!C.ATOMIC[m[1]]) throw new Error(`Unknown element "${m[1]}".`);
           stack[stack.length - 1][m[1]] = (stack[stack.length - 1][m[1]] || 0) + (m[2] ? +m[2] : 1); i += m[0].length;
@@ -705,6 +720,7 @@
     return String(t).replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
       .replace(/^\s*(\(?[0-9]{1,3}\)|[a-h][.)])\s*/gm, '') // drop "1)", "(2)" or "a." numbering
       .split(/\n+/).map((l) => l.trim()).filter((l) => l.length > 1 && /[0-9a-z]/i.test(l))
+      .filter((l) => !/^(?:(?:first |last |full |student )?name|date|class|teacher|period|school|subject|homework|worksheet|page|score|grade)\s*(?:[:_#].*|[0-9]*)$/i.test(l)) // the heading of a worksheet
       .map((l, i, all) => { // "1." "2." ... numbering, even when the photo lost the space after it
         const numbered = all.filter((x, j) => new RegExp(`^${j + 1}\\.`).test(x)).length >= Math.min(2, all.length);
         return numbered ? l.replace(new RegExp(`^${i + 1}\\.\\s*`), '') : l.replace(/^[0-9]{1,3}\.\s+/, '');

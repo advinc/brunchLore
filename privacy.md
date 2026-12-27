@@ -117,6 +117,8 @@ BloomLore shows traditional, historical and research information about plants. I
 
 Everything you write in BowerLore: children's first names or nicknames, grades, passport stamps and evidence notes, nature journal pages, field guide entries, dinners, recipes, your lore book, your wish list and your home state. It is saved in the app's own storage on your iPhone and is never sent to us or to anyone else.
 
+If you tap a microphone button to speak instead of typing, your words are turned into text on your device, and the sound is never saved or sent. Questions on the Ask page are answered on your device and are not saved or sent.
+
 ### What leaves your device
 
 Nothing your family writes. BowerLore fetches new lore, state-standards links and Florida species from public files at brunchlore.com/bowerlore/data/, checked at most every 6 hours. Nothing is sent with that request; like any website, the server (Cloudflare) may briefly log its IP address. Without internet, BowerLore uses the copy it already has. Practice tests are written on the phone, and the Maths wonders pictures are drawn on the phone.

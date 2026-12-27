@@ -133,7 +133,7 @@ details.sub>*:not(summary){margin-top:6px}
 .totop{position:fixed;right:16px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:7;width:46px;height:46px;border-radius:50%;border:0;background:var(--btn);color:var(--btn-ink);font-size:1.4rem;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 @media (min-width:760px){.totop{bottom:24px}}
 /* help button + welcome */
-.helpbtn{margin-left:auto;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--bar-ink);background:transparent;color:var(--bar-ink);font-weight:800;cursor:pointer}
+.helpbtn{padding:0;margin-left:auto;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--bar-ink);background:transparent;color:var(--bar-ink);font-weight:800;cursor:pointer}
 .welcome{position:fixed;inset:0;z-index:20;background:rgba(10,14,22,.55);display:grid;place-items:center;padding:20px}
 .welcome[hidden]{display:none}
 .wbox{background:var(--card);border-radius:20px;max-width:440px;width:100%;padding:22px 22px 16px;box-shadow:0 10px 40px rgba(0,0,0,.3);max-height:90vh;overflow:auto}

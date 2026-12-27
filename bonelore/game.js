@@ -21,6 +21,7 @@
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } };
   let S = Object.assign({ level: 2, best: {}, sprint: {}, daily: {}, players: null, plays: {} }, load());
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode */ } };
+  const yesterday = () => { const y = new Date(); y.setDate(y.getDate() - 1); return `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`; };
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
   /* ---------- BoneLore Plus ----------
@@ -80,7 +81,7 @@
     MODES.forEach((m) => modes.append(h('button', { class: 'gmode', type: 'button', onclick: () => start(m.id) }, h('span', { class: 'ge' }, m.emoji), h('b', {}, m.name), h('span', { class: 'small muted' }, m.d))));
     b.append(g);
     if (BLgc.inApp()) b.append(h('p', { class: 'small' }, h('button', { class: 'btn sm ghost', type: 'button', onclick: () => BLgc.open() }, '🎮 Game Center: achievements and leaderboards')));
-    const ds = S.daily.streak || 0;
+    const ds = [today(), yesterday()].includes(S.daily.last) ? S.daily.streak || 0 : 0; // a missed day ends the streak
     if (ds) b.append(h('p', { class: 'small muted' }, `🔥 Daily streak: ${ds} day${ds > 1 ? 's' : ''}.`));
     if (PLUS.enforce) {
       if (PLUS.active()) b.insertBefore(h('p', { class: 'small muted gpassline' }, '⭐ BoneLore Plus is on: every game, as often as you like. Thank you!'), g);
@@ -116,7 +117,7 @@
         levelSelect(p.level, (v) => { p.level = v; }, null, true),
         list.length > 1 ? h('button', { class: 'btn sm ghost', type: 'button', 'aria-label': 'Remove', onclick: () => { list.splice(i, 1); count.value = list.length; drawList(); } }, '✕') : null)));
     }
-    function resize(n) { n = Math.max(1, Math.min(99, n | 0)); while (list.length < n) list.push({ name: `Player ${list.length + 1}`, level: list.at(-1) ? list.at(-1).level : S.level }); list.length = n; drawList(); }
+    function resize(n) { n = Math.max(1, Math.min(99, n | 0)); while (list.length < n) list.push({ name: `Player ${list.length + 1}`, level: list.at(-1) ? list.at(-1).level : S.level }); list.length = n; count.value = n; drawList(); }
     count.addEventListener('change', () => resize(+count.value));
     drawList();
     const sel = (label, key, options) => h('div', {}, h('label', { class: 'small muted' }, label), h('select', { onchange: (e) => { opts[key] = isNaN(+e.target.value) ? e.target.value : +e.target.value; } }, ...options.map(([v, t]) => h('option', { value: v, selected: opts[key] === v }, t))));
@@ -329,7 +330,8 @@
   /* ---------- daily ---------- */
   function daily() {
     const lv = S.level, d = today(), seed = [...(d + ':' + lv)].reduce((a, c) => (Math.imul(a, 31) + c.charCodeAt(0)) | 0, 7);
-    const dr = G.mk(G.rng(seed)); const qs = Array.from({ length: 5 }, () => G.question(lv, dr, 'both'));
+    const dr = G.mk(G.rng(seed)); const qs = [], used = new Set();
+    for (let n = 0; qs.length < 5 && n < 300; n++) { const q = G.question(lv, dr, 'both'), id = [q.q, q.big, q.tex].join('|'); if (!used.has(id) || n > 250) { used.add(id); qs.push(q); } } // five different questions
     const prev = S.daily[d + ':' + lv];
     let i = 0; const marks = []; const b = box();
     if (prev) return result(prev);
@@ -346,7 +348,7 @@
     function finishDaily() {
       const res = { marks: marks.join(''), right: marks.filter((m) => m === '🟩').length };
       S.daily[d + ':' + lv] = res;
-      const y = new Date(); y.setDate(y.getDate() - 1); const yd = `${y.getFullYear()}-${String(y.getMonth() + 1).padStart(2, '0')}-${String(y.getDate()).padStart(2, '0')}`;
+      const yd = yesterday();
       if (S.daily.last !== d) { S.daily.streak = S.daily.last === yd ? (S.daily.streak || 0) + 1 : 1; S.daily.last = d; }
       BLgc.score('daily_today', res.right); BLgc.score('daily_streak', S.daily.streak);
       if (S.daily.streak >= 7) BLgc.earn('daily_7'); if (S.daily.streak >= 30) BLgc.earn('daily_30');
