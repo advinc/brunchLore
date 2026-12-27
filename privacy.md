@@ -66,9 +66,13 @@ Your unlock link holds that receipt code, so keep it to yourself. Clearing your 
 
 The site, including the web versions of our apps, is hosted by Cloudflare. Like any web server, Cloudflare handles technical details such as your IP address to deliver the pages and keep the service running and secure. Its handling of that is described in the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/). We keep our own request logging turned off, and we don't use Cloudflare's visitor analytics script.
 
-## The BrunchLore iPhone app {#brunchlore-app}
+## The BrunchLore app {#brunchlore-app}
 
-The BrunchLore app does not need an account, show ads, use analytics or track you. It downloads cards from brunchlore.com. Your likes, saved cards, theme and reminder time are stored only on your phone and are erased when you delete the app. The daily reminder is scheduled by your phone itself; a server does not send it. The Home Screen widget downloads today's card from brunchlore.com and nothing else.
+The BrunchLore app does not need an account, show ads, use analytics or track you. It downloads cards from brunchlore.com. Your likes, saved cards, theme and reminder time are stored only on your device and are erased when you delete the app. The daily reminder is scheduled by your device itself; a server does not send it. The widget downloads today's card from brunchlore.com and nothing else.
+
+### Ask BrunchLore and voice typing
+
+"Ask BrunchLore" answers from the cards inside the app and shows which card each answer comes from. If you turn on the Apple Intelligence switch (it is off until you do), Apple's model reads your question on your device; nothing is sent to us or to Apple. The microphone button on a text box listens only while it is on, and your iPhone, iPad or Mac turns your speech into text on the device itself. The sound is not saved or sent.
 
 ## BrunchLore Trivia {#trivia}
 
