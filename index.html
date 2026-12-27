@@ -46,7 +46,7 @@ views: true
   {%- assign shown = site.data.spread | where_exp: "s", "s.hidden != true" | where_exp: "s", "s.icon" | where_exp: "s", "s.in_menu != false" -%}
   {%- assign cooking = shown | where_exp: "s", "s.status != 'live'" | where_exp: "s", "s.buttons == nil" %}
   <ul class="live">
-  {%- assign live = shown | where_exp: "s", "s.status == 'live' or s.buttons" -%}
+  {%- assign live = "" | split: "" -%}{%- for s in shown -%}{%- if s.status == 'live' or s.buttons -%}{%- assign live = live | push: s -%}{%- endif -%}{%- endfor -%}
   {%- assign ours = live | where: "kind", "brunchlore" -%}{%- assign sisters = live | where: "kind", "lore" -%}{%- assign live = ours | concat: sisters -%}
   {%- for s in live %}
     <li><img src="{{ s.icon | relative_url }}" alt="" width="56" height="56" loading="lazy"><div><b>{{ s.name }}</b><span>{{ s.blurb }}</span>
