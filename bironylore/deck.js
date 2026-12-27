@@ -13,7 +13,7 @@ const plain = (html) => html.replace(/<[^>]*>/g, " ");
 export const curl = (text) => text.replace(/(^|[\s(["“‘—])"/g, "$1“").replace(/"/g, "”").replace(/(^|[\s(["“‘—])'/g, "$1‘").replace(/'/g, "’");
 
 /** People may type the whole question; the app already supplies the start of it. */
-export const trimSay = (text) => text.trim().replace(/^(hey,? ?chat[,.!]?\s*)?((isn['’]?t|is|ain['’]?t) it ironic( that|,)?\s+)?/i, "").replace(/\s*\?+$/, "").trim();
+export const trimSay = (text) => text.trim().replace(/^(hey,? ?chat[,.!]?\s*)?((isn['’]?t|is|ain['’]?t) it ironic( that|,)?(\s+|$))?/i, "").replace(/\s*\?+$/, "").trim();
 
 /** What a card says back. */
 export const asTurn = (i) => ({

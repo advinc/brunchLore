@@ -100,7 +100,7 @@
     { title: 'Discrete Mathematics: An Open Introduction', by: 'Oscar Levin', url: 'https://discrete.openmathbooks.org/', subjects: ['linalg', 'prealgebra'], answers: 'Hints and solutions for many exercises' },
     { title: "Paul's Online Math Notes", by: 'Paul Dawkins, Lamar University', url: 'https://tutorial.math.lamar.edu/', subjects: ['algebra1', 'algebra2', 'calc1', 'calc2', 'calc3', 'diffeq'], answers: 'Practice problems with full worked solutions' },
     { title: 'OpenIntro Statistics', by: 'OpenIntro', url: 'https://www.openintro.org/book/os/', subjects: ['stats'], answers: 'Free PDF (choose $0); full solutions are for verified teachers' },
-    { title: 'AIM Approved Textbooks', by: 'American Institute of Mathematics', url: 'https://aimath.org/textbooks/', subjects: ['*'], answers: 'A curated list of open math textbooks for every course' },
+    { title: 'AIM Approved Textbooks', by: 'American Institute of Mathematics', url: 'https://textbooks.aimath.org/textbooks/approved-textbooks', subjects: ['*'], answers: 'A curated list of open math textbooks for every course' },
     { title: 'Open Textbook Library: Mathematics', by: 'University of Minnesota', url: 'https://open.umn.edu/opentextbooks/subjects/mathematics', subjects: ['*'], answers: 'Hundreds of reviewed open textbooks' },
     { title: 'LibreTexts Mathematics', by: 'LibreTexts', url: 'https://math.libretexts.org/', subjects: ['*'], answers: 'Open textbooks for every level, many with exercise answers' },
   ];

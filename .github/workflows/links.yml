@@ -1,12 +1,14 @@
-# Every Monday: opens the links stores and buyers rely on. Files one issue if something is broken, and closes it once it's fixed.
+# Every day: opens the links stores and buyers rely on. Files one issue if something is broken, and closes it once it's fixed.
+# A broken store or plan link leads to brunchlore.com/fix/ until it works again.
 name: Check store and plan links
 on:
   schedule:
-    - cron: "17 21 * * 1"
+    - cron: "17 21 * * *"
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   issues: write
+  actions: write
 jobs:
   check:
     runs-on: ubuntu-24.04
@@ -17,8 +19,6 @@ jobs:
       TITLE: A store or plan link is broken
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          persist-credentials: false
       - name: Open every link
         run: |
           set +e
@@ -33,3 +33,11 @@ jobs:
           else
             gh issue create --title "$TITLE" --body-file report.md --assignee adkljflkasdjf || gh issue create --title "$TITLE" --body-file report.md
           fi
+      - name: Send broken links to the help page, or back again
+        run: |
+          git diff --quiet -- hosting/broken-links.txt && exit 0
+          git config user.name "Brunchlore"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the list of broken store and plan links" -- hosting/broken-links.txt
+          git pull --rebase origin main && git push origin HEAD:main
+          gh workflow run cloudflare.yml --ref main -f new_pages_only=true

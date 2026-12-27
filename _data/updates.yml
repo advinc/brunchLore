@@ -2,6 +2,8 @@
 # done: only things people can use now. next: what is being worked on, without dates or promises.
 # Leave out apps that are not public yet, prices, and anything still being decided.
 done:
+  - { date: 2026-12-26, name: Every website, what: "Plus now comes in bundles that cover two or three websites at once.", url: /plus/ }
+  - { date: 2026-12-26, name: BilkLore, what: "The app is out, free to download. It checks a name against US trademarks.", url: "https://apps.apple.com/us/app/bilklore/id6851873658" }
   - { date: 2026-12-26, name: BrothLore, what: "The app is out, free, for iPhone, iPad and Apple Watch.", url: "https://apps.apple.com/us/app/brothlore/id6852015154" }
   - { date: 2026-12-26, name: BleepLore, what: "The app is out for iPhone and iPad. It bleeps curse words in Safari.", url: "https://apps.apple.com/us/app/bleeplore/id6850870657" }
   - { date: 2026-12-26, name: BilkLore, what: "The Chrome extension is out. It checks a name against US trademarks.", url: "https://chromewebstore.google.com/detail/bilklore/iohgnidpngcejijnghaajfbljkapbjgc" }

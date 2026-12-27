@@ -56,7 +56,7 @@ If you buy a [creator plan](/license/), you pay on a page run by Stripe, a payme
 
 ### Plus on the web {#web-plans}
 
-BloomLore, ButterLore, BricoLore, BowerLore, BodyLore and BrunchLore Trivia are free to start on this website, and a paid plan lifts the limits. What you have used today is counted in your own browser and is never sent to us.
+BloomLore, ButterLore, BricoLore, BowerLore, BodyLore, b'ironyLore and BrunchLore Trivia are free to start on this website, and a paid plan lifts the limits on one site or a bundle of them. What you have used today is counted in your own browser and is never sent to us.
 
 If you buy Plus, you pay on Stripe's page, and what Stripe and we can see is the same as for [creator plans](#creator-plans). Stripe then sends you back here with a receipt code. Your browser keeps that code, and about once a day it sends the code, and nothing else about you, to a small checker we run on Cloudflare. The checker asks Stripe whether the plan is still paid and answers yes or no, with an end date. It does not store the code or anything else. Like any web server, Cloudflare sees your IP address while it answers. If you have not bought Plus, your browser never contacts the checker.
 
@@ -183,7 +183,7 @@ BoneLore is completely free, on the web and in the app. It does not sell anythin
 
 ### Links and videos
 
-BoneLore links to free textbooks (OpenStax), videos (YouTube, Khan Academy, MIT OpenCourseWare), research and tutoring sites, encyclopedias and archives. These are plain links that load nothing until you tap them. Video links open a YouTube search for a channel and a topic name, such as "Khan Academy quadratic equations". Videos never play inside BoneLore, and your own problem is never put in a link.
+BoneLore links to free textbooks (OpenStax), videos (YouTube, Khan Academy, MIT OpenCourseWare), research and tutoring sites, encyclopedias and archives. These are plain links that load nothing until you tap them. When you tap one in the app, version 1.3 and later first asks that site if the page still exists, without cookies or anything about you. If the page is gone, our page for reporting broken links opens instead. YouTube is not asked. Video links open a YouTube search for a channel and a topic name, such as "Khan Academy quadratic equations". Videos never play inside BoneLore, and your own problem is never put in a link.
 
 ## ButterLore, the food app {#butterlore}
 

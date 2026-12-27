@@ -77,7 +77,7 @@ $('take').onclick=function(){P.pick(cards[at].dataset.g);look(at);location.hash=
 /* the deck opens on your own guide */
 new MutationObserver(function(){if(document.body.dataset.tab==='pantheon')to(Math.max(0,cards.findIndex(function(c){return c.dataset.g===P.S.guide})),'auto')}).observe(document.body,{attributes:true,attributeFilter:['data-tab']});
 if(location.hash==='#pantheon')to(Math.max(0,cards.findIndex(function(c){return c.dataset.g===P.S.guide})),'auto')});</script>
-<script src="/assets/lore-plus.js?v=4" defer></script>
+<script src="/assets/lore-plus.js?v=5" defer></script>
 <script src="play/core.js?v=2" defer></script>
 <script src="/assets/lore-voice.js" data-app="BodyLore" defer></script>
 <script src="/assets/lore-hint.js?v=1" defer></script>

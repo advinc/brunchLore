@@ -15,6 +15,9 @@
   const ext = (href, text) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
   const bookBySlug = Object.fromEntries(BOOKS.map((b) => [b.slug, b]));
   const osUrl = (slug, u) => `https://openstax.org/books/${slug}/pages/${u}`;
+  /* where each book keeps its answers: the statistics book has solutions pages, and the biology book has review questions instead of an answer key */
+  const hasKey = (slug) => slug !== 'biology-2e';
+  const keyUrl = (slug, ch) => osUrl(slug, slug === 'introductory-statistics-2e' ? `${ch}-solutions` : hasKey(slug) ? `chapter-${ch}` : `${ch}-review-questions`);
   // BoneLore Plus: daily free limits, all set in BL_PLUS.LIMITS (premium.js).
   const PLUS = window.BL_PLUS;
   // Puts the BoneLore Plus card into `box` in place of a result when today's free uses of `f` are used up.
@@ -103,10 +106,10 @@
     const ul = h('ul', { class: 'links' });
     t.sections.forEach((s) => {
       const b = bookBySlug[s.book];
-      ul.append(h('li', {}, ext(osUrl(s.book, s.u), `${b.short}, ${s.n} ${s.t}`), h('div', { class: 'd' }, 'Worked examples, then exercises like yours. ', ext(osUrl(s.book, `chapter-${s.ch}`), `Answer key, chapter ${s.ch}`), '.')));
+      ul.append(h('li', {}, ext(osUrl(s.book, s.u), `${b.short}, ${s.n} ${s.t}`), h('div', { class: 'd' }, 'Worked examples, then exercises like yours. ', ext(keyUrl(s.book, s.ch), `${hasKey(s.book) ? 'Answer key' : 'Review questions'}, chapter ${s.ch}`), '.')));
     });
     return h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, `In the free textbooks: ${t.name}`), ul,
-      h('p', { class: 'small muted' }, 'OpenStax books are free from Rice University. Answer keys sit at the back of each book.'));
+      h('p', { class: 'small muted' }, `OpenStax books are free from Rice University.${t.sections.every((s) => hasKey(s.book)) ? ' Answer keys sit at the back of each book.' : ''}`));
   }
   function videoLinks(topicKey, subjectHint) {
     const name = (TOPICS[topicKey] && TOPICS[topicKey].name) || topicKey;
@@ -221,6 +224,7 @@
     const colors = ['#D9622B', '#2A8FD0', '#2A9D8F', '#8A6A3B'];
     canvas.redraw = () => draw();
     function draw() {
+      const big = window.BLA11y ? window.BLA11y.text : 1; // larger text setting
       const dpr = window.devicePixelRatio || 1, W = canvas.clientWidth, H = canvas.clientHeight;
       canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const sy = v.sy || v.sx * H / W;
@@ -229,7 +233,7 @@
       ctx.clearRect(0, 0, W, H);
       const nice = (r) => { const p = Math.pow(10, Math.floor(Math.log10(r))), m = r / p; return p * (m > 5 ? 2 : m > 2 ? 1 : 0.5); };
       const step = nice(v.sx), stepY = nice(sy);
-      ctx.strokeStyle = cs.getPropertyValue('--line'); ctx.lineWidth = 1; ctx.fillStyle = cs.getPropertyValue('--muted'); ctx.font = '11px -apple-system,sans-serif';
+      ctx.strokeStyle = cs.getPropertyValue('--line'); ctx.lineWidth = 1; ctx.fillStyle = cs.getPropertyValue('--muted'); ctx.font = `${11 * big}px -apple-system,sans-serif`;
       // the axis numbers are drawn after the curves, on a small card-coloured patch, so a curve never runs through them
       const ticks = [], marks = (view.points || []).map((p) => [X(p[0]), Y(p[1])]);
       for (let x = Math.ceil((v.cx - v.sx) / step) * step; x <= v.cx + v.sx; x += step) { ctx.beginPath(); ctx.moveTo(X(x), 0); ctx.lineTo(X(x), H); ctx.stroke(); if (Math.abs(x) > 1e-9) ticks.push([String(+x.toPrecision(4)), X(x) + 2, Math.min(H - 4, Math.max(12, Y(0) - 4))]); }
@@ -237,7 +241,7 @@
       ctx.strokeStyle = cs.getPropertyValue('--ink'); ctx.lineWidth = 1.4;
       ctx.beginPath(); ctx.moveTo(0, Y(0)); ctx.lineTo(W, Y(0)); ctx.moveTo(X(0), 0); ctx.lineTo(X(0), H); ctx.stroke();
       fns.forEach((f, i) => {
-        ctx.strokeStyle = colors[i % colors.length]; ctx.lineWidth = 2.4; ctx.beginPath();
+        ctx.strokeStyle = colors[i % colors.length]; ctx.lineWidth = 2.4; ctx.setLineDash(i && window.BLA11y && window.BLA11y.dashes ? [[9, 5], [2, 5], [12, 4, 2, 4]][(i - 1) % 3] : []); ctx.beginPath();
         let pen = false, last = null;
         for (let px = 0; px <= W; px += 1) {
           const x = v.cx - v.sx + px / W * 2 * v.sx; let y; try { y = f.fn(x); } catch (e) { y = NaN; }
@@ -247,19 +251,20 @@
         }
         ctx.stroke();
       });
-      ctx.font = '11px -apple-system,sans-serif';
+      ctx.setLineDash([]);
+      ctx.font = `${11 * big}px -apple-system,sans-serif`;
       ticks.forEach(([s, tx, ty]) => {
         const tw = ctx.measureText(s).width;
         // a number right next to a marked point is left out, so the dot and its label stay readable
         if (marks.some(([mx, my]) => mx > tx - 10 && mx < tx + tw + 10 && my > ty - 18 && my < ty + 8)) return;
-        ctx.fillStyle = cs.getPropertyValue('--card') || '#fff'; ctx.fillRect(tx - 2, ty - 10, tw + 4, 13);
+        ctx.fillStyle = cs.getPropertyValue('--card') || '#fff'; ctx.fillRect(tx - 2, ty - 10 * big, tw + 4, 13 * big);
         ctx.fillStyle = cs.getPropertyValue('--muted'); ctx.fillText(s, tx, ty);
       });
       const pts = view.points || [];
-      pts.forEach((p) => { ctx.fillStyle = colors[1]; ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), 5, 0, 7); ctx.fill(); ctx.fillStyle = cs.getPropertyValue('--ink'); ctx.font = 'bold 12px -apple-system,sans-serif'; const left = pts.some((q) => q[0] > p[0] && X(q[0]) - X(p[0]) < 90 && Math.abs(Y(q[1]) - Y(p[1])) < 20); const label = `(${+p[0].toPrecision(4)}, ${+p[1].toPrecision(4)})`, tw = ctx.measureText(label).width;
+      pts.forEach((p) => { ctx.fillStyle = colors[1]; ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), 5, 0, 7); ctx.fill(); ctx.fillStyle = cs.getPropertyValue('--ink'); ctx.font = `bold ${12 * big}px -apple-system,sans-serif`; const left = pts.some((q) => q[0] > p[0] && X(q[0]) - X(p[0]) < 90 && Math.abs(Y(q[1]) - Y(p[1])) < 20); const label = `(${+p[0].toPrecision(4)}, ${+p[1].toPrecision(4)})`, tw = ctx.measureText(label).width;
         // on the x-axis the numbers sit above the line, so the label goes below it, on a card-coloured patch
         const below = Math.abs(Y(p[1]) - Y(0)) < 16, lx = left ? X(p[0]) - 7 - tw : X(p[0]) + 7, ly = below ? Y(p[1]) + 19 : Y(p[1]) - 7;
-        ctx.fillStyle = cs.getPropertyValue('--card') || '#fff'; ctx.fillRect(lx - 3, ly - 12, tw + 6, 16);
+        ctx.fillStyle = cs.getPropertyValue('--card') || '#fff'; ctx.fillRect(lx - 3, ly - 12 * big, tw + 6, 16 * big);
         ctx.fillStyle = cs.getPropertyValue('--ink'); ctx.fillText(label, lx, ly); });
     }
     // pan & zoom
@@ -290,6 +295,7 @@
     });
     function dist() { const [a, b] = [...pts.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]) || 1; }
     window.addEventListener('resize', draw);
+    if (window.BLA11y) window.BLA11y.plot(canvas, v, fns, view.points || [], draw); // keyboard moves and a description (a11y.js)
     return { draw };
   }
   function fnOf(expr, v = 'x') { return (x) => E.evalReal(expr, { [v]: x }); }
@@ -416,7 +422,7 @@
       if (books.length || more.length) {
         card.append(h('h3', {}, 'Free textbooks'));
         const bl = h('ul', { class: 'links' });
-        books.forEach((b) => bl.append(h('li', {}, ext(`https://openstax.org/details/books/${b.slug}`, b.title), h('div', { class: 'd' }, `OpenStax, free. ${b.chapters.length} chapters with an answer key at the back. `, h('a', { href: '#', onclick: (e) => { e.preventDefault(); openBook(b.slug); } }, 'Browse chapters')))));
+        books.forEach((b) => bl.append(h('li', {}, ext(`https://openstax.org/details/books/${b.slug}`, b.title), h('div', { class: 'd' }, `OpenStax, free. ${b.chapters.length} chapters with ${hasKey(b.slug) ? 'an answer key at the back' : 'review questions'}. `, h('a', { href: '#', onclick: (e) => { e.preventDefault(); openBook(b.slug); } }, 'Browse chapters')))));
         more.forEach((b) => bl.append(h('li', {}, ext(b.url, b.title), h('div', { class: 'd' }, `${b.by}. ${b.answers}.`))));
         card.append(bl);
       }
@@ -426,7 +432,7 @@
           const t = TOPICS[tk]; if (!t) return;
           const d = h('details', {}, h('summary', {}, t.name));
           const ul = h('ul', { class: 'links' });
-          t.sections.forEach((x) => ul.append(h('li', {}, ext(osUrl(x.book, x.u), `${bookBySlug[x.book].short} ${x.n}: ${x.t}`), ' · ', ext(osUrl(x.book, `chapter-${x.ch}`), 'answers'))));
+          t.sections.forEach((x) => ul.append(h('li', {}, ext(osUrl(x.book, x.u), `${bookBySlug[x.book].short} ${x.n}: ${x.t}`), ' · ', ext(keyUrl(x.book, x.ch), hasKey(x.book) ? 'answers' : 'review questions'))));
           d.append(ul); card.append(d);
         });
       }
@@ -569,7 +575,7 @@
   /* library */
   function openBook(slug) { const d = document.getElementById('book-' + slug); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth' }); } }
   BOOKS.forEach((b) => {
-    const d = h('details', { id: 'book-' + b.slug }, h('summary', {}, b.title, ' ', h('span', { class: 'tag-pill' }, 'answer key')));
+    const d = h('details', { id: 'book-' + b.slug }, h('summary', {}, b.title, ' ', h('span', { class: 'tag-pill' }, hasKey(b.slug) ? 'answer key' : 'review questions')));
     d.addEventListener('toggle', () => {
       if (!d.open || d.dataset.built) return; d.dataset.built = 1;
       d.append(h('p', { class: 'small' }, ext(`https://openstax.org/details/books/${b.slug}`, 'Book home and free PDF')));
@@ -577,7 +583,7 @@
         const cd = h('details', {}, h('summary', {}, `${c.n}. ${c.t}`));
         const ul = h('ul', { class: 'links' });
         c.s.forEach(([n, t, u]) => ul.append(h('li', {}, ext(osUrl(b.slug, u), `${n} ${t}`))));
-        ul.append(h('li', {}, ext(osUrl(b.slug, `chapter-${c.n}`), `Answer key for chapter ${c.n}`)));
+        ul.append(h('li', {}, ext(keyUrl(b.slug, c.n), `${hasKey(b.slug) ? 'Answer key' : 'Review questions'} for chapter ${c.n}`)));
         cd.append(ul); d.append(cd);
       });
     });

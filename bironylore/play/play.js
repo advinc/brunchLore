@@ -1,3 +1,4 @@
+import { still } from "../access.js";
 import { curl } from "../deck.js";
 import { door, plus } from "../gate.js";
 import { STANDINGS } from "../lore.js";
@@ -15,7 +16,7 @@ const el = (tag, props = {}, ...children) => {
 const button = (text, onclick, className = "") => el("button", { type: "button", className, onclick }, text);
 const link = (href, text) => el("a", { href, target: "_blank", rel: "noopener" }, text);
 const get = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); };
-const read = (key, empty) => { try { return JSON.parse(localStorage.getItem(key)) ?? empty; } catch { return empty; } };
+const read = (key) => { try { const kept = JSON.parse(localStorage.getItem(key)); return Array.isArray(kept) ? kept : []; } catch { return []; } };
 const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* Works until the page closes. */ } };
 const shuffle = (list) => list.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
 
@@ -165,7 +166,7 @@ const GAMES = {
     const start = () => show(box, first(el("h3", {}, "Whose phone are we reading?")), el("div", { className: "picks" }, CHATS.map((c) => button(`${c.name}, ${c.when}`, () => open(c)))));
     const open = (c) => {
       const list = el("ol", { className: "texts" });
-      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const calm = still.matches;
       const all = c.texts.map(([who, text], i) => {
         const node = el("li", { className: `t${who}` }, el("b", {}, c.people[who]), el("span", {}, text));
         if (!calm) node.style.animationDelay = `${i * 0.7}s`;
@@ -185,7 +186,7 @@ const GAMES = {
     const { places } = await names(), KEY = "bironylore.passport";
     const book = el("ul", { className: "stamps" }), count = el("p"), answer = el("div", { role: "status" });
     const draw = () => {
-      const have = read(KEY, []).filter((n) => places.some((p) => p.name === n));
+      const have = read(KEY).filter((n) => places.some((p) => p.name === n));
       count.textContent = have.length === places.length ? "Every stamp. You've been everywhere, and none of it was where you thought." : `${have.length} of ${places.length} stamps`;
       book.replaceChildren(...have.map((n) => { const p = places.find((x) => x.name === n); return el("li", {}, button(p.place, () => show(answer, story({ ...p, title: p.name, more: p.place })))); }));
     };
@@ -194,9 +195,9 @@ const GAMES = {
     form.onsubmit = (event) => {
       event.preventDefault();
       if (!input.value.trim()) return;
-      const p = findPlace(places, input.value), have = read(KEY, []);
+      const p = findPlace(places, input.value), have = read(KEY);
       if (p && !have.includes(p.name)) write(KEY, [...have, p.name]);
-      const left = places.filter((x) => !read(KEY, []).includes(x.name));
+      const left = places.filter((x) => !read(KEY).includes(x.name));
       show(answer, p ? story({ ...p, title: p.name, more: `Stamped: ${p.place}` }) : el("p", {}, first(el("b", {}, "We don't have an office there yet. ")), "The border is open at:"),
         !p && el("div", { className: "picks" }, shuffle(left).slice(0, 5).map((x) => button(x.name, () => { input.value = x.name; form.requestSubmit(); }))));
       draw();
@@ -209,13 +210,13 @@ const GAMES = {
   year(box) {
     const KEY = "bironylore.year", now = new Date();
     const draw = () => {
-      const kept = read(KEY, []), year = yearOf({ chats: read("bironylore.v1", []), kept, year: now.getFullYear() });
+      const kept = read(KEY), year = yearOf({ chats: read("bironylore.v1"), kept, year: now.getFullYear() });
       const input = el("textarea", { id: "moment", maxLength: 200, rows: 2, placeholder: "I missed the seminar on being on time" });
       const form = el("form", { className: "line" }, el("label", { htmlFor: "moment" }, "Something ironic that happened to you"), input, el("button", { className: "main" }, "Keep it"));
       form.onsubmit = (event) => {
         event.preventDefault();
         if (!input.value.trim()) return;
-        write(KEY, [...read(KEY, []), { say: input.value.trim(), at: Date.now() }]);
+        write(KEY, [...read(KEY), { say: input.value.trim(), at: Date.now() }]);
         draw();
         box.querySelector("textarea").focus();
       };
@@ -223,7 +224,7 @@ const GAMES = {
       show(box, form, el("h3", {}, `Your ${now.getFullYear()}`),
         year.moments.length ? el("p", {}, line) : el("p", {}, "Nothing yet. Either a calm year or a very ironic one."),
         year.moments.length > 0 && el("ul", { className: "moments" }, year.moments.map((m) => el("li", {}, el("span", {}, m.say),
-          m.kept && button("Remove", () => { write(KEY, read(KEY, []).filter((k) => k.at !== m.at)); draw(); })))),
+          m.kept && button("Remove", () => { write(KEY, read(KEY).filter((k) => k.at !== m.at)); draw(); })))),
         year.moments.length > 0 && el("div", { className: "acts" }, shareButton(`My ${now.getFullYear()} in irony`, `${line} The best one: ${year.moments[0].say}`)),
         el("p", { className: "small" }, "It adds what you ask in the box, and what you keep here. All of it stays on this device."));
     };

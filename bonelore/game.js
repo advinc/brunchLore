@@ -278,7 +278,7 @@
   let tId = null;
   function stopTimer() { if (tId) clearInterval(tId); tId = null; }
   function timerBar(sec, onEnd) {
-    stopTimer(); const bar = h('div', { class: 'gtimer' }, h('i')); const t0 = Date.now();
+    stopTimer(); const bar = h('div', { class: 'gtimer', 'data-s': sec }, h('i')); const t0 = Date.now();
     tId = setInterval(() => { const f = 1 - (Date.now() - t0) / (sec * 1000); bar.firstChild.style.width = Math.max(0, f * 100) + '%'; if (f <= 0) { stopTimer(); onEnd(); } }, 100);
     return bar;
   }

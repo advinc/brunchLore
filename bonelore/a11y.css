@@ -1,0 +1,81 @@
+/* BoneLore accessibility. Every rule here is either out of sight, or waits for a setting or a keyboard. The default look lives in style.css. */
+.a11y-hide,.a11y-skip:not(:focus-within),html:not(.a11y-assist) .a11y-moves:not(:focus-within),.big:not(:has(.hub)) :is(#v-more,#v-crossroads)>h1{display:block!important;position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+.a11yhead{display:contents}
+.a11y-skip:focus-within{position:fixed;z-index:30;top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;display:flex;flex-wrap:wrap;gap:8px}
+.a11y-moves{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+/* small buttons answer to taps a little outside their edges (Apple asks for 44 points, WCAG 2.2 for 24) */
+.btn.sm,.chip,.helpbtn,.sbb,.keys button{position:relative}
+.btn.sm::after,.chip::after,.sbb::after,.keys button::after{content:"";position:absolute;inset:-4px}.helpbtn::after{content:"";position:absolute;inset:-7px}
+.crossnotice{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+[tabindex="-1"]:focus{outline:none}
+/* keyboard: a clear ring, and the focused control stays clear of the bars at the top and bottom */
+html.a11y-keys{scroll-padding:130px 0 96px}
+html.a11y-keys :is(a,button,summary,input,select,textarea,canvas,[tabindex="0"]):focus-visible{outline:3px solid var(--accent)!important;outline-offset:2px;box-shadow:0 0 0 2px var(--card)!important}
+html.a11y-keys .top :focus-visible{outline-color:var(--bar-ink)!important}html.a11y-keys .banner :focus-visible{outline-color:#fff!important}
+html.a11y-keys details.fold>summary:focus-visible,html.a11y-keys .steps :focus-visible{outline-offset:-3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.dcard:hover,.btn:active{transform:none!important}}
+/* Increase Contrast */
+@media screen and (prefers-contrast:more){
+  html:not(.a11y-dark){--muted:#22384A;--line:#4F6B80;--accent:#063F66;--warm:#5C370C;--good:#17480F;--bad:#7A2204}
+  .top .tag,.bsub{opacity:1}.card,.dcard,.tabs,.chip,.keys button{border-color:var(--line)}.btn:not(.ghost){outline:2px solid var(--ink);outline-offset:-2px}.btn.ghost{border-width:2px}
+  ::placeholder{color:var(--muted);opacity:1}.tabs a.on{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+  .banner::after{background:linear-gradient(180deg,rgba(6,24,38,.35),rgba(6,24,38,.94))}.face span{color:#fff}
+}
+@media screen and (prefers-contrast:more){html.a11y-dark{--muted:#DCE8F1;--line:#8FB0C7;--accent:#BFE4FF;--warm:#FFE6BF;--good:#B4F0A6;--bad:#FFC2A8}}
+@media (forced-colors:active){.chip.on,.subj.on,.gch.right,.gch.wrong,.tabs a.on,.seg button.on{outline:3px solid Highlight;outline-offset:-3px}}
+/* Differentiate Without Color */
+.a11y-nocolor .gch.right::before,.a11y-nocolor .chip.on::before{content:"✓ "/""}.a11y-nocolor .gch.wrong::before{content:"✗ "/""}
+.a11y-nocolor .tabs a.on,.a11y-nocolor .rung.on,.a11y-nocolor .seg button.on{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}.a11y-nocolor .rung.done{outline:2px solid var(--good);outline-offset:-2px}
+.a11y-nocolor .subj.on .nm::before{content:"✓ "/""}.a11y-nocolor .sbr.cur{outline:2px solid var(--ink);outline-offset:-2px}
+@media screen and (prefers-contrast:more){.gch.right::before,.chip.on::before{content:"✓ "/""}.gch.wrong::before{content:"✗ "/""}}
+/* Reduce Transparency */
+.a11y-solid .tabs{background:var(--card)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.a11y-solid .welcome{background:var(--bg)}.a11y-solid .top .tag{opacity:1}.a11y-solid .artbg{display:none}
+/* Bold Text: iOS makes the system font bold by itself, so this covers math, code and Georgia */
+.a11y-bold .katex-html{-webkit-text-stroke:.35px currentColor}.a11y-bold :is(code,.kbd,textarea,.line input,.keys button){font-weight:650}.a11y-bold .logo b{font-weight:700}
+/* Larger Text: --fs is how much larger than usual. The bottom tabs grow less, like Apple's own. */
+@media screen{
+  html.bigtext{font-size:calc(16px*var(--fs));--tf:min(var(--fs),1.3)}
+  .bigtext body{font-size:calc(17px*var(--fs))}.bigtext table{font-size:calc(15px*var(--fs))}
+  .bigtext .logo{font-size:calc(21.6px*var(--tf))}.bigtext .top .tag{font-size:calc(13.6px*var(--tf))}.bigtext .top .in{flex-wrap:wrap}.bigtext .helpbtn{min-width:32px;font-size:17px}
+  .bigtext .tabs a{font-size:calc(10px*var(--tf))}.bigtext .tabs a span{font-size:calc(18.4px*var(--tf))}
+  .bigtext .totop{width:46px;height:46px;font-size:22px}
+  .bigtext :is(.btn,.chip,.gch,.tag-pill){max-width:100%;overflow-wrap:anywhere}.bigtext h1,.bigtext h2,.bigtext .card,.bigtext summary{overflow-wrap:break-word}
+  .bigtext canvas.plot{height:min(calc(260px*var(--fs)),60vh)}
+}
+@media screen and (min-width:760px){
+  .bigtext .tabs{position:static;max-width:100%;flex-wrap:wrap;border-radius:22px}.bigtext .tabs a{font-size:calc(14.4px*var(--fs))}
+}
+@media screen{
+  .hugetext .top{position:static}
+  .hugetext main{padding-left:10px;padding-right:10px}.hugetext .card{padding:14px 12px}.hugetext details.fold{padding:0}.hugetext details.fold>:not(summary){margin-left:12px;margin-right:12px}.hugetext details.fold>summary,.hugetext details.big>summary{padding:14px 12px}
+  .hugetext h1,.hugetext .view>h1{font-size:1.5rem}.hugetext .gchoices,.hugetext .lore2,.hugetext .hside{grid-template-columns:minmax(0,1fr)}
+  .hugetext .steps li{padding-left:0;padding-top:calc(1.4rem + 22px)}.hugetext .steps li::before{width:auto;min-width:1.9rem;height:1.9rem;padding:0 .3rem;border-radius:1rem}
+  .hugetext .steps details.step summary,.hugetext .line,.hugetext .seg,.hugetext .person,.hugetext .vtile{flex-wrap:wrap}.hugetext .line input,.hugetext .line textarea{flex-basis:100%}
+  .hugetext .steps .open-hint{white-space:normal}.hugetext .prow{grid-template-columns:minmax(0,1fr)}.hugetext .prow .pn{text-align:left}
+  .hugetext .grid,.hugetext .people,.hugetext .eqgrid,.hugetext .gmodes,.hugetext #subjGrid,.hugetext #watchFeed,.hugetext .morelist,.hugetext .gopts,.hugetext .vars{grid-template-columns:minmax(0,1fr)!important}
+  .hugetext .gladder{flex-wrap:wrap}.hugetext .gladder .rung{flex:1 0 2.6rem}.hugetext td,.hugetext th{overflow-wrap:anywhere}.hugetext .namelines{overflow:hidden}
+  .hugetext .sbr{grid-template-columns:auto minmax(0,1fr) auto}.hugetext .sbn{grid-column:2/-1;white-space:normal}.hugetext .sbs{min-width:2rem}
+  .hugetext .wlinks a,.hugetext .kbd{white-space:normal}.hugetext .stickyheads summary{position:static!important}
+  .hugetext .sheetlist.two{columns:1}.hugetext .duel{overflow:auto;grid-template-rows:auto auto auto}.hugetext .duel.across .dhalf:first-child{transform:none}
+  .hugetext .banner{display:none!important}.hugetext .big .view>h1,.hugetext .big .hmain>.hero{display:block!important;position:static!important;width:auto!important;height:auto!important;clip-path:none!important;white-space:normal!important}
+  .hugetext .big #v-solve.on,.hugetext #v-wonders.on,.hugetext #wPhen,.hugetext #wEq,.hugetext .split,.hugetext .wgrid{grid-template-columns:minmax(0,1fr)!important}
+  .hugetext .keys{display:flex!important}.hugetext .keys button{min-width:2.4rem}.hugetext .welcome .wbox{padding:16px}
+}
+@media screen{
+  .hugetext :is(.small,b){min-width:0;overflow-wrap:anywhere}.bigtext summary>span{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+  .bigtext summary .katex{overflow-wrap:anywhere;white-space:normal}.bigtext summary .katex-base{max-width:100%;overflow:auto hidden}
+}
+@media (max-width:360px){#v-crossroads a{overflow-wrap:anywhere}}
+/* The website's Classic and Compact pages fit on one screen by hiding titles and scrolling inside cards.
+   Screen readers still get the title, and larger text gets the whole page to scroll instead. */
+.cl #v-solve:has(#out>*) .hero,body:has(.hub) #v-solve:has(#out>*)>.hero{display:block!important;position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important}
+@media screen and (max-width:759px){.cl #v-wonders:has(>details[open])>h1{display:block!important;position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important}}
+@media screen{
+  .bigtext .cl .view>h1{white-space:normal;font-size:min(1.9rem,13vw)}
+  .bigtext :is(.cl,body:has(.hub)) :is(details.fold,.pane,#sheet,.today .dcard,.hside>*){max-height:none!important}
+  .bigtext :is(.keys,#calcChips){flex-wrap:wrap!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}.bigtext .chip{white-space:normal}
+  .bigtext :is(.cl,body:has(.hub)) #out:not(#x){grid-template-columns:minmax(0,1fr)!important}
+  .bigtext .hub:not(#x):not(#y):not(#z):not(#w){grid-template-columns:1fr 1fr!important}.hugetext .hub:not(#x):not(#y):not(#z):not(#w){grid-template-columns:minmax(0,1fr)!important}.bigtext .hub a{overflow-wrap:anywhere}.bigtext .hub small{white-space:normal!important}
+  .hugetext :is(#v-solve .ask,#pt-side>.card){display:block!important}
+  .bigtext .bl-bar{height:auto;min-height:34px;flex-wrap:wrap;font-size:min(calc(13px*var(--fs)),26px)}.bigtext .bl-bar .bl-view a{font-size:min(calc(12px*var(--fs)),24px);height:auto;line-height:1.6}
+}

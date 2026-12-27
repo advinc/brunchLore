@@ -17,7 +17,12 @@
     (kids || []).forEach(function (c) { if (c) n.append(c); });
     return n;
   }
-  function say(t, ms) { $('say').textContent = t; $('say').hidden = !t; clearTimeout(say.t); if (t && ms) say.t = setTimeout(function () { $('say').hidden = true; }, ms); }
+  // Words for a screen reader, which can't see that an answer appeared further down. Emptied first, so the same words twice are said twice.
+  function tell(t) { clearTimeout(tell.t); $('told').textContent = ''; if (t) tell.t = setTimeout(function () { $('told').textContent = t; }, 120); }
+  // A short note at the bottom. Without a time it stays until the next tap or key, so nobody has to read against a clock.
+  function say(t, ms, quiet) { $('say').textContent = t; $('say').hidden = !t; clearTimeout(say.t); say.till = 0; if (t && !quiet) tell(t); if (t && ms) say.t = setTimeout(function () { $('say').hidden = true; }, ms); }
+  function sayStay(t) { say(t); say.till = Date.now() + 1000; }
+  ['pointerdown', 'keydown'].forEach(function (k) { document.addEventListener(k, function () { if (say.till && Date.now() > say.till) say(''); }, true); });
   function out() { $('out').replaceChildren.apply($('out'), Array.prototype.filter.call(arguments, Boolean)); }
   function link(url, attrs, kids) {
     var a = el('a', Object.assign({ href: url, target: '_blank', rel: 'noopener' }, attrs), kids);
@@ -41,7 +46,8 @@
     var box = el('section', {}, [el('h2', { text: title })]), ul = el('ul', { class: 'rows' }), at = 0;
     var more = el('button', { class: 'more', type: 'button', on: function () { add(20); } });
     function add(n) {
-      rows.slice(at, at + n).forEach(function (r) { ul.append(r.row ? row(r.row, r.how) : row(r)); }); at += n;
+      var from = at; rows.slice(at, at + n).forEach(function (r) { ul.append(r.row ? row(r.row, r.how) : row(r)); }); at += n;
+      if (from) ul.children[from].querySelector('a').focus();   // the button may go away, and the new ones are what was asked for
       more.hidden = at >= rows.length; more.textContent = 'Show more (' + (rows.length - at) + ' left)';
     }
     add(first); box.append(ul, more); return box;
@@ -60,17 +66,17 @@
     groups.slice(1).forEach(function (g) { rest.append(el('h2', { text: g.group }), ul(g.items)); });
     return el('section', {}, [el('h2', { text: all || 'Check the official sites' }), ul(groups[0].items), rest]);
   }
-  function copy(text, tell) {
+  function copy(text, hint) {
     if (native) native.post({ type: 'copy', text: text });
     else if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
-    if (tell) say('Name copied. Paste it in the search box there.', 4000);
+    if (hint) sayStay('Name copied. Paste it in the search box there.');
   }
   function face(v) {
     var p = $('pal'); p.classList.remove('go'); void p.getBoundingClientRect(); if (v) p.classList.add('go');
   }
   function verdict(kind, word, note) {
     face(kind);
-    return el('div', { class: 'verdict ' + kind }, [el('span', { class: 'ink hit', text: word }), el('p', { text: note })]);
+    return el('div', { class: 'verdict ' + kind }, [el('h2', { class: 'ink hit', text: word }), el('p', { text: note })]);
   }
   // Why there is no answer, from the error lookup.js threw.
   function whyNot(e) {
@@ -81,7 +87,7 @@
     return navigator.onLine === false ? 'Not checked, because you are offline.' : 'Not checked. The US list can’t be reached right now.';
   }
   function noList(name, e) {
-    face('');
+    face(''); tell(whyNot(e));
     out(el('p', { class: 'note', text: whyNot(e) + ' The official sites below are always up to date.' }), registries(name));
   }
 
@@ -99,7 +105,7 @@
   // Shown in place of an answer when today's free uses are gone. Only the official sites stay open.
   var MORE = 'You get ' + Plus.FREE + ' more tomorrow. Plus takes the daily limit off checks, tools and links.';
   function wall(name) {
-    face('');
+    face(''); tell('You’ve had today’s ' + Plus.FREE + ' free uses. ' + MORE);
     out.apply(null, [el('h1', { text: 'You’ve had today’s ' + Plus.FREE + ' free uses' }), el('p', { class: 'note', text: MORE })].concat(buy(), [registries(name)]));
   }
   function left() {
@@ -114,6 +120,7 @@
     return uses.Anything ? [] : all;
   }
   function drawUses() {
+    if ($('uses').firstChild) { USES.forEach(function (u, i) { $('uses').children[i].setAttribute('aria-pressed', !!uses[u[0]]); }); return; }
     $('uses').replaceChildren.apply($('uses'), USES.map(function (u) {
       return el('button', { type: 'button', 'aria-pressed': !!uses[u[0]], text: u[0], on: function () {
         if (u[0] === 'Anything') uses = { Anything: true }; else { delete uses.Anything; if (uses[u[0]]) delete uses[u[0]]; else uses[u[0]] = true; }
@@ -140,11 +147,12 @@
       CLEAR: 'Nothing the same or close is live on the US list. This is a register search, not legal clearance. Names in use without being registered can still have rights, so look outside the list too.'
     }[c.group];
     var v = verdict(c.group, { TAKEN: 'Taken', CLOSE: 'Close', CLEAR: 'We didn’t find a match' }[c.group], [same, why, 'US list as of ' + day(c.asOf) + (c.partial ? ', still loading, so there may be closer ones.' : '.')].filter(Boolean).join(' '));
+    tell(name + ': ' + v.firstChild.textContent + '. ' + [same, why].filter(Boolean).join(' '));
     var busy = c.crowded.map(function (w) { return el('p', { class: 'note', text: '“' + w.word + '” is in ' + w.count.toLocaleString() + ' live US marks, so it is a crowded word.' }); });
     var dead = c.hits.filter(function (h) { return !h.live; });
     out.apply(null, [v, left(), window.TMUI.whose(name), crowd(c.live), list('Live marks to look at', c.live, 5)].concat(busy, [list('Closed ones', dead, 3), outside(name), books(name), registries(name),
       el('p', { class: 'note', text: 'Checked: ' + c.versions.map(function (x) { return x.text; }).join(', ') + ', and names that sound like them. ' + CAUTION }),
-      el('button', { class: 'more', type: 'button', text: 'Copy this result', on: function () { copy(report(name, c)); say('Result copied', 2000); } })]));
+      el('button', { class: 'more', type: 'button', text: 'Copy this result', on: function () { copy(report(name, c)); say('Result copied', 4000); } })]));
   }
   // How crowded each kind of thing is with live marks like this one.
   function crowd(live) {
@@ -165,7 +173,7 @@
   function outside(name) {
     var q = encodeURIComponent(name), tag = TM.normalize(name).replace(/ /g, '');
     var res = el('div', {}), row = el('div', { class: 'outs' }, [
-      el('button', { type: 'button', text: 'App Store and domains', on: function () { this.disabled = true; stores(name, tag, res); } })].concat([
+      el('button', { type: 'button', text: 'App Store and domains', on: function () { if (this.getAttribute('aria-disabled')) return; this.setAttribute('aria-disabled', 'true'); stores(name, tag, res); } })].concat([
       [window.TM_NATIVE ? 'Other app stores' : 'Google Play', 'https://play.google.com/store/search?c=apps&q=' + q], ['Web', 'https://www.google.com/search?q=%22' + q + '%22'],
       ['Instagram', 'https://www.instagram.com/' + tag + '/'], ['TikTok', 'https://www.tiktok.com/@' + tag], ['YouTube', 'https://www.youtube.com/@' + tag], ['X', 'https://x.com/' + tag]
     ].map(function (l) { return link(l[1], { text: l[0] }); })));
@@ -188,18 +196,19 @@
     if (words.length > 1) words.push(whole); else words = [whole];
     var picks = el('div', { class: 'uses', role: 'group', 'aria-label': 'Word to look up' }), rows = el('div', {});
     function show(w) {
-      picks.replaceChildren.apply(picks, words.length < 2 ? [] : words.map(function (x) { return el('button', { type: 'button', 'aria-pressed': x === w, text: x, on: function () { show(x); } }); }));
+      if (picks.firstChild) words.forEach(function (x, i) { picks.children[i].setAttribute('aria-pressed', x === w); });
+      else if (words.length > 1) picks.append.apply(picks, words.map(function (x) { return el('button', { type: 'button', 'aria-pressed': x === w, text: x, on: function () { show(x); } }); }));
       rows.replaceChildren.apply(rows, BOOKS.map(function (b) {
         return el('p', { class: 'refs' }, [el('b', { text: b[0] })].concat(b[1].map(function (l) {
           return link(l[1].replace(/\{(.)\}/, function (_, how) { return encodeURIComponent(how === 'q' ? w : w.toLowerCase()).replace(/%20/g, how === 'q' ? '%20' : how); }), { text: l[0] });
         })));
       }));
     }
-    show(words[0]);
+    show(words[0]); if (words.length < 2) picks.hidden = true;
     return el('details', {}, [el('summary', { text: 'Thesaurus and encyclopedia links' }), el('p', { class: 'note', text: 'Tapping one of these sends the word to that site.' }), picks, rows]);
   }
   async function stores(name, tag, box) {
-    box.replaceChildren(el('p', { class: 'note', text: 'Checking…' }));
+    box.replaceChildren(el('p', { class: 'note', text: 'Checking…' })); tell('Checking the App Store and domains');
     var parts = [];
     var ask = function (kind) { return fetch('https://itunes.apple.com/search?limit=5&country=US&' + kind + '&term=' + encodeURIComponent(name)).then(function (r) { return r.json(); }); };
     var dom = function (tld, url) { return fetch(url + tag + '.' + tld).then(function (r) { return r.ok ? 'registered' : r.status === 404 ? 'open' : 'unknown'; }).catch(function () { return 'unknown'; }); };
@@ -213,7 +222,7 @@
     });
     var words = { registered: ' is registered.', open: ' looks open.', unknown: ' couldn’t be checked.' };
     parts.push(el('p', { class: 'note', text: tag + '.com' + words[got[2].value] + ' ' + tag + '.net' + words[got[3].value] }));
-    box.replaceChildren.apply(box, parts);
+    box.replaceChildren.apply(box, parts); tell(parts.filter(function (p) { return p.tagName !== 'UL'; }).map(function (p) { return p.textContent; }).join('. '));
   }
 
   // ---- picture ----
@@ -235,9 +244,9 @@
     var ul = logos([]), at = 0;
     var more = el('button', { class: 'more', type: 'button', text: 'Show more logos', on: add });
     function add() {
-      ul.append.apply(ul, logos(hits.slice(at, at + 24)).childNodes); at += 24; more.hidden = at >= hits.length;
+      var from = at; ul.append.apply(ul, logos(hits.slice(at, at + 24)).childNodes); at += 24; if (from) ul.children[from].firstChild.focus(); more.hidden = at >= hits.length;
     }
-    add();
+    add(); tell(hits.length ? hits.length + ' live US logos with ' + ts.join(', ') : 'Nothing live is described with ' + ts.join(', '));
     out(el('h2', { text: hits.length ? 'Live US logos with ' + ts.join(', ') : 'Nothing live is described with ' + ts.join(', ') }),
       hits.length ? el('p', { class: 'note', text: got.matched > 1 ? 'The ones that match the most words come first.' : 'Newest first.' }) : null, ul, more, image);
   }
@@ -279,7 +288,7 @@
       return { r: r, s: Math.max(s >= 0.5 ? s : 0, tune >= 0.7 ? tune : 0) };
     }).filter(function (h) { return h.s; }).sort(function (a, b) { return b.s - a.s; });
     if (!hits.length && all.partial) { noList(words, { code: 'partial' }); return; }
-    face(hits.length ? 'P' : 'N');
+    face(hits.length ? 'P' : 'N'); sum = hits.length ? Math.min(30, hits.length) + ' sound marks come close' : 'Nothing close among the US sound marks'; if (!on) tell(sum);
     var ul = el('ul', { class: 'rows' });
     hits.slice(0, 30).forEach(function (h) {
       var r = h.r;
@@ -294,23 +303,23 @@
     var input = el('input', { type: 'file', accept: 'audio/*', id: 'soundFile' }), text = el('span', { text: 'Or choose a sound file' });
     input.addEventListener('change', async function () {
       if (!this.files[0]) return;
-      text.textContent = 'Listening to it…';
+      text.textContent = 'Listening to it…'; tell(text.textContent);
       var ctx = new (window.AudioContext || window.webkitAudioContext)();
       try {
         var b = await ctx.decodeAudioData(await this.files[0].arrayBuffer()), d = b.getChannelData(0), k = Math.max(1, Math.round(b.sampleRate / 11025)), rate = b.sampleRate / k, n = Math.round(rate * 0.046), t = new TM.NoteTracker(), f = new Float32Array(n);
         for (var at = 0; at + n * k <= d.length && at < b.sampleRate * 30; at += n * k) { for (var i = 0; i < n; i++) { var s = 0; for (var j = 0; j < k; j++) s += d[at + i * k + j]; f[i] = s / k; } t.push(TM.pitch(f, rate)); }
         takes++; Plus.done('jingle'); heard = t.notes.slice(0, 24);
-        if (heard.length > 2) checkJingle(''); else text.textContent = 'I couldn’t pick out a clear tune. One voice or instrument works best.';
-      } catch (e) { text.textContent = 'This file couldn’t be opened. Try MP3 or WAV.'; }
+        if (heard.length > 2) checkJingle(''); else tell(text.textContent = 'I couldn’t pick out a clear tune. One voice or instrument works best.');
+      } catch (e) { tell(text.textContent = 'This file couldn’t be opened. Try MP3 or WAV.'); }
       ctx.close();
     });
     return el('label', { class: 'pick' }, [text, input]);
   }
 
   // ---- speaking and humming ----
-  var on = false, rec = null, audio = null, level = 0, frame = 0, tracker = null, spare = new Float32Array(0);
+  var on = false, rec = null, audio = null, level = 0, frame = 0, tracker = null, sum = '', spare = new Float32Array(0);
   function wave() {
-    if (!on) { $('wave').setAttribute('d', 'M20 24H240'); return; }
+    if (!on || matchMedia('(prefers-reduced-motion:reduce)').matches) { $('wave').setAttribute('d', 'M20 24H240'); return; }   // the line still turns gold
     frame++;
     var a = 2 + Math.min(1, level * 9) * 11, d = 'M20 18';
     for (var x = 28; x <= 240; x += 8) d += 'L' + x + ' ' + (18 + Math.sin(x / 13 + frame / 6) * a * Math.sin((x - 20) / 70)).toFixed(1);
@@ -318,9 +327,9 @@
   }
   function setOn(v, text) {
     if (on === v) return;
-    on = v; $('app').classList.toggle('on', v); $('line').setAttribute('aria-pressed', v);
+    on = v; $('app').classList.toggle('on', v); 
     document.querySelectorAll('.mic').forEach(function (m) { m.setAttribute('aria-pressed', v); });
-    say(v ? text : ''); if (v) wave();
+    say(v ? text : '', 0, true); if (v) wave();   // not read out, or the microphone would hear it
   }
   function start() {
     if (on) return;
@@ -330,10 +339,10 @@
   function hear() {
     if (native && native.speech) { setOn(true, flow ? 'Listening, press again when done' : 'Listening'); native.post({ type: 'listen' }); return; }
     var S = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!S) { $('q').focus(); say('Speaking isn’t available in this browser. Try Chrome or Safari, or type it.', 5000); return; }
+    if (!S) { $('q').focus(); sayStay('Speaking isn’t available in this browser. Try Chrome or Safari, or type it.'); return; }
     rec = new S(); rec.interimResults = true; rec.continuous = !!flow; rec.lang = navigator.language || 'en-US';
     rec.onresult = function (e) { var r = e.results[e.results.length - 1]; level = 0.8; window.tmHeard(r[0].transcript, r.isFinal); };
-    rec.onerror = function (e) { setOn(false); if (e.error !== 'aborted') say({ 'not-allowed': 'Microphone access is off for this page. Allow it in your browser’s settings.', 'service-not-allowed': 'Turn on Dictation in this device’s settings, then try again.', 'audio-capture': 'I can’t find a microphone.', network: 'Speaking isn’t available in this browser. Try Chrome or Safari, or type it.' }[e.error] || 'I didn’t catch that. Press the microphone to try again.', 5000); };
+    rec.onerror = function (e) { setOn(false); if (e.error !== 'aborted') sayStay({ 'not-allowed': 'Microphone access is off for this page. Allow it in your browser’s settings.', 'service-not-allowed': 'Turn on Dictation in this device’s settings, then try again.', 'audio-capture': 'I can’t find a microphone.', network: 'Speaking isn’t available in this browser. Try Chrome or Safari, or type it.' }[e.error] || 'I didn’t catch that. Press the microphone to try again.'); };
     rec.onend = function () { setOn(false); };
     setOn(true, flow ? 'Listening, press again when done' : 'Listening'); rec.start();
   }
@@ -351,7 +360,7 @@
       audio = { stop: function () { clearInterval(audio.id); stream.getTracks().forEach(function (t) { t.stop(); }); ctx.close(); audio = null; } };
       audio.id = setInterval(function () { an.getFloatTimeDomainData(buf); listenTo(buf, ctx.sampleRate); }, 45);
       setOn(true, 'Hum your jingle, press again when done');
-    } catch (e) { say('The microphone isn’t available. You can type the words of the jingle instead.', 4000); }
+    } catch (e) { sayStay('The microphone isn’t available. You can type the words of the jingle instead.'); }
     asking = false;
   }
   function listenTo(buf, rate) {
@@ -374,19 +383,19 @@
   function stop() {
     if (!on) return;
     if (native && native.speech) native.post({ type: 'stop' }); else if (audio) audio.stop(); else if (rec) rec.stop();
-    setOn(false);
+    setOn(false); if (tab === 'jingle' && heard.length > 2) tell(sum);
   }
   // Short spoken filler is dropped, so "what about Moon Pocket" checks Moon Pocket.
   window.tmHeard = function (text, final) {
     if (tab === 'jingle') return;
-    if (flow) { if (final) { empties = 0; if (text) flow(String(text)); if (native && on) native.post({ type: 'listen' }); } else say(String(text).slice(-60)); return; }
+    if (flow) { if (final) { empties = 0; if (text) flow(String(text)); if (native && on) native.post({ type: 'listen' }); } else say(String(text).slice(-60), 0, true); return; }
     text = String(text).trim().replace(/^(?:(?:um+|uh+|okay|ok|so|check|search(?: for)?|look up|what about|how about|is)\s+)+(?=\S)/i, '').replace(/[.?!]+$/, '');
     if (!text) { if (final) stop(); return; }
     $('q').value = text; $('clear').hidden = false; if (final) { stop(); run(); }
   };
   window.tmStopped = function (why) {
     // While thinking out loud, a pause is not the end.
-    if (flow && on && ++empties < 4) { native.post({ type: 'listen' }); return; } setOn(false); if (why) say(why, 5000); };
+    if (flow && on && ++empties < 4) { native.post({ type: 'listen' }); return; } setOn(false); if (why) sayStay(why); };
   window.tmLine = function (v) { native.lineOn = v; if (tab === 'name' && !$('q').value) home(); };
   window.tmStart = function (mode) { hideCards(true); if (flow) { start(); return; } if (mode && mode !== tab) pick(mode); start(); };
 
@@ -399,13 +408,13 @@
     b.addEventListener('click', function () { var now = Date.now(); if (now - then < 450) return; then = now; if (on) stop(); else start(); });
     return b;
   }
-  // On the line, only a double tap starts or stops, so a stray thumb does nothing. Enter or Space works for keyboards and switches.
+  // On the line, only a double tap starts or stops, so a stray thumb does nothing. Keyboards, switches and screen readers use the microphone in the box, which does the same.
   var last = 0;
   $('line').addEventListener('click', function (e) {
     if (e.detail === 0) { if (on) stop(); else start(); return; }
     var now = Date.now();
     if (now - last < 450) { last = 0; if (on) stop(); else start(); }
-    else { last = now; if (!on && shown < 2) { shown++; setTimeout(function () { if (last && !on) say('Double tap the line to ' + (tab === 'jingle' ? 'hum' : 'speak'), 1800); }, 460); } }
+    else { last = now; if (!on && shown < 2) { shown++; setTimeout(function () { if (last && !on) say('Double tap the line to ' + (tab === 'jingle' ? 'hum' : 'speak'), 4000, true); }, 460); } }
   });
 
   // ---- wiring ----
@@ -420,13 +429,16 @@
       native ? el('section', {}, [el('p', { class: 'note', text: 'The list comes from public files of the US Patent and Trademark Office, which doesn\u2019t run or endorse this app.' }), link('https://brunchlore.com/privacy/#bilklore', { class: 'more', text: 'Privacy policy' })]) : null);
   }
   function offer(t) {
-    out.apply(null, [el('button', { class: 'more', type: 'button', text: '‹ All tools', on: function () { pick('more'); } }), el('h1', { text: t[0], tabindex: '-1' }), el('p', { class: 'note', text: 'You’ve had today’s ' + Plus.FREE + ' free uses. ' + MORE })].concat(buy()));
+    from = t[0];
+    out.apply(null, [el('button', { class: 'more', type: 'button', text: '‹ All tools', on: back }), el('h1', { text: t[0], tabindex: '-1' }), el('p', { class: 'note', text: 'You’ve had today’s ' + Plus.FREE + ' free uses. ' + MORE })].concat(buy()));
     scrollTo(0, 0); $('out').querySelector('h1').focus();
   }
+  var from = '';   // the tool that was open, to go back to its place in the list
+  function back() { pick('more'); Array.prototype.forEach.call($('out').querySelectorAll('button.link'), function (b) { if (b.querySelector('b').textContent === from) b.focus(); }); }
   function tool(t) {
     var box = el('div', { class: 'tool' });
-    out(el('button', { class: 'more', type: 'button', text: '‹ All tools', on: function () { pick('more'); } }), el('h1', { text: t[0], tabindex: '-1' }), left(), box);
-    close = t[2](box) || null; scrollTo(0, 0); $('out').querySelector('h1').focus();
+    out(el('button', { class: 'more', type: 'button', text: '‹ All tools', on: back }), el('h1', { text: t[0], tabindex: '-1' }), left(), box);
+    from = t[0]; close = t[2](box) || null; scrollTo(0, 0); $('out').querySelector('h1').focus();
   }
   function home() {
     if (tab === 'more') return tools();
@@ -437,7 +449,7 @@
     if (tab === 'picture') checkPicture(''); if (tab === 'jingle') checkJingle('');
   }
   // Three cards the first time the iPhone app opens. Sharing comes first: it works from any app. More shows them again.
-  var SEEN = 'bilklore.cards', cards = null;
+  var SEEN = 'bilklore.cards', cards = null, opener = null;
   function scene(kids) { return el('div', { class: 'scene', 'aria-hidden': 'true' }, kids); }
   function showCards() {
     var app = window.TM_CONFIG.name, name = 'Gwimbleforth', at = 0;
@@ -463,28 +475,28 @@
     var rest = 0; deck.addEventListener('scroll', function () { clearTimeout(rest); rest = setTimeout(function () { var i = Math.round(deck.scrollLeft / deck.clientWidth); if (i !== at) mark(i); }, 120); });
     cards = el('div', { class: 'cards', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'How ' + app + ' works' }, [el('button', { class: 'more skip', type: 'button', text: 'Skip', on: hideCards }), deck, dots, next]);
     cards.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideCards(); });
-    $('app').inert = true; document.body.append(cards); mark(0); all[0].querySelector('h2').focus({ preventScroll: true });
+    opener = document.activeElement; $('app').inert = true; document.body.append(cards); mark(0); all[0].querySelector('h2').focus({ preventScroll: true });
   }
   // later: the widget or Siri opened the app, so the cards wait for the next opening.
   function hideCards(later) {
     if (!cards) return;
-    cards.remove(); cards = null; $('app').inert = false;
+    cards.remove(); cards = null; $('app').inert = false; (opener && opener !== document.body && opener.isConnected ? opener : $('t-' + tab)).focus();
     if (later !== true) try { localStorage.setItem(SEEN, '1'); } catch (e) { /* they show again next time */ }
   }
   function firstTime() { try { return !localStorage.getItem(SEEN); } catch (e) { return false; } }
   function run() { clearTimeout(timer); var v = $('q').value.trim(); $('clear').hidden = !v; if (tab === 'name') checkName(v); else if (tab === 'picture') checkPicture(v); else checkJingle(v); }
   function pick(t) {
-    stop(); if (close) { close(); close = null; } tab = t; turn++; heard = []; $('ask').hidden = t === 'more'; $('line').parentNode.hidden = t === 'more';
+    stop(); if (close) { close(); close = null; } tab = t; turn++; heard = []; $('ask').hidden = $('lab').hidden = t === 'more'; $('out').setAttribute('aria-labelledby', 't-' + t); tell(''); $('line').parentNode.hidden = t === 'more';
     TABS.forEach(function (k) { $('t-' + k).setAttribute('aria-selected', k === t); $('t-' + k).tabIndex = k === t ? 0 : -1; });
     $('pick').hidden = t !== 'picture'; $('uses').hidden = t !== 'name'; $('tune').hidden = true;
     var label = { name: 'Your name idea', picture: 'What’s in the picture?', jingle: 'Words in the jingle', more: '' }[t];
-    $('q').placeholder = label; $('q').setAttribute('aria-label', label); $('q').value = ''; $('clear').hidden = true;
+    $('lab').textContent = label; $('q').value = ''; $('clear').hidden = true;
     if (t !== 'picture') { $('shot').hidden = true; $('shot').removeAttribute('src'); $('file').value = ''; $('pickText').textContent = 'Choose a picture or take one'; }
     face(''); home();
   }
   TABS.forEach(function (k, i, all) {
     $('t-' + k).addEventListener('click', function () { pick(k); });
-    $('t-' + k).addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { var n = all[(i + d + all.length) % all.length]; pick(n); $('t-' + n).focus(); } });
+    $('t-' + k).addEventListener('keydown', function (e) { var d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1, Home: -i, End: all.length - 1 - i }[e.key]; if (d !== undefined) { e.preventDefault(); var n = all[(i + d + all.length) % all.length]; pick(n); $('t-' + n).focus(); } });
   });
   $('q').addEventListener('input', function () { if (tab === 'jingle') heard = []; clearTimeout(timer); timer = setTimeout(run, 700); $('clear').hidden = !$('q').value; });
   $('ask').addEventListener('submit', function (e) { e.preventDefault(); run(); $('q').blur(); });
@@ -494,12 +506,13 @@
   // Shared with ideas.js, which adds the tools and then calls start().
   window.TMUI = {
     el: el, link: link, list: list, logos: logos, whyNot: whyNot, classes: classes, read: read, native: native, last: seen, tools: [], whose: function () { return null; },
-    checkName: function (n) { window.tmCheck(n); scrollTo(0, 0); },
+    checkName: function (n) { window.tmCheck(n); scrollTo(0, 0); $('out').focus({ preventScroll: true }); }, tell: tell,
     flow: function (f) { stop(); flow = f; $('line').parentNode.hidden = !f; },
     mic: mic, books: books,
     start: boot
   };
   function boot() {
+    var wide = matchMedia('(min-width:880px)'), turned = function () { $('tabs').setAttribute('aria-orientation', wide.matches ? 'vertical' : 'horizontal'); }; wide.addEventListener('change', turned); turned();
     USES.slice(0, 5).forEach(function (u) { uses[u[0]] = true; }); drawUses();
     document.title = window.TM_CONFIG.name || document.title;
     $('brand').textContent = document.title; $('motto').textContent = window.TM_CONFIG.subtitle || '';
