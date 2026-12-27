@@ -13,7 +13,7 @@
 - id: naan-your-bread
   title: "Na'an Your Bread"
   date: 2026-12-26
-  note: "A regular loaf with a little honey in it, golden on top and soft inside. Good with butter, better with jam. Loaf pan and oven temperature: <a href='https://www.kingarthurbaking.com/recipes/malted-wheat-bread-recipe'>King Arthur Baking</a>. Photo: <a href='https://www.flickr.com/photos/teuobk/2104039823'>Jeff Keacher</a>, <a href='https://creativecommons.org/licenses/by/2.0/'>CC BY 2.0</a>."
+  note: "A regular loaf made without butter or dairy, golden on top and soft inside. Good on its own, better with jam. Oven temperature: <a href='https://www.kingarthurbaking.com/recipes/malted-wheat-bread-recipe'>King Arthur Baking</a>. Loaf pan: <a href='https://saladinajar.com/bread-machine/choosing-the-right-pan-for-bread-machine-dough/'>Salad in a Jar</a>. Photo: <a href='https://www.flickr.com/photos/teuobk/2104039823'>Jeff Keacher</a>, <a href='https://creativecommons.org/licenses/by/2.0/'>CC BY 2.0</a>."
   says: "Let it cool before you slice it. I know. Do it anyway."
   line: It's a loaf. Honest.
   media:
@@ -22,22 +22,22 @@
   card:
     makes: "1 loaf"
     needs:
-      - "1 1/4 cups warm water (105°F to 110°F)"
-      - "2 1/4 tsp active dry or instant yeast (1 packet)"
-      - "1/4 tsp sugar and 1 1/2 Tbsp honey"
-      - "3 Tbsp olive oil or neutral oil"
-      - "3 to 3 1/4 cups all-purpose or bread flour"
-      - "1 1/4 tsp salt"
+      - "3/4 cup warm water (105°F to 115°F)"
+      - "1 1/2 tsp active dry yeast"
+      - "1 1/3 Tbsp (4 tsp) granulated sugar or honey"
+      - "2/3 tsp salt"
+      - "2 Tbsp olive oil"
+      - "2 cups all-purpose or bread flour (hold back 2 Tbsp at first and add only if sticky)"
     steps:
-      - "Stir the yeast, sugar and honey into the warm water. Let it sit until foamy, about 10 minutes."
-      - "Add the oil, salt and 3 cups of the flour, and stir into a shaggy dough."
-      - "Knead about 8 minutes, until smooth and slightly tacky. Add the last 1/4 cup of flour only if it sticks."
+      - "Stir the warm water, yeast and sugar (or honey) together. Let it sit until foamy, about 10 minutes."
+      - "Add the olive oil, the salt and the flour, holding back 2 tablespoons of the flour. Stir into a shaggy dough."
+      - "Knead about 8 minutes, until smooth and slightly tacky. Add the last 2 tablespoons of flour only if the dough is sticky."
       - "Cover and let rise in a warm spot until doubled, about 60 minutes."
       - "Press the dough flat, roll it up tightly, and set it seam side down in a greased 8 1/2 x 4 1/2 inch loaf pan."
-      - "Cover and let it rise 45 to 60 minutes, until it crowns about 1 inch over the rim. Heat the oven to 350°F near the end."
-      - "Bake 30 to 35 minutes, until golden and the center reads at least 195°F. Tent it with foil after 20 minutes if it browns fast."
+      - "Cover and let it rise 45 to 60 minutes, until it comes up to about the rim. Heat the oven to 350°F near the end."
+      - "Bake 25 to 30 minutes, until golden and the center reads at least 195°F. If it browns fast, tent it with foil."
       - "Turn it out of the pan and cool 1 hour before slicing."
-      - "Or make it naan: after the first rise, roll 8 thin ovals and cook them in a very hot, dry skillet, about 2 minutes, flipping when they bubble."
+      - "Or make it naan: after the first rise, roll 5 thin ovals and cook them in a very hot, dry skillet, about 2 minutes a side, flipping when they bubble."
     care: "Don't taste the raw dough. Raw flour can carry germs until it is baked."
 - id: made-at-homie
   title: Made at Homie
