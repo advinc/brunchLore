@@ -1,0 +1,46 @@
+---
+layout: null
+permalink: /fix/
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Help us fix this link</title>
+<style>
+:root{--bg:#fff8e8;--ink:#121417;--btn:#121417;--on:#fff8e8}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--ink:#edeae4;--btn:#ffb703;--on:#121417}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--ink);font:1.125rem/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:30rem;overflow-wrap:anywhere}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 .5em}
+a{color:inherit}
+.go{display:inline-block;margin:.4em 0;padding:.8em 1.2em;border-radius:99px;background:var(--btn);color:var(--on);font-weight:700;text-decoration:none}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<h1>This link is broken.</h1>
+<p>Please email us and help us fix it. Tell us what you tapped and where you found it.</p>
+<p><a class="go" id="mail" href="mailto:hello@brunchlore.com?subject=Broken%20link">Email hello@brunchlore.com</a></p>
+<p id="what" hidden></p>
+<p><a href="https://brunchlore.com/">Go to BrunchLore</a></p>
+</main>
+<script>
+// The broken address may come after the # sign. That part stays in the browser and is not sent to any website.
+try {
+  var link = decodeURIComponent(location.hash.slice(1)).slice(0, 300);
+  if (link) {
+    var p = document.getElementById("what");
+    p.textContent = "The link: " + link; p.hidden = false;
+    document.getElementById("mail").href += "&body=" + encodeURIComponent("The broken link: " + link + "\n\nWhere I found it: ");
+  }
+} catch (e) {}
+</script>
+</body>
+</html>
