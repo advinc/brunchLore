@@ -20,7 +20,9 @@ for f in sorted(p for p in out.rglob("*") if p.is_file() and p.suffix in KINDS):
     if size > LIMIT:
         f.unlink()   # served from its pieces only
 # Store and plan links that hosting/check-links.py found broken lead to our "help us fix it" page until they work again.
-for link in (pathlib.Path(__file__).parent / "broken-links.txt").read_text().split():
+# paused-links.txt is kept by hand, for plans switched off in Stripe; the daily check never touches it.
+here = pathlib.Path(__file__).parent
+for link in ((here / "broken-links.txt").read_text() + (here / "paused-links.txt").read_text()).split():
     exact = re.compile(re.escape(link) + r"(?![\w/%.-]*[\w/%-])")
     for f in [p for p in out.rglob("*") if p.is_file() and p.suffix in {".html", ".js", ".json"}]:
         text = f.read_bytes().decode("utf-8", "ignore") if link.encode() in f.read_bytes() else ""
