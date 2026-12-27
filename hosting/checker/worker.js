@@ -1,5 +1,5 @@
 /* Lore Plus checker (Cloudflare Worker).
-   'everysite' is the one plan that unlocks every paid website.
+   bundle1 to bundle3 are bundles; assets/lore-plus.js says which websites each one unlocks.
    One question in, one answer out: "is the plan behind this Stripe receipt code still paid?"
    It does not have a database, does not write logs, and never returns a name, email or card detail.
 
@@ -7,7 +7,7 @@
 
    Needs one secret, STRIPE_KEY: a RESTRICTED Stripe key with read access to Checkout Sessions, Subscriptions
    and Charges/PaymentIntents only. It can't move money. Paste it in Cloudflare, never in a chat or a file. */
-const APPS = ['bonelore', 'bloomlore', 'butterlore', 'brunchlore', 'bricolore', 'bowerlore', 'bodylore', 'bironylore', 'everysite'];
+const APPS = ['bonelore', 'bloomlore', 'butterlore', 'brunchlore', 'bricolore', 'bowerlore', 'bodylore', 'bironylore', 'bundle1', 'bundle2', 'bundle3'];
 const DAY = 864e5;
 const ORIGINS = ['https://brunchlore.com', 'https://www.brunchlore.com'];
 
