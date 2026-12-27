@@ -4,6 +4,7 @@ name: Publish to Cloudflare
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -41,4 +42,4 @@ jobs:
           export CLOUDFLARE_API_TOKEN
           npx --yes wrangler@4.177.0 deploy
       - name: Tell the search engines about new pages
-        run: python3 hosting/tell-search.py after
+        run: python3 hosting/tell-search.py ${{ github.event_name == 'workflow_dispatch' && 'all' || 'after' }}
