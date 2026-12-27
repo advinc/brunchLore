@@ -17,4 +17,10 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .bi-b[open]{grid-column:1/-1;display:grid;grid-template-columns:150px 1fr;align-items:start}
 .bi-c{padding:12px 18px 6px 0}.bi-c p{margin:0 0 8px}
 @media (max-width:520px){.bi-grid{grid-template-columns:repeat(3,1fr)}.bi-b svg{width:56px;height:56px}.bi-b b{font-size:16px}.bi-b[open]{grid-template-columns:1fr}.bi-c{padding:0 16px 8px}}
-.more{margin:18px 0}footer{color:#cdbaa0;font-size:13px;padding:24px 18px 40px}
+.more{margin:18px 0}footer{color:#cdbaa0;font-size:13px;padding:24px 18px 40px}/* The face of the bread section: Na’an Your Bread */
+.face{display:block;position:relative;border-radius:22px;overflow:hidden;margin:0 0 18px;color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.face img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+.face .ft{position:absolute;inset:auto 0 0 0;display:flex;flex-direction:column;gap:4px;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(20,12,6,.9) 45%)}
+.face .fk{font:800 12px/1.2 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+.face b{font-size:clamp(24px,6vw,32px);line-height:1.1}
+.face .fs{font-size:15px}
