@@ -12,18 +12,16 @@ sources:
     url: https://www.cabinet.ox.ac.uk/node/3388
   - name: "Paracelsus, From Alchemy to Chemistry, University of Illinois Library"
     url: https://www.ideals.illinois.edu/items/35095/files/paracelsus.htm
-  - name: "Alchemical symbols guide, Getty Research Institute"
-    url: https://www.getty.edu/research/exhibitions_events/exhibitions/alchemy/AoA_symbols.pdf
   - name: "Proposal for Alchemical Symbols, Indiana University's Chymistry of Isaac Newton project, Unicode (2009)"
     url: https://www.unicode.org/L2/L2009/09037-alchemy.pdf
-  - name: "Alchemy Symbols and Their Meanings, PrepScholar"
-    url: https://blog.prepscholar.com/alchemy-symbols
+  - name: "Symbol Guide, The Chymistry of Isaac Newton, Indiana University"
+    url: https://webapp1.dlib.indiana.edu/newton/reference/symbols.do
   - name: "Elisabeth Moreau, Colours, humours and material change in late Renaissance chymistry and medicine, Cambridge University Press (2025)"
     url: https://www.cambridge.org/core/product/026E2624B83C47FAD1AC7859533C5A17/core-reader
 ---
 **Today's inquiry:** Why did alchemists have a secret-looking sign for salt?
 
-**Draw a circle. Now draw [a line straight across the middle](https://blog.prepscholar.com/alchemy-symbols).** That is salt. It looks like a "do not enter" sign for a very small street. Alchemists used signs like this [in place of the written words](https://www.unicode.org/L2/L2009/09037-alchemy.pdf), and textbooks printed whole tables of them.
+**Draw a circle. Now draw [a line straight across the middle](https://webapp1.dlib.indiana.edu/newton/reference/symbols.do).** That is salt. It looks like a "do not enter" sign for a very small street. Alchemists used signs like this [in place of the written words](https://www.unicode.org/L2/L2009/09037-alchemy.pdf), and textbooks printed whole tables of them.
 
 **Salt earned its own sign.** In the 1500s a Swiss-born doctor named Paracelsus taught that everything has three things in it: [salt, sulfur and mercury](https://www.ideals.illinois.edu/items/35095/files/paracelsus.htm). He did not mean the shaker on the table. Salt was [whatever makes a thing solid](https://www.ideals.illinois.edu/items/35095/files/paracelsus.htm). Sulfur was what made it burn. Mercury was what made it flow or smoke.
 
