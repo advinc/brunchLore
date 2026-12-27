@@ -15,6 +15,9 @@
   const ext = (href, text) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
   const bookBySlug = Object.fromEntries(BOOKS.map((b) => [b.slug, b]));
   const osUrl = (slug, u) => `https://openstax.org/books/${slug}/pages/${u}`;
+  /* where each book keeps its answers: the statistics book has solutions pages, and the biology book has review questions instead of an answer key */
+  const hasKey = (slug) => slug !== 'biology-2e';
+  const keyUrl = (slug, ch) => osUrl(slug, slug === 'introductory-statistics-2e' ? `${ch}-solutions` : hasKey(slug) ? `chapter-${ch}` : `${ch}-review-questions`);
   // BoneLore Plus: daily free limits, all set in BL_PLUS.LIMITS (premium.js).
   const PLUS = window.BL_PLUS;
   // Puts the BoneLore Plus card into `box` in place of a result when today's free uses of `f` are used up.
@@ -103,10 +106,10 @@
     const ul = h('ul', { class: 'links' });
     t.sections.forEach((s) => {
       const b = bookBySlug[s.book];
-      ul.append(h('li', {}, ext(osUrl(s.book, s.u), `${b.short}, ${s.n} ${s.t}`), h('div', { class: 'd' }, 'Worked examples, then exercises like yours. ', ext(osUrl(s.book, `chapter-${s.ch}`), `Answer key, chapter ${s.ch}`), '.')));
+      ul.append(h('li', {}, ext(osUrl(s.book, s.u), `${b.short}, ${s.n} ${s.t}`), h('div', { class: 'd' }, 'Worked examples, then exercises like yours. ', ext(keyUrl(s.book, s.ch), `${hasKey(s.book) ? 'Answer key' : 'Review questions'}, chapter ${s.ch}`), '.')));
     });
     return h('div', { class: 'card' }, h('h3', { style: 'margin-top:0' }, `In the free textbooks: ${t.name}`), ul,
-      h('p', { class: 'small muted' }, 'OpenStax books are free from Rice University. Answer keys sit at the back of each book.'));
+      h('p', { class: 'small muted' }, `OpenStax books are free from Rice University.${t.sections.every((s) => hasKey(s.book)) ? ' Answer keys sit at the back of each book.' : ''}`));
   }
   function videoLinks(topicKey, subjectHint) {
     const name = (TOPICS[topicKey] && TOPICS[topicKey].name) || topicKey;
@@ -419,7 +422,7 @@
       if (books.length || more.length) {
         card.append(h('h3', {}, 'Free textbooks'));
         const bl = h('ul', { class: 'links' });
-        books.forEach((b) => bl.append(h('li', {}, ext(`https://openstax.org/details/books/${b.slug}`, b.title), h('div', { class: 'd' }, `OpenStax, free. ${b.chapters.length} chapters with an answer key at the back. `, h('a', { href: '#', onclick: (e) => { e.preventDefault(); openBook(b.slug); } }, 'Browse chapters')))));
+        books.forEach((b) => bl.append(h('li', {}, ext(`https://openstax.org/details/books/${b.slug}`, b.title), h('div', { class: 'd' }, `OpenStax, free. ${b.chapters.length} chapters with ${hasKey(b.slug) ? 'an answer key at the back' : 'review questions'}. `, h('a', { href: '#', onclick: (e) => { e.preventDefault(); openBook(b.slug); } }, 'Browse chapters')))));
         more.forEach((b) => bl.append(h('li', {}, ext(b.url, b.title), h('div', { class: 'd' }, `${b.by}. ${b.answers}.`))));
         card.append(bl);
       }
@@ -429,7 +432,7 @@
           const t = TOPICS[tk]; if (!t) return;
           const d = h('details', {}, h('summary', {}, t.name));
           const ul = h('ul', { class: 'links' });
-          t.sections.forEach((x) => ul.append(h('li', {}, ext(osUrl(x.book, x.u), `${bookBySlug[x.book].short} ${x.n}: ${x.t}`), ' · ', ext(osUrl(x.book, `chapter-${x.ch}`), 'answers'))));
+          t.sections.forEach((x) => ul.append(h('li', {}, ext(osUrl(x.book, x.u), `${bookBySlug[x.book].short} ${x.n}: ${x.t}`), ' · ', ext(keyUrl(x.book, x.ch), hasKey(x.book) ? 'answers' : 'review questions'))));
           d.append(ul); card.append(d);
         });
       }
@@ -572,7 +575,7 @@
   /* library */
   function openBook(slug) { const d = document.getElementById('book-' + slug); if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth' }); } }
   BOOKS.forEach((b) => {
-    const d = h('details', { id: 'book-' + b.slug }, h('summary', {}, b.title, ' ', h('span', { class: 'tag-pill' }, 'answer key')));
+    const d = h('details', { id: 'book-' + b.slug }, h('summary', {}, b.title, ' ', h('span', { class: 'tag-pill' }, hasKey(b.slug) ? 'answer key' : 'review questions')));
     d.addEventListener('toggle', () => {
       if (!d.open || d.dataset.built) return; d.dataset.built = 1;
       d.append(h('p', { class: 'small' }, ext(`https://openstax.org/details/books/${b.slug}`, 'Book home and free PDF')));
@@ -580,7 +583,7 @@
         const cd = h('details', {}, h('summary', {}, `${c.n}. ${c.t}`));
         const ul = h('ul', { class: 'links' });
         c.s.forEach(([n, t, u]) => ul.append(h('li', {}, ext(osUrl(b.slug, u), `${n} ${t}`))));
-        ul.append(h('li', {}, ext(osUrl(b.slug, `chapter-${c.n}`), `Answer key for chapter ${c.n}`)));
+        ul.append(h('li', {}, ext(keyUrl(b.slug, c.n), `${hasKey(b.slug) ? 'Answer key' : 'Review questions'} for chapter ${c.n}`)));
         cd.append(ul); d.append(cd);
       });
     });
