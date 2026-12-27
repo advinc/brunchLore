@@ -394,7 +394,8 @@ function remove(chat) {
 
 function submit(text) {
   const say = trimSay(text);
-  if (!say || $("send").disabled) return;
+  if ($("send").disabled) return;
+  if (!say) return void $("say").focus();
   if (!plus.left()) return void paywall(() => submit(text)); // What they typed stays in the box.
   const chat = { say, at: Date.now(), turns: [] };
   justAsked.add(chat);
@@ -435,7 +436,8 @@ askFromLink();
 // The widget, the watch and the reminder open "#today=" with the address of the day's card. It's that day's free story.
 async function openToday() {
   if (!location.hash.startsWith("#today=")) return;
-  const url = decodeURIComponent(location.hash.slice(7));
+  let url = "";
+  try { url = decodeURIComponent(location.hash.slice(7)); } catch { /* A broken link just opens the page. */ }
   history.replaceState(null, "", location.pathname + location.search);
   const item = (await loadCards()).items.find((i) => i.url === url);
   if (!item) return;

@@ -26,8 +26,8 @@
 </head>
 <body>
 <div id="alone" role="button" tabindex="0" data-art="home" aria-label="A painting. Press Enter for the words, or an arrow key for the next one."><div class="alone-box"><img src="art/whole/home.webp" alt="" draggable="false"></div></div>
-<div class="stage" id="stage">
-  <header class="top">
+<div class="stage" id="stage" role="region" aria-label="The gallery">
+  <div class="top">
   <nav class="menu" aria-label="b'ironyLore">
     <a href="index.html" aria-current="page">Ask</a>
     <a href="logic/index.html">Logic</a>
@@ -38,11 +38,11 @@
     <a href="museums/index.html">Museums</a>
   </nav>
     <a class="pill" href="https://brunchlore.com/">The Spread</a>
-  </header>
+  </div>
   <div class="hold" id="hold">
   <div id="rail" tabindex="0" role="group" aria-label="Paintings, swipe left or right">
     <section class="room">
-      <div class="view"><div class="art-in"><img src="art/scenes/home.webp" alt="Philosophers in bright robes talking on the steps of a huge marble hall"></div></div>
+      <div class="view"><div class="art-in"><img src="art/scenes/home.webp" alt="Greek philosophers fill the steps of a vast arched hall. Two walk side by side at the center, one pointing up, the other holding a hand out flat."></div></div>
       <div class="words">
         <div class="title">
           <div class="brand"><img class="toast" src="icons/toast.webp" width="880" height="930" alt="A slice of toast on a plate, one half of his face innocent and the other half smirking under strawberry jam"><div><h1>b’ironyLore</h1><p>Oh, the irony</p></div></div>
@@ -92,7 +92,7 @@
   </details>
   <div id="status" role="status"></div>
 </main>
-<section class="look" id="look">
+<section class="look" id="look" aria-label="Look it up">
   <div class="wrap">
     <h2>Look it up</h2>
     <form id="find" role="search">
@@ -122,7 +122,7 @@
   <div class="tile"><img class="paint" src="art/scenes/epimenides.webp" alt="" loading="lazy" style="--at:35% 40%"><a href="paradoxes/index.html"><b>Paradoxes</b> ten good arguments that end in a ditch</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:V%26A_-_Raphael,_St_Paul_Preaching_in_Athens_(1515).jpg" target="_blank" rel="noopener">Saint Paul Preaching in Athens</a>, Raphael, 1515. Paul’s speech there is often said to quote Epimenides.</p></div>
 </nav>
 </details>
-<section class="board" id="board" hidden>
+<section class="board" id="board" aria-label="History is typing" hidden>
   <div class="wrap scene">
     <img class="paint" src="art/scenes/murasaki.webp" alt="" loading="lazy" style="--at:40% 78%">
     <h2>History is typing<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></h2>
@@ -134,14 +134,14 @@
     <p class="behind"><a href="https://collections.lacma.org/object/86487" target="_blank" rel="noopener">Autumn Moon at Ishiyama Temple</a>, Suzuki Harunobu, around 1768. Legend says Murasaki began The Tale of Genji at this temple, looking at the moon.</p>
   </div>
 </section>
-<section class="wrap device" id="device" hidden>
+<section class="wrap device" id="device" aria-label="On this device" hidden>
   <h2>On this device</h2>
   <p>What you ask stays here. A reminder can bring you one true story a day.</p>
   <div class="acts"></div>
   <p role="status"></p>
   <p class="small"><a href="https://brunchlore.com/privacy/#bironylore" target="_blank" rel="noopener">Privacy</a> · <a href="https://brunchlore.com/support/" target="_blank" rel="noopener">Help</a></p>
 </section>
-<section class="about">
+<section class="about" aria-label="About b’ironyLore">
   <div class="wrap">
     <div class="scene">
     <img class="paint" src="art/scenes/voltaire.webp" alt="" loading="lazy" style="--at:50% 90%">

@@ -24,10 +24,10 @@
 </head>
 <body>
 <div id="alone" role="button" tabindex="0" data-art="home" aria-label="The School of Athens, by Raphael. Press Enter for the globe."><div class="alone-box"><img src="../art/whole/home.webp" alt="" draggable="false"></div></div>
-<div class="hall world" data-art="home">
+<div class="hall world" role="region" aria-label="The globe and what it is" data-art="home">
   <canvas class="sky" aria-hidden="true"></canvas>
   <canvas class="paint" id="globe" tabindex="0" role="application" aria-label="A globe of museums and galleries. The arrow keys turn it, plus and minus come closer, and Enter picks what is in the middle. Everything on it is in the list too."></canvas>
-  <header class="top">
+  <div class="top">
     <a class="home" href="../index.html"><img src="../icons/small.webp" alt="">b'ironyLore</a>
   <nav class="menu" aria-label="b'ironyLore">
     <a href="../index.html">Ask</a>
@@ -39,7 +39,7 @@
     <a href="../museums/index.html" aria-current="page">Museums</a>
   </nav>
     <a class="pill" href="https://brunchlore.com/">The Spread</a>
-  </header>
+  </div>
   <div class="words">
     <div id="title" tabindex="-1"><h1>Museums and galleries</h1></div>
     <div id="picked" role="status"></div>

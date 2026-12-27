@@ -12,6 +12,10 @@ export function onPlus(run) { watching.add(run); return () => watching.delete(ru
 const tell = () => { for (const run of [...watching]) run(); };
 onShop(tell);
 plus.refresh().then(tell);
+// Somebody who left the page open overnight comes back to a new free story.
+let had = plus.left();
+globalThis.document?.addEventListener("visibilitychange", () => { if (plus.left() !== had) tell(); });
+watching.add(() => { had = plus.left(); });
 
 /** Counts a story as read. */
 export function opened(story) { plus.count(story); tell(); }

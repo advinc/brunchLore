@@ -1,7 +1,7 @@
 // Keeps the app, and BrunchLore's cards once they've been used, so it opens without a connection.
 // Only the front page's pictures are saved up front. The rest, and the long lists of museums, are kept as they're seen.
-const CACHE = "bironylore-v39";
-const FILES = ["./", "index.html", "look.css", "app.js", "lore.js", "deck.js", "search.js", "pages.js", "featured.json", "config.js", "native.js", "welcome.js", "board.js", "made.js", "plus.js", "paywall.js", "gate.js", "paywall.css", "scrub.js", "house.json", "summaries.json", "share.js", "stamps.js", "gallery.js", "curtain.js", "cords.js", "rooms.js", "alone.js", "views.js", "drape.js", "art/list.js", "art/names.js", "art/tall.js", "art/scenes.js",
+const CACHE = "bironylore-v40";
+const FILES = ["./", "index.html", "look.css", "app.js", "lore.js", "deck.js", "search.js", "pages.js", "featured.json", "config.js", "native.js", "welcome.js", "board.js", "made.js", "plus.js", "paywall.js", "gate.js", "paywall.css", "scrub.js", "house.json", "summaries.json", "share.js", "stamps.js", "gallery.js", "curtain.js", "cords.js", "rooms.js", "alone.js", "access.js", "views.js", "drape.js", "art/list.js", "art/names.js", "art/tall.js", "art/scenes.js", "art/shows.js",
   "art/twain.webp", "art/scenes/home.webp", "art/whole/home.webp", "art/whole/plato.webp", "art/whole/aristotle.webp", "art/whole/sophocles.webp", "art/whole/epimenides.webp", "art/whole/hurston.webp", "art/scenes/twain.webp", "art/gallery/frame.webp", "art/gallery/curtain.webp", "art/gallery/o-hand.webp", "art/gallery/o-man.webp", "art/gallery/o-cap.webp", "art/gallery/o-sky.webp",
   "manifest.webmanifest", "icons/icon-192.png", "icons/small.webp", "icons/toast.webp",
   "logic/index.html", "logic/logic.css", "logic/logic.js", "logic/lessons.js", "logic/fallacies.js", "logic/biases.js", "logic/rhetoric.js", "logic/spot.js", "logic/game.js", "logic/books.js",
@@ -32,5 +32,9 @@ self.addEventListener("fetch", (event) => {
       if (!new URL(url).search) event.waitUntil(caches.open(CACHE).then((cache) => cache.put(event.request, copy)));
     }
     return response;
-  }).catch(() => caches.match(event.request, { ignoreSearch: true }).then((saved) => saved ?? Response.error())));
+  }).catch(async () => {
+    // A page can be asked for by its folder, and it's saved by its file.
+    const { origin, pathname } = new URL(url), file = pathname.endsWith("/") ? `${origin}${pathname}index.html` : url;
+    return await caches.match(event.request, { ignoreSearch: true }) ?? await caches.match(file, { ignoreSearch: true }) ?? Response.error();
+  }));
 });

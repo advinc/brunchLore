@@ -1,4 +1,5 @@
 // A subscriber's private page. Their link opens it, and the cards are unlocked in the browser.
+import "../access.js";
 import { STANDINGS } from "../lore.js";
 import { plan } from "../made.js";
 import { askInto, canAsk } from "./ask.js";

@@ -1,5 +1,6 @@
 // A globe drawn by the graphics chip: one square, and the ball is worked out for each dot of it. Places are small dim gold points.
 // Drag to turn it, pinch, scroll or use the plus and minus to come closer, tap to pick.
+import { onStill, still } from "../access.js";
 const BALL_V = `attribute vec2 a;varying vec2 v;uniform vec2 size;void main(){v=a*size;gl_Position=vec4(a,0.,1.);}`;
 const BALL_F = `precision highp float;varying vec2 v;uniform float R;uniform mat3 turn;uniform sampler2D map;uniform float on,close;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -34,7 +35,6 @@ const LINE_F = `precision mediump float;varying float z;uniform float a;void mai
 export function hangGlobe(canvas, { map, coast, picked }) {
   const gl = canvas.getContext("webgl", { premultipliedAlpha: true, antialias: true, preserveDrawingBuffer: false });
   if (!gl) return null;
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
   const build = (v, f) => {
     const p = gl.createProgram();
     for (const [kind, text] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) {
@@ -58,6 +58,7 @@ export function hangGlobe(canvas, { map, coast, picked }) {
   let places = null, mask = null, spot = null, dotsN = 0, count = 0, chosen = null, chosenN = 0;
   let spin = !still.matches, go = null, asked = 0, last = 0, seen = true;
   let paper = null, shore = null, shoreN = 0, fetched = false; // The painted map, and the coasts and borders drawn over it up close.
+  onStill(() => { spin = !still.matches; ask(); });
   const R = () => Math.min(w, h) * 0.45 * zoom;
   const turn = () => { // From the screen to the ball, by columns.
     const a = Math.sin(lon), b = Math.cos(lon), c = Math.sin(lat), d = Math.cos(lat);
