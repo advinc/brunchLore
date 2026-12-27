@@ -1,6 +1,6 @@
 # "From the kitchen": one small promo is shown at a time, picked at random in the reader's browser.
 # weight = how often it shows compared with the others. Only list things that are live.
-# The other -Lore apps are only in The Spread at the top, never here (Yessi, 2026-12-26).
+# The other -Lore apps are only in The Spread at the top, never here.
 # on_home: false = shown under cards, but not on the home page, which already covers it elsewhere.
 - id: widget
   weight: 3
