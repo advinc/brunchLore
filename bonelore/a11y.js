@@ -294,6 +294,8 @@
 
   /* ---------------- watch the page ---------------- */
   function dress(el) { if (el.nodeType !== 1) return; RULES.forEach(([sel, fn]) => { if (el.matches(sel)) fn(el); all(sel, el).forEach(fn); }); }
+  // The page also makes a worksheet by itself when it opens. Only one that a person asked for is announced.
+  let asked = 0; doc.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('#wsMake')) asked = Date.now(); }, true);
   function changed(list) {
     const fresh = new Set();
     list.forEach((m) => {
@@ -314,7 +316,7 @@
         if (n.matches('.answer')) { const a = $('.v', n), k = all('#out .stepscard ol.steps>li').length; announce(`Answer: ${clean(heard(a))}.${k ? ` ${k} step${k === 1 ? '' : 's'} below.` : ''}`); }
         else if ($('.err', n)) announce(clean(heard(n)));
       }
-      if (n.matches('.keypage')) announce(`Your worksheet is ready, with ${all('.sheetlist>li').length} problems.`);
+      if (n.matches('.keypage') && Date.now() - asked < 3000) announce(`Your worksheet is ready, with ${all('.sheetlist>li').length} problems.`);
       if (n.matches('.err') && !n.closest('#out')) announce(clean(n.textContent));
       if (last && root.classList.contains('a11y-keys') && last.choice && n.closest('.gafter')) { const b = $('.gafter .btn'); if (b) b.focus({ preventScroll: true }); }
     });
