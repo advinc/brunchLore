@@ -1,7 +1,9 @@
 // The first thing anybody sees on a page: one whole painting in its frame, and not a word on the screen. Swipe or use the arrow
 // keys for the next painting. A tap, a click, a scroll or any other key, and the painting settles into the page and the words come
 // with it. The little gold picture in the corner, or Escape, goes back to just the painting from anywhere.
+import { still } from "./access.js";
 import { SCENES } from "./art/scenes.js";
+import { SHOWS } from "./art/shows.js";
 import { JUST } from "./cords.js";
 import { hallArt } from "./stamps.js";
 import { whole } from "./views.js";
@@ -9,7 +11,6 @@ import { whole } from "./views.js";
 const root = document.documentElement;
 const wall = document.getElementById("alone");
 const box = wall.querySelector(".alone-box");
-const still = matchMedia("(prefers-reduced-motion: reduce)");
 const url = (id) => new URL(`art/whole/${id}.webp`, import.meta.url).href;
 const nameOf = (id) => (id === "home" ? "The School of Athens, by Raphael" : SCENES[id] ? `${SCENES[id].title}, by ${SCENES[id].by}` : "A painting");
 
@@ -53,10 +54,16 @@ function hangNow() {
   requestAnimationFrame(() => requestAnimationFrame(() => { box.style.transition = ""; }));
 }
 
+/** Says what's on the wall, for somebody who can't see it. A finger has two more buttons after it for turning, below. */
+function describe() {
+  const touch = matchMedia("(pointer:coarse)").matches;
+  wall.setAttribute("aria-label", `${nameOf(now)}. ${SHOWS[now] ?? ""} ${touch ? "Opens the words." : "Press Enter for the words, or an arrow key for the next painting."}`);
+}
+
 /** Puts a painting up on the wall, once it has arrived. */
 async function put(id, fresh) {
   now = id;
-  wall.setAttribute("aria-label", `${nameOf(id)}. Press Enter for the words, or an arrow key for the next painting.`);
+  describe();
   const img = Object.assign(new Image(), { src: url(id), alt: "", className: "coming", draggable: false });
   img.style.objectPosition = id === "home" ? "50% 60%" : SCENES[id]?.at ?? "50% 40%";
   if (fresh) box.replaceChildren();
@@ -105,6 +112,16 @@ export function alone() {
   wall.focus({ preventScroll: true });
 }
 
+// Turning the paintings without a swipe or a keyboard's arrow keys, for VoiceOver, Voice Control and Switch Control. Nobody sees these
+// two until they land on one, so the wall stays bare. What came up is said out loud.
+const said = Object.assign(document.createElement("p"), { className: "unseen turned", role: "status" });
+const turner = (way, name, d) => {
+  const b = Object.assign(document.createElement("button"), { type: "button", className: `arrow turn ${way < 0 ? "before" : "after"}`, ariaLabel: name, innerHTML: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>` });
+  b.onclick = () => { turn(way); said.textContent = `${nameOf(now)}. ${SHOWS[now] ?? ""}`; };
+  return b;
+};
+wall.after(turner(1, "Next painting", "M9 3l7 9-7 9"), turner(-1, "Previous painting", "M15 3l-7 9 7 9"), said);
+
 const just = Object.assign(document.createElement("button"), { type: "button", id: "just", className: "cord", title: "Just the painting", innerHTML: JUST, onclick: alone });
 just.setAttribute("aria-label", "Just the painting");
 document.body.append(just);
@@ -122,6 +139,7 @@ if (location.hash.length > 1 || new URLSearchParams(location.search).has("say"))
   const ready = () => { shape = first.naturalWidth / first.naturalHeight || shape; hangNow(); };
   if (first.complete && first.naturalWidth) ready(); else first.addEventListener("load", ready, { once: true });
   hangNow();
+  describe();
   wall.focus({ preventScroll: true });
 }
 // The widget and the reminder can send somebody to one story while the painting is up, and then the story comes first here too.

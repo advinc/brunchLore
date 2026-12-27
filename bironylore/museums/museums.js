@@ -1,5 +1,6 @@
 // Museums and art galleries all over the world, on a globe or in a folded list. Each one is only its name and its website.
 // The list is long, so it lives in slices in places/ and only the slices somebody opens are fetched. A search reads them all.
+import { onStill, still } from "../access.js";
 import { tellAlone, woken } from "../alone.js";
 import { hangGlobe } from "./globe.js";
 import { hangSky } from "./sky.js";
@@ -9,6 +10,8 @@ const $ = (id) => document.getElementById(id);
 const make = (tag, props = {}, ...children) => { const node = Object.assign(document.createElement(tag), props); node.append(...children.flat().filter(Boolean)); return node; };
 const from = (path) => new URL(path, import.meta.url).href;
 const get = (path) => fetch(from(path)).then((r) => { if (!r.ok) throw new Error(path); return r; });
+/** Map.groupBy, which iOS 17.0 to 17.3 and the browsers of 2023 don't have. */
+const groupBy = (list, keyOf) => { const groups = new Map(); for (const x of list) { const key = keyOf(x); if (!groups.has(key)) groups.set(key, []); groups.get(key).push(x); } return groups; };
 const many = (n) => n.toLocaleString("en-US");
 
 tellAlone({ up: () => "home", clear() {} });
@@ -40,7 +43,7 @@ const areas = [];
 const areaOf = (i, list = areas) => { let a = 0, b = list.length - 1; while (a < b) { const m = (a + b + 1) >> 1; if (list[m].a <= i) a = m; else b = m - 1; } return list[a]; };
 
 // The globe, and the night behind it.
-hangSky(document.querySelector(".sky"), from("sky.json")).catch(() => {}); // Only a picture, so the page goes on without it.
+hangSky(document.querySelector(".sky"), from("sky.json"), { still, onStill }).catch(() => {}); // Only a picture, so the page goes on without it.
 const picked = $("picked");
 const say = (words) => picked.replaceChildren(make("p", { textContent: words }));
 let turnTo = 0;
@@ -74,7 +77,7 @@ if (globe) {
 // The list: a continent, a country, a region, a town, each folded, and filled the first time somebody opens it.
 let only = null; // Marks the places that fit what was asked for, or null for all of them.
 const size = (a, b) => { if (!only) return b - a; let n = 0; for (let i = a; i < b; i++) n += only[i]; return n; };
-const RISE = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+const rise = () => (still.matches ? "auto" : "smooth");
 function fold(name, many_, fill) {
   const node = make("details", {}, make("summary", {}, make("span", { textContent: name }), make("small", { textContent: many(many_) })));
   const open = async () => {
@@ -91,7 +94,7 @@ function letters(nodes, nameOf) {
   const first = new Map();
   for (const node of nodes) { const c = plain(nameOf(node)).trim()[0]?.toUpperCase(), key = /[A-Z]/.test(c) ? c : "#"; if (!first.has(key)) first.set(key, node); }
   if (first.size < 4) return null;
-  const nav = make("nav", { className: "letters" }, [...first].sort(([a], [b]) => (a === "#") - (b === "#") || (a < b ? -1 : 1)).map(([key, node]) => make("button", { type: "button", textContent: key, onclick: () => node.scrollIntoView({ block: "start", behavior: RISE }) })));
+  const nav = make("nav", { className: "letters" }, [...first].sort(([a], [b]) => (a === "#") - (b === "#") || (a < b ? -1 : 1)).map(([key, node]) => make("button", { type: "button", textContent: key, onclick: () => node.scrollIntoView({ block: "start", behavior: rise() }) })));
   nav.setAttribute("aria-label", "Jump to a letter");
   return nav;
 }
@@ -104,7 +107,7 @@ const alone = (folds) => { if (folds.length === 1) folds[0].open = true; return 
 async function towns(a, b) {
   const rows = (await range(a, b)).filter((_, i) => !only || only[a + i]);
   if (rows.length <= 40) return names(rows);
-  const groups = [...Map.groupBy(rows, (r) => r[2])], big = groups.filter(([town, list]) => town && list.length > 3), rest = groups.filter(([town, list]) => !town || list.length < 4).flatMap(([, list]) => list);
+  const groups = [...groupBy(rows, (r) => r[2])], big = groups.filter(([town, list]) => town && list.length > 3), rest = groups.filter(([town, list]) => !town || list.length < 4).flatMap(([, list]) => list);
   if (!big.length) return names(rest);
   const folds = big.map(([town, list]) => fold(town, list.length, () => names(list)));
   if (rest.length) folds.push(fold("Smaller towns", rest.length, () => names(rest)));
@@ -115,7 +118,7 @@ const inCountry = (c) => {
   return regions.length ? alone(regions.map(([r, n]) => fold(r.name, n, () => towns(r.a, r.b)))) : towns(c.a, c.b);
 };
 function tree() {
-  const groups = [...Map.groupBy(areas, (c) => c.land)].map(([land, list]) => [land, list.map((c) => [c, size(c.a, c.b)]).filter(([, n]) => n)]).filter(([, list]) => list.length);
+  const groups = [...groupBy(areas, (c) => c.land)].map(([land, list]) => [land, list.map((c) => [c, size(c.a, c.b)]).filter(([, n]) => n)]).filter(([, list]) => list.length);
   return alone(groups.map(([land, list]) => fold(land, list.reduce((t, [, n]) => t + n, 0), () => {
     const folds = list.map(([c, n]) => fold(c.name, n, () => inCountry(c)));
     return [letters(folds, (n) => n.querySelector("span").textContent), ...alone(folds)];
@@ -142,14 +145,14 @@ function view(listed) {
   $("asMap").setAttribute("aria-pressed", String(!listed));
   $("asList").setAttribute("aria-pressed", String(listed));
 }
-$("asMap").onclick = () => { view(false); document.querySelector(".world").scrollIntoView({ block: "nearest", behavior: RISE }); };
+$("asMap").onclick = () => { view(false); document.querySelector(".world").scrollIntoView({ block: "nearest", behavior: rise() }); };
 // The globe folds away above the list, so the page moves with it and the filters stay where they were.
 $("asList").onclick = () => { const row = $("filters"), was = row.getBoundingClientRect().top; view(true); scrollBy({ top: row.getBoundingClientRect().top - was, behavior: "instant" }); };
 $("list").append(...tree());
 view(!globe);
 if (!globe) swap.hidden = $("asMap").hidden = true;
 
-const up = make("button", { type: "button", id: "up", className: "cord", title: "Back to the search", innerHTML: picture("up"), hidden: true, onclick: () => { $("find").scrollIntoView({ block: "center", behavior: RISE }); $("find").focus({ preventScroll: true }); } });
+const up = make("button", { type: "button", id: "up", className: "cord", title: "Back to the search", innerHTML: picture("up"), hidden: true, onclick: () => { $("find").scrollIntoView({ block: "center", behavior: rise() }); $("find").focus({ preventScroll: true }); } });
 up.setAttribute("aria-label", "Back to the search");
 document.body.append(up);
 addEventListener("scroll", () => {

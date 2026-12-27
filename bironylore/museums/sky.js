@@ -31,9 +31,9 @@ function rock(random, size) {
   return c;
 }
 
-export async function hangSky(canvas, url) {
+export async function hangSky(canvas, url, { still, onStill }) {
   const { stars, lines } = await (await fetch(url)).json();
-  const x = canvas.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)"), now = new Date();
+  const x = canvas.getContext("2d"), now = new Date();
   const start = evening(now), belt = season(now) * 2 * Math.PI, random = shuffle(4711);
   const rocks = Array.from({ length: 30 }, (_, i) => {
     const size = i < 5 ? 15 + random() * 11 : 4 + random() * 7;
@@ -77,6 +77,7 @@ export async function hangSky(canvas, url) {
     if (!still.matches) ask();
   }
   const ask = () => { if (!asked && seen) asked = requestAnimationFrame(draw); };
+  onStill(() => ask());
   new ResizeObserver(() => { w = canvas.clientWidth || 1; h = canvas.clientHeight || 1; k = Math.min(2, devicePixelRatio || 1); canvas.width = w * k; canvas.height = h * k; last = -1e9; ask(); }).observe(canvas);
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; ask(); }).observe(canvas);
 }

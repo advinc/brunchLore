@@ -1,4 +1,5 @@
 // The three cards somebody sees the first time they open the app or the browser extension. The website goes straight to the gallery.
+import { still } from "./access.js";
 import { SCENES } from "./art/scenes.js";
 
 const SEEN = "bironylore.welcome";
@@ -31,7 +32,7 @@ export function welcome({ onPhone = false, storage = localStorage } = {}) {
       el("p", { className: "behind" }, el("a", { href: file, target: "_blank", rel: "noopener", textContent: title }), `, ${by}`)));
   }));
   const show = (i) => {
-    const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    const calm = still.matches;
     rail.scrollTo({ left: i * rail.clientWidth, behavior: calm ? "auto" : "smooth" });
     rail.children[i].querySelector("h2").focus({ preventScroll: true });
   };
