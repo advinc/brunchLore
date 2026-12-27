@@ -81,3 +81,5 @@ html.a11y-keys details.fold>summary:focus-visible,html.a11y-keys .steps :focus-v
 }
 /* A very long word wraps instead of making the page slide sideways. */
 #out p,#out code{overflow-wrap:break-word}
+/* Long file names in the picture credits wrap too. */
+#v-crossroads details a{overflow-wrap:break-word;word-break:break-word}
