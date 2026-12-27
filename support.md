@@ -24,6 +24,8 @@ description: "Help and contact for BrunchLore, the daily history, science and wo
 
 **How does b'ironyLore work?** Finish the line “Hey chat, isn't it ironic that…” and it answers with a true story and its source. Press “Wait, more irony” for another twist. If it says a story is a rumor or that historians argue about it, that is on purpose: it tells you how sure it is.
 
+**How do I cancel a plan or ask for a refund?** [Every way is on one page](/manage/).
+
 **Spotted a mistake or need help?** Email [hello@brunchlore.com](mailto:hello@brunchlore.com). Corrections get fixed on the card itself.
 
 </section>

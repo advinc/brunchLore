@@ -10,7 +10,7 @@ description: "Who writes BrunchLore, how each daily card is fact-checked against
 
 BrunchLore is a daily card of small, curious questions: why an ant shrugs off a skyscraper, how a room full of rejected paintings started modern art, where our most dramatic insults came from. Each one takes about two minutes to read.
 
-Every card ends with a **conversation starter**, one line you can bring to the table, the group chat or the long car ride.
+Every card ends with a <a class="merch" href="https://shop.brunchlore.com/product/36622350/better-story-coaster-funny-conversation-starter-table-coaster-by-brunchlore" rel="noopener" title="It’s on a coaster in our gift shop">conversation starter</a>, one line you can bring to the table, the group chat or the long car ride.
 
 ## What you'll find here
 
