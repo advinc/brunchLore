@@ -209,3 +209,14 @@ a { color: var(--num); }
 .apps h3 { margin-top: 22px; }
 .apps .cooking { max-width: none; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); }
 .creators .promo-go { margin-top: 14px; }
+
+/* A phrase that opens the matching thing in the gift shop. Use rarely: one per page at most, never on BurrowLore. */
+.merch { color: inherit; font-weight: 600; text-decoration: none; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--card) 60%, transparent) 62%); border-bottom: 2px solid var(--card); }
+.card .body a.merch { background: linear-gradient(transparent 55%, rgba(255,255,255,.75) 55%); text-decoration: none; border-bottom: 2px solid currentColor; }
+.card .body a.merch:hover, .card .body a.merch:focus-visible { background: #fff; color: #121417; }
+.merch:hover, .merch:focus-visible { background: var(--card); color: var(--ink); }
+/* Help pages with rows that open */
+.fold { border: 1.5px solid var(--line); border-radius: 14px; margin: 8px 0; padding: 0 14px; }
+.fold summary { cursor: pointer; min-height: 48px; padding: 12px 0; font-weight: 700; }
+.fold p, .fold ul { margin: 0 0 12px; }
+.fold small { color: var(--muted); font-weight: 400; }

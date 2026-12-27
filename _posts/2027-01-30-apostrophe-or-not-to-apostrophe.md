@@ -7,6 +7,8 @@ lane: "Words"
 topic: "Words"
 dek: "Is it naan or na'an? The bread does not need the apostrophe. But there is a good reason so many of us want to give it one."
 starter: "A grammarian in 1770, already tired of extra apostrophes: \"for why should an Apostrophe be placed where there is no letter omitted?\""
+# merch: one highlighted phrase that opens the gift shop. Website only: feed.json (the apps) never gets it.
+merch: { phrase: "Na’an of your bread", url: "https://shop.brunchlore.com/product/36701504/naan-of-your-bread-tea-towel-funny-naan-pun-kitchen-towel-by-butterlore", on: "It’s on a tea towel in our gift shop" }
 sources:
   - name: "naan, Merriam-Webster"
     url: https://www.merriam-webster.com/dictionary/naan

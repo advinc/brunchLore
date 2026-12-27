@@ -8,7 +8,7 @@ layout: default
   </div>
   <h1>{{ page.title }}</h1>
   <p class="byline">{{ page.date | date: "%B %-d, %Y" }} · {{ page.author | default: site.pen_name }}</p>
-  <div class="body">{{ content }}</div>
+  {% if page.merch %}{% capture merch %}<a class="merch" href="{{ page.merch.url }}" rel="noopener" title="{{ page.merch.on }}">{{ page.merch.phrase }}</a>{% endcapture %}<div class="body">{{ content | replace_first: page.merch.phrase, merch }}</div>{% else %}<div class="body">{{ content }}</div>{% endif %}
   {% if page.starter %}
   <aside class="starter">
     <div class="label">Conversation starter</div>

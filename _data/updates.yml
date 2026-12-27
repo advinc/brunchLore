@@ -1,0 +1,19 @@
+# The What's new page (/whats-new/). Newest first.
+# done: only things people can use now. next: what is being worked on, without dates or promises.
+# Leave out apps that are not public yet, prices, and anything still being decided.
+done:
+  - { date: 2026-12-26, name: BrothLore, what: "The app is out, free, for iPhone, iPad and Apple Watch.", url: "https://apps.apple.com/us/app/brothlore/id6852015154" }
+  - { date: 2026-12-26, name: BleepLore, what: "The app is out for iPhone and iPad. It bleeps curse words in Safari.", url: "https://apps.apple.com/us/app/bleeplore/id6850870657" }
+  - { date: 2026-12-26, name: BilkLore, what: "The Chrome extension is out. It checks a name against US trademarks.", url: "https://chromewebstore.google.com/detail/bilklore/iohgnidpngcejijnghaajfbljkapbjgc" }
+  - { date: 2026-12-26, name: BrunchLore, what: "Version 1.5 of the app is out.", url: "https://apps.apple.com/us/app/brunchlore/id6847823691" }
+  - { date: 2026-12-26, name: Every website, what: "Hundreds of new pages on plants, animals, recipes, exercises and more, and one page that lists every app.", url: /apps/ }
+  - { date: 2026-12-24, name: BoneLore, what: "The math helper app is out, and it is free.", url: "https://apps.apple.com/us/app/bonelore/id6848616966" }
+next:
+  - { name: BrunchLore, what: "Speak instead of typing, a shorter page view, and a Mac version." }
+  - { name: ButterLore, what: "Long lists that fold away." }
+  - { name: BurrowLore, what: "New places to visit, such as the rainforest and the ocean, and a new Good night." }
+  - { name: BloomLore, what: "Plant notes corrected and matched to their sources." }
+  - { name: BackyardLore, what: "A field guide that folds into groups." }
+  - { name: BodyLore, what: "A camera coach that is easier to find during a workout." }
+  - { name: BowerLore, what: "Small fixes to typing, speaking and the weather." }
+  - { name: "b’ironyLore", what: "An app for iPhone, iPad, Mac and Apple Watch." }

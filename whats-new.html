@@ -1,0 +1,21 @@
+---
+layout: default
+title: What’s new
+permalink: /whats-new/
+description: "What just came out from BrunchLore and the -Lore apps, and what is being worked on now."
+---
+<section class="page plug">
+  <h1>What’s new</h1>
+  <p>What just came out, and what’s on the stove.</p>
+  <details class="fold" name="news" open><summary>Just out</summary>
+    <ul>{% for u in site.data.updates.done %}
+      <li><b><a href="{{ u.url }}"{% if u.url contains "://" %} rel="noopener"{% endif %}>{{ u.name }}</a></b> <small>{{ u.date | date: "%B %-d" }}</small><br>{{ u.what }}</li>{% endfor %}
+    </ul>
+  </details>
+  <details class="fold" name="news"><summary>On the stove</summary>
+    <ul>{% for u in site.data.updates.next %}
+      <li><b>{{ u.name }}</b><br>{{ u.what }}</li>{% endfor %}
+    </ul>
+    <p><small>Plans can change, so we don’t give dates.</small></p>
+  </details>
+</section>

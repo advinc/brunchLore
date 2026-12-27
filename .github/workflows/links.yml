@@ -1,0 +1,35 @@
+# Every Monday: opens the links stores and buyers rely on. Files one issue if something is broken, and closes it once it's fixed.
+name: Check store and plan links
+on:
+  schedule:
+    - cron: "17 21 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITLE: A store or plan link is broken
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Open every link
+        run: |
+          set +e
+          python3 hosting/check-links.py > report.md; code=$?
+          cat report.md | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$code" -gt 1 ] || ! grep -q "links opened" report.md; then echo "::error::The checker itself failed."; exit 1; fi
+          open=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ "$code" = 0 ]; then
+            [ -z "$open" ] || gh issue close "$open" --comment "Every link opens again."
+          elif [ -n "$open" ]; then
+            gh issue edit "$open" --body-file report.md
+          else
+            gh issue create --title "$TITLE" --body-file report.md --assignee adkljflkasdjf || gh issue create --title "$TITLE" --body-file report.md
+          fi

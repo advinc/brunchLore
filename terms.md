@@ -57,7 +57,7 @@ These rules apply if you buy BleepLore Plus or BilkLore Plus inside Figma, Canva
 - **Creator plans**, **Plus on the web** and **Plus in Figma, Canva and Adobe Express** are paid through Stripe. **BleepLore Plus in Chrome** is paid through ExtensionPay and Stripe. You need to be 18 or older, or have a parent or guardian buy for you.
 - **Prices** are in US dollars and are shown before you pay. Sales tax may be added where the law asks for it.
 - **Subscriptions renew by themselves** each month or year, at the price shown when you bought, until you cancel.
-- **Cancel any time.** You keep what you paid for until the end of that month or year, and you will not be charged again. For a creator plan, Plus on the web or Plus in a design tool, use the [manage your plan](https://billing.stripe.com/p/login/9B6cN7gNWeV1fYG73U8so00) page or email us.
+- **Cancel any time.** You keep what you paid for until the end of that month or year, and you will not be charged again. For a creator plan, Plus on the web or Plus in a design tool, use the [manage your plan](https://billing.stripe.com/p/login/9B6cN7gNWeV1fYG73U8so00) page or email us. [Every way to cancel](/manage/) is on one page.
 - **Price changes.** We will email you before a new price applies to your plan, so you can cancel first.
 - **Refunds.** If something went wrong with a purchase, email us and we will look into it. Nothing here takes away refund rights the law gives you.
 
