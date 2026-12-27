@@ -2,7 +2,7 @@
 #
 # - id: short-name            letters and dashes, used in the link
 #   title: The dish
-#   date: 2027-01-05
+#   date: 2027-01-05      for our own records, never shown
 #   note: One or two sentences.
 #   line: A few words under the title  optional
 #   recipe: { name: Who has it, url: /link/ }   optional, when the full recipe lives somewhere else
@@ -42,12 +42,12 @@
 - id: made-at-homie
   title: Made at Homie
   date: 2026-12-22
-  note: "Mini donuts with strawberry on top, Made at Homie. Spread them with <a href='/butterlore/kitchen/#fly/Homemade%20strawberry%20jam'>homemade strawberry jam</a>, or do what we did and grab strawberry icing from the store. Smash hit."
+  note: "Mini donuts with strawberry on top, Made at Homie. Spread them with <a href='/butterlore/kitchen/#fly/Homemade%20strawberry%20jam'>homemade strawberry jam</a>, or do what we did and grab strawberry icing from the store. Smash hit. Photo: <a href='https://www.flickr.com/photos/free-stock/6962972613'>Emilian Robert Vicol</a>, <a href='https://creativecommons.org/licenses/by/2.0/'>CC BY 2.0</a>."
   says: "\"Homie like you knead me.\" The donuts said it. I only make them."
   line: To have and to homie.
   recipe: { name: "Get the recipe from Chef de Lore", url: "/butterlore/kitchen/#fly/Mini%20donuts" }
   media:
-    - { kind: drawing, src: /brothlore/img/mini-donuts.webp, alt: "Illustration of mini donuts with strawberry icing and sprinkles on a plate beside a jar of strawberry jam" }
+    - { kind: photo, src: /brothlore/img/made-at-homie.jpg, alt: "A pile of plain homemade donuts dusted with sugar" }
   # The recipe on the chef's table. It is Chef de Lore's own, so change it here when his changes (butterlore/kitchen/kitchen-knowledge.json).
   card:
     makes: "12 to 24 minis"
@@ -56,7 +56,7 @@
       - "1/3 cup sugar"
       - "1 tsp baking powder"
       - "1/4 tsp salt"
-      - "1/8 tsp nutmeg"
+      - "1/16 tsp nutmeg (a small pinch)"
       - "1/3 cup buttermilk (or milk)"
       - "1 egg, lightly beaten"
       - "1 Tbsp butter, melted"
