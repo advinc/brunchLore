@@ -68,11 +68,11 @@ The site, including the web versions of our apps, is hosted by Cloudflare. Like 
 
 ## The BrunchLore app {#brunchlore-app}
 
-The BrunchLore app does not need an account, show ads, use analytics or track you. It downloads cards from brunchlore.com. Your likes, saved cards, theme and reminder time are stored only on your device and are erased when you delete the app. The daily reminder is scheduled by your device itself; a server does not send it. The widget downloads today's card from brunchlore.com and nothing else.
+The BrunchLore app does not need an account, show ads, use analytics or track you. It downloads cards from brunchlore.com. Your likes, saved cards, lists, private notes, theme and reminder time are stored only on your device and are erased when you delete the app. Nobody else can see your notes, including us. The daily reminder is scheduled by your device itself; a server does not send it. The widget downloads today's card from brunchlore.com and nothing else. When you tap a link, the app first asks that website whether the page still exists, and opens our help page if it is gone.
 
 ### Ask BrunchLore and voice typing
 
-"Ask BrunchLore" answers from the cards inside the app and shows which card each answer comes from. If you turn on the Apple Intelligence switch (it is off until you do), Apple's model reads your question on your device; nothing is sent to us or to Apple. The microphone button on a text box listens only while it is on, and your iPhone, iPad or Mac turns your speech into text on the device itself. The sound is not saved or sent.
+"Ask BrunchLore" answers from the cards inside the app and shows which card each answer comes from. If you turn on the Apple Intelligence switch (it is off until you do), Apple's model reads your question on your device; nothing is sent to us or to Apple. The microphone button on a text box listens only while it is on, and your iPhone, iPad or Mac turns your speech into text on the device itself. The sound is not saved or sent. When a card or a trivia question is read out loud, your device's own voice reads it.
 
 ## BrunchLore Trivia {#trivia}
 
