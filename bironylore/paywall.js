@@ -55,7 +55,7 @@ export function openPaywall(plus, { unlocked = () => {}, painting = PAINTING } =
       shop ? el("p", { className: "pay-small" }, shop.extension ? "Paying opens the b’ironyLore app. " : "", "Every story, as many as you like. It’s charged to your Apple Account and renews until you cancel. Cancel in your App Store settings at least a day before it renews. ",
         out("https://www.apple.com/legal/internet-services/itunes/dev/stdeula/", "Terms"), " · ", out("https://brunchlore.com/privacy/#bironylore", "Privacy"))
       : el("p", { className: "pay-small" }, "Renews until you cancel. You pay on Stripe’s page, and sales tax may be added. This plan is for the website and browser extension; the App Store has its own. ",
-        out("https://brunchlore.com/plus/#everysite", "One plan for every BrunchLore website"), " · ",
+        out("https://brunchlore.com/plus/", "Bundle it with BowerLore"), " · ",
         out("https://brunchlore.com/terms/#web-plans", "Terms"), " · ", out("https://brunchlore.com/privacy/#web-plans", "Privacy"), " · ", out(manage, "Manage or cancel")),
       form, status,
       el("div", { className: "pay-row" }, el("button", { type: "button", textContent: "I’ll wait until midnight", onclick: () => dialog.close() }), paid),

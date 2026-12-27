@@ -20,9 +20,9 @@ export const PLUS = {
 
 const APP = "bironylore";
 const PAID = `lore.plus.${APP}`;
-// brunchlore.com sells one plan for every site. It counts here too, and is kept under a key of its own.
-const EVERY = "everysite";
-const EVERY_PAID = `lore.plus.${EVERY}`;
+// brunchlore.com sells a bundle that includes b'ironyLore. It counts here too, and is kept under a key of its own.
+const BUNDLE = "bundle2";
+const BUNDLE_PAID = `lore.plus.${BUNDLE}`;
 const USES = `lore.uses.${APP}`;
 const DAY = 864e5;
 
@@ -43,7 +43,7 @@ export function makePlus({ config = PLUS, shop = null, storage = globalThis.loca
     const uses = read(USES);
     return uses?.day === dayOf(now()) && Array.isArray(uses.cards) ? uses : { day: dayOf(now()), cards: [] };
   };
-  const active = () => (shop ? shop.member : [PAID, EVERY_PAID].some((key) => (read(key)?.until ?? 0) > now()));
+  const active = () => (shop ? shop.member : [PAID, BUNDLE_PAID].some((key) => (read(key)?.until ?? 0) > now()));
   const limited = () => (shop ? shop.plans.length > 0 : config.live) && !active();
 
   async function check(code) {
@@ -74,15 +74,15 @@ export function makePlus({ config = PLUS, shop = null, storage = globalThis.loca
         // The checker answers only the website, so the Chrome extension asks the person for access to it, once, when they paste their link.
         await globalThis.chrome?.permissions?.request({ origins: [`${new URL(config.checker).origin}/*`] });
         const answer = await check(code);
-        if (!answer.active || ![APP, EVERY].includes(answer.app)) return "off";
-        write(answer.app === EVERY ? EVERY_PAID : PAID, { code, until: answer.until, seen: now() });
+        if (!answer.active || ![APP, BUNDLE].includes(answer.app)) return "off";
+        write(answer.app === BUNDLE ? BUNDLE_PAID : PAID, { code, until: answer.until, seen: now() });
         return "on";
       } catch { return "offline"; }
     },
     /** Once a day, makes sure the plan is still paid. Being offline never ends it early. */
     async refresh() {
       if (shop || !config.live) return;
-      await Promise.all([[PAID, APP], [EVERY_PAID, EVERY]].map(async ([key, app]) => {
+      await Promise.all([[PAID, APP], [BUNDLE_PAID, BUNDLE]].map(async ([key, app]) => {
         const paid = read(key);
         if (!paid?.code || now() - (paid.seen ?? 0) < DAY) return;
         try {

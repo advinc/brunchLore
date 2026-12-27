@@ -6,7 +6,7 @@
    - After paying, Stripe sends the buyer to /plus/ with a receipt code (cs_...). We ask the small checker at
      CHECKER whether that code is still paid. It asks Stripe, answers yes or no with an end date, and stores nothing.
    - An unlock works offline until its end date. It is checked again once a day, so a canceled or refunded plan ends.
-   - One plan, ALL below, unlocks every site here. The checker calls it 'everysite', and it is kept under its own key.
+   - A bundle (bundle1 to bundle3) unlocks the sites in its `sites` list. Its receipt is kept under its own key.
    - Until LIVE is true nobody is limited, the same as in the apps while there is not anything to buy yet. */
 (function () {
   'use strict';
@@ -14,9 +14,6 @@
   var CHECKER = 'https://lore-check.brunchlore.workers.dev/check'; // the payment checker, a Cloudflare Worker
   var MANAGE = 'https://billing.stripe.com/p/login/9B6cN7gNWeV1fYG73U8so00';
   var DAY = 864e5;
-
-  // The one plan for every paid site. It costs the same as the most expensive single plan, ButterLore's.
-  var ALL = 'everysite';
 
   // Prices match App Store Connect. A price change means a new Stripe price and link too.
   var APPS = {
@@ -67,12 +64,25 @@
         { id: 'yearly', price: '$18.99', per: 'a year', buy: 'https://buy.stripe.com/3cI3cx9lu14bfYG1JA8so0b' }] }
   };
 
-  var SITES = Object.keys(APPS).map(function (id) { return APPS[id].name; });
-  APPS[ALL] = { name: 'Plus for every site', emoji: '🍽️', home: '/', all: true,
-    perks: ['One plan for all of it: ' + SITES.slice(0, -1).join(', ') + ' and ' + SITES[SITES.length - 1], 'Paid sites we add to Plus on the web later are included'],
-    free: 'BloomLore’s one-time plan and every single plan are still here if you only want one site. If you already pay for one, it does not stop by itself: cancel it on the manage page, so you don’t pay twice.',
-    plans: [
-      { id: 'monthly', price: '$5.99', per: 'a month', trial: '1 week', buy: 'https://buy.stripe.com/8x214pfJS8wD13Mewm8so0q' }] };
+  // Bundles, cheapest sites together (Yessi, 2026-12-26). There is not one plan for everything, on purpose.
+  // b'ironyLore keeps its own copy of which bundle covers it (bironylore/plus.js).
+  var BUNDLES = {
+    bundle1: { sites: ['brunchlore', 'bricolore', 'bodylore'], emoji: '🥂', plans: [
+      { id: 'monthly', price: '$3.99', per: 'a month', buy: 'https://buy.stripe.com/B1M' }, { id: 'yearly', price: '$39.99', per: 'a year', buy: 'https://buy.stripe.com/B1Y' }] },
+    bundle2: { sites: ['bowerlore', 'bironylore'], emoji: '🌿', grownups: true, plans: [
+      { id: 'monthly', price: '$4.99', per: 'a month', buy: 'https://buy.stripe.com/B2M' }, { id: 'yearly', price: '$44.99', per: 'a year', buy: 'https://buy.stripe.com/B2Y' }] },
+    bundle3: { sites: ['bloomlore', 'butterlore'], emoji: '🧈', plans: [
+      { id: 'monthly', price: '$7.99', per: 'a month', buy: 'https://buy.stripe.com/B3M' }, { id: 'yearly', price: '$66.99', per: 'a year', buy: 'https://buy.stripe.com/B3Y' }] }
+  };
+  function short(id) { return APPS[id].name.replace(' Plus', ''); }
+  function list(a) { return a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+  Object.keys(BUNDLES).forEach(function (id) {
+    var B = BUNDLES[id]; B.bundle = true; B.home = '/plus/'; B.name = list(B.sites.map(short));
+    B.perks = B.sites.map(function (x) { return APPS[x].name + ': every limit lifted'; });
+    B.free = 'Already paying for one of these on its own? That plan does not stop by itself, so cancel it on the manage page and you won’t pay twice.';
+    APPS[id] = B;
+  });
+  function bundleOf(app) { return Object.keys(BUNDLES).filter(function (id) { return BUNDLES[id].sites.indexOf(app) >= 0; })[0]; }
 
   function read(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function write(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
@@ -82,7 +92,7 @@
   function codeIn(text) { var m = /cs_(?:live|test)_[A-Za-z0-9]{10,250}/.exec(String(text || '')); return m ? m[0] : ''; }
 
   function paid(id) { var u = read(key(id)); return !!(u && u.code && u.until > Date.now()); }
-  function active(app) { return paid(app) || paid(ALL); }
+  function active(app) { var b = bundleOf(app); return paid(app) || !!(b && paid(b)); }
   function limited(app) { return LIVE && !active(app); }
 
   // Asks the checker about one receipt code. Resolves to { active, app, until } or rejects when it can't be reached.
@@ -101,7 +111,7 @@
     });
   }
   // Once a day, make sure the plan is still paid. Offline or a checker that is down never locks anyone out early.
-  function refresh(app) { renew(app, app); renew(ALL, app); }
+  function refresh(app) { renew(app, app); var b = bundleOf(app); if (b) renew(b, app); }
   function renew(id, app) {
     var u = read(key(id)); if (!LIVE || !u || !u.code || Date.now() - (u.seen || 0) < DAY) return;
     check(u.code).then(function (a) {
@@ -141,8 +151,8 @@
     return box;
   }
   // Shows the plans. `why` is one sentence saying what ran out.
-  function open(app, why) {
-    var A = APPS[app]; style();
+  function open(app, why, passed) { // `passed`: the grown-up sum was already answered
+    var A = APPS[app], B = bundleOf(app); style();
     var old = document.getElementById('lore-plus'); if (old) old.remove();
     var note = h('p', { class: 'lp-small', role: 'status' });
     var input = h('input', { type: 'text', 'data-novoice': '', 'aria-label': 'Your unlock link', placeholder: 'Paste your unlock link', autocomplete: 'off', required: '' });
@@ -150,16 +160,16 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault(); note.textContent = 'Checking…';
       unlock(input.value).then(function (got) {
-        if (got === app || got === ALL) d.close(); else note.textContent = got ? APPS[got].name + ' is unlocked. That link is not for ' + A.name + '.' : 'That link is not active. Check that you copied all of it, or email hello@brunchlore.com.';
+        if (got && (got === app || got === B)) d.close(); else note.textContent = got ? 'That link unlocked ' + APPS[got].name + '. It is not for ' + A.name + '.' : 'That link is not active. Check that you copied all of it, or email hello@brunchlore.com.';
       }).catch(function () { note.textContent = 'We could not check that right now. Try again in a minute.'; });
     });
     var rest = h('div', {},
       h('ul', {}, ...A.perks.map(function (x) { return h('li', {}, x); })),
-      h('p', { class: 'lp-apart' }, h('b', {}, 'Web plans and App Store plans are separate.'), A.all ? ' This plan works on our websites only. It does not unlock any iPhone, iPad or Mac app, or a plugin, and an App Store plan does not unlock a website.' : ' This plan works on the website only. It does not unlock the iPhone or iPad app, and an App Store plan does not unlock the website.'),
+      h('p', { class: 'lp-apart' }, h('b', {}, 'Web plans and App Store plans are separate.'), A.bundle ? ' This plan works on these websites only. It does not unlock an iPhone, iPad or Mac app, or a plugin, and an App Store plan does not unlock a website.' : ' This plan works on the website only. It does not unlock the iPhone or iPad app, and an App Store plan does not unlock the website.'),
       h('div', { class: 'lp-plans' }, ...A.plans.map(function (p) {
         return h('a', { class: 'lp-buy', href: p.buy || null, rel: 'noopener' }, p.price + ' ' + p.per, h('small', {}, renews(p)));
       })),
-      A.all ? null : h('button', { class: 'lp-all', type: 'button', onclick: function () { open(ALL); } }, 'Every paid site, one plan', h('small', {}, APPS[ALL].plans.map(function (p) { return p.price + ' ' + p.per; }).join(' or ') + ', ' + A.name + ' included')),
+      B ? h('button', { class: 'lp-all', type: 'button', onclick: function () { open(B, '', true); } }, 'Bundle: ' + APPS[B].name, h('small', {}, APPS[B].plans.map(function (p) { return p.price + ' ' + p.per; }).join(' or '))) : null,
       h('p', { class: 'lp-small' }, A.free),
       h('p', { class: 'lp-small' }, 'You pay on Stripe’s secure page. The seller is Adventure, the company behind BrunchLore. Plans renew until you cancel, and sales tax may be added. ',
         h('a', { href: MANAGE, rel: 'noopener' }, 'Manage or cancel'), ' · ', h('a', { href: '/terms/#web-plans' }, 'Terms'), ' · ', h('a', { href: '/privacy/#web-plans' }, 'Privacy')),
@@ -167,7 +177,7 @@
     var d = h('dialog', { id: 'lore-plus', class: 'lore-plus', 'aria-labelledby': 'lp-h' },
       h('button', { class: 'lp-x', type: 'button', 'aria-label': 'Close', onclick: function () { d.close(); } }, '×'),
       h('h2', { id: 'lp-h' }, A.emoji + ' ' + A.name),
-      why ? h('p', {}, why) : null, A.grownups ? gate(A, rest) : null, rest);
+      why ? h('p', {}, why) : null, A.grownups && !passed ? gate(A, rest) : null, rest);
     d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
     d.addEventListener('close', function () { d.remove(); });
     // BricoLore's Compact view shows the studio in a frame, and Stripe's page does not open inside one.
