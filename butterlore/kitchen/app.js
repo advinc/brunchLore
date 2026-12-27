@@ -279,7 +279,7 @@
   let LORE = [];
   const loreFor = (id) => LORE.find((l) => l.recipes.includes(id));
   const loreTease = (id) => LORE.filter((l) => l.recipes.includes(id)).map((l) => `<a class="lore-t" href="/butterlore/breads/#${l.id}"><span>${esc(l.label || 'Loaf Lore')}</span>${esc(l.tease)} ›</a>`).join(' ');
-  const naanCard = () => `<a class="naan gloss shade" href="#recipe/garlic-naan">${photo('recipe:garlic-naan', true)}<span class="sp-k">Chef’s Special</span><b class="sp-t">Na’an Your Bread</b><span class="nn">Goes with the Made at Homie donuts. Naan is the Persian word for bread. Pan is bread in Spanish, and in Japanese it came from the Portuguese pão. Different roots, same loaf, and this one is a soft honey loaf from the oven.</span><span class="nn chef">Chef de Lore: “Let it cool before you slice it. I mean it.”</span></a><a class="lore-t" href="/butterlore/breads/"><span>Bread intended</span>Little breads of the world, and what their names mean ›</a>`;
+  const naanCard = () => `<a class="naan gloss shade" href="#recipe/naan-your-bread">${photo('recipe:naan-your-bread', true)}<span class="sp-k">Chef’s Special</span><b class="sp-t">Na’an Your Bread</b><span class="nn">Goes with the Made at Homie donuts. Naan is the Persian word for bread. Pan is bread in Spanish, and in Japanese it came from the Portuguese pão. Different roots, same loaf, and this one is a soft honey loaf from the oven.</span><span class="nn chef">Chef de Lore: “Let it cool before you slice it. I mean it.”</span></a><a class="lore-t" href="/butterlore/breads/"><span>Bread intended</span>Little breads of the world, and what their names mean ›</a>`;
   const greeting = () => `<a class="hello gloss sp" href="#fly/Made%20at%20Homie"><b>${hello()}</b><span class="sp-k">Chef’s Special</span><span class="sp-t">Made at Homie</span><span class="sp-p">${homiePun()}</span></a>${naanCard()}`;
   /* Classic: the app's own screens. Compact (compact.html): every part as a dropdown row. */
   const CLASSIC = document.documentElement.classList.contains('cl');
@@ -626,7 +626,7 @@
   async function start() {
     const get = (u, o) => fetch(u, o).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
     try {
-      Object.assign(D, await get('content/core.json?v=4'));
+      Object.assign(D, await get('content/core.json?v=5'));
       base = D.history; D.history = today_({ items: [] });
       kitchen = D.recipes.filter((r) => !r.alcohol); bar = D.recipes.filter((r) => r.alcohol);
       extras = window.BL_RECIPES.filter((r) => WEB_ONLY[r.id]).map((r) => {
@@ -640,7 +640,7 @@
       go();
       // Let the first screen finish before fetching the long text, unless this page needs it now.
       if (!NEEDS.includes(route)) await new Promise((ok) => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 1200 }) : setTimeout(ok, 300)));
-      const [more, daily] = await Promise.all([get('content/more.json?v=8'), get('/butterlore/history.json').catch(() => ({ items: [] }))]);
+      const [more, daily] = await Promise.all([get('content/more.json?v=9'), get('/butterlore/history.json').catch(() => ({ items: [] }))]);
       D.recipes.forEach((r) => Object.assign(r, more.recipes[r.id])); D.guides.forEach((g) => Object.assign(g, more.guides[g.id]));
       base.forEach((h) => { h.sources = more.history[h.title]; });
       const had = D.history.length; D.history = today_(daily);
