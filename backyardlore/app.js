@@ -109,7 +109,7 @@ V.home = () => {
   const spots = spotting(w);
   const i = t.sections.idr;
   return `<div class="planet" style="background-image:url('${BASE}img/planet.webp')"><small>PLANET BACKYARDLORE</small>
-    <div class="disp">Meet the neighbors <em>with tails.</em></div><p>Spot it, learn its story, log what you saw and send it to the people who count animals.</p></div>
+    <div class="disp">Meet the neighbors <em>with tails.</em></div><p>Spot it, learn its story, log what you saw and send it to the people who count animals. The guide starts with Florida; more regions are coming.</p></div>
   <div class="duo">${wxCard()}
     <div class="flip" role="button" tabindex="0" data-flip aria-label="Animal of the day: ${esc(t.common)}. Select to flip."><div class="in">
       <div class="fa"><img src="${photo(t.id)}" alt=""><span class="hint">Flip card</span><div><small>ANIMAL OF THE DAY</small><b>${esc(t.common)}</b><i>${esc(t.scientific)}</i></div></div>
@@ -153,7 +153,7 @@ V.guide = (st) => {
 function drawHits(st) {
   const f = st.q.trim().toLowerCase();
   const hits = A.filter(a => (!st.cat || a.category === st.cat) && (!f || [a.common, a.scientific, ...(a.aliases || [])].some(n => n.toLowerCase().includes(f))));
-  const ce = $('#cnt'); if (ce) ce.textContent = `${hits.length} of ${A.length} animals, all free`;
+  const ce = $('#cnt'); if (ce) ce.textContent = `${hits.length} of ${A.length} Florida animals, all free`;
   $('#hits').innerHTML = hits.length
     ? `<div class="grid">${hits.map(a => `<a class="tile" href="#/animal/${a.id}"><img src="${thumb(a.id)}" alt="" loading="lazy"><small>${a.category.toUpperCase()} ${pill(a)}</small><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i></a>`).join('')}</div>`
     : '<p class="mut">No animals match yet. Try another name.</p>';
