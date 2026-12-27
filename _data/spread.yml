@@ -150,7 +150,10 @@
   icon_dark: /assets/spread/brothlore-dark.png?v=2   # shown when the reader's device is in dark mode
   blurb: "Smells like a good story."
   url: /brothlore/
-  status: app_soon   # once Apple approves the app: status live, plus App Store and Website buttons like BoneLore
+  status: live
+  buttons:   # website menu only
+    - { label: "App Store", url: "https://apps.apple.com/us/app/brothlore/id6852015154" }
+    - { label: "Android + Chromebook", url: /brothlore/ }
 - id: beatlore
   kind: lore
   name: BeatLore

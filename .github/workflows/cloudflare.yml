@@ -4,6 +4,7 @@ name: Publish to Cloudflare
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -24,6 +25,8 @@ jobs:
         run: |
           export PATH="$GEM_HOME/bin:$PATH"
           bash hosting/build.sh
+      - name: Note which pages are live
+        run: python3 hosting/tell-search.py before
       - name: Publish
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -38,3 +41,5 @@ jobs:
           echo "::add-mask::$CLOUDFLARE_API_TOKEN"
           export CLOUDFLARE_API_TOKEN
           npx --yes wrangler@4.177.0 deploy
+      - name: Tell the search engines about new pages
+        run: python3 hosting/tell-search.py ${{ github.event_name == 'workflow_dispatch' && 'all' || 'after' }}

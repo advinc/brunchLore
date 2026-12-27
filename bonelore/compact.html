@@ -201,7 +201,7 @@
     <a class="site-only" href="/concierge/#math"><span>🧑‍🏫</span><b>Tutoring</b><small>Our first meet is free</small></a>
   </nav>
 
-  <p class="foot"><span class="site-only"><b><a href="https://apps.apple.com/us/app/bonelore/id6848616966" rel="noopener">Free on the App Store</a>.</b> <b>On Android or a Chromebook? Use it right here in your browser, for free.</b> </span>BoneLore is part of <a href="https://brunchlore.com/">BrunchLore™</a>. <a href="privacy/">Privacy</a> · <a href="support/">Help</a> · <a href="#welcome">How to use</a><span class="app-only"> · <a href="#crossroads">🪧 Crossroads · Sources</a></span> · Textbook links go to <a href="https://openstax.org/" rel="noreferrer">OpenStax</a>, free books from Rice University.</p>
+  <p class="foot"><span class="site-only"><b><a href="https://apps.apple.com/us/app/bonelore/id6848616966" rel="noopener">Free on the App Store</a>.</b> <b>On Android or a Chromebook? Use it right here in your browser, for free.</b> </span>BoneLore is part of <a href="https://brunchlore.com/">BrunchLore™</a>. <a href="/bonelore/calculators/">Calculator how-to</a> · <a href="privacy/">Privacy</a> · <a href="support/">Help</a> · <a href="#welcome">How to use</a><span class="app-only"> · <a href="#crossroads">🪧 Crossroads · Sources</a></span> · Textbook links go to <a href="https://openstax.org/" rel="noreferrer">OpenStax</a>, free books from Rice University.</p>
 </main>
 <button class="totop" id="toTop" type="button" aria-label="Back to top" hidden>↑</button>
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden>
@@ -233,7 +233,7 @@
 /* The page shows first, then the math engine loads, in order. A tap that comes in early is kept in the address and answered as soon as it is ready. */
 (function () {
   document.getElementById('go').onclick = function () { var q = document.getElementById('q').value.trim(); if (q && !window.BL_READY) location.hash = 'solve=' + encodeURIComponent(q); };
-  var files = ['lib/math.js', 'lib/katex.min.js', 'engine.js?v=21', 'data-books.js?v=21', 'data-content.js?v=21', 'data-wonders.js?v=21', 'img/people/list.js', 'crossroads.js?v=21', 'wonders.js?v=22', 'premium.js?v=23', 'data-game.js?v=21', 'game.js?v=23', 'data-daily.js?v=21', 'home-compact.js?v=4', 'app.js?v=24'];
+  var files = ['lib/math.js', 'lib/katex.min.js', 'engine.js?v=22', 'data-books.js?v=21', 'data-content.js?v=21', 'data-wonders.js?v=21', 'img/people/list.js', 'crossroads.js?v=21', 'wonders.js?v=22', 'premium.js?v=23', 'data-game.js?v=21', 'game.js?v=23', 'data-daily.js?v=21', 'home-compact.js?v=4', 'app.js?v=25'];
   function load() { files.forEach(function (f) { var s = document.createElement('script'); s.src = f; s.async = false; document.body.appendChild(s); }); }
   requestAnimationFrame(function () { setTimeout(load, location.hash.length > 1 ? 0 : 60); });
 })();

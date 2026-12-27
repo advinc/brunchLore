@@ -103,6 +103,26 @@ h1{font:600 28px/1.15 var(--head);margin:0;outline:0}
 .odd{font:600 34px/1.15 var(--head);text-align:center;margin:28px 0;overflow-wrap:anywhere}.mid{justify-content:center}
 .care{border:1px solid var(--line);border-top:3px solid var(--plate);border-radius:var(--r);padding:2px 16px 12px;margin-top:14px}.care p{margin:0 0 6px}.care a{color:var(--gold);font-weight:600}
 .bars{list-style:none;margin:0;padding:0}.bars li{display:grid;grid-template-columns:9em 1fr 2.5em;gap:8px;align-items:center;min-height:32px;font-size:15px}.track{height:8px;background:var(--soft)}.bars i{display:block;height:8px;background:var(--plate)}.bars b{text-align:right;font-weight:600}
+/* The three cards that open the iPhone app the first time. */
+.cards{position:fixed;inset:0;z-index:5;background:var(--page);display:flex;flex-direction:column;padding:calc(8px + env(safe-area-inset-top)) 0 calc(20px + env(safe-area-inset-bottom))}
+.cards .skip{align-self:flex-end;margin-right:20px}
+.deck{flex:1;display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none}.deck::-webkit-scrollbar{display:none}
+.card{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;overflow:hidden auto;display:flex;flex-direction:column;padding:0 28px}
+.card>div{margin:auto;width:100%;max-width:420px}.card h2{font:600 32px/1.12 var(--head);margin:26px 0 10px;text-wrap:balance}.card h2:focus{outline:0}.card p{margin:0 0 8px;font-size:17px}
+.scene{display:grid;gap:10px;font-weight:550}
+.scene>*{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:12px 16px}
+.scene mark{background:var(--plate);color:var(--on-plate);border-radius:3px;padding:2px 4px}
+.scene .via{display:flex;align-items:center;gap:12px;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.scene .via img{width:36px;height:36px;border-radius:8px}
+.scene .said{padding:0 0 0 16px;border-left:3px solid var(--plate);font:600 20px/1.2 var(--head);padding:14px 16px}
+.scene .step{border:0;background:none;padding:0;color:var(--muted);font-size:15px;font-weight:500}
+.scene .widget{justify-self:center;width:142px;height:142px;border-radius:24px;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold);display:flex;flex-direction:column;justify-content:center;gap:10px}.scene .widget b{font:500 15px/1.2 ui-rounded,var(--body);white-space:nowrap}.scene .widget i{height:5px;border-radius:3px;background:var(--gold)}
+.scene .typed{display:flex;align-items:center;justify-content:space-between;font-size:20px}.scene .typed svg{width:24px;height:24px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round}
+.scene .board{display:grid;gap:6px;background:var(--soft);padding:10px}.scene .board b{justify-self:center;background:var(--plate);color:var(--on-plate);border-radius:var(--r);padding:6px 14px}
+.scene .board span{display:flex;gap:4px;justify-content:center}.scene .board i{flex:0 1 32px;font-style:normal;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:4px;line-height:34px}
+.dots{display:flex;gap:8px;justify-content:center;margin:14px 0}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots .at{background:var(--plate);width:22px;border-radius:4px}
+.cards .big{margin:0 auto;width:calc(100% - 56px);max-width:420px}
+@media (min-width:700px) and (min-height:900px){.card>div{zoom:1.5}.cards .big{max-width:630px;min-height:60px;font-size:20px}}
+@media (max-height:620px){.scene .widget{width:104px;height:104px;border-radius:18px}.scene .widget{padding:8px 10px}.scene .widget b{font-size:12px}.card h2{font-size:25px;margin:14px 0 6px}.card p{font-size:15px;margin-bottom:5px}.scene{gap:6px}.scene>*{padding:8px 12px}.scene .said{font-size:17px;padding:9px 12px}.dots{margin:8px 0}}
 /* The small window on a Mac. */
 @media (max-height:560px) and (max-width:480px){.top img{width:30px;height:30px;border-radius:7px}.top b{font-size:18px}.top small{display:none}.tabs{margin-top:4px}.work{padding-top:12px;gap:10px}}
 /* Computers and wide tablets: a black panel on the left, the work on the right. */
@@ -178,6 +198,9 @@ h1{font:600 28px/1.15 var(--head);margin:0;outline:0}
   <p class="gap">Each match says if it is registered, pending (applied for) or closed (filed before and ended).</p>
   <h2>Before you use a name</h2>
   <p>This is a search of the US register, not legal clearance. A similar name can block yours too, and a business can have rights in a name it never registered. Ask a trademark lawyer to check your final name before you put money into it.</p>
+  <h2>On other web pages</h2>
+  <p>BilkLore for Chrome checks a name on any page you’re reading. Highlight the name, right-click and choose Check. It’s free for 3 new names a day.</p>
+  <p class="gap"><a href="https://chromewebstore.google.com/detail/bilklore/iohgnidpngcejijnghaajfbljkapbjgc">Add BilkLore to Chrome</a></p>
   <h2>What’s free</h2>
   <p>You get 3 free uses a day on this page. Checking a name, picture or jingle is one use, and so is opening a tool. An answer comes with its links. The app, which is coming soon, has the same. Plus in the app takes the daily limit off.</p>
   <h2>What happens to the names you type</h2>

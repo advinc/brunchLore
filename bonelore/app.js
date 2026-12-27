@@ -292,11 +292,11 @@
     window.addEventListener('resize', draw);
     return { draw };
   }
-  function fnOf(expr, v = 'x') { const c = math_.parse(expr).compile(); return (x) => { const s = {}; s[v] = x; const r = c.evaluate(s); return typeof r === 'number' ? r : NaN; }; }
+  function fnOf(expr, v = 'x') { return (x) => E.evalReal(expr, { [v]: x }); }
   const math_ = window.math;
   function plotFor(r, q) {
     try {
-      const s = E.normalize(q).replace(/^(solve|simplify|expand|factor)\s*:?\s*/i, '');
+      const s = r.src || E.normalize(q).replace(/^(solve|simplify|expand|factor)\s*:?\s*/i, '');
       let fns = [], cap = '', points = [];
       const roots = r.check && r.check.type === 'roots' ? r.check.roots : [];
       if (['linear', 'quadratic', 'polynomial', 'exponential', 'numeric', 'rational', 'inequality'].includes(r.kind)) {
@@ -624,12 +624,12 @@
   const close = (a, b) => typeof a === 'number' && typeof b === 'number' && Math.abs(a - b) <= 1e-6 * (1 + Math.abs(a) + Math.abs(b));
   function subIn(expr, scope) {
     let out = expr;
-    Object.keys(scope).forEach((k) => { out = out.replace(new RegExp(`(?<![A-Za-z])${k}(?![A-Za-z])`, 'g'), `(${nfmt(scope[k])})`); });
+    Object.keys(scope).forEach((k) => { out = out.replace(new RegExp(`(^|[^A-Za-z])\\(${k}\\)`, 'g'), `$1${k}`).replace(new RegExp(`(?<![A-Za-z])${k}(?![A-Za-z])`, 'g'), `(${nfmt(scope[k])})`); });
     return out.replace(/\s+/g, ' ').trim();
   }
-  const ev = (expr, scope) => { const v = MJ.evaluate(expr, scope || {}); return typeof v === 'number' ? v : (v && v.re !== undefined && Math.abs(v.im) < 1e-9 ? v.re : MJ.number(v)); };
+  const ev = (expr, scope) => { const v = MJ.evaluate(expr, scope || {}); return typeof v === 'number' ? v : (v && v.re !== undefined ? (Math.abs(v.im) < 1e-9 ? v.re : E.evalReal(expr, scope)) : MJ.number(v)); };
   function proofRows(q, r) {
-    const c = r.check; const src = E.normalize(q); const rows = [];
+    const c = r.check; const src = r.src || E.normalize(q); const rows = [];
     if (!c) return rows;
     if (c.type === 'roots' && /^[^=<>]+=[^=<>]+$/.test(src) && !/\bfor\b|\bwhen\b/.test(src)) {
       const [L, R] = src.split('=');
@@ -639,7 +639,7 @@
       });
     } else if (c.type === 'point') {
       const sc = Object.fromEntries(c.vars.map((v, i) => [v, c.values[i]]));
-      src.split(',').forEach((eq) => { const [L, R] = eq.split('='); if (R === undefined) return; const a = ev(L, sc), b = ev(R, sc);
+      src.split(/,|;|\band\b/).forEach((eq) => { const [L, R] = eq.split('='); if (R === undefined) return; const a = ev(L, sc), b = ev(R, sc);
         rows.push({ ok: close(a, b), label: `Check ${eq.trim()}`, lines: [`${subIn(L, sc)} = ${nfmt(a)}, and the right side is ${nfmt(b)}`], calc: subIn(L, sc) }); });
     } else if (c.type === 'ineq') {
       const m = src.match(/^(.+?)(<=|>=|<|>)(.+)$/); if (!m) return rows;
@@ -657,9 +657,9 @@
       rows.push({ ok: Math.abs(slope - fromAns) < 1e-4 * (1 + Math.abs(slope)), label: `Measure the slope at x = ${x0}`, lines: [`Slope of the original curve, measured: about ${nfmt(+slope.toFixed(5))}`, `The answer at x = ${x0}: ${nfmt(+fromAns.toFixed(5))}`], calc: `(${subIn(f, { x: x0 + 0.00001 })} - ${subIn(f, { x: x0 - 0.00001 })}) / 0.00002` });
     } else if (c.type === 'equiv' && r.answerText) {
       const vars = c.vars && c.vars.length === 1 ? c.vars : null; if (!vars) return rows;
-      const ans = r.answerText;
+      const ans = E.normalize(r.answerText);
       [2, -1, 3].forEach((x) => { const sc = { [vars[0]]: x }; const a = ev(c.expr, sc), b = ev(ans, sc);
-        rows.push({ ok: close(a, b), label: `Try ${vars[0]} = ${x} in both`, lines: [`Original: ${nfmt(a)}`, `Answer ${ans}: ${nfmt(b)}`], calc: subIn(ans, sc) }); });
+        rows.push({ ok: close(a, b), label: `Try ${vars[0]} = ${x} in both`, lines: [`Original: ${nfmt(a)}`, `Answer ${r.answerText}: ${nfmt(b)}`], calc: subIn(ans, sc) }); });
     } else if (c.type === 'antiderivative') {
       const F = r.answerText.replace(/\+\s*C\s*$/, ''); const d = MJ.derivative(F, c.v);
       [1.3, 2.1].forEach((x) => { const sc = { [c.v]: x }; const a = d.evaluate(sc), b = ev(c.integrand, sc);
@@ -671,7 +671,7 @@
         const a = ev(di[1]), b = ev(di[2]), n = 1000, hs = (b - a) / n; let sum = 0;
         for (let i = 0; i <= n; i++) { const w = i === 0 || i === n ? 1 : i % 2 ? 4 : 2; sum += w * ev(di[3], { [di[4]]: a + i * hs }); }
         const est = sum * hs / 3;
-        rows.push({ ok: close(+est.toFixed(6), +c.value.toFixed(6)), label: 'Add up the area in 1,000 thin slices', lines: [`Area by slices (Simpson's rule): about ${nfmt(+est.toFixed(6))}`, `The answer: ${nfmt(+c.value.toFixed(6))}`] });
+        if (isFinite(est)) rows.push({ ok: Math.abs(est - c.value) <= 1e-4 * (1 + Math.abs(c.value)), label: 'Add up the area in 1,000 thin slices', lines: [`Area by slices (Simpson's rule): about ${nfmt(+est.toFixed(6))}`, `The answer: ${nfmt(+c.value.toFixed(6))}`] });
       } else if (wh) {
         const sc = { [wh[2]]: ev(wh[3]) }; const v = ev(wh[1], sc);
         rows.push({ ok: close(v, c.value), label: 'Work it out again in one go', lines: [`${subIn(wh[1], sc)} = ${nfmt(v)}`], calc: subIn(wh[1], sc) });
@@ -703,7 +703,7 @@
         const numbered = all.filter((x, j) => new RegExp(`^${j + 1}\\.`).test(x)).length >= Math.min(2, all.length);
         return numbered ? l.replace(new RegExp(`^${i + 1}\\.\\s*`), '') : l.replace(/^[0-9]{1,3}\.\s+/, '');
       })
-      .map((l) => E.normalize(l).replace(/\s{2,}/g, ' ').trim());
+      .map((l) => E.clean(l).replace(/\s{2,}/g, ' ').trim());
   }
   function showPhotoText(lines, how) {
     const box = $('#photoOut'); box.innerHTML = '';
