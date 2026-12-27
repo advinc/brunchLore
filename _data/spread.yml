@@ -5,7 +5,7 @@
 # To add a new -lore: copy a block, give it a new id, and push.
 #   status: live (page is up), app_soon (page is up, app is in publishing), soon (no page yet: shown, not linked)
 #   url: leave empty until the page exists. Paths starting with / are on brunchlore.com.
-#   blurb: for an app, only its App Store subtitle, word for word (Yessi, 2026-12-26)
+#   blurb: for an app, only its App Store subtitle, word for word
 #   kind: lore (a sister site) or brunchlore (BrunchLore's own app or social links; apps show only lore + instagram)
 #   buttons, web_label: website only (never in spread.json, so Android wording stays out of the iPhone apps)
 #   hidden: true keeps it off every list (for names that are still a secret)
