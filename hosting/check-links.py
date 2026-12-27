@@ -9,6 +9,8 @@ HOME = "https://brunchlore.com"
 OURS = ["/", "/privacy/", "/terms/", "/support/", "/license/", "/plus/", "/plus/design/", "/manage/", "/whats-new/", "/apps/",
         "/feed.json", "/spread.json", "/bleeplore/canva-walkthrough.mp4", "/bleeplore/figma-walkthrough.mp4"]
 STORES = re.compile(r"https://(?:apps\.apple\.com|chromewebstore\.google\.com|buy\.stripe\.com|billing\.stripe\.com/p/login|shop\.brunchlore\.com/product)/[\w./%-]*[\w%-]")
+# Apps Apple has not released yet: their links answer 404 on purpose. Take an app out of here once it is live.
+NOT_OUT = {"https://apps.apple.com/app/id6848423836": "BloomLore"}
 UA = {"User-Agent": "Mozilla/5.0 (compatible; BrunchLore link check)"}
 
 files = [f for f in subprocess.check_output(["git", "ls-files"], text=True).split("\n") if f.endswith((".html", ".md", ".js", ".yml"))]
@@ -27,6 +29,8 @@ def check(url):
                 return "ok", url, r.status
         except urllib.error.HTTPError as e:
             why = e.code
+            if url in NOT_OUT and e.code == 404:
+                return "soon", url, f"{NOT_OUT[url]} is not out yet"
             if e.code in (404, 410):
                 return "broken", url, why
         except Exception as e:
@@ -37,7 +41,7 @@ def check(url):
 
 with concurrent.futures.ThreadPoolExecutor(6) as pool:
     results = list(pool.map(check, sorted(links)))
-for kind, title in (("broken", "Broken"), ("unsure", "Not checked (the site turned the checker away)")):
+for kind, title in (("broken", "Broken"), ("unsure", "Not checked (the site turned the checker away)"), ("soon", "Waiting for Apple")):
     rows = [f"- {u} ({w})" for k, u, w in results if k == kind]
     if rows:
         print(f"**{title}**\n" + "\n".join(rows) + "\n")
