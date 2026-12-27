@@ -43,6 +43,8 @@ A creator plan lets you reuse those cards in your own work, with credit to Brunc
 - **The facts.** We check every card, and we fix mistakes on the card itself. Pictures and quotes that belong to someone else stay theirs.
 - **Something wrong?** Email [hello@brunchlore.com](mailto:hello@brunchlore.com).
 
+Host a trivia night? Try [ten free questions]({{ '/license/sample/' | relative_url }}) first.
+
 Just want the card of the day on your site? That part is free. Grab the [free widget]({{ '/widget/' | relative_url }}).
 
 </section>

@@ -100,7 +100,12 @@
   icon_dark: /assets/spread/bilklore-dark.png   # shown when the reader's device is in dark mode
   blurb: "Salty since 1790. Checks names against US trademarks"
   url: /bilklore/
-  status: app_soon
+  status: live
+  button_color: "#8FB4E3"   # website menu only: its dark accent would hide the button text
+  buttons:   # website menu and home page only
+    - { label: "App Store", url: "https://apps.apple.com/us/app/bilklore/id6851873658" }
+    - { label: "Chrome Web Store", url: "https://chromewebstore.google.com/detail/bilklore/iohgnidpngcejijnghaajfbljkapbjgc" }
+    - { label: "Android + Chromebook", url: /bilklore/ }
 - id: backyardlore
   kind: lore
   name: BackyardLore
