@@ -119,3 +119,13 @@ body::before,body:not([data-tab=today]) main::before{display:none!important}.cov
 @media (min-width:760px){body[data-tab] .bl-home.bl-home{margin:2px 0 0 6px;border-radius:22px;background:var(--card);color:var(--ink)}}
 @media (min-width:760px){.cover.cover{margin-top:-104px}}
 .tight main.rows{padding-bottom:1rem}.tight .opfoot{padding-bottom:9rem}
+
+/* ---- the welcome and the walkthrough ---- */
+.bw .hello img{flex:none;width:72px;height:72px;border-radius:17px}.bw .does{margin:0;padding-left:1.25rem;display:grid;gap:4px}.bw .btn.quiet{background:var(--bz);color:var(--bi)}
+.tour{position:fixed;z-index:40;top:auto;left:0;right:0;width:min(30rem,calc(100vw - 20px));max-height:56dvh;margin:0 auto;padding:14px 16px;overflow-y:auto;border:2px solid var(--b-navy);border-radius:20px;background:var(--bk);color:var(--bi);box-shadow:0 10px 34px rgba(0,0,0,.35);font:400 1rem/1.42 var(--sans,system-ui,sans-serif)}
+.bw.tour h2{margin:2px 0 4px;font:700 1.1875rem/1.25 var(--sans,system-ui,sans-serif);letter-spacing:0;text-transform:none;color:var(--bi)}.tour h2:focus,.hello h3:focus{outline:none}.tour p{margin:0}.tour .row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px}
+.lit{outline:3px solid var(--b-gold)!important;outline-offset:4px;border-radius:12px;scroll-margin:84px 0 0}
+.touring main{padding-bottom:calc(var(--tour,240px) + 130px)!important}html:has(.touring){scroll-padding-bottom:calc(var(--tour,240px) + 90px)}.touring .r[open]>.in{padding-bottom:var(--tour,240px)}
+.tight .tour{max-height:50dvh;padding:10px 12px}.tight .lit{scroll-margin-top:10px}
+@media (forced-colors:active){.tour{border-color:CanvasText}.lit{outline-color:Highlight!important}}
+@media print{.tour{display:none}}
