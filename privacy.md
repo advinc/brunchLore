@@ -12,7 +12,7 @@ description: "BrunchLore privacy policy: the site does not use cookies, analytic
 
 This one policy covers the BrunchLore website and every app published under BrunchLore. Each app has its own section, so you can go straight to the one you use.
 
-**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [Trivia](#trivia) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BackyardLore](#backyardlore) · [BodyLore](#bodylore) · [BricoLore](#bricolore) · [BleepLore](#bleeplore) · [BilkLore](#bilklore) · [Plus in design tools](#design-plus) · [BrothLore](#brothlore) · [b'ironyLore](#bironylore) · [Children](#children) · [Contact](#contact)
+**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [Trivia](#trivia) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BackyardLore](#backyardlore) · [BodyLore](#bodylore) · [BricoLore](#bricolore) · [BleepLore](#bleeplore) · [BilkLore](#bilklore) · [Plus in design tools](#design-plus) · [BrothLore](#brothlore) · [b'ironyLore](#bironylore) · [BeatLore](#beatlore) · [Children](#children) · [Contact](#contact)
 
 ## The short version {#short-version}
 
@@ -383,6 +383,16 @@ b'ironyLore is a web page [on this site](/bironylore/), an app for iPhone, iPad,
 - **Sharing:** the share picture is made on your device and goes only where you send it.
 - **The daily reminder (optional):** your iPhone, iPad or Mac shows it by itself. Nothing is sent to us.
 - **b'ironyLore Plus** is an optional subscription. In the app, Apple takes the payment and we never see your payment details. On the web it is bought through Stripe, as [Plus on the web](#web-plans) explains. In Canva, Adobe Express and Figma, the add-on asks our payment checker whether you have Plus. It sends a random number, or in Canva a scrambled form of your Canva user ID, and nothing you typed.
+
+## BeatLore on the web {#beatlore}
+
+This part is about [BeatLore's page on this site](/beatlore/). The iPhone, iPad and Mac app has [its own page](/beatlore/privacy/). BeatLore does not need an account, show ads, use analytics or track you.
+
+- **Your videos, hums and recordings** stay on your device. The page blocks itself from sending anything out, and we never receive what you make.
+- **Camera and microphone** are used only while you record or play a game that watches or listens, and only after your browser asks you.
+- **Kept in your browser:** your saved hums and routines, scores, settings, the free uses you have left, and BeatLore's own files if you choose to use it without internet. Clearing your browser's data for brunchlore.com removes them, so save what you want to keep.
+- **Sharing:** a share code holds only notes, patterns and scores, never a voice or a video. It goes only where you send it.
+- **Full BeatLore** is an optional plan, bought on Stripe's page. We never see your full card number. Your browser then sends its receipt code to our checker about once a day, as [Plus on the web](#web-plans) explains. To cancel or ask for a refund, use the [manage your plan](/manage/) page.
 
 ## Links to other sites {#links}
 
