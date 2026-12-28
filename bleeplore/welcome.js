@@ -62,7 +62,11 @@
     if (card) stop(false);
     let start = false; const seen = () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} };
     const title = el('h2', { id: 'wel-title', tabIndex: -1, textContent: 'Welcome to BleepLore' });
-    const box = el('dialog', { className: 'wel' }, el('img', { src: '/bleeplore/img/icon.png', alt: '', width: 72, height: 72 }), title,
+    // A small scene of what BleepLore does. The words below say the same, so screen readers skip it.
+    const pic = el('div', { className: 'wel-pic' }, el('img', { src: '/bleeplore/img/icon.png', alt: '', width: 72, height: 72 }),
+      el('div', { className: 'wel-chat' }, el('p', {}, 'What a load of ', el('i'), '!'), el('p', {}, 'What a load of ', el('mark', { textContent: 'sourdough' }), '!')));
+    pic.setAttribute('aria-hidden', 'true');
+    const box = el('dialog', { className: 'wel' }, pic, title,
       el('p', { textContent: 'BleepLore swaps curse words on websites and AI chats for brunch words, emojis, food puns or a Bible verse. It can mute them on YouTube, too.' }),
       el('p', { textContent: 'On this page, you can try it on a pretend chat. What you type there stays on this page.' }),
       el('div', { className: 'wel-go' }, button('Take the walkthrough', 'main', () => { start = true; seen(); box.close(); }), button('Skip', '', () => { seen(); box.close(); })),
