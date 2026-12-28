@@ -1,16 +1,68 @@
 {
   "name": "BloomLore",
   "short_name": "BloomLore",
-  "description": "A plant guide: care, harvest, chemistry, history and lore.",
+  "description": "Your garden on your phone: daily tasks, care plans, a care log, health checks, and the history and lore of 103 plants.",
   "id": "/bloomlore/",
   "start_url": "/bloomlore/",
   "scope": "/bloomlore/",
   "display": "standalone",
-  "background_color": "#0F1611",
-  "theme_color": "#2D6446",
+  "background_color": "#EEF1EA",
+  "theme_color": "#EEF1EA",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "lifestyle",
+    "education"
+  ],
+  "shortcuts": [
+    {
+      "name": "Log care",
+      "url": "/bloomlore/#/log",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Add a plant",
+      "url": "/bloomlore/#/add",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Health check",
+      "url": "/bloomlore/#/health",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }
