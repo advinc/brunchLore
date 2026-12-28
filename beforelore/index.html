@@ -698,8 +698,9 @@ function said(k){const src=real||S,ps=Object.values(src.projects).filter(p=>p.id
  return ps.flatMap(p=>{const v=k.split('.').reduce((o,q)=>Array.isArray(o)?o.map(z=>z?.[q]):o?.[q],p);return Array.isArray(v)?v:[v]})}
 function ideas(x){const k=keyOf(x),v=x.value.trim().toLowerCase(),long=x.tagName==='TEXTAREA';if(k==='ask')return NOTES.map(n=>n[0]).filter(q=>v&&q.toLowerCase()!==v&&v.split(/\s+/).every(w=>q.toLowerCase().includes(w))).slice(0,4);
  const all=[...new Set([...said(k).reverse(),...(SG[k]||[])].map(q=>String(q||'').trim()).filter(q=>q&&q.length<90))];return all.filter(q=>{const l=q.toLowerCase();return l!==v&&(!v||l.startsWith(v)||(!long&&l.split(/\s+/).some(w=>w.startsWith(v))))}).slice(0,3)}
+/* These buttons stand inside the label of their box. Safari then reads the label's words for them, unless they carry their own name. */
 function showSug(x){const w=x.closest('.lv');if(!w)return;let d=w.querySelector('.sug');const a=ideas(x);if(!a.length)return d?.remove();if(!d){d=document.createElement('div');d.className='sug';d.setAttribute('role','group');d.setAttribute('aria-label','Suggestions');w.append(d)}
- d.innerHTML=a.map(q=>`<button type="button" data-sug>${esc(q)}</button>`).join('')}
+ d.innerHTML=a.map(q=>`<button type="button" data-sug aria-label="${esc(q)}">${esc(q)}</button>`).join('')}
 function useSug(b){const x=b.closest('.lv').querySelector('input,textarea');x.value=b.textContent;b.parentNode.remove();x.focus();x.dispatchEvent(new Event('input',{bubbles:true}));if(x.id==='askq')return askNow(x.value);x.dispatchEvent(new Event('change',{bubbles:true}))}
 document.addEventListener('focusin',e=>{if(e.target.matches?.(TXT)&&e.target.id!=='askq')showSug(e.target)});
 document.addEventListener('input',e=>{if(e.target.matches?.(TXT))showSug(e.target)});

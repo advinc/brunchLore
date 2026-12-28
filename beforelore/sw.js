@@ -1,5 +1,5 @@
 /* BeforeLore offline copy. Keeps the app's own files in this browser so it works without a connection. */
-const CACHE = 'beforelore-58637682';
+const CACHE = 'beforelore-f3d8b058';
 const FILES = ["./", "fonts/HankenGrotesk.ttf", "fonts/JosefinSans.ttf", "fonts/fonts.css", "img/apple-touch-icon.png", "img/brunchlore.webp", "img/icon-192.png", "img/icon-512.png", "img/icon-dark-192.png", "img/icon-maskable-512.png", "manifest.webmanifest", "photos/ask.webp", "photos/dates.webp", "photos/improve.webp", "photos/large/ask.webp", "photos/large/dates.webp", "photos/large/project.webp", "photos/large/proof.webp", "photos/large/sam.webp", "photos/large/settings.webp", "photos/large/tickets.webp", "photos/project.webp", "photos/proof.webp", "photos/sam.webp", "photos/settings.webp", "photos/tickets.webp", "privacy/", "support/"];
 const WAIT_MS = 2500;
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
