@@ -497,7 +497,7 @@
       `<div class="pills" style="margin-top:14px"><button class="btn" style="--c:${C.herb}" data-act="shoprecipe" data-v="missing"${missing ? '' : ' disabled'}>🛒 ${missing ? 'Add ' + missing + ' missing to my list' : 'You have everything'}</button><button class="btn soft" style="--c:${C.herb}" data-act="shoprecipe" data-v="all">Add it all</button></div>`;
     const mainC = l.color;
     return `<header class="hero gloss${pic(key) ? ' shade' : ' solid'}" style="--c:${mainC}">${photo(key, true)}<div class="bar"><div>${back()}</div><div><button class="round" data-act="share" aria-label="Share">⇪</button><button class="round" data-act="heart" aria-pressed="${saved}" aria-label="Save this recipe">${saved ? '💛' : '♡'}</button></div></div>${pic(key) ? '' : `<span class="em" aria-hidden="true">${l.emoji}</span>`}<h1>${esc(r.title)}</h1><span class="pills">${pill('🕐 ' + mins(r.minutes))}${pill(look(r.cuisine).emoji + ' ' + r.cuisine)}${(r.diets || []).slice(0, 2).map((d) => pill('🌿 ' + d)).join('')}</span></header>${credit(key)}<p class="ownph"><label class="chip">📷 ${OWN[r.id] ? 'Change my photo' : 'Use my photo'}<input type="file" accept="image/*" data-change="ownphoto" hidden></label>${OWN[r.id] ? '<button class="chip" data-act="ownreset">↩ Back to the original photo</button><small>Your photo stays in this browser on this device.</small>' : ''}</p>
-      <div class="stack tight recipe">${r.summary ? `<p>${esc(r.summary)}</p>` : ''}${loreTease(r.id)}
+      <div class="stack tight recipe">${r.summary ? `<p>${esc(r.summary)}</p>` : ''}${r.joke ? `<p><em>Chef de Lore: “${esc(r.joke)}”</em></p>` : ''}${loreTease(r.id)}
       <div class="cookbar"><button class="btn wide" style="--c:${mainC}" data-act="cookmode">🔥 Let's cook, step by step</button></div>
       ${card('Ingredients', '🧺', C.herb, ing)}
       ${card('Steps', '👩‍🍳', C.tomato, `<ol class="steps" style="--c:${C.tomato}">${r.steps.map((s, i) => `<li><span class="num" aria-hidden="true">${i + 1}</span><div>${esc(s.text)}${s.timerMinutes ? `<br><button class="chip" style="--c:${C.tangerine};margin-top:6px" data-act="timer" data-v="${s.timerMinutes}">⏱ ${s.timerMinutes} min</button>` : ''}</div></li>`).join('')}</ol>`)}
@@ -552,7 +552,7 @@
     const group = (p) => {
       const here = list.filter((n) => info(n).loc === p); if (!here.length) return '';
       const key = 'pantry:' + p, open = isOpen(key, false), col = PLACE[p][1];
-      return `<section style="--c:${col}"><button class="shelfhead" style="width:100%;margin:0 0 6px;min-height:44px" data-act="shelf" data-v="${p}" aria-expanded="${open}"><h2 style="flex:none">${PLACE[p][0]} ${p}</h2><span class="n" style="font:900 1.125rem var(--round);color:color-mix(in srgb,var(--c) 80%,#000)">${here.length}</span>${open ? '' : `<span class="peek" aria-hidden="true">${Array.from(new Set(here.map((n) => foodEmoji(n, p)))).slice(0, 5).map((e) => `<span>${e}</span>`).join('')}</span>`}<span class="chev${open ? ' up' : ''}" aria-hidden="true">⌄</span></button>${open ? `<div class="rows two cap">${here.map(pantryRow).join('')}</div>` : ''}</section>`;
+      return `<section style="--c:${col}"><button class="shelfhead" style="width:100%;margin:0 0 6px;min-height:44px" data-act="shelf" data-v="${p}" aria-expanded="${open}"><h2 style="flex:none">${PLACE[p][0]} ${p}</h2><span class="n" style="font:900 1.125rem var(--round);color:color-mix(in srgb,var(--c) 45%,var(--ivory))">${here.length}</span>${open ? '' : `<span class="peek" aria-hidden="true">${Array.from(new Set(here.map((n) => foodEmoji(n, p)))).slice(0, 5).map((e) => `<span>${e}</span>`).join('')}</span>`}<span class="chev${open ? ' up' : ''}" aria-hidden="true">⌄</span></button>${open ? `<div class="rows two cap">${here.map(pantryRow).join('')}</div>` : ''}</section>`;
     };
     return pantryBar(`<button class="round fill" data-act="addfood" aria-label="Add food">+</button>`) + `<div class="stack tight">
       <div class="counts" style="grid-template-columns:repeat(3,1fr)">${stat(list.length, 'in stock', '🧺', C.herb, 'data-act="addfood"')}${stat(useSoon(3).length, 'use soon', '⏰', C.tomato, 'data-act="to" data-v="ideas"')}${stat(S.shop.filter((x) => !x.d).length, 'to buy', '📝', C.tangerine, 'data-act="to" data-v="list"')}</div>
@@ -721,7 +721,7 @@
       go();
       // Let the first screen finish before fetching the long text, unless this page needs it now.
       if (!NEEDS.includes(route)) await new Promise((ok) => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 1200 }) : setTimeout(ok, 300)));
-      const [more, daily] = await Promise.all([get('content/more.json?v=11'), get('/butterlore/history.json').catch(() => ({ items: [] }))]);
+      const [more, daily] = await Promise.all([get('content/more.json?v=12'), get('/butterlore/history.json').catch(() => ({ items: [] }))]);
       D.recipes.forEach((r) => Object.assign(r, more.recipes[r.id])); D.guides.forEach((g) => Object.assign(g, more.guides[g.id]));
       base.forEach((h) => { h.sources = more.history[h.title]; });
       const had = D.history.length; D.history = today_(daily);

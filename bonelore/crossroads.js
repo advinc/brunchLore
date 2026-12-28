@@ -64,8 +64,6 @@ SOFTWARE.`;
         use: 'The math wonders, book lists, videos, research links and calculator guides can update from brunchlore.com/bonelore/data/ between app versions.' },
       { name: 'Apple Game Center', url: 'https://developer.apple.com/game-center/',
         use: 'Achievements and leaderboards, only when you sign in to Game Center.' },
-      { name: 'Apple App Store', url: 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
-        use: 'The Game Night Pass subscription, through Apple\u2019s own sheet.' },
     ] },
     { title: 'Open-source code', items: [
       { name: 'KaTeX', url: 'https://katex.org/',

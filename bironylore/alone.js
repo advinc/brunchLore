@@ -17,7 +17,7 @@ const nameOf = (id) => (id === "home" ? "The School of Athens, by Raphael" : SCE
 let now = wall.dataset.art; // The painting on the wall.
 let shape = 1.5;
 let told;
-/** Settles once the words have come out, or right away if somebody came for something in particular. */
+/** Settles once the words have come out, with the painting that was up, or right away if somebody came for something in particular. */
 export const woken = new Promise((done) => { told = done; });
 
 const frame = () => parseFloat(getComputedStyle(box, "::after").borderTopWidth) || 16;
@@ -93,7 +93,7 @@ async function wake() {
   box.style.setProperty("--art", `${tall}px`);
   setTimeout(() => {
     root.classList.add("woken");
-    told(); // Before the page is uncovered, so the welcome cards come up without a flash of it.
+    told(now); // Before the page is uncovered, so the welcome cards come up without a flash of it.
     setTimeout(() => {
       root.classList.remove("alone", "waking", "woken");
       (document.getElementById("rail") ?? document.getElementById("title"))?.focus({ preventScroll: true });

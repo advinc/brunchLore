@@ -27,7 +27,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' font-size='26' font-family='Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif'%3E%3Ctext x='14' y='44' transform='rotate(-14 30 34)'%3E%F0%9F%A5%95%3C/text%3E%3Ctext x='150' y='34' transform='rotate(12 160 26)'%3E%F0%9F%8D%B3%3C/text%3E%3Ctext x='86' y='112' transform='rotate(-8 96 100)'%3E%F0%9F%A7%81%3C/text%3E%3Ctext x='212' y='118' transform='rotate(16 222 108)'%3E%F0%9F%8D%8B%3C/text%3E%3Ctext x='20' y='176' transform='rotate(10 30 166)'%3E%E2%98%95%3C/text%3E%3Ctext x='150' y='190' transform='rotate(-16 160 180)'%3E%F0%9F%8C%BF%3C/text%3E%3Ctext x='84' y='254' transform='rotate(6 94 244)'%3E%F0%9F%A5%90%3C/text%3E%3Ctext x='218' y='252' transform='rotate(-10 228 242)'%3E%F0%9F%8D%93%3C/text%3E%3C/svg%3E");
   background-size:280px 280px}
 
-a{color:var(--berry);font-weight:800;text-decoration-thickness:2px;text-underline-offset:3px}
+a{color:#b8255a;font-weight:800;text-decoration-thickness:2px;text-underline-offset:3px}
 a:hover{color:var(--tomato)}
 .cover .in,main,footer{max-width:960px;margin:0 auto}
 
@@ -153,3 +153,5 @@ footer{padding:10px 16px 18px}footer nav{gap:6px;margin-bottom:4px}
 .moment .era{color:#7d4a00}.stack .moment:nth-child(5n+2) .era{color:#9c1f4c}.stack .moment:nth-child(5n+3) .era{color:#1f6329}.stack .moment:nth-child(5n+4) .era{color:#17567d}.stack .moment:nth-child(5n+5) .era{color:#8a4200}
 /* Large letters: 21.25em is about 340px, and follows the text size picked on the device */
 @media (max-width:21.25em){.bl-bar .bl-home.bl-home{flex:none;font-size:0}.bl-bar .bl-view.bl-view{margin-right:5px}.bl-bar .bl-view.bl-view a{padding:0 8px;font-size:.75rem}.cover .in{flex-wrap:wrap}.cover h1,h1,h2,h3,p,summary{overflow-wrap:break-word}}
+/* Buttons on the orange header: less white behind white words. */
+.cover .chip,.cover .badge{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}

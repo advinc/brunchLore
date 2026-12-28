@@ -71,3 +71,7 @@ button.onclick = () => {
 less.addEventListener("change", () => { say(); tell(); });
 say();
 [...document.querySelectorAll(".legal")].at(-1)?.after(button);
+
+// Somebody getting around by keyboard sees a line around the gallery when it has the keyboard's attention. A tap or a click never brings it.
+addEventListener("keydown", () => document.documentElement.classList.add("keys"), true);
+addEventListener("pointerdown", () => document.documentElement.classList.remove("keys"), true);

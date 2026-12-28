@@ -19,7 +19,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BoneLore">
 <link rel="stylesheet" href="lib/katex.min.css" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="compact.css?v=9">
+<link rel="stylesheet" href="compact.css?v=10">
 <link rel="stylesheet" href="a11y.css?v=4">
 <link rel="stylesheet" href="welcome.css?v=1">
 <meta property="og:url" content="https://brunchlore.com/bonelore/">
@@ -174,7 +174,7 @@
 
   <section class="view" id="v-game">
     <h1>Math games</h1>
-    <p class="muted">Game night trivia for the whole family, a math race against a friend, and quick solo games from kindergarten to calculus. Scores stay on this device.</p>
+    <p class="muted">Game night trivia for the whole family, a math race against a friend, and quick solo games from kindergarten to calculus. <span id="gScores">Scores stay on this device.</span></p>
     <div id="gameBox"></div>
   </section>
 
@@ -214,7 +214,7 @@
 /* The page shows first, then the math engine loads, in order. A tap that comes in early is kept in the address and answered as soon as it is ready. */
 (function () {
   document.getElementById('go').onclick = function () { var q = document.getElementById('q').value.trim(); if (q && !window.BL_READY) location.hash = 'solve=' + encodeURIComponent(q); };
-  var files = ['lib/math.js', 'lib/katex.min.js', 'a11y.js?v=3', 'engine.js?v=22', 'data-books.js?v=22', 'data-content.js?v=22', 'data-wonders.js?v=21', 'img/people/list.js', 'crossroads.js?v=21', 'wonders.js?v=22', 'premium.js?v=23', 'data-game.js?v=21', 'game.js?v=25', 'data-daily.js?v=21', 'home-compact.js?v=5', 'app.js?v=30'];
+  var files = ['lib/math.js', 'lib/katex.min.js', 'a11y.js?v=3', 'engine.js?v=22', 'data-books.js?v=22', 'data-content.js?v=22', 'data-wonders.js?v=21', 'img/people/list.js', 'crossroads.js?v=22', 'wonders.js?v=22', 'premium.js?v=23', 'data-game.js?v=21', 'game.js?v=26', 'data-daily.js?v=21', 'home-compact.js?v=5', 'app.js?v=31'];
   function load() { files.forEach(function (f) { var s = document.createElement('script'); s.src = f; s.async = false; document.body.appendChild(s); }); }
   requestAnimationFrame(function () { setTimeout(load, location.hash.length > 1 ? 0 : 60); });
 })();
