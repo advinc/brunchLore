@@ -5,3 +5,18 @@ main.rows{max-width:760px;--cols:2}.rows:not(:has(>[open]))>.big{grid-column:1/-
 .in .lead{margin-bottom:8px}.in .player{max-width:420px;margin:0 auto 10px}
 main.op{max-width:900px;margin:0 auto;padding:10px 16px}@media(min-width:760px){main.op .folds{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;align-items:start}main.op .folds>[open]{grid-column:1/-1;order:-1}.demo{grid-template-columns:minmax(0,300px) minmax(0,1fr)}.modes{grid-template-columns:1fr 1fr}}
 @media(max-width:759px){#try .lead,#try .ck{display:none}#try .menu{display:contents}#try .chat{order:1}#try .own{order:2}}
+
+/* ---------- Classic's colors: the yellow page, and each row in the color of the Classic tab it lives in, with that tab's line icons, laid out the way BrothLore's Compact is ---------- */
+body:has(main.rows){background:#ffd54a}body:has(main.rows) .hero h1{letter-spacing:-.035em;font-weight:800}.opfoot{color:#4a3a14}
+main.rows .r{--op-b:0;border:0;background:#fffaf0;box-shadow:0 4px 14px rgba(43,38,34,.12);--op-r:18px;border-radius:18px;--op-soft:#5b4b33;--op-ink:#2b2622;--op-acc:#8a5a00;color:#2b2622}
+.r .em{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#ffd54a;color:#2b2622}.r .em svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.r .tx b{font-weight:800;letter-spacing:-.01em}
+main.rows #video{background:#2b2622;color:#fffaf0;--op-ink:#fffaf0;--op-soft:#ffe9a3;--op-acc:#ffd54a}
+main.rows :is(#own,#jar,#pin,#verses,#packs,#plus){background:#f6b8a0;--op-acc:#6b2f16}main.rows :is(#own,#jar,#pin,#verses,#packs,#plus) .em{background:#fffaf0}
+main.rows :is(#get,#private){background:#cfe3c4;--op-acc:#2f5a23}main.rows :is(#get,#private) .em{background:#fffaf0}
+main.rows .r>.in{padding-top:8px}main.rows :is(#own,#jar,#pin,#verses,#packs,#plus,#get,#private)>.in a{color:#5f3f00}
+.rows:not(:has(>[open]))>.big.big{color:#2b2622;--op-soft:#5b4b33}.rows:not(:has(>[open]))>#try.big{background:#fffaf0;--op-acc:#8a5a00}.rows:not(:has(>[open]))>#get.big{background:#cfe3c4;--op-acc:#2f5a23}
+@media(max-width:759px){.rows:not(:has(>[open]))>.half>summary{padding-left:8px;gap:9px}}
+main.rows:has(>.r[open]){display:flex;flex-wrap:wrap}.rows:has(>.r[open])>.r{flex:1 1 30%}.rows:has(>.r[open])>.r[open]{flex:1 0 100%}.rows:has(>.r[open])>.r:not([open]) .em{width:30px;height:30px}.rows:has(>.r[open])>.r:not([open]) .em svg{width:18px;height:18px}
+@media(min-width:760px){main.rows,.hero .in{max-width:1000px}.rows:has(>.r[open])>.r{flex-basis:9%}}
+.pk.pk{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding:3px 3px 8px}.pk.pk>li{flex:0 0 170px;margin:0}
+@media(forced-colors:active){main.rows .r{border:1px solid CanvasText}}

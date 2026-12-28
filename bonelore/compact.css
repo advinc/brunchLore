@@ -435,3 +435,9 @@ body[data-view]:not([data-view=solve]):not([data-view=more]) #hub:not(#x){grid-t
 /* larger text: everything wraps and the page scrolls */
 @media screen{.bigtext .banner.home{height:auto;min-height:118px}.bigtext .banner.home .tiles{position:absolute;inset:0}.bigtext .banner.home .btext{position:relative;inset:auto;padding:22px 16px 12px}.bigtext .ask>.row{flex-wrap:wrap}.bigtext .ask>.row .btn{white-space:normal;flex:1 1 100%}.hugetext .big #v-solve>.hero{clip-path:none}}
 @media print{.artcred{display:none!important}}
+
+/* One topic, one row: subjects, videos and links scroll sideways, so a card never sits alone on a second line. */
+#watchChips,#subjGrid,#watchFeed{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;gap:8px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:3px 3px 8px;justify-content:start}#watchChips{grid-auto-columns:max-content}#subjGrid{grid-auto-columns:150px}#watchFeed{grid-auto-columns:min(74vw,290px)}
+body[data-view]:not([data-view=solve]):not([data-view=more]) #hub#hub:not(#x){display:flex;flex-wrap:wrap}body[data-view]:not([data-view=solve]):not([data-view=more]) #hub#hub a{flex:1 1 22%}@media(min-width:760px){body[data-view]:not([data-view=solve]):not([data-view=more]) #hub#hub a{flex-basis:10%}}
+details.fold .fold-all{margin:2px 18px 6px}
+@media print{#watchChips,#subjGrid,#watchFeed{overflow:visible}}

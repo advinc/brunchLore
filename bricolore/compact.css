@@ -41,3 +41,7 @@ main .btn{display:inline-block;margin:2px 0 6px;padding:11px 20px;border-radius:
 :root.a11y-big .rows:has(>.r[open]){grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (prefers-contrast:more){:root{--muted:light-dark(#3C374E,#E2DCEE);--line:light-dark(#6B6578,#8F87A6)}.r,.sub{border-width:2px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* When one is open, the closed ones share each line evenly, so one never sits alone. */
+main.rows:has(>.r[open]){display:flex;flex-wrap:wrap}.rows:has(>.r[open])>.r{flex:1 1 22%}.rows:has(>.r[open])>.r[open]{flex:1 0 100%}@media(min-width:760px){.rows:has(>.r[open])>.r{flex-basis:11%}main.rows:not(:has(>.r[open])){grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rows>.r>summary{height:100%}.rows>.r[open]>summary{height:auto}
