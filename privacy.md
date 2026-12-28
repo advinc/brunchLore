@@ -8,7 +8,7 @@ description: "BrunchLore privacy policy: the site does not use cookies, analytic
 
 # Privacy policy
 
-*Last updated December 26, 2026*
+*Last updated December 27, 2026*
 
 This one policy covers the BrunchLore website and every app published under BrunchLore. Each app has its own section, so you can go straight to the one you use.
 
@@ -117,7 +117,7 @@ BloomLore shows traditional, historical and research information about plants. I
 
 Everything you write in BowerLore: children's first names or nicknames, grades, passport stamps and evidence notes, nature journal pages, field guide entries, dinners, recipes, your lore book, your wish list and your home state. It is saved in the app's own storage on your iPhone and is never sent to us or to anyone else.
 
-If you tap a microphone button to speak instead of typing, your words are turned into text on your device, and the sound is never saved or sent. Questions on the Ask page are answered on your device and are not saved or sent.
+In the iPhone and iPad app, if you tap a microphone button to speak instead of typing, your words are turned into text on your device, and the sound is never saved or sent. On the BowerLore website, your browser turns your speech into text, and some browsers send the sound to their own service, such as Google or Apple, to do that. BowerLore receives only the words. Questions on the Ask page are answered on your device and are not saved or sent.
 
 ### What leaves your device
 
@@ -277,7 +277,7 @@ BricoLore is a paper doll, sewing and crafts app for kids and families. It does 
 - **Designs** you make, your saved songs and your settings stay on your device. Deleting the app deletes them.
 - **Photos** you choose, for example a drawing for a "My own" character, are used on screen and stay on your device. BricoLore uses the camera or your photo library only when you pick a picture, and saves to Photos only when you ask.
 - **Files** you print, save or share, such as pattern PDFs, doll pictures and songs, go only where you send them with your device's share menu.
-- **Speech:** if you turn on the voice in the music studio, your device reads the words aloud itself. BricoLore does not use the microphone.
+- **Speech:** if you turn on the voice in the music studio, your device reads the words aloud itself. The BricoLore app does not use the microphone. The BricoLore website has a microphone button on its text boxes, and it works as described under "Voice typing" above.
 - **Runway contest with friends (optional):** if you choose to play with friends, BricoLore uses Apple's Game Center. Game Center shows your Game Center nickname to the friends you invite, or to people nearby you choose to play with. Only the outfits travel between players (which doll, clothes and colors), plus the stars each player gives. Photos, drawings and typed words are never sent. There isn't any chat. Your wins and the awards you earn can appear in Game Center. Game Center is run by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/), and grown-ups can limit or turn off multiplayer games for a child in Screen Time. Playing on the same phone does not use Game Center at all. We do not receive any of this.
 - **The widget** shows a daily idea, fact or tip that is built into the app. It does not go online.
 - **Check this name (optional, powered by [BilkLore](#bilklore)):** after a grown-up answers a question, BricoLore downloads one numbered group of a public list of US trademarks and compares the name on your device. The name you type is not sent anywhere unless you open a link to an official search site. The list is a set of public files kept on GitHub Pages, so GitHub sees the request like any website visit, under [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
