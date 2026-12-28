@@ -16,7 +16,7 @@ function maker(kind,host){const N=kind==='rug'?16:12,pal=DYES[kind];let g=new Ar
  host.innerHTML=`<div class="gm-pal" role="radiogroup" aria-label="Colors">${pal.map(([h,n],i)=>`<button class="gm-sw" role="radio" aria-checked="${i===0}" aria-label="${n}" title="${n}" style="background:${h}" data-i="${i}"></button>`).join('')}</div>
  <p class="small gm-cur">Color: <b>${pal[0][1]}</b></p>
  <div class="chips gm-mir"><button class="fchip" data-m="2" aria-pressed="true">Mirror 4 ways</button><button class="fchip" data-m="1" aria-pressed="false">Mirror left and right</button><button class="fchip" data-m="0" aria-pressed="false">No mirror</button></div>
- <div class="gm-grid" style="--n:${N}" aria-label="Pattern grid, ${N} by ${N} squares"></div>
+ <div class="gm-grid" style="--n:${N}" role="application" tabindex="0" aria-roledescription="drawing grid" aria-label="Pattern grid, ${N} by ${N} squares. Arrow keys move, Space paints."></div>
  <div class="chips gm-pre">${Object.keys(PRE[kind]).map(k=>`<button class="fchip" data-p="${k}">${k}</button>`).join('')}<button class="fchip" data-p="">Clear</button></div>
  <div class="row gm-act"><button class="btn gm-save">Save chart</button><span class="small gm-count"></span></div>`;
  const grid=host.querySelector('.gm-grid');grid.innerHTML=Array.from({length:N*N},(_,i)=>`<i data-i="${i}"></i>`).join('');const cells=[...grid.children];
@@ -28,6 +28,13 @@ function maker(kind,host){const N=kind==='rug'?16:12,pal=DYES[kind];let g=new Ar
  grid.addEventListener('pointerdown',e=>{e.preventDefault();down=true;grid.setPointerCapture?.(e.pointerId);last=-1;const i=hit(e);if(i>=0)line(i)});
  grid.addEventListener('pointermove',e=>{if(!down)return;const i=hit(e);if(i>=0&&i!==last)line(i)});
  addEventListener('pointerup',()=>{down=false;last=-1});
+ /* Keyboard and switch use (WCAG 2.1.1): arrows move a square cursor, Space or Enter paints it */
+ let kc=0;const kshow=()=>{cells.forEach((c,i)=>c.classList.toggle('kc',i===kc));const m=host.querySelector('.gm-say');if(m)m.textContent=`Row ${((kc/N)|0)+1}, column ${kc%N+1}: ${pal[g[kc]][1]}`};
+ grid.addEventListener('focus',kshow);grid.addEventListener('blur',()=>cells[kc]&&cells[kc].classList.remove('kc'));
+ grid.addEventListener('keydown',e=>{const x=kc%N,y=(kc/N)|0,mv={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(mv){e.preventDefault();kc=Math.max(0,Math.min(N-1,y+mv[1]))*N+Math.max(0,Math.min(N-1,x+mv[0]));kshow()}
+  else if(e.key===' '||e.key==='Enter'){e.preventDefault();paint(kc);kshow()}});
+ grid.insertAdjacentHTML('afterend','<p class="small gm-say sr-only" aria-live="polite"></p>');
  host.querySelector('.gm-pal').addEventListener('click',e=>{const b=e.target.closest('.gm-sw');if(!b)return;cur=+b.dataset.i;host.querySelectorAll('.gm-sw').forEach(s=>s.setAttribute('aria-checked',s===b));host.querySelector('.gm-cur b').textContent=pal[cur][1]});
  host.querySelector('.gm-mir').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;mir=+b.dataset.m;host.querySelectorAll('.gm-mir .fchip').forEach(s=>s.setAttribute('aria-pressed',s===b))});
  host.querySelector('.gm-pre').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const f=PRE[kind][b.dataset.p];g=g.map((_,i)=>f?f(i%N,(i/N)|0,N):(kind==='rug'?3:4));draw()});
@@ -75,7 +82,7 @@ function svg(){const W=300,H=300,top=40,ht=220,cx=150,pf=SH[s.sh],cl=CLAY[s.c][0
  <ellipse cx="${cx}" cy="${yb+6}" rx="${Math.max(60,wm*.9)}" ry="8" fill="#000" opacity=".15"/>${hd}<path d="${body}" fill="${cl}"/><g clip-path="url(#${id})">${pat}<rect width="300" height="300" fill="url(#${id}g)"/></g>
  <ellipse cx="${cx}" cy="${y0}" rx="${pts[0][0]}" ry="${Math.max(3,pts[0][0]*.18)}" fill="#000" opacity=".35"/></svg>`}
 function ui(host){const ch=(k,arr,lab)=>`<p class="small"><b>${lab}</b></p><div class="chips" data-k="${k}">${arr.map((v,i)=>`<button class="fchip" data-v="${k==='sh'||k==='p'?v:i}" aria-pressed="${String(s[k])===String(k==='sh'||k==='p'?v:i)}">${Array.isArray(v)?v[1]:v}</button>`).join('')}</div>`;
- host.innerHTML=`<div class="potview" aria-label="Your pot"></div>${ch('sh',Object.keys(SH),'Shape')}${ch('c',CLAY,'Clay or glaze')}${ch('p',PAT,'Pattern band')}${ch('pc',CLAY,'Pattern color')}
+ host.innerHTML=`<div class="potview" role="img" aria-label="Your pot"></div>${ch('sh',Object.keys(SH),'Shape')}${ch('c',CLAY,'Clay or glaze')}${ch('p',PAT,'Pattern band')}${ch('pc',CLAY,'Pattern color')}
  <p class="small"><b>Band height</b> <input type="range" min="0.15" max="0.85" step="0.05" value="${s.band}" class="potband" aria-label="Pattern band height"></p>
  <label class="small"><input type="checkbox" class="poth" ${s.h?'checked':''}> Handles or knob</label>
  <div class="row"><button class="btn potsave">Save picture</button></div>`;
