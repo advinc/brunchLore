@@ -84,3 +84,5 @@ main.rows .play .flow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scro
 main.rows .play .grid2:not(.scroller){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(74vw,270px);overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:3px 3px 8px;scroll-snap-type:x proximity}main.rows .play .grid2:not(.scroller)>*{scroll-snap-align:start}
 main.rows .play .stack{min-width:0}
 main.rows #library [data-play]{--room:min(56vh,460px)}
+/* The ? button that opens the welcome screen sits in the top right corner of the Sky */
+header.hero:has(.round1){position:relative;grid-template-columns:minmax(0,1fr)}.hero .round1{position:absolute;top:0;right:12px;z-index:3}.hero:has(.round1) .ttl{padding-right:52px}@media(min-width:760px){header.hero:has(.round1){grid-template-columns:auto minmax(0,1fr);padding-right:70px}.hero:has(.round1) .ttl{padding-right:0}}
