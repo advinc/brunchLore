@@ -77,7 +77,7 @@ function drawBracelet(){const host=document.getElementById('brPrev');if(host)hos
    b.addEventListener('click',()=>{pick[i]=hex;drawBracelet()});w.appendChild(b)});cs.appendChild(w)});
  const n=style==='chevron'?8:4,msg=document.getElementById('brMsg');
  if(msg)msg.textContent=style==='chevron'?`Cut 8 strands, about 32 in (80 cm) each: two of each color. Lay them out mirrored: ${pick.map(h=>FLOSS.find(f=>f[0]===h)?.[1]).join(', ')}, then back again.`:`Cut ${n} strands, about 32 in (80 cm) each, one of each color.`}
-function init(){document.querySelectorAll('#v-crafts .fig[data-fig]').forEach(f=>{const k=f.dataset.fig;f.innerHTML=k==='chart'?chart():k==='chain'?chainPic():FIG[k]?FIG[k]():''});
+function init(){document.querySelectorAll('#v-crafts .fig[data-fig]').forEach(f=>{const k=f.dataset.fig;f.innerHTML=k==='chart'?chart():k==='chain'?chainPic():FIG[k]?FIG[k]():'';if(f.hasAttribute('aria-label')){f.setAttribute('role','img');f.querySelectorAll('svg').forEach(s=>{s.setAttribute('aria-hidden','true');s.removeAttribute('role')})}});
  const sel=document.getElementById('brStyle');if(sel)sel.addEventListener('change',()=>{style=sel.value;drawBracelet()});drawBracelet();
  document.querySelectorAll('#v-crafts a[href^="https://"]').forEach(a=>{a.target='_blank';a.rel='noopener'})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();

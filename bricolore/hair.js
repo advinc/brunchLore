@@ -234,6 +234,11 @@ function setupGame(){const svg=$('#bgStage');if(!svg)return;
   const mv=moveNow(),X=SX[L.n],tx=X[mv[1]]-X[mv[0]];
   /* a tap, or a drag that ends near the target, makes the move */
   if(d<10||Math.abs((G.drag?G.drag[0]:0)-tx)<45)doMove();else{G.drag=null;drawGame();B.toast('Almost! Bring it all the way across')}};
+ /* The same moves without dragging, for a keyboard, Switch Control or VoiceOver (WCAG 2.5.7, 2.1.1) */
+ $('#bgStep').addEventListener('click',()=>{const L=cfg();
+  if(L.head&&G.row<0){const r=G.rows.findIndex(x=>!x);if(r<0)return;G.row=r;G.done=0;G.lobes=[];G.ord={L:0,M:1,R:2};G.add=true;drawGame();return}
+  if(L.coil){G.ang=0;G.done++;if(L.knot&&G.done===5){G.phase=1;B.toast('Twisted! Now keep circling to wrap it into a knot.')}if(G.done>=L.moves){drawGame();win();return}drawGame();return}
+  doMove()});
  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',()=>{start=null;G.drag=null;drawGame()});
  resetLevel()}
 
