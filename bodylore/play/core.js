@@ -2,7 +2,7 @@
 // A room is any element with data-play. Its script, the words and the marble figure are fetched the first time one opens.
 // Everything a person enters is kept in this browser (localStorage), and nothing is sent anywhere.
 (() => {
-  const BASE = new URL('..', document.currentScript.src).href, V = '?v=4';
+  const BASE = new URL('..', document.currentScript.src).href, V = '?v=5';
   const GUIDES = {   // name, what they say on the Sky, their Trial, minutes
     ares: ['Ares', 'The temple is open. Come to the Trial tonight.', 'Strength', 14], athena: ['Athena', "I have drawn up tonight's plan. Four labors, done well.", 'Form', 13],
     aphrodite: ['Aphrodite', 'Unroll your mat, darling. We move slowly tonight.', 'Mobility', 9], hermes: ['Hermes', 'I am early, as always. Catch up with me at the Trial.', 'Speed', 14],
@@ -31,7 +31,8 @@
   const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, isToday = d => dayKey(new Date(d)) === dayKey(new Date());
 
   /* ---- the story so far ---- */
-  const fresh = () => ({ guide: 'ares', injury: 'none', stopped: 'never', worked: 'unsure', asked: false, began: Date.now(), trials: [], paused: {}, nights: {}, path: null, body: null, records: {} });
+  // Nobody has to choose first: a new story starts with Hygieia, whose moves are gentle and need nothing but a floor.
+  const fresh = () => ({ guide: 'hygieia', injury: 'none', stopped: 'never', worked: 'unsure', asked: false, began: Date.now(), trials: [], paused: {}, nights: {}, path: null, body: null, records: {} });
   const old = load('guide'), S = { ...fresh(), ...(old && GUIDES[old] ? { guide: old } : {}), ...load('saga', {}) }; if (!GUIDES[S.guide]) S.guide = 'ares';
   const MOONS = [0, 3, 8, 15, 25, 40], ROMANS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'], CHAPTERS = ['The Return', 'The First Marks', 'The Habit', 'The Laurel', 'The Long Road', 'The Legend'];
   const moon = () => MOONS.reduce((m, n, i) => S.trials.length >= n ? i : m, 0), trainedToday = () => S.trials.some(t => isToday(t.at));
@@ -70,17 +71,26 @@
   /* ---- the Sky: any element with data-live shows the matching line ---- */
   function message() {
     const g = GUIDES[S.guide];
-    if (!S.trials.length) { const mend = S.injury !== 'none' && Play.swaps && Play.swaps() ? ` I already changed it for your ${S.injury}.` : ''; return `You chose me, so that part is done. Start with the Trial, the glowing flame. It is a short workout, and I will lead you through it.${mend}`; }
+    if (!S.trials.length) { const mend = S.injury !== 'none' && Play.swaps && Play.swaps() ? ` I already changed it for your ${S.injury}.` : ''; return `Tap Start My Workout and just move with me. The questions can wait until after.${mend}`; }
     if (trainedToday()) return S.trials.length === 1 ? 'Your first Trial is won. Now visit the Studio and see your statue begin. Come back tomorrow for the next one.' : "Tonight's Trial is won. Rest now. Stone needs time to settle.";
     const gone = daysFrom(S.trials[S.trials.length - 1].at); return gone >= 4 ? `You were gone ${gone} nights. The stars kept your place. Begin again, gently.` : g[1];
   }
   function paintSky() {
     const g = GUIDES[S.guide], p = path(), first = !S.trials.length, key = p ? 'coach' : S.guide, m = moon(), rest = S.nights[dayKey(new Date())], mins = p ? p.min : g[3], name = p ? p.name : g[2];
-    const say = { chapter: `Chapter ${ROMANS[m]} · ${CHAPTERS[m]}`, night: night(), guide: g[0] + ':', call: message(), pantheon: 'Guide: ' + g[0], trial: first ? `Start here · ${mins} min` : S.paused[key] ? 'Continue your Trial' : `${name} · ${mins} min`, studio: first ? 'Grows after Trials' : 'Your statue', book: first ? 'Your story so far' : 'Chapter ' + ROMANS[m], omen: 'Omen · ' + (rest == null ? 'quiet' : RESTS[rest][1]), slept: rest == null ? 'Log your night' : RESTS[rest][0] + ' sleep', phase: phaseName(phase(Date.now())) };
+    const start = S.paused[key] ? 'Keep Going' : trainedToday() ? 'Go Again' : 'Start My Workout', kind = first && !p && S.guide === 'hygieia' ? ' · nothing needed but a floor' : ' · ' + name;
+    const say = { start, starts: S.paused[key] ? 'Your place is saved' : `${mins} min${kind}`, chapter: `Chapter ${ROMANS[m]} · ${CHAPTERS[m]}`, night: night(), guide: g[0] + ':', call: message(), pantheon: 'Guide: ' + g[0], trial: S.paused[key] ? 'Continue your Trial' : first ? `Start here · ${mins} min` : `${name} · ${mins} min`, studio: first ? 'Grows after Trials' : 'Your statue', book: first ? 'Your story so far' : 'Chapter ' + ROMANS[m], omen: 'Omen · ' + (rest == null ? 'quiet' : RESTS[rest][1]), slept: rest == null ? 'Log your night' : RESTS[rest][0] + ' sleep', phase: phaseName(phase(Date.now())) };
     document.querySelectorAll('[data-live]').forEach(e => { const k = e.dataset.live; if (k === 'portrait') { e.src = BASE + 'img/' + S.guide + '.webp'; e.alt = g[0]; } else if (k === 'lit') e.setAttribute('d', litPath(phase(Date.now()))); else if (k === 'answer') e.setAttribute('href', trainedToday() ? '#studio' : '#trial'); else if (say[k] != null) e.textContent = say[k]; });
     document.querySelectorAll('[data-take]').forEach(b => { const on = b.dataset.take === S.guide; b.textContent = on ? 'Your guide' : 'Choose'; b.setAttribute('aria-pressed', on); });
   }
   document.addEventListener('click', e => { const b = e.target.closest('[data-take]'); if (b) pick(b.dataset.take); });
+  // One tap from the Sky or the welcome screen into the workout. Any [data-start] button does it, and nothing is asked first.
+  let starting = false;
+  async function start() {
+    if (starting) return; starting = true; const all = [...document.querySelectorAll('[data-start]')]; all.forEach(b => b.setAttribute('aria-busy', 'true'));
+    try { await ready(); Play.quick(); } catch (e) { console.error(e); all.forEach(b => { const s = b.querySelector('[data-live=starts]'); if (s) s.textContent = 'This did not load. Check your connection and tap again.'; }); }
+    starting = false; all.forEach(b => b.removeAttribute('aria-busy'));
+  }
+  document.addEventListener('click', e => { if (e.target.closest('[data-start]')) start(); });
 
   /* ---- rooms ---- */
   let kit = null;
@@ -101,7 +111,7 @@
   document.addEventListener('shown', look); document.addEventListener('toggle', () => setTimeout(look), true); new MutationObserver(look).observe(document.body, { attributes: true, attributeFilter: ['data-tab'] });
   const redraw = () => document.querySelectorAll('[data-play]').forEach(el => { if (el._shown) mount(el); });
 
-  const Play = window.BodyPlay = { BASE, V, GUIDES, h, hold, load, save, S, fresh, commit, pick, path, moon, night, trainedToday, midnight, daysFrom, dayKey, isToday, MOONS, ROMANS, CHAPTERS, RESTS, Free, phase, phaseName, litPath, get, ready, redraw, rooms: {}, paintSky };
+  const Play = window.BodyPlay = { BASE, V, GUIDES, h, hold, load, save, S, fresh, commit, pick, path, moon, night, trainedToday, midnight, daysFrom, dayKey, isToday, MOONS, ROMANS, CHAPTERS, RESTS, Free, phase, phaseName, litPath, get, ready, start, redraw, rooms: {}, paintSky };
   paintSky(); addEventListener('load', () => { look(); setTimeout(() => (window.requestIdleCallback || setTimeout)(() => ready().catch(() => {})), 1200); });
   /* ---- adding BodyLore to the Home Screen. Chrome, Edge and Samsung Internet offer it themselves, so the button shows only when they do. ---- */
   let offer = null; const inApp = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true, installs = () => { document.querySelectorAll('[data-install]').forEach(b => { b.hidden = !offer; }); document.querySelectorAll('[data-notinstalled]').forEach(b => { b.hidden = inApp(); }); document.querySelectorAll('[data-installed]').forEach(b => { b.hidden = !inApp(); }); };

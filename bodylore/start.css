@@ -1,0 +1,11 @@
+/* Start My Workout: one tap from the Sky, and a calmer workout screen. Used by both views. */
+.go1{all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;display:grid;align-content:center;gap:1px;width:100%;min-height:64px;padding:9px 96px 10px 20px;border-radius:20px;color:#17110A;background:linear-gradient(90deg,#E9B949 calc(100% - 112px),rgba(233,185,73,.55) calc(100% - 66px),rgba(233,185,73,.1)),url(img/w/t/discobolus.webp) right 28%/112px auto no-repeat #E9B949;box-shadow:0 4px 22px rgba(233,185,73,.28)}
+.go1 b{font:700 1.375rem/1.15 var(--myth);color:inherit}.go1 small{font-size:.8125rem;line-height:1.3;color:inherit;font-weight:600}.go1:active{opacity:.8}.go1:focus-visible{outline:3px solid #fff;outline-offset:3px}.go1[aria-busy]{opacity:.7}
+.hero>.go1{grid-column:1/-1;margin-top:7px}body:has(.rows>.r[open]) .hero>.go1{display:none}
+@media(min-width:760px){.hero>.go1{grid-column:2}}
+.big .go1{padding-right:20px;background:#E9B949}
+.play .simple{gap:8px}.play .simple h2{margin:0}.play .setof{color:var(--soft);font-weight:600}.play .tip1{max-width:34rem;margin:0 auto;font-size:1rem;line-height:1.4}.play .gold.big1{min-height:60px;margin-top:6px;border-radius:30px;font-size:1.1875rem}.play .side2{justify-content:center}.play :is(.side2,.sore .flow),.play.sore .flow{flex-wrap:wrap;overflow:visible}
+.play .askcard{display:grid;gap:8px;justify-items:center;width:100%;padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(15,14,26,.94);text-align:center}
+.wel .w2{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;width:100%}
+@media(prefers-contrast:more),(prefers-reduced-transparency:reduce){.go1{padding-right:20px;background:#E9B949}.play .askcard{background:#0F0E1A}}
+@media(forced-colors:active){.go1{padding-right:20px;background:ButtonFace;color:ButtonText;border:2px solid ButtonText}}
