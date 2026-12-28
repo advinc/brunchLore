@@ -175,7 +175,7 @@ h1{font:600 1.75rem/1.15 var(--head);margin:0;overflow-wrap:break-word}h1:focus,
 <meta property="og:image" content="https://brunchlore.com/bilklore/preview.jpg">
 <meta property="og:image:alt" content="A tipped glass salt shaker spilling salt, beside the words Taken, Close and Not found">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=f10c4069ca">
+<link rel="stylesheet" href="site.css?v=e80f7e9da1">
 </head>
 <body>
 <div class="app" id="app">
@@ -192,6 +192,7 @@ h1{font:600 1.75rem/1.15 var(--head);margin:0;overflow-wrap:break-word}h1:focus,
   <header class="intro">
     <h1>Check a name against the US trademark list</h1>
     <p>Type it, or press the microphone to say it. You’ll see if it matches or comes close to one on the list.</p>
+    <button type="button" class="more" id="how" hidden>How it works</button>
     <p class="offline" id="offline" hidden>You’re offline. Checking a new name needs the internet.</p>
   </header>
 
@@ -248,6 +249,52 @@ h1{font:600 1.75rem/1.15 var(--head);margin:0;overflow-wrap:break-word}h1:focus,
   <div class="say" id="say" aria-hidden="true" hidden></div>
   <div class="sr" id="told" role="status"></div>
 </div>
+<dialog class="tour" id="tour" aria-labelledby="tour-0">
+  <section>
+    <div class="top" aria-hidden="true"><img class="day" src="icon.png" alt=""><img class="night" src="icon-dark.png" alt=""><b>BilkLore</b></div>
+    <h2 id="tour-0" tabindex="-1">See if a name is already a trademark</h2>
+    <div class="body">
+      <h3>What it does</h3>
+      <p>BilkLore compares your name idea with the US trademark list. It shows if the same name, or a close one, is registered or pending.</p>
+      <h3>What it doesn’t do</h3>
+      <p>It isn’t legal advice or clearance. It doesn’t check other countries, and a business can have rights in a name it never registered.</p>
+      <p class="free">You get 3 free uses a day, and you don’t need an account.</p>
+    </div>
+    <div class="go"><button type="button" class="big" data-go="next">Show me around</button><button type="button" class="more" data-go="close">Skip and start checking</button></div>
+  </section>
+  <section hidden>
+    <div class="bar"><span>Step 1 of 3</span><button type="button" class="more" data-go="close">Skip</button></div>
+    <h2 id="tour-1" tabindex="-1">Type or say a name</h2>
+    <div class="body">
+      <div class="scene" aria-hidden="true"><div class="typed"><span>Gwimbleforth</span><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div></div>
+      <p>Type it in the box, or press the microphone and say it.</p>
+      <p>Under the box, pick what the name is for, such as apps, mugs or clothes.</p>
+    </div>
+    <div class="go"><button type="button" class="big" data-go="next">Next</button><button type="button" class="more" data-go="back">Back</button></div>
+  </section>
+  <section hidden>
+    <div class="bar"><span>Step 2 of 3</span><button type="button" class="more" data-go="close">Skip</button></div>
+    <h2 id="tour-2" tabindex="-1">Read the answer</h2>
+    <div class="body">
+      <dl>
+        <dt class="TAKEN">Taken</dt><dd>The same or nearly the same name is live. Try another one.</dd>
+        <dt class="CLOSE">Close</dt><dd>Something similar is live. It’s safest to leave this one out.</dd>
+        <dt class="CLEAR">We didn’t find a match</dt><dd>Nothing the same or close is on the US list. Ask a trademark lawyer before you put money into it.</dd>
+      </dl>
+    </div>
+    <div class="go"><button type="button" class="big" data-go="next">Next</button><button type="button" class="more" data-go="back">Back</button></div>
+  </section>
+  <section hidden>
+    <div class="bar"><span>Step 3 of 3</span><button type="button" class="more" data-go="close">Skip</button></div>
+    <h2 id="tour-3" tabindex="-1">Look closer</h2>
+    <div class="body">
+      <p>Tap a match to open its official record.</p>
+      <p><b>Picture</b> finds logos with the same things in them. <b>Jingle</b> looks through sound marks. <b>More</b> has extra tools, such as pet names and word origins.</p>
+      <p>The page opens offline, but checking a new name needs the internet.</p>
+    </div>
+    <div class="go"><button type="button" class="big" data-go="close">Start checking</button><button type="button" class="more" data-go="back">Back</button></div>
+  </section>
+</dialog>
 <script src="config.js?v=ceeee79a53"></script>
 <script src="registries.js?v=cffc17f53f"></script>
 <script src="core.js?v=6614b34518"></script>
@@ -257,6 +304,8 @@ h1{font:600 1.75rem/1.15 var(--head);margin:0;overflow-wrap:break-word}h1:focus,
 <script src="app.js?v=01f0e4b7c1"></script>
 <script src="ideas.js?v=ce0fd94713"></script>
 <script src="site.js?v=aea8b01198"></script>
-<script src="offline.js?v=287082298a"></script>
+<script src="offline.js?v=e8d62ce1df"></script>
+<script src="voice.js?v=933d8038d2"></script>
+<script src="welcome.js?v=e12f3ea012"></script>
 </body>
 </html>

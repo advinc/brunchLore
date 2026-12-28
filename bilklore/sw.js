@@ -4,7 +4,7 @@
 // browser keeps the older copy, so change the source and build again.
 const FILES = {
   'look.js?v=086ae9dd7d': 'sha256-CGrp3X3m0gum9i5UjvTJ3+taa0R6XrTcVRFBRMPf+SQ=',
-  'site.css?v=f10c4069ca': 'sha256-8QxAacpQYZx710zFw9cw9FvGNuceYX+GEWMThxBptp4=',
+  'site.css?v=e80f7e9da1': 'sha256-6A9+naFWfLdIukFr64E2tOTC1u5hd9Ikjkd/+GzJdHQ=',
   'config.js?v=ceeee79a53': 'sha256-zu7nmlMWLEbofNKgA8RYQFfzuu8VHx5f9Pzr+YOpYQU=',
   'registries.js?v=cffc17f53f': 'sha256-z/wX9T+j5/QHNKdSE/s7ot+x0n0/kGjz67qyBoTJaps=',
   'core.js?v=6614b34518': 'sha256-ZhSzRRgmF4PqERySXoyL298ai4HLyJodTjTOUwugH4w=',
@@ -14,8 +14,10 @@ const FILES = {
   'app.js?v=01f0e4b7c1': 'sha256-AfDkt8H2o64C7MYA/MyXrdYvQnEXPqYDFE5Cgkh+cok=',
   'ideas.js?v=ce0fd94713': 'sha256-zg/ZRxNKZfaA9m/67FkO/5PqoldqL1uUmIRbizDgxVQ=',
   'site.js?v=aea8b01198': 'sha256-rqiwEZhUz/IK/th+OO1sZD+YVzlG8ak4Djo4lx4vTdw=',
-  'offline.js?v=287082298a': 'sha256-KHCCKYo29rBZ7/13P83iNk33ky4sk5ucWq42+a055II=',
-  './': 'sha256-9LB6LNJwJO4LybQy7ThUxWFwvs7AbFH/MS5Q0DjDw38=',
+  'offline.js?v=e8d62ce1df': 'sha256-6NYs4d/YYkhKSNaYoXdNSpEaO59piPH6+H/X37SgAuQ=',
+  'voice.js?v=933d8038d2': 'sha256-kz2AONKPUKSCwdoCRlHCkr89AoMktgaQbpItYZNDmIA=',
+  'welcome.js?v=e12f3ea012': 'sha256-4S8+oBI5FCdcqtLFJEgInG3w0SUk3VyO6dufHY45U3s=',
+  './': 'sha256-wJD+wYRr3TCaRL9EgOFOGw/Wa9LFiwK7INsMItodjLY=',
   'names.js': 'sha256-Hd4rQAIF9akTAawrY+sVKjlKeoNBjNhTQnXoS+1jnQU=',
   'icon.png': 'sha256-r/zK87szz0O0zYw6/e90jxEY7bAxFqrJGfmPURWfKuo=',
   'icon-dark.png': 'sha256-aASD1hY90UtA5tXdFbh/z2RR79KmZgpybsoF1sVfzOU=',
@@ -28,7 +30,7 @@ const FILES = {
 const WORDS = {
   'origins.js': 'sha256-qfCjYv0xFE3qHFr88fe7s5DuDc2Q3WgGgI/pqXa7nw8='
 };   // the big word list, saved once a tool needs it or the page is on the Home Screen
-const CACHE = 'bilklore-page-64ede13875', WORDS_CACHE = 'bilklore-words-d3bb7df1c5';
+const CACHE = 'bilklore-page-a2371b78bb', WORDS_CACHE = 'bilklore-words-d3bb7df1c5';
 const WAIT_MS = 3000;   // on a slow connection, how long to wait for the newest page before opening the saved one
 
 // The fingerprint keeps a file from an older version out while a new one is still spreading. Then the browser tries again later.

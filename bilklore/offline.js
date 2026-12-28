@@ -1,4 +1,4 @@
-// Lets the page be added to the Home Screen and open offline (sw.js), and says so when there is no connection.
+// Lets the page be added to the Home Screen and open offline (sw.js), and says so when the connection is gone.
 (function () {
   'use strict';
   var offline = document.getElementById('offline'), add = document.getElementById('add'), q = document.getElementById('q'), out = document.getElementById('out');
