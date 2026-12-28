@@ -269,15 +269,21 @@
   const set = { scale: 1, nocolor: false, solid: false, bold: false, assist: false };
   const media = (q) => !!(window.matchMedia && window.matchMedia(q).matches);
   const still = () => media('(prefers-reduced-motion: reduce)');
-  function textScale() { // Safari on iPhone and iPad: the text size chosen in Settings (17 is the usual size). The app sends its own.
-    if (!/iPhone|iPad|iPod/.test(navigator.userAgent) && !(/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) return 1;
-    const t = doc.createElement('div'); t.style.cssText = 'font:-apple-system-body;position:absolute;visibility:hidden'; root.append(t); const s = parseFloat(getComputedStyle(t).fontSize) / 17; t.remove(); return s || 1;
+  function textScale() { // The text size chosen in the phone's settings. The app sends its own.
+    const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    const t = doc.createElement('div'); t.style.cssText = 'position:absolute;visibility:hidden;' + (apple ? 'font:-apple-system-body' : 'width:calc(1000px*env(preferred-text-scale,1))'); root.append(t);
+    // Safari gives a font size (17 is the usual one). Chrome on Android gives the scale itself (index.html asks for it with the text-scale meta tag), and 1 where the browser already enlarges the page.
+    const s = apple ? parseFloat(getComputedStyle(t).fontSize) / 17 : parseFloat(getComputedStyle(t).width) / 1000; t.remove(); return s || 1;
   }
+  // A phone zoomed to 200% or more leaves less than 300 points across, so the page uses the one-column layout made for large text.
+  const tight = () => window.innerWidth < 300;
   function settings(from) {
     Object.assign(set, from || {});
     const s = Math.min(3.2, from && from.scale ? from.scale : window.BL_A11Y ? set.scale : textScale()); set.scale = s > 1.02 ? s : 1;
-    root.classList.toggle('bigtext', set.scale > 1); root.classList.toggle('hugetext', set.scale >= 1.5);
-    if (set.scale > 1) root.style.setProperty('--fs', set.scale.toFixed(3)); else root.style.removeProperty('--fs');
+    const small = tight(); root.classList.toggle('a11y-tight', small);
+    root.classList.toggle('bigtext', set.scale > 1 || small); root.classList.toggle('hugetext', set.scale >= 1.5 || small);
+    if (set.scale > 1 || small) root.style.setProperty('--fs', set.scale.toFixed(3)); else root.style.removeProperty('--fs');
+    root.style.fontSize = s < 0.98 && !small ? '16px' : ''; // a smaller text size on the phone keeps the usual look
     ['nocolor', 'solid', 'bold', 'assist'].forEach((k) => root.classList.toggle('a11y-' + k, !!set[k]));
     window.dispatchEvent(new Event('resize')); // graphs draw again with the new sizes
   }
@@ -340,6 +346,7 @@
     new MutationObserver(changed).observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'], attributeOldValue: true });
     window.addEventListener('hashchange', () => setTimeout(() => opened(true), 40)); setTimeout(() => opened(false), 60);
     doc.addEventListener('visibilitychange', () => { if (!doc.hidden && !window.BL_A11Y) { const was = set.scale, now = textScale(); if (Math.abs(now - was) > 0.02 && (now > 1.02 || was > 1)) settings(); } });
+    window.addEventListener('resize', () => { if (tight() !== root.classList.contains('a11y-tight')) settings(); });
     const w = $('#welcome'); if (w && !w.hidden) trap(w);
   }
   start();
