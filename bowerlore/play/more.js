@@ -1,4 +1,4 @@
-// Ask BowerLore, where everything comes from, the safety notes, adding BowerLore to a Home Screen, and the first welcome. As in the app.
+// Ask BowerLore, where everything comes from, the safety notes, adding BowerLore to a Home Screen, the first welcome and the walkthrough.
 (() => {
   const B = window.Bower, { h, rooms, card, link, fold } = B;
 
@@ -89,8 +89,41 @@
       h('p.fine', 'Already writing in this browser? ', h('a', { href: '#yours' }, 'Save a copy'), ' now and then, wherever you use BowerLore.')];
   };
 
-  /* ---- the first welcome, in a Home Screen copy ---- */
-  rooms.welcome = () => { B.write('welcomed', 1);
-    return [[['🐦', 'Welcome to BowerLore', 'More time with your kids: one home for what your family learns, notices, cooks and laughs about. It all stays on this device.'], ['🛂', 'Passport', 'Every learning objective from kindergarten to grade 12. Tap one when your child has it, and it gets a dated stamp.'], ['🌿', 'YardLore', 'Today’s weather outside, then five minutes out there and four lines: the weather, the sky, one plant, one animal. And a field guide life list.'], ['🍽️', 'Table', 'Recipes a child can lead, dinner plans, and a question for the dinner table.'], ['🧰', 'Toolbox and jokes', 'On the Bower page: a compass, sundial, ruler, timer, family clock and dad jokes.'], ['📖', 'Lore book', 'Your family’s own lore: what you noticed, cooked, said and made.']].map(([e, t, w]) => h('div.hello', h('i.e', { 'aria-hidden': 'true' }, e), h('div', h('h3', t), h('p', w)))), h('button.btn.full', { onclick: B.back }, 'Let’s go')]; };
+  /* ---- the first visit: what this is, then a walkthrough or straight in ---- */
+  const shut = () => { const ok = document.querySelector('.sheet[open] .ok'); if (ok) ok.click(); };
+  rooms.welcome = () => { const hi = h('h3', { tabIndex: -1 }, 'More time with your kids'); setTimeout(() => hi.isConnected && hi.focus({ preventScroll: true }), 60); return [h('div.hello', h('img', { src: B.BASE + 'icon-192.png', alt: '', width: 72, height: 72 }), h('div', hi, h('p', 'BowerLore is your family’s learning passport, from kindergarten to grade 12.'))),
+    h('ul.does', ['Stamp what your child has learned.', 'Notice the weather, a plant and an animal outside.', 'Plan dinners, and let a child lead a recipe.', 'Keep the funny and lovely things everyone says.'].map(t => h('li', t))),
+    h('p', 'You do not need an account. What you write stays in this browser.'),
+    h('button.btn.full', { onclick: () => { shut(); setTimeout(() => tour(0), calm ? 60 : 320); } }, 'Show me around'), h('button.btn.full.quiet', { onclick: shut }, 'Skip'),
+    h('p.fine', 'The walkthrough is six short stops. To see this again, ', window.BOWER_ROOMS ? 'open For parents and teachers and choose Welcome and walkthrough.' : 'tap the info button and choose Welcome and walkthrough.')]; };
+
+  /* ---- the walkthrough: a small card that visits the real pages. It never blocks the page behind it. ---- */
+  const calm = B.calm, STOPS = [
+    ['today', 'Bower: start here', 'A table question, a short piece of lore and a dad joke are new every day. Read one out loud and see where it goes.', '.home .stack'],
+    ['passport', 'Passport: stamp what they learn', 'Tap a grade to see its objectives. When your child has one, tap it, and it gets today’s date.', '.grades'],
+    ['yardlore', 'YardLore: five minutes outside', 'Write four lines: the weather, the sky, one plant and one animal. The field guide keeps a list of every living thing you find.', '[href="#page"]'],
+    ['table', 'Table: plan dinners', 'Write a dinner beside each day. Further down, make a recipe card that a child can lead.', '.dinners'],
+    ['lorebook', 'Lore book: keep the good lines', 'Write what you noticed, cooked, said or made. You can also tap the microphone and say it, if your browser has one.', 'textarea'],
+    ['today', 'Ask and the Toolbox', 'Ask BowerLore finds the school skill behind something you did. The Toolbox has a clock, a timer, a compass and more. That is everything. Have fun!', '[href="#ask"]']];
+  let box = null, at = 0, lit = null, seek = 0;
+  const dim = () => { clearTimeout(seek); if (lit) lit.classList.remove('lit'); lit = null; };
+  // The card sits above the tab bar, however tall the words make it.
+  const place = () => { if (!box) return; const bar = document.querySelector('.tabbar,.tabs'), r = bar && bar.getBoundingClientRect(), low = r && r.height && r.top > innerHeight / 2 && r.width > r.height; box.style.bottom = (low ? innerHeight - r.top + 8 : 14) + 'px'; document.documentElement.style.setProperty('--tour', box.offsetHeight + 'px'); };
+  const point = (tab, sel, tries = 0) => { const page = document.getElementById(tab), e = page && [...page.querySelectorAll(sel)].find(x => x.getClientRects().length); if (!e) { if (tries < 20) seek = setTimeout(point, 100, tab, sel, tries + 1); return; } lit = e; e.classList.add('lit'); e.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); };
+  function end() { if (!box) return; dim(); box.remove(); box = null; document.body.classList.remove('touring'); const a = document.querySelector('.tabbar [aria-current]') || document.querySelector('.r[open]>summary') || document.querySelector('.bl-home'); if (a) a.focus({ preventScroll: true }); }
+  function draw() {
+    const [tab, title, words, sel] = STOPS[at], last = at === STOPS.length - 1, head = h('h2', { id: 'tour-h', tabIndex: -1 }, title);
+    dim(); box.replaceChildren(h('p.fine', { id: 'tour-n' }, `Stop ${at + 1} of ${STOPS.length}`), head, h('p', { id: 'tour-w' }, words),
+      h('div.row', at ? h('button.pill', { onclick: () => step(at - 1) }, 'Back') : null, h('button.btn', { onclick: () => last ? end() : step(at + 1) }, last ? 'Start using BowerLore' : 'Next'), last ? null : h('button.lk', { onclick: end }, 'End walkthrough')));
+    place(); box.scrollTop = 0; head.focus({ preventScroll: true }); seek = setTimeout(point, 120, tab, sel);
+  }
+  function step(n) { at = n; if (location.hash !== '#' + STOPS[at][0]) B.go(STOPS[at][0]); draw(); }
+  function tour(n) {
+    if (!box) { box = h('dialog.tour.bw', { 'aria-labelledby': 'tour-h', 'aria-describedby': 'tour-n tour-w', onkeydown: e => { if (e.key === 'Escape') { e.preventDefault(); end(); } } }); document.body.append(box); document.body.classList.add('touring'); box.show(); }
+    step(n);
+  }
+  addEventListener('resize', place);
+  // The phone's own back button goes one stop back too.
+  addEventListener('popstate', () => { if (!box) return; const k = location.hash.slice(1); if (k !== STOPS[at][0] && at && STOPS[at - 1][0] === k) { at--; draw(); } });
   B.asker = { finder, words, notes };
 })();
