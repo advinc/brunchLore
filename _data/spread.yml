@@ -168,8 +168,8 @@
   accent: "#7A2A78"   # plum from the icon, a little lighter so it shows on the dark menu
   icon: /assets/spread/beatlore.png   # one picture for light and dark until there is a dark one
   blurb: "From Hum to Toe"
-  url: ""            # its page is not up yet: add the address and set status app_soon when it is
-  status: soon
+  url: /beatlore/
+  status: app_soon
 - id: beforelore
   kind: lore
   name: BeforeLore
