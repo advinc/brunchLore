@@ -1,3 +1,4 @@
+import { rail } from "../rail.js";
 import { still } from "../access.js";
 import { curl } from "../deck.js";
 import { door, plus } from "../gate.js";
@@ -255,3 +256,4 @@ async function open() {
 }
 addEventListener("hashchange", open);
 open();
+document.querySelector("#shelf .of").append(...rail(document.querySelector("#shelf .line-up"), "Games"));

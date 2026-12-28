@@ -9,8 +9,9 @@ import { onPlus, opened, paywall, plus } from "./gate.js";
 import { addAsks, makeSearch } from "./search.js";
 import { canShare, sharePicture } from "./share.js";
 import { hang, pickGreat } from "./stamps.js";
+import { allButton, rail } from "./rail.js";
 import { woken } from "./alone.js";
-import { welcome } from "./welcome.js";
+import { hello, tour, welcome } from "./welcome.js";
 
 // Somebody who came for one story, from the widget or the address bar, gets it first. The welcome waits for the next time.
 const cameFor = location.hash.length > 1;
@@ -319,24 +320,26 @@ new IntersectionObserver(([entry], observer) => {
   openLibrary();
 }, { rootMargin: "400px" }).observe($("look"));
 
+// The rows of paintings, one for each topic, and one button for everything that's folded.
+for (const set of document.querySelectorAll("#rooms .set")) { const name = set.querySelector("h3"); name.append(...rail(set.querySelector(".line-up"), name.textContent)); }
+$("folds").append(allButton(() => [...document.querySelectorAll(".fold:not([hidden])")].filter((fold) => !fold.closest(".rows"))));
+
 // ---- History is typing… --------------------------------------------------------
 
-const FEW = 12;
 let posts = [];
-let showAll = false;
 function drawBoard() {
   if (!canPost) return;
   // Google takes a few minutes to pass a post on, so people see their own right away.
   const mine = chats.filter((c) => c.posted === "yes" && justAsked.has(c)).map((c) => postable(c.say));
   const all = once([...mine, ...posts]);
-  $("posts").replaceChildren(...(showAll ? all : all.slice(0, FEW)).map((say) => el("li", { textContent: say })));
+  $("posts").replaceChildren(...all.map((say) => el("li", { textContent: say })));
   $("quiet").hidden = all.length > 0;
-  $("allPosts").hidden = showAll || all.length <= FEW;
+  $("questions").hidden = !all.length;
+  if (mine.length) $("questions").open = true;
 }
 
 if (canPost) {
   $("board").hidden = false;
-  $("allPosts").onclick = () => { showAll = true; drawBoard(); };
   drawBoard();
   // Nothing is asked of Google until they scroll this far.
   new IntersectionObserver(async ([entry], observer) => {
@@ -470,6 +473,13 @@ if (plan) {
 const inExtension = location.protocol === "chrome-extension:";
 document.documentElement.classList.toggle("app", inExtension || Boolean(native));
 if ((inExtension || native) && !cameFor) woken.then(() => welcome({ onPhone: Boolean(native?.phone) }));
+// The website's welcome waits until somebody taps the painting, so the page still opens on only the painting.
+if (!inExtension && !native) {
+  if (!cameFor) woken.then((id) => hello({ id }));
+  const around = () => { if (location.hash !== "#walkthrough") return; history.replaceState(null, "", location.pathname + location.search); tour(); };
+  addEventListener("hashchange", around);
+  around();
+}
 if (native && !native.extension) {
   // The app keeps its own painting up until the first one here can be seen.
   const first = document.querySelector(".alone #alone img, #stage img");

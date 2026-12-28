@@ -21,10 +21,10 @@ i.thumb{display:grid;place-items:center;font:400 2.25rem/1 var(--script);filter:
 .line:has(.fake) blockquote{text-decoration:line-through #e9c98a99 1px}
 
 /* The wall of portraits */
-.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:26px 10px;justify-items:center;margin-top:26px}
-#page>.album{max-width:none}
+.faces>*{flex:0 0 7.5rem;scroll-snap-align:start}
 
 /* The long list */
+.fold summary small{font-size:1rem;font-weight:500;color:var(--soft);margin-left:10px}
 .everyone{list-style:none;padding:0;margin:14px 0 22px}
 .everyone li{background:var(--hair) 0 0/100% 1px no-repeat;padding:8px 0;display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;justify-content:space-between}
 .everyone li>div:first-child{flex:1 1 260px}
@@ -37,6 +37,6 @@ i.thumb{display:grid;place-items:center;font:400 2.25rem/1 var(--script);filter:
 .painting img{width:100%;height:auto;max-height:440px;object-fit:cover;object-position:var(--at,50% 30%)}
 
 /* The reading list */
-.books{list-style:none;padding:0;margin:18px 0 26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.books{margin-block:10px 26px}
 .books .by{display:block;color:var(--cream);font-weight:600;font-style:normal;margin-bottom:6px}
 .books .get{display:block;margin-top:8px;text-decoration:underline;text-underline-offset:4px}
