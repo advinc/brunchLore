@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="text-scale" content="scale">
 {% capture seo_desc %}{% if page.description %}{{ page.description }}{% elsif page.dek %}{{ page.dek }} {{ page.starter }}{% elsif page.excerpt and page.path contains "_posts/" %}{{ page.excerpt }}{% else %}{{ site.description }}{% endif %}{% endcapture %}{% assign seo_desc = seo_desc | strip_html | normalize_whitespace | truncatewords: 28, "…" %}
 <title>{% if page.title %}{{ page.title | strip_html }} · {{ site.title }}{% else %}{{ site.title }}: {{ site.tagline | remove: "." }}{% endif %}</title>
 <meta name="description" content="{{ seo_desc | escape }}">
@@ -36,7 +37,7 @@
 <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
 <script src="{{ '/assets/theme.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% if page.views %}<link rel="stylesheet" href="/assets/one-page.css?v=1">
-<link rel="stylesheet" href="/assets/lore-view.css?v=2">
+<link rel="stylesheet" href="/assets/lore-view.css?v=3">
 <script src="/assets/lore-view.js?v=1"></script>
 <script src="/assets/lore-hint.js?v=1" defer></script>
 {% endif %}</head>
