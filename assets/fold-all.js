@@ -2,7 +2,7 @@
 // A group normally keeps one dropdown open at a time; after "Expand all" they stay open until "Collapse all".
 (() => {
   const css = document.createElement('style');
-  css.textContent = '.fold-all{display:flex;justify-content:flex-end;grid-column:1/-1;margin:2px 0 6px}.fold-all button{min-height:44px;padding:0 14px;border:1px solid currentColor;border-radius:22px;background:transparent;color:inherit;font:600 .85rem/1.2 inherit;font-family:inherit;cursor:pointer}.fold-all button:focus-visible{outline:3px solid currentColor;outline-offset:2px}@media print{.fold-all{display:none}}';
+  css.textContent = '.fold-all{display:flex;justify-content:flex-end;grid-column:1/-1;margin:2px 0 6px}.fold-all button{min-height:44px;padding:0 14px;border:1px solid currentColor;border-radius:22px;background:transparent;color:inherit;font-family:inherit;font-weight:600;font-size:.85rem;line-height:1.2;cursor:pointer}.fold-all button:focus-visible{outline:3px solid currentColor;outline-offset:2px}@media print{.fold-all{display:none}}';
   document.head.append(css);
   const SKIP = '.rows, #v-solve, #out, #practiceSplit, [data-one-open]';
   const kids = p => [...p.children].filter(x => x.tagName === 'DETAILS' && !x.hidden);
