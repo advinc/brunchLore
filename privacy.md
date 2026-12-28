@@ -4,6 +4,7 @@ title: Privacy policy
 permalink: /privacy/
 description: "BrunchLore privacy policy: the site does not use cookies, analytics or ad trackers, and the apps keep your data on your own device."
 ---
+<link rel="stylesheet" href="/assets/privacy-folds.css?v=1">
 <section class="page" markdown="1">
 
 # Privacy policy
@@ -418,3 +419,4 @@ If this policy ever changes, for example if an optional online feature is added,
 Questions about privacy: email [hello@brunchlore.com](mailto:hello@brunchlore.com).
 
 </section>
+<script src="/assets/privacy-folds.js?v=1"></script>

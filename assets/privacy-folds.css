@@ -1,0 +1,22 @@
+/* The privacy page: closed sections and a search box. assets/privacy-folds.js builds them from the page's own headings. */
+.pf-tools { margin: 18px 0 10px; }
+.pf-tools label { display: block; font-weight: 700; margin-bottom: 6px; }
+.pf-tools input { width: 100%; min-height: 52px; padding: 0 16px; border-radius: 14px; border: 2px solid var(--card); background: transparent; color: var(--text); font: 500 1.0625rem Inter, sans-serif; }
+.pf-tools input::placeholder { color: var(--muted); opacity: 1; }
+.pf-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-top: 10px; }
+.pf-row p { margin: 0; }
+.pf-all { min-height: 44px; padding: 0 18px; border-radius: 22px; border: 1.5px solid var(--text); background: transparent; color: var(--text); font: 700 .9375rem Inter, sans-serif; cursor: pointer; }
+.pf-tools :is(input, button):focus-visible, .pf > summary:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.pf { border: 1.5px solid var(--line); border-radius: 14px; margin: 8px 0; padding: 0 14px; overflow-wrap: break-word; }
+.pf .pf { border-width: 1.5px 0 0; border-radius: 0; margin: 0; padding: 0; }
+.pf > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 8px 0; cursor: pointer; list-style: none; }
+.pf > summary::-webkit-details-marker { display: none; }
+.pf > summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -4px 4px 0 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.pf[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.pf > summary :is(h2, h3) { margin: 0; line-height: 1.25; min-width: 0; scroll-margin-top: 14px; }
+.pf > summary h2 { font-size: 1.125rem; }
+.pf > summary h3 { font-size: 1rem; }
+.pf-in > :first-child { margin-top: 4px; }
+.pf[hidden], .pf-off, .pf-part[hidden] { display: none; }
+::highlight(privacy) { background: #FFB703; color: #121417; }
+@media print { .pf-tools { display: none; } .pf { border: 0; padding: 0; } .pf > summary::after { display: none; } }
