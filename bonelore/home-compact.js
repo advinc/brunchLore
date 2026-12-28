@@ -1,6 +1,6 @@
 /* BoneLore on big screens (iPad, Mac and wide browser windows): a picture banner on every page, a greeting, and a
-   column of "of the day" cards on the first page. Phones keep the simple layout, so nothing here is built for them
-   until the window is wide enough. Everything is drawn or bundled; nothing loads from other sites. */
+   row of "of the day" cards on the first page. Every section's button and title carry a slice of that section's own
+   Classic banner. The pictures wait until the page is idle, so the page still starts fast. Everything is drawn or bundled; nothing loads from other sites. */
 (function () {
   'use strict';
   const W = window.BL_WONDERS, D = window.BL_DAILY, P = window.BL_PORTRAITS || {}, BW = window.BoneloreWonders;
@@ -51,6 +51,32 @@
         h('div', { class: 'btitle', role: 'heading', 'aria-level': '1' }, home ? `${hello}, problem solver.` : h1),
         h('div', { class: 'bsub' }, home ? 'Type any problem and see every step.' : sub)),
       home && h('button', { class: 'btn bgo', type: 'button', onclick: solveToday }, "Solve today's problem")));
+  }
+
+  /* ---------------- Classic's banner pictures behind each section's button and title ---------------- */
+  const HUB = { tutor: ['germain', 'a^2+b^2=c^2', 'euler'] };
+  // Three tiles from each banner: they start at a different place, so neighbors don't show the same picture.
+  const SLICE = { practice: [0, 1, 4], calculators: [0, 5, 2], game: [4, 0, 1], watch: [1, 3, 2], subjects: [1, 3, 5], wonders: [0, 2, 3], research: [0, 3, 4] };
+  // Classic's own four pictures for each part of Wonders.
+  const STRIPS = {
+    'wn-patterns': ['sunflower', 'golden', 'koch', 'ulam'],
+    'wn-equations': ['e^{i\\pi}+1=0', 'a^2+b^2=c^2', 'V-E+F=2'],
+    'wn-people': ['lovelace', 'gauss', 'noether', 'euler'],
+    'wn-history': ['euclid', '11,13,17', 'agnesi', '\\pi\\approx\\tfrac{355}{113}'],
+  };
+  const art = (ids) => h('span', { class: 'hart', 'aria-hidden': 'true' }, ids.map(tile));
+  function pictures() {
+    if (!$('#v-practice>h1>a')) { setTimeout(pictures, 100); return; } // app.js turns the titles into close buttons first
+    document.querySelectorAll('#hub a').forEach((a) => {
+      const v = a.dataset.v, ids = v ? SLICE[v].map((i) => BANNERS[v].tiles[i]) : a.classList.contains('hub-solve') ? null : HUB.tutor;
+      if (ids) a.prepend(art(ids));
+    });
+    for (const v of Object.keys(SLICE)) $(`#v-${v}>h1>a`).prepend(art(BANNERS[v].tiles));
+    for (const [id, ids] of Object.entries(STRIPS)) $(`#${id}>summary`).prepend(art(ids));
+    document.body.classList.add('pics');
+    // Who made the portraits, in the same words as Classic. It waits in one closed line at the foot of the page.
+    const own = [...new Set(Object.values(BANNERS).flatMap((b) => b.tiles).concat(HUB.tutor, Object.values(STRIPS).flat()))].filter((id) => P[id]);
+    $('.foot').after(h('details', { class: 'artcred pcred noprint' }, h('summary', {}, 'Portrait credits'), h('p', {}, own.flatMap((id, i) => [i ? ' · ' : '', BW.caption(id, true)]).flat())));
   }
 
   /* ---------------- wide windows: big math artwork down both sides of the page, behind it ---------------- */
@@ -136,13 +162,11 @@
     document.getElementById('today').replaceChildren(problemCard(n), triviaCard(n), patternCard(n), loreCard(n), gameCard(), peopleCard(n));
   }
   document.getElementById('todayCard').addEventListener('toggle', (e) => { if (e.target.open) openToday(); });
-  const wide = window.matchMedia('(min-width:700px)');
   let built = 0;
   function build() {
-    if (!wide.matches) return;
     const n = today(); if (built === n) return;
     document.querySelectorAll('.banner.home').forEach((x) => x.remove());
-    if (!built) artBackground();
+    if (!built) { artBackground(); pictures(); }
     built = n; banner('solve'); document.body.classList.add('big');
   }
   let t; const later = () => { clearTimeout(t); t = setTimeout(build, 120); };
