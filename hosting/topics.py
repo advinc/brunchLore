@@ -80,6 +80,7 @@ def page(app, path, title, h1, desc, body, trail=(), sci="", lead="", image=None
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="text-scale" content="scale">
 <title>{e(full)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -92,7 +93,7 @@ def page(app, path, title, h1, desc, body, trail=(), sci="", lead="", image=None
 <meta property="og:image" content="{SITE}{e(image or '/assets/cards/site.png')}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/spread/{t['icon']}.png">
-<link rel="stylesheet" href="/assets/topic.css?v=1">
+<link rel="stylesheet" href="/assets/topic.css?v=2">
 <style>body{{{t['colors']}}}{dark}</style>
 {"".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("<", chr(92) + "u003c") + "</script>" for d in data)}
 </head>
