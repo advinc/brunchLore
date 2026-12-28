@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="text-scale" content="scale">
 <title>Lore Concierge: websites and apps, made to order</title>
 <meta name="description" content="Lore Concierge is the studio behind the Lore apps, for hire: websites, iPhone and iPad apps, brand and research, made to order. By appointment, with a written quote before any work.">
 <meta name="referrer" content="no-referrer">
@@ -19,37 +20,39 @@
 @font-face{font-family:"Playfair Display";font-style:italic;font-weight:500;font-display:swap;src:url(/assets/fonts/playfair-display-italic-latin.woff2) format("woff2")}
 :root{--bg:#0b0b0c;--ink:#f4efe6;--mut:#b3ab9e;--gold:#c9a96e;--line:#2f2b27;--serif:"Playfair Display",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:350 17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:350 1.0625rem/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .w{max-width:880px;margin:0 auto;padding:0 24px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-size:15px;color:var(--mut)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-size:.9375rem;color:var(--mut)}
 .top a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
 .top img{border-radius:7px}
-h1{font:500 clamp(50px,10vw,104px)/1 var(--serif);margin:clamp(56px,12vh,120px) 0 32px;letter-spacing:-.01em;text-wrap:balance}
+h1{font:500 clamp(3.125rem,10vw,6.5rem)/1 var(--serif);margin:clamp(56px,12vh,120px) 0 32px;letter-spacing:-.01em;text-wrap:balance}
 h1 em{color:var(--gold)}
-.lede{font-size:clamp(19px,2.4vw,22px);line-height:1.5;max-width:36ch;margin:0 0 32px}
+.lede{font-size:clamp(1.1875rem,2.4vw,1.375rem);line-height:1.5;max-width:36ch;margin:0 0 32px}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:12px 28px;background:var(--gold);color:#0b0b0c;font-weight:600;text-decoration:none}
 .btn:hover{background:#d9bd87}
 .mut{color:var(--mut)}
-.btn+.mut{margin:14px 0 0;font-size:15px}
-h2{font:500 clamp(34px,5vw,48px)/1.08 var(--serif);margin:clamp(88px,15vh,140px) 0 24px;text-wrap:balance}
+.btn+.mut{margin:14px 0 0;font-size:.9375rem}
+h2{font:500 clamp(2.125rem,5vw,3rem)/1.08 var(--serif);margin:clamp(88px,15vh,140px) 0 24px;text-wrap:balance}
 #math{scroll-margin-top:24px}
 .menu{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
 .menu li{border-bottom:1px solid var(--line);scroll-margin-top:24px}
 .menu a{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px 32px;align-items:baseline;padding:22px 0;text-decoration:none}
-.menu b{font:italic 500 28px/1.2 var(--serif)}
+.menu b{font:italic 500 1.75rem/1.2 var(--serif)}
 .menu b::after{content:" ›" / "";color:var(--gold);font-style:normal}
 .menu a:hover b,.menu li:target b{color:var(--gold)}
 .menu span span{display:block;color:var(--mut)}
 .steps{margin:clamp(56px,9vh,88px) 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
-.steps dt{font:italic 500 24px/1.2 var(--serif);color:var(--gold);margin-bottom:6px}
+.steps dt{font:italic 500 1.5rem/1.2 var(--serif);color:var(--gold);margin-bottom:6px}
 .steps dd{margin:0}
 .rules{margin:0;padding:0;list-style:none;max-width:56ch}
 .rules li{margin-bottom:12px}
-footer{margin-top:clamp(88px,15vh,140px);padding:24px 0 40px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+footer{margin-top:clamp(88px,15vh,140px);padding:24px 0 40px;border-top:1px solid var(--line);font-size:.9375rem;color:var(--mut)}
 footer p{margin:0 0 8px}
 @media(max-width:600px){.menu a,.steps{grid-template-columns:minmax(0,1fr)}.steps{gap:24px}}
+/* Very large text on a phone */
+@media(max-width:17.5em){body{overflow-wrap:break-word}.top{flex-wrap:wrap}h1{font-size:min(2.6rem,14vw)}h2{font-size:min(2rem,12vw)}}
 </style></head><body><div class="w">
 <header>
 <nav class="top" aria-label="Site"><a href="/"><img src="/assets/spread/brunchlore.png" alt="" width="26" height="26">BrunchLore</a><span>Lore Concierge</span></nav>
