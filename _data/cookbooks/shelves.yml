@@ -1,5 +1,6 @@
+# Where there is more, Chef de Lore starts with those lines, a new one each visit. The app reads the same field.
 cuisines:
-  - { id: french, name: French, flag: fr, dish: "🥐", says: "Learn the sauces first. Then you may speak to me." }
+  - { id: french, name: French, flag: fr, dish: "🥐", says: "Learn the sauces first. Then you may speak to me.", more: ["My hollandaise and I have the same rule. Too much heat and we split."] }
   - { id: creole, name: Creole, dish: "🦐", says: "Stir the roux. Walk away from it and we're finished." }
   - { id: italian, name: Italian, flag: it, dish: "🍝", says: "Few ingredients. So where exactly do you plan to hide?" }
   - { id: mexican, name: Mexican, flag: mx, dish: "🌮", says: "Warm the tortilla. I beg you. I never beg." }
@@ -28,7 +29,7 @@ cuisines:
   - { id: world, name: Many countries, dish: "🌍", says: "I cook everywhere. You can manage a Tuesday." }
   - { id: technique, name: Kitchen textbooks, dish: "📚", says: "School is in. Sharpen your knife. Spit out the gum." }
 skills:
-  - { id: sauces, dish: "🥣", name: Sauces, what: "Stocks, gravies, dressings and curry pastes", says: "Stir. Keep stirring. Did I say stop?" }
+  - { id: sauces, dish: "🥣", name: Sauces, what: "Stocks, gravies, dressings and curry pastes", says: "Stir. Keep stirring. Did I say stop?", more: ["Hollandaise: because eggs and butter weren't enough, so we poured on more eggs and butter.", "My hollandaise and I have the same rule. Too much heat and we split."] }
   - { id: baking, dish: "🍞", name: Baking, what: "Bread, cakes and pastry", says: "Weigh it. Guessing is for horoscopes." }
   - { id: meat, dish: "🥩", name: Meat, what: "Cuts, roasts and stews", says: "Let it rest. You could use one too." }
   - { id: preserving, dish: "🫙", name: Preserving, what: "Pickles, ferments and jars", says: "Follow the jar rules exactly. I like you. Don't test me." }
