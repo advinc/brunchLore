@@ -140,6 +140,7 @@ details.sub>*:not(summary){margin-top:6px}
 .wpage{display:none}.wpage.on{display:block}
 .wpage h2{font-family:Georgia,serif;color:var(--ink);font-size:1.4rem;margin:6px 0 10px}
 .wemoji{font-size:2.4rem}
+.wpage,.wbtns .btn{overflow-wrap:anywhere}html:not(.hugetext) .wbtns{position:sticky;bottom:0;padding:8px 0;background:var(--card);box-shadow:0 24px 0 var(--card)}.wicon{display:block;width:72px;height:72px;border-radius:16px}.wbtns{justify-content:space-between}.wbtns #wNext{margin-left:auto}.wpage h2:focus{outline:none}
 .wdots{display:flex;justify-content:center;gap:8px;margin:14px 0 10px}.wdots span{width:8px;height:8px;border-radius:50%;background:var(--line)}.wdots span.on{background:var(--accent)}
 body.modal{overflow:hidden}
 @media print{.totop,.welcome,.helpbtn,.seg,.foldall{display:none!important}details.fold>summary::before,details.sub>summary::before{display:none}details.fold>:not(summary){margin-left:0}body.print-sheet #v-practice>*:not(#pt-sheet),body.print-sheet #pt-sheet>*:not(#sheet){display:none!important}body.print-sheet #pt-sheet{display:block!important}}
