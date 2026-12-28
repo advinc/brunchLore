@@ -1,5 +1,6 @@
 // Museums and art galleries all over the world, on a globe or in a folded list. Each one is only its name and its website.
 // The list is long, so it lives in slices in places/ and only the slices somebody opens are fetched. A search reads them all.
+import { allButton } from "../rail.js";
 import { onStill, still } from "../access.js";
 import { tellAlone, woken } from "../alone.js";
 import { hangGlobe } from "./globe.js";
@@ -125,6 +126,9 @@ function tree() {
   })));
 }
 
+/** The list with its button. That opens the continents, since the museums themselves are too many to open at once. */
+const listed = () => { const folds = tree(); return folds.length > 1 ? [make("p", { className: "folds" }, allButton(() => folds)), ...folds] : folds; };
+
 // The map and the list are two ways to see the same thing. The small picture on the frame and the words under it both swap them.
 const PICTURES = {
   list: '<path d="M6 14h20v24H6z"/><path d="M10 20h12M10 26h12M10 32h8"/><path d="M16 0v14"/>',
@@ -148,7 +152,7 @@ function view(listed) {
 $("asMap").onclick = () => { view(false); document.querySelector(".world").scrollIntoView({ block: "nearest", behavior: rise() }); };
 // The globe folds away above the list, so the page moves with it and the filters stay where they were.
 $("asList").onclick = () => { const row = $("filters"), was = row.getBoundingClientRect().top; view(true); scrollBy({ top: row.getBoundingClientRect().top - was, behavior: "instant" }); };
-$("list").append(...tree());
+$("list").append(...listed());
 view(!globe);
 if (!globe) swap.hidden = $("asMap").hidden = true;
 
@@ -274,7 +278,7 @@ async function look() {
     $("found").replaceChildren(...few.map(([i, d], n) => make("li", {}, link(rows[n]), make("small", { className: d !== null && far ? "far" : "", textContent: d !== null && far ? `${d < 10 ? d.toFixed(1) : Math.round(d)} mi` : [rows[n][2], whereIs(i)].filter(Boolean).join(", ") }))));
     note.textContent = !asking ? "" : !total ? (far ? `Nothing within 100 miles of ${digits}.` : "Nothing like that here. Try fewer letters, or the town.") : far ? `The closest to ${digits}, nearest first.` : best.length > SHOWN ? `${many(total)} found. The closest names are first, and all of them are folded below.` : `${many(total)} found.`;
     const flat = best.length > 0 && best.length <= SHOWN; // Few enough to read as they are.
-    $("list").replaceChildren(...(flat || (asking && !total) ? [] : tree()));
+    $("list").replaceChildren(...(flat || (asking && !total) ? [] : listed()));
     view(root.classList.contains("listed"));
     if (globe) {
       picked.replaceChildren();

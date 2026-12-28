@@ -457,7 +457,7 @@
   /* ---------- page: BLFly.mount(el, {starter, pantry, recipes}) ---------- */
   var KEY = 'butterlore.cooknow';
   var KBP = null; // knowledge loads once, then every mount is instant
-  function loadKB() { return KBP || (KBP = fetch('/butterlore/kitchen/kitchen-knowledge.json?v=16').then(function (r) { return r.json(); }).then(KB)); }
+  function loadKB() { return KBP || (KBP = fetch('/butterlore/kitchen/kitchen-knowledge.json?v=17').then(function (r) { return r.json(); }).then(KB)); }
   if (window.requestIdleCallback) requestIdleCallback(loadKB); else setTimeout(loadKB, 800);
 
   var TEMPLATE = '<h1>Cook now 🔥</h1>' +
@@ -493,7 +493,7 @@
     opts = opts || {};
     var K = window.BLKitchen || {};
     if (!document.querySelector('link[data-fly-css]')) {
-      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/butterlore/kitchen/fly.css?v=7'; l.setAttribute('data-fly-css', '');
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/butterlore/kitchen/fly.css?v=8'; l.setAttribute('data-fly-css', '');
       document.head.appendChild(l);
     }
     el.innerHTML = TEMPLATE;
