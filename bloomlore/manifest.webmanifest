@@ -6,8 +6,8 @@
   "start_url": "/bloomlore/",
   "scope": "/bloomlore/",
   "display": "standalone",
-  "background_color": "#EEF1EA",
-  "theme_color": "#EEF1EA",
+  "background_color": "#FBF0F4",
+  "theme_color": "#FBF0F4",
   "icons": [
     {
       "src": "icon-192.png",

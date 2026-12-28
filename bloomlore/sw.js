@@ -1,6 +1,6 @@
 /* BloomLore offline cache. Stores the guide's own files on this device so it works without a connection. A new guide/app.js or app.css that no longer fits the saved pages needs a new file name.
    It only manages its own caches. Anything the visitor saves lives in the browser's localStorage, which this file never touches. */
-const PREFIX = 'bloomlore-web-', CACHE = PREFIX + 'v12', PHOTOS = PREFIX + 'photos'; // bump the number when the files change; the photo cache stays across versions
+const PREFIX = 'bloomlore-web-', CACHE = PREFIX + 'v13', PHOTOS = PREFIX + 'photos'; // bump the number when the files change; the photo cache stays across versions
 const FILES = ['./', 'compact.html', 'brunchlore.webp', 'guide/app.css', 'guide/compact.css', 'guide/core.js', 'guide/app.js', 'guide/index.json', 'guide/plants.json', 'guide/lore.json', 'guide/credits.json', 'guide/home-collage.webp', 'guide/fonts/sans.woff2', 'guide/fonts/serif.woff2', 'manifest.webmanifest', 'icon-192.png', 'sample-log.csv', 'style.css', 'support/'];
 const SHARED = ['/assets/lore-plus.js?v=5', '/assets/lore-voice.js?v=1', '/assets/lore-hint.js?v=1', '/assets/one-page.css?v=1']; // the site's own shared files these pages use. One that is missing never stops the install.
 const WAIT_MS = 2500; // on a slow connection, wait this long before using the saved copy
@@ -10,7 +10,7 @@ const save = (name, req, res) => { if (res.ok) { const copy = res.clone(); cache
 self.addEventListener('fetch', (e) => {
   const req = e.request, u = new URL(req.url);
   if (req.method !== 'GET' || u.origin !== location.origin || !(u.pathname.startsWith('/bloomlore/') || SHARED.some((f) => f.split('?')[0] === u.pathname))) return;
-  if (/\/guide\/(?:thumbs|photos|shots)\//.test(u.pathname)) {
+  if (/\/guide\/(?:thumbs|photos|shots|scenes)\//.test(u.pathname)) {
     // Photos: the saved copy at once, refreshed in the background; offline, a large photo falls back to its small copy.
     const net = fetch(req).then((r) => save(PHOTOS, req, r));
     e.waitUntil(net.catch(() => {}));
