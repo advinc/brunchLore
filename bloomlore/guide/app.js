@@ -68,7 +68,7 @@
   function change(fn) {
     read(); fn(); logs.sort(C.byDay);
     if (save()) { keep(); return true; }
-    read(); say('This browser has no room left to save, or saving is turned off. Nothing was changed.'); return false;
+    read(); say('This browser is out of space, or saving is turned off. Nothing was changed.'); return false;
   }
   let asked = false; const keep = () => { if (asked) return; asked = true; try { navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(() => { }); } catch (e) { } };
   const mine = id => plants.find(p => p.id === id);
@@ -315,7 +315,7 @@
     bar({ title: 'Plants', doc: 'Plant gallery · BloomLore' });
     app.innerHTML = `${big('Plants')}<p class="lead">All ${G.plants.length} plants, each with a care plan, history and market guide.</p><div class="find" role="search">${ic('search')}<input id="q" type="search" autocomplete="off" aria-label="Search the plants" placeholder="Search the plants" value="${esc(query)}"></div><div id="shelves"></div><div class="cols even">${riddleRow()}${kidsRow()}</div>`;
     const box = $('#shelves'), draw = said => {
-      if (query.trim()) { const hit = C.search(G.plants, query); box.innerHTML = `<h2 class="count">${hit.length ? many(hit.length, 'plant') : 'No plants found'}</h2>${hit.length ? listMore(hit.map(tile), 12, 'plants', 'grid') : `<p>“${esc(query)}” isn’t in the guide yet. You can <a href="#/add">add it to your garden</a> and keep its care log.</p>`}`; if (said) tell(hit.length ? many(hit.length, 'plant') + ' found' : 'No plants found'); return; }
+      if (query.trim()) { const hit = C.search(G.plants, query); box.innerHTML = `<h2 class="count">${hit.length ? many(hit.length, 'plant') : 'Nothing matches that name'}</h2>${hit.length ? listMore(hit.map(tile), 12, 'plants', 'grid') : `<p>“${esc(query)}” isn’t in the guide yet. You can <a href="#/add">add it to your garden</a> and keep its care log.</p>`}`; if (said) tell(hit.length ? many(hit.length, 'plant') + ' found' : 'Nothing matches that name'); return; }
       const all = Object.keys(CATS), every = all.every(c => folds.includes(c));
       box.innerHTML = `<p class="right"><button type="button" class="link" data-allfolds aria-expanded="${every}">${every ? 'Close all' : 'Open all'}</button></p>${all.map(c => { const list = G.plants.filter(p => p.category === c); return `<details class="card shelf" data-cat="${c}" ${folds.includes(c) ? 'open' : ''}><summary><h2>${CATS[c]}</h2><small>${many(list.length, 'plant')}</small>${ic('right')}</summary><div class="in"><ul class="grid">${folds.includes(c) ? list.map(tile).join('') : ''}</ul></div></details>`; }).join('')}`;
     };
@@ -494,7 +494,7 @@
     const go = said => {
       asked2 = $('#aq').value.trim(); const out = $('#ans'); if (!asked2) { out.innerHTML = ''; return; } finder = finder || C.finder(C.notes(F, L)); const tip = C.askTip(asked2), found = tip && tip.urgent ? [] : finder(asked2);
       out.innerHTML = `${tip ? `<p class="box warn" ${tip.urgent ? 'role="alert"' : ''}>${esc(tip.text)}${tip.urgent ? ' <a href="tel:988">Call 988</a> <a href="sms:988">Text 988</a>' : ''}</p>` : ''}${found.length ? found.map((n, i) => card(n.title, `<p>${esc(n.text)}</p>${refLine(n)}<p><a href="${n.link}">Open this in BloomLore</a></p><p class="fine">${esc(n.source)}</p>`, { open: !i })).join('') : tip && tip.urgent ? '' : '<p>BloomLore’s notes don’t cover that. Try the plant’s name with a word like water, light, harvest or pests.</p>'}`;
-      if (said) tell(found.length ? many(found.length, 'note') + ' found' : 'No notes found');
+      if (said) tell(found.length ? many(found.length, 'note') + ' found' : 'BloomLore’s notes don’t cover that');
     };
     $('#af').addEventListener('submit', e => { e.preventDefault(); go(true); }); $('#aq').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); go(true); } });
     $('#af').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) { $('#aq').value = b.dataset.q; go(true); } }); go();
@@ -532,7 +532,7 @@
     const ios = /iPhone|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1); bar({ title: 'On your phone', back: '#/garden', doc: 'Put BloomLore on your phone' });
     const steps = { Android: ['Open this page in Chrome.', 'Tap the menu with three dots.', 'Tap <b>Add to Home screen</b> or <b>Install app</b>, then follow the steps.'], 'iPhone or iPad': ['Open this page in Safari.', 'Tap <b>Share</b>. It may be behind the button with three dots.', 'Tap <b>Add to Home Screen</b>, then <b>Add</b>.'], Computer: ['Open this page in Chrome or Edge.', 'Click the install icon at the end of the address bar.'] };
     const list = ios ? ['iPhone or iPad', 'Android', 'Computer'] : ['Android', 'iPhone or iPad', 'Computer'];
-    app.innerHTML = `${big('BloomLore on your phone')}${installed() ? '<p class="box">You’re already using BloomLore from your Home Screen.</p>' : '<p class="lead">It opens like an app, needs no app store, and works offline after the first visit.</p>'}<button type="button" class="primary install" data-install>Install BloomLore</button><div class="cards">${list.map((k, i) => card(k, `<ol>${steps[k].map(x => `<li>${x}</li>`).join('')}</ol>${k.startsWith('iPhone') ? note('On an iPhone, the Home Screen copy keeps its own garden, separate from Safari’s. To bring plants along, save a backup in Settings here and restore it there.') : ''}`, { open: !i && !installed() })).join('')}${card('What only the iPhone app has', `<p>BloomLore for iPhone, iPad, Mac and Apple Watch is coming to the App Store. These parts can’t be on a web page, or aren’t here yet:</p>${ul(['Home Screen widgets and the Apple Watch app', 'Notifications on watering days. Here, a calendar file does that job (Settings).', 'Daily weather logged by itself', 'Naming a plant, or finding illness, from a photo', 'Game Center'])}`)}</div>`;
+    app.innerHTML = `${big('BloomLore on your phone')}${installed() ? '<p class="box">You’re already using BloomLore from your Home Screen.</p>' : '<p class="lead">It opens like an app, does not need an app store, and works offline after the first visit.</p>'}<button type="button" class="primary install" data-install>Install BloomLore</button><div class="cards">${list.map((k, i) => card(k, `<ol>${steps[k].map(x => `<li>${x}</li>`).join('')}</ol>${k.startsWith('iPhone') ? note('On an iPhone, the Home Screen copy keeps its own garden, separate from Safari’s. To bring plants along, save a backup in Settings here and restore it there.') : ''}`, { open: !i && !installed() })).join('')}${card('What only the iPhone app has', `<p>BloomLore for iPhone, iPad, Mac and Apple Watch is coming to the App Store. These parts can’t be on a web page, or aren’t here yet:</p>${ul(['Home Screen widgets and the Apple Watch app', 'Notifications on watering days. Here, a calendar file does that job (Settings).', 'Daily weather logged by itself', 'Naming a plant, or finding illness, from a photo', 'Game Center'])}`)}</div>`;
   }
   function creditsPage() {
     bar({ title: 'Photo credits', back: '#/settings' }); const list = Object.values(CRED).sort((a, b) => a.plant.localeCompare(b.plant));
@@ -593,13 +593,19 @@
   let installer = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); installer = e; document.documentElement.classList.add('can-install'); });
   addEventListener('appinstalled', () => { installer = null; document.documentElement.classList.remove('can-install'); savePhotos(); });
   const savePhotos = async () => { for (const p of G.plants) { const u = `${BASE}thumbs/photo-${p.id}.webp`; try { if (!await caches.match(u)) await fetch(u); } catch (e) { return; } } }; // the installed copy keeps every small photo
-  const goOffline = () => { if (!('serviceWorker' in navigator) || !window.isSecureContext) return; navigator.serviceWorker.register(new URL('../sw.js', BASE)).then(() => navigator.serviceWorker.ready).then(() => { if (installed()) savePhotos(); }).catch(() => { }); };
+  // On a first visit, pictures load before the offline helper is running. Ask for this page’s pictures once more, also those further down, so it can keep them.
+  const keepShown = async () => {
+    if (!navigator.serviceWorker.controller) await new Promise(ok => { navigator.serviceWorker.addEventListener('controllerchange', ok, { once: true }); setTimeout(ok, 5000); });
+    const used = [...new Set([...performance.getEntriesByType('resource').map(e => e.name), ...$$('img').map(i => i.src)])].filter(u => u.startsWith(BASE) && /\/(thumbs|photos)\//.test(u));
+    for (const u of used) { try { if (!await caches.match(u)) await fetch(u); } catch (e) { return; } }
+  };
+  const goOffline = () => { if (!('serviceWorker' in navigator) || !window.isSecureContext) return; navigator.serviceWorker.register(new URL('../sw.js', BASE)).then(() => navigator.serviceWorker.ready).then(() => installed() ? savePhotos() : keepShown()).catch(() => { }); };
 
   /* ---------- Start: the first screen needs only the light list ---------- */
   const get = f => fetch(BASE + f).then(r => { if (!r.ok) throw new Error(f); return r.json(); }); let fullP, wordsP;
   function words() { return wordsP || (wordsP = Promise.all([get('lore.json'), get('credits.json').catch(() => [])]).then(([lo, c]) => { L = lo; c.forEach(x => { CRED[x.id] = x; }); const d = $('#lotd'); if (d) d.innerHTML = lotd(); }).catch(e => { wordsP = null; throw e; })); }
   function full() { return fullP || (fullP = Promise.all([get('plants.json'), words()]).then(([j]) => { F = j; }).catch(e => { fullP = null; throw e; })); }
-  let begun = false; const later = () => { if (begun) return; begun = true; const go = () => { words().catch(() => { }); goOffline(); setTimeout(() => full().catch(() => { }), 2500); }; window.requestIdleCallback ? requestIdleCallback(go, { timeout: 4000 }) : setTimeout(go, 1200); };
+  let begun = false; const later = () => { if (begun) return; begun = true; const go = () => { words().catch(() => { }).then(goOffline); setTimeout(() => full().catch(() => { }), 2500); }; window.requestIdleCallback ? requestIdleCallback(go, { timeout: 4000 }) : setTimeout(go, 1200); };
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   const start = () => get('index.json').then(j => { G = j; read(); if (!store.get('bl.place') && store.get('bl.state')) store.set('bl.place', store.get('bl.state')); addEventListener('hashchange', () => route()); addEventListener('load', later); route(); if (document.readyState === 'complete') later(); }).catch(e => { if (G) throw e; app.innerHTML = '<h1>BloomLore couldn’t load</h1><p>Check your connection, then try again.</p><button type="button" class="primary" id="again">Try again</button>'; $('#again').onclick = start; });
   start();
