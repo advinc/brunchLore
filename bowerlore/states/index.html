@@ -6,6 +6,8 @@ permalink: /bowerlore/states/
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="text-scale" content="scale">
+<meta name="color-scheme" content="light dark">
 <title>BowerLore and your state · BrunchLore</title>
 <meta name="description" content="A free chart for parents: what the BowerLore app shows beside what each state publishes and tests, with links to official state pages and room for your own notes.">
 <meta name="referrer" content="no-referrer">
@@ -13,45 +15,56 @@ permalink: /bowerlore/states/
 <style>
 :root{--paper:#f4ecdc;--card:#fbf6ea;--ink:#1f2740;--brick:#8a2f2a;--line:#d9ccb0}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Georgia,"Times New Roman",serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:.9375rem/1.45 Georgia,"Times New Roman",serif}
 header{background:var(--ink);color:#fff;padding:28px 24px}
-header .tag{font:12px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#d8b98a;text-transform:uppercase}
-h1{margin:8px 0 4px;font-size:30px}
+header .tag{font:.75rem/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#d8b98a;text-transform:uppercase}
+h1{margin:8px 0 4px;font-size:1.875rem}
 header p{margin:0;max-width:60em;opacity:.9}
 main{padding:20px 24px 40px}
 .note{background:var(--card);border:2px dashed var(--brick);border-radius:10px;padding:14px 18px;max-width:70em}
-.note h2{margin:0 0 6px;font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--brick)}
+.note h2{margin:0 0 6px;font:700 .75rem/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--brick)}
 .note p{margin:6px 0}
 .bar{margin:18px 0 10px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-family:-apple-system,Helvetica,Arial,sans-serif}
 select,button{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
 .wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 table{border-collapse:collapse;width:100%;min-width:1500px}
 th,td{border:1px solid var(--line);padding:9px 10px;vertical-align:top;text-align:left}
-thead th{background:var(--ink);color:#fff;font:700 12px/1.3 -apple-system,Helvetica,Arial,sans-serif;position:sticky;top:0}
+thead th{background:var(--ink);color:#fff;font:700 .75rem/1.3 -apple-system,Helvetica,Arial,sans-serif;position:sticky;top:0}
 thead th.fillh{background:var(--brick)}
-tbody th{font-size:17px;min-width:130px}
+tbody th{font-size:1.0625rem;min-width:130px}
 td p{margin:4px 0 0}
 ul{margin:4px 0 0;padding-left:18px}
 a{color:var(--brick)}
-.small{display:block;font:12px/1.35 -apple-system,Helvetica,Arial,sans-serif;color:#5c6072;font-weight:400}
+.small{display:block;font:.75rem/1.35 -apple-system,Helvetica,Arial,sans-serif;color:#5c6072;font-weight:400}
 li .small{display:inline}
 .app{background:#eef0f6;min-width:190px}
 .fill{min-width:150px;background:#fff}
 .fill:focus{outline:2px solid var(--brick)}
-footer{padding:0 24px 40px;max-width:70em;font:12px/1.5 -apple-system,Helvetica,Arial,sans-serif;color:#5c6072}
+footer{padding:0 24px 40px;max-width:70em;font:.75rem/1.5 -apple-system,Helvetica,Arial,sans-serif;color:#5c6072}
 @page{size:landscape;margin:10mm}
-@media print{body{background:#fff;font-size:10.5px}header{background:#fff;color:#000;padding:0 0 8px}header .tag{color:#000}
+@media print{body{background:#fff;font-size:.6562rem}header{background:#fff;color:#000;padding:0 0 8px}header .tag{color:#000}
  main,footer{padding:0}.bar{display:none}.wrap{overflow:visible;border:0}table{min-width:0}
  thead th{background:#fff!important;color:#000;position:static;border-bottom:2px solid #000}.app{background:#fff}
  tr{page-break-inside:avoid}a{color:#000}.fill{min-width:90px}}
 
 /* One page: the chart scrolls inside its own window */
-header{padding-top:14px!important;padding-bottom:12px!important}header h1{font-size:1.5rem!important;margin:4px 0!important}header p{font-size:.92rem;margin:0}main{padding-top:10px!important;padding-bottom:6px!important}.note{margin:0 0 8px!important;padding:10px 14px!important}.note summary{cursor:pointer;font-weight:700}.note[open]{max-height:44vh;overflow-y:auto}.bar{margin:6px 0!important}.wrap{overflow:auto;max-height:46vh}#find{font:inherit;padding:8px 12px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--card);color:inherit;min-width:0;width:230px}.bar select,.bar button{min-height:40px}footer{padding:8px 24px 14px!important;max-height:110px;overflow-y:auto}tbody th{position:sticky;left:0;background:var(--card);z-index:1;min-width:104px!important}thead th{z-index:2}
+header{padding-top:14px!important;padding-bottom:12px!important}header h1{font-size:1.5rem!important;margin:4px 0!important}header p{font-size:.92rem;margin:0}main{padding-top:10px!important;padding-bottom:6px!important}.note{margin:0 0 8px!important;padding:10px 14px!important}.note summary{cursor:pointer;font-weight:700}.note[open]{max-height:44vh;overflow-y:auto}.bar{margin:6px 0!important}.wrap{overflow:auto;max-height:46vh}#find{font:inherit;padding:8px 12px;border:1px solid var(--line,#ccc);border-radius:10px;background:var(--card);color:inherit;min-width:0;width:230px}.bar select,.bar button{min-height:40px}footer{padding:8px 24px 14px!important}tbody th{position:sticky;left:0;background:var(--card);z-index:1;min-width:104px!important}thead th{z-index:2}
 @media print{.wrap{max-height:none;overflow:visible}footer{max-height:none}tbody th{position:static}}
 </style>
-<style>.bl-bar{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;height:34px;margin:0;padding:0;font:700 13px/1 system-ui,sans-serif}.bl-bar a{all:unset;box-sizing:border-box;cursor:pointer;color:inherit}.bl-bar .bl-home{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px 0 10px}.bl-home img{display:block;width:24px;height:24px;margin:0;border-radius:6px}.bl-view{display:flex;margin-right:8px;border:1px solid color-mix(in srgb,currentColor 45%,transparent);border-radius:14px;overflow:hidden}.bl-bar .bl-view a{padding:0 11px;height:26px;line-height:26px;font-size:12px}.bl-bar .bl-view a[aria-current]{background:color-mix(in srgb,currentColor 18%,transparent)}.bl-bar a:focus-visible{outline:3px solid #3b6fe0;outline-offset:-3px}@media print{.bl-bar{display:none}}</style>
+<style>.bl-bar{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;height:34px;margin:0;padding:0;font:700 .8125rem/1 system-ui,sans-serif}.bl-bar a{all:unset;box-sizing:border-box;cursor:pointer;color:inherit}.bl-bar .bl-home{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px 0 10px}.bl-home img{display:block;width:24px;height:24px;margin:0;border-radius:6px}.bl-view{display:flex;margin-right:8px;border:1px solid color-mix(in srgb,currentColor 45%,transparent);border-radius:14px;overflow:hidden}.bl-bar .bl-view a{padding:0 11px;height:26px;line-height:26px;font-size:.75rem}.bl-bar .bl-view a[aria-current]{background:color-mix(in srgb,currentColor 18%,transparent)}.bl-bar a:focus-visible{outline:3px solid #3b6fe0;outline-offset:-3px}@media print{.bl-bar{display:none}}</style>
+<style>
+/* Follows the device: dark look, more contrast, bigger words, room for fingers */
+.bar select,.bar button,#find{min-height:44px;font-size:1rem}.note summary{min-height:44px;display:flex;align-items:center}.bl-bar.bl-bar,.bl-bar .bl-home.bl-home{height:auto;min-height:44px}.bl-bar .bl-view.bl-view{border-radius:1.2rem}.bl-bar .bl-view.bl-view a{display:grid;place-items:center;height:auto;min-height:34px;line-height:1.2;font-size:.8125rem}
+header h1{overflow-wrap:anywhere}#find,.bar select{max-width:100%}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #16387C;outline-offset:2px}
+@media (prefers-contrast:more){:root{--ink:#080C1C;--brick:#7A1C10;--line:#585044}.small,footer{color:#38322A}}
+@media screen and (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#10141F;--card:#1D2331;--ink:#F3ECDC;--brick:#FF9C88;--line:rgba(194,185,168,.35)}header{background:#0A0D15;color:#F3ECDC}thead th{background:#0A0D15;color:#F3ECDC}thead th.fillh{background:#A83222;color:#fff}select,button,.fill{background:#151A26!important}.app{background:#232A3A}.small,footer{color:#C2B9A8}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline-color:#9DBBFF}}
+@media screen and (prefers-contrast:more) and (prefers-color-scheme:dark){:root{--paper:#000;--card:#12161F;--ink:#fff;--brick:#FFC2B5;--line:#C2B9A8}.small,footer{color:#E6DFD2}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head><body>
-<div class="bl-bar"><a class="bl-home" href="https://brunchlore.com/" aria-label="BrunchLore home"><img src="data:image/webp;base64,UklGRgoDAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSNYAAAABgCNJkmqnY9b9pCOw7PfO9uPbYjrTh3OgJWZZn/ZNt8B6Y8uIiAkAYMD2Uf92qRoXd8PeAWD4m7B186qAn5cNGICEciq5sx66S+MSCYbiWRsqILOeC5i15soKmjXfMlwpK+xGNzj8csahf2x35Qpc6XTEKpJzcC9Gom4XCr7Uv7fLaItbMRJ1P6BHqjg6VRXJ1d3+cMahfx3iRps4WVewrblylKx5ywzFszIjcKPnAoaEciy5sx66S9MSCYChcfmpgK83W0j4a8BBb3i3qGN52z/aBgwAVlA4IA4CAAAwCwCdASowADAAPm00lUgkIqIhI4oAgA2JagCxJUFZHlEMygl24l277xjWc5EB57OhXKW9StLP/n9sYMhxiLny6t8KFNhmY5+HY0suQBu0EuJ40lJ35oSiCik6VhQDXQuUAAD+/uONOpisxfPxve2ojkHgGifYDQk6D5uVlL18G/08PWN0uqPws+1U3kmN7CFGz3poorJhlE5xk63v+7DxZPS7m/YlyI+25GIrrv9rDofFlyBNxcg52CUi/IhsARLd+sm3aSUOSiE/DrbSeIzKJkMFJizfQzhvumJT9V8Tfc9WiXG9ixp8Sk0b8ffTkivbIGbawR/zWdvS22oG10RiOMxR1LCvOzXNh1vlaFVnVQnHcrKmgChpsfU7/k5bW47sJos0+flN+H35po+PjtMPW34b+2fPd+ezXi2e38r7NlX1vuMB5+VNAyvxgxg8qxa5Gl4zdCppeK70N9SZVYI2+H6JaHUrG1eP5Uyy8IEqeXAzGrc7vAT/tgsPgiJLIv2MSP5UTuaGA9FSVV7XsLD/eGMubIwUbUe9TOiusuWNCITX2lsSPso0gFp5+pJXMW8rqjo6HEXBVDQP8hP7qpZUnS9jCVdw33xTPSTxfd2TGMUhweAsibkmc3Efw3LlaHXheBITzhle2S9ZnWFXmO1yMsDX9/nHm+TEij+gstKJ3u9nTR8cXFCdtJbvIgAA" alt="" width="24" height="24">BrunchLore</a></div>
+<div class="bl-bar" role="navigation" aria-label="BrunchLore and page view"><a class="bl-home" href="https://brunchlore.com/" aria-label="BrunchLore home"><img src="data:image/webp;base64,UklGRgoDAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSNYAAAABgCNJkmqnY9b9pCOw7PfO9uPbYjrTh3OgJWZZn/ZNt8B6Y8uIiAkAYMD2Uf92qRoXd8PeAWD4m7B186qAn5cNGICEciq5sx66S+MSCYbiWRsqILOeC5i15soKmjXfMlwpK+xGNzj8csahf2x35Qpc6XTEKpJzcC9Gom4XCr7Uv7fLaItbMRJ1P6BHqjg6VRXJ1d3+cMahfx3iRps4WVewrblylKx5ywzFszIjcKPnAoaEciy5sx66S9MSCYChcfmpgK83W0j4a8BBb3i3qGN52z/aBgwAVlA4IA4CAAAwCwCdASowADAAPm00lUgkIqIhI4oAgA2JagCxJUFZHlEMygl24l277xjWc5EB57OhXKW9StLP/n9sYMhxiLny6t8KFNhmY5+HY0suQBu0EuJ40lJ35oSiCik6VhQDXQuUAAD+/uONOpisxfPxve2ojkHgGifYDQk6D5uVlL18G/08PWN0uqPws+1U3kmN7CFGz3poorJhlE5xk63v+7DxZPS7m/YlyI+25GIrrv9rDofFlyBNxcg52CUi/IhsARLd+sm3aSUOSiE/DrbSeIzKJkMFJizfQzhvumJT9V8Tfc9WiXG9ixp8Sk0b8ffTkivbIGbawR/zWdvS22oG10RiOMxR1LCvOzXNh1vlaFVnVQnHcrKmgChpsfU7/k5bW47sJos0+flN+H35po+PjtMPW34b+2fPd+ezXi2e38r7NlX1vuMB5+VNAyvxgxg8qxa5Gl4zdCppeK70N9SZVYI2+H6JaHUrG1eP5Uyy8IEqeXAzGrc7vAT/tgsPgiJLIv2MSP5UTuaGA9FSVV7XsLD/eGMubIwUbUe9TOiusuWNCITX2lsSPso0gFp5+pJXMW8rqjo6HEXBVDQP8hP7qpZUnS9jCVdw33xTPSTxfd2TGMUhweAsibkmc3Efw3LlaHXheBITzhle2S9ZnWFXmO1yMsDX9/nHm+TEij+gstKJ3u9nTR8cXFCdtJbvIgAA" alt="" width="24" height="24">BrunchLore</a></div>
 <header><div class="tag">BowerLore passport</div>
 <h1>BowerLore and your state</h1>
 <p>What the app shows, set beside what your own state publishes and tests. A head start on the reading, with room for your own notes.</p></header>
