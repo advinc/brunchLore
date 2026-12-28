@@ -1,5 +1,5 @@
 import { system, loreMessages, checkPrompt, readCheck, cleanSources, isLore, STANDINGS, MAX_TURNS, MAX_SAY } from "./lore.js";
-import { feed } from "./config.js";
+import { feed, spare } from "./config.js";
 import { asTurn, brief, curl, makeDeck, trimSay } from "./deck.js";
 import { drawDevice, native, onShop, shop } from "./native.js";
 import { loadPages } from "./pages.js";
@@ -27,10 +27,14 @@ function el(tag, props = {}, ...children) {
 
 // ---- Where replies come from -------------------------------------------------
 
+const read = async (url, options) => (await fetch(url, options)).json();
+/** The newest cards. Some networks block a website or never answer, so after four seconds the spare ones do. */
+const freshCards = () => (spare ? read(feed, { signal: AbortSignal.timeout(4000) }).then((got) => (got.items?.length ? got : read(spare)), () => read(spare)) : read(feed));
+
 let cards;
 /** Every free card, fetched once. The featured ones carry the common question they answer. */
 function loadCards() {
-  cards ??= Promise.all(["./house.json", feed, "./featured.json", "./summaries.json"].map(async (url) => (await fetch(url)).json()))
+  cards ??= Promise.all([read("./house.json"), freshCards(), read("./featured.json"), read("./summaries.json")])
     .then(([house, brunch, featured, summaries]) => ({ items: addAsks([...house.items, ...brief(brunch.items, summaries)], featured), featured }))
     .catch((error) => { cards = null; throw error; }); // So the next try asks again.
   return cards;
@@ -476,6 +480,11 @@ if (!inArtifact) {
 }
 if (!window.claude && !inExtension && !native && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 
+// Phones keep this somewhere else than computers do. An iPad says it's a Mac, but a Mac has no touch screen.
+if (/Android/.test(navigator.userAgent)) $("installHow").textContent = "In Chrome, tap the three dots, then “Install and create shortcut”, then “Install”. It gets its own icon, and it’s free.";
+else if (/iPhone|iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) {
+  $("installHow").textContent = "In Safari, tap the Page Menu button, then Share, then “Add to Home Screen”. Keep “Open as Web App” on and tap Add. If you already see the Share button, start there. It gets its own icon, and it’s free.";
+}
 addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();
   $("install").hidden = false;

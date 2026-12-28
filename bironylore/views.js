@@ -7,15 +7,16 @@ import { SHOWS } from "./art/shows.js";
 import { SWAP } from "./cords.js";
 
 const root = document.documentElement;
-const small = matchMedia("(max-width:700px)");
+/** Asks for the width itself: during a resize, Safari and the Apple app still give a media query's old answer. */
+const small = () => innerWidth <= 700;
 const KEY = "bironylore-view";
 const stored = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
 
 /** The wall above a painting, where the icons hang. */
 export const HEAD = 66;
-export const full = () => small.matches && root.classList.contains("full");
+export const full = () => small() && root.classList.contains("full");
 const hall = document.querySelector(".hall[data-art]:not(.world)");
-const upright = () => Boolean(hall) && !small.matches && TALL.has(hall.dataset.art);
+const upright = () => Boolean(hall) && !small() && TALL.has(hall.dataset.art);
 /** Whether the painting on this page hangs whole in a frame of its own shape. */
 export const whole = () => full() || upright();
 const told = [];

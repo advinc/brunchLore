@@ -94,8 +94,11 @@
   // ---- Plus ----
   var Plus = window.TMPlus;
   Plus.counted = function (day) { if (native) native.post({ type: 'counted', day: day }); };
-  function buy() {
+  var STUCK = 'Plus can’t be bought right now, because the App Store isn’t answering. Your free uses still come back every day.', retried = false;
+  function buy() { return [el('div', { class: 'buy' }, offers())]; }
+  function offers() {
     var s = Plus.state();
+    if (s.failed && !s.inside) return [el('p', { class: 'note', text: STUCK }), el('button', { type: 'button', class: 'more', text: 'Try again', on: function () { retried = true; tell('Asking the App Store…'); native.post({ type: 'prices' }); } })];
     if (s.inside) return [el('p', { class: 'note', text: 'Open the ' + window.TM_CONFIG.name + ' app to get Plus.' })];
     // The website can't sell Plus, so it sends people to the app instead.
     var go = s.url ? [el('p', {}, [el('a', { class: 'more', href: s.url, target: '_blank', rel: 'noopener', text: s.urlText || 'Get the app' })])] : (s.plans || [{ text: 'See Plus' }]).map(function (p) { return el('button', { type: 'button', class: 'big', text: p.text, on: function () { native.post({ type: 'plus', plan: p.id || '' }); } }); });
@@ -112,7 +115,18 @@
     if (!Plus.limited()) return null;
     var n = Plus.left(); return el('p', { class: 'note', text: n ? n + ' free ' + (n === 1 ? 'use' : 'uses') + ' left today.' : 'That was your last free use today.' });
   }
-  Plus.changed(function () { if (tab === 'more' && !close) home(); else if (Plus.state().member && $('q').value) run(); });
+  Plus.changed(function () {
+    var s = Plus.state(), box = $('out').querySelector('.buy'), had = box && box.contains(document.activeElement), asked = retried;
+    retried = false;
+    // Only the buying part is drawn again, so the rest of the page and the cursor stay where they are.
+    if (box && !s.member && (asked || tab !== 'more' || close)) {
+      box.replaceChildren.apply(box, offers().filter(Boolean));
+      if (had && box.querySelector('button')) box.querySelector('button').focus();
+      if (asked) tell(s.failed ? STUCK : 'Plus can be bought again.');
+      return;
+    }
+    if (tab === 'more' && !close) home(); else if (s.member && $('q').value) run();
+  });
 
   // ---- name ----
   function classes() {
