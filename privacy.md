@@ -390,7 +390,10 @@ This part is about [BeatLore's page on this site](/beatlore/). The iPhone, iPad 
 
 - **Your videos, hums and recordings** stay on your device. The page blocks itself from sending anything out, and we never receive what you make.
 - **Camera and microphone** are used only while you record or play a game that watches or listens, and only after your browser asks you.
-- **Kept in your browser:** your saved hums and routines, scores, settings, the free uses you have left, and BeatLore's own files if you choose to use it without internet. Clearing your browser's data for brunchlore.com removes them, so save what you want to keep.
+- **Kept in your browser:** your saved hums and memos, lyrics, routines, stickers and any pictures you add as stickers, sounds you load, songs you looked up, scores, badges, settings and the free uses you have left. If you buy a plan, its receipt code is kept too.
+- **BeatLore's own files:** from your first visit, your browser keeps a copy of the page, and of each bigger part the first time you use it. "Use without internet" gets the rest.
+- **Clearing your browser's data** for brunchlore.com removes all of this, so save what you want to keep.
+- **Looking up a song:** when you type a song or artist and tap a music service, such as Apple Music, Spotify or YouTube, those words go to that service in the link it opens. The My Mixtapez button searches through Google. Each service follows its own privacy policy. Nothing is sent until you tap.
 - **Sharing:** a share code holds only notes, patterns and scores, never a voice or a video. It goes only where you send it.
 - **Full BeatLore** is an optional plan, bought on Stripe's page. We never see your full card number. Your browser then sends its receipt code to our checker about once a day, as [Plus on the web](#web-plans) explains. To cancel or ask for a refund, use the [manage your plan](/manage/) page.
 
