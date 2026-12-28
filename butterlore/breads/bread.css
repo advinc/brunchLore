@@ -24,3 +24,4 @@ summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:n
 .face .fk{font:800 .75rem/1.2 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
 .face b{font-size:clamp(1.5rem,6vw,2rem);line-height:1.1}
 .face .fs{font-size:.9375rem}
+@media (max-width:21.25em){.face .ft{position:static;padding:14px 18px 16px;background:#231913}.bi-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,6.5rem),1fr))}.bi-b{min-width:0;overflow-wrap:break-word}}

@@ -147,3 +147,9 @@ main>.fold2{margin:0 0 7px}
 main .stack>.plain{padding-block:4px;margin:0 0 6px}main .foldh>div,main .plain>div{max-height:56vh;overflow-y:auto}main .foldh .shots{max-height:none}
 main>.more,main #moment-count{margin:4px 0}
 footer{padding:10px 16px 18px}footer nav{gap:6px;margin-bottom:4px}
+
+/* Reading: white letters on a deeper glow, year labels dark enough to read (WCAG 2.2 AA) */
+.cover .in{background-image:linear-gradient(125deg,#a94d08,#bd3f0c 45%,#b3195a);background-size:100% 100%}.cover .in::after{background:none}footer a{color:#a3214f}
+.moment .era{color:#7d4a00}.stack .moment:nth-child(5n+2) .era{color:#9c1f4c}.stack .moment:nth-child(5n+3) .era{color:#1f6329}.stack .moment:nth-child(5n+4) .era{color:#17567d}.stack .moment:nth-child(5n+5) .era{color:#8a4200}
+/* Large letters: 21.25em is about 340px, and follows the text size picked on the device */
+@media (max-width:21.25em){.bl-bar .bl-home.bl-home{flex:none;font-size:0}.bl-bar .bl-view.bl-view{margin-right:5px}.bl-bar .bl-view.bl-view a{padding:0 8px;font-size:.75rem}.cover .in{flex-wrap:wrap}.cover h1,h1,h2,h3,p,summary{overflow-wrap:break-word}}

@@ -101,6 +101,10 @@
 
   if (!document.querySelector('.pop')) all('#about h3').forEach(h => h.setAttribute('aria-level', '2')); // Compact has one heading level less
 
+  // Text that scrolls without a link in it can be reached with a keyboard or switch
+  const reach = () => all('.sbody,.r[open] .in').forEach(b => { const need = b.scrollHeight > b.clientHeight + 2 && !b.querySelector('a[href],button,input,summary'); if (need) b.tabIndex = 0; else b.removeAttribute('tabindex'); });
+  addEventListener('resize', reach); addEventListener('hashchange', () => setTimeout(reach, 400)); document.addEventListener('toggle', () => setTimeout(reach, 50), true); setTimeout(reach, 500);
+
   /* ---- on the Home Screen ---- */
   let ask = null; const doors = [];
   const install = async () => {
