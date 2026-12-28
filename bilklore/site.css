@@ -55,6 +55,8 @@ html:has(.tour[open]){overflow:hidden}
 @media (max-width:359px){.bl-get,.bl-view button{padding:0 9px}}
 @media (min-width:880px){.bl-bar{position:absolute;z-index:1;top:8px;right:28px}.bl-bar~.app .side{padding-top:calc(28px + env(safe-area-inset-top))}.bl-bar~.app .work{padding-top:72px}}
 @media (forced-colors:active){.bl-view button[aria-pressed=true]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* One line on every iPhone from 375 px. Larger text still wraps. */
+@media (max-width:26rem){.bl-bar{column-gap:6px;padding-left:8px;padding-right:8px}.bl-bar .bl-home{gap:4px;padding-inline:4px}.bl-bar .bl-get{padding-inline:9px}.bl-bar .bl-view button{padding-inline:9px}}
 @media print{.bl-bar{display:none}}
 /* Compact: everything around the checker is a row. */
 .cp .intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px}.cp .intro h1{font-size:1.1875rem}.cp .intro p:not(.offline){display:none}.cp .intro .offline{flex-basis:100%;margin-top:4px}
