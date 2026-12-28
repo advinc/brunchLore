@@ -667,7 +667,7 @@ function learnMore(a) {
 
 V.ask = () => X.askView();
 V.about = () => X.about();
-const installHelp = () => `<p>Put BackyardLore on your Home Screen. It opens full screen and works without a connection, with no app store.</p><button class="bt w install" data-install>Install BackyardLore</button>
+const installHelp = () => `<p>Put BackyardLore on your Home Screen. It opens full screen and works without a connection, without an app store.</p><button class="bt w install" data-install>Install BackyardLore</button>
   <p><b>Android, in Chrome:</b> tap the menu (three dots), then Add to Home screen or Install and create shortcut, then Install.</p><p><b>Samsung Internet or Firefox:</b> open the menu, then Add to Home screen or Install.</p><p><b>iPhone or iPad:</b> tap Share, then Add to Home Screen.</p>`;
 
 /* ---------- router ---------- */
