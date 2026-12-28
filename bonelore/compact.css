@@ -441,3 +441,4 @@ body[data-view]:not([data-view=solve]):not([data-view=more]) #hub:not(#x){grid-t
 body[data-view]:not([data-view=solve]):not([data-view=more]) #hub#hub:not(#x){display:flex;flex-wrap:wrap}body[data-view]:not([data-view=solve]):not([data-view=more]) #hub#hub a{flex:1 1 22%}@media(min-width:760px){body[data-view]:not([data-view=solve]):not([data-view=more]) #hub#hub a{flex-basis:10%}}
 details.fold .fold-all{margin:2px 18px 6px}
 @media print{#watchChips,#subjGrid,#watchFeed{overflow:visible}}
+@media(max-width:759px){body:is([data-view=solve],:not([data-view])) .banner.home{margin-bottom:6px}.artcred{margin-top:0}.foot{margin-top:2px}.banner.home{height:92px}}
