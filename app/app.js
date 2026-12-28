@@ -201,7 +201,7 @@
       '<div class="set"><h3>Cards</h3><label class="opt"><input type="checkbox" id="ah"' + (settings.afterHours ? " checked" : "") + '><span>Show After Hours</span></label>' +
       '<p>After Hours is the cheeky side of history: royal affairs and Victorian scandals. Never explicit.</p></div>' +
       '<div class="set"><h3>Your privacy</h3><p>You do not need an account. Likes, saves and settings stay in this browser on this device, and BrunchLore does not use trackers, ads or cookies.</p>' +
-      '<p><a href="/privacy/">Privacy policy</a> \u00B7 <a href="/support/">Help</a> \u00B7 <a href="/">BrunchLore.com</a></p></div>' +
+      '<p><a href="#walkthrough">Take the walkthrough</a> \u00B7 <a href="/privacy/">Privacy policy</a> \u00B7 <a href="/support/">Help</a> \u00B7 <a href="/">BrunchLore.com</a></p></div>' +
       (folded ? "" : spreadHTML()) +
       '<div class="set"><h3>On an iPhone or iPad?</h3><p><a href="https://apps.apple.com/us/app/brunchlore/id6847823691">Get BrunchLore free on the App Store</a>.</p></div>';
   }

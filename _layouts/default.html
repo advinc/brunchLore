@@ -40,7 +40,9 @@
 <link rel="stylesheet" href="/assets/lore-view.css?v=3">
 <script src="/assets/lore-view.js?v=1"></script>
 <script src="/assets/lore-hint.js?v=1" defer></script>
-{% endif %}</head>
+{% if page.url == "/" %}<link rel="stylesheet" href="/assets/lore-welcome.css?v=1">
+<script src="/assets/lore-welcome.js?v=1" defer></script>
+{% endif %}{% endif %}</head>
 <body>
 <a class="skip" href="#main">Skip to the card</a>
 <header class="top">
@@ -77,7 +79,7 @@
 </main>
 <footer class="foot">
   <p>{{ site.title }}™, written under the pen name {{ site.pen_name }}. This site does not show ads, use trackers or set cookies.</p>
-  <p><a href="{{ '/privacy/' | relative_url }}">Privacy</a> · <a href="{{ '/terms/' | relative_url }}">Terms</a> · <a href="{{ '/about/' | relative_url }}">About</a> · <a href="{{ '/apps/' | relative_url }}">All the apps</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a> · <a href="{{ '/widget/' | relative_url }}">Free widget</a> · <a href="{{ '/concierge/' | relative_url }}">Lore Concierge</a> · <a href="{{ '/license/' | relative_url }}">For creators</a> · <a href="{{ '/manage/' | relative_url }}">Manage or cancel a plan</a> · <a href="{{ '/whats-new/' | relative_url }}">What’s new</a></p>
+  <p class="one-row"><a href="{{ '/privacy/' | relative_url }}">Privacy</a> · <a href="{{ '/terms/' | relative_url }}">Terms</a> · <a href="{{ '/about/' | relative_url }}">About</a> · <a href="{{ '/apps/' | relative_url }}">All the apps</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a> · <a href="{{ '/widget/' | relative_url }}">Free widget</a> · <a href="{{ '/concierge/' | relative_url }}">Lore Concierge</a> · <a href="{{ '/license/' | relative_url }}">For creators</a> · <a href="{{ '/manage/' | relative_url }}">Manage or cancel a plan</a> · <a href="{{ '/whats-new/' | relative_url }}">What’s new</a></p>
   <p class="shop-wink">Still hungry? The <a href="https://shop.brunchlore.com">gift shop</a> is just past the dessert tray.</p>
 </footer>
 <script src="{{ '/assets/share.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

@@ -40,7 +40,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 16px 20px 32px; outline: none
 .row .m { font-size: .8125rem; color: var(--muted); margin-top: 3px; }
 .row .s { font-size: .875rem; color: var(--muted); margin-top: 4px; line-height: 1.4; }
 
-.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.tiles { display: flex; flex-wrap: wrap; gap: 12px; } .tile { flex: 1 1 145px; } /* the last line always fills, so one never sits alone beside a gap */
 .tile { display: block; text-decoration: none; padding: 16px; border-radius: 18px; border: 1px solid var(--line); min-height: 112px; }
 .tile b { font-family: "Space Grotesk", sans-serif; font-size: 1.1875rem; display: block; margin-bottom: 6px; }
 .tile span { font-size: .8125rem; color: var(--muted); line-height: 1.35; }
