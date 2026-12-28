@@ -10,3 +10,6 @@
 @media(min-width:760px){.sheet{inset:0;margin:auto;border-radius:28px}.sbody{padding-left:24px;padding-right:24px}}
 @media(prefers-reduced-motion:reduce){.sheet *,.sheet{animation:none!important;transition:none!important}}
 .sheet a:is(.tl,.pill){color:var(--ink)}
+
+/* One topic, one row: groups of tiles and songs scroll sideways in Compact, so a card never sits alone on a second line. */
+.sheet :is(.tiles,.songs){display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:min(42vw,170px);overflow-x:auto;scrollbar-width:thin;padding:3px 3px 8px}.sheet .songs{grid-auto-columns:min(74vw,280px)}

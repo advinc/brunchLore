@@ -1,6 +1,6 @@
 /* BrunchLore app offline cache. Keeps the app and the latest cards on this device so it opens without a connection. Nothing is sent anywhere. */
-const CACHE = 'brunchlore-app-v12';
-const FILES = ['./', 'index.html', 'app.css', 'app.js', '/assets/lore-view.js?v=1', '/assets/lore-view.css?v=3', '/assets/one-page.css?v=1', '/assets/lore-hint.js?v=1', 'manifest.webmanifest', '/feed.json', '/spread.json', 'icon-192.png?v=2', '/assets/fonts/inter-latin.woff2', '/assets/fonts/space-grotesk-700-latin.woff2'];
+const CACHE = 'brunchlore-app-v13';
+const FILES = ['./', 'index.html', 'app.css', 'app.js', '/assets/lore-view.js?v=1', '/assets/lore-view.css?v=3', '/assets/one-page.css?v=1', '/assets/lore-hint.js?v=1', '/assets/lore-welcome.js?v=1', '/assets/lore-welcome.css?v=1', 'manifest.webmanifest', '/feed.json', '/spread.json', 'icon-192.png?v=2', '/assets/fonts/inter-latin.woff2', '/assets/fonts/space-grotesk-700-latin.woff2'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('brunchlore-app-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {

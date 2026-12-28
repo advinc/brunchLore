@@ -1,0 +1,26 @@
+/* The welcome and the walkthrough (welcome.js), the same frame as BrothLore's in BricoLore's colors: light or dark with the page. Sizes are in rem, so they follow the text size set on the device. */
+.wk{--wb:light-dark(#fff,#221e2b);--wi:light-dark(#1e1b2e,#f5f0ff);--ws:light-dark(#5e5970,#bdb6cc);--wr:light-dark(#1e1b2e,#f5c02b);--wo:light-dark(#fff,#1e1b2e);--wl:light-dark(rgba(30,27,46,.14),rgba(245,240,255,.18));--wf:"Space Grotesk",Inter,system-ui,sans-serif;--ww:700;box-sizing:border-box;width:min(27rem,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid var(--wl);border-radius:28px;background:var(--wb);color:var(--wi);overflow:auto;overscroll-behavior:contain;box-shadow:0 30px 80px rgba(0,0,0,.55);font:500 1.0625rem/1.4 Inter,system-ui,sans-serif;text-align:left}
+.wk *{box-sizing:border-box}.wk::backdrop{background:rgba(12,6,2,.72)}
+.wk-pic{position:relative;height:min(13.5rem,32vh);background:light-dark(#efeaf7,#efeaf7);overflow:hidden}.wk-pic.bare{height:4.5rem}
+.wk-pic img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 0}.wk-pic img[src="icon.svg"]{object-position:50% 22%}.wk-pic img[src*="clay"]{object-position:50% 38%}.wk-pic img[src*="hair"]{object-position:50% 62%}.wk-pic::after{content:"";position:absolute;inset:45% 0 -1px;background:linear-gradient(transparent,var(--wb) 96%)}.wk-pic.bare::after{content:none}
+.wk-skip{position:absolute;z-index:1;top:10px;right:10px;min-height:44px;min-width:44px;padding:0 18px;border:0;border-radius:22px;background:rgba(24,12,8,.82);color:#fff;font-family:inherit;font-weight:800;font-size:.9375rem;line-height:1.2;text-align:center;cursor:pointer}
+.wk-tx{padding:4px 22px 0}.wk h2{margin:0 0 8px!important;padding:0!important;color:var(--wi)!important;outline:0;text-shadow:none;letter-spacing:0;font:inherit!important}
+.wk-n{display:block;margin-bottom:4px;color:var(--wr);font-size:.8125rem;font-weight:800}.wk-h{display:block;font:var(--ww) 2rem/1.1 var(--wf);overflow-wrap:break-word}
+.wk p{margin:0 0 8px;max-width:none;color:var(--wi)}.wk p.wk-s{color:var(--ws);font-size:.9375rem}
+.wk-go{display:inline-flex;align-items:center;min-height:44px;color:var(--wr);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.wk-dots{display:flex;gap:7px;margin:8px 0 0}.wk-dots i{width:8px;height:8px;border-radius:4px;background:color-mix(in srgb,var(--wi) 30%,transparent)}.wk-dots .on{width:24px;background:var(--wr)}
+.wk-bar{display:flex;flex-wrap:wrap;gap:10px;padding:16px 22px 22px}.wk-b{flex:1 1 7rem;min-height:50px;padding:8px 16px;border:0;border-radius:25px;background:var(--wr);color:var(--wo);font-family:inherit;font-weight:800;font-size:1.0625rem;line-height:1.2;text-align:center;cursor:pointer}.wk-b:first-child:not(.soft){flex:3 1 13rem}.wk-b:first-child:not(.soft)+.wk-b{flex-basis:5rem}.wk-pic img.whole{object-fit:contain;padding-top:10px}
+.wk-b.soft{background:transparent;color:var(--wi);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--wi) 55%,transparent)}
+.wk :is(a,button):focus-visible{outline:3px solid light-dark(#1b4fd1,#8fb4ff)!important;outline-offset:2px}
+.wk-foot{margin:0 0 6px!important}.wk-foot a{display:inline-flex;align-items:center;min-height:44px;font-weight:800}
+.wk[open]{animation:wkin .35s cubic-bezier(.32,.72,0,1)}@keyframes wkin{from{opacity:0;transform:translateY(24px)}}
+@media (max-width:21.25em){.wk-h{font-size:1.625rem}.wk-pic{height:min(7rem,22vh)}.wk-tx,.wk-bar{padding-inline:16px}.wk-b{flex-basis:100%}}
+/* Largest text sizes (a11y.js adds a11y-big): no picture, and the buttons stay in sight while the words scroll. */
+:root.a11y-big .wk-pic{height:auto;min-height:14px;background:none;text-align:right}:root.a11y-big .wk-pic :is(img),:root.a11y-big .wk-pic::after{display:none}
+:root.a11y-big .wk-skip{position:static;margin:10px 10px 0 0}:root.a11y-big .wk-h{font-size:min(2rem,13vw)}:root.a11y-big .wk-tx,:root.a11y-big .wk-bar{padding-inline:16px}
+:root.a11y-big .wk-bar{position:sticky;bottom:0;background:var(--wb);padding-block:10px 14px}:root.a11y-big .wk-b{font-size:min(1.0625rem,34px)}
+@media (max-height:500px){.wk-pic{height:4.5rem}}
+@media (prefers-reduced-motion:reduce){.wk[open]{animation:none}}
+@media (prefers-contrast:more){.wk{--ws:var(--wi);border:2px solid var(--wi)}}
+@media (forced-colors:active){.wk,.wk-b,.wk-skip{border:1px solid}.wk-dots .on{background:Highlight}}
+@media print{.wk,.wk-foot{display:none}}
