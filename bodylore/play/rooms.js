@@ -71,10 +71,17 @@
   function questions() {
     const box = h('div.stack'), draw = hold(box, () => box.replaceChildren(...[['injury', 'Is anything still mending?', C.labels.injury], ['stopped', 'Why did you stop last time?', C.labels.stop.label], ['worked', 'What has worked for you before?', C.labels.worked.label]].map(([k, q, o]) => h('div', h('h2.h3', q), flow(...Object.keys(o).map(v => choice(o[v], S[k] === v, () => { S[k] = v; commit(); draw(); }))))))); draw(); return box;
   }
-  // The app asks these once, before anything else. Here they come before the first workout.
-  function remembered(then) {
-    if (S.asked) return then();
-    stage.show([h('div.bar', pill('‹ Back', () => stage.leave())), h('div.narrow.stack', eye(me().name + ' asks'), h('h2', 'What should we remember?'), questions(), h('p.small', medical), h('p.small', 'Your answers stay in this browser.'), gold('Continue', () => { S.asked = true; if (!S.trials.length) S.began = Date.now(); commit(); then(); }))]);
+  // Nothing is asked before a workout. These come up on the winning screen until they are answered, and they are always in What we remember.
+  function askNow(then) {
+    stage.show([h('div.bar', pill('‹ Not now', then)), h('div.narrow.stack', eye(me().name + ' asks'), h('h2', 'What should we remember?'), questions(), h('p.small', medical), h('p.small', 'Your answers stay in this browser.'), gold('Save', () => { S.asked = true; commit(); then(); }))]);
+  }
+  // In the middle of a workout: say what is sore, and the risky moves are swapped at once.
+  function sore() {
+    return new Promise(done => {
+      let picked = null; const d = h('dialog.how.sore.play', { 'aria-label': 'What is sore?' }), t = h('h2', { tabIndex: -1 }, 'What is sore?');
+      d.append(h('div.bar', h('span'), pill('Back to workout', () => d.close())), h('div.stack', t, h('p', 'I will swap the moves that load it.'), flow(...Object.keys(C.labels.injury).map(v => choice(C.labels.injury[v], S.injury === v, () => { picked = v; d.close(); }))), h('p.small', 'If a move hurts, stop. Ask a doctor about pain or an injury.')));
+      d.addEventListener('click', e => { if (e.target === d) d.close(); }); d.addEventListener('cancel', e => e.stopPropagation()); d.addEventListener('close', () => { d.remove(); done(picked); }); document.body.append(d); d.showModal(); t.focus({ preventScroll: true });
+    });
   }
 
   /* ---- how to do a move ---- */
@@ -88,42 +95,55 @@
   const workOf = p => [p.totalReps ? many(p.totalReps, 'rep') : null, p.totalSeconds ? `${p.totalSeconds} seconds held` : null].filter(Boolean).join(' · ');
   const savedPlace = t => { const p = S.paused[t.key]; return p && t.plan[p.index] ? p : null; };
   rooms.trial = el => {
-    const t = tonight(), g = me(), p = savedPlace(t), start = keep => { if (keep ? workOf(p) || Free.may('trial') : Free.may('trial')) { if (!keep) { delete S.paused[t.key]; commit(); } remembered(() => runTrial(tonight(), keep ? p : null)); } }; let sure = false;
-    const foot = h('div.foot'), feet = hold(foot, () => foot.replaceChildren(...(p ? [gold('Pick up where you left off', () => start(true)), flow(pill(sure ? 'Yes, start over' : 'Start over', () => { if (!workOf(p) || sure) start(false); else { sure = true; feet(); } }), workOf(p) ? pill('Finish here and save', () => { record({ reps: p.totalReps, seconds: p.totalSeconds, labors: p.laborsDone, path: t.key === 'coach' }); delete S.paused[t.key]; commit(); goTo('studio'); }) : null), sure ? h('p.small', `The ${workOf(p)} from this Trial will not be saved.`) : null] : [Free.count('trial'), gold('Begin the Trial', () => start(false))]).filter(Boolean))); feet();
+    const t = tonight(), g = me(), p = savedPlace(t), start = keep => { if (keep ? workOf(p) || Free.may('trial') : Free.may('trial')) { if (!keep) { delete S.paused[t.key]; commit(); } runTrial(tonight(), keep ? p : null); } }; let sure = false;
+    const foot = h('div.foot'), feet = hold(foot, () => foot.replaceChildren(...(p ? [gold('Pick up where you left off', () => start(true)), flow(pill(sure ? 'Yes, start over' : 'Start over', () => { if (!workOf(p) || sure) start(false); else { sure = true; feet(); } }), workOf(p) ? pill('Finish here and save', () => { record({ reps: p.totalReps, seconds: p.totalSeconds, labors: p.laborsDone, path: t.key === 'coach' }); delete S.paused[t.key]; commit(); goTo('studio'); }) : null), sure ? h('p.small', `The ${workOf(p)} from this Trial will not be saved.`) : null] : [Free.count('trial'), gold('Start My Workout', () => start(false))]).filter(Boolean))); feet();
     el.replaceChildren(h('div.who1', face(g.id, 62, 14), h('div', eye(`${t.name} · ${t.min} min`), h('h2', p ? 'Your place is saved' : "Tonight's labors"), h('p.small', p ? `Labor ${ROMANS[p.index]} of ${ROMANS[t.plan.length - 1]}${workOf(p) ? ' · ' + workOf(p) : ''}` : 'Tap one to see how it is done.')), h('a.pill', { href: '#pantheon' }, 'Guides')),
       h('div.scroller.grid2', t.plan.map(x => h('button.labor', { onclick: () => howTo(x, 'Done') }, figure(x.name), h('span', h('b', x.name), h('small', x.detail), x.swapped ? h('small.sea', `Kind to your ${part()}`) : null)))), foot,
       h('p.small', 'The camera coach is in the iPhone and iPad app. Here you tap to count, and every other part of the Trial is the same.'));
   };
 
+  // Straight into tonight's workout, or back to the saved place in it.
+  P.quick = () => { const t = tonight(), p = savedPlace(t); if (stage.open || !(p && workOf(p)) && !Free.may('trial')) return; if (!S.trials.length && !p) { S.began = Date.now(); commit(); } runTrial(t, p); };
+
   function runTrial(t, from) {
-    const g = me(), plan = t.plan, T = { index: 0, set: 1, reps: 0, setsDone: 0, totalReps: 0, totalSeconds: 0, laborsDone: 0, ...(from || {}) }; let paid = !!(from && workOf(from)), ends = 0, over = false, halfSaid = false, tenSaid = false;
+    const g = me(); let plan = t.plan, byRep = load('byrep', false), pressed = 0; const T = { index: 0, set: 1, reps: 0, setsDone: 0, totalReps: 0, totalSeconds: 0, laborsDone: 0, ...(from || {}) }; let paid = !!(from && workOf(from)), ends = 0, over = false, halfSaid = false, tenSaid = false;
     const x = () => plan[T.index], done = () => T.setsDone >= x().l.sets, last = () => T.index === plan.length - 1, any = () => T.totalReps + T.totalSeconds > 0;
     const park = () => { if (over || !(any() || T.index)) return; S.paused[t.key] = { ...T }; save('saga', S); }, hide = () => { if (document.hidden) park(); }, leave = () => { document.removeEventListener('visibilitychange', hide); removeEventListener('pagehide', park); park(); stage.back = null; P.paintSky(); };
     document.addEventListener('visibilitychange', hide); addEventListener('pagehide', park);
     const worked = () => { if (!paid) { paid = true; Free.spend('trial'); } };
-    const endSet = () => { T.setsDone++; if (done()) T.laborsDone++; else T.set++; buzz(40); stage.cheer(line(g.id, done() ? 'labor' : 'set', T.setsDone + T.index)); park(); };
+    // The last set of a move opens the next move by itself. It waits there, so there is time to breathe.
+    const endSet = () => { T.setsDone++; pressed = Date.now(); buzz(40); if (done()) { T.laborsDone++; return onward(line(g.id, 'labor', T.setsDone + T.index)); } T.set++; stage.cheer(line(g.id, 'set', T.setsDone + T.index)); park(); };
+    function onward(word) { ends = 0; if (last()) { if (T.laborsDone) power(); else finish(0); return; } T.index++; T.set = 1; T.reps = 0; T.setsDone = 0; park(); labor(); stage.cheer(word || line(g.id, 'begin', T.index)); }
     function labor() {
-      const a = x(), f = form(a.name), l = a.l, fig = posed(figure(a.name, { cues: C.cues[a.name] || [] }), a.name), num = h('b'), unit = h('span'), note = h('p.small'), one = h('button.move'), all = h('button.move', 'Count the whole set'), on = h('button.move');
+      if (done()) return onward();   // a place saved by the older screen, which stopped on a finished move
+      const a = x(), f = form(a.name), l = a.l, fig = posed(figure(a.name, { cues: C.cues[a.name] || [] }), a.name), num = h('b'), unit = h('span'), note = h('p.setof'), main = h('button.gold.big1'), way = l.timed ? null : pill('', () => { byRep = !byRep; save('byrep', byRep); paint(); announce(byRep ? 'Each tap counts one rep.' : 'Each tap counts a whole set.'); });
       const paint = () => {
-        const fin = done(), left = ends ? Math.max(0, Math.ceil((ends - Date.now()) / 1000)) : l.amount; num.textContent = fin ? 'Done' : l.timed ? left : T.reps; num.classList.toggle('won', fin); unit.textContent = fin ? '' : l.timed ? 'seconds' : '/ ' + l.amount; note.textContent = fin ? 'Breathe. Move on when you are ready.' : `Set ${T.set} of ${l.sets}`;
-        const held = [one, all].includes(document.activeElement); one.hidden = all.hidden = fin; if (l.timed) all.hidden = true; if (held && document.activeElement !== one && (fin || document.activeElement.hidden || document.activeElement === document.body)) (fin ? on : one).focus({ preventScroll: true }); one.textContent = l.timed ? ends ? 'Stop the clock' : 'Start the clock' : 'Count a rep'; on.textContent = last() ? 'Complete the Trial' : fin ? 'Next labor' : 'Skip to the next labor'; on.classList.toggle('go', fin || last()); one.classList.toggle('go', !fin && !last()); fig._f.o.mirrored !== !!(f.sides && T.set % 2 === 0) && fig.set({ mirrored: !!(f.sides && T.set % 2 === 0) });
+        const left = ends ? Math.max(0, Math.ceil((ends - Date.now()) / 1000)) : l.amount; num.textContent = l.timed ? left : byRep ? T.reps : l.amount; unit.textContent = l.timed ? 'seconds' : byRep ? `of ${l.amount} reps` : 'reps'; note.textContent = `Set ${T.set} of ${l.sets}${!a.swapped && l.gear ? ' · ' + l.gear : ''}`;
+        main.textContent = l.timed ? ends ? 'Stop the Clock' : 'Start the Clock' : byRep ? 'Count a Rep' : T.set < l.sets ? 'Set Done' : last() ? 'Done, Finish' : 'Done, Next Move'; if (way) way.textContent = byRep ? 'Count whole sets' : 'Count each rep'; fig._f.o.mirrored !== !!(f.sides && T.set % 2 === 0) && fig.set({ mirrored: !!(f.sides && T.set % 2 === 0) });
       };
-      one.onclick = () => {
+      main.onclick = () => {
+        if (Date.now() - pressed < 500) return;   // a double tap never skips a set
         if (l.timed) { ends = ends ? 0 : Date.now() + l.amount * 1000; halfSaid = tenSaid = false; paint(); announce(ends ? `Go. ${l.amount} seconds.` : 'The clock is stopped.'); return; }
+        if (!byRep) { T.totalReps += l.amount - T.reps; T.reps = 0; worked(); announce(`Set ${T.set} done.`); endSet(); return paint(); }
         T.reps++; T.totalReps++; buzz(12); worked(); announce(`${T.reps} of ${l.amount}`); if (T.reps === l.amount) { T.reps = 0; endSet(); } else if (T.reps === l.amount / 2 | 0) stage.cheer(line(g.id, 'half', T.set + T.index)); else if (T.reps === l.amount - 2 && l.amount > 6) stage.cheer(line(g.id, 'last', T.set + T.index)); paint();
       };
-      all.onclick = () => { T.totalReps += l.amount - T.reps; T.reps = 0; worked(); endSet(); paint(); };
-      on.onclick = () => { ends = 0; if (last()) { if (T.laborsDone) power(); else finish(0); return; } T.index++; T.set = 1; T.reps = 0; T.setsDone = 0; park(); labor(); stage.cheer(line(g.id, 'begin', T.index)); };
-      const help = async () => { park(); const rest = ends ? Math.max(1000, ends - Date.now()) : 0; ends = 0; paint(); await howTo(a, 'Back to workout'); if (rest && stage.open) ends = Date.now() + rest; paint(); };
+      const paused = async f => { park(); const rest = ends ? Math.max(1000, ends - Date.now()) : 0; ends = 0; paint(); const r = await f(); return [r, rest]; }, back = rest => { if (rest && stage.open) ends = Date.now() + rest; paint(); };
+      const help = async () => { const [, rest] = await paused(() => howTo(a, 'Back to workout')); back(rest); };
+      const hurts = async () => {
+        const [v, rest] = await paused(sore); if (!stage.open) return; if (v == null || v === S.injury) return back(rest);
+        S.injury = v; commit(); plan = tonight().plan; const at = plan.findIndex(y => y.l === l); T.index = at < 0 ? Math.min(T.index, plan.length - 1) : at;
+        if (at >= 0 && x().name === a.name) { back(rest); if (v !== 'none') stage.cheer(`I will remember your ${v}. This move stays the same. If it hurts, skip it.`); return; }
+        T.reps = 0; if (at < 0) { T.set = 1; T.setsDone = 0; } park(); labor(); stage.cheer(x().swapped ? `Swapped. ${x().name} is kinder to your ${v}.` : `Back to ${x().name}.`);
+      };
       fig.onclick = help; paint();
-      stage.show([h('div.bar', pill('‹ Back', () => stage.leave()), h('span.eye', `Labor ${ROMANS[T.index]} of ${ROMANS[plan.length - 1]} `, h('span', { 'aria-hidden': 'true' }, plan.map((_, i) => h('i.leaf', { style: i <= T.index ? '' : 'opacity:.25' }, '❧')))), pill('How to', help)),
-        h('div.pair', h('div.fig1', fig), h('div.stack.mid', h('h2', a.name), h('p.small', a.detail), h('div.num', num, unit), h('div.stack', note), speech(g.name, h('p', a.say), a.swapped ? h('p.small.sea', h('b', "Hygieia's blessing: "), `${a.name} replaces ${l.name.toLowerCase()}, for your ${part()}.`) : null, h('div.moves', one, all, on))))], { tone: 'temple', leave, keys: { space: () => (done() ? on : one).click(), enter: () => on.click() } });
+      stage.show([h('div.bar', pill('‹ Back', () => stage.leave()), h('span.eye', `Move ${T.index + 1} of ${plan.length}`), pill('How to', help)),
+        h('div.pair', h('div.fig1', fig), h('div.stack.mid.simple', h('h2', a.name), note, h('div.num', num, unit), h('p.tip1', a.say), a.swapped ? h('p.small.sea', `In place of ${l.name.toLowerCase()}, to be kind to your ${part()}.`) : null, main, h('div.flow.side2', way, pill('Something sore?', hurts), pill(last() ? 'Finish' : 'Skip', () => onward())), !S.asked && !any() ? h('p.small', 'For general fitness, not medical advice. If a move hurts, stop.') : null))], { tone: 'temple', leave, keys: { space: () => main.click(), enter: () => onward() } });
       stage.every(200, () => { if (!ends) return; const left = Math.ceil((ends - Date.now()) / 1000); if (!tenSaid && l.amount > 15 && left <= 10 && left > 0) { tenSaid = true; announce('10 seconds left'); } if (!halfSaid && l.amount >= 20 && left <= l.amount / 2) { halfSaid = true; stage.cheer(line(g.id, 'half', T.set + T.index)); } if (left <= 0) { ends = 0; T.totalSeconds += l.amount; worked(); announce('Time is up.'); endSet(); } paint(); });
     }
     function finish(seconds) {
       over = true; T.totalSeconds += seconds; delete S.paused[t.key]; if (!any()) { commit(); stage.leave(() => goTo('sky')); return; }
       const newMoon = record({ reps: T.totalReps, seconds: T.totalSeconds, labors: T.laborsDone, path: t.key === 'coach' }); buzz([60, 60, 120]);
-      stage.show(h('div.narrow.stack.mid.win', seconds >= 40 ? h('div.fig2', dancing(g.id)) : h('div.laurel', { 'aria-hidden': 'true' }, '🏆'), seconds >= 40 ? h('b.goldtext', `Power Round won with ${g.name}`) : null, eye('The Trial is won'), h('h2', newMoon ? 'A new moon rises' : S.trials.length === 1 ? 'The first strike of the chisel' : 'One more strike of the chisel'), h('p', [`${T.laborsDone} of ${plan.length} labors`, workOf(T)].filter(Boolean).join(' · ')), h('p.quote', `“${g.quote}”`), gold('See your statue', () => goTo('studio')), quiet('Return to the Sky', () => goTo('sky'))), { tone: 'temple', leave });
+      stage.show(h('div.narrow.stack.mid.win', seconds >= 40 ? h('div.fig2', dancing(g.id)) : h('div.laurel', { 'aria-hidden': 'true' }, '🏆'), seconds >= 40 ? h('b.goldtext', `Power Round won with ${g.name}`) : null, eye('The Trial is won'), h('h2', newMoon ? 'A new moon rises' : S.trials.length === 1 ? 'The first strike of the chisel' : 'One more strike of the chisel'), h('p', [`${T.laborsDone} of ${plan.length} labors`, workOf(T)].filter(Boolean).join(' · ')), S.asked ? h('p.quote', `“${g.quote}”`) : h('div.askcard', h('p', h('b', 'Now the boring part.'), ' Three quick questions, so your next workout fits you.'), pill('Answer them now', () => askNow(() => goTo('studio'))), h('p.small', 'Or leave it. I will ask again next time.')), gold('See your statue', () => goTo('studio')), quiet('Return to the Sky', () => goTo('sky'))), { tone: 'temple', leave });
     }
     function power() {
       const a = plan[Math.min({ artemis: 1, siren: 1 }[g.id] || 0, plan.length - 1)], LEN = 40; let end = 0, told = ''; const said = new Set(), big = h('b.lead'), sec = h('b'), ring = h('div.ring1', { hidden: true, role: 'timer', 'aria-label': 'Seconds left' }, sec), info = h('p.small', `${a.name}. ${a.say}`), sub = h('p', `${LEN} seconds with ${g.name}, side by side`), foot = h('div.stack.mid');
@@ -283,7 +303,7 @@
   rooms.practices = el => {
     const arts = C.halls.flatMap(x => x.arts.map(a => [a, x])); art = art || arts[0][0].id;
     const draw = hold(el, () => {
-      const [a, hall] = arts.find(x => x[0].id === art), tint = TINT[hall.id] || '#E9B949', begin = i => { if (Free.may('practice')) remembered(() => practise(a, hall, i, tint)); };
+      const [a, hall] = arts.find(x => x[0].id === art), tint = TINT[hall.id] || '#E9B949', begin = i => { if (Free.may('practice')) practise(a, hall, i, tint); };
       el.replaceChildren(h('div.chips1', arts.map(([x]) => choice(x.name, x.id === art, () => { art = x.id; draw(); })), h('button.pick', { onclick: walk }, "Hermes' walk")), h('div.scroller.stack', h('div.who1', face(hall.guideID, 46), h('div', h('h2.h3', hall.name), h('p.small', a.line))), h('div.grid2', a.moves.map((m, i) => h('button.labor', { onclick: () => begin(i) }, F({ frames: poses(m), playing: false, tunic: tint }), h('span', h('b', m.name), h('small', m.seconds >= 60 && m.seconds % 60 === 0 ? m.seconds / 60 + ' min' : m.seconds + ' seconds'), (m.loads || []).includes(S.injury) ? h('small.sea', `Easier way ready for your ${part()}`) : null)))), fold('Before you begin', h('p.small', a.caution + ' This is general fitness, not medical advice. If something hurts, stop.')), fold('Where this comes from', h('p.links', a.sources.map(s => link(s[0], s[1]))), h('p.small', "The words and drawings are BodyLore's own. These sources have not reviewed or endorsed the app."))), h('div.foot', Free.count('practice'), gold(`Begin ${a.name.toLowerCase()} · ${artMin(a)} min`, () => begin(0))));
     }); draw();
   };
@@ -340,7 +360,7 @@
 
   /* ---- Eros & Psyche, with the app's practice partner ---- */
   rooms.couple = el => {
-    const mine = S.guide; el.replaceChildren(h('div.scroller.stack', h('div.who1', face(mine, 54), face('aphrodite', 54), h('div', h('h2.h3', 'Train beside Psyche'), h('p.small', 'Named for the couple who went through trials for each other. Pick a workout, and a practice partner keeps pace with you.'))), h('div.grid2', C.routines.map(r => h('button.row1', { onclick: () => { if (Free.may('couple')) remembered(() => duet(r)); } }, h('span', h('b', r.name), h('small', r.line))))), h('p.small', 'Training together on two devices, held close, is in the iPhone and iPad app. The practice partner works right here.')), Free.count('couple'));
+    const mine = S.guide; el.replaceChildren(h('div.scroller.stack', h('div.who1', face(mine, 54), face('aphrodite', 54), h('div', h('h2.h3', 'Train beside Psyche'), h('p.small', 'Named for the couple who went through trials for each other. Pick a workout, and a practice partner keeps pace with you.'))), h('div.grid2', C.routines.map(r => h('button.row1', { onclick: () => { if (Free.may('couple')) duet(r); } }, h('span', h('b', r.name), h('small', r.line))))), h('p.small', 'Training together on two devices, held close, is in the iPhone and iPad app. The practice partner works right here.')), Free.count('couple'));
   };
   function duet(r) {
     const name = 'Psyche', steps = once(planned(r.moves.map(m => pool[m]).filter(Boolean))).flatMap(x => [x, x]), pick = a => a[Math.random() * a.length | 0], said = new Set(), t0 = Date.now(); let at = 0, reps = 0, total = 0, held = 0, ends = 0, over = false, paid = false;
