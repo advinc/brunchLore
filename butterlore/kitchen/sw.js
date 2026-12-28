@@ -1,13 +1,13 @@
 /* ButterLore offline cache. Stores the app's own files on this device so it works without a connection.
    Change a file? Raise its ?v= number in index.html and compact.html, then here, and raise CACHE. */
-const CACHE = 'butterlore-kitchen-v52';
+const CACHE = 'butterlore-kitchen-v53';
 const PHOTOS = 'butterlore-photos-v1'; // photos stay when the pages change
 const FILES = ['./', 'compact.html', 'classic.css?v=2', 'kitchen-app.css?v=9', 'facelift.css?v=11', 'fly.css?v=7', 'app.js?v=34', 'pages.js?v=6', 'fly.js?v=23', 'data.js?v=3',
   'content/core.json?v=7', 'content/more.json?v=11', 'content/lore.json?v=7', 'kitchen-knowledge.json?v=16', 'manifest.webmanifest', 'icon-192.png?v=2',
   'fonts/gloock.woff2', 'fonts/gloock-ext.woff2', 'img/chef-butter.svg', 'img/chef-butter-face.webp', 'img/header-seasons-tall.webp?v=1', 'img/special-made-at-homie.webp?v=2',
   '/butterlore/style.css?v=5', '/butterlore/history.json', '/butterlore/img/icon.png', '/butterlore/fonts/nunito-latin.woff2'];
 // Shared with the other -Lore pages. The kitchen opens without them, so a missing one never stops the rest from being saved.
-const SHARED = ['/assets/lore-plus.js?v=5', '/assets/lore-hint.js?v=1', '/spread.json'];
+const SHARED = ['/assets/lore-plus.js?v=6', '/assets/lore-hint.js?v=1', '/spread.json'];
 const fresh = (f) => new Request(f, { cache: 'reload' });
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map(fresh)).then(() => Promise.all(SHARED.map((f) => c.add(fresh(f)).catch(() => {}))))).then(() => self.skipWaiting()));
