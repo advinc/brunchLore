@@ -70,7 +70,7 @@
   function route() {
     let raw = location.hash.slice(1); try { raw = decodeURIComponent(raw); } catch (e) { /* a link with a bare % sign, such as #solve=15% of 80 */ }
     let [v, arg] = raw.split(/=(.*)/s);
-    if (v === 'welcome') { window.BoneloreWelcome.open(); history.replaceState(null, '', '#solve'); v = 'solve'; arg = ''; }
+    if (v === 'welcome') { openWelcome(); history.replaceState(null, '', '#solve'); v = 'solve'; arg = ''; }
     if (!views.includes(v)) v = 'solve';
     views.forEach((x) => { $('#v-' + x).classList.toggle('on', x === v); });
     document.querySelectorAll('#tabs a').forEach((a) => a.classList.toggle('on', a.dataset.v === v || (a.dataset.v === 'more' && IN_MORE.includes(v))));
@@ -846,6 +846,35 @@
   const toTop = $('#toTop');
   window.addEventListener('scroll', () => { toTop.hidden = window.scrollY < 500; }, { passive: true });
   toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ---------------- welcome: welcome.js makes it. A page without that file keeps the older three-page guide on its ? button. ---------------- */
+  let openWelcome = () => window.BoneloreWelcome.open(1);
+  if (!window.BoneloreWelcome && $('#welcome')) {
+    const WKEY = 'bonelore.welcomed';
+    let wAt = 0;
+    function showW(i) {
+      const pages = document.querySelectorAll('.wpage'); wAt = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach((p, j) => p.classList.toggle('on', j === wAt));
+      document.querySelectorAll('.wdots span').forEach((d, j) => d.classList.toggle('on', j === wAt));
+      $('#wBack').hidden = wAt === 0; $('#wNext').textContent = wAt === pages.length - 1 ? 'Start solving' : 'Next';
+    }
+    let wFrom = null;
+    openWelcome = () => { wFrom = document.activeElement; showW(0); $('#welcome').hidden = false; document.body.classList.add('modal'); $('#wNext').focus(); };
+    function closeWelcome() { $('#welcome').hidden = true; document.body.classList.remove('modal'); if (wFrom && wFrom !== document.body) wFrom.focus(); else if (matchMedia('(hover: hover)').matches) $('#q').focus({ preventScroll: true }); try { localStorage.setItem(WKEY, '1'); } catch (e) { /* private mode */ } }
+    $('#wNext').addEventListener('click', () => { if (wAt >= document.querySelectorAll('.wpage').length - 1) closeWelcome(); else showW(wAt + 1); });
+    $('#wBack').addEventListener('click', () => showW(wAt - 1));
+    $('#wSkip').addEventListener('click', closeWelcome);
+    $('#helpBtn').addEventListener('click', openWelcome);
+    $('#welcome').addEventListener('click', (e) => { if (e.target.id === 'welcome') closeWelcome(); });
+    document.addEventListener('keydown', (e) => { if ($('#welcome').hidden) return; if (e.key === 'Escape') closeWelcome(); if (e.key === 'ArrowRight') showW(wAt + 1); if (e.key === 'ArrowLeft') showW(wAt - 1);
+      if (e.key === 'Tab') { // keep the keyboard inside the welcome pages
+        const b = [...document.querySelectorAll('.wbtns button')].filter((x) => !x.hidden), i = b.indexOf(document.activeElement);
+        e.preventDefault(); b[(i + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus();
+      }
+    });
+    let wx = null; $('#welcome').addEventListener('touchstart', (e) => { wx = e.touches[0].clientX; }, { passive: true });
+    $('#welcome').addEventListener('touchend', (e) => { if (wx == null) return; const dx = e.changedTouches[0].clientX - wx; if (Math.abs(dx) > 50) showW(wAt + (dx < 0 ? 1 : -1)); wx = null; });
+  }
 
   /* start */
   showRecent(); newPractice(); renderSubjects(); makeSheet(); route();
