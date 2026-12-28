@@ -561,7 +561,7 @@
     const i = Math.floor(+step) || 0, n = STEPS.length, s = STEPS[i - 1], garden = plants.length ? 'Go to my garden' : 'Skip to my garden';
     if (!s) {
       bar({ title: 'Welcome', doc: 'Welcome to BloomLore' });
-      app.innerHTML = `<section class="hail"><div class="collage"><h1 tabindex="-1">Welcome to Bloom<wbr>Lore</h1><p>Your garden helper and plant guide, right in your browser.</p></div>
+      app.innerHTML = `<section class="hail"><div class="collage"><h1 tabindex="-1">Welcome to <span class="whole">BloomLore</span></h1><p>Your garden helper and plant guide, right in your browser.</p></div>
         <ul role="list">${[['basil', 'Grow', 'Keep your plants in one place, with a care plan for each.'], ['tomato', 'Care', 'See today’s jobs, and find out why a leaf looks off.'], ['lavender', 'Learn', 'Read the history and lore of 103 plants, with sources.']].map(([c, b, t]) => `<li>${crop(c)}<p><b>${b}.</b> ${t}</p></li>`).join('')}</ul>
         <div class="btns"><a class="primary wide" href="#/welcome/1">Take the walkthrough</a><a class="soft wide" href="#/garden">${garden}</a></div>
         <p class="fine">The walkthrough has ${n} short steps. You can open it again from Settings. BloomLore is free to start.${plants.length ? '' : ' Already have a backup? <a href="#/settings/backup">Restore it in Settings</a>.'}</p></section>`; return;
