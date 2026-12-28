@@ -13,7 +13,7 @@
 .wk.wk.wk h2{margin:0;font-size:1.25em;font-weight:800;line-height:1.2;letter-spacing:-.01em;text-align:left;color:#2b2622}.wk h2 small{display:block;margin-bottom:.15em;font-size:.7em;font-weight:700;letter-spacing:.02em;color:#6b4600}
 .wk.wk p{max-width:68ch;margin:.3em 0 0;font-size:1em;text-align:left;color:#2b2622}.wk.wk .wk-did{font-weight:700}.wk .wk-did:empty{display:none}
 .wk-go{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.wk-on.wk-on{outline:3px solid #2b2622;outline-offset:5px;box-shadow:0 0 0 5px #ffd54a;border-radius:14px}.modes.wk-on{box-shadow:none}main.wk-on{outline-offset:-4px;box-shadow:none}
+.wk-on.wk-on{outline:3px solid #2b2622;outline-offset:5px;box-shadow:0 0 0 5px #ffd54a;border-radius:14px}.modes.wk-on{box-shadow:none}.wk-on.deck,.wk-on.slide{outline-offset:-3px;box-shadow:none;border-radius:18px}main.wk-on{outline-offset:-4px;box-shadow:none}
 .wk-run{overflow-anchor:none}.wk-run #try .msg{scroll-margin:12px 0 90px}.wk-run #try .msg:nth-of-type(n+4){display:block}.wk-run .r>.in{max-height:none}.rows .wk{margin:4px 0 18px}body>.wk{width:min(732px,calc(100% - 28px));margin:12px auto}.scr>.wk{margin-bottom:8px}
 @media(min-width:760px){.wk{grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:16px 20px}.wk-go{justify-content:flex-end}.wel{padding:1.8em 2em}}
 @media(max-width:17.5em){.wel,.wk{padding:12px}.wel h2,.wk.wk.wk h2{font-size:min(1.2em,12vw)}.wel button,.wk button{padding:.4em .5em;overflow-wrap:anywhere}.wel img{width:48px;height:48px}}
