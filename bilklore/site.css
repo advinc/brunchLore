@@ -2,8 +2,6 @@
 .intro h1{text-wrap:balance}
 .huge .intro h1{hyphens:auto}
 .intro p{margin:8px 0 0;color:var(--muted);max-width:60ch}
-.about{border-top:1px solid var(--line);margin-top:28px;padding-top:6px;color:var(--muted)}
-.about h2{color:var(--ink);margin:22px 0 6px}
 .about p{margin:0;max-width:68ch}
 .about dl{margin:0;max-width:68ch}
 .about dt{display:inline-block;background:var(--fill);color:var(--on);border:1px solid var(--edge);border-radius:3px;padding:2px 8px;font-weight:600;font-size:.875rem}
@@ -61,7 +59,11 @@ html:has(.tour[open]){overflow:hidden}
 /* Compact: everything around the checker is a row. */
 .cp .intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px}.cp .intro h1{font-size:1.1875rem}.cp .intro p:not(.offline){display:none}.cp .intro .offline{flex-basis:100%;margin-top:4px}
 .cp .work{gap:8px;padding-top:8px;padding-bottom:calc(60px + env(safe-area-inset-bottom))}.cp .top b{font-size:1.625rem}
-.cp .about{border:0;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;color:var(--ink)}
+.about,.about .group{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}.about{border:0;margin:0;padding:0;color:var(--ink)}
+.about .topic{font:600 1.25rem/1.2 var(--head);margin:8px 0 2px;grid-column:1/-1}.cp .about .group{display:none}
+.caution{margin-top:0}:root:not(.cp) .work{padding-bottom:calc(68px + env(safe-area-inset-bottom))}.caution .tx{font-size:.9375rem;font-weight:600}.caution .in{color:var(--muted)}.caution p{margin:0;max-width:68ch}
+/* The first lines belong to the first page. A name's own page keeps them too, so that the box doesn't move while someone types. */
+[data-page=other] .intro:not(:has(.offline:not([hidden]))){display:none}[data-page=other] .intro>:not(.offline){display:none}
 .r{border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden;scroll-margin-top:8px}
 .r>summary{position:relative;display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 36px 6px 12px;list-style:none;color:var(--ink)}
 :where(.r,#out>details)>summary::-webkit-details-marker{display:none}
@@ -69,7 +71,7 @@ html:has(.tour[open]){overflow:hidden}
 :where(.r,#out>details)[open]>summary::after{rotate:-135deg;margin-top:-2px}
 .r>summary:focus-visible{outline-offset:-3px}
 .r img{flex:none;width:36px;height:36px;border-radius:50%}.r .tx b{display:block;font:600 1.0625rem/1.2 var(--head)}.r .tx small{display:block;font-size:.8125rem;line-height:1.3;font-weight:400;color:var(--muted)}
-.r>.in{padding:2px 14px 14px}.about .r>.in{color:var(--muted)}.r>.in>section>h2:first-child{display:none}.r .rows{border-top-color:var(--line)}
+.r>.in{padding:2px 14px 14px}.about .r>.in{color:var(--muted)}.r>.in>section>h2:first-child{display:none}.r>.in>.rows{border-top:0}.r>.in>.note{margin:0}.r .rows{border-top-color:var(--line)}
 #out>.r+.r,#out>*+.r{margin-top:7px}#out>.r>.in>section{margin:0}
 #out>details:not(.r){border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:6px 14px;margin-top:7px}#out>details:not(.r)>summary{position:relative;list-style:none;padding-right:24px;font:600 1.0625rem/1.2 var(--head);color:var(--ink)}
 /* One open: it comes first, and the others become small tiles in one sideways row. */
@@ -79,6 +81,8 @@ html:has(.tour[open]){overflow:hidden}
 .tiles .r small{display:none}.tiles .r img{width:24px;height:24px}.tiles .r .tx b{font-size:.8125rem;overflow-wrap:anywhere}
 .more.all{align-self:flex-end;justify-self:end;display:block;margin:-6px 0 -6px auto;padding:0 8px}
 @media (max-width:879px){.cp .tabs{margin-top:4px}}
-@media (min-width:760px){.cp .about:not(:has(.tiles)){grid-template-columns:1fr 1fr}.cp .about>.r[open],.cp .about>.r:last-child:nth-child(odd){grid-column:1/-1}}
+@media (min-width:760px){.cp .about:not(:has(.tiles)){grid-template-columns:1fr 1fr;align-items:start}.cp .about>.r:last-child:nth-child(odd){grid-column:1/-1}}
+@media (min-width:1080px){.about .group{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}}
+@media (min-width:760px){.about .r[open]{grid-column:1/-1}}
 #out>details:not(.r)>summary::after{right:2px}
 .tiles .r.r>summary::after{content:none}
