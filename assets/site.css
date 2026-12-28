@@ -222,6 +222,20 @@ a { color: var(--num); }
 .fold p, .fold ul { margin: 0 0 12px; }
 .fold small { color: var(--muted); font-weight: 400; }
 
+/* One line per subject: what doesn't fit scrolls sideways instead of leaving a few behind on a second line. */
+.top nav { flex-wrap: nowrap; } .top nav > a, .spread > summary { flex: none; white-space: nowrap; }
+@media (max-width: 720px) { .top nav { overflow-x: auto; margin: 0 -20px; padding: 4px 20px; scrollbar-width: none; } .top nav::-webkit-scrollbar { display: none; } .spread { flex: none; } }
+.foot .one-row { overflow-x: auto; white-space: nowrap; margin: 0 -20px; padding: 0 20px; scrollbar-width: thin; } .foot .one-row a { display: inline-block; padding: 13px 4px; }
+.apps ul.live, .apps ul.cooking { display: flex; gap: 12px; margin: 0 -20px; padding: 4px 20px 10px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 20px; scrollbar-width: thin; }
+.apps ul.live > li { flex: 0 0 min(19.5rem, 86vw); scroll-snap-align: start; } .apps ul.cooking > li { flex: 0 0 auto; min-width: 5.25rem; }
+.rows .apps ul.live, .rows .apps ul.cooking { margin: 0; padding-inline: 2px; }
+.cp .foot .one-row { margin-inline: 0; padding-inline: 0; } .cp .foot .one-row a:first-child { padding-left: 0; }
+/* Topics: a last one without a neighbor takes the whole line. */
+.topic:nth-last-child(2):nth-child(odd) { grid-column: 1 / -1; }
+/* Every app and website: one line each, opened one at a time. */
+.each { border-bottom: 1px solid var(--line); } .each summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; cursor: pointer; list-style: none; } .each summary::-webkit-details-marker { display: none; }
+.each summary::after { content: "▾"; color: var(--num); } .each[open] summary::after { transform: rotate(180deg); } .each h2 { margin: 0; font-size: 1.125rem; } .each p { margin: 0 0 14px; } .each p a { display: inline-block; padding: 6px 0; }
+
 /* Very large text on a phone: side-by-side pieces stack, and long words break instead of running off the side. */
 @media (max-width: 17.5em) {
   body { overflow-wrap: break-word; }

@@ -447,3 +447,5 @@ details.fold .fold-all{margin:2px 18px 6px}
 .bigtext #hub:not(#x):not(#y):not(#z),.hugetext #hub:not(#x):not(#y):not(#z){grid-template-columns:repeat(2,minmax(0,1fr))}
 
 @media screen and (max-width:359px){.ask>.row .btn{white-space:normal;min-width:0}}
+
+@media screen and (max-width:379px){.ask>.row .btn{font-size:.8rem;padding:10px 5px}.bigtext .ask>.row .btn{font-size:.88rem}}
