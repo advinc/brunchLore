@@ -4,11 +4,11 @@ title: "The French sauce with a Dutch name"
 number: 155
 date: 2027-02-21 07:00:00 -0500
 picture: "/assets/pictures/hollandaise-joke.png"
-picture_alt: "A worried sauce boat wearing a beret, with a tulip in it, dripping hollandaise. Hollandaise is French, has a Dutch name, and falls apart if you leave it alone for a minute. Relatable."
+picture_alt: "A worried sauce boat wearing a beret, with a tulip in it, dripping hollandaise. Hollandaise is French, has a Dutch name, and falls apart if you leave it alone for a minute. So do I."
 lane: "Food history"
 topic: "Food"
 dek: "Hollandaise has an identity crisis, and it does not handle pressure well."
-starter: "Hollandaise is French, has a Dutch name, and falls apart if you leave it alone for a minute. Relatable."
+starter: "Hollandaise is French, has a Dutch name, and falls apart if you leave it alone for a minute. So do I."
 sources:
   - name: "Merriam-Webster, A Guide to the Names of French Sauces"
     url: https://www.merriam-webster.com/wordplay/french-sauce-names
