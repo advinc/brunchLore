@@ -22,7 +22,12 @@
     });
     var first = root.querySelector("details");
     if (root.matches("main") && first) first.before(p); else root.before(p);
-    root.addEventListener("toggle", label, true);
+    root.addEventListener("toggle", function (e) {
+      label();
+      // A long answer that scrolls inside its box can be scrolled with the keyboard too.
+      var box = e.target.querySelector(":scope > div");
+      if (e.target.open && box && box.scrollHeight > box.clientHeight + 1) box.tabIndex = 0;
+    }, true);
     // The food history page adds its lists after it loads.
     new MutationObserver(label).observe(root, { childList: true });
     label();

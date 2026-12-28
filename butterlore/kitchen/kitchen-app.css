@@ -357,3 +357,5 @@ a.hello.sp .sp-t{font:900 1.75rem/1.1 var(--round);text-shadow:0 2px 6px rgba(0,
 .slide>.stat{flex-basis:132px;align-self:stretch}
 .rows.two>:last-child:nth-child(odd){grid-column:1/-1}
 .folds{margin:0;text-align:right}.folds .chip{min-height:44px;cursor:pointer;color:color-mix(in srgb,var(--c) 60%,#000)}
+.secs.mini{display:flex;overflow-x:auto;margin-inline:-16px;padding:4px 16px 10px;scrollbar-width:none}.secs.mini::-webkit-scrollbar{display:none}.secs.mini .sec{flex:1 0 5.25rem}
+.specials .slide>*{margin-top:0;margin-bottom:0}

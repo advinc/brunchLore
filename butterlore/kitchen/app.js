@@ -138,7 +138,7 @@
   const back = (label) => `<button class="round" data-act="back" aria-label="${label || 'Back'}">‹</button>`;
   const page = (title, body, right) => bar_(back(), right) + `<h1 class="title">${title}</h1><div class="stack">${body}</div>`;
   const bloom = () => `<a class="banner gloss live" href="/bloomlore/" style="--a:${C.herb};--b:${C.teal};--d:#2f8a3d;--e:${C.herb};--s:${C.herb}"><span class="em" aria-hidden="true">🌱</span><span><b>Grow your own with BloomLore</b><small>Our gardening app</small></span><span aria-hidden="true">›</span></a>`;
-  const foot = () => '<p class="anyw">On Android or a Chromebook? Use it right here in your browser, free to start.</p><nav class="foot" aria-label="More from ButterLore"><a href="#walkthrough">👋 Take the Walkthrough</a><a href="/butterlore/">🧈 App</a><a href="support/">🙋 Help</a><a href="privacy/">🔒 Private: it all stays on this device</a><a href="#credits">📷 Credits</a><a href="/bloomlore/">🌱 BloomLore</a><a href="/">🥞 BrunchLore™</a></nav>';
+  const foot = () => '<p class="anyw">On Android or a Chromebook? Use it right here in your browser, free to start.</p><nav class="foot" aria-label="More from ButterLore"><a href="#walkthrough">👋 Take the Walkthrough</a><a href="/butterlore/recipes/">📖 Recipes by Cuisine</a><a href="/butterlore/guides/">📚 Guides to Read</a><a href="support/">🙋 Help</a><a href="privacy/">🔒 Private: it all stays on this device</a><a href="#credits">📷 Credits</a><a href="/bloomlore/">🌱 BloomLore</a><a href="/">🥞 BrunchLore™</a></nav>';
 
   let toastTimer;
   function toast(msg) {
@@ -303,24 +303,28 @@
   const loreFor = (id) => LORE.find((l) => l.recipes.includes(id));
   const loreTease = (id) => LORE.filter((l) => l.recipes.includes(id)).map((l) => `<a class="lore-t" href="/butterlore/breads/#${l.id}"><span>${esc(l.label || 'Loaf Lore')}</span>${esc(l.tease)} ›</a>`).join(' ');
   const naanCard = () => `<a class="naan gloss shade" href="#recipe/naan-your-bread">${photo('recipe:naan-your-bread', true)}<span class="sp-k">Chef’s Special</span><b class="sp-t">Na’an Your Bread</b><span class="nn">Goes with the Made at Homie donuts. Naan is the Persian word for bread. Pan is bread in Spanish, and in Japanese it came from the Portuguese pão. Different roots, same loaf, and this one is a soft loaf from the oven, made without butter or dairy.</span><span class="nn chef">Chef de Lore: “Let it cool before you slice it. I mean it.”</span></a>`;
-  const greeting = () => `<a class="hello gloss sp" href="#fly/Made%20at%20Homie"><b>${hello()}</b><span class="sp-k">Chef’s Special</span><span class="sp-t">Made at Homie</span><span class="sp-p">${homiePun()}</span></a>${naanCard()}`;
-  /* Classic: the app's own screens. Compact (compact.html): every part as a dropdown row. */
-  const CLASSIC = document.documentElement.classList.contains('cl');
+  /* Classic: the app's own screens. Compact (compact.html): the same look, with every part as a dropdown row. */
+  const COMPACT = document.documentElement.classList.contains('co');
   const ME = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a3.600 3.600 0 1 1 0 7.200A3.600 3.600 0 0 1 12 6zm0 13.600a7.600 7.600 0 0 1-6-2.900c.600-1.700 3.300-2.500 6-2.500s5.400.800 6 2.500a7.600 7.600 0 0 1-6 2.900z"/></svg>';
   const TOP = { cook: 'Cook', pantry: 'Pantry', list: 'Pantry', stores: 'Pantry', ideas: 'Pantry', dine: 'Dine', ratings: 'Dine', dineguides: 'Dine', learn: 'Learn' };
+  /* Pieces of Home that Classic and Compact share */
+  const topBar = () => `<header class="ttl"><h1 class="title">ButterLore</h1><a class="round" href="#me" aria-label="My kitchen: videos, my recipes, settings and help">${ME}</a></header>`;
+  const holidays = () => { const hol = K.holidays ? K.holidays() : []; return hol.length ? `<div class="hols${hol.length > 1 ? ' two' : ''}" tabindex="0">${hol.map((h) => `<a class="hol gloss live${h.pic ? ' pic' : ''}" href="#holiday/${h.id}" style="--a:${h.colors[0]};--b:${h.colors[1]};--d:${h.colors[2]};--e:${h.colors[0]}">${h.pic ? photo(h.pic, true).replace('fetchpriority="high"', '') : ''}<span class="row">${h.pic ? '' : `<span class="em" aria-hidden="true">${h.emoji}</span>`}<b>${esc(h.title)}</b><span aria-hidden="true">›</span></span><span class="count" data-count="${h.id}">${K.countHTML(h.id)}</span><small>${esc(h.label)}</small>${h.dish ? `<span class="dish">${esc(h.dish)}</span>` : ''}</a>`).join('')}</div>` : ''; };
+  const specials = () => `<section class="specials" aria-label="Chef’s Specials by Chef de Lore"><div class="slide" tabindex="0"><a class="hello gloss sp" href="#fly/Made%20at%20Homie"><b>${hello()}</b><span class="sp-k">Chef’s Special by Chef de Lore</span><span class="sp-t">Made at Homie</span><span class="sp-p">${homiePun()}</span></a>${naanCard().replace('Chef’s Special<', 'Chef’s Special by Chef de Lore<')}</div><p class="swipehint" aria-hidden="true">Swipe for the next special ›</p></section>`;
+  const spreadRow = () => `<section class="spread-home" aria-label="The Spread: the BrunchLore family of apps"><h2>The Spread</h2><div class="sw">${nudge(-1)}<ul class="slide spread-list" role="list" id="spreadHome"><li><a href="https://brunchlore.com/"><span class="ic" aria-hidden="true">🥞</span><b>BrunchLore</b></a></li></ul>${nudge(1)}</div></section>`;
   function classicHome() {
-    const r = todaysRecipe(), hol = K.holidays ? K.holidays() : [], count = (n, w, c, to, e) => `<a class="stat squish" href="#${to}" style="--c:${c}"><span class="em" aria-hidden="true">${e}</span><b>${n}</b><small>${w} ›</small></a>`;
+    const r = todaysRecipe(), count = (n, w, c, to, e) => `<a class="stat squish" href="#${to}" style="--c:${c}"><span class="em" aria-hidden="true">${e}</span><b>${n}</b><small>${w} ›</small></a>`;
     const moods = pickList().map((x) => `<li><a href="#picks" data-act="moodgo" data-v="${x[0]}"><span aria-hidden="true">${x[1]}</span> ${esc(x[2])}</a></li>`).join('') + `<li><a href="#time/noCook"><span aria-hidden="true">🥗</span> Without cooking</a></li>`;
-    return `<header class="ttl"><h1 class="title">ButterLore</h1><a class="round" href="#me" aria-label="My kitchen: videos, my recipes, settings and help">${ME}</a></header>
+    return `${topBar()}
       <div class="glam">
-      ${hol.length ? `<div class="hols${hol.length > 1 ? ' two' : ''}" tabindex="0">${hol.map((h) => `<a class="hol gloss live${h.pic ? ' pic' : ''}" href="#holiday/${h.id}" style="--a:${h.colors[0]};--b:${h.colors[1]};--d:${h.colors[2]};--e:${h.colors[0]}">${h.pic ? photo(h.pic, true).replace('fetchpriority="high"', '') : ''}<span class="row"><span class="em" aria-hidden="true">${h.emoji}</span><b>${esc(h.title)}</b><span aria-hidden="true">›</span></span><span class="count" data-count="${h.id}">${K.countHTML(h.id)}</span><small>${esc(h.label)}</small>${h.dish ? `<span class="dish">${esc(h.dish)}</span>` : ''}</a>`).join('')}</div>` : ''}
+      ${holidays()}
       <div class="counts">${count(kitchen.length, 'recipes', C.tomato, 'cook', '🍴')}${count(cuisines().length, 'cuisines', C.herb, 'cuisines', '🌍')}${count(D.guides.length, 'guides', C.plum, 'learn', '📖')}${count(D.history.length, 'moments', C.sky, 'history', '⏳')}</div>
       ${banner('#chef', '<img src="/butterlore/kitchen/img/chef-butter-face.webp" alt="" style="width:1.4em;height:1.55em;object-fit:contain;vertical-align:middle">', 'Ask Chef de Lore', 'Grumpy, but he won’t guess: heat, minutes, doneness', [C.butterDeep, C.tangerine, C.tomato], '✨')}
-      <section class="specials" aria-label="Chef’s Specials by Chef de Lore"><div class="slide" tabindex="0"><a class="hello gloss sp" href="#fly/Made%20at%20Homie"><b>${hello()}</b><span class="sp-k">Chef’s Special by Chef de Lore</span><span class="sp-t">Made at Homie</span><span class="sp-p">${homiePun()}</span></a>${naanCard().replace('Chef’s Special<', 'Chef’s Special by Chef de Lore<')}</div><p class="swipehint" aria-hidden="true">Swipe for the next special ›</p></section>
+      ${specials()}
       ${banner('#showdown', '🏆', 'Chef Showdown', 'Mystery basket, a timer, friends score', [C.tangerine, C.tomato, C.butterDeep], '🏁')}
       <a class="today gloss shade" href="#recipe/${r.id}" style="--c:${recipeLook(r).color}">${photo('recipe:' + r.id, true)}${pill("✨ Today's recipe")}<b>${esc(r.title)}</b>${r.summary ? `<p>${esc(r.summary)}</p>` : ''}<span class="pills">${pill('🕐 ' + mins(r.minutes))}${pill('🌎 ' + r.cuisine)}</span></a>
       <details class="mood gloss"><summary>What are you in the mood for?</summary><form class="moodsearch" role="search"><label for="moodq" class="sr">Search recipes</label><input id="moodq" type="search" placeholder="Search recipes, like naan or soup" autocomplete="off"><button type="submit">Search</button></form><ul>${moods}</ul></details>
-      <section class="spread-home" aria-label="The Spread: the BrunchLore family of apps"><h2>The Spread</h2><div class="sw">${nudge(-1)}<ul class="slide spread-list" role="list" id="spreadHome"><li><a href="https://brunchlore.com/"><span class="ic" aria-hidden="true">🥞</span><b>BrunchLore</b></a></li></ul>${nudge(1)}</div></section>
+      ${spreadRow()}
       </div>${foot()}`;
   }
   function classicPage(now) {
@@ -328,11 +332,14 @@
     const t = TOP[route];
     return `<header class="ttl${t ? '' : ' in'}">${t ? '' : back()}<h1 class="title">${esc(t || now[2])}</h1></header><section class="panel" aria-label="${esc(now[2])}">${routes[route](arg)}</section>`;
   }
+  const ROWPIC = { cook: 'recipe:paella', pantry: 'guide:preserve', dine: 'guide:ordering', learn: 'history:The first known bread', showdown: 'guide:equipment', me: "history:Julia Child's kitchen goes to the Smithsonian" };
+  const rowPic = (x) => { const h = x[5][0] === 'holiday' && K.holidays && K.holidays()[0]; return (x[0] === 'chef' ? '' : photo(x[0] === 'picks' ? 'recipe:' + todaysRecipe().id : h ? h.pic || '' : ROWPIC[x[0]])) || x[1]; };
   function onePage() {
     const all = SECTIONS(), now = all.find((x) => x[5].includes(route));
-    if (CLASSIC) return classicPage(now);
-    const row = (x) => `<a class="sec${x === now ? ' open' : ''}" href="#${x === now ? 'home' : x[0]}" aria-expanded="${x === now}" style="--c:${x[4]}"><span class="em" aria-hidden="true">${x[1]}</span><span class="tx"><b>${esc(x[2])}</b><small>${esc(x[3])}</small></span><span class="chev" aria-hidden="true">⌄</span></a>`;
-    if (!now) return `<h1 class="title">ButterLore</h1>${greeting()}<div class="secs">${all.map(row).join('')}</div>${foot()}`;
+    if (!COMPACT) return classicPage(now);
+    const row = (x) => `<a class="sec${x === now ? ' open' : ''}" href="#${x === now ? 'home' : x[0]}" aria-expanded="${x === now}" style="--c:${x[4]}"><span class="em" aria-hidden="true">${rowPic(x)}</span><span class="tx"><b>${esc(x[2])}</b><small>${esc(x[3])}</small></span><span class="chev" aria-hidden="true">⌄</span></a>`;
+    // The holiday has its own button on top, and My Kitchen is the round button beside the title, as in Classic.
+    if (!now) return `${topBar()}<div class="glam">${holidays()}${specials()}<div class="secs">${all.filter((x) => x[0] !== 'me' && x[5][0] !== 'holiday').map(row).join('')}</div>${spreadRow()}</div>${foot()}`;
     return `<h1 class="sr">${esc(now[2])}</h1><div class="secs one">${row(now)}</div><section class="panel" aria-label="${esc(now[2])}">${routes[route](arg)}</section><nav class="secs mini" aria-label="Everything else">${all.filter((x) => x !== now).map(row).join('')}</nav>`;
   }
   acts.nudge = (el) => { const s = el.parentNode.querySelector('.slide'); s.scrollBy({ left: +el.dataset.v * s.clientWidth * 0.85, behavior: glide() }); };
@@ -345,9 +352,9 @@
     document.querySelectorAll('#tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (after[route] && !wait) after[route](arg);
     foldBar(m);
-    const title = $(SHELL.includes(route) && !CLASSIC ? '#main .sec.open b' : '#main h1'); document.title = (title && route !== 'home' ? titled(title.textContent.trim()) + ' · ' : '') + 'ButterLore';
+    const title = $(SHELL.includes(route) && COMPACT ? '#main .sec.open b' : '#main h1'); document.title = (title && route !== 'home' ? titled(title.textContent.trim()) + ' · ' : '') + 'ButterLore';
     tickCountdowns();
-    if (CLASSIC && route === 'home') loadSpread();
+    if (route === 'home') loadSpread();
     if (keep) window.scrollTo(0, y);
   }
   function go() {
