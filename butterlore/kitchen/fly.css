@@ -5,7 +5,7 @@
 #v-fly .msg{max-width:92%;padding:12px 14px;border-radius:18px;font:600 1rem/1.5 var(--round);overflow-wrap:anywhere}
 #v-fly .msg p{margin:0 0 8px}.msg p:last-child{margin:0}
 #v-fly .msg ol{margin:6px 0 8px;padding-left:22px}.msg li{margin:4px 0}
-#v-fly .msg.me{align-self:flex-end;background:var(--butter-deep);color:#fff;border-bottom-right-radius:6px}
+#v-fly .msg.me{align-self:flex-end;background:#8f5700;color:#fff;border-bottom-right-radius:6px}
 #v-fly .msg.chef{align-self:flex-start;background:var(--cream);color:var(--ink);border-bottom-left-radius:6px}
 #v-fly .msg .why{display:block;color:#6b5138;font-weight:600;font-size:.875rem}
 #v-fly .msg .tline{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -16,7 +16,7 @@
 #v-fly .fly-input{display:flex;gap:6px;align-items:center}
 #v-fly .fly-input input{flex:1;min-width:0;min-height:48px;padding:10px 16px;border-radius:999px;border:2px solid color-mix(in srgb,var(--butter-deep) 35%,#fff);font:700 1rem var(--round)}
 #v-fly .fly-input .mic,#v-fly .fly-input .send{flex:none;display:grid;place-items:center;width:46px;height:46px;padding:0;border-radius:50%;border:0;background:var(--plum);color:#fff;cursor:pointer}
-#v-fly .fly-input .send{background:var(--butter-deep)}
+#v-fly .fly-input .send{background:#8f5700}
 #v-fly .msg ul{margin:6px 0 8px;padding-left:20px}
 #v-fly .fly-input .mic.on{background:var(--tomato)}
 #v-fly .fly-planner{margin-top:18px;background:#fff;border-radius:24px;padding:12px 16px}
@@ -27,7 +27,7 @@
 #v-fly .fly-field input[type=checkbox]{width:22px;height:22px}
 #v-fly .fly-plan{counter-reset:s;list-style:none;padding:0}
 #v-fly .fly-plan li{counter-increment:s;position:relative;margin:10px 0;padding:14px 16px 14px 52px;border-radius:20px;background:#fff;box-shadow:0 8px 20px -14px rgba(120,70,0,.5);font:600 1rem/1.5 var(--round)}
-#v-fly .fly-plan li::before{content:counter(s);position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--butter-deep);color:#fff;font:900 .875rem/26px var(--round);text-align:center}
+#v-fly .fly-plan li::before{content:counter(s);position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;background:#8f5700;color:#fff;font:900 .875rem/26px var(--round);text-align:center}
 #v-fly .fly-plan li .btn{float:right;margin:-4px 0 4px 8px}
 #v-fly .heat{display:inline-block;margin-bottom:4px;padding:2px 10px;border-radius:999px;font:900 .75rem var(--round);text-transform:uppercase;color:color-mix(in srgb,var(--sky) 60%,#000);background:color-mix(in srgb,var(--sky) 15%,#fff)}
 #v-fly .heat-medium{color:#8f5700;background:color-mix(in srgb,var(--butter-deep) 15%,#fff)}

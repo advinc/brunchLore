@@ -32,7 +32,7 @@ a{color:var(--rim)}
 .field input,.field select,.field textarea,.line input,.askbar input,#v-fly .fly-field select,input,select,textarea{background:var(--card2)!important;color:var(--ivory)!important;border-color:var(--line)!important}
 #v-fly .msg.chef{background:var(--ivory)!important;color:var(--night)!important}
 #v-fly .msg.chef b{font-family:var(--sans,Nunito)}
-.tabbar{background:rgba(60,42,28,.82)!important;box-shadow:0 10px 30px -8px rgba(0,0,0,.6)!important}
+.tabbar{background:rgba(60,42,28,.94)!important;box-shadow:0 10px 30px -8px rgba(0,0,0,.6)!important}
 .tabbar a{color:#eadac2!important}.tabbar a[aria-current=page]{color:var(--rim)!important;background:rgba(255,201,60,.16)!important}
 .bl-bar{background:transparent!important}
 .photo,.today{border-radius:18px}
