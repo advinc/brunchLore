@@ -151,6 +151,7 @@
       .replace(/\bequals?( to)?\b/g, '=').replace(/\bplus\b/g, '+').replace(/\bminus\b/g, '-').replace(/\btimes\b/g, '*').replace(/\b(divided by|over)\b/g, '/').replace(/ ?\bpercent of\b/g, '% of')
       .replace(/(\d) (?=[xyz]\b)/g, '$1').replace(/\s+/g, ' ').trim();
   }
+  let countedQ = '';
   function solve(free) {
     const q = heard($('#q').value.trim()); $('#q').value = q;
     const out = $('#out'); out.innerHTML = '';
@@ -162,7 +163,7 @@
     }
     if (free !== true && !PLUS.use('solve', q)) { plusCard('solve', out); return; }
     saveRecent(q);
-    BLgc.earn('first_solve'); if (BLgc.count('solves') >= 25) BLgc.earn('solves_25');
+    if (free !== true || q !== countedQ) { countedQ = q; BLgc.earn('first_solve'); if (BLgc.count('solves') >= 25) BLgc.earn('solves_25'); } // the #solve= address opening the same problem again is not a second solve
     const one = $('#onebyone').checked;
     out.append(h('div', { class: 'printhead' }, h('div', { class: 'small muted' }, 'BoneLore · brunchlore.com/bonelore'), h('h2', {}, 'Problem'), h('div', { class: 'v' }, h('code', {}, q))));
     if (r.answer) out.append(h('div', { class: 'card answer' }, h('div', { class: 'k' }, 'Answer'), h('div', { class: 'v' }, math(r.answer, true)),
@@ -399,8 +400,8 @@
     if (res.done) $('#tries').append(h('li', {}, h('button', { class: 'btn sm', onclick: newPractice }, 'Next problem →')));
   }
   $('#myCheck').addEventListener('click', check);
-  // Game Center: opening math wonders, and following a link to a free research site.
-  document.addEventListener('toggle', (e) => { const d = e.target; if (d && d.open && d.id && d.id.startsWith('wn-') && BLgc.collect('wonders', d.id) >= 10) BLgc.earn('wonder_wanderer'); }, true);
+  // Game Center: opening 10 different patterns or equations in Wonders, and following a link to a free research site.
+  document.addEventListener('toggle', (e) => { const d = e.target; if (d && d.open && d.matches && d.matches('#wPhen > details, #wEq > details') && BLgc.collect('wonder_cards', d.querySelector('summary').textContent.trim()) >= 10) BLgc.earn('wonder_wanderer'); }, true);
   document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('#v-research a[href^="http"]'); if (a) BLgc.earn('researcher'); }, true);
   $('#myLine').addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
   $('#myHint').addEventListener('click', () => { if (!mine) return; const s = mine.r.steps[hintAt]; if (!s) return; $('#mySteps').append(h('li', {}, h('div', { class: 't' }, 'Hint: ' + s.title), s.note ? h('div', { class: 'n' }, ...noteParts(s.note)) : null)); hintAt++; });
