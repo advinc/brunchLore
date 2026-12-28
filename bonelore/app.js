@@ -65,8 +65,8 @@
   $('#paneMy').open = true; if (window.innerWidth > 759) $('#paneEx').open = true;
 
   /* ---------------- routing ---------------- */
-  const views = ['solve', 'practice', 'watch', 'subjects', 'calculators', 'wonders', 'game', 'research', 'more', 'crossroads'];
-  const IN_MORE = ['watch', 'subjects', 'wonders', 'research']; // on a phone these open from the More tab
+  const views = ['solve', 'practice', 'watch', 'subjects', 'calculators', 'wonders', 'game', 'research', 'more', 'crossroads', 'ask'];
+  const IN_MORE = ['watch', 'subjects', 'wonders', 'research', 'ask']; // on a phone these open from the More tab
   function route() {
     let raw = location.hash.slice(1); try { raw = decodeURIComponent(raw); } catch (e) { /* a link with a bare % sign, such as #solve=15% of 80 */ }
     let [v, arg] = raw.split(/=(.*)/s);
@@ -757,9 +757,11 @@
   $('#photoBtn').addEventListener('click', () => {
     const bridge = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.bonelore;
     if (!PLUS.allowed('photo')) return plusCard('photo', $('#photoOut')); // counted once a photo is read
-    if (bridge) bridge.postMessage({ action: 'photo' }); else $('#photoIn').click();
+    if (bridge) bridge.postMessage({ action: 'photo' }); else if (matchMedia('(pointer: coarse)').matches && $('#photoPick').showModal) $('#photoPick').showModal(); // a phone: the camera or a photo taken earlier, as in the app
+    else $('#photoFile').click();
   });
-  $('#photoIn').addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; if (f) readPhotoWeb(f); e.target.value = ''; });
+  $('#photoPick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b && e.target.id !== 'photoPick') return; $('#photoPick').close(); if (b && b.dataset.in) $('#' + b.dataset.in).click(); });
+  for (const id of ['#photoIn', '#photoFile']) $(id).addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; if (f) readPhotoWeb(f); e.target.value = ''; });
 
   /* ---------------- watch feed ---------------- */
   let watchPicked = new Set(['algebra1']), watchQueue = [], watchShown = 0;
@@ -875,6 +877,13 @@
     });
     let wx = null; $('#welcome').addEventListener('touchstart', (e) => { wx = e.touches[0].clientX; }, { passive: true });
     $('#welcome').addEventListener('touchend', (e) => { if (wx == null) return; const dx = e.changedTouches[0].clientX - wx; if (Math.abs(dx) > 50) showW(wAt + (dx < 0 ? 1 : -1)); wx = null; });
+  }
+
+  /* On Android the App Store button becomes Install, once the browser says BoneLore can go on the Home screen (index.html listens for that). */
+  if (document.documentElement.classList.contains('android')) {
+    const get = $('#getApp'); get.textContent = 'Install'; get.setAttribute('aria-label', 'Install BoneLore on this phone, free'); get.setAttribute('role', 'button'); get.removeAttribute('rel'); get.href = 'support/';
+    get.addEventListener('click', (e) => { if (!window.BL_INSTALL) return; e.preventDefault(); window.BL_INSTALL.prompt(); });
+    window.addEventListener('appinstalled', () => document.documentElement.classList.remove('installs'));
   }
 
   /* start */
