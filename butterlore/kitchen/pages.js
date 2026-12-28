@@ -102,13 +102,13 @@
   const newGame = (mode) => ({ mode, stage: 'setup', chefs: (mode === 'bae' ? ['You', 'Bae'] : ['Chef 1', 'Chef 2']).map((n) => ({ n, s: [0, 0, 0] })), min: MODES[mode].d, basket: [], rerolls: 1, pantry: false, plate: 0 });
   const total = (c) => c.s[0] + c.s[1] + c.s[2];
   const basket = () => `<div class="basket">${game.basket.map((b) => `<div><span aria-hidden="true">${b[0]}</span>${esc(b[1])}</div>`).join('')}</div>`;
-  const tint = (title, color, body) => `<section class="tint" style="--c:${color}"><h3>${title}</h3>${body}</section>`;
+  const tint = (title, color, body) => `<section class="tint" style="--c:${color}"><h3 aria-level="2">${title}</h3>${body}</section>`;
   routes.showdown = (m) => {
     if (!game || (m && MODES[m] && game.stage === 'setup' && game.mode !== m && !game.opened)) game = newGame(MODES[m] ? m : 'cook');
     game.opened = true; const M = MODES[game.mode], G = game;
     if (G.stage === 'cooking') return `<div class="stack tight"><p class="clock" id="gclock">${clock(G.end - Date.now())}</p>${basket()}<p class="muted" style="text-align:center">${M.hint}</p><button class="btn wide big" style="--c:${C.berry}" data-act="gjudge">Time to taste</button><button class="btn wide soft" data-act="greset">Start over</button></div>`;
     if (G.stage === 'judging') {
-      const c = G.chefs[G.plate], row = (t, i, col) => `<section class="tint" style="--c:${col}"><h3>${t}</h3><div class="stars" role="group" aria-label="${t}">${[1, 2, 3, 4, 5].map((n) => `<button data-act="gstar" data-i="${i}" data-v="${n}" aria-label="${plural(n, 'star')}" aria-pressed="${c.s[i] === n}">${n <= c.s[i] ? '★' : '☆'}</button>`).join('')}</div></section>`;
+      const c = G.chefs[G.plate], row = (t, i, col) => `<section class="tint" style="--c:${col}"><h3 aria-level="2">${t}</h3><div class="stars" role="group" aria-label="${t}">${[1, 2, 3, 4, 5].map((n) => `<button data-act="gstar" data-i="${i}" data-v="${n}" aria-label="${plural(n, 'star')}" aria-pressed="${c.s[i] === n}">${n <= c.s[i] ? '★' : '☆'}</button>`).join('')}</div></section>`;
       return `<div class="stack tight"><p class="muted">Plate ${G.plate + 1} of ${G.chefs.length}</p><h1 class="title">🍽️ ${esc(c.n)}'s dish</h1><p class="muted">Everyone tastes, then agree on the stars together.</p>${row('😋 Taste', 0, C.tomato)}${row('📸 Looks', 1, C.sky)}${row(M.third, 2, C.plum)}<button class="btn wide big" style="--c:${C.berry}" data-act="gnext"${c.s.every(Boolean) ? '' : ' disabled'}>${G.plate + 1 < G.chefs.length ? 'Next plate' : 'Reveal the winner!'}</button></div>`;
     }
     if (G.stage === 'results') {
@@ -251,7 +251,7 @@
   };
   changes.showbar = (v) => setSetting('showBar', v); changes.voice = (v) => setSetting('voice', v);
   let installer = null; window.addEventListener('beforeinstallprompt', (e) => { installer = e; });
-  acts.install = () => { if (installer) { installer.prompt(); installer = null; } else toast(apple ? 'In Safari, tap the Share button, then "Add to Home Screen."' : 'In your browser menu, choose "Install" or "Add to Home screen."'); };
+  acts.install = () => { if (installer) { installer.prompt(); installer = null; } else toast(apple ? 'In Safari, tap the Share button, then "Add to Home Screen."' : 'In your browser menu, choose "Add to Home screen" or "Install."'); };
 
   K.myRecipes = () => `<p class="pills" style="margin-bottom:10px"><button class="btn" style="--c:${C.berry}" data-act="addrecipe">+ Write a recipe</button>${S.mine.length ? `<button class="btn soft" style="--c:${C.berry}" data-act="exportmine">Export as text</button>` : ''}</p>` + S.mine.map((r, i) => card(r.name, '📝', C.berry, `${r.ings ? `<ul class="dots">${r.ings.split('\n').filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<p style="white-space:pre-line">${esc(r.steps)}</p><button class="btn soft" style="--c:${C.tomato}" data-act="delmine" data-i="${i}">Delete</button>`)).join('<div style="height:10px"></div>');
   acts.addrecipe = () => sheet('Write a recipe', `<form data-form="mine"><label class="field" for="mname">Dish name</label><div class="line"><input id="mname" name="name" required maxlength="80" autocomplete="off">${mic()}</div><label class="field" for="mings">Ingredients, one per line</label><div class="line field" style="margin:0"><textarea id="mings" name="ings" rows="4"></textarea>${mic()}</div><label class="field" for="msteps">Steps and notes</label><div class="line field" style="margin:0"><textarea id="msteps" name="steps" rows="5"></textarea>${mic()}</div><p style="margin-top:18px"><button class="btn wide" style="--c:${C.berry}">Save recipe</button></p></form>`);

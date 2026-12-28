@@ -2,7 +2,8 @@
  {
   "id": "naan-pan",
   "recipes": [
-   "garlic-naan"
+   "garlic-naan",
+   "naan-your-bread"
   ],
   "tease": "Na’an of your bread.",
   "title": "Na’an of your bread.",
@@ -89,7 +90,8 @@
  {
   "id": "apostrophe-or-not",
   "recipes": [
-   "garlic-naan"
+   "garlic-naan",
+   "naan-your-bread"
   ],
   "tease": "Apostrophe or not to apostrophe?",
   "title": "Apostrophe or not to apostrophe? That is the question.",

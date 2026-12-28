@@ -9,6 +9,28 @@
   const save = (k, v) => { try { localStorage.setItem('butterlore.' + k, JSON.stringify(v)); } catch (e) { toast('This browser is out of space, so that was not saved.'); } };
   const norm = (s) => String(s).trim().toLowerCase();
   const enc = encodeURIComponent;
+  // Titles read like the app's (TitleCase.swift): "Chef showdown" shows as "Chef Showdown". A sentence ending in a period stays as it is.
+  const SMALL = new Set('a an and as at but by for from in of on or over per the to vs with e de la di al au aux alla con y min'.split(' '));
+  const lone = (w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+  const titled = (t) => {
+    if (/\.\s*$/.test(t)) return t;
+    const words = t.split(' '), real = words.map((w, i) => (lone(w) ? i : -1)).filter((i) => i >= 0);
+    real.forEach((i) => {
+      const bare = lone(words[i]); if (bare !== bare.toLowerCase()) return;
+      if (SMALL.has(bare) && i !== real[0] && i !== real[real.length - 1] && !words[i - 1].endsWith(':')) return;
+      words[i] = words[i].replace(/^([^\p{L}\p{N}]*)(\p{L})/u, (m, a, b) => a + b.toUpperCase());
+    });
+    return words.join(' ');
+  };
+  const TITLES = 'h1,h2,h3,.rc b,.gt b,.today b,.banner b,.hol b,.sec b,a.rowcard[href^="#recipe"] b';
+  const titles = (el) => {
+    if (el.nodeType !== 1) return;
+    (el.matches(TITLES) ? [el] : []).concat(Array.from(el.querySelectorAll(TITLES))).forEach((x) => {
+      if (x.closest('.msg')) return;
+      const w = document.createTreeWalker(x, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const n = w.currentNode, t = titled(n.data); if (t !== n.data) n.data = t; }
+    });
+  };
+  const glide = () => (matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth');
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   const apple = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
 
@@ -94,7 +116,7 @@
   const sources = (list) => (list && list.length ? `<div class="src">${list.map((s) => `Source: ${s.url ? out(s.url, esc(s.title)) : esc(s.title)}${s.publisher ? ', ' + esc(s.publisher) : ''}`).join('<br>')}</div>` : '');
   const isOpen = (key, d) => (S.folds[key] === undefined ? !!d : S.folds[key]);
   // A white card that folds, like FoldCard in the app. Pass key to keep it open when the page redraws.
-  const card = (title, emoji, color, body, open, key) => `<details class="card" style="--c:${color}"${key ? ` data-fold="${esc(key)}"` : ''}${(key ? isOpen(key, open) : open) ? ' open' : ''}><summary><span class="em" aria-hidden="true">${emoji}</span><h3>${esc(title)}</h3><span class="chev" aria-hidden="true">⌄</span></summary><div>${body}</div></details>`;
+  const card = (title, emoji, color, body, open, key) => `<details class="card" style="--c:${color}"${key ? ` data-fold="${esc(key)}"` : ''}${(key ? isOpen(key, open) : open) ? ' open' : ''}><summary><span class="em" aria-hidden="true">${emoji}</span><h2 class="k">${esc(title)}</h2><span class="chev" aria-hidden="true">⌄</span></summary><div>${body}</div></details>`;
   // A folding heading for a whole section, like FoldHeader in the app.
   const fold = (title, count, key, body, open, color) => `<details class="fold" data-fold="${esc(key)}"${isOpen(key, open) ? ' open' : ''}${color ? ` style="--c:${color}"` : ''}><summary><h2>${esc(title)}</h2>${count == null ? '' : `<span class="n">${count}</span>`}<span class="chev" aria-hidden="true">⌄</span></summary><div>${body}</div></details>`;
   const recipeCard = (r) => {
@@ -310,9 +332,9 @@
     if (CLASSIC) return classicPage(now);
     const row = (x) => `<a class="sec${x === now ? ' open' : ''}" href="#${x === now ? 'home' : x[0]}" aria-expanded="${x === now}" style="--c:${x[4]}"><span class="em" aria-hidden="true">${x[1]}</span><span class="tx"><b>${esc(x[2])}</b><small>${esc(x[3])}</small></span><span class="chev" aria-hidden="true">⌄</span></a>`;
     if (!now) return `<h1 class="title">ButterLore</h1>${greeting()}<div class="secs">${all.map(row).join('')}</div>${foot()}`;
-    return `<div class="secs one">${row(now)}</div><section class="panel" aria-label="${esc(now[2])}">${routes[route](arg)}</section><nav class="secs mini" aria-label="Everything else">${all.filter((x) => x !== now).map(row).join('')}</nav>`;
+    return `<h1 class="sr">${esc(now[2])}</h1><div class="secs one">${row(now)}</div><section class="panel" aria-label="${esc(now[2])}">${routes[route](arg)}</section><nav class="secs mini" aria-label="Everything else">${all.filter((x) => x !== now).map(row).join('')}</nav>`;
   }
-  acts.nudge = (el) => { const s = el.parentNode.querySelector('.slide'); s.scrollBy({ left: +el.dataset.v * s.clientWidth * 0.85, behavior: 'smooth' }); };
+  acts.nudge = (el) => { const s = el.parentNode.querySelector('.slide'); s.scrollBy({ left: +el.dataset.v * s.clientWidth * 0.85, behavior: glide() }); };
 
   function draw(keep) {
     const y = window.scrollY, m = $('#main');
@@ -321,7 +343,7 @@
     m.innerHTML = wait ? page('One moment…', '<p class="muted">Bringing it from the kitchen.</p>') : SHELL.includes(route) ? onePage() : routes[route](arg);
     document.querySelectorAll('#tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (after[route] && !wait) after[route](arg);
-    const title = $(SHELL.includes(route) && !CLASSIC ? '#main .sec.open b' : '#main h1'); document.title = (title && route !== 'home' ? title.textContent.trim() + ' · ' : '') + 'ButterLore';
+    const title = $(SHELL.includes(route) && !CLASSIC ? '#main .sec.open b' : '#main h1'); document.title = (title && route !== 'home' ? titled(title.textContent.trim()) + ' · ' : '') + 'ButterLore';
     tickCountdowns();
     if (CLASSIC && route === 'home') loadSpread();
     if (keep) window.scrollTo(0, y);
@@ -440,9 +462,12 @@
   const infoFor = (i) => { const n = norm(i.name); return D.ingredients.find((x) => x.match.some((m) => n.includes(m))); };
   function swapsFor(r, i) {
     const k = matchKey(i), n = norm(i.name), own = (D.swaps.recipes[r.id] || {})[k]; if (own) return own;
+    // The same rules as the app (Substitutions.swift): a swap that only works in cooking is not offered for baking, and the other way around.
+    const keys = r.ingredients.map(matchKey), yeast = keys.includes('yeast'), baking = r.course === 'Dessert' || (keys.includes('flour') && (yeast || keys.some((x) => x.startsWith('baking'))));
+    const fits = (g) => !(g.baking && !baking) && !(g.cooking && baking) && !(g.noYeast && yeast) && (!g.nameHas || new RegExp(g.nameHas, 'i').test(i.name)) && !(g.nameNot && new RegExp(g.nameNot, 'i').test(i.name));
     const list = [], w = (t, m) => new RegExp('\\b' + m.replace(/[^\p{L}\p{N} ]/gu, '\\$&') + '\\b', 'u').test(t);
     if (/peanut butter|butter lettuce|coconut cream|cream of|cream cheese/.test(n) && !D.swaps.groups.some((g) => g.match.includes(k))) return list;
-    const exact = D.swaps.groups.filter((g) => g.match.includes(k)), any = exact.length ? exact : D.swaps.groups.filter((g) => g.match.some((m) => w(k, m)));
+    const exact = D.swaps.groups.filter((g) => g.match.includes(k)), any = (exact.length ? exact : D.swaps.groups.filter((g) => g.match.some((m) => w(k, m)))).filter(fits);
     any.slice(0, 1).forEach((g) => g.options.forEach((o) => { if (!list.some((x) => x.name === o.name)) list.push(o); }));
     return list;
   }
@@ -594,7 +619,7 @@
   /* ---------- one listener for the whole page ---------- */
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
-    if (a) { clicked = true; scrolls[current] = window.scrollY; if (a.getAttribute('href') === location.hash) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); clicked = false; delete scrolls[current]; } }
+    if (a) { clicked = true; scrolls[current] = window.scrollY; if (a.getAttribute('href') === location.hash) { e.preventDefault(); window.scrollTo({ top: 0, behavior: glide() }); clicked = false; delete scrolls[current]; } }
     const el = e.target.closest('[data-act]'); if (el && !el.disabled && acts[el.dataset.act]) acts[el.dataset.act](el, e);
   });
   acts.back = () => { if (history.length > 1 && Object.keys(scrolls).length) history.back(); else { clicked = true; location.hash = tab === 'home' ? '#home' : '#' + tab; } };
@@ -612,7 +637,7 @@
     if (d.open) Array.from(d.parentNode.children).forEach((x) => { if (x !== d && x.matches('details[open]')) x.open = false; });
   }, true);
   window.addEventListener('scroll', () => { $('#totop').hidden = window.scrollY < 900; }, { passive: true });
-  $('#totop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  $('#totop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: glide() }));
   window.addEventListener('hashchange', go);
 
   let counting = null;
@@ -635,10 +660,19 @@
     const day = dateKey(new Date()), seen = {};
     return base.concat(feed.items.filter((e) => e.date <= day)).filter((e) => !seen[e.title] && (seen[e.title] = 1)).sort((a, b) => (a.year || 0) - (b.year || 0) || a.title.localeCompare(b.title));
   }
+  // Keeps the kitchen working without a connection. The small photos follow later, on Wi-Fi and when data saving is off.
+  function offline() {
+    if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+    navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then((reg) => {
+      const net = navigator.connection || {}; if (net.saveData || net.type === 'cellular' || /2g|3g/.test(net.effectiveType || '')) return;
+      const photos = Array.from(new Set(Object.values(D.pictures))).map((p) => 'img/s/' + p);
+      setTimeout(() => reg.active.postMessage({ photos }), 4000);
+    }).catch(() => {});
+  }
   async function start() {
     const get = (u, o) => fetch(u, o).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
     try {
-      Object.assign(D, await get('content/core.json?v=6'));
+      Object.assign(D, await get('content/core.json?v=7'));
       base = D.history; D.history = today_({ items: [] });
       kitchen = D.recipes.filter((r) => !r.alcohol); bar = D.recipes.filter((r) => r.alcohol);
       extras = window.BL_RECIPES.filter((r) => WEB_ONLY[r.id]).map((r) => {
@@ -648,11 +682,11 @@
       seedPantry();
       if (K.dress) K.dress();
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      await Promise.race([Promise.all([ownLoad(), get('content/lore.json?v=6').then((l) => { LORE = l; }).catch(() => {})]), new Promise((ok) => setTimeout(ok, 400))]);
+      await Promise.race([Promise.all([ownLoad(), get('content/lore.json?v=7').then((l) => { LORE = l; }).catch(() => {})]), new Promise((ok) => setTimeout(ok, 400))]);
       go();
       // Let the first screen finish before fetching the long text, unless this page needs it now.
       if (!NEEDS.includes(route)) await new Promise((ok) => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 1200 }) : setTimeout(ok, 300)));
-      const [more, daily] = await Promise.all([get('content/more.json?v=10'), get('/butterlore/history.json').catch(() => ({ items: [] }))]);
+      const [more, daily] = await Promise.all([get('content/more.json?v=11'), get('/butterlore/history.json').catch(() => ({ items: [] }))]);
       D.recipes.forEach((r) => Object.assign(r, more.recipes[r.id])); D.guides.forEach((g) => Object.assign(g, more.guides[g.id]));
       base.forEach((h) => { h.sources = more.history[h.title]; });
       const had = D.history.length; D.history = today_(daily);
@@ -663,7 +697,10 @@
       if (current && !NEEDS.includes(route)) return;
       $('#main').innerHTML = '<h1 class="title">ButterLore</h1><p>The kitchen could not load. Check your connection, then <a href="">try again</a>.</p>';
     }
-    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+    offline();
   }
+  // Every page, sheet and step is drawn into these, so the titles are set before anything shows.
+  const drawn = new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach(titles)));
+  ['#main', '#sheetIn', '#cookMode'].forEach((s) => { const el = $(s); titles(el); drawn.observe(el, { childList: true, subtree: true }); });
   document.addEventListener('DOMContentLoaded', start);
 })();

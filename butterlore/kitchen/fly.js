@@ -457,7 +457,7 @@
   /* ---------- page: BLFly.mount(el, {starter, pantry, recipes}) ---------- */
   var KEY = 'butterlore.cooknow';
   var KBP = null; // knowledge loads once, then every mount is instant
-  function loadKB() { return KBP || (KBP = fetch('/butterlore/kitchen/kitchen-knowledge.json?v=15').then(function (r) { return r.json(); }).then(KB)); }
+  function loadKB() { return KBP || (KBP = fetch('/butterlore/kitchen/kitchen-knowledge.json?v=16').then(function (r) { return r.json(); }).then(KB)); }
   if (window.requestIdleCallback) requestIdleCallback(loadKB); else setTimeout(loadKB, 800);
 
   var TEMPLATE = '<h1>Cook now 🔥</h1>' +
@@ -518,7 +518,7 @@
       q('pan').textContent = pan.protein || pan.meatWord || pan.veg.length ? 'In your pan: ' + chef.panName() + (pan.plan ? ' \u00b7 ' + kb.finishById(pan.plan).name : '') : '';
       var lastMsg = log[log.length - 1], ch = lastMsg && lastMsg.chips ? lastMsg.chips : chef.chips();
       q('chips').innerHTML = ch.map(function (c) { return '<button type="button" class="chip">' + esc(c) + '</button>'; }).join('');
-      if (scroll) { var last = q('log').lastElementChild; if (last && last.scrollIntoView) last.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+      if (scroll) { var last = q('log').lastElementChild; if (last && last.scrollIntoView) last.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
     }
     // Suggested answers (chips), "Start over" and food safety or allergy questions never count toward the free questions.
     function counts(text) { return !/^start over$/i.test(text) && !isSafety(text); }
