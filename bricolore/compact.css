@@ -1,55 +1,47 @@
-:root{--ink:#1E1B2E;--cream:#1E1B2E;--card:#2A2640;--muted:#B9B2CC;--line:#3A3552;color-scheme:dark}
+/* BricoLore Compact: Classic's own look (navy header, rainbow line, white tabs, tinted cards on cream), with everything on one page of dropdowns. */
+@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url("/assets/fonts/inter-latin.woff2") format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url("/assets/fonts/space-grotesk-700-latin.woff2") format("woff2")}
+:root{color-scheme:light dark;--cream:light-dark(#FFF8EC,#18151F);--card:light-dark(#FFFFFF,#221E2B);--ink:light-dark(#1E1B2E,#F5F0FF);--muted:light-dark(#5E5970,#BDB6CC);--line:light-dark(#EDE3D2,#3A3446);--link:light-dark(#4338B5,#B5B0FF);
+--red:#E5484D;--orange:#E8731C;--yellow:#F5C02B;--green:#2A9259;--blue:#2F72D6;--violet:#8E4EC6;
+--op-card:var(--card);--op-in:var(--card);--op-line:var(--line);--op-ink:var(--ink);--op-soft:var(--muted);--op-acc:var(--ink);--op-r:14px;--op-hf:"Space Grotesk",Inter,sans-serif;--op-hs:1.05rem}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:#FFF6E9;font:1.0625rem/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
-a{color:#9DB8FF}
-.rb{height:4px;background:linear-gradient(90deg,#E5484D,#F08C2E,#F5C232,#2E9E5B,#2F72D6,#8E4EC6)}
-header{background:var(--ink);color:#FFF6E9}
-header .in{max-width:1040px;margin:0 auto;padding:40px 20px 0;display:grid;grid-template-columns:1fr minmax(0,300px);gap:32px;align-items:end}
-header h1{font-size:clamp(2.5rem,7vw,4rem);line-height:1;margin:0 0 10px;letter-spacing:-1px}
-header h1 b{background:linear-gradient(90deg,#F26B5B,#F5B83D,#4FBF7A,#5B8DEF,#A374E0);-webkit-background-clip:text;background-clip:text;color:transparent}
-header .tag{font-size:1.375rem;font-weight:700;margin:0 0 8px}
-header p{margin:0 0 14px;color:#E7E0F2}
-.soon{display:inline-block;border:1px solid #6B6585;border-radius:999px;padding:6px 14px;font-weight:600;color:#FFF6E9}
-.logo{display:flex;align-items:center;gap:12px;margin-bottom:22px}.logo img{width:56px;height:56px;border-radius:14px}
-.phone{display:block;width:100%;max-width:300px;height:auto;border-radius:28px;border:6px solid #000;box-shadow:0 24px 60px rgba(0,0,0,.55);background:#fff}
-header .phone{margin:0 auto -60px;border-bottom:0;border-radius:28px 28px 0 0}
-main{max-width:1040px;margin:0 auto;padding:90px 20px 30px}
-section{margin:0 0 56px}
-section.two{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:36px;align-items:center}
-section.two:nth-of-type(even){grid-template-columns:1fr minmax(0,260px)}section.two:nth-of-type(even) .phone{order:2}
-h2{color:#FFF6E9;font-size:1.875rem;line-height:1.15;margin:0 0 12px;letter-spacing:-.4px}
-ul{padding-left:20px}li{margin:4px 0}
-.note{font-size:0.875rem;color:var(--muted)}
-.dots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.dots div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.dots h3{margin:0 0 4px;font-size:1.125rem}.dots p{margin:0;color:var(--muted);font-size:0.9375rem}
-.dots div::before{content:"";display:block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-bottom:10px}
-footer{max-width:1040px;margin:0 auto;padding:24px 20px 48px;border-top:1px solid var(--line);font-size:0.875rem;color:var(--muted)}
-footer nav{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:10px}footer nav a{font-weight:600}
-@media (max-width:720px){header .in{grid-template-columns:1fr}header .phone{max-width:240px}section.two,section.two:nth-of-type(even){grid-template-columns:1fr}section.two .phone,section.two:nth-of-type(even) .phone{order:0;max-width:240px;margin:0 auto}}
-/* Short laptop windows: the title sits beside the phone picture, not below the fold */
-@media (min-width:721px) and (max-height:760px){header .in{align-items:center;padding-top:28px}}
-
-/* ---------- One page of dropdowns ---------- */
-:root{--op-card:var(--card);--op-in:#332E4D;--op-line:var(--line);--op-ink:#FFF6E9;--op-soft:var(--muted);--op-acc:#F5B83D}
-.hero .in{max-width:760px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:16px 18px 12px}.hero h1{font-size:2.5rem;margin:0 0 4px}.hero .tag{font-size:1.05rem;margin:0 0 4px}.hero .say{margin:0;font-size:.95rem;line-height:1.35}.hero img{width:72px;height:72px;border-radius:17px}
-main.rows{max-width:760px;margin:0 auto;padding:12px 14px 4px;--cols:2}.rows:not(:has(>[open]))>.r:not(.tab){grid-column:1/-1}
-.tab{--tc:#E5484D;background:linear-gradient(150deg,color-mix(in srgb,var(--tc) 78%,#1E1B2E),color-mix(in srgb,var(--tc) 42%,#1E1B2E));border-color:color-mix(in srgb,var(--tc) 70%,#fff);--op-soft:#FFF6E9;--op-acc:#fff}.t2{--tc:#C96A12}.t3{--tc:#26854B}.t4{--tc:#2F72D6}
-.rows:not(:has(>[open]))>.tab>summary{flex-direction:column;align-items:flex-start;min-height:104px;padding:12px 14px;gap:6px}.rows:not(:has(>[open]))>.tab .em{font-size:1.9rem;width:auto}.rows:not(:has(>[open]))>.tab .tx{flex:none;width:100%}.rows:not(:has(>[open]))>.tab b{font-size:1.25rem}.rows:not(:has(>[open]))>.tab small{white-space:normal}
-.tab[open]{background:var(--op-card)}.tab[open]>summary{background:var(--tc)}.tab .in{padding-top:12px}.sub>div p{font-size:.97rem}
-@media (min-width:760px){.rows:not(:has(>[open])){--cols:4}.rows:not(:has(>[open]))>.r:not(.tab){grid-column:span 2}}
+body{margin:0;background:var(--cream);color:var(--ink);font:1.0625rem/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:var(--link)}.note{font-size:.875rem;color:var(--muted)}
+/* header and tabs, as in Classic */
+.bl-bar,.top{background:#1E1B2E;color:#FFF6E5}.top{padding:6px 16px 10px}.logo{display:flex;align-items:center;gap:10px;max-width:1240px;margin:0 auto}.logo img{display:block;border-radius:22%}
+.top h1{margin:0;font:700 1.75rem/1.2 "Space Grotesk",Inter,sans-serif}.top h1 b{background:linear-gradient(90deg,#ff6b6b,#ffa94d,#ffd43b,#69db7c,#4dabf7,#b197fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rainbow{height:3px;background:linear-gradient(90deg,var(--red) 0 16.6%,var(--orange) 0 33.3%,var(--yellow) 0 50%,var(--green) 0 66.6%,var(--blue) 0 83.3%,var(--violet) 0)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,170px));justify-content:center;gap:4px;padding:6px 8px;background:var(--card);box-shadow:0 1px 0 var(--line)}
+.tabs a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:4px;border-radius:99px;color:var(--muted);font-size:.875rem;font-weight:600;text-decoration:none}.tabs svg{width:18px;height:18px;flex:none;opacity:.8}
+.tabs a[aria-current]{background:var(--ink);color:var(--card)}.tabs a:focus-visible{outline:3px solid var(--link);outline-offset:-2px}
+/* title */
+.hero{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;max-width:1000px;margin:0 auto;padding:8px 16px 0}.hero>img{display:block;width:96px;height:112px;object-fit:cover;object-position:top;border-radius:14px;mix-blend-mode:multiply}@media (prefers-color-scheme:dark){.hero>img{mix-blend-mode:normal}}.hero .tag{margin:0;font:700 1.6rem/1.15 "Space Grotesk",Inter,sans-serif;letter-spacing:-.01em}.hero .say{margin:4px 0 0;max-width:62ch;color:var(--muted);font-size:1rem;line-height:1.35}
+/* rows: Classic's tinted cards with their color edge, each with a round picture from the app, the way BrothLore's Compact does it */
+main.rows{max-width:1000px;margin:0 auto;padding:8px 16px 0;--g:6px}
+.r{--c:var(--violet);--op-acc:color-mix(in srgb,var(--c) 78%,light-dark(#1E1B2E,#fff));border-left:5px solid var(--c)}.t1,.c-blue{--c:var(--blue)}.t2{--c:var(--orange)}.t3,.c-green{--c:var(--green)}.c-red{--c:var(--red)}.c-yellow{--c:var(--yellow)}
+.r>summary{min-height:52px;padding-block:4px;padding-left:9px;background:color-mix(in srgb,var(--c) 13%,var(--card))}.r[open]>summary{border-bottom:1px solid color-mix(in srgb,var(--c) 35%,transparent)}.r>.in{padding-top:12px}
+.r .em{width:42px}.r .em img{width:42px;height:42px;background:#fff;box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 60%,var(--card))}
+.rows:has(>[open])>.r:not([open])>summary{height:100%}
+.sub:nth-of-type(6n+1){--c:var(--red)}.sub:nth-of-type(6n+2){--c:var(--orange)}.sub:nth-of-type(6n+3){--c:var(--green)}.sub:nth-of-type(6n+4){--c:var(--blue)}.sub:nth-of-type(6n+5){--c:var(--violet)}.sub:nth-of-type(6n){--c:var(--yellow)}.sub{overflow:hidden;border-left:5px solid var(--c);--op-acc:color-mix(in srgb,var(--c) 78%,light-dark(#1E1B2E,#fff))}
+.sub>summary{background:color-mix(in srgb,var(--c) 13%,var(--card));font-family:"Space Grotesk",Inter,sans-serif}.sub>div{padding-top:12px}.sub>div p{font-size:.97rem}
+@media (prefers-color-scheme:dark){:is(.r,.sub)>summary{background:color-mix(in srgb,var(--c) 24%,var(--card))}}
+body:has(.r[open]) .hero{display:none}
+@media (min-width:760px){.logo img{width:40px;height:40px}.top h1{font-size:2rem}.hero{padding-top:20px}.hero .tag{font-size:2.6rem}.hero .say{font-size:1.1rem}.hero>img{height:170px;width:190px}main.rows{padding-top:14px;--g:9px}}
 
 /* buttons that open the working pages */
-main .btn{display:inline-block;margin:2px 0 6px;padding:11px 20px;border-radius:99px;background:#FFF6E9;color:#1E1B2E;font-weight:700;text-decoration:none}main .btn:focus-visible{outline:3px solid #9DB8FF;outline-offset:3px}
+main .btn{display:inline-block;margin:2px 0 6px;padding:11px 20px;border-radius:99px;background:var(--ink);color:var(--card);font-weight:700;text-decoration:none}main .btn:focus-visible{outline:3px solid var(--link);outline-offset:3px}
 
 /* Larger text and contrast (standard: ACCESSIBILITY.md in the app's repository). a11y.js adds a11y-big. */
 .r .tx small{white-space:normal}
-.tab[open]>summary{background:color-mix(in srgb,var(--tc) 76%,#000)}
 .foldh>div{max-height:none}
-:root.a11y-big .bl-bar,:root.a11y-big .bl-view{flex-wrap:wrap}:root.a11y-big header h1{font-size:min(2.5rem,15vw)}
+:root.a11y-big .bl-bar,:root.a11y-big .bl-view{flex-wrap:wrap}:root.a11y-big header h1{font-size:min(1.75rem,11vw)}
 :root.a11y-big :is(h1,h2,h3,p,li,a,b,small,summary){overflow-wrap:anywhere}
-:root.a11y-big .hero .in{grid-template-columns:1fr}:root.a11y-big .hero img{display:none}
+:root.a11y-big .hero{grid-template-columns:1fr}:root.a11y-big .hero>img{display:none}:root.a11y-big .tabs{grid-template-columns:1fr 1fr}
 @media (max-width:759px){:root.a11y-big main.rows{--cols:1;grid-template-columns:minmax(0,1fr)}:root.a11y-big main.rows>.r:not(.tab){grid-column:auto}:root.a11y-big .duo{grid-template-columns:1fr}}
 :root.a11y-big .rows:has(>.r[open]){grid-template-columns:repeat(2,minmax(0,1fr))}
-@media (prefers-contrast:more){:root{--muted:#E2DCEE;--line:#7A7290}}
+@media (prefers-contrast:more){:root{--muted:light-dark(#3C374E,#E2DCEE);--line:light-dark(#6B6578,#8F87A6)}.r,.sub{border-width:2px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* When one is open, the closed ones share each line evenly, so one never sits alone. */
+main.rows:has(>.r[open]){display:flex;flex-wrap:wrap}.rows:has(>.r[open])>.r{flex:1 1 22%}.rows:has(>.r[open])>.r[open]{flex:1 0 100%}@media(min-width:760px){.rows:has(>.r[open])>.r{flex-basis:11%}main.rows:not(:has(>.r[open])){grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rows>.r>summary{height:100%}.rows>.r[open]>summary{height:auto}
