@@ -15,3 +15,9 @@ h1,h2,h3,p,b,small,a,summary{overflow-wrap:anywhere}
 main{padding-bottom:7.5rem}.tabbar.tabbar{height:auto;min-height:60px;width:calc(100vw - 16px)}.tabbar a{white-space:normal;text-align:center;font-size:min(.6875rem,5vw)}.legal{margin-top:-6.5rem;padding-bottom:7.5rem}
 .shead.shead{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:14px 16px 4px}.shead .stitle{max-width:none;text-align:left}.shead button.shead-x,.shead.shead button{position:static}.sheet .btn{white-space:normal;text-align:center;padding:8px 18px}
 }
+/* A computer or tablet with very large text: the tab bar goes to the bottom, as on a phone, so it can't cover the buttons at the top, and the demo gets one column. */
+@media(min-width:760px) and (max-width:31em){
+.tabbar.tabbar{position:fixed;top:auto;bottom:14px;width:auto;height:auto;min-height:60px;border-radius:30px}.tabbar.tabbar a{min-height:52px}
+.bl-bar.bl-bar{height:auto;min-height:44px}main{padding-bottom:8rem}.legal{margin-top:-7rem;padding-bottom:8rem}.cv.cv{padding-bottom:8rem}.cv.cv>main{padding-bottom:0}
+#try#try .demo,#video .vid.vid{grid-template-columns:minmax(0,1fr)}
+}
