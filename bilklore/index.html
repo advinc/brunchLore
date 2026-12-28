@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BilkLore</title>
-<script src="look.js"></script>
+<script src="look.js?v=086ae9dd7d"></script>
 <style>
 /* Black, white, gold and silver. Gold marks what is chosen or pending, silver draws the lines, black carries the answer. */
 :root{color-scheme:light dark;--page:light-dark(#FFFFFF,#0B0B0C);--card:light-dark(#FFFFFF,#141416);--soft:light-dark(#F5F5F6,#1B1B1E);--ink:light-dark(#0B0B0C,#F6F6F7);--muted:light-dark(#5C5F66,#A9ADB5);--line:light-dark(#D3D6DB,#34363B);--silver:light-dark(#7F848D,#8E939C);
@@ -165,6 +165,8 @@ h1{font:600 1.75rem/1.15 var(--head);margin:0;overflow-wrap:break-word}h1:focus,
 <link rel="icon" href="icon-64.png" type="image/png" media="(prefers-color-scheme: light)">
 <link rel="icon" href="icon-dark-64.png" type="image/png" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="BilkLore">
 <meta property="og:type" content="website">
 <meta property="og:title" content="BilkLore">
 <meta property="og:description" content="Type or say a name and see if it matches or comes close to one on the US trademark list. A register search, not legal clearance.">
@@ -173,7 +175,7 @@ h1{font:600 1.75rem/1.15 var(--head);margin:0;overflow-wrap:break-word}h1:focus,
 <meta property="og:image" content="https://brunchlore.com/bilklore/preview.jpg">
 <meta property="og:image:alt" content="A tipped glass salt shaker spilling salt, beside the words Taken, Close and Not found">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=f10c4069ca">
 </head>
 <body>
 <div class="app" id="app">
@@ -190,8 +192,8 @@ h1{font:600 1.75rem/1.15 var(--head);margin:0;overflow-wrap:break-word}h1:focus,
   <header class="intro">
     <h1>Check a name against the US trademark list</h1>
     <p>Type it, or press the microphone to say it. You’ll see if it matches or comes close to one on the list.</p>
+    <p class="offline" id="offline" hidden>You’re offline. Checking a new name needs the internet.</p>
   </header>
-
 
   <label class="pick" id="pick" hidden>
     <img id="shot" alt="Your picture" hidden>
@@ -219,6 +221,15 @@ h1{font:600 1.75rem/1.15 var(--head);margin:0;overflow-wrap:break-word}h1:focus,
   <p class="gap">Each match says if it is registered, pending (applied for) or closed (filed before and ended).</p>
   <h2>Before you use a name</h2>
   <p>This is a search of the US register, not legal clearance. A similar name can block yours too, and a business can have rights in a name it never registered. Ask a trademark lawyer to check your final name before you put money into it.</p>
+  <section class="home">
+  <h2>On your Home Screen</h2>
+  <p>Add this page to your phone and it opens like an app, even offline. Checking a new name still needs the internet.</p>
+  <button type="button" class="add" id="add" hidden>Add to Home screen</button>
+  <dl>
+    <dt>Android, in Chrome</dt><dd>Open the menu with three dots, then tap Add to Home screen.</dd>
+    <dt>iPhone or iPad, in Safari</dt><dd>Tap Share, then Add to Home Screen.</dd>
+  </dl>
+  </section>
   <h2>On your iPhone or iPad</h2>
   <p>The BilkLore app checks names, pictures and jingles too. You can also check a name from the Share menu of other apps, or while you type with its keyboard.</p>
   <p class="gap"><a href="https://apps.apple.com/us/app/bilklore/id6851873658">Get BilkLore on the App Store</a></p>
@@ -228,7 +239,7 @@ h1{font:600 1.75rem/1.15 var(--head);margin:0;overflow-wrap:break-word}h1:focus,
   <h2>What’s free</h2>
   <p>You get 3 free uses a day on this page. Checking a name, picture or jingle is one use, and so is opening a tool. An answer comes with its links. The iPhone and iPad app has the same. Plus in the app takes the daily limit off.</p>
   <h2>What happens to the names you type</h2>
-  <p>This site doesn’t save the names you type or send them to us. It downloads a part of the public list and compares names on your device. Your browser keeps a count of today’s uses. The buttons and links that look on other sites, such as an app store, send the name there when you tap them. If you speak, your browser may use its maker’s service to turn your voice into words.</p>
+  <p>This site doesn’t save the names you type or send them to us. It downloads a part of the public list and compares names on your device. Your browser keeps a count of today’s uses. It also keeps a copy of this page’s own files, so the page opens offline. The buttons and links that look on other sites, such as an app store, send the name there when you tap them. If you speak, your browser may use its maker’s service to turn your voice into words.</p>
   <p class="gap"><a href="https://brunchlore.com/privacy/#bilklore">Privacy policy</a></p>
 </footer>
 
@@ -237,14 +248,15 @@ h1{font:600 1.75rem/1.15 var(--head);margin:0;overflow-wrap:break-word}h1:focus,
   <div class="say" id="say" aria-hidden="true" hidden></div>
   <div class="sr" id="told" role="status"></div>
 </div>
-<script src="config.js"></script>
-<script src="registries.js"></script>
-<script src="core.js"></script>
-<script src="lookup.js"></script>
-<script src="plus.js"></script>
-<script src="limit.js"></script>
-<script src="app.js"></script>
-<script src="ideas.js"></script>
-<script src="site.js"></script>
+<script src="config.js?v=ceeee79a53"></script>
+<script src="registries.js?v=cffc17f53f"></script>
+<script src="core.js?v=6614b34518"></script>
+<script src="lookup.js?v=2bfa29358c"></script>
+<script src="plus.js?v=45e4bea0bd"></script>
+<script src="limit.js?v=1db1595414"></script>
+<script src="app.js?v=01f0e4b7c1"></script>
+<script src="ideas.js?v=ce0fd94713"></script>
+<script src="site.js?v=aea8b01198"></script>
+<script src="offline.js?v=287082298a"></script>
 </body>
 </html>
