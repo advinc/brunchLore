@@ -131,3 +131,11 @@ html .lore-plus{font:400 1rem/1.4 system-ui,sans-serif}html .lore-plus h2{font:8
 @media (prefers-reduced-transparency:reduce){.stat,.tabbar{-webkit-backdrop-filter:none;backdrop-filter:none;background:#2d2118!important}}
 @media (forced-colors:active){.card,.rowcard,.btn,.chip,.course,.stat,.tabbar,.round,.ib,.step-btn,.tick,.toggle input{border:1px solid}[aria-pressed=true],[aria-current]{outline:3px solid Highlight;outline-offset:-3px}.toggle input{appearance:auto;-webkit-appearance:auto}}
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* ---------- Compact, dressed as Classic: the same buttons, letters, photos and warm cards, folded into rows ---------- */
+.co .sec{border-radius:20px;min-height:56px;padding:6px 16px 6px 10px;background:linear-gradient(120deg,color-mix(in srgb,var(--butter-deep) 30%,var(--card)),var(--card) 70%)!important;box-shadow:0 12px 30px -14px rgba(0,0,0,.8)!important}
+.co .sec b{font:400 1.25rem/1.15 var(--show)!important}.co .sec small{color:var(--ivory)}.co .sec .chev{color:var(--rim)!important}
+.co .sec .em{display:grid;place-items:center;flex:none;width:42px}.co .sec .em img{position:static!important;inset:auto!important;filter:none;width:42px!important;height:42px!important;border-radius:50%;object-fit:cover!important;box-shadow:0 0 0 1px rgba(255,226,184,.16)}.co .sec .em img:not(.photo){border-radius:0;object-fit:contain!important;box-shadow:none}
+.co .secs.mini .sec{padding:8px 3px;min-height:64px}.co .secs.mini b{font:800 .75rem/1.15 var(--round)!important}.co .secs.mini .em img{width:30px!important;height:30px!important}
+.co .specials .slide>*{min-height:190px}
+@media(min-width:800px){.co .glam>.specials,.co .glam>.secs,.co .glam>.spread-home{grid-column:1/-1;order:3}}
+@media (prefers-contrast:more){.co .sec small{color:#f8eedd}}

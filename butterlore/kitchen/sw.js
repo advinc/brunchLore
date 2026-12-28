@@ -1,8 +1,8 @@
 /* ButterLore offline cache. Stores the app's own files on this device so it works without a connection.
    Change a file? Raise its ?v= number in index.html and compact.html, then here, and raise CACHE. */
-const CACHE = 'butterlore-kitchen-v53';
+const CACHE = 'butterlore-kitchen-v54';
 const PHOTOS = 'butterlore-photos-v1'; // photos stay when the pages change
-const FILES = ['./', 'compact.html', 'classic.css?v=2', 'kitchen-app.css?v=9', 'facelift.css?v=11', 'fly.css?v=7', 'app.js?v=34', 'pages.js?v=6', 'fly.js?v=23', 'data.js?v=3',
+const FILES = ['./', 'compact.html', 'classic.css?v=2', 'kitchen-app.css?v=9', 'facelift.css?v=12', 'fly.css?v=7', 'app.js?v=35', 'pages.js?v=6', 'fly.js?v=23', 'data.js?v=3',
   'content/core.json?v=7', 'content/more.json?v=11', 'content/lore.json?v=7', 'kitchen-knowledge.json?v=16', 'manifest.webmanifest', 'icon-192.png?v=2',
   'fonts/gloock.woff2', 'fonts/gloock-ext.woff2', 'img/chef-butter.svg', 'img/chef-butter-face.webp', 'img/header-seasons-tall.webp?v=1', 'img/special-made-at-homie.webp?v=2',
   '/butterlore/style.css?v=5', '/butterlore/history.json', '/butterlore/img/icon.png', '/butterlore/fonts/nunito-latin.woff2'];

@@ -22,3 +22,11 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .hello{background:radial-gradient(60% 70% at 55% 6%,#b3195a,transparent 72%),linear-gradient(135deg,#a94d08,#bd3f0c)}.hello.gloss::after{background:none}
 /* Large letters: 21.25em is about 340px, and follows the text size picked on the device */
 @media (max-width:21.25em){.bl-bar .bl-home.bl-home{flex:none;font-size:0}.bl-bar .bl-view.bl-view{margin-right:5px}.bl-bar .bl-view.bl-view a{padding:0 8px;font-size:.75rem}.phones{height:auto;min-height:88px;padding-block:12px}.hist p{-webkit-line-clamp:unset}.glam>*,.bans>*{min-width:0;overflow-wrap:break-word}}
+/* Compact: the same buttons, folded. Each one opens in place, one at a time. */
+.co .glam{gap:9px}.co .bans{align-items:start}.co .ban{display:block;padding:0}.co .ban>summary{display:flex;align-items:center;gap:12px;min-height:58px;padding:7px 15px;cursor:pointer;list-style:none;border-radius:20px}.co .ban>summary::-webkit-details-marker{display:none}.co .ban>summary>span:nth-child(2){flex:1;min-width:0}
+.co .ban>summary::after{content:"";flex:none;width:9px;height:9px;margin:-4px 3px 0 0;border:solid #fff;border-width:0 2.500px 2.500px 0;transform:rotate(45deg);transition:transform .2s}.co .ban[open]>summary::after{transform:translateY(4px) rotate(225deg)}.co .ban[open]::after{background:none}
+.co .ban>div{position:relative;z-index:1;margin:0 7px 7px;padding:10px;border-radius:15px;background:var(--sheet);color:var(--ink);text-shadow:none}.co .ban>div .group{border-radius:14px}.co .ban :is(.shots,.slide){margin:0 -10px;padding:0 10px;scroll-padding:10px}.co .ban>div b{font-size:1rem}.co .ban>div small{line-height:1.35}
+.co .ban summary:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+@media(min-width:760px){.co .ban[open]{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.co .ban>summary::after{transition:none}}
+@media (forced-colors:active){.co .ban{border:1px solid}}

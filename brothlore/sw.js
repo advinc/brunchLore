@@ -1,8 +1,8 @@
 /* BrothLore offline cache. Stores the shelf on this device so it opens without a connection. Links to the books themselves still need one.
    Change a file? Raise its ?v= number in index.html and compact.html, then here, and raise CACHE. */
-const CACHE = 'brothlore-shelf-v1';
+const CACHE = 'brothlore-shelf-v2';
 const PHOTOS = 'brothlore-photos-v1'; // photos stay when the pages change
-const FILES = ['./', 'compact.html', 'shelf.css?v=19', 'text.css?v=1', 'compact.css?v=11', 'extra.css?v=1', 'shelf.js?v=13', 'extra.js?v=1', 'globe.js?v=7', 'globe.json?v=1', 'manifest.webmanifest',
+const FILES = ['./', 'compact.html', 'shelf.css?v=19', 'text.css?v=1', 'compact.css?v=12', 'compact.js?v=1', 'extra.css?v=1', 'shelf.js?v=13', 'extra.js?v=1', 'globe.js?v=7', 'globe.json?v=1', 'manifest.webmanifest',
   'fonts/gloock.woff2', 'fonts/gloock-ext.woff2', 'fonts/nunito.woff2', 'img/icon-192.png', 'img/chef.webp', 'img/chef-donut.webp', 'img/chef-face.webp', 'img/donut.webp', 'img/donut-kitchen.webp', 'img/globe-tile.webp', 'img/pal0.webp', 'img/pal1.webp', 'img/pal2.webp',
   'img/made-at-homie.jpg', 'img/naan-your-bread-loaf.jpg', 'img/earth-2k.webp?v=1', 'img/lights-2k.webp?v=1'];
 // Shared with the other -Lore pages. If one moves, the rest is still saved.
