@@ -169,8 +169,6 @@
   blurb: "From Hum to Toe"
   url: /beatlore/
   status: app_soon
-  buttons:   # website menu only
-    - { label: "Android + Chromebook", url: /beatlore/ }
 - id: beforelore
   kind: lore
   name: BeforeLore
