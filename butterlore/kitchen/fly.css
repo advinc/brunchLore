@@ -5,9 +5,9 @@
 #v-fly .msg{max-width:92%;padding:12px 14px;border-radius:18px;font:600 1rem/1.5 var(--round);overflow-wrap:anywhere}
 #v-fly .msg p{margin:0 0 8px}.msg p:last-child{margin:0}
 #v-fly .msg ol{margin:6px 0 8px;padding-left:22px}.msg li{margin:4px 0}
-#v-fly .msg.me{align-self:flex-end;background:var(--butter-deep);color:#fff;border-bottom-right-radius:6px}
+#v-fly .msg.me{align-self:flex-end;background:#8f5700;color:#fff;border-bottom-right-radius:6px}
 #v-fly .msg.chef{align-self:flex-start;background:var(--cream);color:var(--ink);border-bottom-left-radius:6px}
-#v-fly .msg .why{display:block;color:var(--muted);font-weight:600;font-size:.875rem}
+#v-fly .msg .why{display:block;color:#6b5138;font-weight:600;font-size:.875rem}
 #v-fly .msg .tline{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 #v-fly .msg .src{margin-top:8px;font-size:.8125rem;color:var(--muted)}.msg .src summary{cursor:pointer;font-weight:800}
 #v-fly .msg .src ul{margin:6px 0 0;padding-left:18px}
