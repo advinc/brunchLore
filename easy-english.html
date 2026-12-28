@@ -1,0 +1,115 @@
+---
+layout: default
+title: Easy English Stories
+permalink: /easy-english/
+description: "Short true stories in plain English for people learning the language, with a new word and a question to talk about. Free to read."
+---
+<style>
+.ee h1,.ee h2,.ee h3{font-family:"Space Grotesk",sans-serif;line-height:1.12;margin:0}
+.ee h2{font-size:1.3125rem}
+.ee-hero,.ee-card{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;background:#14181d;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.ee-hero>img,.ee-card>img{position:absolute;inset:0 0 auto;width:100%;height:220px;object-fit:cover;z-index:-2}.ee-hero>img{height:300px;object-position:50% 85%}
+.ee-hero::after,.ee-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,24,29,0) 70px,rgba(20,24,29,.8) 158px,#14181d 220px)}.ee-hero::after{background:linear-gradient(180deg,rgba(20,24,29,0) 120px,rgba(20,24,29,.8) 226px,#14181d 300px)}
+.ee-hero{min-height:370px;padding:230px 22px 22px;margin:10px 0 24px}
+.ee-hero h1{font-size:2.125rem;overflow-wrap:break-word}.ee h1,.ee h3{overflow-wrap:anywhere;hyphens:auto}
+.ee-hero p{margin:10px 0 0;max-width:46ch}
+.ee-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ee-bar p{margin:4px 0 0;color:var(--muted);font-size:.9375rem}
+.ee-go{display:flex;gap:8px}
+.ee button{font:600 .9375rem/1.2 Inter,system-ui,sans-serif;color:var(--text);background:transparent;border:1.5px solid var(--muted);border-radius:22px;min-height:44px;min-width:44px;padding:8px 16px;cursor:pointer}
+.ee button[aria-disabled=true]{opacity:.55;cursor:default}
+.ee :focus-visible{outline:3px solid var(--num);outline-offset:3px}
+.ee-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;list-style:none;margin:14px -20px 26px;padding:4px 20px 12px;scroll-padding:0 20px;scrollbar-color:var(--muted) transparent}
+.ee-row li{flex:0 0 min(284px,84%);display:flex;scroll-snap-align:start;min-width:0}
+.ee-card{width:100%;min-height:400px;padding:160px 18px 18px;text-decoration:none}
+.ee-card h3{font-size:1.3125rem}
+.ee-card span{display:block;margin-top:10px;font-size:1rem;line-height:1.45}
+.ee-card b{color:#FFD466}
+.ee-card .ee-read{align-self:flex-start;margin-top:14px;font-weight:700;color:#121417;background:#FFC93C;border-radius:22px;padding:10px 16px}
+.ee-how{margin:12px 0 26px;padding-left:1.4em}.ee-how li{margin:6px 0;padding-left:4px}.ee-how li::marker{color:var(--num);font-weight:700}
+.ee-fold{border-top:1px solid var(--line)}.ee-fold:last-child{border-bottom:1px solid var(--line)}
+.ee-fold summary{display:flex;align-items:center;gap:14px;min-height:68px;padding:8px 0;cursor:pointer;list-style:none}
+.ee-fold summary::-webkit-details-marker{display:none}
+.ee-fold summary img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
+.ee-fold summary div{flex:1;min-width:0}
+.ee-fold summary h3{font-size:1.125rem}
+.ee-fold summary p{margin:2px 0 0;color:var(--muted);font-size:.9375rem;line-height:1.4}
+.ee-fold summary::after{content:"";width:10px;height:10px;border:solid var(--num);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:0 8px 4px;flex:none}
+.ee-fold[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
+.ee-in{padding:0 0 16px}.ee-in p{margin:0 0 10px}.ee-in ul,.ee-in ol{margin:0 0 12px;padding-left:1.3em}.ee-in li{margin:4px 0}
+.ee-links{list-style:none;padding:0!important}.ee-links li{margin:0!important}.ee-links a{display:flex;align-items:center;min-height:44px}
+.ee-credits{font-size:.9375rem}.ee-credits a{display:inline-block;padding:11px 0}
+@media(prefers-contrast:more){.ee-card::after{background:linear-gradient(180deg,transparent 100px,#000 150px)}.ee-hero::after{background:linear-gradient(180deg,transparent 160px,#000 220px)}.ee-card,.ee-hero{border:2px solid #fff}}
+@media(forced-colors:active){.ee-hero>img,.ee-card>img,.ee-hero::after,.ee-card::after{display:none}.ee-card,.ee-hero{border:2px solid}}
+@media print{.ee button,.ee-hero>img,.ee-card>img{display:none}}
+</style>
+<div class="ee">
+<section class="ee-hero" aria-labelledby="ee-t">
+<img src="img/book.webp" alt="" width="1024" height="633">
+<h1 id="ee-t">Short True Stories in Plain English</h1>
+<p>Learning English? Read one today. Tell it to a friend tomorrow. It is free, and you do not need an account.</p>
+</section>
+
+<section aria-labelledby="ee-s">
+<div class="ee-bar"><div><h2 id="ee-s">Start With These Five</h2><p>Each one takes about two minutes.</p></div>
+<div class="ee-go"><button type="button" data-go="-1" aria-controls="ee-row">Back</button><button type="button" data-go="1" aria-controls="ee-row">Next</button></div></div>
+<ul class="ee-row" id="ee-row" tabindex="0" role="list" aria-label="Five stories">
+<li><a class="ee-card" href="/is-naan-bread-just-bread-bread/"><img src="img/naan.webp" alt="" width="720" height="478"><h3>Does Naan Bread Mean Bread Bread?</h3><span><b>New word:</b> leavened. It means made with something, such as yeast, that makes the dough rise.</span><span><b>Talk about it:</b> Which bread do you eat at home?</span><span class="ee-read">Read the Story</span></a></li>
+<li><a class="ee-card" href="/where-the-word-lore-comes-from/"><img src="img/book.webp" alt="" width="1024" height="633"><h3>Lore Is Just an Old Word for Learning</h3><span><b>New word:</b> folklore. It means the old stories and customs that people share.</span><span><b>Talk about it:</b> Which old story does your family tell?</span><span class="ee-read">Read the Story</span></a></li>
+<li><a class="ee-card" href="/companion-means-someone-you-share-bread-with/"><img src="img/bread.webp" alt="" width="720" height="540"><h3>A Companion Is Someone You Share Bread With</h3><span><b>New word:</b> loaf. It means one whole piece of bread, before you cut it.</span><span><b>Talk about it:</b> Who do you like to eat with?</span><span class="ee-read">Read the Story</span></a></li>
+<li><a class="ee-card" href="/mason-jar-and-fabric-covers/"><img src="img/jars.webp" alt="" width="720" height="479"><h3>The Mason Jar, and Why Its Lid Comes in Two Pieces</h3><span><b>New word:</b> airtight. It means closed so well that air cannot get in.</span><span><b>Talk about it:</b> What do you keep in jars at home?</span><span class="ee-read">Read the Story</span></a></li>
+<li><a class="ee-card" href="/why-is-the-ocean-salty/"><img src="img/ocean.webp" alt="" width="720" height="532"><h3>Why the Ocean Is Salty: Blame the Rocks</h3><span><b>New word:</b> erode. It means to wear away a little at a time.</span><span><b>Talk about it:</b> How would you explain this to a child?</span><span class="ee-read">Read the Story</span></a></li>
+</ul>
+</section>
+
+<section aria-labelledby="ee-h">
+<h2 id="ee-h">How to Practice</h2>
+<ol class="ee-how"><li>Read the story one time. You do not have to know every word.</li><li>Close it.</li><li>Tell it to a friend in three sentences, in your own words.</li></ol>
+</section>
+
+<section aria-labelledby="ee-m" id="ee-folds">
+<div class="ee-bar" style="margin-bottom:10px"><h2 id="ee-m">More Help</h2><button type="button" id="ee-all">Expand All</button></div>
+<details class="ee-fold"><summary><img src="img/ocean.webp" alt="" width="52" height="52"><div><h3>Read or Hear It in Your Browser</h3><p>Translate a page, or listen to it</p></div></summary>
+<div class="ee-in"><p>Your phone's browser can do this. Open a story first.</p>
+<ul><li><b>Translate in Chrome:</b> tap the More button (three dots), then Translate.</li><li><b>Translate in Safari on iPhone:</b> tap the Page Menu button beside the web address, then Translate, if your phone offers your language.</li><li><b>Listen in Safari on iPhone:</b> tap the Page Menu button, then Listen to Page.</li></ul>
+<p>Try the story in English first. Then check your language. A computer makes the translation, so it can make mistakes.</p></div></details>
+<details class="ee-fold"><summary><img src="img/table.webp" alt="" width="52" height="52"><div><h3>For Teachers and Libraries</h3><p>A ten-minute warm-up for a class or group</p></div></summary>
+<div class="ee-in"><ul><li>Most stories are about 200 words. Every story lists its sources.</li><li>Students do not need an account, and the site does not show ads or use trackers.</li></ul>
+<ol><li><b>Two minutes:</b> say the new word and guess what the story is about.</li><li><b>Three minutes:</b> read the story.</li><li><b>Five minutes:</b> in pairs, retell it and answer the question on the card.</li></ol>
+<p><b>Questions that fit any story:</b> What surprised you? Is there a story like this where you come from? Who will you tell?</p>
+<p>These stories are extra reading practice. They are not an English course.</p></div></details>
+<details class="ee-fold"><summary><img src="img/bread.webp" alt="" width="52" height="52"><div><h3>More Easy Stories</h3><p>Six more, easiest first</p></div></summary>
+<div class="ee-in"><ul class="ee-links">
+<li><a href="/the-dentist-who-helped-invent-cotton-candy/">The Dentist Who Helped Invent Cotton Candy</a></li>
+<li><a href="/the-man-who-tried-to-steal-the-paper-bag/">The Man Who Tried to Steal the Paper Bag</a></li>
+<li><a href="/what-does-roku-mean/">What Does Roku Mean?</a></li>
+<li><a href="/your-phone-can-see-the-remote/">Your Phone Can See What Your Eyes Cannot</a></li>
+<li><a href="/why-is-the-moon-out-during-the-day/">Why the Moon Shows Up for the Day Shift</a></li>
+<li><a href="/why-old-flour-smells/">Why Old Flour Smells Funny</a></li>
+</ul></div></details>
+<details class="ee-fold"><summary><img src="img/jars.webp" alt="" width="52" height="52"><div><h3>Photo Credits</h3><p>Who took these pictures</p></div></summary>
+<div class="ee-in ee-credits"><ul class="ee-links" role="list">
+<li>Open book: <a href="https://www.flickr.com/photos/sterlic/11742257435">Scott Akerman</a>, CC BY 2.0</li>
+<li>Naan: <a href="https://commons.wikimedia.org/wiki/File:Annapurna_Naan.jpg">snowpea&amp;bokchoi</a>, CC BY 2.0</li>
+<li>Bread: <a href="https://www.flickr.com/photos/adactio/34949605">Jeremy Keith</a>, CC BY 2.0</li>
+<li>Jars: <a href="https://www.flickr.com/photos/tomhead/4005284013">Tom Head</a>, CC BY 2.0</li>
+<li>Dolphin: <a href="https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01-cropped.jpg">NASA</a>, public domain</li>
+<li>Set table: <a href="https://commons.wikimedia.org/wiki/File:Silbertafel_Reiss_3_rem.jpg">Andreas Praefcke</a>, public domain</li>
+</ul><p>Photos are cropped, resized and darkened. <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0 license</a></p></div></details>
+</section>
+</div>
+<script>
+{
+  const row = document.getElementById('ee-row'), go = [...document.querySelectorAll('[data-go]')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const step = d => row.scrollBy({ left: d * (row.children[1].offsetLeft - row.children[0].offsetLeft), behavior: calm.matches ? 'auto' : 'smooth' });
+  const mark = () => { const end = row.scrollWidth - row.clientWidth; go[0].setAttribute('aria-disabled', row.scrollLeft < 8); go[1].setAttribute('aria-disabled', row.scrollLeft > end - 8); };
+  go.forEach(b => b.addEventListener('click', () => step(+b.dataset.go)));
+  row.addEventListener('keydown', e => { if (e.target === row && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); } });
+  row.addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
+  const folds = [...document.querySelectorAll('#ee-folds details')], all = document.getElementById('ee-all');
+  const name = () => all.textContent = folds.every(d => d.open) ? 'Collapse All' : 'Expand All';
+  all.addEventListener('click', () => { const open = !folds.every(d => d.open); folds.forEach(d => d.open = open); name(); });
+  folds.forEach(d => d.addEventListener('toggle', name));
+}
+</script>
