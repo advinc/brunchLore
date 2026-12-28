@@ -5,7 +5,7 @@ views: true
 {%- comment %} Today's card is the newest one dated on or before now, as in the apps. The build picks one, and the script below moves on to the next by the reader's clock, because the site isn't rebuilt every day. {% endcomment -%}
 {%- assign now = site.time | date: "%s" | plus: 0 -%}{%- assign today = site.posts.last -%}
 {%- for p in site.posts -%}{%- assign at = p.date | date: "%s" | plus: 0 -%}{%- if at <= now -%}{%- assign today = p -%}{%- break -%}{%- endif -%}{%- endfor -%}
-<p class="intro">{{ site.tagline }}</p>
+<p class="intro home">{{ site.tagline }} <a class="easy" href="{{ '/easy-english/' | relative_url }}">Learning English?</a></p>
 <article class="card" data-fold="Today's card" data-em="🥂" data-small="{{ today.title | strip_html | escape }}">
   <div class="card-top">
     <span class="chip">{{ today.lane }}</span>
@@ -73,6 +73,5 @@ views: true
   {% endif %}{% endfor %}
   </ol>
   <p><a class="read" href="{{ '/archive/' | relative_url }}">Browse past cards by topic</a></p>
-  <a class="easy" href="{{ '/easy-english/' | relative_url }}"><img src="{{ '/easy-english/img/book.webp' | relative_url }}" alt="" width="1024" height="633" loading="lazy"><b>Learning English?</b><span>Try our extra page of easy stories.</span></a>
 </section>
 <script>LoreView.fold();</script>
