@@ -23,7 +23,7 @@ A creator plan lets you reuse those cards in your own work, with credit to Brunc
 <p><strong>{{ p.price }}</strong></p>
 <ul>{% for i in p.includes %}<li>{{ i }}</li>{% endfor %}</ul>
 {% if shop.open and p.buy != "" %}<p class="plan-terms">{{ p.renews }}</p>
-<a class="promo-go" href="{{ p.buy }}" rel="noopener" aria-label="Buy the {{ p.name }} plan, {{ p.price }}">Buy this plan</a>{% endif %}
+<a class="promo-go" href="{{ p.buy }}" rel="noopener" aria-label="Buy this plan: {{ p.name }}, {{ p.price }}">Buy this plan</a>{% endif %}
 </div>
 {% endfor %}</div>
 

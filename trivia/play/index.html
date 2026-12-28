@@ -13,7 +13,8 @@ views: true
 </section>
 <style>
 .tv { max-width: 40rem; }
-.tv .tv-q { background: var(--card); color: var(--ink); border-radius: 1.4rem; padding: 1.3rem 1.4rem; font-size: 1.35rem; font-weight: 700; line-height: 1.3; }
+.tv .tv-free { display:flex; align-items:center; gap:.6rem; min-height:44px; margin:.2rem 0 .6rem; cursor:pointer; } .tv .tv-free input { flex:none; width:1.4rem; height:1.4rem; accent-color: var(--share); }
+.tv .tv-q.tv-q { margin:0; font-family: inherit; letter-spacing: normal; background: var(--card); color: var(--ink); border-radius: 1.4rem; padding: 1.3rem 1.4rem; font-size: 1.35rem; font-weight: 700; line-height: 1.3; }
 .tv .tv-meta { display:flex; justify-content:space-between; color: var(--muted); font-size:.9rem; margin:.4rem 0; }
 .tv .tv-bar { height:6px; background: var(--line); border-radius:9px; overflow:hidden; margin-bottom: 1rem; }
 .tv .tv-bar i { display:block; height:100%; background: var(--num); width:100%; }
@@ -41,7 +42,8 @@ views: true
 </style>
 <script>
 (function () {
-  var SECONDS = 20, ROUND = 10;
+  var SECONDS = 20, ROUND = 10, calm = false;
+  try { calm = localStorage.getItem("bl.triviaNoClock") === "1"; } catch (e) {}
   var root = document.getElementById("tv");
   var params = new URLSearchParams(location.search);
   var ids = (params.get("q") || "").split(".").filter(Boolean).slice(0, 20);
@@ -125,6 +127,9 @@ views: true
       root.appendChild(p);
     }
     root.appendChild(el("p", null, round.length + " questions, " + SECONDS + " seconds each. A right answer earns 100 points, plus up to 50 more for speed."));
+    var free = el("label", "tv-free"), tick = el("input"); tick.type = "checkbox"; tick.checked = calm;
+    tick.addEventListener("change", function () { calm = tick.checked; try { localStorage.setItem("bl.triviaNoClock", calm ? "1" : "0"); } catch (e) {} });
+    free.appendChild(tick); free.appendChild(document.createTextNode("Play without the clock (100 points for each right answer)")); root.appendChild(free);
     var go = el("button", "tv-btn", "Start");
     go.addEventListener("click", function () { i = 0; score = 0; right = 0; ask(); });
     root.appendChild(go);
@@ -138,11 +143,11 @@ views: true
     clear();
     var meta = el("div", "tv-meta");
     meta.appendChild(el("span", null, "Question " + (i + 1) + " of " + round.length));
-    var clock = el("span", null, SECONDS + "s");
+    var clock = el("span", null, calm ? "" : SECONDS + "s"); clock.setAttribute("aria-hidden", "true"); // read once at the start, not every second
     meta.appendChild(clock);
     root.appendChild(meta);
-    var bar = el("div", "tv-bar"), fill = el("i"); bar.appendChild(fill); root.appendChild(bar);
-    var ask1 = el("div", "tv-q", q.q); ask1.tabIndex = -1; root.appendChild(ask1);
+    var bar = el("div", "tv-bar"), fill = el("i"); bar.appendChild(fill); if (!calm) root.appendChild(bar);
+    var ask1 = el("h1", "tv-q", q.q); ask1.tabIndex = -1; root.appendChild(ask1);
     var box = el("div", "tv-choices"), buttons = [];
     item.order.forEach(function (k, pos) {
       var b = el("button", "tv-choice", "ABCDEF"[pos] + ".  " + q.answers[k]);
@@ -153,7 +158,7 @@ views: true
     ask1.focus({ preventScroll: true }); // keeps the keyboard in the question; Tab goes to the first answer
     askedAt = Date.now();
     clearInterval(timer);
-    timer = setInterval(function () {
+    if (!calm) timer = setInterval(function () {
       var left = Math.max(0, SECONDS - (Date.now() - askedAt) / 1000);
       clock.textContent = Math.ceil(left) + "s";
       fill.style.width = (left / SECONDS * 100) + "%";
@@ -173,7 +178,7 @@ views: true
     if (answered) return;
     answered = true;
     clearInterval(timer);
-    var left = Math.max(0, SECONDS - (Date.now() - askedAt) / 1000);
+    var left = calm ? 0 : Math.max(0, SECONDS - (Date.now() - askedAt) / 1000);
     var ok = k === 0, pts = ok ? 100 + Math.round(50 * left / SECONDS) : 0;
     score += pts; if (ok) right++;
     item.order.forEach(function (idx, pos) {

@@ -54,3 +54,6 @@ body[data-tab=home]{background:#20140D}.legal{background:#20140D;max-width:none;
 .photo{margin:10px 0 0;font-size:14px;line-height:1.4;color:var(--muted)}
 .burrow .photo{color:#F3E3CF;text-align:center}
 .burrow .photo a{color:inherit}
+
+/* The chosen page layout reads clearly on the blue sky (4.5 to 1). */
+.bl-bar.bl-bar .bl-view a[aria-current]{background:rgba(16,38,56,.45)}

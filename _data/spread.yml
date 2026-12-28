@@ -133,6 +133,7 @@
   button_color: "#FFD54A"   # website menu only: its dark accent would hide the button text
   buttons:   # website menu only
     - { label: "App Store", url: "https://apps.apple.com/us/app/bleeplore/id6850870657" }
+    - { label: "Chrome Web Store", url: "https://chromewebstore.google.com/detail/bleeplore/ogkpjaglodihelodapadiifhphjelobh" }
     - { label: "Android + Chromebook demo", url: /bleeplore/ }
 - id: bironylore
   kind: lore
@@ -167,8 +168,8 @@
   accent: "#7A2A78"   # plum from the icon, a little lighter so it shows on the dark menu
   icon: /assets/spread/beatlore.png   # one picture for light and dark until there is a dark one
   blurb: "From Hum to Toe"
-  url: ""            # its page is not up yet: add the address and set status app_soon when it is
-  status: soon
+  url: /beatlore/
+  status: app_soon
 - id: beforelore
   kind: lore
   name: BeforeLore

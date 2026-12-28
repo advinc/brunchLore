@@ -65,8 +65,8 @@
   $('#paneMy').open = true; if (window.innerWidth > 759) $('#paneEx').open = true;
 
   /* ---------------- routing ---------------- */
-  const views = ['solve', 'practice', 'watch', 'subjects', 'calculators', 'wonders', 'game', 'research', 'more', 'crossroads'];
-  const IN_MORE = ['watch', 'subjects', 'wonders', 'research']; // on a phone these open from the More tab
+  const views = ['solve', 'practice', 'watch', 'subjects', 'calculators', 'wonders', 'game', 'research', 'more', 'crossroads', 'ask'];
+  const IN_MORE = ['watch', 'subjects', 'wonders', 'research', 'ask']; // on a phone these open from the More tab
   function route() {
     let raw = location.hash.slice(1); try { raw = decodeURIComponent(raw); } catch (e) { /* a link with a bare % sign, such as #solve=15% of 80 */ }
     let [v, arg] = raw.split(/=(.*)/s);
@@ -151,6 +151,7 @@
       .replace(/\bequals?( to)?\b/g, '=').replace(/\bplus\b/g, '+').replace(/\bminus\b/g, '-').replace(/\btimes\b/g, '*').replace(/\b(divided by|over)\b/g, '/').replace(/ ?\bpercent of\b/g, '% of')
       .replace(/(\d) (?=[xyz]\b)/g, '$1').replace(/\s+/g, ' ').trim();
   }
+  let countedQ = '';
   function solve(free) {
     const q = heard($('#q').value.trim()); $('#q').value = q;
     const out = $('#out'); out.innerHTML = '';
@@ -162,7 +163,7 @@
     }
     if (free !== true && !PLUS.use('solve', q)) { plusCard('solve', out); return; }
     saveRecent(q);
-    BLgc.earn('first_solve'); if (BLgc.count('solves') >= 25) BLgc.earn('solves_25');
+    if (free !== true || q !== countedQ) { countedQ = q; BLgc.earn('first_solve'); if (BLgc.count('solves') >= 25) BLgc.earn('solves_25'); } // the #solve= address opening the same problem again is not a second solve
     const one = $('#onebyone').checked;
     out.append(h('div', { class: 'printhead' }, h('div', { class: 'small muted' }, 'BoneLore · brunchlore.com/bonelore'), h('h2', {}, 'Problem'), h('div', { class: 'v' }, h('code', {}, q))));
     if (r.answer) out.append(h('div', { class: 'card answer' }, h('div', { class: 'k' }, 'Answer'), h('div', { class: 'v' }, math(r.answer, true)),
@@ -399,8 +400,8 @@
     if (res.done) $('#tries').append(h('li', {}, h('button', { class: 'btn sm', onclick: newPractice }, 'Next problem →')));
   }
   $('#myCheck').addEventListener('click', check);
-  // Game Center: opening math wonders, and following a link to a free research site.
-  document.addEventListener('toggle', (e) => { const d = e.target; if (d && d.open && d.id && d.id.startsWith('wn-') && BLgc.collect('wonders', d.id) >= 10) BLgc.earn('wonder_wanderer'); }, true);
+  // Game Center: opening 10 different patterns or equations in Wonders, and following a link to a free research site.
+  document.addEventListener('toggle', (e) => { const d = e.target; if (d && d.open && d.matches && d.matches('#wPhen > details, #wEq > details') && BLgc.collect('wonder_cards', d.querySelector('summary').textContent.trim()) >= 10) BLgc.earn('wonder_wanderer'); }, true);
   document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('#v-research a[href^="http"]'); if (a) BLgc.earn('researcher'); }, true);
   $('#myLine').addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
   $('#myHint').addEventListener('click', () => { if (!mine) return; const s = mine.r.steps[hintAt]; if (!s) return; $('#mySteps').append(h('li', {}, h('div', { class: 't' }, 'Hint: ' + s.title), s.note ? h('div', { class: 'n' }, ...noteParts(s.note)) : null)); hintAt++; });
@@ -756,9 +757,11 @@
   $('#photoBtn').addEventListener('click', () => {
     const bridge = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.bonelore;
     if (!PLUS.allowed('photo')) return plusCard('photo', $('#photoOut')); // counted once a photo is read
-    if (bridge) bridge.postMessage({ action: 'photo' }); else $('#photoIn').click();
+    if (bridge) bridge.postMessage({ action: 'photo' }); else if (matchMedia('(pointer: coarse)').matches && $('#photoPick').showModal) $('#photoPick').showModal(); // a phone: the camera or a photo taken earlier, as in the app
+    else $('#photoFile').click();
   });
-  $('#photoIn').addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; if (f) readPhotoWeb(f); e.target.value = ''; });
+  $('#photoPick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b && e.target.id !== 'photoPick') return; $('#photoPick').close(); if (b && b.dataset.in) $('#' + b.dataset.in).click(); });
+  for (const id of ['#photoIn', '#photoFile']) $(id).addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; if (f) readPhotoWeb(f); e.target.value = ''; });
 
   /* ---------------- watch feed ---------------- */
   let watchPicked = new Set(['algebra1']), watchQueue = [], watchShown = 0;
@@ -874,6 +877,13 @@
     });
     let wx = null; $('#welcome').addEventListener('touchstart', (e) => { wx = e.touches[0].clientX; }, { passive: true });
     $('#welcome').addEventListener('touchend', (e) => { if (wx == null) return; const dx = e.changedTouches[0].clientX - wx; if (Math.abs(dx) > 50) showW(wAt + (dx < 0 ? 1 : -1)); wx = null; });
+  }
+
+  /* On Android the App Store button becomes Install, once the browser says BoneLore can go on the Home screen (index.html listens for that). */
+  if (document.documentElement.classList.contains('android')) {
+    const get = $('#getApp'); get.textContent = 'Install'; get.setAttribute('aria-label', 'Install BoneLore on this phone, free'); get.setAttribute('role', 'button'); get.removeAttribute('rel'); get.href = 'support/';
+    get.addEventListener('click', (e) => { if (!window.BL_INSTALL) return; e.preventDefault(); window.BL_INSTALL.prompt(); });
+    window.addEventListener('appinstalled', () => document.documentElement.classList.remove('installs'));
   }
 
   /* start */

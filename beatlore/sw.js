@@ -1,0 +1,16 @@
+// Keeps BeatLore on the device. The page itself is kept at once; a big part is kept the first time it's used, or all of them when someone asks.
+// It only ever answers for BeatLore's own files.
+const V='e4ed16d944',FILES=["./","app.webmanifest","icon-180.png","icon-192.png","icon-512.png","icon-maskable-512.png","parts/loader-689b396994.js","parts/wasm-1-7f94f3e330.js","parts/wasm-2-440737aa66.js","parts/wasm-3-662358b272.js","parts/model-1-9b0dac33d3.js","parts/model-2-84136632ef.js","parts/model-3-ee3788bdc1.js","parts/model-4-e9e32dfe4d.js","parts/model-5-5391026405.js","parts/model-6-158d807b74.js","parts/model-7-06f968939a.js","parts/model-8-83700ec3b2.js","parts/pose-1-1344973c1b.js","parts/pose-2-6279679aa6.js","parts/pose-3-caec83dd09.js","parts/words-bef2ba25ac.js","parts/dancer-dc29a473da.js","parts/real-6574e7b0cc.js","parts/eyes-a951e2fc97.js"],NAME='beatlore-'+V,HOME=new URL('./',self.registration.scope).href,url=f=>new URL(f,HOME).href,ALL=url('kept-all');
+const mine=new Set(FILES.map(url)),big=f=>f.startsWith('parts/'),small=FILES.filter(f=>!big(f)),parts=FILES.filter(big);
+const full=async c=>{for(const f of parts)if(!await c.match(url(f)))return false;return true};
+async function keep(c,tell=()=>{}){let n=0;for(const f of parts){if(!await c.match(url(f)))await c.add(f);tell({n:Math.round(++n/parts.length*100)})}await c.put(ALL,new Response('1'))}
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(NAME);await c.addAll(small.map(f=>new Request(f,{cache:'reload'})));
+  // parts an older version already has are carried over; someone who asked for everything keeps everything
+  for(const k of await caches.keys())if(k.startsWith('beatlore-')&&k!==NAME){const o=await caches.open(k);for(const f of parts){const m=await o.match(url(f));if(m)await c.put(url(f),m)}if(await o.match(ALL))await keep(c)}})()));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('beatlore-')&&n!==NAME).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
+// The only thing BeatLore ever sends: a Stripe receipt code, to the checker that says whether it's still paid.
+const paid=async code=>{if(!/^cs_(live|test)_[A-Za-z0-9]{10,250}$/.test(code))return{active:false};const r=await fetch('https://lore-check.brunchlore.workers.dev/check?s='+code,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw 0;return r.json()};
+self.addEventListener('message',e=>{const p=e.ports[0];if(!p)return;if(e.data&&typeof e.data.plan==='string'){e.waitUntil(paid(e.data.plan).then(a=>p.postMessage(a),()=>p.postMessage({bad:true})));return}e.waitUntil(caches.open(NAME).then(async c=>{if(e.data==='kept?'){p.postMessage({done:await full(c)});return}if(e.data==='keep')try{await keep(c,m=>p.postMessage(m));p.postMessage({done:true})}catch{p.postMessage({bad:true})}}))});
+self.addEventListener('fetch',e=>{const r=e.request,u=r.url.split(/[?#]/)[0];if(r.method!=='GET')return;
+  const key=r.mode==='navigate'&&(u===HOME||u===HOME+'index.html')?HOME:mine.has(u)?u:null;if(!key)return;
+  e.respondWith((async()=>{const c=await caches.open(NAME),m=await c.match(key);if(m)return m;const a=await fetch(r);if(a.ok&&key!==HOME)e.waitUntil(c.put(key,a.clone()).catch(()=>{}));return a})())});

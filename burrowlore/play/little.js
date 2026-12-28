@@ -59,7 +59,7 @@
     return (el, ctx) => {
       let right = 0, q = null; const dots = h('div.stepdots'), body = h('div.quiz'), head = h('div.row.top', dots, h('span.pill.flat', '⭐️ ', h('b', String(B.stars(game)))), B.vox(() => q && q.say)); el.append(head, body);
       const need = () => B.stars(game) === 0 ? 3 : 5;
-      const paint = () => { dots.replaceChildren(...Array.from({ length: need() }, (_, i) => h('i' + (i < right ? '.on' : '')))); dots.setAttribute('aria-label', `${right} of ${need()} right`); };
+      const paint = () => { dots.replaceChildren(...Array.from({ length: need() }, (_, i) => h('i' + (i < right ? '.on' : '')))); dots.setAttribute('role', 'img'); dots.setAttribute('aria-label', `${right} of ${need()} right`); };
       function ask() {
         let n = 0, prev = q && q.caption + JSON.stringify(q.card); do q = make[game](B.stars(game)); while (prev === q.caption + JSON.stringify(q.card) && ++n < 6);
         paint(); const cur = q, wide = q.options.some(o => o[0] === 'emojis');

@@ -1,0 +1,20 @@
+/* The sky behind BodyLore: real Hubble pictures, drifting. Far: the star nursery LH 95. Nearer: galaxies from the Hubble Ultra Deep Field 2014. Nearest: a few drawn stars. */
+html.cosmos{background:#07060F}html.cosmos body{background:none}
+#cosmos{position:fixed;inset:0;height:100lvh;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
+#cosmos i{position:absolute;display:block;will-change:transform}
+#cosmos .far{inset:-18%;background:url(img/sky/lh95.webp) center/cover;animation:far 70s ease-in-out infinite alternate}
+#cosmos .mid{inset:0 -640px -640px 0;background:url(img/sky/hudf.webp) 0 0/640px;animation:mid 80s linear infinite}
+#cosmos .near{inset:0 -420px -420px 0;background:radial-gradient(1.3px 1.3px at 12% 18%,#fffc 50%,transparent),radial-gradient(1.1px 1.1px at 72% 12%,#cfe0ffcc 50%,transparent),radial-gradient(1.6px 1.6px at 38% 62%,#fffb 50%,transparent),radial-gradient(1.2px 1.2px at 88% 48%,#ffe3b8cc 50%,transparent),radial-gradient(1.1px 1.1px at 22% 84%,#fffa 50%,transparent),radial-gradient(1.4px 1.4px at 57% 35%,#fffa 50%,transparent);background-size:420px 420px;animation:near 26s linear infinite}
+@keyframes far{from{transform:translate3d(6%,5%,0) scale(1) rotate(-2deg)}to{transform:translate3d(-7%,-6%,0) scale(1.22) rotate(3deg)}}
+@keyframes mid{to{transform:translate3d(-640px,-640px,0)}}
+@keyframes near{to{transform:translate3d(-420px,-420px,0)}}
+html.still #cosmos i,html:has(.stage) #cosmos i{animation-play-state:paused}
+/* Words that sit straight on the sky get a soft dark edge. Dark words on gold or paper do not need one. */
+html.cosmos :is(main,.legal,.opfoot,.hero){text-shadow:0 0 3px #07060F,0 0 8px #07060F,0 0 14px #07060F}
+html.cosmos :is(.gold,.leaf,.page1,.nt,.call img+span,.plate,.send .up){text-shadow:none}
+html.cosmos :is(.legal,.opfoot){background:rgba(7,6,15,.74);border-radius:16px}
+.skyb{font:inherit;color:inherit;background:none;border:0;padding:6px 4px;min-height:32px;text-decoration:underline;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#cosmos i{animation:none}.skyb{display:none}}
+@media(prefers-contrast:more),(forced-colors:active),(prefers-reduced-transparency:reduce){#cosmos,.skyb{display:none}html.cosmos{background:#0B0A16}}
+@media(forced-colors:active){html.cosmos{background:Canvas}}
+@media print{#cosmos,.skyb{display:none}}

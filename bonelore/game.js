@@ -1,5 +1,5 @@
 /* BoneLore Game: game night trivia for 1 to 99 players, a two-player race, plus solo games that grow with a child.
-   Scores and progress stay in this browser or on this iPhone. Nothing is sent anywhere. */
+   Scores and progress stay in this browser or on this iPhone. In the app, gc.js also passes best scores to Game Center. */
 (function () {
   'use strict';
   const G = window.BL_GAME, L = G.LEVELS;
@@ -69,7 +69,10 @@
   ];
   const open = { level: false, games: true, pass: true }; // sections stay as you left them when this page is drawn again
   const fold = (key, title, ...kids) => h('details', { class: 'card fold', open: open[key], ontoggle: (e) => { if (e.target === e.currentTarget) open[key] = e.target.open; } }, h('summary', {}, title), ...kids);
+  // The app also sends scores to Game Center for players who are signed in; the website does not send any.
+  const SCORES = 'Scores stay on this device. If you are signed in to Apple\'s Game Center, your best scores and achievements go there too.';
   function home() {
+    const note = $('#gScores'); if (note && BLgc.inApp()) note.textContent = SCORES;
     stopTimer();
     const b = box(); b.innerHTML = '';
     const lv = L[S.level];

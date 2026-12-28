@@ -194,7 +194,7 @@
   function settingsPage(folded) {
     var opts = [{ id: "brunchOClock", name: "Brunch o\u2019clock", note: "Colors follow your clock: Sunrise, Midday, Golden hour, Midnight snack." }].concat(PALETTES.map(function (p) { return { id: p.id, name: p.name, note: "Always " + p.name, p: p }; }));
     return installHTML(true) +
-      '<div class="set"><h3>Theme</h3>' + opts.map(function (o) {
+      '<div class="set"><h2 class="h3">Theme</h2>' + opts.map(function (o) {
         var sw = o.p ? 'style="background:linear-gradient(135deg,' + o.p.ground + ' 50%,' + o.p.card + ' 50%)"' : 'style="background:conic-gradient(#FFC300 0 25%,#DFE8F3 0 50%,#FBDCE4 0 75%,#FFB703 0)"';
         return '<label class="opt"><input type="radio" name="theme" value="' + o.id + '"' + (settings.theme === o.id ? " checked" : "") + '><span class="swatch" ' + sw + '></span><span><b>' + esc(o.name) + '</b><br><small class="muted">' + esc(o.note) + '</small></span></label>';
       }).join("") + '</div>' +

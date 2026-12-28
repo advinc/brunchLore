@@ -417,7 +417,7 @@ body[data-view]:not([data-view=solve]):not([data-view=more]) #hub a::after{displ
 #v-solve:has(#out>*)>.banner,#v-solve:has(#out>*)~#hub:not(#x):not(#y){display:none!important}#v-solve:has(#out>*)>.ask{margin:8px 0!important}
 }
 @media screen and (max-width:759px){
-.ask>.row{flex-wrap:nowrap;gap:8px}.ask>.row .btn{flex:1 1 auto;padding:10px 8px;font-size:.88rem;white-space:nowrap;justify-content:center}
+.ask>.row{flex-wrap:nowrap;gap:8px}.ask>.row .btn{flex:1 1 auto;padding:10px 8px;font-size:.88rem;white-space:normal;justify-content:center}
 .big #v-solve.on:not(:has(#out>*)){display:grid;grid-template-columns:1fr 1fr;gap:7px}#v-solve>*{grid-column:1/-1;margin:0!important}#v-solve>details:not(#todayCard):not(#recentCard):not([open]){grid-column:auto}
 #v-solve>details>summary{font-size:.9rem;padding:9px 12px;min-height:44px}.hub{margin-top:7px!important}.ask{padding:9px 12px}.ask .small[style]{margin-top:4px!important}
 /* the problem box takes the room BrothLore's rows have, so on a phone the rows go two by two to stay within two inches of scrolling */
@@ -449,3 +449,5 @@ details.fold .fold-all{margin:2px 18px 6px}
 @media screen and (max-width:359px){.ask>.row .btn{white-space:normal;min-width:0}}
 
 @media screen and (max-width:379px){.ask>.row .btn{font-size:.8rem;padding:10px 5px}.bigtext .ask>.row .btn{font-size:.88rem}}
+/* The narrowest phones: the greeting takes four lines, so its picture grows with it instead of cutting off the first one. */
+@media screen and (max-width:383px){#v-solve>.banner.home{height:auto;min-height:92px}#v-solve>.banner.home .tiles{position:absolute;inset:0}#v-solve>.banner.home .btext{position:relative;inset:auto;padding:10px 16px 11px}#v-solve>.banner.home .btitle{margin-top:0}#v-solve>.banner.home .btext>:first-child:not(.btitle){display:none}}

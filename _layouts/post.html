@@ -8,6 +8,7 @@ layout: default
   </div>
   <h1>{{ page.title }}</h1>
   <p class="byline">{{ page.date | date: "%B %-d, %Y" }} · {{ page.author | default: site.pen_name }}</p>
+  {% if page.picture %}<img src="{{ page.picture | relative_url }}" alt="{{ page.picture_alt | escape }}" width="970" height="1240" style="display:block;width:min(100%,400px);height:auto;margin:18px auto">{% endif %}
   {% if page.merch %}{% capture merch %}<a class="merch" href="{{ page.merch.url }}" rel="noopener" title="{{ page.merch.on }}">{{ page.merch.phrase }}</a>{% endcapture %}<div class="body">{{ content | replace_first: page.merch.phrase, merch }}</div>{% else %}<div class="body">{{ content }}</div>{% endif %}
   {% if page.starter %}
   <aside class="starter">
