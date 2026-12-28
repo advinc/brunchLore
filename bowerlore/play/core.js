@@ -2,8 +2,8 @@
 // A room is a function that draws into a box. Boxes are <div data-room="passport"> on the page, or sheets opened by #grade and so on.
 // Everything a family writes is kept in this browser (localStorage "bowerlore.family"), in the same shape as the app's own file. It is not sent anywhere.
 (() => {
-  const BASE = new URL('..', document.currentScript.src).href, V = '?v=1';
-  const FILES = { tools: 'toolbox clock timer compass sundial ruler protractor calculator', wonders: 'wonders', weather: 'outside week', rooms: 'home passport children grade objective states practice yardlore page species table recipe lorebook said jokes yours' };
+  const BASE = new URL('..', document.currentScript.src).href, V = '?v=2';
+  const FILES = { tools: 'toolbox clock timer compass sundial ruler protractor calculator', wonders: 'wonders', weather: 'outside week', rooms: 'home passport children grade objective states practice yardlore page species table recipe lorebook said jokes yours', more: 'ask sources safety install welcome' };
   const fileOf = {}; for (const f in FILES) FILES[f].split(' ').forEach(r => fileOf[r] = f);
   const rooms = {}, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -44,7 +44,7 @@
   }
   let soon = 0;
   const keep = () => { if (own) return; clearTimeout(soon); soon = setTimeout(flush, 250); };
-  const flush = () => { clearTimeout(soon); soon = 0; if (!own) write('family', data); };
+  let asked = false; const flush = () => { clearTimeout(soon); soon = 0; if (own) return; write('family', data); if (!asked) { asked = true; persist(); } };
   addEventListener('pagehide', () => { if (soon) flush(); });
   addEventListener('storage', e => { if (e.key === 'bowerlore.family' && e.newValue && !own) { try { data = Object.assign(blank(), JSON.parse(e.newValue)); redraw(); } catch (x) {} } });
   const changed = () => { keep(); redraw(); };
@@ -90,9 +90,14 @@
   addEventListener('loreplus', () => redraw());
 
   /* ---- messages, sharing and printing ---- */
+  const top = () => [...document.querySelectorAll('dialog[open]')].pop() || document.body;
+  // Says a change out loud to a screen reader. The box is there before the words are, so they are heard.
+  function tell(words) { const at = top(); let t = at.querySelector(':scope > .bw-say'); if (!t) { t = h('div.bw-say', { role: 'status' }); at.append(t); } t.textContent = ''; setTimeout(() => { t.textContent = words; }, 80); }
+  // A message stays longer when it has an Undo, and for as long as a finger, the pointer or the keyboard is on it.
   function toast(words, undo) {
-    document.querySelectorAll('.bw-toast').forEach(t => t.remove());
-    const t = h('div.bw-toast', { role: 'status' }, words, undo && h('button', { onclick: () => { t.remove(); undo(); } }, 'Undo')); (document.querySelector('dialog[open]') || document.body).append(t); setTimeout(() => t.remove(), 7000);
+    document.querySelectorAll('.bw-toast').forEach(t => t.remove()); let timer = 0;
+    const t = h('div.bw-toast', words, undo && h('button', { onclick: () => { t.remove(); undo(); } }, 'Undo')), wait = () => { clearTimeout(timer); timer = setTimeout(() => t.remove(), undo ? 15000 : 8000); }, hold = () => clearTimeout(timer);
+    t.addEventListener('pointerenter', hold); t.addEventListener('focusin', hold); t.addEventListener('pointerleave', wait); t.addEventListener('focusout', wait); top().append(t); wait(); tell(words + (undo ? ' You can undo it.' : ''));
   }
   function print(node) {
     let p = document.getElementById('bw-print'); if (!p) { p = h('div', { id: 'bw-print' }); document.body.append(p); } p.replaceChildren(node); window.print(); addEventListener('afterprint', () => p.remove(), { once: true }); setTimeout(() => p.remove(), 6e4);
@@ -142,20 +147,45 @@
     else if (d.open && d.dataset.k && d.dataset.one) d.closest('.bw').querySelectorAll(`details[data-one="${d.dataset.one}"][open]`).forEach(x => { if (x !== d) x.open = false; });
   }, true);
   // Works offline after the first visit.
-  if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register(BASE + 'sw.js').catch(() => {}));
+  if ('serviceWorker' in navigator && isSecureContext) addEventListener('load', () => navigator.serviceWorker.register(BASE + 'sw.js').catch(() => {}));
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.r[open] [data-room]').forEach(wake);
     const tabs = document.querySelectorAll('.scr'); if (!tabs.length) return;
     const see = () => tabs.forEach(s => { if (s.classList.contains('on')) s.querySelectorAll('[data-room]').forEach(wake); });
     see(); tabs.forEach(s => new MutationObserver(see).observe(s, { attributes: true, attributeFilter: ['class'] }));
   });
+  /* ---- the device's own settings ---- */
+  // Very large text, a zoomed page or a tiny screen: the page has room for few letters in a line, so rows turn into columns (html.tight in comfort.css).
+  const root = document.documentElement, fit = () => root.classList.toggle('tight', innerWidth / parseFloat(getComputedStyle(root).fontSize) < 19.5);
+  fit(); addEventListener('resize', fit); document.addEventListener('visibilitychange', fit);
+  // What a family writes should not be cleared away when the device runs low on space.
+  const persist = () => { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); };
+
+  /* ---- on the Home Screen ---- */
+  const installed = matchMedia('(display-mode:standalone)').matches || navigator.standalone === true, apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); let prompt = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; redraw(); }); addEventListener('appinstalled', () => { prompt = null; persist(); redraw(); });
+  const install = async () => { if (!prompt) return; const p = prompt; prompt = null; p.prompt(); try { await p.userChoice; } catch (e) {} };
+  // With very large words the tab bar scrolls sideways: keep the open page's tab in sight.
+  const showTab = () => setTimeout(() => { const bar = document.querySelector('.tight .tabbar, .tight .tabs'), a = bar && bar.querySelector('[aria-current]'); if (a) bar.scrollLeft = a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2; }, 60);
+  addEventListener('hashchange', showTab); addEventListener('load', showTab);
+  addEventListener('load', () => { if (installed && !read('welcomed', 0) && !location.hash && !localStorage.getItem('bowerlore.family')) go('welcome'); });
+
+  /* ---- the last web link that was opened, only until the page closes, so a broken one can be reported in one tap ---- */
+  let lastLink = '';
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="http"]'); if (a && !/(^|\.)(brunchlore|apple|stripe)\.com$/.test(a.hostname) && a.origin !== location.origin) { lastLink = a.href; setTimeout(() => document.querySelectorAll('a.broken').forEach(x => { x.href = fixPage(); }), 0); } }, true);
+  const fixPage = () => 'https://brunchlore.com/fix/' + (lastLink ? '#' + encodeURIComponent(lastLink) : '');
+  const brokenRow = () => h('a.lk.broken', { href: fixPage() }, 'Tell us about a broken link');
+  document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('[data-broken]').forEach(x => x.append(brokenRow())));
+
   const go = hash => { const a = h('a', { href: '#' + hash, hidden: true }); document.body.append(a); a.click(); a.remove(); };
   const back = () => { const s = document.querySelector('.sheet[open]'); if (!s) return; const p = s.querySelector('.prev'); (p.hidden ? s.querySelector('.ok') : p).click(); };
 
   /* ---- pieces the rooms are made of ---- */
-  const card = (c, label, ...kids) => h('section.v', { style: `--c:var(--b-${c})` }, label && h('span.eye', label), kids);
+  const card = (c, label, ...kids) => h('section.v', { style: `--c:var(--b-${c})` }, label && h('h2.eye', label), kids);
+  // A long list shows its newest rows, and folds the rest away.
+  const recent = (k, list, older, row, box, show = 8) => [box(list.slice(0, show).map(row)), list.length > show ? fold(k, older, `${list.length - show} more`, box(list.slice(show).map(row))) : null];
   const seg = (label, list, now, on) => h('div.seg', { role: 'group', 'aria-label': label }, list.map(([k, t]) => h('button', { 'aria-pressed': k === now, onclick: () => on(k) }, t)));
-  const fold = (k, title, sub, kids, o = {}) => h('details.fd', { 'data-k': k, 'data-one': o.one || null, open: !!o.open, style: o.c ? `--c:var(--b-${o.c})` : null }, h('summary', h('span', title, sub != null && h('small', sub))), h('div', kids));
+  const fold = (k, title, sub, kids, o = {}) => h('details.fd', { 'data-k': k, 'data-one': o.one || null, open: !!o.open, ontoggle: o.on || null, style: o.c ? `--c:var(--b-${o.c})` : null }, h('summary', h('span', title, sub != null && h('small', sub))), h('div', kids));
   const field = (label, props, el = 'input') => { const f = h(el, props); return h('label.lab', label, f); };
   const tick = (label, on, set) => h('label.tick', h('input', { type: 'checkbox', checked: on, onchange: e => set(e.target.checked) }), h('span', label));
   const link = (url, title, note) => h('a.ln', { href: url, target: '_blank', rel: 'noopener' }, h('b', title), note && h('small', note));
@@ -163,7 +193,7 @@
   const select = (label, list, now, on, o = {}) => { const s = h("select", { onchange: e => on(e.target.value), "aria-label": o.bare ? label : null }, list.map(([k, t]) => h("option", { value: k, selected: k === now }, t))); return o.bare ? s : h("label.lab", label, s); };
   const later = (() => { let d = {}; try { d = JSON.parse(sessionStorage.getItem('bowerlore.ui') || '{}'); } catch (e) {} return new Proxy(d, { set(o, k, v) { o[k] = v; try { sessionStorage.setItem('bowerlore.ui', JSON.stringify(o)); } catch (e) {} return true; } }); })();
 
-  const B = window.Bower = { BASE, h, icon, rooms, read, write, id, dayKey, short, text, line, dayOfYear, rotate, calm, json, script, card, seg, fold, field, tick, link, x, select, ui: later, go, back, toast, print, saveFile, shareRow, mount, redraw, changed, keep, flush,
+  const B = window.Bower = { recent, tell, installed, apple, install, canInstall: () => !!prompt, brokenRow, BASE, h, icon, rooms, read, write, id, dayKey, short, text, line, dayOfYear, rotate, calm, json, script, card, seg, fold, field, tick, link, x, select, ui: later, go, back, toast, print, saveFile, shareRow, mount, redraw, changed, keep, flush,
     get d() { return data; }, child, owner, key, current, currents, evidence, sightings, grade, count, addEvidence, tapObjective, addChild, removeChild, remove, FREE, plus, left, use, may, footer, openPlus,
     get example() { return !!own; }, showExample(d) { if (own) return; flush(); own = data; data = Object.assign(blank(), d); redraw(); }, hideExample() { if (!own) return; data = own; own = null; redraw(); },
     erase() { if (own) return; data = blank(); flush(); for (const k of 'yard lore outdoors story sport snapshot dinner.monday dinner.tuesday dinner.wednesday dinner.thursday dinner.friday dinner.saturday dinner.sunday'.split(' ')) try { localStorage.removeItem('bowerlore.' + k); } catch (e) {} indexedDB && indexedDB.deleteDatabase('bowerlore'); redraw(); } };
