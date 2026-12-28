@@ -2,7 +2,7 @@
    It only manages its own caches. Anything the visitor saves lives in the browser's localStorage, which this file never touches. */
 const PREFIX = 'bloomlore-web-', CACHE = PREFIX + 'v16', PHOTOS = PREFIX + 'photos'; // bump the number when the files change; the photo cache stays across versions
 const FILES = ['./', 'compact.html', 'brunchlore.webp', 'guide/app.css', 'guide/compact.css', 'guide/core.js', 'guide/app.js', 'guide/welcome.js', 'guide/index.json', 'guide/plants.json', 'guide/lore.json', 'guide/credits.json', 'guide/home-collage.webp', 'guide/fonts/sans.woff2', 'guide/fonts/serif.woff2', 'manifest.webmanifest', 'icon-192.png', 'sample-log.csv', 'style.css', 'support/'];
-const SHARED = ['/assets/lore-plus.js?v=5', '/assets/lore-voice.js?v=1', '/assets/lore-hint.js?v=1', '/assets/one-page.css?v=1']; // the site's own shared files these pages use. One that is missing never stops the install.
+const SHARED = ['/assets/lore-plus.js?v=6', '/assets/lore-voice.js?v=1', '/assets/lore-hint.js?v=1', '/assets/one-page.css?v=1']; // the site's own shared files these pages use. One that is missing never stops the install.
 const WAIT_MS = 2500; // on a slow connection, wait this long before using the saved copy
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' }))).then(() => Promise.all(SHARED.map((f) => c.add(f).catch(() => {}))))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith(PREFIX) && k !== CACHE && k !== PHOTOS).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
