@@ -1,0 +1,7 @@
+Two lines for bricolore/compact.html
+
+1. In the head, right after the compact.css stylesheet line:
+<link rel="stylesheet" href="welcome.css?v=1">
+
+2. Near the end of the body, right after the one-page.js script line:
+<script src="welcome.js?v=1" defer></script>
