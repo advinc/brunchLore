@@ -1,6 +1,6 @@
 /* BoneLore on big screens (iPad, Mac and wide browser windows): a picture banner on every page, a greeting, and a
-   row of "of the day" cards on the first page. Every section's button and title carry a slice of that section's own
-   Classic banner. The pictures wait until the page is idle, so the page still starts fast. Everything is drawn or bundled; nothing loads from other sites. */
+   row of "of the day" cards on the first page. Every section's row and title carry a round picture from that section's
+   own Classic banner, the way BrothLore's Compact does it. The pictures wait until the page is idle, so the page still starts fast. Everything is drawn or bundled; nothing loads from other sites. */
 (function () {
   'use strict';
   const W = window.BL_WONDERS, D = window.BL_DAILY, P = window.BL_PORTRAITS || {}, BW = window.BoneloreWonders;
@@ -53,29 +53,20 @@
       home && h('button', { class: 'btn bgo', type: 'button', onclick: solveToday }, "Solve today's problem")));
   }
 
-  /* ---------------- Classic's banner pictures behind each section's button and title ---------------- */
-  const HUB = { tutor: ['germain', 'a^2+b^2=c^2', 'euler'] };
-  // Three tiles from each banner: they start at a different place, so neighbors don't show the same picture.
-  const SLICE = { practice: [0, 1, 4], calculators: [0, 5, 2], game: [4, 0, 1], watch: [1, 3, 2], subjects: [1, 3, 5], wonders: [0, 2, 3], research: [0, 3, 4] };
-  // Classic's own four pictures for each part of Wonders.
-  const STRIPS = {
-    'wn-patterns': ['sunflower', 'golden', 'koch', 'ulam'],
-    'wn-equations': ['e^{i\\pi}+1=0', 'a^2+b^2=c^2', 'V-E+F=2'],
-    'wn-people': ['lovelace', 'gauss', 'noether', 'euler'],
-    'wn-history': ['euclid', '11,13,17', 'agnesi', '\\pi\\approx\\tfrac{355}{113}'],
-  };
-  const art = (ids) => h('span', { class: 'hart', 'aria-hidden': 'true' }, ids.map(tile));
+  /* ---------------- a round picture on every section, from that section's own Classic banner ---------------- */
+  const FACE = { practice: 'koch', calculators: 'turing', game: 'lissajous', watch: 'mandelbrot', subjects: 'newton', wonders: 'sunflower', research: 'euclid', tutor: 'germain',
+    'wn-patterns': 'koch', 'wn-equations': 'e^{i\\pi}+1=0', 'wn-people': 'lovelace', 'wn-history': 'archimedes' };
+  const face = (k, i) => { const t = tile(FACE[k], i); t.classList.add('face1'); t.setAttribute('aria-hidden', 'true'); return t; };
   function pictures() {
     if (!$('#v-practice>h1>a')) { setTimeout(pictures, 100); return; } // app.js turns the titles into close buttons first
-    document.querySelectorAll('#hub a').forEach((a) => {
-      const v = a.dataset.v, ids = v ? SLICE[v].map((i) => BANNERS[v].tiles[i]) : a.classList.contains('hub-solve') ? null : HUB.tutor;
-      if (ids) a.prepend(art(ids));
+    document.querySelectorAll('#hub a:not(.hub-solve)').forEach((a, i) => $('span', a).replaceWith(face(a.dataset.v || 'tutor', i)));
+    ['practice', 'calculators', 'game', 'watch', 'subjects', 'wonders', 'research'].forEach((v, i) => {
+      const a = $(`#v-${v}>h1>a`), old = $('span[aria-hidden]', a); if (old) old.replaceWith(face(v, i)); else a.prepend(face(v, i));
     });
-    for (const v of Object.keys(SLICE)) $(`#v-${v}>h1>a`).prepend(art(BANNERS[v].tiles));
-    for (const [id, ids] of Object.entries(STRIPS)) $(`#${id}>summary`).prepend(art(ids));
+    document.querySelectorAll('#v-wonders details.big').forEach((d, i) => $('.wemj', d).replaceWith(face(d.id, i)));
     document.body.classList.add('pics');
     // Who made the portraits, in the same words as Classic. It waits in one closed line at the foot of the page.
-    const own = [...new Set(Object.values(BANNERS).flatMap((b) => b.tiles).concat(HUB.tutor, Object.values(STRIPS).flat()))].filter((id) => P[id]);
+    const own = [...new Set(BANNERS.solve.tiles.concat(Object.values(FACE)))].filter((id) => P[id]);
     $('.foot').after(h('details', { class: 'artcred pcred noprint' }, h('summary', {}, 'Portrait credits'), h('p', {}, own.flatMap((id, i) => [i ? ' · ' : '', BW.caption(id, true)]).flat())));
   }
 
