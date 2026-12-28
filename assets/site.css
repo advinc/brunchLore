@@ -248,3 +248,12 @@ a { color: var(--num); }
   .page select { max-width: 100%; }
   .apps li, .apps .live li > div { min-width: 0; max-width: 100%; }
 }
+
+/* Home page: the small link to Easy English, words over a photo. */
+.list .easy { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 92px; margin-top: 18px; padding: 14px 40% 14px 18px; border-radius: 16px; background: #14181d; color: #fff; text-decoration: none; }
+.list .easy img { position: absolute; inset: 0 0 0 auto; width: 60%; height: 100%; object-fit: cover; object-position: 50% 72%; z-index: -2; }
+.list .easy::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #14181d 42%, rgba(20,24,29,.72) 62%, rgba(20,24,29,.1)); }
+.list .easy b { font-family: "Space Grotesk", sans-serif; font-size: 1.125rem; }
+.list .easy span { font-size: .9375rem; line-height: 1.4; }
+.list .easy:focus-visible { outline: 3px solid var(--num); outline-offset: 3px; }
+@media (prefers-contrast: more) { .list .easy { border: 2px solid #fff; } .list .easy::after { background: linear-gradient(90deg, #000 62%, transparent); } }
