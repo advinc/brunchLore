@@ -33,3 +33,5 @@ body[data-tab=today] .bl-home{color:#fff}
 @media(min-width:760px){.stack.deck{overflow:visible}.stack+.dots{display:none}}
 @media(min-width:1000px){.cards .visa:not(.go){grid-column:span 3}}
 .visa[style*=gold]>.eye{color:#7A5410}@media(max-width:759px){.pairs .visa .art{max-height:112px}.sheet .pairs .visa{padding-bottom:12px}}
+/* About: four short lists that open and close */
+.aboutf{margin:0 0 9px}.aboutf>summary small{display:block;font-size:.8125rem;font-weight:400;color:var(--soft);line-height:1.3}.aboutf>.group{padding:0!important;background:none}.aboutf>.group>*+*{margin-top:0!important}
