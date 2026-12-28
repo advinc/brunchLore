@@ -5,14 +5,14 @@
   const P = window.BodyPlay; if (!P || !window.HTMLDialogElement) return;
   const { h } = P, KEY = 'welcome', img = (n, cls, alt = '') => h('img' + cls, { src: P.BASE + 'img/' + n + '.webp', alt, decoding: 'async' });
   const seen = () => { P.save(KEY, 1); };
-  const row = (icon, name, say) => h('li', h('span.wi', { 'aria-hidden': 'true' }, icon), h('span', h('b', name), h('small', say)));
+  const row = (icon, name, say) => h('li', h('span.wi', { 'aria-hidden': 'true' }, img('t/' + icon, '')), h('span', h('b', name), h('small', say)));
 
   const STEPS = [
     ['Choose your guide', () => [h('div.wg', ...Object.keys(P.GUIDES).map(id => h('span', img(id, ''), P.GUIDES[id][0].replace('The ', '')))), h('p', 'Seven guides from myth, shown in famous art, each teach something different: strength, form, stretching, speed, running, gentle comebacks or breathing. You can change your guide any night.')]],
     ['Win the Trial', () => [figure(), h('p', 'The Trial is your workout, 9 to 14 minutes long. Your guide shows each move, and you tap as you go. Mention an old injury, and risky moves are swapped for kinder ones.'), h('p.wn', 'If a move hurts, stop.')]],
     ['Watch your statue grow', () => [h('div.ws', ...[[0, 'Night one'], [2, '8 Trials'], [5, '40 Trials']].map(([n, t]) => h('span', img('moon' + n, ''), t))), h('p', 'Every Trial you finish carves a little more of your marble statue. Take a break whenever you need one. The stars keep your place.')]],
-    ['More to explore', () => [h('ul', row('💬', 'Ask your coach', 'Get a plan, or an answer with its source'), row('🧘', 'Guided practices', 'Yoga, tai chi and a walk'), row('🏆', 'Games and bae workouts', 'Play or train with somebody next to you'), row('📜', 'The Lore Library', '139 stories from myth and history'), row('🌙', 'Night Log and Body Log', 'Sleep, weight and food, if you want them'))]],
-    ['Your story stays with you', () => [h('ul', row('🔒', 'Without an account', 'What you enter is saved in this browser'), row('✨', 'Free every day', '2 Trials, 2 practices, 5 coach questions and more'), row('📲', 'Works offline', 'You can add BodyLore to your Home Screen')), h('p', 'That is everything you need. Your first step is to choose a guide.')]]
+    ['More to explore', () => [h('ul', row('coach', 'Ask your coach', 'Get a plan, or an answer with its source'), row('practices', 'Guided practices', 'Yoga, tai chi and a walk'), row('games-stadium', 'Games and bae workouts', 'Play or train with somebody next to you'), row('library', 'The Lore Library', '139 stories from myth and history'), row('wonders', 'Wonders and Inventions', 'Greek and Roman buildings, machines and art'), row('night', 'Night Log and Body Log', 'Sleep, weight and food, if you want them'))]],
+    ['Your story stays with you', () => [h('ul', row('private', 'Without an account', 'What you enter is saved in this browser'), row('plus-laurel', 'Free every day', '2 Trials, 2 practices, 5 coach questions and more'), row('install', 'Works offline', 'You can add BodyLore to your Home Screen')), h('p', 'That is everything you need. Your first step is to choose a guide.')]]
   ];
   // The moving figure. It is drawn once the workout files are here; until then, or without them, a guide stands in.
   function figure() {

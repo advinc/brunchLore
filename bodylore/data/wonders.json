@@ -1,0 +1,738 @@
+{
+ "version": 1,
+ "title": "Wonders and Inventions",
+ "art": {
+  "parthenon": {
+   "title": "The Parthenon, Athens",
+   "credit": "photo by Jebulon",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Parthenon_east_side_Acropolis_Athens,_Greece.jpg"
+  },
+  "parthenon-west": {
+   "title": "The Parthenon from the west",
+   "credit": "photo by Mountain",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Parthenon_from_west.jpg"
+  },
+  "pantheon": {
+   "title": "The dome of the Pantheon, Rome",
+   "credit": "photo by Julian Lupyan",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Dome_Interior_of_the_Pantheon,_Rome.jpg"
+  },
+  "colosseum": {
+   "title": "The Colosseum, Rome",
+   "credit": "photo by Wilfredo Rodríguez",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Colosseum_of_Rome_and_Roman_forum.jpg"
+  },
+  "hephaestus": {
+   "title": "The Temple of Hephaestus, Athens",
+   "credit": "photo by George E. Koronaios",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Temple_of_Hephaistos_in_Ancient_Agora_on_13_April_2018.jpg"
+  },
+  "caryatids": {
+   "title": "The Porch of the Maidens, Erechtheion, Athens",
+   "credit": "photo by Jebulon",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Caryatids_erechtheum_Acropolis_Athens.jpg"
+  },
+  "epidaurus": {
+   "title": "The theatre at Epidaurus",
+   "credit": "photo by George E. Koronaios",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Inside_the_Great_Theatre_of_Epidaurus_on_23_May_2019.jpg"
+  },
+  "pont-du-gard": {
+   "title": "The Pont du Gard, France",
+   "credit": "photo by DaBler",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Pont_du_Gard_(2008).jpeg"
+  },
+  "stadium": {
+   "title": "The Panathenaic Stadium, Athens",
+   "credit": "photo by George E. Koronaios",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Panathenaic_Stadium_in_Athens_on_2_October_2018.jpg"
+  },
+  "winds": {
+   "title": "The Tower of the Winds, Athens",
+   "credit": "photo by Jebulon",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tower_of_the_Winds,_Roman_Agora,_Athens,_Greece.jpg"
+  },
+  "sounion": {
+   "title": "The Temple of Poseidon, Sounion",
+   "credit": "photo by George E. Koronaios",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Temple_of_Poseidon_at_Sounion_on_June_9,_2018.jpg"
+  },
+  "nimes": {
+   "title": "The Maison Carrée, Nîmes",
+   "credit": "photo by ErwanAF",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Maison_Carr%C3%A9e_de_N%C3%AEmes_Septembre_2023.jpg"
+  },
+  "hypocaust": {
+   "title": "Underfloor heating at Kourion, Cyprus",
+   "credit": "photo by Rolf Dietrich Brecher, cropped",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hypocaustum_(42103505572).jpg"
+  },
+  "appian": {
+   "title": "The Appian Way, Rome",
+   "credit": "photo by Radosław Botev, cropped",
+   "license": "Free with credit",
+   "page": "https://commons.wikimedia.org/wiki/File:Via_Appia_Antica_Rome_2006.jpg"
+  },
+  "antikythera": {
+   "title": "The Antikythera mechanism",
+   "credit": "photo by Logg Tandy, cropped",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Antikythera_Fragment_A_(Front).webp"
+  },
+  "aeolipile": {
+   "title": "Hero's steam ball",
+   "credit": "old book engraving",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Aeolipile_illustration.png"
+  },
+  "screw": {
+   "title": "Archimedes' screw",
+   "credit": "Chambers dictionary engraving, 1908",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Chambers_1908_Archimedean_Screw.png"
+  },
+  "writer": {
+   "title": "Woman with wax tablets and stylus, Pompeii",
+   "credit": "fresco, National Archaeological Museum, Naples, photo by Wolfgang Rieger",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Pompei_-_Sappho_-_MAN.jpg"
+  },
+  "victory": {
+   "title": "The Winged Victory of Samothrace",
+   "credit": "c. 190 BCE, Louvre, photo by Gary Todd",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Winged_Victory_of_Samothrace,_Marble,_c._190_BC,_Louvre,_Paris_(28265400246).jpg"
+  },
+  "discobolus": {
+   "title": "The Discobolus Lancellotti",
+   "credit": "Roman marble, Palazzo Massimo, Rome, photo by Marie-Lan Nguyen",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Discobolus_Lancelotti_Massimo.jpg"
+  },
+  "boxer-rest": {
+   "title": "The Boxer at Rest",
+   "credit": "Greek bronze, Palazzo Massimo, Rome",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Thermae_boxer_Massimo_Inv1055.jpg"
+  },
+  "zeus": {
+   "title": "The bronze god from Cape Artemision",
+   "credit": "c. 460 BCE, National Archaeological Museum, Athens, photo by George E. Koronaios",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bronze_statue_of_Zeus_or_Poseidon_from_Artemision,_Euboea._ca._460_BC.jpg"
+  },
+  "wolf": {
+   "title": "The Capitoline Wolf",
+   "credit": "bronze, Capitoline Museums, Rome",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Lupa_Capitolina,_Rome.jpg"
+  },
+  "psyche": {
+   "title": "Psyche Revived by Cupid's Kiss",
+   "credit": "Antonio Canova, 1793, Louvre, photo by Joe deSousa",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:Psyche_Revived_by_Cupid's_Kiss,_Louvre_22_July_2017.jpg"
+  },
+  "spinners": {
+   "title": "The Spinners, or the Fable of Arachne",
+   "credit": "Diego Velázquez, 1650s, Museo del Prado",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Diego_Vel%C3%A1zquez_014.jpg"
+  },
+  "ulysses": {
+   "title": "Ulysses and the Sirens",
+   "credit": "John William Waterhouse, 1891, National Gallery of Victoria",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:WATERHOUSE_-_Ulises_y_las_Sirenas_(National_Gallery_of_Victoria,_Melbourne,_1891._%C3%93leo_sobre_lienzo,_100.6_x_202_cm).jpg"
+  },
+  "asclepius": {
+   "title": "Asclepius with his snake",
+   "credit": "marble, Louvre, photo by Tangopaso",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Ascl%C3%A9pios_avec_son_serpent_sacr%C3%A9_(Louvre,_No_1-67).jpg"
+  },
+  "augustus": {
+   "title": "Augustus of Prima Porta",
+   "credit": "marble, Vatican Museums, photo by Till Niermann",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Statue-Augustus.jpg"
+  },
+  "weights": {
+   "title": "Youth with Jumping Weights",
+   "credit": "Roman marble, c. 40 to 70 CE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/1985.79"
+  },
+  "strigil": {
+   "title": "Strigil",
+   "credit": "Roman, 324 to 476 CE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/1916.91"
+  },
+  "glass": {
+   "title": "Ribbed Glass Bowl",
+   "credit": "Roman, 1 to 100 CE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/2009.474"
+  },
+  "coin": {
+   "title": "Tetradrachm with Athena and her owl",
+   "credit": "Athens, 449 to 440 BCE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/1941.296"
+  },
+  "key": {
+   "title": "Key",
+   "credit": "Roman, 1 to 100 CE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/1952.586"
+  },
+  "helmet": {
+   "title": "Corinthian Helmet",
+   "credit": "Greek bronze, c. 625 to 550 BCE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/2024.63"
+  },
+  "gorgon": {
+   "title": "Gorgon roof tile",
+   "credit": "Taranto, c. 500 BCE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/2021.3"
+  },
+  "athena-mirror": {
+   "title": "Box Mirror with Head of Athena",
+   "credit": "Greek bronze, 330 to 270 BCE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/1972.66"
+  },
+  "boxers": {
+   "title": "Wine jug with boxers",
+   "credit": "Athens, c. 550 to 540 BCE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/1916.1062"
+  },
+  "boxer": {
+   "title": "Boxer",
+   "credit": "Greek bronze, 100 to 30 BCE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/1985.137"
+  },
+  "lion-jar": {
+   "title": "Heracles and the Nemean Lion",
+   "credit": "Athens, 515 to 510 BCE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/1970.16"
+  },
+  "atalanta-jug": {
+   "title": "Atalanta and Erotes",
+   "credit": "Athens, c. 500 to 490 BCE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/1966.114"
+  },
+  "siren-mirror": {
+   "title": "Mirror Support: Siren",
+   "credit": "Corinth, c. 475 BCE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/1967.204"
+  },
+  "siren-flask": {
+   "title": "Siren-Shaped Perfume Flask",
+   "credit": "Greek, 600 to 480 BCE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/1928.193"
+  },
+  "tigress": {
+   "title": "Mosaic of Tigress and Cubs",
+   "credit": "Eastern Roman Empire, 300s CE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/1987.65"
+  },
+  "chariot-jar": {
+   "title": "Water jar with a four-horse chariot",
+   "credit": "Athens, c. 520 BCE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/1975.1"
+  },
+  "sleep-death": {
+   "title": "Sleep and Death",
+   "credit": "Etruscan bronze, 400 to 375 BCE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/1945.13"
+  },
+  "bellerophon": {
+   "title": "Bellerophon and the Chimaera",
+   "credit": "South Italy, c. 350 BCE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/1977.179"
+  },
+  "athena-giant": {
+   "title": "Athena Slaying a Giant",
+   "credit": "Athens, c. 490 BCE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/1978.59"
+  },
+  "mars": {
+   "title": "Relief of Mars Ultor",
+   "credit": "Roman marble, 26 BCE to 14 CE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/1925.947"
+  },
+  "athlete": {
+   "title": "Athlete Making an Offering",
+   "credit": "Greek bronze, c. 450 to 425 BCE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/1955.684"
+  },
+  "eros": {
+   "title": "Eros, the God of Love",
+   "credit": "Roman marble, 1 to 100 CE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/1920.167"
+  },
+  "aphrodite-head": {
+   "title": "Head of Aphrodite",
+   "credit": "Roman marble, c. 100 to 200 CE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/1926.53"
+  },
+  "victory-bronze": {
+   "title": "Victory with Cornucopia",
+   "credit": "Roman bronze, 40 to 68 CE, Cleveland Museum of Art",
+   "license": "CC0",
+   "page": "https://clevelandart.org/art/1984.25"
+  }
+ },
+ "wonders": [
+  {
+   "id": "parthenon",
+   "row": "Great buildings",
+   "name": "The Parthenon",
+   "when": "Athens, 447 to 432 BCE",
+   "hook": "The most famous temple of ancient Greece stands above Athens.",
+   "fact": "It was built for Athena, the guardian of the city. Iktinos and Kallikratis designed it, and the sculptor Phidias oversaw the work. It took about 22,000 tons of marble.",
+   "source": {
+    "label": "World History Encyclopedia",
+    "url": "https://www.worldhistory.org/Parthenon/"
+   }
+  },
+  {
+   "id": "pantheon",
+   "row": "Great buildings",
+   "name": "The Pantheon",
+   "when": "Rome, c. 123 CE",
+   "hook": "A concrete dome with an open eye to the sky.",
+   "fact": "The dome is 142 feet across, and the round opening at the top is 27 feet wide. It stayed the largest dome in the world for about 1,300 years.",
+   "source": {
+    "label": "PBS Building Big",
+    "url": "https://www.pbs.org/wgbh/buildingbig/wonder/structure/pantheon.html"
+   }
+  },
+  {
+   "id": "colosseum",
+   "row": "Great buildings",
+   "name": "The Colosseum",
+   "when": "Rome, 80 CE",
+   "hook": "Seats for about 50,000 people, with shade.",
+   "fact": "Vespasian began it and his son Titus opened it with 100 days of games. Awnings hung on ropes from 240 masts, and marines raised and lowered them.",
+   "source": {
+    "label": "University of Chicago, Encyclopaedia Romana",
+    "url": "https://penelope.uchicago.edu/encyclopaedia_romana/romanurbs/colosseum.html"
+   }
+  },
+  {
+   "id": "epidaurus",
+   "row": "Great buildings",
+   "name": "The Theatre at Epidaurus",
+   "when": "Greece, late 300s BCE",
+   "hook": "A theatre beside a house of healing.",
+   "fact": "It stands at the sanctuary of Asclepius, the god of medicine. It is still known for how clearly sound carries to the seats.",
+   "source": {
+    "label": "Ancient Theatre of Epidaurus, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ancient_Theatre_of_Epidaurus"
+   }
+  },
+  {
+   "id": "stadium",
+   "row": "Great buildings",
+   "name": "The Panathenaic Stadium",
+   "when": "Athens, 329 BCE",
+   "hook": "Ancient games, and then the modern Olympics.",
+   "fact": "It was first built in 329 BCE. In 1896 it held the opening and closing ceremonies of the Athens Olympics, plus athletics, gymnastics, weightlifting and wrestling.",
+   "source": {
+    "label": "Olympics.com",
+    "url": "https://olympics.com/ioc/news/panathenaic-stadium"
+   }
+  },
+  {
+   "id": "caryatids",
+   "row": "Great buildings",
+   "name": "The Porch of the Maidens",
+   "when": "Athens, 400s BCE",
+   "hook": "Six carved women hold up a roof.",
+   "fact": "The porch is part of the Erechtheion, on the Acropolis. One of the original six is in the British Museum.",
+   "source": {
+    "label": "Erechtheion, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Erechtheion"
+   }
+  },
+  {
+   "id": "hephaestus",
+   "row": "Great buildings",
+   "name": "The Temple of Hephaestus",
+   "when": "Athens, c. 449 to 415 BCE",
+   "hook": "A Greek temple that is still largely whole.",
+   "fact": "It honored the god of the forge, and bronze statues of Hephaestus and Athena stood inside. It later served as a church until 1834, which helped to protect it.",
+   "source": {
+    "label": "Temple of Hephaestus, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Temple_of_Hephaestus"
+   }
+  },
+  {
+   "id": "nimes",
+   "row": "Great buildings",
+   "name": "The Maison Carrée",
+   "when": "Nîmes, France, Roman",
+   "hook": "The Roman temple that inspired Thomas Jefferson.",
+   "fact": "It is one of the best-preserved Roman temples. Thomas Jefferson had a model made of it, and it inspired the Virginia State Capitol.",
+   "source": {
+    "label": "Maison Carrée, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Maison_Carr%C3%A9e"
+   }
+  },
+  {
+   "id": "antikythera",
+   "row": "Inventions",
+   "name": "The Antikythera Mechanism",
+   "when": "Greek, 2nd or early 1st century BCE",
+   "hook": "A hand-held machine that knew the sky.",
+   "fact": "Its bronze gears followed the sun and the moon and predicted eclipses. One dial kept track of the Olympic Games. Divers found the shipwreck in 1900, and 30 gears survive.",
+   "source": {
+    "label": "Scientific American",
+    "url": "https://www.scientificamerican.com/article/decoding-an-ancient-computer/"
+   }
+  },
+  {
+   "id": "weights",
+   "row": "Inventions",
+   "name": "Jumping Weights",
+   "when": "Greek and Roman",
+   "hook": "Hand weights, ancient style.",
+   "fact": "Long jumpers swung weights of stone or lead to go farther. In one study, good timing could add about 17 centimeters to a 3 meter jump. This young athlete carries a pair over his shoulder.",
+   "source": {
+    "label": "Scientific American",
+    "url": "https://www.scientificamerican.com/article/hand-weights-enhanced-anc/"
+   }
+  },
+  {
+   "id": "strigil",
+   "row": "Inventions",
+   "name": "The Strigil",
+   "when": "Greek and Roman",
+   "hook": "How athletes cleaned up after a workout.",
+   "fact": "They rubbed on oil, then scraped off the oil, sweat and dust with this curved tool.",
+   "source": {
+    "label": "Strigil, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Strigil"
+   }
+  },
+  {
+   "id": "aeolipile",
+   "row": "Inventions",
+   "name": "Hero's Steam Ball",
+   "when": "Alexandria, 1st century CE",
+   "hook": "Steam power, more than 1,500 years early.",
+   "fact": "Fire heated a pot of water, and steam shot out of two nozzles and made the ball spin. Hero of Alexandria wrote about it long before James Watt.",
+   "source": {
+    "label": "British Library",
+    "url": "https://www.bl.uk/stories/blogs/posts/ancient-steam-engines"
+   }
+  },
+  {
+   "id": "screw",
+   "row": "Inventions",
+   "name": "Archimedes' Screw",
+   "when": "Greek, 200s BCE",
+   "hook": "A turning screw that lifts water.",
+   "fact": "It is named for Archimedes, but historians still debate who had the idea first. Water treatment plants use the same design today.",
+   "source": {
+    "label": "Archimedes' screw, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Archimedes%27_screw"
+   }
+  },
+  {
+   "id": "pont-du-gard",
+   "row": "Inventions",
+   "name": "The Aqueduct",
+   "when": "Pont du Gard, France, Roman",
+   "hook": "Fresh water from almost 50 kilometers away.",
+   "fact": "This bridge has three levels and stands almost 50 meters high. It carried the water channel that served Nîmes across the river.",
+   "source": {
+    "label": "UNESCO World Heritage",
+    "url": "https://whc.unesco.org/en/list/344"
+   }
+  },
+  {
+   "id": "hypocaust",
+   "row": "Inventions",
+   "name": "Heated Floors",
+   "when": "Roman",
+   "hook": "Warm feet, ancient style.",
+   "fact": "A furnace sent hot air under a raised floor and up through hollow bricks in the walls. It heated the rooms and the water of Roman baths.",
+   "source": {
+    "label": "PBS NOVA",
+    "url": "https://www.pbs.org/wgbh/nova/lostempires/roman/caldarium.html"
+   }
+  },
+  {
+   "id": "winds",
+   "row": "Inventions",
+   "name": "The Tower of the Winds",
+   "when": "Athens, c. 50 BCE",
+   "hook": "A clock tower for the whole city.",
+   "fact": "It had a sundial on each of its eight walls, a water clock inside, and a bronze weathervane shaped like the sea god Triton on the roof.",
+   "source": {
+    "label": "University of Chicago, Encyclopaedia Romana",
+    "url": "https://penelope.uchicago.edu/encyclopaedia_Romana/greece/architecture/tower.html"
+   }
+  },
+  {
+   "id": "appian",
+   "row": "Inventions",
+   "name": "The Roman Road",
+   "when": "Appian Way, begun 312 BCE",
+   "hook": "A road you can still walk.",
+   "fact": "Appius Claudius Caecus began it as a military road. It grew to run about 540 kilometers, from Rome to Brindisi.",
+   "source": {
+    "label": "Appian Way, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Appian_Way"
+   }
+  },
+  {
+   "id": "glass",
+   "row": "Inventions",
+   "name": "Glass for Everybody",
+   "when": "Roman, 1st century CE",
+   "hook": "A new way to shape glass made it affordable.",
+   "fact": "Makers laid a hot, ribbed disk of glass over a rounded form, let it slump into a bowl, and polished it with fire.",
+   "source": {
+    "label": "Cleveland Museum of Art",
+    "url": "https://clevelandart.org/art/2009.474"
+   }
+  },
+  {
+   "id": "writer",
+   "row": "Inventions",
+   "name": "The Reusable Notebook",
+   "when": "Greek and Roman",
+   "hook": "Write in wax, smooth it, write again.",
+   "fact": "A pointed stylus wrote on a wax-covered wooden tablet, and its flat end rubbed the words out. That is where \"a clean slate\" comes from.",
+   "source": {
+    "label": "Wax tablet, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Wax_tablet"
+   }
+  },
+  {
+   "id": "coin",
+   "row": "Inventions",
+   "name": "The Athenian Owl",
+   "when": "Athens, 449 to 440 BCE",
+   "hook": "One of the best-known coins of the ancient world.",
+   "fact": "It shows Athena on one side and her owl on the other, with the first three letters of the name of Athens. Traders used it far from home.",
+   "source": {
+    "label": "Cleveland Museum of Art",
+    "url": "https://clevelandart.org/art/1941.296"
+   }
+  },
+  {
+   "id": "key",
+   "row": "Inventions",
+   "name": "The Roman Key",
+   "when": "Roman, 1st century CE",
+   "hook": "A key with three heads.",
+   "fact": "It has an iron bit and a bronze handle, with the heads of a boar, Mercury and Silvanus. It may have opened a country villa.",
+   "source": {
+    "label": "Cleveland Museum of Art",
+    "url": "https://clevelandart.org/art/1952.586"
+   }
+  },
+  {
+   "id": "discobolus",
+   "row": "Art and athletes",
+   "name": "The Discus Thrower",
+   "when": "After Myron, c. 460 to 450 BCE",
+   "hook": "An athlete caught at the top of the swing.",
+   "fact": "Myron's bronze is lost. The pose lives on in Roman marble copies like this one.",
+   "source": {
+    "label": "Discobolus, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Discobolus"
+   }
+  },
+  {
+   "id": "boxer-rest",
+   "row": "Art and athletes",
+   "name": "The Boxer at Rest",
+   "when": "Greek bronze, between c. 330 and 50 BCE",
+   "hook": "Tired, bruised, and still wearing his hand wraps.",
+   "fact": "Workers dug him up in Rome in 1885. Few large ancient bronzes survive, because most were melted down.",
+   "source": {
+    "label": "Boxer at Rest, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Boxer_at_Rest"
+   }
+  },
+  {
+   "id": "victory",
+   "row": "Art and athletes",
+   "name": "The Winged Victory",
+   "when": "Samothrace, c. 190 BCE",
+   "hook": "Victory lands on the bow of a ship.",
+   "fact": "She is Nike, the goddess of victory, and the statue alone is 2.75 meters tall. It is a Greek original, not a Roman copy.",
+   "source": {
+    "label": "Winged Victory of Samothrace, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Winged_Victory_of_Samothrace"
+   }
+  },
+  {
+   "id": "zeus",
+   "row": "Art and athletes",
+   "name": "The God from the Sea",
+   "when": "Greek bronze, c. 460 BCE",
+   "hook": "Zeus or Poseidon? Experts still disagree.",
+   "fact": "The statue came out of the sea off Cape Artemision. With a thunderbolt in his hand he would be Zeus, and with a trident, Poseidon.",
+   "source": {
+    "label": "Artemision Bronze, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Artemision_Bronze"
+   }
+  },
+  {
+   "id": "boxers",
+   "row": "Art and athletes",
+   "name": "Two Boxers and a Judge",
+   "when": "Athens, c. 550 to 540 BCE",
+   "hook": "A match painted on a wine jug.",
+   "fact": "One boxer has both hands wrapped in leather straps. The other keeps a hand bare to block. A match went on until one of them could not, or would not, continue.",
+   "source": {
+    "label": "Cleveland Museum of Art",
+    "url": "https://clevelandart.org/art/1916.1062"
+   }
+  },
+  {
+   "id": "lion-jar",
+   "row": "Art and athletes",
+   "name": "Heracles and the Lion",
+   "when": "Athens, 515 to 510 BCE",
+   "hook": "His first labor was a wrestling match.",
+   "fact": "Athena stands by as he wrestles the Nemean lion, and his nephew Iolaos holds his club.",
+   "source": {
+    "label": "Cleveland Museum of Art",
+    "url": "https://clevelandart.org/art/1970.16"
+   }
+  },
+  {
+   "id": "atalanta-jug",
+   "row": "Art and athletes",
+   "name": "Atalanta, the Fastest",
+   "when": "Athens, c. 500 to 490 BCE",
+   "hook": "She looks back as Eros tries to catch up.",
+   "fact": "Atalanta was a huntress known for her speed. Three winged Erotes chase her around this oil jar.",
+   "source": {
+    "label": "Cleveland Museum of Art",
+    "url": "https://clevelandart.org/art/1966.114"
+   }
+  },
+  {
+   "id": "helmet",
+   "row": "Art and athletes",
+   "name": "The Corinthian Helmet",
+   "when": "Greek bronze, c. 625 to 550 BCE",
+   "hook": "Great protection, very little view.",
+   "fact": "Foot soldiers wore it as they fought shoulder to shoulder. It covered the face, so it was hard to see, hear or turn.",
+   "source": {
+    "label": "Cleveland Museum of Art",
+    "url": "https://clevelandart.org/art/2024.63"
+   }
+  },
+  {
+   "id": "gorgon",
+   "row": "Art and athletes",
+   "name": "The Gorgon on the Roof",
+   "when": "Taranto, c. 500 BCE",
+   "hook": "A scary face to keep a building safe.",
+   "fact": "This clay roof tile shows the head of a Gorgon, with snakes for hair, wide eyes and a big grin. It was once painted.",
+   "source": {
+    "label": "Cleveland Museum of Art",
+    "url": "https://clevelandart.org/art/2021.3"
+   }
+  },
+  {
+   "id": "tigress",
+   "row": "Art and athletes",
+   "name": "The Tigress Mosaic",
+   "when": "Eastern Roman Empire, 300s CE",
+   "hook": "More than 10,000 little stones.",
+   "fact": "A tigress reaches for one of her cubs while another rides on her back. Tigers are rare in Roman art.",
+   "source": {
+    "label": "Cleveland Museum of Art",
+    "url": "https://clevelandart.org/art/1987.65"
+   }
+  },
+  {
+   "id": "wolf",
+   "row": "Art and athletes",
+   "name": "The Capitoline Wolf",
+   "when": "Rome",
+   "hook": "The wolf that raised the founders of Rome.",
+   "fact": "In the legend she fed the twins Romulus and Remus. Experts still debate whether the wolf is ancient or medieval, and the twins were added in the 1400s.",
+   "source": {
+    "label": "Capitoline Wolf, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Capitoline_Wolf"
+   }
+  }
+ ],
+ "stories": {
+  "ares-athena-boulder": "athena-mirror",
+  "nike-kratos": "victory",
+  "mars-romulus": "wolf",
+  "campus-martius": "pantheon",
+  "mars-ultor": "mars",
+  "pankration": "boxers",
+  "wrestling-boxing": "boxer-rest",
+  "funeral-games": "chariot-jar",
+  "athena-birth": "parthenon",
+  "athena-poseidon": "caryatids",
+  "panathenaic-games": "stadium",
+  "arachne": "spinners",
+  "perseus-medusa": "gorgon",
+  "athena-heracles": "lion-jar",
+  "gigantomachy-athena": "athena-giant",
+  "bellerophon-bridle": "bellerophon",
+  "bronze-day": "hephaestus",
+  "golden-apples": "atalanta-jug",
+  "cupid-psyche": "psyche",
+  "whispering-gods": "eros",
+  "aphrodite-foam": "aphrodite-head",
+  "hermes-enagonios": "athlete",
+  "gymnasium": "strigil",
+  "olympic-champions": "discobolus",
+  "agon": "weights",
+  "polydeuces-atalanta": "boxer",
+  "asclepius-family": "asclepius",
+  "epidaurus": "epidaurus",
+  "hypnos": "sleep-death",
+  "odysseus-sirens": "ulysses",
+  "siren-origins": "siren-mirror",
+  "sirens-muses": "siren-flask"
+ }
+}
