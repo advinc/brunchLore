@@ -88,7 +88,7 @@ section{margin-bottom:38px}section>h3,.cols>div>h3{margin-bottom:6px}section>p,.
 .proof{background:var(--card);border:1.5px solid var(--edge);padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:16px 26px;max-width:760px}.proof b{font:700 4.5rem/0.95 var(--bc);display:block}.proof h3{grid-column:1/-1;font-size:2rem}.proof p{grid-column:1/-1}.proof div+div{border-left:2px dashed var(--edge);padding-left:26px}
 .story{font:1.0625rem/1.65 var(--cp);max-width:68ch}.story h3{margin:22px 0 4px}
 .note{background:var(--deep);border-bottom:1.5px solid var(--edge);padding:12px max(3vw,16px);display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}
-dialog{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px - var(--kb,0px));bottom:var(--kb,0px);border:1.5px solid var(--edge);padding:20px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:var(--deep)}dialog form{display:grid;gap:14px}
+dialog{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px - var(--kb,0px));top:var(--pan,0px);bottom:max(0px,var(--kb,0px) - var(--pan,0px));border:1.5px solid var(--edge);padding:20px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:var(--deep)}dialog form{display:grid;gap:14px}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#EEF4FC;color:var(--dk);border:1.5px solid var(--dk);padding:8px 10px 8px 18px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;z-index:9;max-width:calc(100vw - 24px)}#toast[hidden]{display:none}#toast button{border-color:var(--dk);color:var(--dk);background:none}#toast :focus-visible{outline-color:var(--dk)}
 .old{text-decoration:line-through;color:var(--sub)}
 svg text{fill:var(--ink);font:14px var(--bf)}
@@ -127,7 +127,7 @@ nav .tog{margin-left:auto;font:600 0.9375rem var(--bf);text-decoration:underline
 @container(max-width:47.5rem){.wcard{grid-template-columns:1fr}.wt{grid-template-columns:1fr}.wt .tk{min-height:0;margin:0;padding:12px 14px}.wt.two{grid-template-columns:1fr 1fr}.when{grid-template-columns:1fr 1fr}.when b{grid-column:1/-1}.ex tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--line);padding:8px 0}.ex th,.ex td{border:0;padding:3px 0}.ex td:last-child{grid-column:1/-1}}
 #toast{left:12px;right:12px;transform:none;margin:0 auto;width:fit-content;max-width:none}#toast button{flex:none}#toast span{flex:1 1 9rem}
 /* inside a window it takes its own room at the end, so it cannot cover a button for good */
-[data-look=steps] body:not(.wel)>#toast{bottom:auto;top:104px}#dlg #toast{position:sticky;bottom:0;left:0;right:0;margin:14px auto 0}
+[data-look=steps] body:not(.wel)>#toast{bottom:auto;top:104px}#dlg #toast{position:sticky;top:0;bottom:auto;left:0;right:0;margin:0 auto 10px}
 #guide #proof+.row{display:none}.wall{min-height:0}
 .more{border-top:1px solid var(--line);padding:6px 0}.more:last-of-type{border-bottom:1px solid var(--line);margin-bottom:24px}.more summary{cursor:pointer;min-height:44px;padding:9px 0;font:700 1.4375rem/1.1 var(--bc)}.more section{margin:4px 0 14px}.more section>h3{display:none}.more>p{margin-bottom:12px}.more+section{margin-top:34px}.ideas{margin:0 0 12px;padding-left:22px}.ideas li{padding:4px 0}
 .box{container-type:inline-size}.skip{position:absolute;left:-999px;top:0;z-index:9;background:#EEF4FC;color:var(--dk);padding:12px}.skip:focus{left:0}
@@ -178,7 +178,10 @@ button.mic{position:absolute;right:1px;top:50%;transform:translateY(-50%);width:
 .s-pg{display:flex;align-items:center;justify-content:space-between;gap:10px}.s-pg button{border:1px solid var(--edge)}.s-pg button:disabled{opacity:.5;cursor:default}
 .s-nx{margin-top:auto;padding-top:2px;display:flex;flex-wrap:wrap;gap:8px}.s-nx .go{flex:1;min-height:50px;font-size:1.125rem}.s-nx button:not(.go){border:1px solid var(--edge)}
 .s-q .li{padding:3px 0;line-height:1.2}.s-q form.row{gap:8px}.s-q form.row .lv{flex:1 1 7.5rem}.s-q form.row select{flex:1 1 7.5rem}.s-q form.row:has(.lv~.lv)>:first-child{flex-basis:100%}.s-q label.tick{line-height:1.2;font-weight:500}
-[data-look=steps] #dlg{padding:12px 16px 16px}[data-look=steps] #dlg form{gap:10px}[data-look=steps] #dlg h2{font-size:1.625rem}[data-look=steps] #dlg .g2{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}[data-look=steps] #dlg textarea{min-height:0;height:5em}
+[data-look=steps] #dlg{padding:12px 16px 16px}
+/* Save and Cancel stay in view at the bottom of a window, also when the keyboard makes it short. With very large text they come after the fields, or they would cover them. */
+:root:not([data-big]) #dlg:has(form>.row:last-child .go){padding-bottom:0;scroll-padding-bottom:76px}:root:not([data-big]) #dlg form>.row:last-child:has(.go){position:sticky;bottom:0;z-index:2;margin:0 -16px;padding:10px 16px 14px;background:var(--bg)}
+[data-look=steps] #dlg form{gap:10px}[data-look=steps] #dlg h2{font-size:1.625rem}[data-look=steps] #dlg .g2{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}[data-look=steps] #dlg textarea{min-height:0;height:5em}
 .grp{display:contents}[data-look=steps] .grp{display:grid;gap:10px}
 [data-big] :is(.s-two,.s-three,.s-ops,.s-ops.o2),[data-look=steps][data-big] #dlg .g2{grid-template-columns:minmax(0,1fr)}[data-big] .s-tl>div{grid-template-columns:1fr}[data-big] .s-hb{grid-template-columns:1fr auto}[data-big] .s-hb span{grid-column:1/-1;grid-row:2}[data-big] .s-rail{flex-direction:column;align-items:stretch}[data-big] .s-tk,[data-big] .s-tk.one{flex-basis:auto}[data-big] .s-cal{gap:1px}[data-look=steps][data-big] .note{flex-wrap:wrap}[data-big] .s-bar{flex-wrap:wrap}[data-big] .s-bar button{font-size:1.0625rem;min-width:min-content}[data-big] .s-q textarea{height:7em}[data-big] .s-pg{flex-wrap:wrap}[data-look=steps][data-big] :is(.s-q,#dlg) *{min-width:0;overflow-wrap:anywhere}[data-look=steps][data-big] :is(.s-q,#dlg) button{white-space:normal}[data-big] .s-nx button{flex:1 1 100%;min-width:0;padding-inline:8px;white-space:normal;overflow-wrap:anywhere}
 @container(max-width:23.4rem){.s-ro{gap:6px}.s-top .s-ro button{padding-inline:10px}.s-br{font-size:1.1875rem}}
@@ -318,7 +321,7 @@ function put(kind,o,id=o&&o.id){if(kind!=='you')adopt();(batch||=[]).push([kind,
 function done(msg){if(!batch)return render();undo=batch;batch=null;if(msg)toast(msg);render()}
 const tst=$('toast');
 function hush(){tst.hidden=true}
-function toast(m,u=true){const inDlg=$('dlg').open,un=u&&undo&&!inDlg;(inDlg?$('dlg'):document.body).append(tst);tst.innerHTML='<span></span>'+(un?'<button id="undo">Undo</button>':'')+'<button data-hush aria-label="Close this message">Close</button>';tst.firstChild.textContent=m;tst.hidden=false;clearTimeout(toast.t);const wait=()=>toast.t=setTimeout(()=>tst.matches(':hover,:focus-within')?wait():hush(),un?30000:12000);wait()}
+function toast(m,u=true){const inDlg=$('dlg').open,un=u&&undo&&!inDlg;inDlg?$('dlg').prepend(tst):document.body.append(tst);tst.innerHTML='<span></span>'+(un?'<button id="undo">Undo</button>':'')+'<button data-hush aria-label="Close this message">Close</button>';tst.firstChild.textContent=m;tst.hidden=false;clearTimeout(toast.t);const wait=()=>toast.t=setTimeout(()=>tst.matches(':hover,:focus-within')?wait():hush(),un?30000:12000);wait()}
 function doUndo(){if(!undo)return;for(const[k,i,v]of undo.reverse()){if(v)S[k][i]=JSON.parse(v);else delete S[k][i];push(k,i)}undo=null;tst.hidden=true;if(!S.projects[pid])pid=Object.keys(S.projects)[0]||'';render()}
 const copy=o=>JSON.parse(JSON.stringify(o));
 function log(t,k=''){const id=uid();put('log',{id,pid,d:today(),at:Date.now(),t,k})}
@@ -666,7 +669,7 @@ function dress(root){root.querySelectorAll(TXT).forEach(x=>{if(x.closest('.lv')|
  const l=x.closest('label');if(l&&!x.hasAttribute('aria-label')){const c=l.cloneNode(true);c.querySelectorAll('input,textarea,select,button').forEach(y=>y.remove());x.setAttribute('aria-label',c.textContent.replace(/\s+/g,' ').trim())}
  x.autocomplete=/^(p-own|gx-owner|f-owner)$/.test(x.id)?'name':'off';const w=document.createElement('span'),i=document.createElement('span');w.className='lv';i.className='lvi';x.replaceWith(w);w.append(i);i.append(x);
  if(canTalk){const b=document.createElement('button');b.type='button';b.className='mic';b.dataset.mic='';b.innerHTML=MIC;b.setAttribute('aria-label','Speak instead of typing');b.setAttribute('aria-pressed','false');i.append(b)}})}
-function pop(){dress($('dlg'));if(!$('dlg').open)$('dlg').showModal();if(!tst.hidden)$('dlg').append(tst)}
+function pop(){dress($('dlg'));if(!$('dlg').open)$('dlg').showModal();if(!tst.hidden)$('dlg').prepend(tst)}
 let hear=null;
 const micOf=()=>hear&&$(hear.id)?.parentNode.querySelector('.mic');
 function talk(b){const x=b.parentNode.querySelector('input,textarea');if(hear){const same=hear.id===x.id;stopTalk();if(same)return}
@@ -954,7 +957,9 @@ function nowQ(){const pl=PL[sp],m=sm==null?null:pl.more();if(sask)return askQ();
 const baseP=()=>sp==='Project'?gStep()===11?billP():guideP(gStep()):call(PL[sp].q[at()].pic);
 /* the keyboard of a phone lies over the page: a window gets shorter by as much, so its last button can always be reached */
 /* windows stay above the keyboard: the app says how much it covers, and a browser tells it by its own measures */
-let kbN=0;const kb=()=>settle(kbNow),kbNow=()=>{const vv=window.visualViewport,v=vv?Math.max(0,Math.round(innerHeight-vv.height*vv.scale)):0,k=Math.max(kbN,v>90?v:0);document.documentElement.style.setProperty('--kb',k+'px');if(k)requestAnimationFrame(()=>{const x=document.activeElement;if(x?.closest?.('dialog')&&/^(INPUT|TEXTAREA|SELECT)$/.test(x.tagName))x.scrollIntoView({block:'nearest'})})};window.beforeKeyboard=n=>{kbN=n;kb()};window.visualViewport?.addEventListener('resize',kb);kb();
+/* When the keyboard leaves, the page gets its room back: measure it again, because it may have been drawn while there was little room. */
+let hadKb=false;const roomy=()=>{if(!ready||!isS()||!P()||hadKb||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName))return;if(scrollY&&document.documentElement.scrollHeight<=innerHeight+1)scrollTo(0,0);fit()};
+let kbN=0;const kb=()=>settle(kbNow),kbNow=()=>{const vv=window.visualViewport,v=vv?Math.max(0,Math.round(innerHeight-vv.height*vv.scale)):0,k=Math.max(kbN,v>90?v:0);document.documentElement.style.setProperty('--kb',k+'px');document.documentElement.style.setProperty('--pan',(k&&vv?Math.min(k,Math.max(0,Math.round(vv.offsetTop))):0)+'px');if(hadKb&&!k)for(const t of[0,300,800])setTimeout(roomy,t);hadKb=k>0;if(k)requestAnimationFrame(()=>{const x=document.activeElement;if(x?.closest?.('dialog')&&/^(INPUT|TEXTAREA|SELECT)$/.test(x.tagName))x.scrollIntoView({block:'nearest'})})};window.beforeKeyboard=n=>{kbN=n;kb()};window.visualViewport?.addEventListener('resize',kb);window.visualViewport?.addEventListener('scroll',kb);kb();   // iPhone pushes the page up to show the box you type in; the window stays in the part that you can see
 /* one photograph for each place */
 const phOf=()=>sask?'ask':sp.toLowerCase(),thumb=k=>`<i class="ph-t" data-ph="${k.toLowerCase()}"></i>`;
 function shell(){const q=nowQ(),pl=PL[sp],g=sp==='Project'?guideQ().g:pl.q[at()].g;
