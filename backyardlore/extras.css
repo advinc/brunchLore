@@ -109,7 +109,9 @@ button.ac{cursor:pointer}.ac img{width:100%;height:78px;object-fit:cover;border-
 @media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* the welcome and the walkthrough (tour.js) */
-#tour .tr-pic{height:clamp(110px,24vh,210px);background:#0B2238 center 35%/cover}#tour .tr-b{padding:14px 20px 18px}#tour h2{font:700 1.5rem/1.2 var(--serif);margin:2px 0 6px}#tour h2:focus{outline:none;box-shadow:none!important}#tour p{margin:8px 0}#tour .tr-n{color:var(--acc);font-weight:700;font-size:.875rem;margin:0}#tour .btns{margin:14px 0 4px}#tour .bt.s{border:1.5px solid var(--acc)}
+#tour .tr-pic{height:clamp(110px,24vh,210px);background:#0B2238 center 35%/cover}#tour .tr-b{padding:14px 20px 18px}#tour h2{font:700 1.5rem/1.2 var(--serif);margin:2px 0 6px}#tour h2:focus{outline:none!important;box-shadow:none!important}#tour p{margin:8px 0}#tour .tr-n{color:var(--acc);font-weight:700;font-size:.875rem;margin:0}#tour .btns{margin:14px 0 4px}#tour .bt.s{border:1.5px solid var(--acc)}
 @media (max-width:21.25em){#tour .tr-pic{height:72px}#tour .tr-b{padding:12px 14px}#tour :is(h2,p,.bt,.lnk){overflow-wrap:anywhere}#tour h2{font-size:1.25rem}}
 @media (max-height:480px){#tour .tr-pic{display:none}}
 @media (forced-colors:active){.xp button{color:ButtonText;background:ButtonFace;border:1px solid ButtonBorder}}
+/* the links at the foot: one row that scrolls sideways, at every text size */
+.foot p{margin:0}.flinks{display:flex;gap:4px 20px;width:max-content;max-width:100%;margin:2px auto 0;overflow-x:auto;scrollbar-width:none;padding:8px;box-sizing:border-box}.flinks>*{flex:none;min-height:44px!important;display:inline-flex;align-items:center;white-space:nowrap}.flinks>[hidden]{display:none}

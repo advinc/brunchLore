@@ -63,3 +63,4 @@ html{scroll-padding:8px 0 84px}@media (min-width:760px){html{scroll-padding-bott
 @media (prefers-contrast:more){.rw>h2>button{background:#141311;border:2px solid #fff}.rw>h2>button::before,.one :is(.tl,.tf)[style]::before,.one .lore-nav a::before{display:none}.rw>h2 .sub{color:#fff}.rw>h2>button[aria-expanded=true]{border-color:#ECBE54}}
 @media (prefers-reduced-transparency:reduce){.rw>h2>button::before{opacity:.25}}
 @media (forced-colors:active){.one .foot.foot.foot{color:CanvasText}.one .foot.foot a{color:LinkText}.rw>h2>button{border:2px solid ButtonText;background:ButtonFace;color:ButtonText}.rw>h2 .sub{color:ButtonText}.rw>h2 b,.rw>h2 .sub{text-shadow:none}.rw>h2>button::before,.one :is(.tl,.tf)[style]::before,.one .lore-nav a::before{display:none}.rw>h2>button::after{forced-color-adjust:none}.one .tl[style] :is(b,span),.one .lore-nav a{color:LinkText;text-shadow:none}}
+@media (max-width:379px){#pfoot .foot{line-height:1.6}}

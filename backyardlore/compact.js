@@ -27,7 +27,10 @@ TABS.forEach((t, k) => { t[1] = ['<svg class="ic" viewBox="0 0 24 24"><path d="M
 const photo = id => `${BASE}img/web/${id}.webp`;
 const thumb = id => `${BASE}img/thumbs/${id}.webp`;
 // A new animal without lighter copies yet still shows its original photo.
-document.addEventListener('error', e => { const i = e.target, m = i.tagName === 'IMG' && /\/img\/(?:web|thumbs)\/([^/]+)\.webp$/.exec(i.src); if (m) i.src = `${BASE}img/photos/${m[1]}.jpg`; }, true);
+// A picture that can't load, such as offline before it was saved, shows a plain color instead of a broken icon. It is asked for again once back online.
+const PLAIN = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='3'%3E%3Crect width='4' height='3' fill='%23274a3a'/%3E%3C/svg%3E";
+addEventListener('online', () => document.querySelectorAll('img[data-was]').forEach(i => { i.src = i.dataset.was; i.removeAttribute('data-was'); }));
+document.addEventListener('error', e => { const i = e.target, m = i.tagName === 'IMG' && /\/img\/(?:web|thumbs)\/([^/]+)\.webp$/.exec(i.src); if (m) i.src = `${BASE}img/photos/${m[1]}.jpg`; else if (i.tagName === 'IMG' && i.src !== PLAIN) { i.dataset.was = i.src; i.src = PLAIN; } }, true);
 const pic = u => CL || !u ? '' : ` style="--p:url('${u}')"`; // Compact puts a real photo behind buttons and headings
 const trackImg = id => `${BASE}img/tracks/${id}.jpg`;
 
@@ -92,7 +95,7 @@ function nb(title, left = '', right = '') {
   nbEl.innerHTML = `<span>${left}</span>${st.view === 'home' ? `<span class="t">${esc(title)}</span>` : `<${CL ? 'h1' : 'h3'} class="t" tabindex="-1">${esc(title)}</${CL ? 'h1' : 'h3'}>`}<span class="r">${right}</span>`;
 }
 const back = (href, label = 'Back') => `<a href="${href}"><span aria-hidden="true">‹ </span><span class="sr">Back to </span>${esc(label)}</a>`;
-const foot = () => `<p class="foot"><b>On Android or a Chromebook? Use it right here in your browser, free.</b> ${CL ? 'Free iPhone, iPad and Apple Watch app coming soon to the App Store. ' : ''}BackyardLore is part of the BrunchLore™ family of Lore apps. It does not need an account, show ads or track you. <button class="lnk install" data-install>Install BackyardLore</button> <button class="lnk" data-tour>Take the walkthrough</button> · <a href="#/ask">Ask</a> · <a href="#/about">About and photo credits</a> · <a href="/backyardlore/animals/">Animals A to Z</a> · <a href="${BASE}support/">Support</a> · <a href="${BASE}privacy/">Privacy</a></p>`;
+const foot = () => `<div class="foot"><p><b>On Android or a Chromebook? Use it right here in your browser, free.</b> ${CL ? 'Free iPhone, iPad and Apple Watch app coming soon to the App Store. ' : ''}BackyardLore is part of the BrunchLore™ family of Lore apps. You do not need an account, and there are not any ads or trackers.</p><nav class="flinks" aria-label="More links"><button class="lnk install" data-install>Install BackyardLore</button> <button class="lnk" data-tour>Take the walkthrough</button><a href="#/ask">Ask</a><a href="#/about">About and photo credits</a><a href="/backyardlore/animals/">Animals A to Z</a><a href="${BASE}support/">Support</a><a href="${BASE}privacy/">Privacy</a></nav></div>`;
 
 /* ---------- views ---------- */
 const V = {};
@@ -720,7 +723,7 @@ let openRow = '';
 // As on BrothLore: the open row comes first and the others shrink to small tiles after it, in the page's order as well as on screen.
 function drawRows() {
   if (CL) return; const box = $('#rows');
-  if (!box.children.length) { box.innerHTML = ROWS.map(([k, , t]) => `<div class="rw rw-${k}" data-r="${k}"><h2><button aria-expanded="false" aria-controls="p-${k}" data-row="${k}"><b>${t}</b><span class="sub"></span></button></h2><div class="pn" id="p-${k}" hidden></div></div>`).join(''); $('#pfoot').innerHTML = `<p class="foot">Part of the BrunchLore™ family of Lore apps. No account, ads or tracking. <a href="/backyardlore/animals/">Animals A to Z</a> · <a href="${BASE}support/">Support</a> · <a href="${BASE}privacy/">Privacy</a></p>`; }
+  if (!box.children.length) { box.innerHTML = ROWS.map(([k, , t]) => `<div class="rw rw-${k}" data-r="${k}"><h2><button aria-expanded="false" aria-controls="p-${k}" data-row="${k}"><b>${t}</b><span class="sub"></span></button></h2><div class="pn" id="p-${k}" hidden></div></div>`).join(''); $('#pfoot').innerHTML = `<p class="foot">A BrunchLore™ app. You do not need an account, and there are not any ads or trackers. <a href="/backyardlore/animals/">Animals A to Z</a> · <a href="${BASE}support/">Support</a> · <a href="${BASE}privacy/">Privacy</a></p>`; }
   document.body.classList.toggle('one-open', !!openRow);
   const rowOf = k => box.querySelector(`[data-r="${k}"]`), want = [...ROWS.map(r => r[0])].sort((a, b) => (b === openRow) - (a === openRow));
   // Open: that row, then the rest in one line that scrolls sideways. Closed: all of them in order.
@@ -796,7 +799,7 @@ function tidy(openWas) {
 const edges = s => { const over = s.scrollWidth - s.clientWidth, on = getComputedStyle(s).overflowX !== 'visible'; s.classList.toggle('more-l', on && s.scrollLeft > 4); s.classList.toggle('more-r', on && over - s.scrollLeft > 4); const n = s.nextElementSibling; if (n && n.matches('.nudges')) n.hidden = !on || over < 5; };
 const sizes = 'ResizeObserver' in window && new ResizeObserver(l => l.forEach(e => edges(e.target)));
 function dress(root) {
-  root.querySelectorAll('.slide,.slide1,.strip,.chips,.lore-nav,.tiles.line,.parts,#rest').forEach(s => {
+  root.querySelectorAll('.slide,.slide1,.strip,.chips,.flinks,.lore-nav,.tiles.line,.parts,#rest').forEach(s => {
     if (s.dataset.sr) return; s.dataset.sr = 1;
     if (!s.matches('nav,[aria-label]')) { s.setAttribute('role', 'group'); s.setAttribute('aria-label', s.dataset.l || (s.previousElementSibling && s.previousElementSibling.textContent.slice(0, 60)) || 'More'); }
     const n = document.createElement('div'); n.className = 'nudges'; n.hidden = true; n.innerHTML = '<button data-nudge="-1" aria-label="Scroll back">‹</button><button data-nudge="1" aria-label="Scroll on">›</button>'; s.after(n);
