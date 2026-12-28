@@ -40,7 +40,9 @@
 <link rel="stylesheet" href="/assets/lore-view.css?v=3">
 <script src="/assets/lore-view.js?v=1"></script>
 <script src="/assets/lore-hint.js?v=1" defer></script>
-{% endif %}</head>
+{% if page.url == "/" %}<link rel="stylesheet" href="/assets/lore-welcome.css?v=1">
+<script src="/assets/lore-welcome.js?v=1" defer></script>
+{% endif %}{% endif %}</head>
 <body>
 <a class="skip" href="#main">Skip to the card</a>
 <header class="top">
