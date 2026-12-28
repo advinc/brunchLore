@@ -303,7 +303,6 @@ h1.title{font-size:1.875rem;margin:0 0 8px}
 .stack.tight>.chips.swipe{margin:10px -16px 0}
 .sw{position:relative}.slide{padding:2px 16px 6px;scrollbar-width:none}.slide::-webkit-scrollbar{display:none}
 .slide .rc,.slide .gt{height:132px;min-height:132px}
-.slide.two{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:148px;gap:10px}
 .nudge{display:none}
 @media (hover:hover) and (min-width:700px){.nudge{display:grid;place-items:center;position:absolute;z-index:5;top:50%;margin-top:-24px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 4px 14px -2px rgba(80,40,0,.45);font:900 1.5rem/1 var(--round);color:#a86400;right:-6px}.nudge:first-child{right:auto;left:-6px}}
 .courses{display:flex;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}.course{flex:none}.courses .course{flex-direction:row;padding:9px 13px;gap:6px}.courses .em{font-size:1.125rem}.stack.tight>.courses{margin:10px -16px 0}
@@ -315,7 +314,7 @@ h1.title{font-size:1.875rem;margin:0 0 8px}
 .today{min-height:150px;padding:14px;border-radius:22px}.today b{font-size:1.375rem}
 .stat{padding:7px 4px}.stat .em{font-size:1.125rem}.stat b{font-size:1.125rem}
 .hero{min-height:190px;padding:64px 16px 14px;gap:6px;border-radius:0 0 28px 28px}.hero h1{font-size:1.625rem}.hero .em{font-size:2.875rem}.credit{margin:5px 0 0;font-size:.75rem}
-.cookbar{position:static;margin:0;max-width:none}.recipe .card>div{max-height:34vh}.capped{max-height:55vh;overflow-y:auto}.capped .stat .em{font-size:1.875rem!important}.capped img{width:44px;height:44px}.btn.big{min-height:52px}
+.cookbar{position:static;margin:0;max-width:none}.recipe .card>div{max-height:34vh}.btn.big{min-height:52px}
 .empty{padding:12px}.empty .em{font-size:2.25rem}.empty h2{font-size:1.125rem}
 .foot{padding-top:10px;gap:0 14px;font-size:.8125rem}.foot a{padding:5px 0}
 .count.big span{min-width:54px;font-size:1.625rem;padding:6px}.count{margin:6px 0}
@@ -353,3 +352,10 @@ a.hello.sp .sp-t{font:900 1.75rem/1.1 var(--round);text-shadow:0 2px 6px rgba(0,
 .spread-list a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 10px;border-radius:20px;border:1px solid rgba(255,226,184,.14);border-top:4px solid var(--c,#888);background:var(--card);color:inherit;text-align:center;text-decoration:none;overflow-wrap:break-word}.spread-list b{font-weight:900}
 .spread-list .ic{position:relative;display:grid;place-items:center;width:56px;height:56px;font-size:30px;line-height:1}.spread-list .ic img{position:absolute;inset:0;width:56px;height:56px;border-radius:13px;object-fit:cover}
 .spread-list small{font-weight:600;font-size:.8125rem;line-height:1.3;opacity:.9}.spread-list .st{margin-top:auto;padding-top:4px;font-weight:800;opacity:1;color:color-mix(in srgb,var(--c) 45%,var(--ivory,#f8eedd))}
+
+/* One row per topic, and one button that opens or closes every list on a page. */
+.slide>.stat{flex-basis:132px;align-self:stretch}
+.rows.two>:last-child:nth-child(odd){grid-column:1/-1}
+.folds{margin:0;text-align:right}.folds .chip{min-height:44px;cursor:pointer;color:color-mix(in srgb,var(--c) 60%,#000)}
+.secs.mini{display:flex;overflow-x:auto;margin-inline:-16px;padding:4px 16px 10px;scrollbar-width:none}.secs.mini::-webkit-scrollbar{display:none}.secs.mini .sec{flex:1 0 5.25rem}
+.specials .slide>*{margin-top:0;margin-bottom:0}
