@@ -60,3 +60,6 @@ display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-content:start;co
 @media(prefers-reduced-motion:reduce){.bw *{animation:none!important;transition:none!important}}
 @media print{body:has(>#bw-print)>*:not(#bw-print){display:none!important}body::before,body::after{display:none!important}#bw-print{display:block;color:#000;font:12pt/1.5 Georgia,serif}#bw-print pre{white-space:pre-wrap;font:12pt/1.55 Georgia,serif;margin:0}#bw-print li{margin:6pt 0}}
 .bw .warn.fine{color:var(--b-warn)}
+/* One topic, one row: groups that wrapped onto a second line, or ran far down the page, now scroll sideways. Larger text keeps them stacked. */
+html:not(.tight) .bw :is(.grades,.under){display:flex;gap:10px;overflow-x:auto;scrollbar-width:thin;padding:3px 3px 8px;margin:0 -3px}html:not(.tight) .bw .grades>*{flex:0 0 92px}@media(max-width:759px){html:not(.tight) .bw .under{display:grid;overflow:visible;padding:0;margin:0}}@media(min-width:760px){html:not(.tight) .bw .under{align-items:stretch}html:not(.tight) .bw .under>*{flex:1 0 226px}}
+html:not(.tight) .bw[data-room=ask] .row:has(>.pill+.pill){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:3px 3px 8px}html:not(.tight) .bw[data-room=ask] .row:has(>.pill+.pill)>*{flex:none}
