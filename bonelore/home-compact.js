@@ -54,13 +54,13 @@
   }
 
   /* ---------------- a round picture on every section, from that section's own Classic banner ---------------- */
-  const FACE = { practice: 'koch', calculators: 'turing', game: 'lissajous', watch: 'mandelbrot', subjects: 'newton', wonders: 'sunflower', research: 'euclid', tutor: 'germain',
+  const FACE = { practice: 'koch', calculators: 'turing', game: 'lissajous', watch: 'mandelbrot', subjects: 'newton', wonders: 'sunflower', research: 'euclid', ask: 'golden', tutor: 'germain',
     'wn-patterns': 'koch', 'wn-equations': 'e^{i\\pi}+1=0', 'wn-people': 'lovelace', 'wn-history': 'archimedes' };
   const face = (k, i) => { const t = tile(FACE[k], i); t.classList.add('face1'); t.setAttribute('aria-hidden', 'true'); return t; };
   function pictures() {
     if (!$('#v-practice>h1>a')) { setTimeout(pictures, 100); return; } // app.js turns the titles into close buttons first
     document.querySelectorAll('#hub a:not(.hub-solve)').forEach((a, i) => $('span', a).replaceWith(face(a.dataset.v || 'tutor', i)));
-    ['practice', 'calculators', 'game', 'watch', 'subjects', 'wonders', 'research'].forEach((v, i) => {
+    ['practice', 'calculators', 'game', 'watch', 'subjects', 'wonders', 'research', 'ask'].forEach((v, i) => {
       const a = $(`#v-${v}>h1>a`), old = $('span[aria-hidden]', a); if (old) old.replaceWith(face(v, i)); else a.prepend(face(v, i));
     });
     document.querySelectorAll('#v-wonders details.big').forEach((d, i) => $('.wemj', d).replaceWith(face(d.id, i)));

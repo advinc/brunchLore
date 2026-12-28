@@ -17,7 +17,7 @@
     { at: '#video', above: folds ? '#video .player' : '#video .vid', on: '#video .player', title: 'See a video bleep', text: 'On YouTube, BleepLore mutes the sound just for the curse word. Play this pretend cooking show to see it. It makes a small pop, and you can turn that off.',
       show: () => { $('#video .play').click(); return 'The example is playing.'; } },
     { at: '#extras', above: folds ? '#extras .subs' : '#extras .cards', on: folds ? '#extras .subs' : '#extras .cards', title: 'Look at the extras', text: 'There is a swear jar, a family PIN, word packs and more. They are all free, except Plus. Tap one to read about it.' },
-    { at: '#get', above: folds ? '#get .two' : '#get .getit', on: '#get .two', title: 'Get BleepLore', text: 'It is free on the App Store for iPhone and iPad, and it is coming soon to Chrome. To see this walkthrough again, use the ? button at the top of the page.' },
+    { at: '#get', above: folds ? '#get .two' : '#get .getit', on: '#get .two', title: 'Get BleepLore', text: 'It is free on the App Store for iPhone and iPad, and on the Chrome Web Store for computers and Chromebooks. To see this walkthrough again, use the ? button at the top of the page.' },
   ];
   const look = n => [...document.querySelectorAll('#try .msg')].at(n).scrollIntoView({ block: 'nearest' });
   const choose = r => { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); };

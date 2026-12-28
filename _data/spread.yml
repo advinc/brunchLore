@@ -133,6 +133,7 @@
   button_color: "#FFD54A"   # website menu only: its dark accent would hide the button text
   buttons:   # website menu only
     - { label: "App Store", url: "https://apps.apple.com/us/app/bleeplore/id6850870657" }
+    - { label: "Chrome Web Store", url: "https://chromewebstore.google.com/detail/bleeplore/ogkpjaglodihelodapadiifhphjelobh" }
     - { label: "Android + Chromebook demo", url: /bleeplore/ }
 - id: bironylore
   kind: lore
