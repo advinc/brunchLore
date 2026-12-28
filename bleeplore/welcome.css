@@ -1,0 +1,25 @@
+/* BleepLore's welcome screen and walkthrough card. Sizes are in em, from one size on .wel and .wk that follows the reader's own text size. */
+.wel,.wk{font:400 1rem/1.45 -apple-system,BlinkMacSystemFont,"BL Sans","Segoe UI",Roboto,sans-serif;letter-spacing:0;text-align:left;color:#2b2622;background:#fffaf0;overflow-wrap:break-word}
+@supports (-webkit-touch-callout:none){.wel,.wk{font:-apple-system-body}} /* iPhone and iPad: Settings, Text Size */
+.wel button,.wk button{box-sizing:border-box;min-height:44px;margin:0;padding:.45em 1.1em;border:2px solid #2b2622;border-radius:1.4em;background:#fff;color:#2b2622;font:inherit;font-weight:700;line-height:1.2;text-align:center;cursor:pointer}
+.wel button.main,.wk button.main{background:#2b2622;color:#ffd54a}.wk button{padding:.45em 1em;scroll-margin:12px 0 90px}.wk button.plain{min-width:44px;padding:.45em .2em;border-color:transparent;background:none;text-decoration:underline}
+.wel button:focus-visible,.wk button:focus-visible{outline:3px solid #8a5a00;outline-offset:2px}.wel h2:focus,.wk h2:focus{outline:0}
+
+.wel{box-sizing:border-box;width:min(29em,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:1.5em;border:0;border-radius:24px;overflow-y:auto;box-shadow:0 0 0 4px #ffd54a,0 16px 50px rgba(0,0,0,.4)}.wel::backdrop{background:rgba(43,38,34,.6)}
+.wel img{display:block;width:72px;height:72px;margin:0 auto .7em;border-radius:17px}.wel h2{margin:0 0 .4em;font-size:1.6em;font-weight:800;line-height:1.15;letter-spacing:-.02em;text-align:center}.wel p{margin:0 0 .7em}.wel .wel-fine{margin:0;font-size:.875em;color:#5b4b33}
+.wel-go{display:grid;gap:10px;margin:1.1em 0 .9em}
+
+.wk{box-sizing:border-box;display:grid;gap:10px;max-width:none;padding:14px 16px;border:2px solid #2b2622;border-radius:18px;box-shadow:0 0 0 3px #ffd54a,0 6px 20px rgba(43,38,34,.25);scroll-margin:10px}
+.wk.wk.wk h2{margin:0;font-size:1.25em;font-weight:800;line-height:1.2;letter-spacing:-.01em;text-align:left;color:#2b2622}.wk h2 small{display:block;margin-bottom:.15em;font-size:.7em;font-weight:700;letter-spacing:.02em;color:#6b4600}
+.wk.wk p{max-width:68ch;margin:.3em 0 0;font-size:1em;text-align:left;color:#2b2622}.wk.wk .wk-did{font-weight:700}.wk .wk-did:empty{display:none}
+.wk-go{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.wk-on.wk-on{outline:3px solid #2b2622;outline-offset:5px;box-shadow:0 0 0 5px #ffd54a;border-radius:14px}.modes.wk-on{box-shadow:none}.wk-on.deck,.wk-on.slide{outline-offset:-3px;box-shadow:none;border-radius:18px}
+.wk-run{overflow-anchor:none}.wk-run #try .msg{scroll-margin:12px 0 90px}.wk-run #try .msg:nth-of-type(n+4){display:block}.wk-run.wk-run .rows .sub{scroll-margin:12px 0 90px}.wk-run .r>.in{max-height:none}.rows .wk{margin:4px 0 18px}.scr>.wk{margin-bottom:8px}
+@media(min-width:760px){.wk{grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:16px 20px}.wk-go{justify-content:flex-end}.wel{padding:1.8em 2em}}
+@media(max-width:17.5em){.wel,.wk{padding:12px}.wel h2,.wk.wk.wk h2{font-size:min(1.2em,12vw)}.wel button,.wk button{padding:.4em .5em;overflow-wrap:anywhere}.wel img{width:48px;height:48px}}
+
+/* The buttons that open it again */
+.bl-ask{box-sizing:border-box;flex:none;display:grid;place-items:center;width:34px;height:34px;margin:0 4px 0 auto;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}.bl-ask span{display:grid;place-items:center;width:26px;height:26px;border:1px solid color-mix(in srgb,currentColor 60%,transparent);border-radius:50%;font-size:.875rem;line-height:1}
+.bl-ask:focus-visible{outline:3px solid #3b6fe0;outline-offset:-3px}.asklink{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}.opfoot .asklink{color:#8a5a00}
+@media(max-width:17.5em){.bl-ask{width:44px;height:44px}}
+@media print{.wk,.bl-ask,.asklink{display:none}}
