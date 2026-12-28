@@ -12,7 +12,7 @@ description: "BrunchLore privacy policy: the site does not use cookies, analytic
 
 This one policy covers the BrunchLore website and every app published under BrunchLore. Each app has its own section, so you can go straight to the one you use.
 
-**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [Trivia](#trivia) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BackyardLore](#backyardlore) · [BodyLore](#bodylore) · [BricoLore](#bricolore) · [BleepLore](#bleeplore) · [BilkLore](#bilklore) · [Plus in design tools](#design-plus) · [BrothLore](#brothlore) · [b'ironyLore](#bironylore) · [Children](#children) · [Contact](#contact)
+**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [Trivia](#trivia) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BackyardLore](#backyardlore) · [BodyLore](#bodylore) · [BricoLore](#bricolore) · [BleepLore](#bleeplore) · [BilkLore](#bilklore) · [BlotLore](#blotlore) · [Plus in design tools](#design-plus) · [BrothLore](#brothlore) · [b'ironyLore](#bironylore) · [Children](#children) · [Contact](#contact)
 
 ## The short version {#short-version}
 
@@ -336,6 +336,21 @@ BilkLore checks name ideas against the public list of US trademarks, in an app, 
 - **Kept on your device:** how many free uses you have had today, and, in the app, the names you ask it to wait for, whether Plus is on sale and whether you have it, so the share panel and keyboard know too. Deleting the app, or clearing your browser's data for the web page, erases them.
 - **BilkLore Plus** is an optional subscription. In the app, Apple or Google takes the payment, and we never see your payment details. In Figma, Canva and Adobe Express, it is sold through Stripe, as explained in [Plus in Figma, Canva and Adobe Express](#design-plus). The web page does not sell anything.
 
+## BlotLore, the grammar checker {#blotlore}
+
+BlotLore checks spelling, grammar, titles and recipes. It is an app for iPhone, iPad and Mac, with a keyboard for iPhone and iPad and an extension for Safari. It does not need an account, show ads, use analytics or track you. What you write is checked on your device and is never sent to us or anyone else.
+
+- **The app** checks what you type, paste, speak or photograph. It uses the microphone and Apple's speech recognition only after you press Speak and allow them, and the camera only when you take a photo. Speech and photos are turned into text on your device, and are not kept.
+- **The keyboard (optional)** works without Full Access, so it cannot use the internet. It reads the text before the cursor in the box you are typing in, up to 2,000 characters. It is built to skip boxes for passwords, email addresses, web addresses, phone numbers, card numbers and other numbers. It does not save what you type.
+- **The Safari extension (optional)** asks before it starts. After you agree, it reads the text box you are typing in, on the websites you allow, so it can underline mistakes. It reads the rest of a page only when you ask it to check the page or words you selected. It is built to skip password, email, address, phone, card and search boxes. You can turn off underlines everywhere, or turn BlotLore off on one site.
+- **The web address:** the extension looks at this only to guess where your words will go, to remember sites you turned it off on, and to match a Proofed Stamp to its page.
+- **Google Docs:** the extension reads a Doc only when you press Check This Doc. Your browser then gets a copy of the words from Google, with the access you already have, and BlotLore checks them on your device.
+- **Pictures on websites:** the extension reads a picture only when you choose one. If you choose to check a picture on a page, it takes a picture of the part of the tab you can see, to read the words in it. The words are read on your device, and the picture is not saved after your browser closes.
+- **Rewriting (optional)** is in the Safari extension, and is off until you turn it on. It uses Apple Intelligence on your device, and BlotLore sends your text nowhere else. Read Aloud uses voices on your device. To speak in Safari, you can use your device's own dictation, which follows the rules of the company that makes it.
+- **Kept on your device:** your settings; your Rules Card, which holds the names, words, jokes and phrases you add; a count of the words checked; scrambled marks for the notes you ignored and the sentences already counted; a list of up to 1,000 repeat mistakes with the short pieces of text that were marked, which you can clear at any time; and Proofed Stamps, which hold a date and scrambled marks. The app also keeps your latest text until you clear it. What the app saves can be part of the device backups you make with Apple.
+- **Erasing it:** on iPhone and iPad, deleting the app erases what the app and keyboard saved. Removing the extension erases what it saved in Safari. On a Mac, clear your text and your Repeat Mistakes list before you delete the app, because a Mac can keep an app's saved files.
+- **BlotLore Plus** is an optional subscription. Apple sells it and takes the payment, and we never see your payment details. The app only learns from Apple whether the plan is active and until when, and passes that to its keyboard and Safari extension on your device.
+
 ## Plus in Figma, Canva and Adobe Express {#design-plus}
 
 This section covers BleepLore Plus and BilkLore Plus when you buy them inside Figma, Canva or Adobe Express.
@@ -392,7 +407,7 @@ Our cards and apps link to sources such as Wikipedia, dictionaries, textbooks an
 
 ## Children {#children}
 
-BrunchLore, BowerLore, BoneLore, ButterLore, BurrowLore, BackyardLore, BodyLore, BricoLore and BrothLore do not collect personal information from anyone, including children under 13. BricoLore is made for kids, and asks a grown-up before any link leaves the app. Its optional online runway contest uses Apple's Game Center, which follows the Screen Time limits a grown-up sets. BowerLore is used by parents; a child's real name is never needed, and whatever a parent types stays on the device. BloomLore is not directed to children under 13 and does not knowingly collect information from them.
+BrunchLore, BowerLore, BoneLore, ButterLore, BurrowLore, BackyardLore, BodyLore, BricoLore and BrothLore do not collect personal information from anyone, including children under 13. BricoLore is made for kids, and asks a grown-up before any link leaves the app. Its optional online runway contest uses Apple's Game Center, which follows the Screen Time limits a grown-up sets. BowerLore is used by parents; a child's real name is never needed, and whatever a parent types stays on the device. BloomLore is not directed to children under 13 and does not knowingly collect information from them. BlotLore does not collect personal information from children under 13.
 
 ## Changes {#changes}
 
