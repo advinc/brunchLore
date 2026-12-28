@@ -79,3 +79,5 @@
 
 /* The linked caption under the photos. */
 .artcap{margin:14px 0 0;font-size:12.5px;line-height:1.5;color:var(--soft)}.artcap a{color:inherit;font-weight:400;text-decoration:underline;text-underline-offset:2px}.night~.artcap,#goodnight .artcap{color:rgba(255,255,255,.78)}#goodnight .artcap{padding:0 16px}
+/* One topic, one row: groups that wrapped onto a second line, or ran far down the page, now scroll sideways. Larger text keeps them stacked. */
+:is(.scr,.pop,.sheet) :is(.tiles:not(.three),.songs){display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:calc(100%/2.4 - 10px);overflow-x:auto;scrollbar-width:thin;padding:3px 3px 8px}:is(.scr,.pop,.sheet) .songs.songs.songs{grid-auto-columns:min(74%,270px)}@media(min-width:760px){:is(.scr,.pop,.sheet) .tiles:not(.three){grid-auto-columns:calc(100%/4.5 - 10px)}}.crayons{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:5px 4px 8px}.crayons>*{flex:none}

@@ -9,6 +9,28 @@
   const save = (k, v) => { try { localStorage.setItem('butterlore.' + k, JSON.stringify(v)); } catch (e) { toast('This browser is out of space, so that was not saved.'); } };
   const norm = (s) => String(s).trim().toLowerCase();
   const enc = encodeURIComponent;
+  // Titles read like the app's (TitleCase.swift): "Chef showdown" shows as "Chef Showdown". A sentence ending in a period stays as it is.
+  const SMALL = new Set('a an and as at but by for from in of on or over per the to vs with e de la di al au aux alla con y min'.split(' '));
+  const lone = (w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+  const titled = (t) => {
+    if (/\.\s*$/.test(t)) return t;
+    const words = t.split(' '), real = words.map((w, i) => (lone(w) ? i : -1)).filter((i) => i >= 0);
+    real.forEach((i) => {
+      const bare = lone(words[i]); if (bare !== bare.toLowerCase()) return;
+      if (SMALL.has(bare) && i !== real[0] && i !== real[real.length - 1] && !words[i - 1].endsWith(':')) return;
+      words[i] = words[i].replace(/^([^\p{L}\p{N}]*)(\p{L})/u, (m, a, b) => a + b.toUpperCase());
+    });
+    return words.join(' ');
+  };
+  const TITLES = 'h1,h2,h3,.rc b,.gt b,.today b,.banner b,.hol b,.sec b,a.rowcard[href^="#recipe"] b';
+  const titles = (el) => {
+    if (el.nodeType !== 1) return;
+    (el.matches(TITLES) ? [el] : []).concat(Array.from(el.querySelectorAll(TITLES))).forEach((x) => {
+      if (x.closest('.msg')) return;
+      const w = document.createTreeWalker(x, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const n = w.currentNode, t = titled(n.data); if (t !== n.data) n.data = t; }
+    });
+  };
+  const glide = () => (matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth');
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
   const apple = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
 
@@ -94,7 +116,7 @@
   const sources = (list) => (list && list.length ? `<div class="src">${list.map((s) => `Source: ${s.url ? out(s.url, esc(s.title)) : esc(s.title)}${s.publisher ? ', ' + esc(s.publisher) : ''}`).join('<br>')}</div>` : '');
   const isOpen = (key, d) => (S.folds[key] === undefined ? !!d : S.folds[key]);
   // A white card that folds, like FoldCard in the app. Pass key to keep it open when the page redraws.
-  const card = (title, emoji, color, body, open, key) => `<details class="card" style="--c:${color}"${key ? ` data-fold="${esc(key)}"` : ''}${(key ? isOpen(key, open) : open) ? ' open' : ''}><summary><span class="em" aria-hidden="true">${emoji}</span><h3>${esc(title)}</h3><span class="chev" aria-hidden="true">⌄</span></summary><div>${body}</div></details>`;
+  const card = (title, emoji, color, body, open, key) => `<details class="card" style="--c:${color}"${key ? ` data-fold="${esc(key)}"` : ''}${(key ? isOpen(key, open) : open) ? ' open' : ''}><summary><span class="em" aria-hidden="true">${emoji}</span><h2 class="k">${esc(title)}</h2><span class="chev" aria-hidden="true">⌄</span></summary><div>${body}</div></details>`;
   // A folding heading for a whole section, like FoldHeader in the app.
   const fold = (title, count, key, body, open, color) => `<details class="fold" data-fold="${esc(key)}"${isOpen(key, open) ? ' open' : ''}${color ? ` style="--c:${color}"` : ''}><summary><h2>${esc(title)}</h2>${count == null ? '' : `<span class="n">${count}</span>`}<span class="chev" aria-hidden="true">⌄</span></summary><div>${body}</div></details>`;
   const recipeCard = (r) => {
@@ -106,17 +128,17 @@
     return `<a class="gt gloss${o.photo ? ' shade' : ''}${o.wide ? ' wide' : ''}" href="${esc(href)}"${o.ext ? ' target="_blank" rel="noopener"' : ''} style="--c:${color}">${o.photo ? photo(o.photo) : `<span class="art" aria-hidden="true">${emoji}</span><span class="big" aria-hidden="true">${emoji}</span>`}${o.n ? `<span class="pill n">📖 ${o.n}</span>` : ''}<b>${esc(title)}</b>${o.note ? `<small>${esc(o.note)}</small>` : ''}</a>`;
   };
   const guideTile = (g) => tile(g.title, g.emoji || '📖', GUIDE_COLOR[g.group] || C.butterDeep, '#guide/' + g.id, { photo: pic('guide:' + g.id) ? 'guide:' + g.id : '', n: g.n });
-  // Long lists swipe sideways (two rows when there are many), so a page never grows. The arrows are for a mouse.
+  // Cards of one topic swipe sideways in one row, so a card never sits alone on a second line. The arrows are for a mouse.
   const nudge = (d) => `<button class="nudge" data-act="nudge" data-v="${d}" aria-label="${d < 0 ? 'Earlier' : 'More'}">${d < 0 ? '‹' : '›'}</button>`;
-  const slide = (list, two) => `<div class="sw">${list.length > 4 ? nudge(-1) : ''}<div class="slide${two && list.length > 3 ? ' two' : ''}" tabindex="0">${list.join('')}</div>${list.length > 4 ? nudge(1) : ''}</div>`;
-  const grid = (list) => slide(list, true);
+  const slide = (list, label) => `<div class="sw">${list.length > 4 ? nudge(-1) : ''}<div class="slide" tabindex="0"${label ? ` role="group" aria-label="${esc(label)}"` : ''}>${list.join('')}</div>${list.length > 4 ? nudge(1) : ''}</div>`;
+  const grid = (list) => slide(list);
   const shelf = (title, emoji, list, seeAll) => `<section><div class="shelfhead"><span class="em" aria-hidden="true">${emoji}</span><h2>${esc(title)}</h2>${seeAll ? `<a href="${seeAll}">See all ›<span class="sr"> ${esc(title)}</span></a>` : ''}</div>${slide(list)}</section>`;
   const banner = (href, emoji, title, note, colors, mark) => `<a class="banner gloss live" href="${href}" style="--a:${colors[0]};--b:${colors[1]};--d:${colors[2] || colors[1]};--e:${colors[0]};--s:${colors[0]}"><span class="em" aria-hidden="true">${emoji}</span><span><b>${esc(title)}</b><small>${esc(note)}</small></span><span aria-hidden="true">${mark || '›'}</span></a>`;
   const bar_ = (left, right) => `<div class="bar"><div>${left || ''}</div><div>${right || ''}</div></div>`;
   const back = (label) => `<button class="round" data-act="back" aria-label="${label || 'Back'}">‹</button>`;
   const page = (title, body, right) => bar_(back(), right) + `<h1 class="title">${title}</h1><div class="stack">${body}</div>`;
   const bloom = () => `<a class="banner gloss live" href="/bloomlore/" style="--a:${C.herb};--b:${C.teal};--d:#2f8a3d;--e:${C.herb};--s:${C.herb}"><span class="em" aria-hidden="true">🌱</span><span><b>Grow your own with BloomLore</b><small>Our gardening app</small></span><span aria-hidden="true">›</span></a>`;
-  const foot = () => '<p class="anyw">On Android or a Chromebook? Use it right here in your browser, free to start.</p><nav class="foot" aria-label="More from ButterLore"><a href="/butterlore/">🧈 App</a><a href="support/">🙋 Help</a><a href="privacy/">🔒 Private: it all stays on this device</a><a href="#credits">📷 Credits</a><a href="/bloomlore/">🌱 BloomLore</a><a href="/">🥞 BrunchLore™</a></nav>';
+  const foot = () => '<p class="anyw">On Android or a Chromebook? Use it right here in your browser, free to start.</p><nav class="foot" aria-label="More from ButterLore"><a href="#walkthrough">👋 Take the Walkthrough</a><a href="/butterlore/recipes/">📖 Recipes by Cuisine</a><a href="/butterlore/guides/">📚 Guides to Read</a><a href="support/">🙋 Help</a><a href="privacy/">🔒 Private: it all stays on this device</a><a href="#credits">📷 Credits</a><a href="/bloomlore/">🌱 BloomLore</a><a href="/">🥞 BrunchLore™</a></nav>';
 
   let toastTimer;
   function toast(msg) {
@@ -132,6 +154,7 @@
   function share(text, msg) { if (navigator.share) navigator.share({ text }).catch(() => {}); else copy(text, msg); }
   function sheet(title, html) {
     $('#sheetIn').innerHTML = `<div class="top"><h2>${title}</h2><button class="round" data-act="close" aria-label="Close">✕</button></div>${html}`;
+    foldBar($('#sheetIn'));
     const d = $('#sheet'); if (!d.open) d.showModal(); d.scrollTop = 0;
   }
   const closeSheet = () => { const d = $('#sheet'); if (d.open) d.close(); };
@@ -280,24 +303,28 @@
   const loreFor = (id) => LORE.find((l) => l.recipes.includes(id));
   const loreTease = (id) => LORE.filter((l) => l.recipes.includes(id)).map((l) => `<a class="lore-t" href="/butterlore/breads/#${l.id}"><span>${esc(l.label || 'Loaf Lore')}</span>${esc(l.tease)} ›</a>`).join(' ');
   const naanCard = () => `<a class="naan gloss shade" href="#recipe/naan-your-bread">${photo('recipe:naan-your-bread', true)}<span class="sp-k">Chef’s Special</span><b class="sp-t">Na’an Your Bread</b><span class="nn">Goes with the Made at Homie donuts. Naan is the Persian word for bread. Pan is bread in Spanish, and in Japanese it came from the Portuguese pão. Different roots, same loaf, and this one is a soft loaf from the oven, made without butter or dairy.</span><span class="nn chef">Chef de Lore: “Let it cool before you slice it. I mean it.”</span></a>`;
-  const greeting = () => `<a class="hello gloss sp" href="#fly/Made%20at%20Homie"><b>${hello()}</b><span class="sp-k">Chef’s Special</span><span class="sp-t">Made at Homie</span><span class="sp-p">${homiePun()}</span></a>${naanCard()}`;
-  /* Classic: the app's own screens. Compact (compact.html): every part as a dropdown row. */
-  const CLASSIC = document.documentElement.classList.contains('cl');
+  /* Classic: the app's own screens. Compact (compact.html): the same look, with every part as a dropdown row. */
+  const COMPACT = document.documentElement.classList.contains('co');
   const ME = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a3.600 3.600 0 1 1 0 7.200A3.600 3.600 0 0 1 12 6zm0 13.600a7.600 7.600 0 0 1-6-2.900c.600-1.700 3.300-2.500 6-2.500s5.400.800 6 2.500a7.600 7.600 0 0 1-6 2.900z"/></svg>';
   const TOP = { cook: 'Cook', pantry: 'Pantry', list: 'Pantry', stores: 'Pantry', ideas: 'Pantry', dine: 'Dine', ratings: 'Dine', dineguides: 'Dine', learn: 'Learn' };
+  /* Pieces of Home that Classic and Compact share */
+  const topBar = () => `<header class="ttl"><h1 class="title">ButterLore</h1><a class="round" href="#me" aria-label="My kitchen: videos, my recipes, settings and help">${ME}</a></header>`;
+  const holidays = () => { const hol = K.holidays ? K.holidays() : []; return hol.length ? `<div class="hols${hol.length > 1 ? ' two' : ''}" tabindex="0">${hol.map((h) => `<a class="hol gloss live${h.pic ? ' pic' : ''}" href="#holiday/${h.id}" style="--a:${h.colors[0]};--b:${h.colors[1]};--d:${h.colors[2]};--e:${h.colors[0]}">${h.pic ? photo(h.pic, true).replace('fetchpriority="high"', '') : ''}<span class="row">${h.pic ? '' : `<span class="em" aria-hidden="true">${h.emoji}</span>`}<b>${esc(h.title)}</b><span aria-hidden="true">›</span></span><span class="count" data-count="${h.id}">${K.countHTML(h.id)}</span><small>${esc(h.label)}</small>${h.dish ? `<span class="dish">${esc(h.dish)}</span>` : ''}</a>`).join('')}</div>` : ''; };
+  const specials = () => `<section class="specials" aria-label="Chef’s Specials by Chef de Lore"><div class="slide" tabindex="0"><a class="hello gloss sp" href="#fly/Made%20at%20Homie"><b>${hello()}</b><span class="sp-k">Chef’s Special by Chef de Lore</span><span class="sp-t">Made at Homie</span><span class="sp-p">${homiePun()}</span></a>${naanCard().replace('Chef’s Special<', 'Chef’s Special by Chef de Lore<')}</div><p class="swipehint" aria-hidden="true">Swipe for the next special ›</p></section>`;
+  const spreadRow = () => `<section class="spread-home" aria-label="The Spread: the BrunchLore family of apps"><h2>The Spread</h2><div class="sw">${nudge(-1)}<ul class="slide spread-list" role="list" id="spreadHome"><li><a href="https://brunchlore.com/"><span class="ic" aria-hidden="true">🥞</span><b>BrunchLore</b></a></li></ul>${nudge(1)}</div></section>`;
   function classicHome() {
-    const r = todaysRecipe(), hol = K.holidays ? K.holidays() : [], count = (n, w, c, to, e) => `<a class="stat squish" href="#${to}" style="--c:${c}"><span class="em" aria-hidden="true">${e}</span><b>${n}</b><small>${w} ›</small></a>`;
+    const r = todaysRecipe(), count = (n, w, c, to, e) => `<a class="stat squish" href="#${to}" style="--c:${c}"><span class="em" aria-hidden="true">${e}</span><b>${n}</b><small>${w} ›</small></a>`;
     const moods = pickList().map((x) => `<li><a href="#picks" data-act="moodgo" data-v="${x[0]}"><span aria-hidden="true">${x[1]}</span> ${esc(x[2])}</a></li>`).join('') + `<li><a href="#time/noCook"><span aria-hidden="true">🥗</span> Without cooking</a></li>`;
-    return `<header class="ttl"><h1 class="title">ButterLore</h1><a class="round" href="#me" aria-label="My kitchen: videos, my recipes, settings and help">${ME}</a></header>
+    return `${topBar()}
       <div class="glam">
-      ${hol.length ? `<div class="hols${hol.length > 1 ? ' two' : ''}" tabindex="0">${hol.map((h) => `<a class="hol gloss live" href="#holiday/${h.id}" style="--a:${h.colors[0]};--b:${h.colors[1]};--d:${h.colors[2]};--e:${h.colors[0]}"><span class="row"><span class="em" aria-hidden="true">${h.emoji}</span><b>${esc(h.title)}</b><span aria-hidden="true">›</span></span><span class="count" data-count="${h.id}">${K.countHTML(h.id)}</span><small>${esc(h.label)}</small></a>`).join('')}</div>` : ''}
+      ${holidays()}
       <div class="counts">${count(kitchen.length, 'recipes', C.tomato, 'cook', '🍴')}${count(cuisines().length, 'cuisines', C.herb, 'cuisines', '🌍')}${count(D.guides.length, 'guides', C.plum, 'learn', '📖')}${count(D.history.length, 'moments', C.sky, 'history', '⏳')}</div>
       ${banner('#chef', '<img src="/butterlore/kitchen/img/chef-butter-face.webp" alt="" style="width:1.4em;height:1.55em;object-fit:contain;vertical-align:middle">', 'Ask Chef de Lore', 'Grumpy, but he won’t guess: heat, minutes, doneness', [C.butterDeep, C.tangerine, C.tomato], '✨')}
-      <section class="specials" aria-label="Chef’s Specials by Chef de Lore"><div class="slide" tabindex="0"><a class="hello gloss sp" href="#fly/Made%20at%20Homie"><b>${hello()}</b><span class="sp-k">Chef’s Special by Chef de Lore</span><span class="sp-t">Made at Homie</span><span class="sp-p">${homiePun()}</span></a>${naanCard().replace('Chef’s Special<', 'Chef’s Special by Chef de Lore<')}</div><p class="swipehint" aria-hidden="true">Swipe for the next special ›</p></section>
+      ${specials()}
       ${banner('#showdown', '🏆', 'Chef Showdown', 'Mystery basket, a timer, friends score', [C.tangerine, C.tomato, C.butterDeep], '🏁')}
       <a class="today gloss shade" href="#recipe/${r.id}" style="--c:${recipeLook(r).color}">${photo('recipe:' + r.id, true)}${pill("✨ Today's recipe")}<b>${esc(r.title)}</b>${r.summary ? `<p>${esc(r.summary)}</p>` : ''}<span class="pills">${pill('🕐 ' + mins(r.minutes))}${pill('🌎 ' + r.cuisine)}</span></a>
       <details class="mood gloss"><summary>What are you in the mood for?</summary><form class="moodsearch" role="search"><label for="moodq" class="sr">Search recipes</label><input id="moodq" type="search" placeholder="Search recipes, like naan or soup" autocomplete="off"><button type="submit">Search</button></form><ul>${moods}</ul></details>
-      <section class="spread-home" aria-label="The Spread: the BrunchLore family of apps"><h2>The Spread</h2><div class="spread-list" id="spreadHome"><a href="/bloomlore/">🌱 BloomLore</a></div></section>
+      ${spreadRow()}
       </div>${foot()}`;
   }
   function classicPage(now) {
@@ -305,14 +332,17 @@
     const t = TOP[route];
     return `<header class="ttl${t ? '' : ' in'}">${t ? '' : back()}<h1 class="title">${esc(t || now[2])}</h1></header><section class="panel" aria-label="${esc(now[2])}">${routes[route](arg)}</section>`;
   }
+  const ROWPIC = { cook: 'recipe:paella', pantry: 'guide:preserve', dine: 'guide:ordering', learn: 'history:The first known bread', showdown: 'guide:equipment', me: "history:Julia Child's kitchen goes to the Smithsonian" };
+  const rowPic = (x) => { const h = x[5][0] === 'holiday' && K.holidays && K.holidays()[0]; return (x[0] === 'chef' ? '' : photo(x[0] === 'picks' ? 'recipe:' + todaysRecipe().id : h ? h.pic || '' : ROWPIC[x[0]])) || x[1]; };
   function onePage() {
     const all = SECTIONS(), now = all.find((x) => x[5].includes(route));
-    if (CLASSIC) return classicPage(now);
-    const row = (x) => `<a class="sec${x === now ? ' open' : ''}" href="#${x === now ? 'home' : x[0]}" aria-expanded="${x === now}" style="--c:${x[4]}"><span class="em" aria-hidden="true">${x[1]}</span><span class="tx"><b>${esc(x[2])}</b><small>${esc(x[3])}</small></span><span class="chev" aria-hidden="true">⌄</span></a>`;
-    if (!now) return `<h1 class="title">ButterLore</h1>${greeting()}<div class="secs">${all.map(row).join('')}</div>${foot()}`;
-    return `<div class="secs one">${row(now)}</div><section class="panel" aria-label="${esc(now[2])}">${routes[route](arg)}</section><nav class="secs mini" aria-label="Everything else">${all.filter((x) => x !== now).map(row).join('')}</nav>`;
+    if (!COMPACT) return classicPage(now);
+    const row = (x) => `<a class="sec${x === now ? ' open' : ''}" href="#${x === now ? 'home' : x[0]}" aria-expanded="${x === now}" style="--c:${x[4]}"><span class="em" aria-hidden="true">${rowPic(x)}</span><span class="tx"><b>${esc(x[2])}</b><small>${esc(x[3])}</small></span><span class="chev" aria-hidden="true">⌄</span></a>`;
+    // The holiday has its own button on top, and My Kitchen is the round button beside the title, as in Classic.
+    if (!now) return `${topBar()}<div class="glam">${holidays()}${specials()}<div class="secs">${all.filter((x) => x[0] !== 'me' && x[5][0] !== 'holiday').map(row).join('')}</div>${spreadRow()}</div>${foot()}`;
+    return `<h1 class="sr">${esc(now[2])}</h1><div class="secs one">${row(now)}</div><section class="panel" aria-label="${esc(now[2])}">${routes[route](arg)}</section><nav class="secs mini" aria-label="Everything else">${all.filter((x) => x !== now).map(row).join('')}</nav>`;
   }
-  acts.nudge = (el) => { const s = el.parentNode.querySelector('.slide'); s.scrollBy({ left: +el.dataset.v * s.clientWidth * 0.85, behavior: 'smooth' }); };
+  acts.nudge = (el) => { const s = el.parentNode.querySelector('.slide'); s.scrollBy({ left: +el.dataset.v * s.clientWidth * 0.85, behavior: glide() }); };
 
   function draw(keep) {
     const y = window.scrollY, m = $('#main');
@@ -321,9 +351,10 @@
     m.innerHTML = wait ? page('One moment…', '<p class="muted">Bringing it from the kitchen.</p>') : SHELL.includes(route) ? onePage() : routes[route](arg);
     document.querySelectorAll('#tabs a').forEach((a) => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (after[route] && !wait) after[route](arg);
-    const title = $(SHELL.includes(route) && !CLASSIC ? '#main .sec.open b' : '#main h1'); document.title = (title && route !== 'home' ? title.textContent.trim() + ' · ' : '') + 'ButterLore';
+    foldBar(m);
+    const title = $(SHELL.includes(route) && COMPACT ? '#main .sec.open b' : '#main h1'); document.title = (title && route !== 'home' ? titled(title.textContent.trim()) + ' · ' : '') + 'ButterLore';
     tickCountdowns();
-    if (CLASSIC && route === 'home') loadSpread();
+    if (route === 'home') loadSpread();
     if (keep) window.scrollTo(0, y);
   }
   function go() {
@@ -384,7 +415,15 @@
   acts.moodgo = (el) => { setSetting('pick', el.dataset.v); };
   document.addEventListener('submit', (e) => { const f = e.target.closest && e.target.closest('form.moodsearch'); if (!f) return; e.preventDefault(); state.cook.q = f.querySelector('input').value.trim(); location.hash = '#cook'; });
   let SPREAD = null;
-  const fillSpread = () => { const box = $('#spreadHome'); if (!box || !SPREAD) return; box.innerHTML = SPREAD.filter((x) => x.kind === 'lore' && x.id !== 'butterlore').map((x) => x.status === 'live' && x.url ? `<a href="${esc(x.url)}" style="--c:${esc(x.color || '#888')}"><span aria-hidden="true">${esc(x.emoji || '')}</span> ${esc(x.name)}<small>${esc(x.blurb || '')}</small></a>` : `<span class="soon" style="--c:${esc(x.color || '#888')}"><span aria-hidden="true">${esc(x.emoji || '')}</span> ${esc(x.name)}<small>Coming soon</small></span>`).join(''); };
+  // One row to swipe. Every app with a page opens its own page; an app without one stays out until it has one.
+  const fillSpread = () => {
+    const box = $('#spreadHome'); if (!box || !SPREAD) return;
+    // BrunchLore comes first and opens its own page; the list has its App Store address.
+    const first = SPREAD.filter((x) => x.id === 'brunchlore-iphone').map((x) => ({ ...x, name: 'BrunchLore', emoji: '🥞', url: 'https://brunchlore.com/' }));
+    box.innerHTML = first.concat(SPREAD.filter((x) => x.kind === 'lore' && x.id !== 'butterlore' && x.url)).map((x) => `<li><a href="${esc(x.url)}" style="--c:${esc(x.color || '#888')}"><span class="ic" aria-hidden="true">${esc(x.emoji || '')}${x.icon ? `<img src="${esc(x.icon.replace('https://brunchlore.com', ''))}" alt="" width="56" height="56" loading="lazy">` : ''}</span><b>${esc(x.name)}</b><small>${esc(x.blurb || '')}</small><small class="st">${x.status === 'live' ? 'Out now' : 'App coming soon'}</small></a></li>`).join('');
+    box.parentNode.querySelectorAll('.nudge').forEach((b) => { b.style.visibility = box.scrollWidth > box.clientWidth + 4 ? '' : 'hidden'; });
+    box.querySelectorAll('img').forEach((i) => i.addEventListener('error', () => i.remove())); // without a connection the emoji stays
+  };
   const loadSpread = () => { if (SPREAD) return fillSpread(); fetch('/spread.json').then((r) => r.json()).then((d) => { SPREAD = d.items || []; fillSpread(); }).catch(() => {}); };
   acts.hometime = (el) => { setSetting('homeTime', el.dataset.v); draw(true); };
 
@@ -396,7 +435,7 @@
   };
   routes.sweet = () => listPage('🍰 Something sweet', kitchen.filter((r) => r.course === 'Dessert'));
   routes.cuisine = (c) => listPage(look(c).emoji + ' ' + esc(c), kitchen.filter((r) => r.cuisine === c).sort((a, b) => a.title.localeCompare(b.title)));
-  routes.cuisines = () => page('Cuisines', `<div class="grid capped" style="grid-template-columns:repeat(auto-fill,minmax(104px,1fr))">${cuisines().map((c) => { const f = pic('flag:' + c); return `<a class="stat" href="#cuisine/${enc(c)}" style="--c:${look(c).color}">${f ? `<img src="img/s/${f}" alt="" width="62" height="62" loading="lazy" style="border-radius:50%;object-fit:cover;margin:4px auto">` : `<span class="em" style="font-size:44px">${look(c).emoji}</span>`}<b style="font-size:15px;color:var(--ink)">${esc(c)}</b><small>${plural(kitchen.filter((r) => r.cuisine === c).length, 'recipe')}</small></a>`; }).join('')}</div>`);
+  routes.cuisines = () => page('Cuisines', slide(cuisines().map((c) => { const f = pic('flag:' + c); return `<a class="stat" href="#cuisine/${enc(c)}" style="--c:${look(c).color}">${f ? `<img src="img/s/${f}" alt="" width="62" height="62" loading="lazy" style="border-radius:50%;object-fit:cover;margin:4px auto">` : `<span class="em" style="font-size:2.75rem">${look(c).emoji}</span>`}<b style="font-size:.9375rem;color:var(--ink)">${esc(c)}</b><small>${plural(kitchen.filter((r) => r.cuisine === c).length, 'recipe')}</small></a>`; }), 'Cuisines'));
 
   /* Cook */
   const COURSES = [['Main', '🍝', 'Mains', C.tomato], ['Side', '🥗', 'Sides', C.herb], ['Soup', '🍲', 'Soups', C.tangerine], ['Brunch', '🥞', 'Brunch', C.butterDeep], ['Snack', '🥟', 'Snacks', C.teal], ['Dessert', '🍰', 'Desserts', C.berry], ['Drink', '🥤', 'Drinks', C.sky], ['bar', '🍸', 'Bar 21+', C.plum]];
@@ -431,7 +470,7 @@
       ${fold('My recipes ✍️', S.mine.length, 'cook:mine', K.myRecipes(), false, C.berry)}
       ${fold('Web kitchen extras 🧈', extras.length, 'cook:extras', grid(extras.map(recipeCard)), false, C.teal)}</div>`;
   };
-  after.cook = () => { $('#cookq').addEventListener('input', (e) => { state.cook.q = e.target.value; $('#results').innerHTML = cookResults(); document.querySelectorAll('.course').forEach((b) => b.setAttribute('aria-pressed', !state.cook.q && b.dataset.v === state.cook.course)); }); };
+  after.cook = () => { $('#cookq').addEventListener('input', (e) => { state.cook.q = e.target.value; $('#results').innerHTML = cookResults(); foldBar($('#main')); document.querySelectorAll('.course').forEach((b) => b.setAttribute('aria-pressed', !state.cook.q && b.dataset.v === state.cook.course)); }); };
   acts.course = (el) => { Object.assign(state.cook, { course: el.dataset.v, q: '' }); draw(true); };
   acts.age21 = () => { setSetting('age21', true); draw(true); };
   acts.hidebar = () => { setSetting('showBar', false); state.cook.course = 'Main'; draw(true); toast('Hidden. You can turn it back on in settings.'); };
@@ -440,9 +479,12 @@
   const infoFor = (i) => { const n = norm(i.name); return D.ingredients.find((x) => x.match.some((m) => n.includes(m))); };
   function swapsFor(r, i) {
     const k = matchKey(i), n = norm(i.name), own = (D.swaps.recipes[r.id] || {})[k]; if (own) return own;
+    // The same rules as the app (Substitutions.swift): a swap that only works in cooking is not offered for baking, and the other way around.
+    const keys = r.ingredients.map(matchKey), yeast = keys.includes('yeast'), baking = r.course === 'Dessert' || (keys.includes('flour') && (yeast || keys.some((x) => x.startsWith('baking'))));
+    const fits = (g) => !(g.baking && !baking) && !(g.cooking && baking) && !(g.noYeast && yeast) && (!g.nameHas || new RegExp(g.nameHas, 'i').test(i.name)) && !(g.nameNot && new RegExp(g.nameNot, 'i').test(i.name));
     const list = [], w = (t, m) => new RegExp('\\b' + m.replace(/[^\p{L}\p{N} ]/gu, '\\$&') + '\\b', 'u').test(t);
     if (/peanut butter|butter lettuce|coconut cream|cream of|cream cheese/.test(n) && !D.swaps.groups.some((g) => g.match.includes(k))) return list;
-    const exact = D.swaps.groups.filter((g) => g.match.includes(k)), any = exact.length ? exact : D.swaps.groups.filter((g) => g.match.some((m) => w(k, m)));
+    const exact = D.swaps.groups.filter((g) => g.match.includes(k)), any = (exact.length ? exact : D.swaps.groups.filter((g) => g.match.some((m) => w(k, m)))).filter(fits);
     any.slice(0, 1).forEach((g) => g.options.forEach((o) => { if (!list.some((x) => x.name === o.name)) list.push(o); }));
     return list;
   }
@@ -455,9 +497,9 @@
       `<div class="pills" style="margin-top:14px"><button class="btn" style="--c:${C.herb}" data-act="shoprecipe" data-v="missing"${missing ? '' : ' disabled'}>🛒 ${missing ? 'Add ' + missing + ' missing to my list' : 'You have everything'}</button><button class="btn soft" style="--c:${C.herb}" data-act="shoprecipe" data-v="all">Add it all</button></div>`;
     const mainC = l.color;
     return `<header class="hero gloss${pic(key) ? ' shade' : ' solid'}" style="--c:${mainC}">${photo(key, true)}<div class="bar"><div>${back()}</div><div><button class="round" data-act="share" aria-label="Share">⇪</button><button class="round" data-act="heart" aria-pressed="${saved}" aria-label="Save this recipe">${saved ? '💛' : '♡'}</button></div></div>${pic(key) ? '' : `<span class="em" aria-hidden="true">${l.emoji}</span>`}<h1>${esc(r.title)}</h1><span class="pills">${pill('🕐 ' + mins(r.minutes))}${pill(look(r.cuisine).emoji + ' ' + r.cuisine)}${(r.diets || []).slice(0, 2).map((d) => pill('🌿 ' + d)).join('')}</span></header>${credit(key)}<p class="ownph"><label class="chip">📷 ${OWN[r.id] ? 'Change my photo' : 'Use my photo'}<input type="file" accept="image/*" data-change="ownphoto" hidden></label>${OWN[r.id] ? '<button class="chip" data-act="ownreset">↩ Back to the original photo</button><small>Your photo stays in this browser on this device.</small>' : ''}</p>
-      <div class="stack tight recipe">${r.summary ? `<p>${esc(r.summary)}</p>` : ''}${loreTease(r.id)}
+      <div class="stack tight recipe">${r.summary ? `<p>${esc(r.summary)}</p>` : ''}${r.joke ? `<p><em>Chef de Lore: “${esc(r.joke)}”</em></p>` : ''}${loreTease(r.id)}
       <div class="cookbar"><button class="btn wide" style="--c:${mainC}" data-act="cookmode">🔥 Let's cook, step by step</button></div>
-      ${card('Ingredients', '🧺', C.herb, ing, true)}
+      ${card('Ingredients', '🧺', C.herb, ing)}
       ${card('Steps', '👩‍🍳', C.tomato, `<ol class="steps" style="--c:${C.tomato}">${r.steps.map((s, i) => `<li><span class="num" aria-hidden="true">${i + 1}</span><div>${esc(s.text)}${s.timerMinutes ? `<br><button class="chip" style="--c:${C.tangerine};margin-top:6px" data-act="timer" data-v="${s.timerMinutes}">⏱ ${s.timerMinutes} min</button>` : ''}</div></li>`).join('')}</ol>`)}
       ${r.tips && r.tips.length ? card('Chef tips', '💡', C.butterDeep, r.tips.map((t) => `<p><b>${esc(t.style)}</b><br>${esc(t.tip)}</p>`).join('')) : ''}
       ${r.zeroProof ? card('Zero-proof swap', '🥤', C.teal, `<p>${esc(r.zeroProof)}</p>`) : ''}
@@ -510,7 +552,7 @@
     const group = (p) => {
       const here = list.filter((n) => info(n).loc === p); if (!here.length) return '';
       const key = 'pantry:' + p, open = isOpen(key, false), col = PLACE[p][1];
-      return `<section style="--c:${col}"><button class="shelfhead" style="width:100%;margin:0 0 6px;min-height:44px" data-act="shelf" data-v="${p}" aria-expanded="${open}"><h2 style="flex:none">${PLACE[p][0]} ${p}</h2><span class="n" style="font:900 18px var(--round);color:color-mix(in srgb,var(--c) 80%,#000)">${here.length}</span>${open ? '' : `<span class="peek" aria-hidden="true">${Array.from(new Set(here.map((n) => foodEmoji(n, p)))).slice(0, 5).map((e) => `<span>${e}</span>`).join('')}</span>`}<span class="chev${open ? ' up' : ''}" aria-hidden="true">⌄</span></button>${open ? `<div class="rows two cap">${here.map(pantryRow).join('')}</div>` : ''}</section>`;
+      return `<section style="--c:${col}"><button class="shelfhead" style="width:100%;margin:0 0 6px;min-height:44px" data-act="shelf" data-v="${p}" aria-expanded="${open}"><h2 style="flex:none">${PLACE[p][0]} ${p}</h2><span class="n" style="font:900 1.125rem var(--round);color:color-mix(in srgb,var(--c) 45%,var(--ivory))">${here.length}</span>${open ? '' : `<span class="peek" aria-hidden="true">${Array.from(new Set(here.map((n) => foodEmoji(n, p)))).slice(0, 5).map((e) => `<span>${e}</span>`).join('')}</span>`}<span class="chev${open ? ' up' : ''}" aria-hidden="true">⌄</span></button>${open ? `<div class="rows two cap">${here.map(pantryRow).join('')}</div>` : ''}</section>`;
     };
     return pantryBar(`<button class="round fill" data-act="addfood" aria-label="Add food">+</button>`) + `<div class="stack tight">
       <div class="counts" style="grid-template-columns:repeat(3,1fr)">${stat(list.length, 'in stock', '🧺', C.herb, 'data-act="addfood"')}${stat(useSoon(3).length, 'use soon', '⏰', C.tomato, 'data-act="to" data-v="ideas"')}${stat(S.shop.filter((x) => !x.d).length, 'to buy', '📝', C.tangerine, 'data-act="to" data-v="list"')}</div>
@@ -529,7 +571,7 @@
       <label class="field">Amount (optional)<input name="qty" maxlength="40" autocomplete="off" placeholder="1 carton" value="${esc(i.qty || '')}"></label>
       <label class="field">Kept in<select name="loc">${Object.keys(PLACE).map((p) => `<option${p === i.loc ? ' selected' : ''}>${p}</option>`).join('')}</select></label>
       <label class="field">Use by (optional)<input name="exp" type="date" value="${esc(i.exp || '')}"></label>
-      <label class="field" for="foodpun">A fun note</label><div class="line"><input id="foodpun" name="pun" maxlength="60" autocomplete="off" value="${esc(i.pun || '')}"><button type="button" class="ib" style="--c:${C.tangerine};width:46px;height:46px;font-size:22px" data-act="dice" aria-label="Another pun">🎲</button></div>
+      <label class="field" for="foodpun">A fun note</label><div class="line"><input id="foodpun" name="pun" maxlength="60" autocomplete="off" value="${esc(i.pun || '')}"><button type="button" class="ib" style="--c:${C.tangerine};width:46px;height:46px;font-size:1.375rem" data-act="dice" aria-label="Another pun">🎲</button></div>
       <p style="margin-top:18px"><button class="btn wide" style="--c:${C.herb}">Save</button></p>${editing ? `<p class="pills"><button type="button" class="btn soft" style="--c:${C.tangerine}" data-act="usedup" data-v="${esc(name)}" data-buy="1">Used up, add to my list</button><button type="button" class="btn soft" style="--c:${C.tomato}" data-act="usedup" data-v="${esc(name)}">Remove</button></p>` : ''}</form>${quick}`);
     const f = $('#sheet form'); let touched = editing, lastKey;
     f.elements.name.addEventListener('input', () => {
@@ -567,7 +609,7 @@
     const E = { Produce: '🥕', 'Dairy and eggs': '🥛', 'Meat and fish': '🍗', Bakery: '🥖', Pantry: '🥫', Frozen: '❄️', Other: '🧺' };
     return pantryBar(`<button class="round" data-act="sharelist" aria-label="Share my list"${todo.length ? '' : ' disabled'}>⇪</button>`) + `<div class="stack tight">
       <form class="line" data-form="shop"><input name="name" required maxlength="80" aria-label="Add an item" placeholder="Add an item" autocomplete="off" list="foods">${mic()}<button class="btn" style="--c:${C.tangerine}">Add</button></form>
-      ${order.filter((a) => todo.some((x) => (x.aisle || aisle(x.n)) === a)).map((a, i) => { const l = todo.filter((x) => (x.aisle || aisle(x.n)) === a); return l.length ? fold(E[a] + ' ' + a, l.length, 'list:' + a, shopRows(l), !i, C.tangerine) : ''; }).join('')}
+      ${order.filter((a) => todo.some((x) => (x.aisle || aisle(x.n)) === a)).map((a, i) => { const l = todo.filter((x) => (x.aisle || aisle(x.n)) === a); return l.length ? fold(E[a] + ' ' + a, l.length, 'list:' + a, shopRows(l), !i && l.length < 6, C.tangerine) : ''; }).join('')}
       ${S.shop.length ? '' : '<div class="empty"><span class="em" aria-hidden="true">📝</span><h2>Your list is empty</h2><p class="muted">Add something above, or tap 🛒 on any recipe.</p></div>'}
       ${done.length ? fold('In the cart', done.length, 'list:done', shopRows(done) + `<p class="pills" style="margin-top:12px"><button class="btn" style="--c:${C.herb}" data-act="stock">🧺 Move to my pantry</button><button class="btn soft" style="--c:${C.tomato}" data-act="cleardone">Clear</button></p>`, false, C.herb) : ''}
       ${banner('#stores', '🛒', 'Find a store', 'Markets near you and online orders', [C.sky, C.teal, C.herb])}</div>`;
@@ -584,8 +626,8 @@
     const soon = useItUp();
     return pantryBar('') + `<div class="stack">
       ${soon.length ? shelf('Use it up', '⏰', soon.map(recipeCard)) : ''}
-      ${ready.length ? fold('✅ Ready now', ready.length, 'ideas:ready', `<div class="rows two">${ready.slice(0, 20).map(row).join('')}</div>`, true, C.herb) : ''}
-      ${near.length ? fold('🛒 Almost there', Math.min(20, near.length), 'ideas:near', `<div class="rows two">${near.slice(0, 20).map(row).join('')}</div>`, !ready.length, C.tangerine) : ''}
+      ${ready.length ? fold('✅ Ready now', ready.length, 'ideas:ready', `<div class="rows two">${ready.slice(0, 20).map(row).join('')}</div>`, false, C.herb) : ''}
+      ${near.length ? fold('🛒 Almost there', Math.min(20, near.length), 'ideas:near', `<div class="rows two">${near.slice(0, 20).map(row).join('')}</div>`, false, C.tangerine) : ''}
       ${all.length ? '' : `<div class="empty"><span class="em" aria-hidden="true">✨</span><h2>Nothing close yet</h2><p class="muted">Add a few more foods and ideas show up here.</p><button class="btn" data-act="addfood">Add food</button></div>`}
       ${card('Want more ideas?', '💬', C.plum, '<p>Copy a ready-made question with your pantry list and paste it into any AI assistant you already use. ButterLore does not send your list anywhere.</p><button class="btn" style="--c:' + C.plum + '" data-act="aiprompt">Copy the question</button>')}</div>`;
   };
@@ -594,7 +636,7 @@
   /* ---------- one listener for the whole page ---------- */
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
-    if (a) { clicked = true; scrolls[current] = window.scrollY; if (a.getAttribute('href') === location.hash) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); clicked = false; delete scrolls[current]; } }
+    if (a) { clicked = true; scrolls[current] = window.scrollY; if (a.getAttribute('href') === location.hash) { e.preventDefault(); window.scrollTo({ top: 0, behavior: glide() }); clicked = false; delete scrolls[current]; } }
     const el = e.target.closest('[data-act]'); if (el && !el.disabled && acts[el.dataset.act]) acts[el.dataset.act](el, e);
   });
   acts.back = () => { if (history.length > 1 && Object.keys(scrolls).length) history.back(); else { clicked = true; location.hash = tab === 'home' ? '#home' : '#' + tab; } };
@@ -605,14 +647,32 @@
   const changes = { cuisine: (v) => { Object.assign(state.cook, { cuisine: v, q: '' }); draw(true); }, cooktime: (v) => { state.cook.time = v; draw(true); } };
   changes.ownphoto = (v, el) => { const f = el.files && el.files[0], id = arg; if (!f) return; ownSave(id, f).then(() => draw(true), () => toast('That picture could not be used. Try another one.')); };
   document.addEventListener('change', (e) => { const k = e.target.dataset.change; if (k && changes[k]) changes[k](e.target.type === 'checkbox' ? e.target.checked : e.target.value, e.target); });
-  // Opening a fold closes the others beside it, so the page stays short. 'toggle' does not bubble, so listen on the way down.
+  // One button over every page with folding lists: it opens them all, or closes them all.
+  const FOLDS = 'details,[data-act=shelf]', isUp = (x) => (x.matches('details') ? x.open : x.getAttribute('aria-expanded') === 'true');
+  function foldLabel(root) { const b = root.querySelector('[data-act=folds]'); if (b) b.textContent = Array.from(root.querySelectorAll(FOLDS)).every(isUp) ? 'Collapse All' : 'Expand All'; }
+  function foldBar(root) {
+    const old = root.querySelector('.folds'), l = root.querySelectorAll(FOLDS); if (old) old.remove();
+    if (l.length > 1) { const p = document.createElement('p'); p.className = 'folds'; p.innerHTML = '<button type="button" class="chip" data-act="folds"></button>'; (l[0].matches('details') ? l[0] : l[0].parentNode).before(p); foldLabel(root); }
+  }
+  let together = '';
+  acts.folds = (el) => {
+    const root = el.closest('#sheetIn') || $('#main'), up = !Array.from(root.querySelectorAll(FOLDS)).every(isUp), places = Array.from(root.querySelectorAll('[data-act=shelf]'));
+    together = up ? location.hash || '#home' : '';
+    places.forEach((x) => { S.folds['pantry:' + x.dataset.v] = up; }); if (places.length) keepFolds(() => draw(true));
+    root.querySelectorAll('details').forEach((d) => { d.open = up; if (d.dataset.fold) S.folds[d.dataset.fold] = up; });
+    foldLabel(root); const b = root.querySelector('[data-act=folds]'); if (b) b.focus({ preventScroll: true });
+  };
+  // Opening a fold closes the others beside it (unless all were opened together), so the page stays short. 'toggle' does not bubble, so listen on the way down.
   document.addEventListener('toggle', (e) => {
-    const d = e.target; if (!d.matches || !d.matches('#main details')) return;
+    const d = e.target; if (!d.matches) return;
+    if (d.matches('#sheetIn details')) foldLabel($('#sheetIn'));
+    if (!d.matches('#main details')) return;
+    foldLabel($('#main'));
     if (d.dataset.fold) S.folds[d.dataset.fold] = d.open;
-    if (d.open) Array.from(d.parentNode.children).forEach((x) => { if (x !== d && x.matches('details[open]')) x.open = false; });
+    if (d.open && together !== (location.hash || '#home')) Array.from(d.parentNode.children).forEach((x) => { if (x !== d && x.matches('details[open]')) x.open = false; });
   }, true);
   window.addEventListener('scroll', () => { $('#totop').hidden = window.scrollY < 900; }, { passive: true });
-  $('#totop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  $('#totop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: glide() }));
   window.addEventListener('hashchange', go);
 
   let counting = null;
@@ -635,10 +695,19 @@
     const day = dateKey(new Date()), seen = {};
     return base.concat(feed.items.filter((e) => e.date <= day)).filter((e) => !seen[e.title] && (seen[e.title] = 1)).sort((a, b) => (a.year || 0) - (b.year || 0) || a.title.localeCompare(b.title));
   }
+  // Keeps the kitchen working without a connection. The small photos follow later, on Wi-Fi and when data saving is off.
+  function offline() {
+    if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+    navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then((reg) => {
+      const net = navigator.connection || {}; if (net.saveData || net.type === 'cellular' || /2g|3g/.test(net.effectiveType || '')) return;
+      const photos = Array.from(new Set(Object.values(D.pictures))).map((p) => 'img/s/' + p);
+      setTimeout(() => reg.active.postMessage({ photos }), 4000);
+    }).catch(() => {});
+  }
   async function start() {
     const get = (u, o) => fetch(u, o).then((r) => { if (!r.ok) throw new Error(u); return r.json(); });
     try {
-      Object.assign(D, await get('content/core.json?v=6'));
+      Object.assign(D, await get('content/core.json?v=7'));
       base = D.history; D.history = today_({ items: [] });
       kitchen = D.recipes.filter((r) => !r.alcohol); bar = D.recipes.filter((r) => r.alcohol);
       extras = window.BL_RECIPES.filter((r) => WEB_ONLY[r.id]).map((r) => {
@@ -648,11 +717,11 @@
       seedPantry();
       if (K.dress) K.dress();
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      await Promise.race([Promise.all([ownLoad(), get('content/lore.json?v=6').then((l) => { LORE = l; }).catch(() => {})]), new Promise((ok) => setTimeout(ok, 400))]);
+      await Promise.race([Promise.all([ownLoad(), get('content/lore.json?v=7').then((l) => { LORE = l; }).catch(() => {})]), new Promise((ok) => setTimeout(ok, 400))]);
       go();
       // Let the first screen finish before fetching the long text, unless this page needs it now.
       if (!NEEDS.includes(route)) await new Promise((ok) => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 1200 }) : setTimeout(ok, 300)));
-      const [more, daily] = await Promise.all([get('content/more.json?v=10'), get('/butterlore/history.json').catch(() => ({ items: [] }))]);
+      const [more, daily] = await Promise.all([get('content/more.json?v=12'), get('/butterlore/history.json').catch(() => ({ items: [] }))]);
       D.recipes.forEach((r) => Object.assign(r, more.recipes[r.id])); D.guides.forEach((g) => Object.assign(g, more.guides[g.id]));
       base.forEach((h) => { h.sources = more.history[h.title]; });
       const had = D.history.length; D.history = today_(daily);
@@ -663,7 +732,10 @@
       if (current && !NEEDS.includes(route)) return;
       $('#main').innerHTML = '<h1 class="title">ButterLore</h1><p>The kitchen could not load. Check your connection, then <a href="">try again</a>.</p>';
     }
-    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+    offline();
   }
+  // Every page, sheet and step is drawn into these, so the titles are set before anything shows.
+  const drawn = new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach(titles)));
+  ['#main', '#sheetIn', '#cookMode'].forEach((s) => { const el = $(s); titles(el); drawn.observe(el, { childList: true, subtree: true }); });
   document.addEventListener('DOMContentLoaded', start);
 })();

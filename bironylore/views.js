@@ -1,21 +1,23 @@
-// Two ways to see a painting on a phone. The full gallery hangs it whole in its own frame, with the words on the wall under it.
-// The closer view fills a tall frame with part of it, with the words inside. A small gold icon goes from one to the other, and the
-// phone remembers which. Wider screens only have the one view, so there's no icon. There, a tall painting always hangs whole in a
-// tall frame of its own, since a wide one would cut most of it away.
+// Classic and Compact, the two views that every BrunchLore site has, with the same two words to switch and one shared memory of the pick.
+// Classic is the full gallery: on a phone the painting hangs whole in its own frame, with the words on the wall under it.
+// Compact is the closer view: on a phone part of the painting fills a tall frame, with the words inside. On every screen it folds the
+// rest of the front page into rows that open one at a time (compact.js). The inner pages look the same in both on a wide screen, so
+// they only have the switch on a phone. On a wide screen a tall painting always hangs whole in a tall frame of its own.
 import { TALL } from "./art/tall.js";
 import { SHOWS } from "./art/shows.js";
-import { SWAP } from "./cords.js";
+import { fold } from "./compact.js";
 
 const root = document.documentElement;
-const small = matchMedia("(max-width:700px)");
-const KEY = "bironylore-view";
-const stored = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+/** Asks for the width itself: during a resize, Safari and the Apple app still give a media query's old answer. */
+const small = () => innerWidth <= 700;
+const KEY = "lore.view"; // The same one as the other BrunchLore sites, so a pick there counts here too.
+const stored = () => { try { return localStorage.getItem(KEY) ?? (localStorage.getItem("bironylore-view") === "close" ? "compact" : null); } catch { return null; } };
 
 /** The wall above a painting, where the icons hang. */
 export const HEAD = 66;
-export const full = () => small.matches && root.classList.contains("full");
+export const full = () => small() && root.classList.contains("full");
 const hall = document.querySelector(".hall[data-art]:not(.world)");
-const upright = () => Boolean(hall) && !small.matches && TALL.has(hall.dataset.art);
+const upright = () => Boolean(hall) && !small() && TALL.has(hall.dataset.art);
 /** Whether the painting on this page hangs whole in a frame of its own shape. */
 export const whole = () => full() || upright();
 const told = [];
@@ -30,7 +32,7 @@ export function fit(shape, room, tall) {
 }
 export const wholeUrl = (id) => new URL(`art/whole/${id}.webp`, import.meta.url).href;
 
-root.classList.toggle("full", stored() !== "close");
+root.classList.toggle("full", stored() !== "compact");
 
 if (hall) {
   const img = Object.assign(new Image(), { alt: "", draggable: false });
@@ -51,16 +53,21 @@ if (hall) {
   put();
 }
 
-if (hall || document.getElementById("hold")) {
-  const swap = Object.assign(document.createElement("button"), { type: "button", id: "swap", className: "cord", innerHTML: SWAP });
-  const say = () => { swap.title = root.classList.contains("full") ? "See it closer" : "See the whole painting"; swap.setAttribute("aria-label", swap.title); };
-  swap.onclick = () => {
-    const on = root.classList.toggle("full");
-    try { localStorage.setItem(KEY, on ? "full" : "close"); } catch { /* It lasts until they leave. */ }
+const front = document.getElementById("hold");
+if (hall || front) {
+  const pick = Object.assign(document.createElement("div"), { className: "views", role: "group", ariaLabel: "Page layout" });
+  const say = () => {
+    const full = root.classList.contains("full");
+    [...pick.children].forEach((b, i) => b.setAttribute("aria-pressed", String(full === !i)));
+    if (front) fold(!full);
+  };
+  pick.append(...["Classic", "Compact"].map((textContent, i) => Object.assign(document.createElement("button"), { type: "button", textContent, onclick() {
+    root.classList.toggle("full", !i);
+    try { localStorage.setItem(KEY, i ? "compact" : "classic"); } catch { /* It lasts until they leave. */ }
     say();
     tell();
-  };
+  } })));
   say();
-  document.body.append(swap);
+  document.querySelector(".top").append(pick);
 }
 addEventListener("resize", tell);

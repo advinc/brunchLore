@@ -8,11 +8,11 @@ description: "BrunchLore privacy policy: the site does not use cookies, analytic
 
 # Privacy policy
 
-*Last updated December 26, 2026*
+*Last updated December 28, 2026*
 
 This one policy covers the BrunchLore website and every app published under BrunchLore. Each app has its own section, so you can go straight to the one you use.
 
-**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [Trivia](#trivia) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BackyardLore](#backyardlore) · [BodyLore](#bodylore) · [BricoLore](#bricolore) · [BleepLore](#bleeplore) · [BilkLore](#bilklore) · [Plus in design tools](#design-plus) · [BrothLore](#brothlore) · [b'ironyLore](#bironylore) · [Children](#children) · [Contact](#contact)
+**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [Trivia](#trivia) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BackyardLore](#backyardlore) · [BodyLore](#bodylore) · [BricoLore](#bricolore) · [BleepLore](#bleeplore) · [BilkLore](#bilklore) · [BlotLore](#blotlore) · [Plus in design tools](#design-plus) · [BrothLore](#brothlore) · [b'ironyLore](#bironylore) · [Children](#children) · [Contact](#contact)
 
 ## The short version {#short-version}
 
@@ -96,7 +96,9 @@ The BrunchLore app for AI assistants only reads the public cards on brunchlore.c
 
 ### What stays on your device
 
-Everything you add to BloomLore: plant names and details, photos, locations you type, health checks, care-log entries and imported sensor files. It is stored only in the app on your iPhone or iPad, and deleting the app deletes it. Plant-name suggestions and signs of illness in photos come from BloomLore's own model on your device; the photo is not uploaded. The microphone is used only while its button is on. Your speech is turned into text on your device, and the sound is not saved or sent. If you turn on Apple Intelligence on the Ask page, it writes answers on your device.
+Everything you add to BloomLore: plant names and details, photos, locations you type, health checks, care-log entries and imported sensor files. It is stored only in the app on your iPhone or iPad, and deleting the app deletes it. Plant-name suggestions and signs of illness in photos come from BloomLore's own model on your device; the photo is not uploaded. In the iPhone and iPad app, the microphone is used only while its button is on. Your speech is turned into text on your device, and the sound is not saved or sent. If you turn on Apple Intelligence on the Ask page, it writes answers on your device.
+
+On the BloomLore website, your plants, photos, notes, care log and settings are saved only in the browser you use and are never sent to us. Clearing that browser's data deletes them. If you tap a microphone button, your browser turns your speech into text, and some browsers send the sound to their own service, such as Google or Apple, to do that.
 
 ### What leaves your device, and why
 
@@ -117,7 +119,7 @@ BloomLore shows traditional, historical and research information about plants. I
 
 Everything you write in BowerLore: children's first names or nicknames, grades, passport stamps and evidence notes, nature journal pages, field guide entries, dinners, recipes, your lore book, your wish list and your home state. It is saved in the app's own storage on your iPhone and is never sent to us or to anyone else.
 
-If you tap a microphone button to speak instead of typing, your words are turned into text on your device, and the sound is never saved or sent. Questions on the Ask page are answered on your device and are not saved or sent.
+In the iPhone and iPad app, if you tap a microphone button to speak instead of typing, your words are turned into text on your device, and the sound is never saved or sent. On the BowerLore website, your browser turns your speech into text, and some browsers send the sound to their own service, such as Google or Apple, to do that. BowerLore receives only the words. Questions on the Ask page are answered on your device and are not saved or sent.
 
 ### What leaves your device
 
@@ -226,7 +228,7 @@ Buttons for Google Maps, Google reviews, Yelp, Tripadvisor, the Better Business 
 
 ## BurrowLore, the game for ages 3 to 5 {#burrowlore}
 
-BurrowLore is a read-together game of letters, numbers, shapes and guess-first experiments. It does not need an account, show ads, use analytics or track anyone. It checks, at most every 6 hours, for new stories in a public file at brunchlore.com/burrowlore/data/; nothing about the child or family is sent, and without internet it uses the stories it already has. If a grown-up switches on the real weather, the town or ZIP code they type is looked up by Apple, and a rough spot rounded to about a kilometer is sent to Apple Weather. Game Center is off until a grown-up turns it on; then stickers earned go to Apple's Game Center as achievements. Play together opens after a grown-up answers a sum, and sends quiz questions, answers, scores and made-up team names directly between nearby devices, without chat. Out and about, on the grown-ups page, searches and plans routes with Apple Maps using only the place a grown-up types; BurrowLore never asks where you are. It does not contain anything to buy, and its links are in the grown-ups pages. Stars, settings, recordings, game ideas, journal pages and saved book pages stay on your device. BurrowLore does not use the camera. In Read with me, someone can choose one photo of a book page; the words are found on the device, and the app does not save the photo or send it anywhere. The microphone is used only after someone taps a microphone button, and speech is turned into words on the device itself. The [BurrowLore privacy policy](/burrowlore/privacy/) has the full details.
+BurrowLore is a read-together game of letters, numbers, shapes and guess-first experiments. It does not need an account, show ads, use analytics or track anyone. It checks, at most every 6 hours, for new stories in a public file at brunchlore.com/burrowlore/data/; nothing about the child or family is sent, and without internet it uses the stories it already has. If a grown-up switches on the real weather, the town or ZIP code they type is looked up by Apple, and a rough spot rounded to about a kilometer is sent to Apple Weather. Game Center is off until a grown-up turns it on; then stickers earned go to Apple's Game Center as achievements. Play together opens after a grown-up answers a sum, and sends the game's four-digit code, quiz questions and answers, one shared count of right answers and group names from a built-in list directly between nearby devices, without chat. Out and about, on the grown-ups page, searches and plans routes with Apple Maps using only the place a grown-up types; BurrowLore never asks where you are. It does not contain anything to buy, and its links are in the grown-ups pages. Stars, settings, recordings, game ideas, journal pages and saved book pages stay on your device. BurrowLore does not use the camera. In Read with me, someone can choose one photo of a book page; the words are found on the device, and the app does not save the photo or send it anywhere. The microphone is used only after someone taps a microphone button, and speech is turned into words on the device itself. The [BurrowLore privacy policy](/burrowlore/privacy/) has the full details.
 
 ## BodyLore, the workout app {#bodylore}
 
@@ -277,7 +279,7 @@ BricoLore is a paper doll, sewing and crafts app for kids and families. It does 
 - **Designs** you make, your saved songs and your settings stay on your device. Deleting the app deletes them.
 - **Photos** you choose, for example a drawing for a "My own" character, are used on screen and stay on your device. BricoLore uses the camera or your photo library only when you pick a picture, and saves to Photos only when you ask.
 - **Files** you print, save or share, such as pattern PDFs, doll pictures and songs, go only where you send them with your device's share menu.
-- **Speech:** if you turn on the voice in the music studio, your device reads the words aloud itself. BricoLore does not use the microphone.
+- **Speech:** if you turn on the voice in the music studio, your device reads the words aloud itself. The BricoLore app does not use the microphone. The BricoLore website has a microphone button on its text boxes, and it works as described under "Voice typing" above.
 - **Runway contest with friends (optional):** if you choose to play with friends, BricoLore uses Apple's Game Center. Game Center shows your Game Center nickname to the friends you invite, or to people nearby you choose to play with. Only the outfits travel between players (which doll, clothes and colors), plus the stars each player gives. Photos, drawings and typed words are never sent. There isn't any chat. Your wins and the awards you earn can appear in Game Center. Game Center is run by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/), and grown-ups can limit or turn off multiplayer games for a child in Screen Time. Playing on the same phone does not use Game Center at all. We do not receive any of this.
 - **The widget** shows a daily idea, fact or tip that is built into the app. It does not go online.
 - **Check this name (optional, powered by [BilkLore](#bilklore)):** after a grown-up answers a question, BricoLore downloads one numbered group of a public list of US trademarks and compares the name on your device. The name you type is not sent anywhere unless you open a link to an official search site. The list is a set of public files kept on GitHub Pages, so GitHub sees the request like any website visit, under [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
@@ -333,6 +335,21 @@ BilkLore checks name ideas against the public list of US trademarks, in an app, 
 - **The Claude plugin (optional):** it is a set of written instructions for Claude and does not use a server of ours, so we never receive the names you check. To check a name, Claude looks it up with the US Patent and Trademark Office, the app stores, web search, and web address and social sites, so those services receive the name. What you type to Claude goes to Anthropic, under [Anthropic's privacy policy](https://www.anthropic.com/legal/privacy).
 - **Kept on your device:** how many free uses you have had today, and, in the app, the names you ask it to wait for, whether Plus is on sale and whether you have it, so the share panel and keyboard know too. Deleting the app, or clearing your browser's data for the web page, erases them.
 - **BilkLore Plus** is an optional subscription. In the app, Apple or Google takes the payment, and we never see your payment details. In Figma, Canva and Adobe Express, it is sold through Stripe, as explained in [Plus in Figma, Canva and Adobe Express](#design-plus). The web page does not sell anything.
+
+## BlotLore, the grammar checker {#blotlore}
+
+BlotLore checks spelling, grammar, titles and recipes. It is an app for iPhone, iPad and Mac, with a keyboard for iPhone and iPad and an extension for Safari. It does not need an account, show ads, use analytics or track you. What you write is checked on your device and is never sent to us or anyone else.
+
+- **The app** checks what you type, paste, speak or photograph. It uses the microphone and Apple's speech recognition only after you press Speak and allow them, and the camera only when you take a photo. Speech and photos are turned into text on your device, and are not kept.
+- **The keyboard (optional)** works without Full Access, so it cannot use the internet. It reads the text before the cursor in the box you are typing in, up to 2,000 characters. It is built to skip boxes for passwords, email addresses, web addresses, phone numbers, card numbers and other numbers. It does not save what you type.
+- **The Safari extension (optional)** asks before it starts. After you agree, it reads the text box you are typing in, on the websites you allow, so it can underline mistakes. It reads the rest of a page only when you ask it to check the page or words you selected. It is built to skip password, email, address, phone, card and search boxes. You can turn off underlines everywhere, or turn BlotLore off on one site.
+- **The web address:** the extension looks at this only to guess where your words will go, to remember sites you turned it off on, and to match a Proofed Stamp to its page.
+- **Google Docs:** the extension reads a Doc only when you press Check This Doc. Your browser then gets a copy of the words from Google, with the access you already have, and BlotLore checks them on your device.
+- **Pictures on websites:** the extension reads a picture only when you choose one. If you choose to check a picture on a page, it takes a picture of the part of the tab you can see, to read the words in it. The words are read on your device, and the picture is not saved after your browser closes.
+- **Rewriting (optional)** is in the Safari extension, and is off until you turn it on. It uses Apple Intelligence on your device, and BlotLore sends your text nowhere else. Read Aloud uses voices on your device. To speak in Safari, you can use your device's own dictation, which follows the rules of the company that makes it.
+- **Kept on your device:** your settings; your Rules Card, which holds the names, words, jokes and phrases you add; a count of the words checked; scrambled marks for the notes you ignored and the sentences already counted; a list of up to 1,000 repeat mistakes with the short pieces of text that were marked, which you can clear at any time; and Proofed Stamps, which hold a date and scrambled marks. The app also keeps your latest text until you clear it. What the app saves can be part of the device backups you make with Apple.
+- **Erasing it:** on iPhone and iPad, deleting the app erases what the app and keyboard saved. Removing the extension erases what it saved in Safari. On a Mac, clear your text and your Repeat Mistakes list before you delete the app, because a Mac can keep an app's saved files.
+- **BlotLore Plus** is an optional subscription. Apple sells it and takes the payment, and we never see your payment details. The app only learns from Apple whether the plan is active and until when, and passes that to its keyboard and Safari extension on your device.
 
 ## Plus in Figma, Canva and Adobe Express {#design-plus}
 
@@ -390,7 +407,7 @@ Our cards and apps link to sources such as Wikipedia, dictionaries, textbooks an
 
 ## Children {#children}
 
-BrunchLore, BowerLore, BoneLore, ButterLore, BurrowLore, BackyardLore, BodyLore, BricoLore and BrothLore do not collect personal information from anyone, including children under 13. BricoLore is made for kids, and asks a grown-up before any link leaves the app. Its optional online runway contest uses Apple's Game Center, which follows the Screen Time limits a grown-up sets. BowerLore is used by parents; a child's real name is never needed, and whatever a parent types stays on the device. BloomLore is not directed to children under 13 and does not knowingly collect information from them.
+BrunchLore, BowerLore, BoneLore, ButterLore, BurrowLore, BackyardLore, BodyLore, BricoLore and BrothLore do not collect personal information from anyone, including children under 13. BricoLore is made for kids, and asks a grown-up before any link leaves the app. Its optional online runway contest uses Apple's Game Center, which follows the Screen Time limits a grown-up sets. BowerLore is used by parents; a child's real name is never needed, and whatever a parent types stays on the device. BloomLore is not directed to children under 13 and does not knowingly collect information from them. BlotLore does not collect personal information from children under 13.
 
 ## Changes {#changes}
 

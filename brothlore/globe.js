@@ -11,6 +11,8 @@
     return { flag, deg, pts };
   }));
   const dots = map.dots.map(([flag, x, y]) => ({ flag, p: unit(x, y) }));
+  // Countries marked as cooked (extra.js keeps the list in this browser).
+  const cooked = () => { try { return new Set(JSON.parse(localStorage.getItem('brothlore.cooked')) || []); } catch (e) { return new Set(); } };
   let R = 0, W = 0, dpr = 1, lon = 10, lat = 18, zoom = 1, vx = 0, chosen = null, fly = null, held = false, idle = !calm.matches, last = 0, frame = 0;
 
   const size = () => { W = ball.clientWidth; if (!W) return; dpr = Math.min(2, devicePixelRatio || 1); ball.width = ball.height = Math.round(W * dpr); R = W * .47; sharpen(); draw(); };
@@ -40,10 +42,12 @@ void main() {
   float sea = smoothstep(.004, .05, c.b - max(c.r, c.g) * 1.04), sunny = dot(ball3, sun);
   c = pow(c, vec3(.8)) * 1.16; float gray = dot(c, vec3(.3, .59, .11));
   // Countries with open recipes keep their full color and get a gold edge. The others step back.
-  float open = smoothstep(.35, .65, m.r), edge = m.g, mine = smoothstep(.35, .65, m.b);
+  float open = smoothstep(.35, .65, m.r), edge = m.g, mine = smoothstep(.65, .9, m.b), done = smoothstep(.25, .4, m.b) * (1. - mine);
   c = mix(c, vec3(c.r * .9, c.g * 1.06, c.b * .74) * vec3(.94, .92, .86), sea);
   c = mix(c, mix(vec3(gray) * vec3(1.04, 1., .92), c, .6) * .6, (1. - open) * (1. - sea));
   c = mix(c, c * vec3(1.12, 1.05, .92) + vec3(.035, .022, 0.), open);
+  // Green where you have cooked.
+  c = mix(c, vec3(gray) * vec3(.42, 1.05, .5) + vec3(.03, .2, .07), done * .8);
   float day_ = smoothstep(-.16, .5, sunny);
   vec3 col = c * (.07 + 1.12 * day_);
   col += sea * pow(max(dot(reflect(-sun, ball3), vec3(0., 0., 1.)), 0.), 26.) * vec3(1., .88, .68) * .42;
@@ -66,7 +70,7 @@ void main() {
   const DOT = `#version 300 es
 precision highp float;
 in float mine; uniform float lit; out vec4 o;
-void main() { float r = length(gl_PointCoord - .5) * 2., core = smoothstep(.52, .4, r), halo = pow(max(0., 1. - r), 2.) * .55; o = vec4(mix(vec3(1., .76, .36), vec3(1., .95, .84), max(mine, core * .35)) * max(core, halo), max(core, halo)) * lit; }`;
+void main() { float r = length(gl_PointCoord - .5) * 2., core = smoothstep(.52, .4, r), halo = pow(max(0., 1. - r), 2.) * .55; float done = step(.1, mine) * step(mine, .5); o = vec4(mix(mix(vec3(1., .76, .36), vec3(.42, .86, .52), done), vec3(1., .95, .84), max(step(.5, mine), core * .35)) * max(core, halo), max(core, halo)) * lit; }`;
   const flat = gl && document.createElement('canvas'), pen = flat && flat.getContext('2d'), pics = {};
   let face, spots, slots, count = 0, lit = 0, sharp = 0, ready = false;
   const program = (v, f) => {
@@ -90,14 +94,15 @@ void main() { float r = length(gl_PointCoord - .5) * 2., core = smoothstep(.52, 
   // The countries, drawn flat once: red = open recipes, green = their borders, blue = the one picked.
   function mark() {
     if (!gl) return;
+    const green = cooked();
     const w = flat.width = Math.min(room, W * dpr > 700 ? 4096 : 2048), h = flat.height = w / 2, k = w / 360, trace = l => { pen.beginPath(); l.deg.forEach(([x, y], i) => pen[i ? 'lineTo' : 'moveTo']((x + 180) * k, (90 - y) * k)); pen.closePath(); };
     pen.fillStyle = '#000'; pen.fillRect(0, 0, w, h); pen.lineJoin = 'round'; pen.globalCompositeOperation = 'lighter';
-    for (const l of lands) { const p = byFlag.get(l.flag); if (!p || !p.on) continue; trace(l); pen.fillStyle = p === chosen ? '#f0f' : '#f00'; pen.fill(); }
+    for (const l of lands) { const p = byFlag.get(l.flag); const c = p && green.has(p.id); if (!p || !(p.on || c)) continue; trace(l); pen.fillStyle = !p.on ? '#000080' : p === chosen ? '#f0f' : c ? '#ff0080' : '#f00'; pen.fill(); }
     pen.globalCompositeOperation = 'lighten'; pen.strokeStyle = '#0f0'; pen.lineWidth = w / 2048 * 1.5;
     for (const l of lands) { const p = byFlag.get(l.flag); if (p && p.on) { trace(l); pen.stroke(); } }
     pen.globalCompositeOperation = 'source-over'; paint(2, flat);
     const some = dots.filter(d => byFlag.get(d.flag).on); count = some.length;
-    gl.bindBuffer(gl.ARRAY_BUFFER, spots.b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(some.flatMap(d => [...d.p, byFlag.get(d.flag) === chosen ? 1 : 0])), gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, spots.b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(some.flatMap(d => [...d.p, byFlag.get(d.flag) === chosen ? 1 : green.has(byFlag.get(d.flag).id) ? .25 : 0])), gl.STATIC_DRAW);
   }
   const fetchPic = async name => createImageBitmap(await (await fetch('img/' + name + '.webp?v=1')).blob());
   // The sharper Earth loads only for a big screen or a close look.
@@ -131,7 +136,7 @@ void main() { float r = length(gl_PointCoord - .5) * 2., core = smoothstep(.52, 
     idle = false; vx = 0; chosen = p; mark(); pick.value = p.id; const at = map.at[p.flag];
     if (at) { const dx = ((at[0] - lon) % 360 + 540) % 360 - 180 + 360 * turns, dy = Math.max(-60, Math.min(60, at[1])) - lat; fly = { t: 0, ms: calm.matches ? 1 : 500 + turns * 900, lon, lat, dx, dy }; }
     pin.querySelector('img').src = p.flag ? 'flags/' + p.flag + '.webp' : ''; pin.href = '#' + p.id;
-    say.textContent = p.name + '. ' + p.by + '. ' + (turns && ++spun % 4 === 0 ? line('spins', spun / 4 - 1) : line('chosen', picked++)); go.hidden = false; go.href = '#' + p.id; go.lastChild.textContent = p.dish ? p.dish : 'Cook ' + p.nation; go.firstChild.hidden = !p.photo; if (p.photo) go.firstChild.src = p.photo; wake();
+    say.textContent = p.name + '. ' + (cooked().has(p.id) ? 'You cooked it' : p.by) + '. ' + (turns && ++spun % 4 === 0 ? line('spins', spun / 4 - 1) : line('chosen', picked++)); go.hidden = false; go.href = '#' + p.id; go.lastChild.textContent = p.dish ? p.dish : 'Cook ' + p.nation; go.firstChild.hidden = !p.photo; if (p.photo) go.firstChild.src = p.photo; wake();
   }
   function tap(e) {
     const r = ball.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, m = W / 2, turn = turner(); if (Math.hypot(x - m, y - m) > R) return;
@@ -147,6 +152,7 @@ void main() { float r = length(gl_PointCoord - .5) * 2., core = smoothstep(.52, 
   ball.addEventListener('pointermove', e => { if (!held) return; const dx = e.clientX - px, dy = e.clientY - py, k = 57 / (R * zoom); px = e.clientX; py = e.clientY; moved = Math.max(moved, Math.hypot(px - sx, py - sy)); if (moved < 6) return; lon -= dx * k; lat = Math.max(-75, Math.min(75, lat + dy * k)); vx = -dx * k / 16; });
   const up = e => { if (!held) return; held = false; if (moved < 6) { vx = 0; if (e.type === 'pointerup') tap(e); } wake(); };
   ball.addEventListener('pointerup', up); ball.addEventListener('pointercancel', up);
+  addEventListener('brothlore:cooked', () => { mark(); draw(); wake(); });
   pick.addEventListener('change', () => { const p = places.get(pick.value); if (p) choose(p); });
   $('spin').addEventListener('click', () => { const on = [...places.values()].filter(p => p.on && p.flag && p !== chosen); choose(on[Math.floor(Math.random() * on.length)], 1); });
   box.querySelector('.zoom').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; zoom = Math.max(1, Math.min(4.1, zoom * b.dataset.z)); idle = false; sharpen(); draw(); });

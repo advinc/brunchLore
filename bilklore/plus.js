@@ -7,7 +7,8 @@
 //   and the keyboard. Each new use is told to TMPlus.counted(day). Without it the count is kept in the page.
 //   inside is set in the iPhone's share panel and keyboard, which can't sell anything.
 //   plans is only sent by Android: [{ id, text }], one button each. Apple shows its own sheet of plans.
-// Until the store has answered with something to buy, nothing is limited.
+//   failed is set on the iPhone when the prices didn't load: how often. The page then offers to try again.
+// Without onSale nothing is limited. The iPhone always sends it; Android and the Mac once the store has something to buy.
 (function (root) {
   'use strict';
   var FREE = 3, SETTLE = 3000, KEY = 'plusDay';

@@ -4,6 +4,8 @@
    Game Center nearby (live, in the same room). Online games send only the doll's choices:
    no photos, no drawings, no typed words. Everything that arrives is checked before it is drawn. */
 (()=>{const B=window.BRI;if(!B)return;const $=s=>document.querySelector(s);
+// A full browser skips these small notes instead of stopping the game.
+const keep=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const THEMES=['Space prom','Snow day','Red carpet','Beach party','Rainy day','Pajama party','Hero picnic','Under the sea','Jungle explorer','Royal ball','Rock star','Garden tea party','Sports day','First day of school','Spooky night','Winter holiday','Spring flowers','Desert adventure','Robot future','Fairy forest','Dino dig','Pirate ship','Camping trip','Birthday party','Museum day','Farm day','Ski trip','Carnival','Wedding guest','Twin day','All one color','Rainbow everything','Stripes and dots','Grandma\'s closet','Made from old clothes','Cozy and comfy','Fancy hats','Animal friends','Cool for summer','Things that go','Sunday best','Job of my dreams','Picnic in the park','Movie night','Music festival','Ice skating','Fall leaves','Royal knight'];
 const CATS=[['color','Color'],['idea','Creativity'],['theme','Theme']],LET='ABCDEF';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -54,7 +56,7 @@ const gc=o=>{try{window.webkit.messageHandlers.gc.postMessage(o)}catch(e){}};
 if(GC){document.documentElement.classList.add('gc');if(localStorage.getItem('bricolore-gc'))setTimeout(()=>gc({cmd:'auth'}),1500)}
 function rec(){try{return JSON.parse(localStorage.getItem('bricolore-rw'))||{played:0,wins:0,done:[]}}catch(e){return{played:0,wins:0,done:[]}}}
 function finished(){if(!S||S.phase!=='done'||M.me==null||M.mode==='local')return;const key=(M.mode==='turn'?M.id:'live-'+M.started),r=rec();r.done=r.done||[];if(r.done.includes(key))return;
- r.done.push(key);r.done=r.done.slice(-60);r.played++;if(winners().includes(M.me))r.wins++;localStorage.setItem('bricolore-rw',JSON.stringify(r));gc({cmd:'result',wins:r.wins,played:r.played})}
+ r.done.push(key);r.done=r.done.slice(-60);r.played++;if(winners().includes(M.me))r.wins++;keep('bricolore-rw',JSON.stringify(r));gc({cmd:'result',wins:r.wins,played:r.played})}
 /* the local player did something */
 function act(a){if(M.mode==='local'){S=apply(S,needs()[0],a);if(a.look)B.newLook();draw();return}
  const me=M.me;if(M.mode==='live'){if(M.host){S=apply(S,me,a);sendState()}else{gc({cmd:'send',data:JSON.stringify({t:'act',a})});M.sent=true}draw();return}
@@ -67,7 +69,7 @@ function passOn(){const d=JSON.stringify(S);
 function sendState(){gc({cmd:'send',data:JSON.stringify({t:'state',s:S})});finished()}
 window.RW={
  onRoute(v){bar()},
- gcAuth(o){if(o.ok){localStorage.setItem('bricolore-gc','1');if(o.multi===false)B.say('Online play is turned off','Screen Time on this device doesn\'t allow playing with others. You can still play on the same phone.')}
+ gcAuth(o){if(o.ok){keep('bricolore-gc','1');if(o.multi===false)B.say('Online play is turned off','Screen Time on this device doesn\'t allow playing with others. You can still play on the same phone.')}
   else if(M.wantGC){B.say('Game Center isn\'t on','Ask a grown-up to sign in to Game Center in Settings. You can still play on the same phone.')}M.wantGC=false},
  gcError(o){B.toast(String(o&&o.msg||'Game Center had a problem').slice(0,120))},
  gcTurn(o){if(!o||typeof o.id!=='string')return;const ps=Array.isArray(o.players)?o.players:[],me=ps.findIndex(p=>p&&p.me);
@@ -141,11 +143,11 @@ function bar(){const r=$('#rwBar');if(!r)return;const v=location.hash.slice(1)||
 /* ---------- taps ---------- */
 function names(){return[...document.querySelectorAll('#rwNames input')].map(x=>x.value.trim())}
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t||!t.closest('#rwBox,#rwBar'))return;const id=t.id;
- if(id==='rwNewTheme'){let n;do n=THEMES[Math.floor(Math.random()*THEMES.length)];while(n===theme);theme=n;localStorage.setItem('bricolore-rw-theme',theme);$('#rwTheme').textContent=theme}
+ if(id==='rwNewTheme'){let n;do n=THEMES[Math.floor(Math.random()*THEMES.length)];while(n===theme);theme=n;keep('bricolore-rw-theme',theme);$('#rwTheme').textContent=theme}
  else if(t.dataset.h){M.how=t.dataset.h;draw()}
- else if(id==='rwAdd'||id==='rwLess'){const w=names();if(id==='rwAdd')w.push('');else w.pop();localStorage.setItem('bricolore-rw-names',JSON.stringify(w));draw()}
- else if(id==='rwStart'){const w=names().map((x,i)=>x||'Player '+(i+1));localStorage.setItem('bricolore-rw-names',JSON.stringify(names()));M={mode:'local',how:'local'};S=fresh(w);showDone=false;stars={};B.newLook();draw()}
- else if(id==='rwFriends'||id==='rwNearby'||id==='rwMine'){M.wantGC=true;localStorage.setItem('bricolore-rw-theme',theme);gc({cmd:id==='rwNearby'?'nearby':'friends'})}
+ else if(id==='rwAdd'||id==='rwLess'){const w=names();if(id==='rwAdd')w.push('');else w.pop();keep('bricolore-rw-names',JSON.stringify(w));draw()}
+ else if(id==='rwStart'){const w=names().map((x,i)=>x||'Player '+(i+1));keep('bricolore-rw-names',JSON.stringify(names()));M={mode:'local',how:'local'};S=fresh(w);showDone=false;stars={};B.newLook();draw()}
+ else if(id==='rwFriends'||id==='rwNearby'||id==='rwMine'){M.wantGC=true;keep('bricolore-rw-theme',theme);gc({cmd:id==='rwNearby'?'nearby':'friends'})}
  else if(id==='rwReady'){M.ready=needs()[0];stars={};draw();if(S.phase==='style')B.toast('Tap "Style on Design" to make your look')}
  else if(id==='rwEnter'){const look=clean(B.st,M.mode==='local');if(!look.custom&&!fullOutfit(look)){B.say('Finish the outfit first','A runway look needs a top and a bottom, or a dress or full costume. Go to Design, finish the outfit, then tap "Enter this look".');return}M.ready=null;act({look})}
  else if(id==='rwToVote'){M.shown=true;if(M.mode==='local')M.ready=null;draw()}

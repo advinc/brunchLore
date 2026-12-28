@@ -1,13 +1,90 @@
 /* Only what the website adds around the app's own page. Colors, type and layout come from web/index.html. */
 .intro h1{text-wrap:balance}
+.huge .intro h1{hyphens:auto}
 .intro p{margin:8px 0 0;color:var(--muted);max-width:60ch}
-.about{border-top:1px solid var(--line);margin-top:28px;padding-top:6px;color:var(--muted)}
-.about h2{color:var(--ink);margin:22px 0 6px}
 .about p{margin:0;max-width:68ch}
 .about dl{margin:0;max-width:68ch}
 .about dt{display:inline-block;background:var(--fill);color:var(--on);border:1px solid var(--edge);border-radius:3px;padding:2px 8px;font-weight:600;font-size:.875rem}
 .about dd{margin:4px 0 12px}
-.share{align-self:flex-start;border:1px solid var(--silver);background:none;border-radius:var(--r);min-height:44px;padding:0 16px;font-weight:600;color:var(--gold)}
+.share,.add{align-self:flex-start;border:1px solid var(--silver);background:none;border-radius:var(--r);min-height:44px;padding:0 16px;font-weight:600;color:var(--gold)}
 .about a{display:inline-block;padding:4px 0}
 @media (min-width:880px){.intro h1{font-size:2.125rem}}
 .about a{color:var(--gold);font-weight:600}
+.intro .offline{margin-top:14px;color:var(--ink);font-weight:600;border-left:3px solid var(--plate);padding:4px 0 4px 12px}
+.home .add{margin:12px 0 0}
+.home dl{margin-top:12px}
+.about .home dt{display:block;border:0;padding:0;color:var(--ink);font-size:1rem}
+.about .home dd{margin:0 0 8px}
+/* Opened from the Home Screen, it is already there. */
+@media (display-mode:standalone){.home{display:none}}
+/* The welcome screen: the whole screen on a phone, a card on anything wider. */
+html:has(.tour[open]){overflow:hidden}
+.tour{box-sizing:border-box;border:0;margin:0;padding:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--page);color:var(--ink);overflow:hidden auto;overscroll-behavior:contain}
+.tour section{box-sizing:border-box;min-height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px;padding:calc(20px + env(safe-area-inset-top)) 24px calc(20px + env(safe-area-inset-bottom))}
+.tour .top{padding:0}.tour .top b{flex:1}
+.tour h2{font:600 1.75rem/1.2 var(--head);margin:8px 0 0;text-wrap:balance;overflow-wrap:anywhere}
+.tour h3{font-size:1rem;font-weight:650;margin:14px 0 2px}
+.tour p{margin:0 0 8px}.tour .free{margin-top:14px}
+.tour .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;color:var(--muted)}
+.tour .bar .more,.tour .go .more{padding:0 8px;min-width:44px}
+.tour .scene{margin:4px 0 16px}
+.tour dl{margin:4px 0 0}.tour dd{margin:4px 0 16px}
+.tour dt{display:inline-block;background:var(--fill);color:var(--on);border:1px solid var(--edge);border-radius:3px;padding:2px 8px;font-weight:600}
+.tour .go{margin-top:auto;padding-top:12px;display:grid;gap:6px}.tour .go .big{padding:10px 18px}.tour .go .more{text-align:center}
+.huge .tour h2{hyphens:auto}
+@media (min-width:640px) and (min-height:560px){
+.tour{width:min(560px,calc(100vw - 48px));height:fit-content;max-height:calc(100vh - 48px);margin:auto;border:1px solid var(--line);border-top:3px solid var(--plate);border-radius:var(--r)}
+.tour section{min-height:min(500px,calc(100vh - 60px));padding:24px 32px}
+.tour::backdrop{background:rgb(0 0 0/.55)}
+}
+/* Similar things sit in one row that scrolls sideways: logos, what the name is for, and any group of four or more. */
+.logos,.work :is(.uses,.outs):has(>:nth-child(4)){display:flex;flex-wrap:nowrap;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:thin;margin:0 -4px;padding:4px 4px 10px;scroll-padding:0 24px}
+.logos>*,.work :is(.uses,.outs):has(>:nth-child(4))>*{flex:none;max-width:88%}
+.logos>*{width:max(132px,8.25rem)}
+.hear{display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:end}
+.hear .mic{width:52px;height:52px;border:1px solid var(--silver)}.hear .note{grid-column:1/-1;margin:6px 0 0}.hear .note:empty{display:none}
+/* The bar on top, as on every -Lore site: home, get the app, and the Classic and Compact switch. */
+.bl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:44px;padding:calc(4px + env(safe-area-inset-top)) 12px 0;font:700 .8125rem/1.2 var(--body)}
+.bl-bar~.app .side{padding-top:8px}
+.bl-home{display:flex;align-items:center;gap:7px;min-height:44px;margin-right:auto;padding:0 6px;color:var(--ink);text-decoration:none}.bl-home img{width:24px;height:24px;border-radius:6px}
+.bl-get{display:grid;place-items:center;min-height:44px;padding:0 13px;border:1px solid var(--silver);border-radius:22px;background:none;color:var(--ink);font:inherit;text-decoration:none}
+.bl-view{display:flex;border:1px solid var(--silver);border-radius:22px;overflow:hidden}
+.bl-view button{border:0;background:none;min-height:44px;padding:0 13px;font:inherit;color:var(--ink)}
+.bl-view button[aria-pressed=true]{background:var(--ink);color:var(--on-ink)}
+.bl-bar :focus-visible{outline-offset:-3px}.bl-view button[aria-pressed=true]:focus-visible{outline-color:var(--plate)}
+@media (max-width:359px){.bl-get,.bl-view button{padding:0 9px}}
+@media (min-width:880px){.bl-bar{position:absolute;z-index:1;top:8px;right:28px}.bl-bar~.app .side{padding-top:calc(28px + env(safe-area-inset-top))}.bl-bar~.app .work{padding-top:72px}}
+@media (forced-colors:active){.bl-view button[aria-pressed=true]{forced-color-adjust:none;background:Highlight;color:HighlightText}}
+/* One line on every iPhone from 375 px. Larger text still wraps. */
+@media (max-width:26rem){.bl-bar{column-gap:6px;padding-left:8px;padding-right:8px}.bl-bar .bl-home{gap:4px;padding-inline:4px}.bl-bar .bl-get{padding-inline:9px}.bl-bar .bl-view button{padding-inline:9px}}
+@media print{.bl-bar{display:none}}
+/* Compact: everything around the checker is a row. */
+.cp .intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px}.cp .intro h1{font-size:1.1875rem}.cp .intro p:not(.offline){display:none}.cp .intro .offline{flex-basis:100%;margin-top:4px}
+.cp .work{gap:8px;padding-top:8px;padding-bottom:calc(60px + env(safe-area-inset-bottom))}.cp .top b{font-size:1.625rem}
+.about,.about .group{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}.about{border:0;margin:0;padding:0;color:var(--ink)}
+.about .topic{font:600 1.25rem/1.2 var(--head);margin:8px 0 2px;grid-column:1/-1}.cp .about .group{display:none}
+.caution{margin-top:0}:root:not(.cp) .work{padding-bottom:calc(68px + env(safe-area-inset-bottom))}.caution .tx{font-size:.9375rem;font-weight:600}.caution .in{color:var(--muted)}.caution p{margin:0;max-width:68ch}
+/* The first lines belong to the first page. A name's own page keeps them too, so that the box doesn't move while someone types. */
+[data-page=other] .intro:not(:has(.offline:not([hidden]))){display:none}[data-page=other] .intro>:not(.offline){display:none}
+.r{border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden;scroll-margin-top:8px}
+.r>summary{position:relative;display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 36px 6px 12px;list-style:none;color:var(--ink)}
+:where(.r,#out>details)>summary::-webkit-details-marker{display:none}
+:where(.r,#out>details)>summary::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;margin-top:-7px;border:solid var(--gold);border-width:0 2px 2px 0;rotate:45deg}
+:where(.r,#out>details)[open]>summary::after{rotate:-135deg;margin-top:-2px}
+.r>summary:focus-visible{outline-offset:-3px}
+.r img{flex:none;width:36px;height:36px;border-radius:50%}.r .tx b{display:block;font:600 1.0625rem/1.2 var(--head)}.r .tx small{display:block;font-size:.8125rem;line-height:1.3;font-weight:400;color:var(--muted)}
+.r>.in{padding:2px 14px 14px}.about .r>.in{color:var(--muted)}.r>.in>section>h2:first-child{display:none}.r>.in>.rows{border-top:0}.r>.in>.note{margin:0}.r .rows{border-top-color:var(--line)}
+#out>.r+.r,#out>*+.r{margin-top:7px}#out>.r>.in>section{margin:0}
+#out>details:not(.r){border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:6px 14px;margin-top:7px}#out>details:not(.r)>summary{position:relative;list-style:none;padding-right:24px;font:600 1.0625rem/1.2 var(--head);color:var(--ink)}
+/* One open: it comes first, and the others become small tiles in one sideways row. */
+.tiles{display:flex;gap:7px;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:thin;padding:2px 0 8px;grid-column:1/-1}
+.tiles>.r{flex:none;width:max(104px,min(7.5rem,70vw))}
+.tiles .r>summary{flex-direction:column;justify-content:center;gap:4px;padding:6px 4px;text-align:center;height:100%}
+.tiles .r small{display:none}.tiles .r img{width:24px;height:24px}.tiles .r .tx b{font-size:.8125rem;overflow-wrap:anywhere}
+.more.all{align-self:flex-end;justify-self:end;display:block;margin:-6px 0 -6px auto;padding:0 8px}
+@media (max-width:879px){.cp .tabs{margin-top:4px}}
+@media (min-width:760px){.cp .about:not(:has(.tiles)){grid-template-columns:1fr 1fr;align-items:start}.cp .about>.r:last-child:nth-child(odd){grid-column:1/-1}}
+@media (min-width:1080px){.about .group{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}}
+@media (min-width:760px){.about .r[open]{grid-column:1/-1}}
+#out>details:not(.r)>summary::after{right:2px}
+.tiles .r.r>summary::after{content:none}

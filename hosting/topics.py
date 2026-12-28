@@ -9,8 +9,8 @@ SITE = "https://brunchlore.com"
 made = []
 
 THEMES = {
-    "bloomlore": dict(name="BloomLore", home="/bloomlore/", icon="bloomlore", colors="--ground:#EEF1EA;--card:#FAFBF7;--ink:#000;--soft:#5b605a;--line:#D2D9CE;--acc:#2D6446;--on:#fff",
-                      dark="--ground:#0F1611;--card:#172019;--ink:#fff;--soft:#a3aca5;--line:#2B382F;--acc:#74C497;--on:#0F1611", note="For information and history only, not medical advice."),
+    "bloomlore": dict(name="BloomLore", home="/bloomlore/", icon="bloomlore", colors="--ground:#FBF0F4;--card:#FFFBFC;--ink:#21101A;--soft:#5E4553;--line:#DFC2CF;--acc:#2A6130;--on:#fff",
+                      dark="--ground:#1E0D16;--card:#2B1621;--ink:#fff;--soft:#D5BCC8;--line:#5B394A;--acc:#A5D77B;--on:#1E0D16", note="For information and history only, not medical advice."),
     "backyardlore": dict(name="BackyardLore", home="/backyardlore/", icon="backyardlore", colors="--ground:#F6F3EC;--card:#FFFDF8;--ink:#161412;--soft:#5E584E;--line:#E2D8C2;--acc:#805812;--on:#fff",
                          note="Watch wild animals from a distance, and leave them where they are."),
     "butterlore": dict(name="ButterLore", home="/butterlore/kitchen/", icon="butterlore", colors="--sans:ui-rounded,\"SF Pro Rounded\",-apple-system,\"Segoe UI\",system-ui,sans-serif;--ground:#fff4e8;--card:#fff;--ink:#2b1d0e;--soft:#66543c;--line:rgba(43,29,14,.12);--acc:#a05f00;--on:#fff", note=""),
@@ -80,6 +80,7 @@ def page(app, path, title, h1, desc, body, trail=(), sci="", lead="", image=None
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="text-scale" content="scale">
 <title>{e(full)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -92,7 +93,7 @@ def page(app, path, title, h1, desc, body, trail=(), sci="", lead="", image=None
 <meta property="og:image" content="{SITE}{e(image or '/assets/cards/site.png')}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/spread/{t['icon']}.png">
-<link rel="stylesheet" href="/assets/topic.css?v=1">
+<link rel="stylesheet" href="/assets/topic.css?v=2">
 <style>body{{{t['colors']}}}{dark}</style>
 {"".join('<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False).replace("<", chr(92) + "u003c") + "</script>" for d in data)}
 </head>

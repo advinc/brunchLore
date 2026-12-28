@@ -5,6 +5,7 @@
 <title>b'ironyLore</title>
 <meta name="claude:search" content="An app that answers a remark with a better fact. You finish the line 'hey chat, isn't it ironic that' and it replies 'oh, the irony' with a short piece of history, word origins or old lore; each new twist arrives in the next color. Teal and gingham by day, bottle green and gold by night, with free paintings of the literary greats in gold frames behind the cards, their engraved portraits on stamps, and a slice of toast with a two-mood face under strawberry jam. Also: irony chatbot, fun fact comeback machine, trivia chat.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="text-scale" content="scale">
 <meta name="description" content="Tell it what's ironic, and it comes back with true history, word origins and very old lore. For writers, actors, trivia wizards, comedians, podcasters, teachers, toast givers and anyone who likes the last word.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#020b0d" media="(prefers-color-scheme: light)">
@@ -70,7 +71,8 @@
 <main class="wrap">
   <div id="today"></div>
   <div id="chats"></div>
-  <details class="fold" id="example">
+  <p class="wrap folds" id="folds"></p>
+<details class="fold" id="example">
     <summary>See an example</summary>
     <div class="chat">
         <p class="said">Hey chat, isn’t it ironic that my bakery’s slogan is “Pan intended”</p>
@@ -108,18 +110,38 @@
 </section>
 <details class="fold wrap" id="rooms">
   <summary>Games, the logic course, the greats and more</summary>
-<nav class="shelf" aria-label="More to read">
-  <div class="tile"><img class="paint" src="art/scenes/hurston.webp" alt="" loading="lazy" style="--at:60% 40%"><a href="play/index.html"><b>Play with it</b> verdicts, name lore, comeback duels, toasts and history's group chats</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_Hurricane,_Bahamas.jpg" target="_blank" rel="noopener">Hurricane, Bahamas</a>, Winslow Homer, 1898. Hurston collected folklore in the Bahamas, and a hurricane tears through Their Eyes Were Watching God.</p></div>
+<nav aria-label="More to read">
+  <section class="set" id="to-greats">
+  <h3 aria-level="2">The greats</h3>
+  <div class="line-up tiles">
+  <div class="tile"><img class="paint" src="art/scenes/plato.webp" alt="" loading="lazy" style="--at:40% 50%"><a href="greats/index.html"><b>The greats</b> history's most ironic and philosophical writers, with free books</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Anselm_Feuerbach_-_Das_Gastmahl._Nach_Platon_(zweite_Fassung)_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Plato’s Symposium</a>, Anselm Feuerbach, 1871–74. It’s the drinking party Plato wrote about.</p></div>
+  <div class="tile"><img class="paint" src="art/scenes/cervantes.webp" alt="" loading="lazy" style="--at:50% 24%"><a href="greats/index.html#reading-list"><b>The reading list</b> 45 books by authors famous for their irony, many free to read</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Honor%C3%A9_Daumier_017_(Don_Quixote).jpg" target="_blank" rel="noopener">Don Quixote</a>, Honoré Daumier, 1800s. This is his knight, the one who fought windmills.</p></div>
+  <div class="tile"><img class="paint" src="art/scenes/voltaire.webp" alt="" loading="lazy" style="--at:40% 55%"><a href="greats/index.html#comebacks"><b>The best comebacks</b> perfect replies, with the fake quotes called out</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Salon_de_Madame_Geoffrin.jpg" target="_blank" rel="noopener">Reading in the Salon of Madame Geoffrin</a>, Anicet Charles Gabriel Lemonnier, 1812. The party is listening to a play by Voltaire. He’s there as a bust.</p></div>
+  <div class="tile"><img class="paint" src="art/scenes/socrates.webp" alt="" loading="lazy" style="--at:62% 50%"><a href="greats/index.html#last-words"><b>Famous last words</b> and epitaphs by people who planned ahead</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:David_-_The_Death_of_Socrates.jpg" target="_blank" rel="noopener">The Death of Socrates</a>, Jacques-Louis David, 1787. Socrates is reaching for the poison and still talking.</p></div>
+  </div>
+  </section>
+  <section class="set" id="to-logic">
+  <h3 aria-level="2">Logic</h3>
+  <div class="line-up tiles">
   <div class="tile"><img class="paint" src="art/scenes/aristotle.webp" alt="" loading="lazy" style="--at:45% 30%"><a href="logic/index.html"><b>Logic course</b> ten short lessons, a final exam and a diploma to wave around</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Rembrandt_-_Aristotle_with_a_Bust_of_Homer_-_WGA19232.jpg" target="_blank" rel="noopener">Aristotle with a Bust of Homer</a>, Rembrandt, 1653. That’s Aristotle, thinking it over in a gold chain.</p></div>
   <div class="tile"><img class="paint" src="art/scenes/democritus.webp" alt="" loading="lazy" style="--at:55% 25%"><a href="logic/index.html#fallacies"><b>The fallacy guidebook</b> bad arguments, named and shamed, with comebacks</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Utrecht_Moreelse_Democrite.JPG" target="_blank" rel="noopener">Democritus</a>, Johannes Moreelse, around 1630. That’s Democritus, the laughing philosopher, laughing at the world.</p></div>
   <div class="tile"><img class="paint" src="art/scenes/twain.webp" alt="" loading="lazy" style="--at:40% 60%"><a href="logic/index.html#spot"><b>Spot the fallacy</b> a quick game with real old ads and speeches</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:George_Caleb_Bingham_-_Raftsmen_Playing_Cards.jpg" target="_blank" rel="noopener">Raftsmen Playing Cards</a>, George Caleb Bingham, 1847. It’s river life in Missouri, where Twain grew up beside the Mississippi.</p></div>
-  <div class="tile"><img class="paint" src="art/scenes/plato.webp" alt="" loading="lazy" style="--at:40% 50%"><a href="greats/index.html"><b>The greats</b> history's most ironic and philosophical writers, with free books</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Anselm_Feuerbach_-_Das_Gastmahl._Nach_Platon_(zweite_Fassung)_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Plato’s Symposium</a>, Anselm Feuerbach, 1871–74. It’s the drinking party Plato wrote about.</p></div>
-  <div class="tile"><img class="paint" src="art/scenes/cervantes.webp" alt="" loading="lazy" style="--at:50% 24%"><a href="greats/index.html#reading-list"><b>The reading list</b> 45 books by authors famous for their irony, many free to read</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Honor%C3%A9_Daumier_017_(Don_Quixote).jpg" target="_blank" rel="noopener">Don Quixote</a>, Honoré Daumier, 1800s. This is his knight, the one who fought windmills.</p></div>
-  <div class="tile"><img class="paint" src="art/scenes/home.webp" alt="" loading="lazy" style="--at:88% 80%"><a href="museums/index.html"><b>Museums and galleries</b> the whole world on a globe, with a link to each one</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg" target="_blank" rel="noopener">The School of Athens</a>, Raphael, 1509 to 1511. Ptolemy, at the lower right, holds a globe.</p></div>
-  <div class="tile"><img class="paint" src="art/scenes/voltaire.webp" alt="" loading="lazy" style="--at:40% 55%"><a href="greats/index.html#comebacks"><b>The best comebacks</b> perfect replies, with the fake quotes called out</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Salon_de_Madame_Geoffrin.jpg" target="_blank" rel="noopener">Reading in the Salon of Madame Geoffrin</a>, Anicet Charles Gabriel Lemonnier, 1812. The party is listening to a play by Voltaire. He’s there as a bust.</p></div>
-  <div class="tile"><img class="paint" src="art/scenes/socrates.webp" alt="" loading="lazy" style="--at:62% 50%"><a href="greats/index.html#last-words"><b>Famous last words</b> and epitaphs by people who planned ahead</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:David_-_The_Death_of_Socrates.jpg" target="_blank" rel="noopener">The Death of Socrates</a>, Jacques-Louis David, 1787. Socrates is reaching for the poison and still talking.</p></div>
+  </div>
+  </section>
+  <section class="set" id="to-ironies">
+  <h3 aria-level="2">Irony and paradoxes</h3>
+  <div class="line-up tiles">
   <div class="tile"><img class="paint" src="art/scenes/sophocles.webp" alt="" loading="lazy" style="--at:50% 12%"><a href="irony/index.html"><b>Types of irony</b> settle the “is that even ironic?” fight, with a quiz</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:IngresOdipusAndSphinx.jpg" target="_blank" rel="noopener">Oedipus and the Sphinx</a>, Jean-Auguste-Dominique Ingres, 1808. Oedipus is answering the riddle that makes him king. Sophocles wrote what happened next.</p></div>
   <div class="tile"><img class="paint" src="art/scenes/epimenides.webp" alt="" loading="lazy" style="--at:35% 40%"><a href="paradoxes/index.html"><b>Paradoxes</b> ten good arguments that end in a ditch</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:V%26A_-_Raphael,_St_Paul_Preaching_in_Athens_(1515).jpg" target="_blank" rel="noopener">Saint Paul Preaching in Athens</a>, Raphael, 1515. Paul’s speech there is often said to quote Epimenides.</p></div>
+  </div>
+  </section>
+  <section class="set" id="to-games">
+  <h3 aria-level="2">Play and museums</h3>
+  <div class="line-up tiles">
+  <div class="tile"><img class="paint" src="art/scenes/hurston.webp" alt="" loading="lazy" style="--at:60% 40%"><a href="play/index.html"><b>Play with it</b> verdicts, name lore, comeback duels, toasts and history's group chats</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Winslow_Homer_-_Hurricane,_Bahamas.jpg" target="_blank" rel="noopener">Hurricane, Bahamas</a>, Winslow Homer, 1898. Hurston collected folklore in the Bahamas, and a hurricane tears through Their Eyes Were Watching God.</p></div>
+  <div class="tile"><img class="paint" src="art/scenes/home.webp" alt="" loading="lazy" style="--at:88% 80%"><a href="museums/index.html"><b>Museums and galleries</b> the whole world on a globe, with a link to each one</a><p class="behind"><a href="https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg" target="_blank" rel="noopener">The School of Athens</a>, Raphael, 1509 to 1511. Ptolemy, at the lower right, holds a globe.</p></div>
+  </div>
+  </section>
 </nav>
 </details>
 <section class="board" id="board" aria-label="History is typing" hidden>
@@ -128,8 +150,7 @@
     <h2>History is typing<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></h2>
     <p class="lead">Good questions we haven't cracked yet. Isn't it ironic that…</p>
     <p id="quiet">Nothing open right now. Stump us.</p>
-    <ul id="posts"></ul>
-    <button type="button" id="allPosts" hidden>Show them all</button>
+    <details class="fold" id="questions" hidden><summary>Read the questions</summary><ul id="posts"></ul></details>
     <p class="legal">People post these, and we take each one down when it gets a card. Want one gone sooner? Email <a href="mailto:hello@brunchlore.com">hello@brunchlore.com</a>.</p>
     <p class="behind"><a href="https://collections.lacma.org/object/86487" target="_blank" rel="noopener">Autumn Moon at Ishiyama Temple</a>, Suzuki Harunobu, around 1768. Legend says Murasaki began The Tale of Genji at this temple, looking at the moon.</p>
   </div>
@@ -147,6 +168,7 @@
     <img class="paint" src="art/scenes/voltaire.webp" alt="" loading="lazy" style="--at:50% 90%">
     <h2>The service you didn't know you needed</h2>
     <p class="lead">You bring the irony. It brings the history nobody asked for and everybody repeats.</p>
+    <details class="fold" id="who"><summary>Who it’s for</summary>
     <ul class="who">
       <li><b>Writers</b> a true detail that beats the one you made up</li>
       <li><b>Actors</b> backstory for the role, and for the party after</li>
@@ -161,6 +183,7 @@
       <li><b>Game night hosts</b> a tiebreaker worth arguing over</li>
       <li><b>Group chats</b> the last word</li>
     </ul>
+    </details>
     <p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Salon_de_Madame_Geoffrin.jpg" target="_blank" rel="noopener">Reading in the Salon of Madame Geoffrin</a>, Anicet Charles Gabriel Lemonnier, 1812. The party is listening to a play by Voltaire. He’s there as a bust.</p>
     </div>
     <section id="made" hidden>
@@ -192,8 +215,8 @@
         </ul>
       </div>
       <div>
-        <h3>Keep it on your Chromebook</h3>
-        <p id="installHow">In Chrome, open the menu and choose “Install page as app” under Cast, save and share. It gets its own icon and window, and works on Android too.</p>
+        <h3>Keep it on your phone or computer</h3>
+        <p id="installHow">In Chrome, open the menu and choose “Install page as app” under Cast, save and share. It gets its own icon and window.</p>
         <button type="button" class="main" id="install" hidden>Install b'ironyLore</button>
         <p class="web-only">Coming soon to iPhone, iPad, Mac and Apple Watch, to Chrome and Safari, and to Canva, Adobe Express and Figma.</p>
       </div>
@@ -201,6 +224,7 @@
     <p class="behind"><a href="https://commons.wikimedia.org/wiki/File:Alice_par_John_Tenniel_25.png" target="_blank" rel="noopener">The Mad Tea Party</a>, John Tenniel, 1865. It’s from Alice’s Adventures in Wonderland, by Lewis Carroll.</p>
     </div>
     <p class="legal"><a href="https://brunchlore.com/privacy/#bironylore">Privacy</a> · part of <a href="https://brunchlore.com/">BrunchLore</a>. The little portraits are engraved from real ones of <a href="greats/index.html#stamps">the greats we owe this to</a>. This page does not use ads, trackers or cookies.</p>
+    <a class="pill web-only" href="#walkthrough">Take the Walkthrough</a>
   </div>
 </section>
 <script type="module" src="gallery.js"></script>

@@ -765,7 +765,9 @@ $('#bSave').addEventListener('click',async()=>{const name=$('#desName').value.tr
  const ex=mine.find(d=>d.name===name),key=ex?.key||('d'+Date.now()),rec={name,state:snap(),at:Date.now()};
  if(rec.state.length>700000){say('Design too big','Your fabric pictures make this design too big to save. Try fewer photo fabrics.');return}
  if(db&&uid){try{await db.doc('data/users/'+uid+'/designs/'+key).set(rec)}catch(x){say('Could not save','Try again in a moment.');return}}
- if(ex)Object.assign(ex,rec);else mine.push({key,...rec});if(!(db&&uid))lsSet(mine.map(({key,...r})=>({key,...r})));drawMine();toast('Saved “'+name+'”')});
+ const old=ex&&{...ex};if(ex)Object.assign(ex,rec);else mine.push({key,...rec});
+ if(!(db&&uid)&&!lsSet(mine.map(({key,...r})=>({key,...r})))){if(ex)Object.assign(ex,old);else mine.pop();say('Could not save','This browser is out of room for saved designs. Delete a few old designs, or use fewer photo fabrics, then press Save again.');return}
+ drawMine();toast('Saved “'+name+'”')});
 const CGRP=['Holidays','Fairy tales','Animals','Sea and space','Heroes and jobs','Things that go'];
 const CHARS={
  elf:{label:'Elf',grp:'Holidays',doll:'kidg',skin:'#f6c9a0',hair:'long',hairColor:'#a0522d',items:[['dress','solid','#2A9259'],['elfhat','solid','#2A9259'],['elfears','solid','@skin'],['shoes','solid','#E5484D']]},
@@ -1321,8 +1323,9 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 window.BRI={saveFile,shrink,dataBlob,say,toast,get sample(){return sample},get st(){return st},miniSVG,keys:{G,PATS,BODIES,HAIR,FACES,SIZESB},body,dollOr,hex,shade,setHairX(x){push();if(x)st.hairX=x;else delete st.hairX;render()},newLook(){push();st={...st,items:[],name:''};sel=null;$('#desName').value='';render()}};
 /* name story: tap the logo */
 {const dlg=$('#aboutDlg');$('#aboutOk').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()})}
-/* first-launch intro: 3 swipeable cards (name, widget, what you can make) + optional tour */
-{const D=$('#intro'),tr=$('#introTrack'),dots=$$('#introDots i'),N=3,KEY='bricolore-intro-1';let i=0;
+/* first-launch intro: 3 swipeable cards (name, widget, what you can make) + optional tour.
+   The website has its own welcome screen instead (welcome.js) and leaves these cards out. */
+if($('#intro')){const D=$('#intro'),tr=$('#introTrack'),dots=$$('#introDots i'),N=3,KEY='bricolore-intro-1';let i=0;
  const go=k=>{i=Math.max(0,Math.min(N-1,k));tr.style.transform=`translateX(${-100*i}%)`;dots.forEach((d,j)=>d.classList.toggle('on',j===i));$('#introBack').style.visibility=i?'visible':'hidden';$('#introNext').style.visibility=i<N-1?'visible':'hidden'};
  const done=()=>{try{localStorage.setItem(KEY,'1')}catch(e){}if(D.open)D.close()};
  const open=()=>{go(0);if(!D.open)D.showModal()};

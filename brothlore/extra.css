@@ -1,0 +1,54 @@
+/* Pieces that extra.js adds, and reading and reaching (WCAG 2.2 AA, Android's own settings). Loads last, in Classic and in Compact. */
+[hidden]{display:none!important}
+.xsr{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;overflow:hidden;clip-path:inset(50%);opacity:0}
+b .xsr{opacity:1}
+.btn{min-height:44px}.btn.quiet{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:46px;padding:8px 18px;border:1px solid var(--line);border-radius:23px;background:rgba(255,226,184,.13);color:var(--ink);font:800 .9688rem/1.2 var(--sans);text-align:center;white-space:normal;cursor:pointer}
+.btn{white-space:normal}.keep,.ownph{display:flex;flex-wrap:wrap;gap:8px}.keep .btn{flex:1 1 200px}.keepbook{width:100%}.ownph{margin:0}.ownph label{position:relative}.ownph label:focus-within{outline:3px solid #8fb4ff;outline-offset:2px}
+.shot.own .credit,.shot.own::after,.shot.own figcaption{display:none}
+.mylists{display:grid;gap:8px}.mylists h3{margin:6px 0 0;font:400 1.5625rem/1.15 var(--show);color:#fff}.mylists ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.mylists li{display:flex;align-items:center;gap:6px;margin:0;padding:3px 6px}.mylists li+li{border-top:1px solid var(--line)}.mylists a{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:46px;padding:0 6px;color:var(--ink);font-weight:800;text-decoration:none}.mylists a img{flex:none;border-radius:5px;width:44px;height:33px;object-fit:cover}
+.mylists button{flex:none;width:44px;height:44px;border:0;background:none;color:var(--soft);font:800 1.125rem/1 var(--sans);cursor:pointer}.mylists .tick::before{content:"";display:block;width:24px;height:24px;margin:auto;box-sizing:border-box;border:2.500px solid var(--soft);border-radius:50%}
+.ck{position:absolute;z-index:2;left:6px;top:6px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#6bc183;color:#1b1008!important;font:900 .875rem/1 var(--sans)!important;text-shadow:none}.spot summary .ck{position:static;margin-left:auto}
+.cookedn{margin:0;text-align:center;font-weight:800;color:#8fdba6}
+.haves{list-style:none;padding:0!important}.have{display:flex;align-items:center;gap:11px;min-height:44px;cursor:pointer}.have input{flex:none;width:22px;height:22px;min-height:0;margin:0;accent-color:#6bc183}.have input:checked+span{text-decoration:line-through;color:var(--soft)}
+.card .haves{padding:0}.card .have{min-height:30px;gap:8px}.card .have input{width:18px;height:18px;accent-color:#a63a14}.card .have input:checked+span{color:#6d563d}.two{display:flex;flex-wrap:wrap;gap:8px}.two .btn{flex:1 1 150px;margin:0}
+.startcook{border:0;border-radius:23px;min-height:48px;padding:0 24px;background:var(--rim);color:var(--night);font:800 1.0312rem var(--sans);cursor:pointer}.card .startcook{background:#1b1008;color:#fff}
+.cookmode{box-sizing:border-box;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:14px max(18px,calc(50vw - 380px)) max(18px,env(safe-area-inset-bottom));border:0;background:#1c140e;color:var(--ink);font-family:var(--sans)}.cookmode[open]{display:flex;flex-direction:column;gap:12px}
+.ctop{display:flex;align-items:center;gap:12px}.ctop h2{flex:1;min-width:0;margin:0;padding:0;font:400 1.375rem/1.15 var(--show);color:var(--rim)}.cdone{min-width:60px;min-height:46px;border:0;background:none;color:var(--rim);font:800 1.0625rem var(--sans);cursor:pointer}
+.cookmode progress{appearance:none;-webkit-appearance:none;width:100%;height:6px;border:0;border-radius:3px;background:var(--line);overflow:hidden}.cookmode progress::-webkit-progress-bar{background:var(--line)}.cookmode progress::-webkit-progress-value{background:var(--rim)}.cookmode progress::-moz-progress-bar{background:var(--rim)}
+.cstep{flex:1;min-height:0;overflow-y:auto;padding:20px;border:1px solid var(--line);border-radius:26px;background:var(--card);touch-action:pan-y}.cstep p{margin:0 0 14px}.cn{font-weight:800;color:var(--soft)}.ct{font:400 clamp(1.5rem,6.6vw,2.5rem)/1.3 var(--show);overflow-wrap:break-word}.cc{color:var(--soft)}
+.cnav{display:flex;gap:12px}.cnav .btn{flex:1;min-height:56px;border:1px solid transparent;border-radius:28px;background:var(--rim);color:var(--night);font:800 1.125rem var(--sans);cursor:pointer}.cnav .btn:disabled{opacity:.4}.cnav .btn.quiet{border-color:var(--line);background:rgba(255,226,184,.13)!important;color:var(--ink)}
+.xtoast{position:fixed;z-index:3000;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:calc(100vw - 32px);margin:0;padding:12px 18px;border-radius:22px;background:var(--ivory);color:var(--night);font:700 .9688rem/1.35 var(--sans);text-align:center;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+
+/* The bar on top: readable on any photo, and tall enough for a finger */
+.bl-bar.bl-bar{height:44px}.bl-bar .bl-home.bl-home{height:44px}.bl-bar.bl-bar :is(.bl-view,.bl-get){border-radius:18px;background:rgba(20,12,6,.66);color:#fff;text-shadow:none;overflow:visible}
+.bl-bar .bl-view.bl-view a{position:relative;height:34px;line-height:34px;font-size:.8125rem;border-radius:17px}.bl-bar .bl-view a::after,.bl-bar .bl-get::after{content:"";position:absolute;inset:-5px 0}.bl-bar .bl-view.bl-view a[aria-current]{background:var(--ivory);color:var(--night)}
+.bl-bar .bl-get.bl-get{position:relative;box-sizing:border-box;margin-left:auto;margin-right:8px;padding:0 12px;height:36px;border:1px solid rgba(255,255,255,.45);font:700 .8125rem/34px system-ui,sans-serif;cursor:pointer}.bl-bar :is(a,button):focus-visible{outline:3px solid #8fb4ff!important;outline-offset:1px}
+@media(max-width:759px){.back,.scene{top:-44px}}
+h1 em{font-style:normal;color:var(--rim)}
+/* Room for a finger */
+.dishes a,.cookit a,.pickrow select,.places button,.opfoot a,.find input{min-height:44px;box-sizing:border-box}.dishes a{display:inline-flex;align-items:center}.cookit a{display:inline-flex;align-items:center}.places .turn,.zoom button{width:44px;height:44px}.zoom button{line-height:42px}
+.dots{height:auto;flex-wrap:wrap}.dots button{flex:none;min-width:24px;height:28px}.dots .arrow{width:32px;height:44px}@media(min-width:760px){.dots .arrow{width:44px}}.credit a,.src{display:inline-block;padding:5px 0}.legal a,.opfoot a{display:inline-block;min-height:0;padding:5px 0}
+/* Large letters. Android's accessibility zoom makes the page this narrow, so things stack instead of running off the edge. */
+@media (max-width:21.25em){
+  .lh p{font-size:.875rem!important;width:min(14rem,calc(100vw - 20px))!important}body{overflow-wrap:break-word}.bl-bar .bl-home.bl-home{flex:none;font-size:0;padding-right:4px}.bl-bar .bl-get.bl-get{display:none}.bl-bar .bl-view.bl-view{margin-right:5px}.bl-bar .bl-view.bl-view a{padding:0 7px;font-size:.75rem}
+  h1,h2{font-size:1.9375rem}#shelf h1{font-size:2.1875rem}#shelf .tonight h2{font-size:1.875rem}.tonight{margin-top:12px}.stage{grid-area:3/1;justify-self:stretch;width:auto;display:flex;align-items:center;gap:12px;margin-top:14px}.stage .say{order:2;flex:1;min-width:0}.stage .say::before{right:auto;left:-6px;top:50%;bottom:auto}#chef{flex:none;width:58px}
+  #shelf .find{grid-row:4}#hits{grid-row:5}.circles{grid-row:6;grid-template-columns:repeat(2,minmax(0,1fr))}.scene,.back{height:260px}
+  .says{gap:10px}.says .chefart,.pop .says .chefart,.picker .chefart{width:40px}.say,.pop .say{min-width:0;font-size:.9375rem;padding:9px 12px}
+  .shead.shead{padding-top:50px}.stitle{max-width:calc(100% - 24px)}.shead::before{content:"";position:absolute;top:0}
+  .seats{--n:2!important}.seats a,.seats .long{font-size:.7812rem;letter-spacing:0}.flagline,.cookit{flex-wrap:wrap}dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:8px}.shot figcaption{position:static;background:var(--card)}.shot::after{display:none}
+  .special .star h3+span{white-space:normal;flex-wrap:wrap}.crew{display:none}.card ul{columns:1}.card .have{min-height:44px}.pickrow{flex-wrap:wrap;gap:0}.pickrow select{flex:1 1 100%;text-align:left}.globe{width:min(100%,210px)}.zoom{right:-14px}
+  .tale{padding:14px}.star{--b:7.5rem;height:auto;min-height:var(--b);padding-top:12px}.seats a{min-height:3.75rem}.dishcard{height:8rem}.places .turn{display:none}.names{flex-direction:column}.places .names button{width:100%;white-space:normal;padding:4px 10px;text-align:center}.ctop h2{font-size:1.0625rem}.cstep{padding:12px}.cnav .btn{font-size:1rem;padding:0 6px}
+  .tabbar{height:auto;grid-template-columns:repeat(3,1fr);border-radius:22px}.tabbar::before,.tabbar .ic{display:none}.tabbar a{min-height:40px;font-size:.8125rem;border-radius:18px}.tabbar a[aria-current]{background:rgba(255,226,184,.14)}main{padding-bottom:120px}.legal{margin-top:-100px;padding-bottom:110px}
+  .r summary small{white-space:normal!important;overflow:visible!important}.r>summary{gap:8px!important;padding-inline:10px!important}.r .tx b{font-size:1.125rem!important}.r .pic{width:2.5rem;aspect-ratio:1}.r .em{width:2rem;font-size:1.375rem}.r .in{padding-inline:8px!important}.r .sub>*{min-width:0}.r .slide.slide{grid-auto-columns:96%}.r .slide>*,.r .spot>*{min-width:0;padding-inline:8px}.shot figcaption h3,.shot figcaption b{font-size:1.25rem!important}
+  .hero{flex-wrap:wrap}.hero h1{font-size:2.125rem}.face{width:64px}.rows:has(>.r[open]){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Higher contrast, less see-through and forced colors, asked for in the device's settings */
+@media (prefers-contrast:more){:root{--line:#a58a6c;--edge:#c9b08c}html:root{--soft:#f0e2cc}.back,.scene{opacity:.3}.group,.tale,.plate,.btn,.dishes a{border:2px solid #c9b08c}.tabbar,.round{-webkit-backdrop-filter:none;backdrop-filter:none;background:#1b1008}}
+@media (prefers-reduced-transparency:reduce){.tabbar,.zoom button{-webkit-backdrop-filter:none;backdrop-filter:none;background:#2c1f16}.bl-bar.bl-bar :is(.bl-view,.bl-get){background:#150f0a}}
+@media (forced-colors:active){.btn,.tabbar,.set,.dishes a,.seats a,.skill,.plate,.star,.tick::before,.ck,.xtoast{border:1px solid}.tabbar::before{background:Highlight;opacity:.35}[aria-current]{outline:2px solid Highlight;outline-offset:-2px}.dots i{background:CanvasText}.dots .on i{background:Highlight}}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+/* The search hint, light enough to read (WCAG 4.5 to 1). */
+.find input::placeholder{color:var(--soft);opacity:1}
+/* Small words on photos: plain white. */
+.skill small,.shot .credit,.shot .credit a{color:#fff}

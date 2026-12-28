@@ -27,5 +27,93 @@
    "type": "image/png",
    "purpose": "maskable"
   }
+ ],
+ "lang": "en",
+ "dir": "ltr",
+ "categories": [
+  "fitness",
+  "health",
+  "games"
+ ],
+ "orientation": "any",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "shortcuts": [
+  {
+   "name": "Tonight's Trial",
+   "url": "/bodylore/#trial",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Guided practice",
+   "url": "/bodylore/#practices",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Ask your coach",
+   "url": "/bodylore/#coach",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "The Lore Library",
+   "url": "/bodylore/#library",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "img/install/sky.webp",
+   "sizes": "1080x2160",
+   "type": "image/webp",
+   "form_factor": "narrow",
+   "label": "The Sky, with your guide and tonight's message"
+  },
+  {
+   "src": "img/install/trial.webp",
+   "sizes": "1080x2160",
+   "type": "image/webp",
+   "form_factor": "narrow",
+   "label": "The Trial, a short workout led by your guide"
+  },
+  {
+   "src": "img/install/studio.webp",
+   "sizes": "1080x2160",
+   "type": "image/webp",
+   "form_factor": "narrow",
+   "label": "Your statue takes shape as you finish Trials"
+  },
+  {
+   "src": "img/install/library.webp",
+   "sizes": "1080x2160",
+   "type": "image/webp",
+   "form_factor": "narrow",
+   "label": "The Lore Library, with stories from old books"
+  }
  ]
 }

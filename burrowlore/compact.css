@@ -190,3 +190,31 @@ body:has(.rows>[open]) :is(.garden,.burrow){display:none}body:has(.rows>[open]) 
 
 /* Where a picture comes from, beside the picture. */
 .photo{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
+
+/* ---------- Classic's home screen on top (sky, garden with its visitors, burrow), then Classic's painted planks as rows with round pictures, the way BrothLore's Compact does it ---------- */
+body:has(main.rows){background:#20140D;--serif:ui-serif,"New York",Georgia,serif}
+body:has(main.rows) .bl-bar{background:#2668BC;color:#fff}.big body .bl-bar,body.big .bl-bar{background:#060A20}
+body:has(main.rows) .sky,body:has(main.rows):has(.rows>[open]) .sky{height:auto;padding-bottom:26px}
+.topbar h1{font-size:2.7rem;line-height:1.1;white-space:nowrap}
+.disc{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:rgba(30,60,110,.6);color:#fff;border:1px solid rgba(255,255,255,.4)}.disc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.under{position:relative;z-index:4;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:2px 14px 6px}.under .glass{min-height:38px;padding:3px;border:0;background:rgba(255,255,255,.93);color:#102638;font-size:.875rem;font-weight:700;text-shadow:none;box-shadow:0 2px 10px rgba(14,48,98,.2)}.under .lookswitch button{min-height:32px;padding:0 12px;font-weight:700}.under .lookswitch button[aria-pressed=true]{background:#1F78B8;color:#fff}.under .weather-pill{padding:0 14px}
+.sun,.moon{left:9%;top:58px;width:40px;height:40px}.sun{box-shadow:0 0 0 12px rgba(255,224,150,.32),0 0 0 28px rgba(255,218,140,.12)}
+.bed{aspect-ratio:900/372}.rose img{width:46%;max-width:78px;height:auto;margin:auto;filter:drop-shadow(0 5px 5px rgba(60,0,10,.45))}
+.rose b,.big .rose b{position:absolute;left:50%;bottom:-2%;padding:0;background:none;box-shadow:none;transform:translateX(-50%);color:#fff;font:700 1.0625rem/1.1 var(--serif);text-shadow:0 1px 2px #000c,0 0 8px #000b,0 2px 12px #0009}.rose:hover b,.rose:focus-visible b{background:none;transform:translateX(-50%) scale(1.06)}
+.burrow{padding:12px 10px 10px;background:linear-gradient(rgba(20,12,8,.7),rgba(30,18,10,.3) 12%,rgba(30,18,10,.4) 50%,#20140D 98%),url(img/app/soil.jpg) center top/360px auto repeat}
+.room{font-size:.75rem;font-weight:700}.room i{overflow:hidden;width:48px;height:48px;border:3px solid #5b3014}.room i img{width:100%;height:100%;object-fit:cover;display:block}.lamp{width:78px;height:78px;font-size:.75rem}.lamp svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+main.rows{--op-b:1px solid rgba(255,255,255,.26);--op-r:16px;padding-top:8px}
+.r{--op-ink:#fff;--op-soft:#fff;--op-acc:#fff}.r>.in{--op-ink:#17324A;--op-soft:#3E5A72;--op-acc:#1C7638;color:#17324A;background:#D9EFFC;padding-top:12px}
+.green{background:linear-gradient(#2F7A4A,#17492B)}.rust{background:linear-gradient(#A8502F,#6E2C16)}.navy{background:linear-gradient(#2B2F78,#141742)}.amber{background:linear-gradient(#85561B,#613A0E)}.grey{background:linear-gradient(#5A5564,#37333F)}.sky1{background:linear-gradient(#1F64A0,#123D66)}
+.r .em{width:42px}.r .em img{width:42px;height:42px;object-position:center;box-shadow:0 0 0 2px rgba(255,255,255,.55)}.r .tx b{font-weight:800}
+.slide .c{background:#fff}.nook h3 i{display:none}
+.opfoot{color:#D9C6B2}.big .opfoot,.big main.rows{background:transparent}
+@media (max-width:759px){.rows:not(:has(>[open])){--g:6px;grid-template-columns:1fr 1fr!important}.rows:not(:has(>[open]))>.r>summary{flex-direction:row!important;justify-content:flex-start!important;gap:8px!important;min-height:48px!important;padding:3px 8px!important;text-align:left!important}.rows:not(:has(>[open]))>.r .em.em{width:38px}.rows:not(:has(>[open]))>.r .em img{width:38px;height:38px}.rows:not(:has(>[open]))>.r .tx.tx{flex:1!important}.rows:not(:has(>[open]))>.r .tx.tx b{font-size:.875rem!important;line-height:1.12}}
+/* When one is open, the closed ones share each line evenly, so one never sits alone. */
+.rows:has(>.r[open]){display:flex;flex-wrap:wrap}.rows:has(>.r[open])>.r{flex:1 1 30%}.rows:has(>.r[open])>.r[open]{flex:1 0 100%}
+/* One topic, one row: it scrolls sideways. */
+.wgrid{display:flex;overflow-x:auto;scrollbar-width:thin;padding:3px}.wgrid>*{flex:0 0 96px}
+@media (min-width:760px){.sky{height:auto}.topbar h1{font-size:3.6rem}.bed{aspect-ratio:auto;height:210px}.rose b,.big .rose b{font-size:1.25rem;bottom:4%}.rose img{max-width:84px}.sun,.moon{left:12%;top:44px;width:56px;height:56px}.rows:not(:has(>[open])){grid-template-columns:repeat(5,1fr)}.rows:not(:has(>[open]))>.r>summary{padding:5px 8px;gap:9px}.rows:not(:has(>[open]))>.r>summary::after{display:none}.rows:not(:has(>[open]))>.r .tx b{font-size:.95rem}.rows:not(:has(>[open]))>.r small{white-space:normal;font-size:.75rem;line-height:1.2}.burrow{padding:10px}.rooms{max-width:760px}.room{font-size:.875rem}.room i{width:54px;height:54px}.lamp{width:86px;height:86px;font-size:.85rem}.rows:has(>.r[open])>.r{flex-basis:9%}}
+@media (forced-colors:active){.r .em img{box-shadow:none}}
+.wcard.wcard{padding:12px;border-radius:16px;background:#fff;margin-bottom:8px}
+body:has(main.rows) .bl-view a[aria-current]{background:rgba(16,38,56,.45)}

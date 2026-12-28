@@ -21,3 +21,9 @@
   });
   addEventListener('popstate', () => { if (!(history.state && history.state.room)) close(); });
 })();
+// Classic's tab bar on the Compact page: the tab of the open part is marked.
+(() => {
+  const tabs = [...document.querySelectorAll('.tabs a')];
+  const mark = () => tabs.forEach(a => { const r = document.querySelector(a.hash); if (r && r.open) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  document.querySelectorAll('.rows > .r').forEach(r => r.addEventListener('toggle', mark)); mark();
+})();

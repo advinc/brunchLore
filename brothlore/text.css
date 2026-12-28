@@ -1,0 +1,25 @@
+/* Text sizes from the shared lore-app.css and lore-hint.js, in rem, so letters follow the size picked on the device. Loads right after lore-app.css. */
+body{font:400 1rem/1.4 var(--sans)}
+.big h1{font-size:2.125rem}
+.eye{font-size:.75rem}
+.link{font-size:.9375rem}
+.tabbar a{font-size:.6875rem}
+.tabbar .em{font-size:1.3125rem}
+.head{font-size:.8125rem}
+.set small{font-size:.8125rem}
+.set .em{font-size:1.4375rem}
+.chip{font-size:.9375rem}
+.dots .arrow{font-size:1.5rem}
+input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:1rem}
+.lab{font-size:.8125rem}
+.stitle{font-size:1.0625rem}
+.shead button{font-size:1.0625rem}
+.sbody{font-size:1.0312rem}
+.pop h3{font-size:1.1875rem}
+.shots figcaption{font-size:.8125rem}
+.legal{font-size:.75rem}
+.saved{font-size:.75rem}
+.kept small{font-size:.75rem}
+.kept button{font-size:.875rem}
+@media(min-width:760px){.tabbar a{font-size:.875rem}.tabbar .em{font-size:1rem}}
+.lh.lh p{font-size:.875rem;width:min(14rem,calc(100vw - 20px))}
