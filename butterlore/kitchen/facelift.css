@@ -41,6 +41,10 @@ a{color:var(--rim)}
 /* Cards all share BrothLore's quiet rim; color stays as a soft wash */
 .card,.rowcard,.stat,.visa,.plain,.plainbox,.pick,.find,.sec,.banner,.hol,.tint{border:1px solid rgba(255,226,184,.09)!important}
 .hol::before{display:none!important}
+.hol.pic{isolation:isolate;text-shadow:0 1px 4px rgba(0,0,0,.7)}.hol.pic>img.photo{object-position:50% 45%}.hol.pic>:not(img){position:relative;z-index:2}.hol.pic.gloss::after{z-index:1;background:linear-gradient(90deg,rgba(24,12,8,.76),rgba(24,12,8,.72) 54%,rgba(24,12,8,0) 86%)!important}.hol.pic .row>span:last-child{display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:50%;background:rgba(24,12,8,.72)}.hol.pic .count span{background:rgba(24,12,8,.72)}.hol .dish{display:block;width:fit-content;max-width:100%;box-sizing:border-box;margin:6px 0 0 auto;padding:4px 10px;border-radius:12px;background:rgba(24,12,8,.74);font:800 .8125rem/1.25 var(--round)}
+@media (max-width:21.25em){.hol.pic.gloss::after{background:rgba(24,12,8,.7)!important}.hol .dish{margin-left:0}}
+@media (prefers-contrast:more),(prefers-reduced-transparency:reduce){.hol.pic.gloss::after{background:rgba(24,12,8,.82)!important}}
+@media (forced-colors:active){.hol.pic>img.photo{display:none}}
 .hol{background:linear-gradient(120deg,color-mix(in srgb,var(--butter-deep) 30%,var(--card)),var(--card) 75%)!important}
 .stat{background:color-mix(in srgb,var(--card) 82%,transparent)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .foot a{text-decoration:none!important;color:var(--soft)!important}.foot a:hover{color:var(--rim)!important}

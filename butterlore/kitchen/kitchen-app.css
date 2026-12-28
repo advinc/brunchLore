@@ -348,8 +348,8 @@ a.hello.sp .sp-t{font:900 1.75rem/1.1 var(--round);text-shadow:0 2px 6px rgba(0,
 .mood ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .mood li a{font-size:1rem;line-height:1.3;display:flex;gap:8px;align-items:center;min-height:44px;padding:0 6px;border-radius:10px;color:inherit;text-decoration:none;font-weight:700}
 .mood li a:hover,.mood li a:focus-visible{background:rgba(255,255,255,.1)}
-.spread-home h2{margin:6px 2px 8px;font-size:1.25rem}
-.spread-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.spread-list>a,.spread-list>span{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;min-height:44px;border-left:4px solid var(--c,#888);background:rgba(255,255,255,.07);color:inherit;text-decoration:none;font-weight:800}
-.spread-list small{font-weight:500;opacity:.8;font-size:.75rem}
-.spread-list .soon{opacity:.7}
+.spread-home{min-width:0}.spread-home h2{margin:6px 2px 8px;font-size:1.25rem}
+.spread-list{list-style:none;margin:0 -16px;scroll-padding-inline:16px;gap:10px;align-items:stretch}.spread-list>li{flex:0 0 min(9.5rem,72vw);display:flex}
+.spread-list a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 10px;border-radius:20px;border:1px solid rgba(255,226,184,.14);border-top:4px solid var(--c,#888);background:var(--card);color:inherit;text-align:center;text-decoration:none;overflow-wrap:break-word}.spread-list b{font-weight:900}
+.spread-list .ic{position:relative;display:grid;place-items:center;width:56px;height:56px;font-size:30px;line-height:1}.spread-list .ic img{position:absolute;inset:0;width:56px;height:56px;border-radius:13px;object-fit:cover}
+.spread-list small{font-weight:600;font-size:.8125rem;line-height:1.3;opacity:.9}.spread-list .st{margin-top:auto;padding-top:4px;font-weight:800;opacity:1;color:color-mix(in srgb,var(--c) 45%,var(--ivory,#f8eedd))}

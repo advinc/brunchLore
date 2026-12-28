@@ -312,14 +312,14 @@
     const moods = pickList().map((x) => `<li><a href="#picks" data-act="moodgo" data-v="${x[0]}"><span aria-hidden="true">${x[1]}</span> ${esc(x[2])}</a></li>`).join('') + `<li><a href="#time/noCook"><span aria-hidden="true">🥗</span> Without cooking</a></li>`;
     return `<header class="ttl"><h1 class="title">ButterLore</h1><a class="round" href="#me" aria-label="My kitchen: videos, my recipes, settings and help">${ME}</a></header>
       <div class="glam">
-      ${hol.length ? `<div class="hols${hol.length > 1 ? ' two' : ''}" tabindex="0">${hol.map((h) => `<a class="hol gloss live" href="#holiday/${h.id}" style="--a:${h.colors[0]};--b:${h.colors[1]};--d:${h.colors[2]};--e:${h.colors[0]}"><span class="row"><span class="em" aria-hidden="true">${h.emoji}</span><b>${esc(h.title)}</b><span aria-hidden="true">›</span></span><span class="count" data-count="${h.id}">${K.countHTML(h.id)}</span><small>${esc(h.label)}</small></a>`).join('')}</div>` : ''}
+      ${hol.length ? `<div class="hols${hol.length > 1 ? ' two' : ''}" tabindex="0">${hol.map((h) => `<a class="hol gloss live${h.pic ? ' pic' : ''}" href="#holiday/${h.id}" style="--a:${h.colors[0]};--b:${h.colors[1]};--d:${h.colors[2]};--e:${h.colors[0]}">${h.pic ? photo(h.pic, true).replace('fetchpriority="high"', '') : ''}<span class="row"><span class="em" aria-hidden="true">${h.emoji}</span><b>${esc(h.title)}</b><span aria-hidden="true">›</span></span><span class="count" data-count="${h.id}">${K.countHTML(h.id)}</span><small>${esc(h.label)}</small>${h.dish ? `<span class="dish">${esc(h.dish)}</span>` : ''}</a>`).join('')}</div>` : ''}
       <div class="counts">${count(kitchen.length, 'recipes', C.tomato, 'cook', '🍴')}${count(cuisines().length, 'cuisines', C.herb, 'cuisines', '🌍')}${count(D.guides.length, 'guides', C.plum, 'learn', '📖')}${count(D.history.length, 'moments', C.sky, 'history', '⏳')}</div>
       ${banner('#chef', '<img src="/butterlore/kitchen/img/chef-butter-face.webp" alt="" style="width:1.4em;height:1.55em;object-fit:contain;vertical-align:middle">', 'Ask Chef de Lore', 'Grumpy, but he won’t guess: heat, minutes, doneness', [C.butterDeep, C.tangerine, C.tomato], '✨')}
       <section class="specials" aria-label="Chef’s Specials by Chef de Lore"><div class="slide" tabindex="0"><a class="hello gloss sp" href="#fly/Made%20at%20Homie"><b>${hello()}</b><span class="sp-k">Chef’s Special by Chef de Lore</span><span class="sp-t">Made at Homie</span><span class="sp-p">${homiePun()}</span></a>${naanCard().replace('Chef’s Special<', 'Chef’s Special by Chef de Lore<')}</div><p class="swipehint" aria-hidden="true">Swipe for the next special ›</p></section>
       ${banner('#showdown', '🏆', 'Chef Showdown', 'Mystery basket, a timer, friends score', [C.tangerine, C.tomato, C.butterDeep], '🏁')}
       <a class="today gloss shade" href="#recipe/${r.id}" style="--c:${recipeLook(r).color}">${photo('recipe:' + r.id, true)}${pill("✨ Today's recipe")}<b>${esc(r.title)}</b>${r.summary ? `<p>${esc(r.summary)}</p>` : ''}<span class="pills">${pill('🕐 ' + mins(r.minutes))}${pill('🌎 ' + r.cuisine)}</span></a>
       <details class="mood gloss"><summary>What are you in the mood for?</summary><form class="moodsearch" role="search"><label for="moodq" class="sr">Search recipes</label><input id="moodq" type="search" placeholder="Search recipes, like naan or soup" autocomplete="off"><button type="submit">Search</button></form><ul>${moods}</ul></details>
-      <section class="spread-home" aria-label="The Spread: the BrunchLore family of apps"><h2>The Spread</h2><div class="spread-list" id="spreadHome"><a href="/bloomlore/">🌱 BloomLore</a></div></section>
+      <section class="spread-home" aria-label="The Spread: the BrunchLore family of apps"><h2>The Spread</h2><div class="sw">${nudge(-1)}<ul class="slide spread-list" role="list" id="spreadHome"><li><a href="https://brunchlore.com/"><span class="ic" aria-hidden="true">🥞</span><b>BrunchLore</b></a></li></ul>${nudge(1)}</div></section>
       </div>${foot()}`;
   }
   function classicPage(now) {
@@ -406,7 +406,15 @@
   acts.moodgo = (el) => { setSetting('pick', el.dataset.v); };
   document.addEventListener('submit', (e) => { const f = e.target.closest && e.target.closest('form.moodsearch'); if (!f) return; e.preventDefault(); state.cook.q = f.querySelector('input').value.trim(); location.hash = '#cook'; });
   let SPREAD = null;
-  const fillSpread = () => { const box = $('#spreadHome'); if (!box || !SPREAD) return; box.innerHTML = SPREAD.filter((x) => x.kind === 'lore' && x.id !== 'butterlore').map((x) => x.status === 'live' && x.url ? `<a href="${esc(x.url)}" style="--c:${esc(x.color || '#888')}"><span aria-hidden="true">${esc(x.emoji || '')}</span> ${esc(x.name)}<small>${esc(x.blurb || '')}</small></a>` : `<span class="soon" style="--c:${esc(x.color || '#888')}"><span aria-hidden="true">${esc(x.emoji || '')}</span> ${esc(x.name)}<small>Coming soon</small></span>`).join(''); };
+  // One row to swipe. Every app with a page opens its own page; an app without one stays out until it has one.
+  const fillSpread = () => {
+    const box = $('#spreadHome'); if (!box || !SPREAD) return;
+    // BrunchLore comes first and opens its own page; the list has its App Store address.
+    const first = SPREAD.filter((x) => x.id === 'brunchlore-iphone').map((x) => ({ ...x, name: 'BrunchLore', emoji: '🥞', url: 'https://brunchlore.com/' }));
+    box.innerHTML = first.concat(SPREAD.filter((x) => x.kind === 'lore' && x.id !== 'butterlore' && x.url)).map((x) => `<li><a href="${esc(x.url)}" style="--c:${esc(x.color || '#888')}"><span class="ic" aria-hidden="true">${esc(x.emoji || '')}${x.icon ? `<img src="${esc(x.icon.replace('https://brunchlore.com', ''))}" alt="" width="56" height="56" loading="lazy">` : ''}</span><b>${esc(x.name)}</b><small>${esc(x.blurb || '')}</small><small class="st">${x.status === 'live' ? 'Out now' : 'App coming soon'}</small></a></li>`).join('');
+    box.parentNode.querySelectorAll('.nudge').forEach((b) => { b.style.visibility = box.scrollWidth > box.clientWidth + 4 ? '' : 'hidden'; });
+    box.querySelectorAll('img').forEach((i) => i.addEventListener('error', () => i.remove())); // without a connection the emoji stays
+  };
   const loadSpread = () => { if (SPREAD) return fillSpread(); fetch('/spread.json').then((r) => r.json()).then((d) => { SPREAD = d.items || []; fillSpread(); }).catch(() => {}); };
   acts.hometime = (el) => { setSetting('homeTime', el.dataset.v); draw(true); };
 
