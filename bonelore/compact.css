@@ -449,3 +449,5 @@ details.fold .fold-all{margin:2px 18px 6px}
 @media screen and (max-width:359px){.ask>.row .btn{white-space:normal;min-width:0}}
 
 @media screen and (max-width:379px){.ask>.row .btn{font-size:.8rem;padding:10px 5px}.bigtext .ask>.row .btn{font-size:.88rem}}
+/* The narrowest phones: the greeting takes four lines, so its picture grows with it instead of cutting off the first one. */
+@media screen and (max-width:359px){#v-solve>.banner.home{height:auto;min-height:92px}#v-solve>.banner.home .tiles{position:absolute;inset:0}#v-solve>.banner.home .btext{position:relative;inset:auto;padding:10px 16px 11px}#v-solve>.banner.home .btitle{margin-top:0}#v-solve>.banner.home .btext>:first-child:not(.btitle){display:none}}
