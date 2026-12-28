@@ -9,7 +9,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{f
 @media(max-width:17.5em){
 .bl-bar.bl-bar{height:auto;min-height:44px;flex-wrap:wrap;line-height:1.2}.bl-bar.bl-bar .bl-home{height:auto;min-height:44px}.bl-bar.bl-bar .bl-view{margin-left:auto;border-radius:22px}.bl-bar.bl-bar .bl-view a{display:grid;place-items:center;height:auto;min-height:44px;line-height:1.1}
 h1,h2,h3,p,b,small,a,summary{overflow-wrap:anywhere}
-.scr.scr :is(h1,h2){font-size:min(1.9375rem,13vw);line-height:1.15}.scr br{display:none}
+.scr.scr :is(h1,h2){font-size:min(1.9375rem,13vw);line-height:1.15}.scr br{display:none}.scr .btn{white-space:normal;text-align:center}
 .demo .modes,.scr .cards,main.rows.rows,.hero.hero .in,.demo .pk.pk{grid-template-columns:minmax(0,1fr)}.hero .in img{display:none}.hero.hero h1{font-size:min(2.3rem,15vw)}
 .r .em.em{width:auto}.r .tx.tx :is(b,small){white-space:normal;overflow:visible;-webkit-line-clamp:none}.demo .ck,.vid .ck{align-items:flex-start}.egg.egg{line-height:1.3}
 main{padding-bottom:7.5rem}.tabbar.tabbar{height:auto;min-height:60px;width:calc(100vw - 16px)}.tabbar a{white-space:normal;text-align:center;font-size:min(.6875rem,5vw)}.legal{margin-top:-6.5rem;padding-bottom:7.5rem}
