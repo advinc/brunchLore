@@ -31,3 +31,4 @@ html:has(.cv){background:#ffd54a}html:has(.cv[data-tab=video]){background:#2b262
 @media(forced-colors:active){.tabbar{border:1px solid}.tabbar a[aria-current]{outline:3px solid Highlight;outline-offset:-3px}}
 @media(prefers-reduced-motion:reduce){.cv,.tabbar::before{transition:none}}
 @media print{.tabbar{display:none}}
+main.op .foldh>div{max-height:none}
