@@ -2,7 +2,7 @@
 // A room is a function that draws into a box. Boxes are <div data-room="passport"> on the page, or sheets opened by #grade and so on.
 // Everything a family writes is kept in this browser (localStorage "bowerlore.family"), in the same shape as the app's own file. It is not sent anywhere.
 (() => {
-  const BASE = new URL('..', document.currentScript.src).href, V = '?v=2';
+  const BASE = new URL('..', document.currentScript.src).href, V = '?v=3';
   const FILES = { tools: 'toolbox clock timer compass sundial ruler protractor calculator', wonders: 'wonders', weather: 'outside week', rooms: 'home passport children grade objective states practice yardlore page species table recipe lorebook said jokes yours', more: 'ask sources safety install welcome' };
   const fileOf = {}; for (const f in FILES) FILES[f].split(' ').forEach(r => fileOf[r] = f);
   const rooms = {}, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -168,7 +168,8 @@
   // With very large words the tab bar scrolls sideways: keep the open page's tab in sight.
   const showTab = () => setTimeout(() => { const bar = document.querySelector('.tight .tabbar, .tight .tabs'), a = bar && bar.querySelector('[aria-current]'); if (a) bar.scrollLeft = a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2; }, 60);
   addEventListener('hashchange', showTab); addEventListener('load', showTab);
-  addEventListener('load', () => { if (installed && !read('welcomed', 0) && !location.hash && !localStorage.getItem('bowerlore.family')) go('welcome'); });
+  // The very first visit opens the welcome, once. A link to one page goes straight to that page, and nothing opens where the browser cannot remember that it did.
+  addEventListener('load', () => { if (location.hash || read('welcomed', 0) || localStorage.getItem('bowerlore.family')) return; try { localStorage.setItem('bowerlore.welcomed', '1'); } catch (e) { return; } go('welcome'); });
 
   /* ---- the last web link that was opened, only until the page closes, so a broken one can be reported in one tap ---- */
   let lastLink = '';
