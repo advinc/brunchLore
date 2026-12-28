@@ -1,5 +1,5 @@
 /* Lore Plus on the web: the same free amounts and the same plans as the iPhone apps, paid through Stripe.
-   Used by BloomLore, the ButterLore kitchen, BricoLore, BowerLore, BodyLore, b’ironyLore and BrunchLore.
+   Used by BloomLore, the ButterLore kitchen, BricoLore, BowerLore, BodyLore, b’ironyLore, BeatLore and BrunchLore.
 
    How it works
    - Counts and the unlock stay in this browser. What a person types, plants, cooks or reads is never sent.
@@ -56,6 +56,13 @@
       plans: [
         { id: 'monthly', price: '$2.99', per: 'a month', buy: 'https://buy.stripe.com/4gMfZjapy8wDh2KfAq8so0o' },
         { id: 'yearly', price: '$19.99', per: 'a year', buy: 'https://buy.stripe.com/cNiaEZgNW28f3bUewm8so0p' }] },
+    // BeatLore's page can't reach the network, so it keeps its own copy of these plans (beatlore/index.html). Prices and links go in both.
+    beatlore: { name: 'BeatLore', emoji: '🎶', home: '/beatlore/',
+      perks: ['Save as many videos and songs as you like', 'Play every game and contest as often as you like', 'Print all the sheet music you want', 'Keep every hum and every routine'],
+      free: 'BeatLore is free to use with limits: 3 saved videos, 3 saved songs and 3 printed pages a month, and a few games a day.',
+      plans: [
+        { id: 'monthly', price: '$12.99', per: 'a month', buy: 'https://buy.stripe.com/eVq3cxfJScMT7sa2NE8so0A' },
+        { id: 'yearly', price: '$99', per: 'a year', trial: '14 days', buy: 'https://buy.stripe.com/dRm7sN1T29AHfYG5ZQ8so0z' }] },
     brunchlore: { name: 'Bottomless Trivia', emoji: '🥂', home: '/trivia/play/',
       perks: ['Unlimited rounds, any time', 'Pick your topic, era and place'],
       free: 'Every BrunchLore card, the daily round and friends’ challenges are always free.',

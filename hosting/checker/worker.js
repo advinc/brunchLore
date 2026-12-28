@@ -7,7 +7,7 @@
 
    Needs one secret, STRIPE_KEY: a RESTRICTED Stripe key with read access to Checkout Sessions, Subscriptions
    and Charges/PaymentIntents only. It can't move money. Paste it in Cloudflare, never in a chat or a file. */
-const APPS = ['bonelore', 'bloomlore', 'butterlore', 'brunchlore', 'bricolore', 'bowerlore', 'bodylore', 'bironylore', 'bundle1', 'bundle2', 'bundle3'];
+const APPS = ['bonelore', 'bloomlore', 'butterlore', 'brunchlore', 'bricolore', 'bowerlore', 'bodylore', 'bironylore', 'beatlore', 'bundle1', 'bundle2', 'bundle3'];
 const DAY = 864e5;
 const ORIGINS = ['https://brunchlore.com', 'https://www.brunchlore.com'];
 
