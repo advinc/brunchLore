@@ -32,4 +32,4 @@ main.rows:has(>[open])>.star:not([open]) .em.ph{flex:none;min-width:36px;max-wid
 main.rows>.star[open] .em.ph{flex:none;min-width:42px;height:42px;margin:0}
 .play .fold1.wrow>summary small{flex:none;min-width:1.6em;text-align:right}.play .fold1.wrow>summary b{flex:1;min-width:0}
 .in .play .wrow,.in [data-play] .wrow{border:0;background:none;padding:0;margin:0 0 8px}
-.who{grid-template-columns:minmax(0,1fr)}.who>*{overflow-wrap:anywhere;min-width:0}
+.who{grid-template-columns:minmax(0,1fr)}.who>*{overflow-wrap:anywhere;min-width:0}.who .btn{white-space:normal;height:auto;max-width:100%}
