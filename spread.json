@@ -17,6 +17,7 @@ permalink: /spread.json
       "icon_dark": {% if s.icon_dark %}{{ s.icon_dark | absolute_url | jsonify }}{% else %}null{% endif %},
       "blurb": {{ s.blurb | jsonify }},
       "url": {% if s.url and s.url != "" %}{% if s.url contains "://" %}{{ s.url | jsonify }}{% else %}{{ s.url | absolute_url | jsonify }}{% endif %}{% else %}null{% endif %},
+      "page": {{ s.page | jsonify }},
       "status": {{ s.status | jsonify }}
     }{% unless forloop.last %},{% endunless %}{% endfor %}
   ]
