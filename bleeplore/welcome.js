@@ -3,7 +3,7 @@
    Each step is a card in the page itself, just above the part it talks about, so it never covers anything at any text size,
    and the keyboard and screen readers go from the card straight on to that part. */
 (() => {
-  const KEY = 'bleeplore.welcome', $ = (s, el = document) => el.querySelector(s), folds = !$('.tabbar'), openers = document.querySelectorAll('[data-welcome]');
+  const KEY = 'bleeplore.welcome', $ = (s, el = document) => el.querySelector(s), folds = !!$('.rows'), openers = document.querySelectorAll('[data-welcome]');
   const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(Boolean)); return e; };
   const button = (text, cls, onclick) => el('button', { type: 'button', className: cls, textContent: text, onclick });
   // `at` is the tab or row to open, `above` is where the card goes, `on` is what gets the ring, `show` does the step for you and returns what happened.
@@ -16,7 +16,7 @@
       show: () => { const was = $('#try [name=own]').value; if (was !== 'Monday') { type('Monday'); undo.push(() => { if ($('#try [name=own]').value === 'Monday') type(was); }); } look(-1); return 'Monday is swapped in the last message.'; } },
     { at: '#video', above: folds ? '#video .player' : '#video .vid', on: '#video .player', title: 'See a video bleep', text: 'On YouTube, BleepLore mutes the sound just for the curse word. Play this pretend cooking show to see it. It makes a small pop, and you can turn that off.',
       show: () => { $('#video .play').click(); return 'The example is playing.'; } },
-    { at: folds ? '' : '#extras', above: folds ? 'main' : '#extras .cards', on: folds ? 'main' : '#extras .cards', title: 'Look at the extras', text: 'There is a swear jar, a family PIN, word packs and more. They are all free, except Plus. Tap one to read about it.' },
+    { at: '#extras', above: folds ? '#extras .subs' : '#extras .cards', on: folds ? '#extras .subs' : '#extras .cards', title: 'Look at the extras', text: 'There is a swear jar, a family PIN, word packs and more. They are all free, except Plus. Tap one to read about it.' },
     { at: '#get', above: folds ? '#get .two' : '#get .getit', on: '#get .two', title: 'Get BleepLore', text: 'It is free on the App Store for iPhone and iPad, and it is coming soon to Chrome. To see this walkthrough again, use the ? button at the top of the page.' },
   ];
   const look = n => [...document.querySelectorAll('#try .msg')].at(n).scrollIntoView({ block: 'nearest' });
@@ -44,7 +44,7 @@
     card.addEventListener('keydown', e => { if (e.key === 'Escape') stop(true); });
     $(s.above).before(card); $(s.on).classList.add('wk-on');
     // Both views open what the address names when they hear popstate. replaceState keeps the steps out of the Back button.
-    if (location.hash !== s.at) { history.replaceState(null, '', s.at || location.pathname + location.search); dispatchEvent(new PopStateEvent('popstate')); }
+    if (location.hash !== s.at) { history.replaceState(null, '', s.at); dispatchEvent(new PopStateEvent('popstate')); }
     let tries = 0; const mine = card;
     const land = () => { // Classic changes tabs a moment later, so wait until the card is on the screen.
       moving = 0; if (card !== mine) return;
