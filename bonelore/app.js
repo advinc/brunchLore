@@ -68,7 +68,7 @@
   const views = ['solve', 'practice', 'watch', 'subjects', 'calculators', 'wonders', 'game', 'research', 'more', 'crossroads'];
   const IN_MORE = ['watch', 'subjects', 'wonders', 'research']; // on a phone these open from the More tab
   function route() {
-    const raw = decodeURIComponent(location.hash.slice(1));
+    let raw = location.hash.slice(1); try { raw = decodeURIComponent(raw); } catch (e) { /* a link with a bare % sign, such as #solve=15% of 80 */ }
     let [v, arg] = raw.split(/=(.*)/s);
     if (v === 'welcome') { openWelcome(); history.replaceState(null, '', '#solve'); v = 'solve'; arg = ''; }
     if (!views.includes(v)) v = 'solve';
@@ -751,7 +751,7 @@
       }
       const { data } = await ocrWorker.recognize(file);
       showPhotoText(cleanOcr(data.text), 'on this device');
-    } catch (e) { box.innerHTML = ''; box.append(h('p', { class: 'small no' }, 'The photo reader couldn\'t start in this browser. You can still type the problem in.')); }
+    } catch (e) { box.innerHTML = ''; box.append(h('p', { class: 'small no' }, navigator.onLine === false ? 'The photo reader needs a connection the first time. Connect once and it stays on this device, or type the problem in.' : 'The photo reader couldn\'t start in this browser. You can still type the problem in.')); }
   }
   $('#photoBtn').addEventListener('click', () => {
     const bridge = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.bonelore;

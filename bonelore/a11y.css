@@ -83,3 +83,21 @@ html.a11y-keys details.fold>summary:focus-visible,html.a11y-keys .steps :focus-v
 #out p,#out code{overflow-wrap:break-word}
 /* Long file names in the picture credits wrap too. */
 #v-crossroads details a{overflow-wrap:break-word;word-break:break-word}
+/* Larger text on a phone: the whole answer shows above the print button's row, the problem box keeps its line, and icons keep their own column. */
+@media screen{
+  .bigtext #out .answer.answer:not(#x){grid-template-columns:minmax(0,1fr) auto}.bigtext #out .answer.answer .v{grid-column:1/-1;grid-row:2}
+  .bigtext #v-solve:has(#out>*) .ask textarea:not(#x){height:calc(1.6em + 22px);min-height:48px}
+  .bigtext .morelist .card:not(#x){grid-template-columns:auto minmax(0,1fr)}
+  .bigtext .tool .m{overflow-x:auto}.hugetext :is(#subjPick,#watchPick)>summary{flex-wrap:wrap}.hugetext :is(#subjPick,#watchPick)>summary>span.muted{flex:1 1 100%}
+  .hugetext #v-solve:has(#out>*) .keys:not(#x){display:none!important}.a11y-tight #v-solve:has(#out>*) .ask textarea:not(#x):not(#y){height:calc(3.2em + 22px)}
+  .hugetext .hub.hub:not(#x):not(#y):not(#z) a:not(#x):not(#y){font-size:1rem!important}
+  .hugetext #v-solve:has(#out>*) .ask:not(#x):not(#y){display:block}.hugetext #v-solve:has(#out>*) .ask .row:not(#x){margin-top:10px}
+}
+@media screen and (max-width:759px){
+  .bigtext .tabs a[data-v]:not(#x){font-size:calc(11.2px*min(var(--fs),1.15))}
+}
+/* A phone zoomed to 200% or more */
+@media screen and (max-width:299px){
+  .a11y-tight .tabs{position:static;flex-wrap:wrap}.a11y-tight .tabs a:not(#x){flex:1 0 32%}
+  .a11y-tight .bl-bar .bl-view{margin-left:8px;margin-bottom:6px}.a11y-tight main{padding-bottom:24px}
+}

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>/* Android: follow the text size chosen in the phone's settings (a11y.js sizes the page with it). */ if (/Android/.test(navigator.userAgent)) document.write('<meta name="text-scale" content="scale">');</script>
 <title>BoneLore: The bone that counts. Step-by-step math, free and private</title>
 <meta name="description" content="Type any math problem and see it solved step by step, with links to matching problems in free OpenStax textbooks. Practice side by side, watch free videos, and learn your graphing calculator.">
 <link rel="canonical" href="https://brunchlore.com/bonelore/">
@@ -19,7 +20,7 @@
 <meta name="apple-mobile-web-app-title" content="BoneLore">
 <link rel="stylesheet" href="lib/katex.min.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="compact.css?v=6">
-<link rel="stylesheet" href="a11y.css?v=3">
+<link rel="stylesheet" href="a11y.css?v=4">
 <meta property="og:url" content="https://brunchlore.com/bonelore/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BrunchLore">
@@ -234,7 +235,7 @@
 /* The page shows first, then the math engine loads, in order. A tap that comes in early is kept in the address and answered as soon as it is ready. */
 (function () {
   document.getElementById('go').onclick = function () { var q = document.getElementById('q').value.trim(); if (q && !window.BL_READY) location.hash = 'solve=' + encodeURIComponent(q); };
-  var files = ['lib/math.js', 'lib/katex.min.js', 'a11y.js?v=2', 'engine.js?v=22', 'data-books.js?v=22', 'data-content.js?v=22', 'data-wonders.js?v=21', 'img/people/list.js', 'crossroads.js?v=21', 'wonders.js?v=22', 'premium.js?v=23', 'data-game.js?v=21', 'game.js?v=25', 'data-daily.js?v=21', 'home-compact.js?v=4', 'app.js?v=28'];
+  var files = ['lib/math.js', 'lib/katex.min.js', 'a11y.js?v=3', 'engine.js?v=22', 'data-books.js?v=22', 'data-content.js?v=22', 'data-wonders.js?v=21', 'img/people/list.js', 'crossroads.js?v=21', 'wonders.js?v=22', 'premium.js?v=23', 'data-game.js?v=21', 'game.js?v=25', 'data-daily.js?v=21', 'home-compact.js?v=4', 'app.js?v=29'];
   function load() { files.forEach(function (f) { var s = document.createElement('script'); s.src = f; s.async = false; document.body.appendChild(s); }); }
   requestAnimationFrame(function () { setTimeout(load, location.hash.length > 1 ? 0 : 60); });
 })();
