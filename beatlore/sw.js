@@ -1,6 +1,6 @@
 // Keeps BeatLore on the device. The page itself is kept at once; a big part is kept the first time it's used, or all of them when someone asks.
 // It only ever answers for BeatLore's own files.
-const V='df54923b3c',FILES=["./","app.webmanifest","icon-180.png","icon-192.png","icon-512.png","icon-maskable-512.png","parts/loader-5eb3dd0b2e.js","parts/wasm-d139d1dc5c.js","parts/model-bde5691394.js","parts/words-a9eb1c96b6.js","parts/dancer-2a94c9fe79.js","parts/real-3d1aeae028.js","parts/eyes-a9eb3bf8e7.js"],NAME='beatlore-'+V,HOME=new URL('./',self.registration.scope).href,url=f=>new URL(f,HOME).href,ALL=url('kept-all');
+const V='12e44ee070',FILES=["./","app.webmanifest","icon-180.png","icon-192.png","icon-512.png","icon-maskable-512.png","parts/loader-5eb3dd0b2e.js","parts/wasm-d139d1dc5c.js","parts/model-bde5691394.js","parts/words-a9eb1c96b6.js","parts/dancer-2a94c9fe79.js","parts/real-3d1aeae028.js","parts/eyes-e159b90828.js"],NAME='beatlore-'+V,HOME=new URL('./',self.registration.scope).href,url=f=>new URL(f,HOME).href,ALL=url('kept-all');
 const mine=new Set(FILES.map(url)),big=f=>f.startsWith('parts/'),small=FILES.filter(f=>!big(f)),parts=FILES.filter(big);
 const full=async c=>{for(const f of parts)if(!await c.match(url(f)))return false;return true};
 async function keep(c,tell=()=>{}){let n=0;for(const f of parts){if(!await c.match(url(f)))await c.add(f);tell({n:Math.round(++n/parts.length*100)})}await c.put(ALL,new Response('1'))}
