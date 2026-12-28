@@ -10,3 +10,5 @@ export const board = location.hostname === "brunchlore.com" || location.protocol
 
 // The iPhone, iPad and Mac app keeps its own copy, so it works with no connection.
 export const feed = globalThis.ironyApp ? "/feed.json" : "https://brunchlore.com/feed.json";
+// The Safari extension brings the cards that shipped with the app, for when brunchlore.com can't be reached.
+export const spare = location.protocol === "safari-web-extension:" ? "/feed.json" : null;
