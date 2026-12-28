@@ -17,16 +17,16 @@
 <meta name="claude:search" content="BeforeLore is a general project planning app for organizing your life and work, built on standard project management methods. It is not affiliated with or endorsed by PMI or its exams. It leads a first-timer through one project in 12 small steps, then builds a portfolio toward the PMP® exam, with a CAPM® exam section beside it and links to free practice on other websites. A person adds tickets, moves them along a kitchen order rail, plans backwards from a big day, and works through the Six Sigma DMAIC steps in plain English. It has a board, list, calendar, timeline, control chart, budget and a project story. It looks like a drawing on graph paper, blue by day and green in the dark, with a ruler, protractor, tape measure, level and dividers.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-:root{color-scheme:dark;--bg:#123F7A;--deep:#0C2F5E;--grid:#2F64AB;--line:#5E8AC4;--edge:#A9C8F0;--sub:#C6D9F3;--dk:#0F2547;--mint:#8FE0BB;--link:#CFE3FF;--ink:#FFFFFF;--soft:var(--deep);--card:var(--bg);--acc:#FFD84D;--hot:#FFC2B8;--cor:#FF6A57;--bf:'Hanken Grotesk',Arial,sans-serif;--bc:'Josefin Sans','Hanken Grotesk',Arial,sans-serif;--cp:var(--bf)}
+:root{color-scheme:dark;--bg:#123F7A;--deep:#0C2F5E;--grid:#2F64AB;--line:#5E8AC4;--edge:#A9C8F0;--sub:#D6E5F8;--dk:#0F2547;--mint:#8FE0BB;--link:#CFE3FF;--ink:#FFFFFF;--soft:var(--deep);--card:var(--bg);--acc:#FFD84D;--hot:#FFC2B8;--cor:#FF6A57;--ph:#AFC3E0;--bf:'Hanken Grotesk',Arial,sans-serif;--bc:'Josefin Sans','Hanken Grotesk',Arial,sans-serif;--cp:var(--bf)}
 /* blue by day, green by night */
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0B2C20;--deep:#071E15;--grid:#1E5B44;--line:#3F7A60;--edge:#93D1B3;--sub:#BFDCCD;--dk:#0B2418;--mint:#8EC9F2;--link:#BFEBD3}}
-:root[data-theme=dark]{--bg:#0B2C20;--deep:#071E15;--grid:#1E5B44;--line:#3F7A60;--edge:#93D1B3;--sub:#BFDCCD;--dk:#0B2418;--mint:#8EC9F2;--link:#BFEBD3}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0B2C20;--deep:#071E15;--grid:#1E5B44;--line:#3F7A60;--edge:#93D1B3;--sub:#BFDCCD;--dk:#0B2418;--mint:#8EC9F2;--link:#BFEBD3;--ph:#A3C2B2}}
+:root[data-theme=dark]{--bg:#0B2C20;--deep:#071E15;--grid:#1E5B44;--line:#3F7A60;--edge:#93D1B3;--sub:#BFDCCD;--dk:#0B2418;--mint:#8EC9F2;--link:#BFEBD3;--ph:#A3C2B2}
 :root{font-size:calc(100%*var(--ts,1))}*{box-sizing:border-box;min-width:0}
 body{margin:0;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/100% 18px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/18px 100%,var(--bg);color:var(--ink);font:1rem/1.5 var(--bf);overflow-x:clip}
 h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--bc);line-height:1.05}
 h2{font-size:2.125rem}h3{font-size:1.4375rem}
 a{color:var(--link)}small,.sub{color:var(--sub);font-size:0.875rem}
-button,input,select,textarea{font:inherit;color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}input,textarea{caret-color:var(--acc)}::placeholder{color:var(--ph);opacity:1}
 button{cursor:pointer;min-height:44px;padding:8px 16px;border:1.5px solid var(--edge);font-weight:600;border-radius:0}
 button{background:var(--bg)}button.go{background:var(--acc);border-color:var(--acc);color:var(--dk);font-weight:700}button.go:hover{background:#FFE78F}
 button.mini{border-width:1px;border-color:var(--line);padding:6px 12px;font-size:0.875rem}
@@ -110,7 +110,7 @@ nav .tog{margin-left:auto;font:600 0.9375rem var(--bf);text-decoration:underline
 @media(max-width:420px){nav button{padding:8px 9px}nav .tog{padding-inline:8px 2px}}
 #guide,.narrow{max-width:720px;margin:0 auto}#guide h2{font-size:clamp(2.125rem,6vw,3.125rem);margin:4px 0 10px;outline:0}.why{font-size:1.1875rem;max-width:58ch}
 .stg{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 18px;padding:0}.stg li{flex:1 1 auto;border-bottom:6px solid var(--line);font:700 1.3125rem/1.1 var(--bc);padding:4px 2px 8px;color:var(--sub)}.stg li.ok{border-color:var(--mint)}.stg li[aria-current]{border-color:var(--acc);color:var(--ink)}
-.gb1{display:grid;gap:18px;margin:24px 0}.gb1 label{font-size:1.0625rem}.gb1 textarea{min-height:104px}.gb1 :disabled{opacity:1;cursor:default}.gb1 button:disabled{opacity:.55}
+.gb1{display:grid;gap:18px;margin:24px 0}.gb1 label{font-size:1.0625rem}.gb1 textarea{min-height:104px}.gb1 :disabled{opacity:1;cursor:default}.gb1 button:disabled{opacity:.75;border-style:dashed}
 .gnav{margin-bottom:28px}.gnav .go{min-width:170px;min-height:52px;font-size:1.1875rem}.plain{border-color:transparent;text-decoration:underline;text-underline-offset:3px}
 .sam{border:2px dashed var(--line);padding:14px 16px;margin-bottom:14px}.sam p{font:1.0625rem/1.45 var(--cp);margin-top:4px}
 #gerr{color:var(--hot);font-weight:700;margin-top:14px;outline:0}
@@ -175,7 +175,7 @@ button.mic{position:absolute;right:1px;top:50%;transform:translateY(-50%);width:
 .s-q .gb1{display:contents}.s-q .gb1 label,.s-q label{font-size:.9375rem}.s-q textarea,.s-q .gb1 textarea{min-height:0;height:4.9em;resize:none;line-height:1.35}
 .s-two{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:end}.s-three{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;align-items:end}
 .s-ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.s-ops.o2{grid-template-columns:1fr 1fr}.s-ops button{min-height:52px;padding:6px 8px;line-height:1.15;border:1px solid var(--edge);background:var(--bg);overflow-wrap:anywhere}.s-ops small{display:block;font-weight:500}.s-ops [aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
-.s-pg{display:flex;align-items:center;justify-content:space-between;gap:10px}.s-pg button{border:1px solid var(--edge)}.s-pg button:disabled{opacity:.5;cursor:default}
+.s-pg{display:flex;align-items:center;justify-content:space-between;gap:10px}.s-pg button{border:1px solid var(--edge)}.s-pg button:disabled{opacity:.75;border-style:dashed;cursor:default}
 .s-nx{margin-top:auto;padding-top:2px;display:flex;flex-wrap:wrap;gap:8px}.s-nx .go{flex:1;min-height:50px;font-size:1.125rem}.s-nx button:not(.go){border:1px solid var(--edge)}
 .s-q .li{padding:3px 0;line-height:1.2}.s-q form.row{gap:8px}.s-q form.row .lv{flex:1 1 7.5rem}.s-q form.row select{flex:1 1 7.5rem}.s-q form.row:has(.lv~.lv)>:first-child{flex-basis:100%}.s-q label.tick{line-height:1.2;font-weight:500}
 [data-look=steps] #dlg{padding:12px 16px 16px}
@@ -872,7 +872,7 @@ const PL={
 Project:{sub:'One question at a time',bar:STG.map(x=>x[0]),q:[0],more:()=>[
  ['Start another project','Name it, and pick what kind it is.',()=>'<button class="go" data-do="another">Start another project</button>'],
  ['All your projects','Open one, or compare them.',()=>pages('projs',Object.values(S.projects),4,a=>ops(a.map(x=>{const t=T(x.id),l=t.filter(late).length;return[x.name,`data-proj="${x.id}"`,x.id===pid,`${t.filter(y=>y.st==='out').length} of ${t.length} out${l?`, ${l} late`:''}`]}),'o2')),()=>barsP(Object.values(S.projects).slice(0,5).map(x=>{const t=T(x.id);return[x.name,t.filter(y=>y.st==='out').length,t.length||1]}))],
- ['See all 12 steps','Go back to any step you have reached.',()=>{const far=sample?11:Math.max(num(P().far),gStep());return pages('all12',G.map((g,i)=>i),6,a=>`<div class="s-ops o2">${a.map(i=>`<button data-gostep="${i}"${i>far?' disabled style="opacity:.6"':''} aria-pressed="${i===gStep()}">${i===8?'Do the jobs, one at a time':call(G[i].t)}</button>`).join('')}</div>`)}],
+ ['See all 12 steps','Go back to any step you have reached.',()=>{const far=sample?11:Math.max(num(P().far),gStep());return pages('all12',G.map((g,i)=>i),6,a=>`<div class="s-ops o2">${a.map(i=>`<button data-gostep="${i}"${i>far?' disabled style="opacity:.75;border-style:dashed"':''} aria-pressed="${i===gStep()}">${i===8?'Do the jobs, one at a time':call(G[i].t)}</button>`).join('')}</div>`)}],
  ['What Sam wrote','Sam runs a made-up pancake stall.',()=>`<p>On the exam, step ${gStep()+1} is called: <b>${G[gStep()].x}</b></p><div class="s-two"><button data-do="welcome">Show the three welcome cards</button>${sample?'':'<button data-do="see">Look through Sam’s project</button>'}</div>`,()=>slip('Sam’s answer, step '+(gStep()+1),esc(call(G[gStep()].t)),`<div>${G[gStep()].s||'Sam kept a copy of the finished record.'}</div>`)],
  ['Write up a past project','For something you already led.',()=>'<button class="go" data-do="past">Write one up</button>'],
  ['Notes','Kept with this project.',()=>pages('docs',P().docs||[],1,(a,i)=>a.map(x=>`<label>${esc(x.t)}<textarea id="doc-${i}" data-f="docs.${i}.b">${esc(x.b)}</textarea></label><div>${del('docs',i,x.t)}</div>`).join(''),'note')+adder('docs',[{n:'t',l:'Title of a new note'}],'Add')]]},
