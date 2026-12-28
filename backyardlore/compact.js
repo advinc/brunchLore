@@ -1,13 +1,17 @@
 /* Saved-data keys keep the old 'beastlore.' name, so visitors don't lose their sightings. */
 /* BackyardLore on the web: the app's five tabs as a hash-routed page.
-   Sightings live in this browser's localStorage only. Nothing is sent anywhere. */
+   Sightings live in this browser only: the words in localStorage, new photos in IndexedDB. Nothing is sent anywhere.
+   The other games, badges, Ask and About are in extras.js. */
 (() => {
 'use strict';
 const BASE = new URL('.', document.currentScript && document.currentScript.src ? document.currentScript.src : location.href).href;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const smooth = () => matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
 const main = $('#main'), nbEl = $('#nb'), tabsEl = $('#tabs');
-let G, L, CR, A, S;
+let G, L, CR, A, S, X;
+const st = { q: '', cat: '', ans: [] };
+const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
 const TABS = [
   ['home', '⌂', 'Home', '#/'],
@@ -30,27 +34,59 @@ const trackImg = id => `${BASE}img/tracks/${id}.jpg`;
 const KEY = 'beastlore.sightings', BEST = 'beastlore.tracks.best';
 const store = {
   get() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } },
-  set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch { toast('This browser could not save. Try a smaller photo.'); return false; } },
+  set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch { toast('This browser could not save that. Its storage may be full.'); return false; } },
 };
 const best = { get: () => +(localStorage.getItem(BEST) || 0), set: v => { try { localStorage.setItem(BEST, v); } catch {} } };
 
+// Photos of sightings are kept in IndexedDB, which has far more room than localStorage. Older sightings keep their photo in s.img.
+const pics = new Map();
+let picDB = null;
+const openPics = () => new Promise(ok => {
+  try {
+    const q = indexedDB.open('backyardlore', 1);
+    q.onupgradeneeded = () => q.result.createObjectStore('photos');
+    q.onerror = q.onblocked = () => ok();
+    q.onsuccess = () => { picDB = q.result; const c = picDB.transaction('photos').objectStore('photos').openCursor();
+      c.onerror = () => ok(); c.onsuccess = () => { const k = c.result; if (!k) return ok(); pics.set(k.key, URL.createObjectURL(new Blob([k.value], { type: 'image/jpeg' }))); k.continue(); }; };
+  } catch { ok(); }
+});
+const putPic = async (id, blob) => { // true when the photo is safely stored; with no blob, the photo is removed
+  if (!picDB) return false;
+  const bytes = blob && await blob.arrayBuffer(); // plain bytes, because a private window in Safari can't store a blob
+  return new Promise(ok => {
+  try { const t = picDB.transaction('photos', 'readwrite'), o = t.objectStore('photos'); bytes ? o.put(bytes, id) : o.delete(id);
+    t.oncomplete = () => { if (pics.has(id)) URL.revokeObjectURL(pics.get(id)); if (blob) pics.set(id, URL.createObjectURL(blob)); else pics.delete(id); ok(true); };
+    t.onerror = t.onabort = () => ok(false);
+  } catch { ok(false); }
+  });
+};
+const imgOf = s => s.img || pics.get(s.id) || '';
+const placeOf = s => s.place === 'No place noted' ? '' : s.place;
+
 /* ---------- small helpers ---------- */
-const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2000); };
-const card = (t, body, o = {}) => `<section class="card ${o.f ? 'f' : ''} ${o.w ? 'w' : ''}"><button class="h" aria-expanded="${!o.f}">${esc(t)}<span aria-hidden="true">⌄</span></button><div class="cb">${body}</div></section>`;
+const toast = (t, ms = 5000) => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), ms); };
+const say = t => { $('#say').textContent = t; };
+// Deleting takes two presses. The second can come at any time; moving away from the button cancels it.
+const sure = (b, label, act) => { if (b.dataset.armed) return act(); b.dataset.armed = 1; b.textContent = 'Press again to delete'; say('Press again to delete'); b.addEventListener('blur', () => { delete b.dataset.armed; b.textContent = label; }, { once: true }); };
+function sheet(title, html) { $('#dlgT').textContent = title; $('#dlgB').innerHTML = html; const d = $('#dlg'); if (!d.open) d.showModal(); d.scrollTop = 0; }
+// A card that turns over. The side facing away is inert, so it can't be reached by touch reader or keyboard.
+const flip = (cls, name, front, behind) => `<div class="flip ${cls}"><div class="in"><div class="fa">${front}<button class="hint" data-flip aria-label="Turn over: ${esc(name)}">Turn over</button></div><div class="ba" inert>${behind}<button class="lnk" data-flip aria-label="Turn back: ${esc(name)}">Turn back</button></div></div></div>`;
+const card = (t, body, o = {}) => `<section class="card ${o.f ? 'f' : ''} ${o.w ? 'w' : ''}"><h2 class="ch"><button class="h" aria-expanded="${!o.f}">${esc(t)}<span aria-hidden="true">⌄</span></button></h2><div class="cb">${body}</div></section>`;
 const pill = a => a.origin === 'invasive' ? '<span class="pill inv">INVASIVE</span>' : a.origin === 'introduced' ? '<span class="pill nn">NON-NATIVE</span>' : '<span class="pill">NATIVE</span>';
 const fact = (k, v) => `<div class="fact"><small>${esc(k)}</small>${esc(v)}</div>`;
 const ul = a => '<ul class="l">' + a.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>';
-const ext = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`;
+const ext = (url, label) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}<span aria-hidden="true"> ↗</span><span class="sr"> (opens a new tab)</span></a>`;
+const NGSS = '<p class="mut">*NGSS is a registered trademark of WestEd. Neither WestEd nor the lead states and partners that developed the Next Generation Science Standards were involved in the production of this app, and they do not endorse it.</p>';
 const fmtDate = t => new Date(t).toLocaleString([], { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
 const animal = id => A.find(a => a.id === id);
 const credit = id => { const c = CR.find(x => x.id === id); return c ? `<p class="credit">Photo: ${esc(c.artist)}, ${esc(c.license)}, ${ext(c.url, 'Wikimedia Commons')}</p>` : ''; };
-const today = () => A[Math.floor(Date.now() / 864e5) % A.length];
+const today = () => { const d = new Date(); return A[Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % A.length]; }; // a new animal at midnight where you are
 function nb(title, left = '', right = '') {
   nbEl.classList.toggle('sub', !!left);
-  nbEl.innerHTML = `<span>${left}</span><span class="t">${esc(title)}</span><span class="r">${right}</span>`;
+  nbEl.innerHTML = `<span>${left}</span>${st.view === 'home' ? `<span class="t">${esc(title)}</span>` : `<h1 class="t" tabindex="-1">${esc(title)}</h1>`}<span class="r">${right}</span>`;
 }
-const back = (href, label = 'Back') => `<a href="${href}">‹ ${esc(label)}</a>`;
-const foot = () => `<p class="foot"><b>On Android or a Chromebook? Use it right here in your browser, free.</b> ${CL ? 'Free iPhone, iPad and Apple Watch app coming soon to the App Store. ' : ''}BackyardLore is part of the BrunchLore™ family of Lore apps. It does not need an account, show ads or track you. <button class="lnk install" data-install>Install BackyardLore</button> <a href="/backyardlore/animals/">Animals A to Z</a> · <a href="${BASE}support/">Support</a> · <a href="${BASE}privacy/">Privacy</a></p>`;
+const back = (href, label = 'Back') => `<a href="${href}"><span aria-hidden="true">‹ </span><span class="sr">Back to </span>${esc(label)}</a>`;
+const foot = () => `<p class="foot"><b>On Android or a Chromebook? Use it right here in your browser, free.</b> ${CL ? 'Free iPhone, iPad and Apple Watch app coming soon to the App Store. ' : ''}BackyardLore is part of the BrunchLore™ family of Lore apps. It does not need an account, show ads or track you. <button class="lnk install" data-install>Install BackyardLore</button> <a href="#/ask">Ask</a> · <a href="#/about">About and photo credits</a> · <a href="/backyardlore/animals/">Animals A to Z</a> · <a href="${BASE}support/">Support</a> · <a href="${BASE}privacy/">Privacy</a></p>`;
 
 /* ---------- views ---------- */
 const V = {};
@@ -79,17 +115,17 @@ function wxCard() {
   const att = '<div class="att">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>. Your place goes to them only to fetch the forecast.</div>';
   if (!p || wxPlaces) {
     return `<div class="wx" id="wx"><small>FIELD WEATHER</small><div class="h2" style="color:#fff">What's it like out there?</div>
-      <p style="margin:2px 0 6px;color:#CFC6B4;font-size:14px">Set your place to see the weather and which animals are likely out.</p>
+      <p style="margin:2px 0 6px;color:#CFC6B4;font-size:0.875rem">Set your place to see the weather and which animals are likely out.</p>
       <form data-geo><input id="town" placeholder="Town or city, e.g. Tallahassee" autocomplete="address-level2" aria-label="Town or city"></form>
       <div class="places">${(wxPlaces || []).map((r, i) => `<button data-place="${i}">${esc(r.name)}${r.admin1 ? ', ' + esc(r.admin1) : ''} <span style="color:#9c927d">${esc(r.country || '')}</span></button>`).join('')}</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="gb" data-find>Find</button><button class="gl" data-locate>📍 Use my location</button></div>${att}</div>`;
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="gb" data-find>Find</button><button class="gl" data-locate><span aria-hidden="true">📍 </span>Use my location</button></div>${att}</div>`;
   }
   if (!w || w.place !== p.name) return `<div class="wx" id="wx"><small>FIELD WEATHER · ${esc(p.name.toUpperCase())}</small><p>Loading the weather…</p>${att}</div>`;
   const [ic, lab] = WMO(w.code);
   return `<div class="wx" id="wx"><small>FIELD WEATHER · ${esc(w.place.toUpperCase())}</small><span class="ic" aria-hidden="true">${ic}</span>
     <div class="tp">${Math.round(w.temp)}°</div><div style="font-weight:700">${lab}</div>
-    <div class="row2"><span>H ${Math.round(w.hi)}° · L ${Math.round(w.lo)}°</span><span>💨 ${Math.round(w.wind)} mph</span><span>💧 ${Math.round(w.hum)}%</span><span>🌅 ${hm(w.sunrise)}</span><span>🌇 ${hm(w.sunset)}</span></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="gb" data-logwx>＋ Log weather</button><button class="gl" data-chplace>Change place</button></div>${att}</div>`;
+    <div class="row2"><span>H ${Math.round(w.hi)}° · L ${Math.round(w.lo)}°</span>${[['💨', 'Wind', Math.round(w.wind) + ' mph'], ['💧', 'Humidity', Math.round(w.hum) + '%'], ['🌅', 'Sunrise', hm(w.sunrise)], ['🌇', 'Sunset', hm(w.sunset)]].map(([e, k, v]) => `<span><span aria-hidden="true">${e}</span><span class="sr">${k}</span> ${v}</span>`).join('')}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="gb" data-logwx><span aria-hidden="true">＋ </span>Log weather</button><button class="gl" data-chplace>Change place</button><button class="gl" data-wxoff>Turn off</button></div>${att}</div>`;
 }
 function spotting(w) {
   if (!w) return [];
@@ -105,7 +141,7 @@ function spotting(w) {
   const seen = new Set(); return out.filter(x => x.warn || (!seen.has(x.id) && seen.add(x.id))).slice(0, 5);
 }
 const ring = (v, max, label, shown) => { const r = 26, C = 2 * Math.PI * r, f = Math.max(0, Math.min(1, max ? v / max : 0));
-  return `<div class="ring"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}" fill="none" stroke="#EFE6D2" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="#C9A04A" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - f)}" transform="rotate(-90 32 32)"/><text x="32" y="38" text-anchor="middle">${shown ?? v}</text></svg>${label}</div>`; };
+  return `<div class="ring"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}" fill="none" stroke="#EFE6D2" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="#C9A04A" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - f)}" transform="rotate(-90 32 32)"/><text x="32" y="38" text-anchor="middle">${shown ?? v}</text></svg><span class="sr">${shown ?? v} </span>${label}</div>`; };
 
 V.home = () => {
   nb('BackyardLore');
@@ -113,19 +149,19 @@ V.home = () => {
   const species = new Set(log.map(s => s.aid).filter(Boolean)).size;
   const spots = spotting(w);
   const i = t.sections.idr;
-  return `<div class="planet" style="background-image:url('${BASE}img/planet.webp')"><small>PLANET BACKYARDLORE</small><div class="disp">Meet the neighbors <em>with tails.</em></div><p>The guide starts with Florida; more regions are coming.</p></div>
-  <div class="flip aotd" role="button" tabindex="0" data-flip aria-label="Animal of the day: ${esc(t.common)}. Select to flip."><div class="in">
-      <div class="fa"><img src="${photo(t.id)}" alt=""><span class="hint">Flip card</span><div><small>ANIMAL OF THE DAY</small><b>${esc(t.common)}</b><i>${esc(t.scientific)}</i></div></div>
-      <div class="ba"><small>QUICK FACTS</small><b> ${esc(t.common)}</b><p><b>Size:</b> ${esc(i.traits.size)}</p><p><b>Eats:</b> ${esc(i.traits.diet)}</p><p><b>Lives:</b> ${esc(i.traits.lifespan)}</p>
-        <a class="lnk" href="#/animal/${t.id}">Open the full page ›</a></div></div></div>
+  return `<div class="planet" style="background-image:url('${BASE}img/planet.webp')"><small>PLANET BACKYARDLORE</small><h1 class="disp" tabindex="-1">Meet the neighbors <em>with tails.</em></h1><p>The guide starts with Florida; more regions are coming.</p></div>
+  ${flip('aotd', t.common, `<img src="${photo(t.id)}" alt=""><div><small>ANIMAL OF THE DAY</small><b>${esc(t.common)}</b><i>${esc(t.scientific)}</i></div>`,
+    `<small>QUICK FACTS</small><b> ${esc(t.common)}</b><p><b>Size:</b> ${esc(i.traits.size)}</p><p><b>Eats:</b> ${esc(i.traits.diet)}</p><p><b>Lives:</b> ${esc(i.traits.lifespan)}</p><a class="lnk" href="#/animal/${t.id}">Open the full page ›</a><br>`)}
   <div class="tiles four">
-    <a class="tl g" href="#/sightings/new" data-i="＋"><i>＋</i><b>Log a sighting</b></a><a class="tl o" href="#/who" data-i="🔎"><i>🔎</i><b>Who did I see?</b></a>
-    <a class="tl e" href="#/tracks" data-i="🐾"><i>🐾</i><b>Games</b></a><a class="tl f" href="#/notes/weather" data-i="📓"><i>📓</i><b>Notebook</b></a>
+    <a class="tl g" href="#/sightings/new" data-i="＋"><i aria-hidden="true">＋</i><b>Log a sighting</b></a><a class="tl o" href="#/who" data-i="🔎"><i aria-hidden="true">🔎</i><b>Who did I see?</b></a>
+    <a class="tl e" href="#/tracks" data-i="🐾"><i aria-hidden="true">🐾</i><b>Games</b></a><a class="tl f" href="#/notes/weather" data-i="📓"><i aria-hidden="true">📓</i><b>Notebook</b></a>
+    <a class="tl q wide" href="#/ask"><i aria-hidden="true">💬</i><b>Ask BackyardLore</b></a>
   </div>
-  ${card(w ? `Field weather · ${w.place} · ${Math.round(w.temp)}°` : 'Field weather: who is likely out?', wxCard() + (w ? `<div class="eyb">Spotting forecast</div><div class="strip">${spots.map(s => s.warn ? `<div class="spot warn"><b>⛈️ Stay safe</b><span>${esc(s.text)}</span></div>` : `<a class="spot" href="#/animal/${s.id}"><img src="${thumb(s.id)}" alt=""><div><b>${esc(animal(s.id).common)}</b><span>${esc(s.why)}</span></div></a>`).join('') || '<p class="mut">A quiet day. Try a walk at dusk.</p>'}</div>` : ''), { f: !wxPlaces })}
-  ${card('My progress', `<div class="rings">${ring(species, A.length, 'Species seen', `${species}/${A.length}`)}${ring(log.length, 10, 'Sightings')}${ring(best.get(), 8, 'Tracks best')}${ring(jget(WL, []).length, 10, 'Weather logs')}</div>`, { f: 1 })}
+  ${installed() ? '' : card('Use it like an app', installHelp(), { f: 1 })}
+  ${card(w ? `Field weather · ${w.place} · ${Math.round(w.temp)}°` : 'Field weather: who is likely out?', wxCard() + (w ? `<div class="eyb">Spotting forecast</div><div class="strip">${spots.map(s => s.warn ? `<div class="spot warn"><b>Stay safe</b><span>${esc(s.text)}</span></div>` : `<a class="spot" href="#/animal/${s.id}"><img src="${thumb(s.id)}" alt=""><div><b>${esc(animal(s.id).common)}</b><span>${esc(s.why)}</span></div></a>`).join('') || '<p class="mut">A quiet day. Try a walk at dusk.</p>'}</div>` : ''), { f: !wxPlaces })}
+  ${card('My progress', `<p>${esc(X.badgeLine())}</p><div class="rings">${ring(species, A.length, 'Species seen', `${species}/${A.length}`)}${ring(log.length, 10, 'Sightings')}${ring(best.get(), 8, 'Tracks best')}${ring(jget(WL, []).length, 10, 'Weather logs')}</div>`, { f: 1 })}
   ${card('Where to report', '<p>From the whole world down to Florida, these groups turn sightings into science.</p>' + Object.values(S).map(s => `<p>${ext(s.url, s.name)}<br><span class="mut">${esc(s.scope)}</span></p>`).join(''), { f: 1 })}
-  ${card('Wildlife counts', `<p>🐦 The Christmas Bird Count runs 14 December to 5 January. ${ext('https://www.audubon.org/community-science/christmas-bird-count', 'Join a count')}</p>`, { f: 1 })}
+  ${card('Wildlife counts', `<p>The Christmas Bird Count runs 14 December to 5 January. ${ext('https://www.audubon.org/community-science/christmas-bird-count', 'Join a count')}</p>`, { f: 1 })}
   ${foot()}`;
 };
 async function refreshWx(force) {
@@ -140,23 +176,24 @@ async function findPlace(q) {
   } catch { toast('Could not search places right now'); }
 }
 function setPlace(p) { jset(PK, p); wxPlaces = null; localStorage.removeItem(WK); render(true); refreshWx(true); }
+function wxOff() { localStorage.removeItem(PK); localStorage.removeItem(WK); wxPlaces = null; toast('Weather is off. Your weather log is still here.'); render(true); }
 function logWx() { const w = jget(WK, null); if (!w) return; const l = jget(WL, []); l.unshift({ id: Date.now(), t: Date.now(), place: w.place, temp: w.temp, code: w.code, wind: w.wind, hum: w.hum }); jset(WL, l); toast('Weather logged'); render(true); }
 
 V.guide = (st) => {
   nb('Field guide');
   return `<input class="search" id="q" type="search" list="names" placeholder="Search bear, gator, monarch…" value="${esc(st.q)}" aria-label="Search the field guide">
   <div class="chips" role="group" aria-label="Filter">${[['', 'All'], ['mammal', 'Mammals'], ['bird', 'Birds'], ['reptile', 'Reptiles'], ['amphibian', 'Amphibians'], ['fish', 'Fish and sea'], ['insect', 'Insects'], ['spider', 'Spiders and kin']].map(([k, l]) => `<button class="${st.cat === k ? 'on' : ''}" data-cat="${k}" aria-pressed="${st.cat === k}">${l}</button>`).join('')}</div>
-  <div class="tiles two"><a class="tl o" href="#/insects" data-i="🐞"><i>🐞</i><b>Insect almanac</b></a><a class="tl e" href="#/tracks" data-i="🐾"><i>🐾</i><b>Identify a track</b></a></div>
+  <div class="tiles two"><a class="tl o" href="#/insects" data-i="🐞"><i aria-hidden="true">🐞</i><b>Insect almanac</b></a><a class="tl e" href="#/trackid" data-i="🐾"><i aria-hidden="true">🐾</i><b>Identify a track</b></a></div>
   <datalist id="names">${A.map(a => `<option value="${esc(a.common)}">`).join('')}</datalist>
-  <p class="mut" id="cnt" style="margin:0 0 8px"></p><div id="hits"></div>
+  <p class="mut" id="cnt" role="status" style="margin:0 0 8px"></p><div id="hits"></div>
   <p style="margin-top:14px"><a class="lnk" href="#/who">Not sure what it was? Who did I see?</a></p>${foot()}`;
 };
 function drawHits(st) {
   const f = st.q.trim().toLowerCase();
   const hits = A.filter(a => (!st.cat || a.category === st.cat) && (!f || [a.common, a.scientific, ...(a.aliases || [])].some(n => n.toLowerCase().includes(f))));
-  const ce = $('#cnt'); if (ce) ce.textContent = `${hits.length} of ${A.length} Florida animals, all free. Swipe to see more.`;
+  const ce = $('#cnt'); if (ce) ce.textContent = `${hits.length} of ${A.length} Florida animals, all free.`;
   $('#hits').innerHTML = hits.length
-    ? `<div class="grid slide" tabindex="0">${hits.map(a => `<a class="tile" href="#/animal/${a.id}"><img src="${thumb(a.id)}" alt="" loading="lazy"><small>${a.category.toUpperCase()} ${pill(a)}</small><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i></a>`).join('')}</div>`
+    ? `<div class="grid slide">${hits.map(a => `<a class="tile" href="#/animal/${a.id}"><img src="${thumb(a.id)}" alt="" loading="lazy"><small>${a.category.toUpperCase()} ${pill(a)}</small><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i></a>`).join('')}</div>`
     : '<p class="mut">No animals match yet. Try another name.</p>';
 }
 
@@ -170,10 +207,11 @@ V.animal = (st) => {
   <a class="bt w" style="margin-top:12px" href="#/sightings/new/${a.id}">I saw one: log a sighting</a>
   ${card('At a glance', `<div class="facts">${fact('Size', i.traits.size)}${fact('Lifespan', i.traits.lifespan)}${fact('Diet', i.traits.diet)}${fact('Range', i.traits.nativeRange)}</div>`)}
   ${card('Status', `<p>${esc(i.traits.status)}</p>`, { w: a.origin === 'invasive' })}
+  ${mine(a.id)}
   <div class="eyb">Spot it</div>
   ${card('Field marks', ul(s.fieldMarks) + `<p><b>Voice:</b> ${esc(s.voice)}</p>`)}
   ${card('Tracks and signs', ul(s.signs), { f: 1 })}
-  ${card('Where and when', `<p>${esc(s.habitat)}</p><div class="months" aria-label="Months you are most likely to see it">${s.months.map((v, k) => `<span><i style="opacity:${[.1, .35, .65, 1][v]}"></i>${'JFMAMJJASOND'[k]}</span>`).join('')}</div>`, { f: 1 })}
+  ${card('Where and when', `<p>${esc(s.habitat)}</p><div class="months" role="img" aria-label="${esc(monthWords(s.months))}">${s.months.map((v, k) => `<span><i style="opacity:${[.1, .35, .65, 1][v]}"></i>${'JFMAMJJASOND'[k]}</span>`).join('')}</div>`, { f: 1 })}
   ${card('Look-alikes', s.similar.map(x => `<p><b>${esc(x.name)}:</b> ${esc(x.how)}</p>`).join(''), { f: 1 })}
   ${card('Watch safely', `<p>${esc(s.etiquette)}</p>`, { f: 1, w: 1 })}
   ${moreSections(a)}
@@ -183,13 +221,15 @@ V.animal = (st) => {
   ${learnMore(a)}
   ${talesFor(a.id)}
   <div class="eyb">Lessons</div>
-  ${card('Lessons', a.lessons.map(x => `<p><b style="color:var(--acc)">${esc(G.grades[x.grade] || 'Grade ' + x.grade)}</b> <span class="mut">Q${x.quarter} · ${esc(x.code)}</span><br>${esc(x.activity)}</p>`).join(''), { f: 1 })}
+  ${card('Lessons', a.lessons.map(x => `<p><b style="color:var(--acc)">${esc(G.grades[x.grade] || 'Grade ' + x.grade)}</b> <span class="mut">Q${x.quarter} · ${esc(x.code)}</span><br>${esc(x.activity)}</p>`).join('') + `<p>Each lesson lines up with an NGSS* code. The activity is ours; read the full expectation at ${ext('https://www.nextgenscience.org/', 'nextgenscience.org')}.</p>` + NGSS, { f: 1 })}
   <div class="eyb">Report it</div>
   ${card('Where to report it', a.report.societies.map(k => `<p>${ext(S[k].url, S[k].name)}<br><span class="mut">${esc(S[k].what)}</span></p>`).join(''), { f: 1 })}
   ${card('Tips for a good record', ul(a.report.tips), { f: 1 })}
   ${card('The rules', `<p>${esc(a.report.rules)}</p>`, { f: 1, w: 1 })}
   ${foot()}`;
 };
+const monthWords = m => { const names = k => m.map((v, i) => v === k ? new Date(2000, i, 1).toLocaleString('en', { month: 'long' }) : '').filter(Boolean).join(', '); return [[3, 'Most likely in'], [2, 'Likely in'], [1, 'Less likely in'], [0, 'Rarely seen in']].map(([k, w]) => names(k) && `${w} ${names(k)}.`).filter(Boolean).join(' '); };
+const mine = id => { const l = store.get().filter(s => s.aid === id); return l.length ? card('My sightings', l.map(s => `<p><a class="lnk" href="#/sightings/${s.id}">${esc(fmtDate(s.t))}</a>${placeOf(s) ? '<br><span class="mut">' + esc(s.place) + '</span>' : ''}</p>`).join(''), { f: 1 }) : ''; };
 function talesFor(id) {
   const t = (L.tales || []).filter(x => (x.animals || []).includes(id));
   return t.length ? card('In famous stories', t.map(x => `<p><b>${esc(x.title)}</b> <span class="mut">${esc(x.teller)}</span><br>${esc(x.real)}</p>`).join('') + '<a class="lnk" href="#/lore/tales">All tales</a>', { f: 1 }) : '';
@@ -213,7 +253,7 @@ V.who = (st) => {
     });
     return [n, a];
   }).filter(([n]) => n > 0).sort((x, y) => y[0] - x[0]);
-  return `${dots}<div class="h2">Best matches</div>${scored.length ? `<div class="grid slide" tabindex="0">${scored.map(([n, a]) => `<a class="tile" href="#/animal/${a.id}"><img src="${thumb(a.id)}" alt=""><small>${n} OF ${K.length} MATCH</small><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i></a>`).join('')}</div>` : '<p class="mut">Nothing in the guide matches yet. Log it anyway as "Not sure" and ask iNaturalist to help name it.</p>'}
+  return `${dots}<div class="h2">Best matches</div>${scored.length ? `<div class="grid slide">${scored.map(([n, a]) => `<a class="tile" href="#/animal/${a.id}"><img src="${thumb(a.id)}" alt=""><small>${n} OF ${K.length} MATCH</small><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i></a>`).join('')}</div>` : '<p class="mut">Nothing in the guide matches yet. Log it anyway as "Not sure" and ask iNaturalist to help name it.</p>'}
   <div class="btns"><button class="bt s" data-whoreset>Start over</button><a class="bt" href="#/sightings/new">Log it anyway</a></div>`;
 };
 
@@ -231,34 +271,33 @@ const TRACKS = [
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 let game = null;
 const newGame = () => { game = { order: shuffle(TRACKS), r: 0, score: 0, pick: null, choices: null }; };
-V.tracks = () => {
-  nb(game ? 'Whose track?' : 'Games', '', game && game.r > 0 ? '<button data-newgame>Restart</button>' : '');
-  if (!game) {
-    return `<div class="tiles two"><button class="tl e" data-newgame data-i="🐾"><i>🐾</i><b>Whose track?</b><span>Eight tracks in the sand. Best ${best.get()} of 8</span></button><a class="tl o" href="#/lore/game" data-i="🎲"><i>🎲</i><b>Fact or fable?</b><span>True, or made up?</span></a></div>
-    ${card('Identify a track photo', tidView(), { f: !(tid.img || Object.values(tid.ans).some(Boolean)) })}
-    ${card('How to read tracks', ul(['Count the toes. Mammals usually show four or five, birds three or four.', 'Look for claw marks in front of the toes. Cats hide theirs, bears and raccoons do not.', 'Measure the gap between prints. A longer gap means the animal was moving faster.', 'Follow the line. A tail drag or belly slide tells you it was a reptile.']), { f: 1 })}
-    ${card('More games in the app', '<p>Every game is free. The iPhone and iPad app also has Daily Track, Look-alike Showdown, Native or Invader?, Lore Match and Animal Cards, with optional Game Center leaderboards and achievements. Its Apple Watch app plays Daily Track too.</p>', { f: 1 })}${foot()}`;
-  }
+const HOWTO = () => card('How to read tracks', ul(['Count the toes. Mammals usually show four or five, birds three or four.', 'Look for claw marks in front of the toes. Cats hide theirs, bears and raccoons do not.', 'Measure the gap between prints. A longer gap means the animal was moving faster.', 'Follow the line. A tail drag or belly slide tells you it was a reptile.']), { f: 1 });
+V.tracks = () => { nb('Games'); return X.hub() + HOWTO() + X.badgeCard() + card('Only in the iPhone app', '<p>Every game is here. The iPhone and iPad app adds Game Center leaderboards, widgets and an Apple Watch app.</p>', { f: 1 }) + foot(); };
+V.trackid = () => { nb('Identify a track', back('#/tracks', 'Games')); return tidView() + HOWTO(); };
+V.game = (st) => {
+  if (st.game !== 'tracks') return X.game(st.game);
+  if (!game) newGame();
+  nb('Whose track?', back('#/tracks', 'Games'), game.r > 0 ? '<button data-newgame>Restart</button>' : '');
   if (game.r >= game.order.length) {
     if (game.score > best.get()) best.set(game.score);
+    if (game.score === 8) setTimeout(X.award, 0, 'tracks_perfect');
     const top = game.score >= 6;
-    return `<div class="gamecard" style="text-align:center"><div class="big">${game.score}/8</div><div class="h2">${top ? 'The neighbors are impressed.' : 'Good tracking.'}</div>
+    return `<div class="gamecard" style="text-align:center"><div class="big" data-focus tabindex="-1">${game.score}/8</div><div class="h2">${top ? 'The neighbors are impressed.' : 'Good tracking.'}</div>
     <p class="mut">${top ? 'You read the sand like a field biologist.' : 'Every track you miss is one you will spot next time.'} Best score: ${best.get()} of 8.</p>
-    <button class="bt w" data-newgame>Play again</button> <button class="bt s" data-endgame>Identify a track photo</button>
-    ${card('How to read tracks', ul(['Count the toes. Mammals usually show four or five, birds three or four.', 'Look for claw marks in front of the toes.', 'Measure the gap between prints. A longer gap means a faster animal.', 'Follow the line. A tail drag tells you it was a reptile.']), { f: 1 })}</div>`;
+    <div class="btns"><button class="bt" data-newgame>Play again</button><a class="bt s" href="#/tracks">More games</a></div></div>`;
   }
   const t = game.order[game.r];
   if (!game.choices) game.choices = shuffle([t, ...shuffle(TRACKS.filter(x => x !== t)).slice(0, 3)]);
   const answered = game.pick !== null;
   const right = answered && game.pick === t.id;
   return `<div class="gamecard"><div class="score"><span>Track ${game.r + 1} of 8</span><span>Score ${game.score}</span></div>
-  <div class="track"><img src="${trackImg(t.id)}" alt="A track pressed into sand"><span class="n">${game.r + 1}/8</span></div>
-  <p><b>Clue:</b> ${esc(t.clue)}</p>
+  <div class="track"><img src="${trackImg(t.id)}" alt="A track pressed into beach sand"><span class="n">${game.r + 1}/8</span></div>
+  <p data-q tabindex="-1"><b>Clue:</b> ${esc(t.clue)}</p>
   <div class="choices">${game.choices.map(c => {
     const cls = !answered ? '' : c.id === t.id ? 'ok' : c.id === game.pick ? 'no' : '';
-    return (answered && !cls) ? '' : `<button class="${cls}" data-pick="${c.id}" ${answered ? 'disabled' : ''}>${esc(c.name)}</button>`;
+    return (answered && !cls) ? '' : `<button class="${cls}" data-pick="${c.id}" ${answered ? 'disabled' : ''}>${esc(c.name)}${cls ? `<span class="mk"><span aria-hidden="true">${cls === 'ok' ? '✓' : '✕'}</span> ${cls === 'ok' ? 'Right answer' : 'Your answer'}</span>` : ''}</button>`;
   }).join('')}</div>
-  ${answered ? `${card(right ? 'Right! ' + t.name : 'It was a ' + t.name, `<p>${esc(t.fact)}</p>${t.gid ? `<a class="lnk" href="#/animal/${t.gid}">Open in the field guide</a>` : ''}`)}
+  ${answered ? `<div data-focus tabindex="-1">${card(right ? 'Right! ' + t.name : 'It was a ' + t.name, `<p>${esc(t.fact)}</p>${t.gid ? `<a class="lnk" href="#/animal/${t.gid}">Open in the field guide</a>` : ''}`)}</div>
   <button class="bt w" data-next>${game.r === 7 ? 'See my score' : 'Next track'}</button>` : ''}</div>`;
 };
 
@@ -268,14 +307,14 @@ const SEGS = [['sightings', 'Sightings', '#/notes'], ['weather', 'Weather', '#/n
 const segBar = s => `<nav class="seg" aria-label="Notebook">${SEGS.map(([k, l, h]) => `<a href="${h}" ${k === s ? 'aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`;
 V.notes = (st) => {
   const s = st.seg || 'sightings';
-  if (s === 'sightings') { nb('Notebook', '', '<a href="#/sightings/new">＋ New</a>'); return segBar(s) + sightList(); }
+  if (s === 'sightings') { nb('Notebook', '', '<a href="#/sightings/new"><span aria-hidden="true">＋ </span>New</a>'); return segBar(s) + sightList(); }
   if (s === 'weather') { nb('Notebook', '', ''); return segBar(s) + weatherView(); }
-  nb('Notebook', '', '<a href="#/notes/journal/new">＋ Note</a>'); return segBar(s) + journalList();
+  nb('Notebook', '', '<a href="#/notes/journal/new"><span aria-hidden="true">＋ </span>New note</a>'); return segBar(s) + journalList();
 };
 function sightList() {
   const log = store.get();
   if (!log.length) return `<div class="empty"><b>Your sightings go here</b><p class="mut">Log what you see. It stays in this browser until you choose to send it.</p><a class="bt" href="#/sightings/new">＋ Log a sighting</a></div>${foot()}`;
-  return '<div class="cap">' + log.map(s => `<a class="row" href="#/sightings/${s.id}">${s.img ? `<img src="${s.img}" alt="">` : s.aid ? `<img src="${thumb(s.aid)}" alt="">` : '<span class="ph0">?</span>'}<span><b>${esc(s.name)}</b><br><span class="mut" style="font-size:13px">${esc(fmtDate(s.t))} · ${esc(s.place)}</span>${s.wx ? `<br><span class="mut" style="font-size:12px">${WMO(s.wx.code)[0]} ${esc(wxLabel(s.wx))}</span>` : ''}${s.sent.length ? `<br><span class="sent">✓ Sent to ${s.sent.length}</span>` : ''}</span></a>`).join('') + `</div><p class="mut" style="font-size:13px;margin-top:8px">Saved only in this browser. Clearing your browser data removes them.</p>${foot()}`;
+  return '<div class="cap">' + log.map(s => `<a class="row" href="#/sightings/${s.id}">${imgOf(s) ? `<img src="${imgOf(s)}" alt="">` : s.aid && animal(s.aid) ? `<img src="${thumb(s.aid)}" alt="">` : '<span class="ph0">?</span>'}<span><b>${esc(s.name)}</b><br><span class="mut" style="font-size:0.8125rem">${esc(fmtDate(s.t))} · ${esc(s.place)}</span>${s.wx ? `<br><span class="mut" style="font-size:0.75rem">${WMO(s.wx.code)[0]} ${esc(wxLabel(s.wx))}</span>` : ''}${s.sent.length ? `<br><span class="sent">✓ Sent to ${s.sent.length}</span>` : ''}</span></a>`).join('') + `</div><p class="mut" style="font-size:0.8125rem;margin-top:8px">Saved only in this browser. Clearing your browser data removes them.</p>${foot()}`;
 }
 function chart(l) {
   const pts = l.slice(0, 20).reverse(); if (pts.length < 2) return '<p class="mut">Log the weather on two or more days to see your temperature line.</p>';
@@ -299,81 +338,101 @@ function weatherView() {
   return `<div>${wxCard()}</div>
   <div class="stat3"><div><b>${l.length}</b><span>Weather logs</span></div><div><b>${avg}</b><span>Average temp</span></div><div><b>${top ? WMO(l.find(e => WMO(e.code)[1] === top[0]).code)[0] : '–'}</b><span>${top ? esc(top[0]) : 'Most common sky'}</span></div></div>
   ${card('Temperature track', chart(l))}
-  ${card('Sightings by weather', Object.keys(by).length ? `<div class="bars">${Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div><span>${esc(k)}</span><i style="width:${v / bmax * 100}%"></i><b>${v}</b></div>`).join('')}</div><p class="mut" style="font-size:13px">New sightings pick up the weather on their own once your place is set.</p>` : '<p class="mut">Log a sighting with your place set, and you will see which weather brings out which animals.</p>')}
-  ${card('Weather log', l.length ? l.map(e => `<div class="wxrow"><span class="e" aria-hidden="true">${WMO(e.code)[0]}</span><span style="flex:1"><b>${Math.round(e.temp)}°F ${esc(WMO(e.code)[1])}</b><br><span class="mut" style="font-size:13px">${esc(fmtDate(e.t))} · ${esc(e.place)} · wind ${Math.round(e.wind)} mph · ${Math.round(e.hum)}% humid</span></span><button class="xbtn" data-delwx="${e.id}">Delete</button></div>`).join('') : '<p class="mut">Nothing logged yet. Choose Log weather above each time you go out.</p>')}
+  ${card('Sightings by weather', Object.keys(by).length ? `<div class="bars">${Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div><span>${esc(k)}</span><i style="width:${v / bmax * 100}%"></i><b>${v}</b></div>`).join('')}</div><p class="mut" style="font-size:0.8125rem">New sightings pick up the weather on their own once your place is set.</p>` : '<p class="mut">Log a sighting with your place set, and you will see which weather brings out which animals.</p>')}
+  ${card('Weather log', l.length ? l.map(e => `<div class="wxrow"><span class="e" aria-hidden="true">${WMO(e.code)[0]}</span><span style="flex:1"><b>${Math.round(e.temp)}°F ${esc(WMO(e.code)[1])}</b><br><span class="mut" style="font-size:0.8125rem">${esc(fmtDate(e.t))} · ${esc(e.place)} · wind ${Math.round(e.wind)} mph · ${Math.round(e.hum)}% humid</span></span><button class="xbtn" data-delwx="${e.id}">Delete</button></div>`).join('') : '<p class="mut">Nothing logged yet. Choose Log weather above each time you go out.</p>')}
   ${foot()}`;
 }
 function journalList() {
   const j = jget(JK, []);
   if (!j.length) return `<div class="empty"><b>Your field journal</b><p class="mut">Naturalists have kept field notes for 300 years. Write what you noticed, wondered or drew.</p><a class="bt" href="#/notes/journal/new">＋ Write a note</a></div>${foot()}`;
-  return '<div class="cap">' + j.map(n => `<a class="row" href="#/notes/journal/${n.id}"><span class="ph0" aria-hidden="true">${n.wx ? WMO(n.wx.code)[0] : '📓'}</span><span><b>${esc(n.title)}</b><br><span class="mut" style="font-size:13px">${esc(fmtDate(n.t))}${n.aid && animal(n.aid) ? ' · ' + esc(animal(n.aid).common) : ''}</span><br><span style="font-size:14px">${esc(n.body.slice(0, 90))}${n.body.length > 90 ? '…' : ''}</span></span></a>`).join('') + '</div>' + foot();
+  return '<div class="cap">' + j.map(n => `<a class="row" href="#/notes/journal/${n.id}"><span class="ph0" aria-hidden="true">${n.wx ? WMO(n.wx.code)[0] : '📓'}</span><span><b>${esc(n.title)}</b><br><span class="mut" style="font-size:0.8125rem">${esc(fmtDate(n.t))}${n.aid && animal(n.aid) ? ' · ' + esc(animal(n.aid).common) : ''}</span><br><span style="font-size:0.875rem">${esc(n.body.slice(0, 90))}${n.body.length > 90 ? '…' : ''}</span></span></a>`).join('') + '</div>' + foot();
 }
-V.jform = () => {
-  nb('New note', back('#/notes/journal', 'Cancel'), '<button data-jsave>Save</button>');
-  const w = freshWx();
-  return `<form class="form" onsubmit="return false"><div class="grp"><label>Title<input id="jt" placeholder="Heron at the pond"></label>
-    <label>Animal<select id="ja"><option value="">None</option>${A.map(a => `<option value="${a.id}">${esc(a.common)}</option>`).join('')}</select></label></div>
-    <div class="sec">Notes</div><div class="grp"><label><textarea id="jb" rows="7" placeholder="What did you notice? What do you wonder?"></textarea></label></div>
-    ${w ? `<div class="grp" style="margin-top:12px"><label>Attach today's weather<input id="jw" type="checkbox" checked style="flex:none;width:22px;height:22px"></label></div><p class="mut" style="font-size:13px;margin:6px 4px">${WMO(w.code)[0]} ${esc(wxLabel(w))} in ${esc(w.place)}</p>` : '<p class="mut" style="font-size:13px;margin:10px 4px">Set your place on the Weather page to attach the weather to notes.</p>'}
+const localTime = t => new Date(t - new Date(t).getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+V.jform = (st) => {
+  const old = st.jid && jget(JK, []).find(x => x.id === +st.jid), w = old ? old.wx : freshWx(), n = old || { title: '', body: '', aid: '', t: Date.now() };
+  nb(old ? 'Edit note' : 'New note', back(old ? '#/notes/journal/' + old.id : '#/notes/journal', old ? 'Note' : 'Notes'), '<button data-jsave>Save</button>');
+  return `<form class="form" onsubmit="return false"><div class="grp"><label>Title<input id="jt" placeholder="Heron at the pond" value="${esc(n.title)}"></label>
+    <label>When<input id="jd" type="datetime-local" value="${localTime(n.t)}"></label>
+    <label>Animal<select id="ja"><option value="">None</option>${A.map(a => `<option value="${a.id}" ${a.id === n.aid ? 'selected' : ''}>${esc(a.common)}</option>`).join('')}</select></label></div>
+    <div class="grp" style="margin-top:12px"><label class="tall">Notes<textarea id="jb" rows="7" placeholder="What did you notice? What do you wonder?">${esc(n.body)}</textarea></label></div>
+    ${w ? `<div class="grp" style="margin-top:12px"><label class="ck">${old ? 'Keep the weather' : "Attach today's weather"}<input id="jw" type="checkbox" checked></label></div><p class="mut" style="font-size:0.8125rem;margin:6px 4px">${WMO(w.code)[1]}, ${esc(wxLabel(w))} in ${esc(w.place)}</p>` : old ? '' : '<p class="mut" style="font-size:0.8125rem;margin:10px 4px">Set your place on the Weather page to attach the weather to notes.</p>'}
     <button class="bt w" style="margin-top:12px" data-jsave>Save note</button></form>`;
 };
 V.jdetail = (st) => {
   const n = jget(JK, []).find(x => x.id === +st.jid); if (!n) { location.hash = '#/notes/journal'; return ''; }
-  nb('Note', back('#/notes/journal', 'Notes'), '<button data-jdel class="danger">Delete</button>');
+  nb('Note', back('#/notes/journal', 'Notes'), `<a href="#/notes/journal/${n.id}/edit">Edit</a>`);
   return `<div class="eyb">${esc(fmtDate(n.t))}</div><div class="h2">${esc(n.title)}</div>${n.wx ? `<p class="mut">${WMO(n.wx.code)[0]} ${esc(wxLabel(n.wx))} in ${esc(n.wx.place)}</p>` : ''}
-  <div class="card" style="white-space:pre-wrap">${esc(n.body)}</div>${n.aid && animal(n.aid) ? `<a class="lnk" href="#/animal/${n.aid}">Open ${esc(animal(n.aid).common)} in the field guide ›</a>` : ''}`;
+  <div class="card" style="white-space:pre-wrap">${esc(n.body)}</div>${n.aid && animal(n.aid) ? `<a class="lnk" href="#/animal/${n.aid}">Open ${esc(animal(n.aid).common)} in the field guide ›</a>` : ''}<button class="bt s w danger" data-jdel>Delete this note</button>`;
 };
 
-let draftImg = null;
+let draftImg = null, pending = null; // the photo just chosen, and the Bingo square this sighting will stamp
 V.form = (st) => {
   draftImg = null;
-  nb('New sighting', back('#/notes', 'Cancel'), '<button data-save>Save</button>');
-  const now = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+  const old = st.sid && store.get().find(x => x.id === +st.sid), more = X.missing();
+  if (st.sid && !old) { location.replace('#/notes'); return ''; }
+  const s = old || { aid: st.id, name: '', t: Date.now(), place: '', count: 1, weather: wxLabel(freshWx()), beh: '', more: pending ? pending.note : '' };
+  const other = !s.aid && more.find(e => e.name === s.name), pic = old && imgOf(old);
+  nb(old ? 'Edit sighting' : 'New sighting', back(old ? '#/sightings/' + old.id : '#/notes', old ? 'Sighting' : 'Notebook'), '<button data-save>Save</button>');
   return `<form class="form" id="f" onsubmit="return false">
-  <datalist id="places">${[...new Set(store.get().map(s => s.place))].slice(0, 30).map(p => `<option value="${esc(p)}">`).join('')}</datalist><datalist id="skies">${['Sunny', 'Sunny, cool', 'Hot and humid', 'Cloudy', 'Foggy', 'Light rain', 'After rain', 'Windy', 'Clear night'].map(p => `<option value="${p}">`).join('')}</datalist>
+  <datalist id="places">${[...new Set(store.get().map(placeOf).filter(Boolean))].slice(0, 30).map(p => `<option value="${esc(p)}">`).join('')}</datalist><datalist id="skies">${['Sunny', 'Sunny, cool', 'Hot and humid', 'Cloudy', 'Foggy', 'Light rain', 'After rain', 'Windy', 'Clear night'].map(p => `<option value="${p}">`).join('')}</datalist>
   <div class="sec">What did you see?</div><div class="grp">
-    <label>Animal<select id="fa">${A.map(a => `<option value="${a.id}" ${a.id === st.id ? 'selected' : ''}>${esc(a.common)}</option>`).join('')}<option value="" ${st.id ? '' : 'selected'}>Not sure</option></select></label>
-    <label>How many<input id="fc" type="number" min="1" value="1" inputmode="numeric"></label></div>
+    <label>Animal<select id="fa"><option value="">Not sure</option><optgroup label="In the field guide">${A.map(a => `<option value="${a.id}" ${a.id === s.aid ? 'selected' : ''}>${esc(a.common)}</option>`).join('')}</optgroup><optgroup label="More Florida animals">${more.map(e => `<option value="=${esc(e.name)}" ${e === other ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}</optgroup></select></label>
+    <label class="tall" id="fnl" ${s.aid || other ? 'hidden' : ''}>Name, or a short description<input id="fn" maxlength="80" placeholder="Small brown bird, white eyebrow" value="${esc(s.name === 'Unknown animal' ? '' : s.name)}"></label>
+    <label>How many<input id="fc" type="number" min="1" max="9999" value="${esc(s.count)}" inputmode="numeric"></label></div>
   <div class="sec">Where and when</div><div class="grp">
-    <label>When<input id="ft" type="datetime-local" value="${now}"></label>
-    <label>Place<input id="fp" list="places" placeholder="Park, street, town" autocomplete="street-address"></label>
-    <label>Weather<input id="fw" list="skies" placeholder="Sunny, cool…" value="${esc(wxLabel(freshWx()))}"></label></div>
-  <div class="sec">Notebook</div><div class="grp"><label><textarea id="fb" rows="3" placeholder="What was it doing?"></textarea></label></div>
-  <div class="sec">Photo</div><div class="grp"><label>Add a photo<input id="fi" type="file" accept="image/*"></label></div><img id="fpv" class="preview" alt="" hidden>
-  <p class="mut" style="font-size:13px;margin:10px 4px">Photos and notes stay in this browser. Nothing is sent until you choose a society.</p>
+    <label>When<input id="ft" type="datetime-local" value="${localTime(s.t)}" max="${localTime(Date.now() + 6e4)}"></label>
+    <label class="tall">Place<input id="fp" list="places" placeholder="Park, street, town" value="${esc(placeOf(s))}"></label>
+    <label class="tall">Weather<input id="fw" list="skies" placeholder="Sunny, cool…" value="${esc(s.weather)}"></label></div>
+  <div class="sec">Notebook</div><div class="grp"><label class="tall">What was it doing?<textarea id="fb" rows="2" placeholder="Digging, calling, feeding…">${esc(s.beh)}</textarea></label>
+    <label class="tall">Notes<textarea id="fm" rows="2" placeholder="Field marks, sounds, anything else">${esc(s.more || '')}</textarea></label></div>
+  <div class="sec">Photo</div><div class="grp"><label class="tall">${pic ? 'Use a different photo' : 'Add a photo'}<input id="fi" type="file" accept="image/*"></label></div><img id="fpv" class="preview" alt="The photo you chose" ${pic ? `src="${pic}"` : 'hidden'}>
+  <button type="button" class="lnk" id="fx" data-nopic ${pic ? '' : 'hidden'}>Remove the photo</button>
+  <p class="mut" style="font-size:0.8125rem;margin:10px 4px">Photos and notes stay in this browser. Nothing is sent until you choose a society.</p>
   <button class="bt w" data-save>Save sighting</button></form>`;
 };
-function shrink(file) {
+function shrink(file, most = 900) {
   return new Promise((res, rej) => {
     const r = new FileReader();
     r.onload = () => { const im = new Image(); im.onload = () => {
-      const k = Math.min(1, 900 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+      const k = Math.min(1, most / Math.max(im.width, im.height)), c = document.createElement('canvas');
       c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
       c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', .72)); };
       im.onerror = rej; im.src = r.result; };
     r.onerror = rej; r.readAsDataURL(file);
   });
 }
-function save() {
-  const aid = $('#fa').value, a = animal(aid), log = store.get();
-  const s = { id: Date.now(), aid, name: a ? a.common : 'Unknown animal', t: new Date($('#ft').value || Date.now()).getTime(),
-    place: $('#fp').value.trim() || 'No place noted', count: +$('#fc').value || 1, weather: $('#fw').value.trim(), beh: $('#fb').value.trim(), img: draftImg, wx: freshWx() ? (({ place, temp, code, wind, hum }) => ({ place, temp, code, wind, hum }))(freshWx()) : null, sent: [] };
-  log.unshift(s);
-  if (store.set(log)) { toast('Sighting saved'); location.hash = '#/sightings/' + s.id; }
+let saving = false;
+async function save() {
+  if (saving) return; saving = true;
+  try {
+    const v = $('#fa').value, a = animal(v), log = store.get(), old = st.sid && log.find(x => x.id === +st.sid), w = freshWx(), at = new Date($('#ft').value).getTime();
+    const s = Object.assign(old || { id: Date.now(), wx: w ? { place: w.place, temp: w.temp, code: w.code, wind: w.wind, hum: w.hum } : null, img: null, sent: [] }, {
+      aid: a ? a.id : '', name: a ? a.common : v ? v.slice(1) : $('#fn').value.trim() || 'Unknown animal', t: Math.min(at || (old ? old.t : Date.now()), Date.now()),
+      place: $('#fp').value.trim() || 'No place noted', count: Math.max(1, Math.round(+$('#fc').value) || 1), weather: $('#fw').value.trim(), beh: $('#fb').value.trim(), more: $('#fm').value.trim() });
+    if (draftImg) { const kept = await putPic(s.id, await (await fetch(draftImg)).blob()); s.img = kept ? null : draftImg; }
+    if (draftImg === '') { s.img = null; await putPic(s.id); }
+    if (!old) log.unshift(s);
+    if (!store.set(log)) return;
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    toast(old ? 'Changes saved' : 'Sighting saved');
+    if (pending && !old) X.stamp(pending);
+    location.replace('#/sightings/' + s.id); // so Back goes to where you were, not to the empty form
+    X.refresh();
+  } finally { saving = false; }
 }
-const record = (s, a) => [`Sighting: ${s.name}${a ? ' (' + a.scientific + ')' : ''}`, `Date and time: ${fmtDate(s.t)}`, `Place: ${s.place}`, `How many: ${s.count}`, s.beh && `What it was doing: ${s.beh}`, s.weather && `Weather: ${s.weather}`, 'Recorded with BackyardLore'].filter(Boolean).join('\n');
+const record = (s, a) => [`Sighting: ${s.name}${a ? ' (' + a.scientific + ')' : ''}`, `Date and time: ${fmtDate(s.t)}`, placeOf(s) && `Place: ${s.place}`, `How many: ${s.count}`, s.beh && `What it was doing: ${s.beh}`, s.weather && `Weather: ${s.weather}`, s.more && `Notes: ${s.more}`, 'Recorded with BackyardLore'].filter(Boolean).join('\n');
 V.detail = (st) => {
   const s = store.get().find(x => x.id === +st.sid);
   if (!s) { location.hash = '#/notes'; return ''; }
-  const a = animal(s.aid), keys = a ? a.report.societies : ['inat', 'ebird', 'eddmaps'].filter(k => S[k]);
-  nb(s.name, back('#/notes', 'Notes'), '<button data-del class="danger">Delete</button>');
-  const img = s.img || (a && photo(a.id));
-  return `${img ? `<img class="photo" src="${img}" alt="">` : ''}<div class="h2" style="margin-top:12px">${esc(s.name)}</div><p class="mut" style="margin:0">${esc(fmtDate(s.t))} · ${esc(s.place)}</p>
+  const a = animal(s.aid), keys = a ? a.report.societies : ['inat', 'ebird', 'eddmaps', 'fwcsightings', 'gbif'].filter(k => S[k]);
+  nb(s.name, back('#/notes', 'Notes'), `<a href="#/sightings/${s.id}/edit">Edit</a>`);
+  const own = imgOf(s), img = own || (a && photo(a.id));
+  return `${img ? `<img class="photo" src="${img}" alt="${own ? 'Your photo: ' : 'From the field guide: '}${esc(s.name)}">` : ''}<div class="h2" style="margin-top:12px">${esc(s.name)}</div><p class="mut" style="margin:0">${esc(fmtDate(s.t))} · ${esc(s.place)}</p>
   ${card('The record', `<pre class="rec" id="rec">${esc(record(s, a))}</pre><button class="lnk" data-copy>Copy record</button>`)}
-  ${card('Send it to a society', `<p>1. Share the record${s.img ? ' and photo' : ''}. On a phone, pick the iNaturalist app to upload straight away.</p><button class="bt w" data-share>Share record</button>
-    <p style="margin-top:12px">2. Or open a society's page, paste the record, and tick it off here.</p>${keys.map(k => `<div class="soc"><span><a href="${esc(S[k].url)}" target="_blank" rel="noopener" data-open="${k}">↗ ${esc(S[k].name)}</a><br><span class="mut" style="font-size:13px">${esc(S[k].what)}</span></span><button class="tick ${s.sent.includes(k) ? 'on' : ''}" data-tick="${k}" aria-pressed="${s.sent.includes(k)}" aria-label="Mark sent to ${esc(S[k].name)}">${s.sent.includes(k) ? '✓' : ''}</button></div>`).join('')}`)}
+  ${card('Send it to a society', `<p>1. Share the record${own ? ' and photo' : ''}. On a phone, pick the iNaturalist app to upload straight away.</p><button class="bt w" data-share>Share record</button>
+    <p style="margin-top:12px">2. Or open a society's page, paste the record, and tick it off here.</p>${keys.map(k => `<div class="soc"><span><a href="${esc(X.submit[k] || S[k].url)}" target="_blank" rel="noopener" data-open="${k}">${esc(S[k].name)}<span aria-hidden="true"> ↗</span><span class="sr"> (opens a new tab)</span></a><br><span class="mut" style="font-size:0.8125rem">${esc(S[k].what)}</span></span><button class="tick ${s.sent.includes(k) ? 'on' : ''}" data-tick="${k}" aria-pressed="${s.sent.includes(k)}" aria-label="Sent to ${esc(S[k].name)}">${s.sent.includes(k) ? '<span aria-hidden="true">✓</span>' : ''}</button></div>`).join('')}`)}
   ${card('Before you send', `<p>${esc(a ? a.report.rules : 'Hide the exact place of nests, rare animals and your home.')}</p>`, { f: 1, w: 1 })}
-  ${a ? `<p><a class="lnk" href="#/animal/${a.id}">Open ${esc(a.common)} in the field guide</a></p>` : ''}`;
+  ${a ? `<p><a class="lnk" href="#/animal/${a.id}">Open ${esc(a.common)} in the field guide</a></p>` : ''}<button class="bt s w danger" data-del>Delete this sighting</button>`;
 };
 
 /* Lore, interactive */
@@ -404,7 +463,7 @@ V.lore = (st) => {
   } else if (p === 'people') {
     const n = L.naturalists[personIx] || L.naturalists[0];
     body = `<p class="mut">Choose a dot to meet the people who taught the world to watch animals.</p>
-    <div class="tline" role="tablist">${L.naturalists.map((x, i) => `<button role="tab" aria-selected="${i === personIx}" class="${i === personIx ? 'on' : ''}" data-person="${i}"><i></i><b>${esc(String(x.years).split(/[–-]/)[0])}</b>${esc(x.name.split(' ').slice(-1)[0])}</button>`).join('')}</div>
+    <div class="tline" role="group" aria-label="Naturalists">${L.naturalists.map((x, i) => `<button aria-pressed="${i === personIx}" class="${i === personIx ? 'on' : ''}" data-person="${i}"><i></i><b>${esc(String(x.years).split(/[–-]/)[0])}</b>${esc(x.name.split(' ').slice(-1)[0])}</button>`).join('')}</div>
     <div class="card"><div class="eyb" style="margin-top:0">${esc(n.years)} · ${esc(n.place)}</div><div class="h2">${esc(n.name)}</div><p><b>${esc(n.headline)}</b></p><p>${esc(n.story)}</p>${n.legacy ? `<p class="mut">${esc(n.legacy)}</p>` : ''}${(n.animals || []).filter(animal).map(id => `<a class="lnk" href="#/animal/${id}">${esc(animal(id).common)}</a> `).join('')}${n.source ? `<p>${ext(n.source, 'Source')}</p>` : ''}</div>`;
   } else if (p === 'skills') {
     const done = jget(SK, []), x = L.skills[skillIx];
@@ -412,26 +471,25 @@ V.lore = (st) => {
       <button class="bt w ${done.includes(x.id) ? 'done' : ''}" data-practised="${esc(x.id)}">${done.includes(x.id) ? '✓ Practised' : 'I practised this'}</button>
       <div class="stepnav"><button class="bt s" data-skill="-1" ${skillIx ? '' : 'disabled'}>‹ Back</button><span class="mut">${done.length} of ${L.skills.length} practised</span><button class="bt s" data-skill="1" ${skillIx < L.skills.length - 1 ? '' : 'disabled'}>Next ›</button></div></div>`;
   } else if (p === 'origins') {
-    body = `<p class="mut">Choose a card to flip it.</p><div class="fgrid slide1" tabindex="0">${L.origins.map((o, i) => `<div class="flip" role="button" tabindex="0" data-flip><div class="in"><div class="fa"><div class="tf c${i % 4 + 1}"><span class="em" aria-hidden="true">${['🐦', '🏷️', '🚢'][i] || '🌍'}</span><b>${esc(o.name)}</b><span>${esc(o.place)} · ${esc(o.when)}</span></div></div><div class="ba"><small>${esc(o.when)}</small><p>${esc(o.story)}</p></div></div></div>`).join('')}</div>`;
+    body = `<p class="mut">Turn a card over to read its story.</p><div class="fgrid slide1">${L.origins.map((o, i) => flip('', o.name, `<div class="tf c${i % 4 + 1}"><span class="em" aria-hidden="true">${['🐦', '🏷️', '🚢'][i] || '🌍'}</span><b>${esc(o.name)}</b><span>${esc(o.place)} · ${esc(o.when)}</span></div>`, `<small>${esc(o.when)}</small><p>${esc(o.story)}</p>`)).join('')}</div>`;
   } else if (p === 'tales') {
-    body = `<p class="mut">Famous animals from stories told around the world. Flip a card to meet the real animal.</p><div class="fgrid slide1" tabindex="0">${L.tales.map((t, i) => `<div class="flip" role="button" tabindex="0" data-flip><div class="in"><div class="fa"><div class="tf c${i % 4 + 1}"><span class="em" aria-hidden="true">${TALE_EMOJI[i] || '📖'}</span><b>${esc(t.title)}</b><span>${esc(t.teller)} · ${esc(t.place)}</span></div></div>
-      <div class="ba"><small>THE REAL ANIMAL</small><p style="font-size:14px">${esc(t.real)}</p><span class="lnk" role="link" tabindex="0" data-tale="${i}">Read the tale ›</span></div></div></div>`).join('')}</div>`;
+    body = `<p class="mut">Famous animals from stories told around the world. Turn a card over to meet the real animal.</p><div class="fgrid slide1">${L.tales.map((t, i) => flip('', t.title, `<div class="tf c${i % 4 + 1}"><span class="em" aria-hidden="true">${TALE_EMOJI[i] || '📖'}</span><b>${esc(t.title)}</b><span>${esc(t.teller)} · ${esc(t.place)}</span></div>`,
+      `<small>THE REAL ANIMAL</small><p style="font-size:0.875rem">${esc(t.real)}</p><button class="lnk" data-tale="${i}" aria-label="Read the tale: ${esc(t.title)}">Read the tale ›</button> `)).join('')}</div>`;
   } else if (p === 'why') {
-    body = '<div class="slide1 whys" tabindex="0">' + L.why.map(w => `<div class="why"><b>${esc(w.title)}</b><p>${esc(w.body)}</p>${w.examples ? '<ul>' + w.examples.map(e => `<li>${esc(e)}</li>`).join('') + '</ul>' : ''}</div>`).join('') + '</div>';
+    body = '<div class="slide1 whys">' + L.why.map(w => `<div class="why"><b>${esc(w.title)}</b><p>${esc(w.body)}</p>${w.examples ? '<ul>' + w.examples.map(e => `<li>${esc(e)}</li>`).join('') + '</ul>' : ''}</div>`).join('') + '</div>';
   } else {
     if (!ff) newFF();
-    if (ff.i >= ff.q.length) body = `<div class="ff"><div class="big">${ff.score}/8</div><div class="h2">${ff.score >= 6 ? 'The neighbors are impressed.' : 'Myth busting in progress.'}</div><p class="mut">Every fable you catch is one you can set straight for someone else.</p><button class="bt w" data-ffnew>Play again</button></div>`;
+    if (ff.i >= ff.q.length) body = `<div class="ff"><div class="big" data-focus tabindex="-1">${ff.score}/8</div><div class="h2">${ff.score >= 6 ? 'The neighbors are impressed.' : 'Myth busting in progress.'}</div><p class="mut">Every fable you catch is one you can set straight for someone else. Best score: ${Math.max(ff.score, X.fableBest())} of 8.</p><button class="bt w" data-ffnew>Play again</button></div>`;
     else { const [q, truth, why] = ff.q[ff.i];
-      body = `<div class="ff"><div class="score"><span>${ff.i + 1} of 8</span><span>Score ${ff.score}</span></div><div class="q">“${esc(q)}”</div>
+      body = `<div class="ff"><div class="score"><span>${ff.i + 1} of 8</span><span>Score ${ff.score}</span></div><div class="q" data-q tabindex="-1">“${esc(q)}”</div>
       ${ff.ans === null ? '<div class="two"><button class="fact-b" data-ff="1">Fact</button><button class="fable-b" data-ff="0">Fable</button></div>'
-        : `<div class="card ${ff.ans === truth ? '' : 'w'}" style="text-align:left"><b>${ff.ans === truth ? 'Right!' : 'Not quite.'}</b><p>${esc(why)}</p></div><button class="bt w" data-ffnext>${ff.i === 7 ? 'See my score' : 'Next'}</button>`}</div>`; }
+        : `<div class="card ${ff.ans === truth ? '' : 'w'}" style="text-align:left" data-focus tabindex="-1"><b><span aria-hidden="true">${ff.ans === truth ? '✓' : '✕'}</span> ${ff.ans === truth ? 'Right!' : 'Not quite.'}</b><p>${esc(why)}</p></div><button class="bt w" data-ffnext>${ff.i === 7 ? 'See my score' : 'Next'}</button>`}</div>`; }
   }
-  return `${p === 'people' && L.intro ? '' : ''}${nav}${body}${foot()}`;
+  return `${nav}${body}${foot()}`;
 };
 function openTale(i) {
-  const t = L.tales[i]; $('#dlgT').textContent = t.title;
-  $('#dlgB').innerHTML = `<p class="mut">${esc(t.teller)} · ${esc(t.place)} · ${esc(t.when)}</p><p>${esc(t.story)}</p><p><b>The real animal.</b> ${esc(t.real)}</p>${(t.animals || []).filter(animal).map(id => `<a class="lnk" href="#/animal/${id}" data-close>${esc(animal(id).common)} in the field guide</a> `).join('')}${t.link ? `<p>${ext(t.link, 'Read more')}</p>` : ''}`;
-  $('#dlg').showModal();
+  const t = L.tales[i];
+  sheet(t.title, `<p class="mut">${esc(t.teller)} · ${esc(t.place)} · ${esc(t.when)}</p><p>${esc(t.story)}</p><p><b>The real animal.</b> ${esc(t.real)}</p>${(t.animals || []).filter(animal).map(id => `<a class="lnk" href="#/animal/${id}" data-close>${esc(animal(id).common)} in the field guide</a> `).join('')}${t.link ? `<p>${ext(t.link, 'Read more')}</p>` : ''}`);
 }
 
 /* ---------- Track ID: upload a photo of a track, get percentage matches ----------
@@ -518,37 +576,35 @@ function tidResults() {
   if (!rows.length) return answered || tid.photo ? '<p class="mut">Nothing matches closely yet. Try answering more questions, or check “Not sure” answers.</p>' : '';
   return `<div class="eyb">${answered ? 'Best matches' : 'Photo match against our sample prints'}</div>
   <div class="mlist">${rows.map(([s, a]) => { const pc = Math.round(s * 100); return `<button class="match" data-card="${a.id}"><img src="${thumb(a.id)}" alt=""><span class="mi"><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i><span class="bar"><i style="width:${pc}%"></i></span><small>${esc(a.track.text)}</small></span><span class="pc">${pc}%</span></button>`; }).join('')}</div>
-  ${answered ? '' : '<p class="mut" style="font-size:14px">Answer the questions below to match against every animal in the guide, not only our eight sample prints.</p>'}`;
+  ${answered ? '' : '<p class="mut" style="font-size:0.875rem">Answer the questions below to match against every animal in the guide, not only our eight sample prints.</p>'}`;
 }
 function tidView() {
   return `<div class="gamecard tid" id="tid"><div class="h2">Identify a track</div>
-  <p class="mut" style="margin-top:2px">Upload or take a photo of a track. We compare it with our sample prints and the track of every animal in the guide, then show the closest matches. Your photo stays on this device.</p>
-  <label class="bt w upl"><input type="file" accept="image/*" capture="environment" id="tfile" hidden>📷 ${tid.img ? 'Use a different photo' : 'Upload a track photo'}</label>
+  <p class="mut" style="margin-top:2px">Choose or take a photo of a track. We compare it with our sample prints and the track of every animal in the guide, then show the closest matches. Your photo stays on this device.</p>
+  <label class="bt w upl"><input type="file" accept="image/*" id="tfile" class="sr"><span aria-hidden="true">📷 </span>${tid.img ? 'Use a different photo' : 'Choose or take a track photo'}</label>
   ${tid.img ? `<div class="track"><img src="${tid.img}" alt="Your track photo">${tid.busy ? '<span class="n">Reading…</span>' : ''}</div>` : ''}
-  <p class="mut" style="font-size:13px">Tip: shoot straight down, in low side light, with a coin or key beside the print for size.</p>
+  <p class="mut" style="font-size:0.8125rem">Tip: shoot straight down, in low side light, with a coin or key beside the print for size.</p>
   ${tidResults()}
   <div class="eyb">Look at your track</div>
   ${TQ.map(q => `<div class="tq"><b>${esc(q.q)}</b><div class="opts sm">${q.opts.map(([v, l]) => `<button data-tq="${q.k}" data-v="${v}" aria-pressed="${tid.ans[q.k] === v}" class="${tid.ans[q.k] === v ? 'on' : ''}">${esc(l)}</button>`).join('')}</div></div>`).join('')}
   <div class="btns"><button class="bt s" data-tidreset>Start over</button>${tid.img ? '<a class="bt" href="#/sightings/new">Log it as a sighting</a>' : ''}</div>
-  <p class="mut" style="font-size:13px">Percentages show how closely your track fits each animal. It is a best guess, not a scientific ID. For an expert opinion, post your photo on ${ext('https://www.inaturalist.org/', 'iNaturalist')}.</p></div>`;
+  <p class="mut" style="font-size:0.8125rem">Percentages show how closely your track fits each animal. It is a best guess, not a scientific ID. For an expert opinion, post your photo on ${ext('https://www.inaturalist.org/', 'iNaturalist')}.</p></div>`;
 }
 async function tidFile(f) {
   try { tid.img = await shrink(f); } catch { return toast('That photo could not be read'); }
   tid.busy = true; tid.photo = null; render(true);
   try { tid.photo = await photoMatch(tid.img); } catch { toast('Could not compare the photo. Answer the questions instead.'); }
   tid.busy = false; render(true);
-  const r = document.querySelector('.mlist'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const r = document.querySelector('.mlist'); if (r) { r.scrollIntoView({ behavior: smooth(), block: 'center' }); say('Photo compared. The closest matches are listed.'); }
 }
 /* Gallery card: the quick card, with the way into the full almanac page */
 function openCard(id) {
   const a = animal(id); if (!a) return; const i = a.sections.idr;
-  $('#dlgT').textContent = a.common;
-  $('#dlgB').innerHTML = `<div class="gcard"><img src="${photo(a.id)}" alt="${esc(a.common)}"><div class="gbody"><small>${a.category.toUpperCase()} ${pill(a)}</small><div class="h2">${esc(a.common)}</div><i class="mut">${esc(a.scientific)}</i>
+  sheet(a.common, `<div class="gcard"><img src="${photo(a.id)}" alt="${esc(a.common)}"><div class="gbody"><small>${a.category.toUpperCase()} ${pill(a)}</small><div class="h2">${esc(a.common)}</div><i class="mut">${esc(a.scientific)}</i>
     <div class="facts">${fact('Size', i.traits.size)}${fact('Eats', i.traits.diet)}${fact('Lives', i.traits.lifespan)}${fact('Range', i.traits.nativeRange)}</div>
     ${a.track ? `<p><b>Its track:</b> ${esc(a.track.text)}</p>` : ''}
     <p><b>Spot it:</b> ${esc(a.sections.spot.fieldMarks[0])}</p>
-    <div class="btns"><a class="bt w" href="#/animal/${a.id}" data-close>Open the full almanac page ›</a><a class="bt s" href="#/guide" data-close>Gallery</a></div></div></div>`;
-  $('#dlg').showModal();
+    <div class="btns"><a class="bt w" href="#/animal/${a.id}" data-close>Open the full almanac page ›</a><a class="bt s" href="#/guide" data-close>Field guide</a></div></div></div>`);
 }
 
 /* ---------- Insect almanac ---------- */
@@ -561,7 +617,7 @@ V.insects = () => {
   <div class="eyb">Out this month · ${new Date().toLocaleString([], { month: 'long' })}</div>
   <div class="strip">${out.map(a => `<a class="spot" href="#/animal/${a.id}"><img src="${thumb(a.id)}" alt=""><div><b>${esc(a.common)}</b><span>${esc(a.sections.spot.fieldMarks[0])}</span></div></a>`).join('') || '<p class="mut">A quiet month. Check warm afternoons.</p>'}</div>
   <div class="eyb">All ${bugs.length} insects and spiders in the guide</div>
-  <div class="grid slide" tabindex="0">${bugs.map(a => `<a class="tile" href="#/animal/${a.id}"><img src="${thumb(a.id)}" alt="" loading="lazy"><small>${a.category === 'spider' ? 'ARACHNID' : 'INSECT'} ${pill(a)}</small><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i></a>`).join('')}</div>
+  <div class="grid slide">${bugs.map(a => `<a class="tile" href="#/animal/${a.id}"><img src="${thumb(a.id)}" alt="" loading="lazy"><small>${a.category === 'spider' ? 'ARACHNID' : 'INSECT'} ${pill(a)}</small><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i></a>`).join('')}</div>
   ${card('An insect\'s body', `<div class="facts">${I.anatomy.map(([k, v]) => fact(k, v)).join('')}</div><p class="mut">${esc(I.notinsects)}</p>`)}
   ${card('Life cycles', I.cycles.map(([t, s, who, ids]) => `<p><b>${esc(t)}</b><br>${esc(s)}<br><span class="mut">${esc(who)}</span><br>${ids.filter(animal).map(id => `<a class="lnk" href="#/animal/${id}">${esc(animal(id).common)}</a>`).join(' · ')}</p>`).join(''))}
   ${card('The big insect orders', I.orders.map(([o, n, t]) => `<p><b>${esc(n)}</b> <span class="mut">${esc(o)}</span><br>${esc(t)}</p>`).join(''), { f: 1 })}
@@ -578,7 +634,7 @@ let humanIx = 0;
 function humansView() {
   const H = L.humans, h = H[humanIx] || H[0];
   return `<p class="mut">How people have lived with animals: food, clothing, tools, trade, names and museums.</p>
-  <div class="hchips" role="tablist">${H.map((x, i) => `<button role="tab" aria-selected="${i === humanIx}" class="${i === humanIx ? 'on' : ''}" data-human="${i}"><i aria-hidden="true">${x.em}</i>${esc(x.title)}</button>`).join('')}</div>
+  <div class="hchips" role="group" aria-label="Topics">${H.map((x, i) => `<button aria-pressed="${i === humanIx}" class="${i === humanIx ? 'on' : ''}" data-human="${i}"><i aria-hidden="true">${x.em}</i>${esc(x.title)}</button>`).join('')}</div>
   <div class="card"><div class="h2">${esc(h.title)}</div><p><b>${esc(h.lead)}</b></p>${h.body.map(t => `<p>${esc(t)}</p>`).join('')}
   ${h.parts ? `<div class="parts">${h.parts.map(([k, v]) => `<div class="part"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>` : ''}
   ${h.ranks ? `<div class="ranks">${h.ranks.map(([r, n, m], i) => `<div style="margin-left:${i * 10}px"><small>${esc(r)}</small><b>${esc(n)}</b><span class="mut">${esc(m)}</span></div>`).join('')}</div>` : ''}
@@ -593,7 +649,7 @@ function moreSections(a) {
   const l = a.sections.learn, s = a.sections.spot, t = a.taxonomy, q = encodeURIComponent(a.scientific.replace(/ spp\.$/, ''));
   let h = '';
   if (s.behavior || s.when) h += card('Behavior and timing', (s.behavior ? `<p>${esc(s.behavior)}</p>` : '') + (s.when ? `<p><b>When:</b> ${esc(s.when)}</p>` : ''), { f: 1 });
-  if (a.track) h += card('Its track', `<p>${esc(a.track.text)}</p><a class="lnk" href="#/tracks">Identify a track photo</a>`, { f: 1 });
+  if (a.track) h += card('Its track', `<p>${esc(a.track.text)}</p><a class="lnk" href="#/trackid">Identify a track photo</a>`, { f: 1 });
   return h;
 }
 function learnMore(a) {
@@ -609,8 +665,14 @@ function learnMore(a) {
   return h;
 }
 
+V.ask = () => X.askView();
+V.about = () => X.about();
+const installHelp = () => `<p>Put BackyardLore on your Home Screen. It opens full screen and works without a connection, with no app store.</p><button class="bt w install" data-install>Install BackyardLore</button>
+  <p><b>Android, in Chrome:</b> tap the menu (three dots), then Add to Home screen, then Install.</p><p><b>Samsung Internet or Firefox:</b> open the menu, then Add to Home screen or Install.</p><p><b>iPhone or iPad:</b> tap Share, then Add to Home Screen.</p>`;
+
 /* ---------- router ---------- */
-const st = { q: '', cat: '', ans: [] };
+const NEEDS_LORE = /^(lore|insects|animal|ask|about|game)$/; // pages that wait for the second download
+let shown = null;
 function route() {
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   const [a, b, c] = parts;
@@ -619,30 +681,48 @@ function route() {
   else if (a === 'animal') { tab = 'guide'; view = 'animal'; st.id = b; }
   else if (a === 'who') { tab = 'guide'; view = 'who'; }
   else if (a === 'tracks') { tab = 'tracks'; view = 'tracks'; }
-  else if (a === 'sightings' && b === 'new') { tab = 'sight'; view = 'form'; st.id = c || ''; }
+  else if (a === 'trackid') { tab = 'tracks'; view = 'trackid'; }
+  else if (a === 'games' && (b === 'tracks' || X.isGame(b))) { tab = 'tracks'; view = 'game'; st.game = b; st.gsub = c || ''; }
+  else if (a === 'games') { tab = 'tracks'; view = 'tracks'; }
+  else if (a === 'ask' || a === 'about') view = a;
+  else if (a === 'sightings' && b === 'new') { tab = 'sight'; view = 'form'; st.id = c || ''; st.sid = ''; }
+  else if (a === 'sightings' && b && c === 'edit') { tab = 'sight'; view = 'form'; st.id = ''; st.sid = b; }
   else if (a === 'sightings' && b) { tab = 'sight'; view = 'detail'; st.sid = b; }
   else if (a === 'sightings' || a === 'notes' && !b) { tab = 'sight'; view = 'notes'; st.seg = 'sightings'; }
-  else if (a === 'notes' && b === 'journal' && c === 'new') { tab = 'sight'; view = 'jform'; }
+  else if (a === 'notes' && b === 'journal' && c === 'new') { tab = 'sight'; view = 'jform'; st.jid = ''; }
+  else if (a === 'notes' && b === 'journal' && parts[3] === 'edit') { tab = 'sight'; view = 'jform'; st.jid = c; }
   else if (a === 'notes' && b === 'journal' && c) { tab = 'sight'; view = 'jdetail'; st.jid = c; }
   else if (a === 'notes') { tab = 'sight'; view = 'notes'; st.seg = b === 'weather' ? 'weather' : 'journal'; }
   else if (a === 'lore') { tab = 'lore'; view = 'lore'; st.part = b; st.sub = c || ''; }
   else if (a === 'insects') { tab = 'guide'; view = 'insects'; }
-  st.view = view; if (view === 'animal') part = 'Overview';
-  if (!L && /^(lore|insects|animal)$/.test(view)) { main.innerHTML = '<p class="mut">Opening the almanac…</p>'; rest.then(route); }
-  tabsEl.innerHTML = TABS.map(([k, i, l, h]) => `<a href="${h}" ${k === tab ? 'aria-current="page"' : ''}><i aria-hidden="true">${i}</i>${l}</a>`).join('');
-  if (L || !/^(lore|insects|animal)$/.test(view)) render();
+  st.view = view; if (view === 'animal') part = 'Overview'; if (view !== 'form') pending = null;
+  if (!L && NEEDS_LORE.test(view)) { main.innerHTML = '<p class="mut">Opening the almanac…</p>'; rest.then(route); }
+  if (!tabsEl.children.length) tabsEl.innerHTML = TABS.map(([, i, l, h]) => `<a href="${h}"><i aria-hidden="true">${i}</i><span>${l}</span></a>`).join('');
+  [...tabsEl.children].forEach((t, k) => { if (TABS[k][0] === tab) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
+  if (!L && NEEDS_LORE.test(view)) return;
+  render();
+  // A new page: the keyboard and the screen reader start at its title.
+  if (shown !== null) { const h = view === 'home' ? main.querySelector('h1') : nbEl.querySelector('h1'); if (h) h.focus({ preventScroll: true }); }
+  shown = view;
 }
 // One page: every card starts closed, one opens at a time, and long lists swipe sideways, so a page always fits the screen.
 function tidy(openWas) {
-  if (/^(animal|insects|notes|detail)$/.test(st.view)) main.querySelectorAll('.card>button.h').forEach(b => fold(b.parentElement, !openWas.includes(b.textContent)));
+  if (/^(animal|insects|notes|detail)$/.test(st.view)) main.querySelectorAll('.card>.ch>button').forEach(b => fold(b.closest('.card'), !openWas.includes(b.textContent)));
   if (st.view === 'animal') groups();
-  if (CL && !openWas.length) main.querySelectorAll(st.view === 'animal' ? '.cards>.card:first-child' : st.view === 'tracks' && !game ? ':scope>.card:nth-of-type(2)' : 'i.none').forEach(c => fold(c, false)); // the app opens the first card
-  if (CL && !openWas.length && innerHeight > 789) main.querySelectorAll(st.view === 'animal' ? '.cards>.card:first-child' : st.view === 'tracks' && !game ? ':scope>.card:nth-of-type(2)' : 'i.none').forEach(c => fold(c, false)); // the app opens the first card
+  if (CL && !openWas.length && st.view === 'animal') main.querySelectorAll('.cards>.card:first-child').forEach(c => fold(c, false)); // the app opens the first card
+  main.querySelectorAll('.h2,.eyb,.form .sec,.empty>b').forEach(h => { if (h.closest('.lore-nav')) return; h.setAttribute('role', 'heading'); h.setAttribute('aria-level', h.closest('.cb') ? 3 : 2); });
   main.querySelectorAll('.slide,.slide1').forEach(s => {
-    const n = document.createElement('div'); n.className = 'nudges'; n.innerHTML = '<button data-nudge="-1" aria-label="Earlier">‹</button><button data-nudge="1" aria-label="More">›</button>'; s.after(n);
+    const n = document.createElement('div'); n.className = 'nudges'; n.innerHTML = '<button data-nudge="-1" aria-label="Scroll back">‹</button><button data-nudge="1" aria-label="Scroll on">›</button>'; s.after(n);
+  });
+  reach();
+}
+// A box that scrolls and holds nothing to focus gets a focus stop, so the keyboard can scroll it.
+function reach() {
+  main.querySelectorAll('.cb,.step,.why,.cap,.strip,.slide1,[data-view=lore] .card').forEach(e => {
+    if ((e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2) && e.clientHeight && !e.querySelector('a[href],button,input') && /auto|scroll/.test(getComputedStyle(e).overflowY + getComputedStyle(e).overflowX)) { e.tabIndex = 0; e.setAttribute('role', 'group'); const h = e.closest('.card') && e.closest('.card').querySelector('.ch button'); e.setAttribute('aria-label', h ? h.firstChild.textContent : (e.querySelector('b,.h2') || e).textContent.slice(0, 60)); }
   });
 }
-function fold(c, shut) { c.classList.toggle('f', shut); c.querySelector('button.h').setAttribute('aria-expanded', !shut); }
+function fold(c, shut) { c.classList.toggle('f', shut); c.querySelector('button.h').setAttribute('aria-expanded', !shut); if (!shut) reach(); }
 // The animal page in four parts, the same as the app: Overview, Spot it, Learn, Report it.
 let part = 'Overview';
 function groups() {
@@ -657,11 +737,12 @@ function groups() {
   main.querySelector('.foot').before(nav);
   names.forEach(n => { const d = document.createElement('div'); d.className = 'cards'; d.dataset.g = n; d.hidden = n !== part; d.append(...(box[n] || [])); main.querySelector('.foot').before(d); });
 }
+let pressed = null; // the button behind this redraw; Safari doesn't focus a button that is tapped
 function render(keepScroll) {
   const tv = $('#town') && $('#town').value;
   const y = scrollY;
-  const was = main.contains(document.activeElement) ? document.activeElement : null;
-  const openWas = keepScroll ? [...main.querySelectorAll('.card:not(.f)>button.h')].map(b => b.textContent) : [];
+  const was = main.contains(document.activeElement) && document.activeElement !== main ? document.activeElement : pressed && main.contains(pressed) ? pressed : null; pressed = null;
+  const openWas = keepScroll ? [...main.querySelectorAll('.card:not(.f)>.ch>button')].map(b => b.textContent) : [];
   main.innerHTML = V[st.view](st); main.dataset.view = st.view; document.body.dataset.view = st.view;
   tidy(openWas);
   if (st.view === 'guide') {
@@ -671,53 +752,64 @@ function render(keepScroll) {
   if ((st.view === 'home' || (st.view === 'notes' && st.seg === 'weather')) && jget(PK, null) && !freshWx()) refreshWx();
   const tw = $('#town'); if (tw) tw.closest('form').addEventListener('submit', e => { e.preventDefault(); findPlace(tw.value.trim()); });
   const tf = $('#tfile'); if (tf) tf.addEventListener('change', e => { const f = e.target.files[0]; if (f) tidFile(f); });
+  const fa = $('#fa'); if (fa) fa.addEventListener('change', () => { $('#fnl').hidden = !!fa.value; });
   if (st.view === 'form') {
     $('#fi').addEventListener('change', async e => {
       const f = e.target.files[0]; if (!f) return;
-      try { draftImg = await shrink(f); const p = $('#fpv'); p.src = draftImg; p.hidden = false; } catch { toast('That photo could not be read'); }
+      try { draftImg = await shrink(f, 1400); const p = $('#fpv'); p.src = draftImg; p.hidden = false; $('#fx').hidden = false; } catch { toast('That photo could not be read'); }
     });
   }
   if (tv && $('#town')) $('#town').value = tv;
   const lbl = st.view === 'animal' ? (animal(st.id) || {}).common : nbEl.querySelector('.t').textContent;
   document.title = (lbl && lbl !== 'BackyardLore' ? lbl + ' · ' : '') + 'BackyardLore';
   // Redrawing removes the pressed button; give the keyboard the same button back, or the page.
-  if (was && !main.contains(document.activeElement)) { const k = JSON.stringify(was.dataset); (k !== '{}' && [...main.querySelectorAll(was.tagName)].find(x => JSON.stringify(x.dataset) === k && !x.disabled) || main).focus({ preventScroll: true }); }
+  let to = null;
+  if (was && !main.contains(document.activeElement)) {
+    const k = JSON.stringify(was.dataset), same = k !== '{}' && [...main.querySelectorAll(was.tagName)].find(x => JSON.stringify(x.dataset) === k && !x.disabled);
+    to = main.querySelector('[data-focus]') || (/^(tracks|game|lore)$/.test(st.view) && !same && main.querySelector('[data-q]')) || same || main;
+    to.focus({ preventScroll: true });
+  }
   if (keepScroll) scrollTo(0, y); else scrollTo(0, 0);
+  if (keepScroll && to && to.matches('[data-focus]')) to.scrollIntoView({ behavior: smooth(), block: 'nearest' }); // the answer, if it is below the fold
 }
 
 /* ---------- clicks ---------- */
 document.addEventListener('click', async e => {
-  const b = e.target.closest('button,a[data-open],[data-tale],[data-close],[data-flip],[data-card]'); if (!b) return;
-  const d = b.dataset;
+  const b = e.target.closest('button,a[data-open],[data-close]');
+  if (!b) { const f = e.target.closest('.flip'); if (f && !e.target.closest('a')) turn(f); return; } // a tap anywhere on the card turns it too
+  const d = b.dataset; if (main.contains(b)) pressed = b;
+  if (X && X.click(b)) return;
   if (d.close !== undefined) { $('#dlg').close(); return; }
   if (d.card) return openCard(d.card);
   if (d.tq) { tid.ans[d.tq] = tid.ans[d.tq] === d.v ? undefined : d.v; return render(true); }
   if (d.tidreset !== undefined) { tid = { img: null, ans: {}, photo: null, busy: false }; return render(); }
-  if (d.endgame !== undefined) { game = null; return render(); }
   if (d.human !== undefined) { humanIx = +d.human; return render(true); }
-  if (d.tale !== undefined) { e.stopPropagation(); return openTale(+d.tale); }
-  if (d.flip !== undefined) { if (e.target.closest('a')) return; b.classList.toggle('on'); return; }
+  if (d.tale !== undefined) return openTale(+d.tale);
+  if (d.flip !== undefined) return turn(b.closest('.flip'), true);
   if (d.find !== undefined) return findPlace(($('#town') || {}).value?.trim());
   if (d.place !== undefined) { const r = wxPlaces[+d.place]; return setPlace({ name: r.name + (r.admin1 ? ', ' + r.admin1 : ''), lat: r.latitude, lon: r.longitude }); }
   if (d.locate !== undefined) { if (!navigator.geolocation) return toast('Location is not available here'); navigator.geolocation.getCurrentPosition(p => setPlace({ name: 'My location', lat: Math.round(p.coords.latitude * 100) / 100, lon: Math.round(p.coords.longitude * 100) / 100 }), () => toast('Location was not shared. Type a town instead.'), { maximumAge: 6e5, timeout: 1e4 }); return; }
   if (d.chplace !== undefined) { wxPlaces = []; return render(true); }
+  if (d.wxoff !== undefined) return wxOff();
   if (d.logwx !== undefined) return logWx();
-  if (d.delwx) { if (b.dataset.armed) { jset(WL, jget(WL, []).filter(x => x.id !== +d.delwx)); return render(true); } b.dataset.armed = 1; b.textContent = 'Press again to delete'; return; }
+  if (d.nopic !== undefined) { draftImg = ''; $('#fpv').hidden = b.hidden = true; $('#fi').value = ''; $('#fi').focus(); return toast('Photo removed'); }
+  if (d.delwx) return sure(b, 'Delete', () => { jset(WL, jget(WL, []).filter(x => x.id !== +d.delwx)); toast('Weather log deleted'); render(true); });
   if (d.person !== undefined) { personIx = +d.person; return render(true); }
   if (d.skill) { skillIx = Math.max(0, Math.min(L.skills.length - 1, skillIx + +d.skill)); return render(true); }
   if (d.practised) { const s = jget(SK, []); jset(SK, s.includes(d.practised) ? s.filter(x => x !== d.practised) : [...s, d.practised]); return render(true); }
   if (d.ff !== undefined) { ff.ans = +d.ff; if (ff.ans === ff.q[ff.i][1]) ff.score++; return render(true); }
-  if (d.ffnext !== undefined) { ff.i++; ff.ans = null; return render(true); }
+  if (d.ffnext !== undefined) { ff.i++; ff.ans = null; if (ff.i >= ff.q.length) X.fable(ff.score); return render(true); }
   if (d.ffnew !== undefined) { newFF(); return render(true); }
   if (d.jsave !== undefined) { const t = $('#jt').value.trim(), body = $('#jb').value.trim(); if (!t && !body) return toast('Write a title or a note first');
-    const w = $('#jw') && $('#jw').checked ? freshWx() : null; const n = { id: Date.now(), t: Date.now(), title: t || 'Field note', body, aid: $('#ja').value, wx: w && { place: w.place, temp: w.temp, code: w.code, wind: w.wind, hum: w.hum } };
-    const l = jget(JK, []); l.unshift(n); if (jset(JK, l)) { toast('Note saved'); location.hash = '#/notes/journal/' + n.id; } return; }
-  if (d.jdel !== undefined) { if (b.dataset.armed) { jset(JK, jget(JK, []).filter(x => x.id !== +st.jid)); toast('Note deleted'); location.hash = '#/notes/journal'; return; } b.dataset.armed = 1; b.textContent = 'Press again to delete'; return; }
-  if (d.nudge) { const s = b.parentNode.previousElementSibling; s.scrollBy({ left: d.nudge * s.clientWidth * 0.8, behavior: 'smooth' }); return; }
-  if (d.part) { part = d.part; main.querySelectorAll('[data-part]').forEach(x => x.setAttribute('aria-pressed', x === b)); main.querySelectorAll('.cards').forEach(x => { x.hidden = x.dataset.g !== part; }); return; }
+    const l = jget(JK, []), old = st.jid && l.find(x => x.id === +st.jid), w = $('#jw') && $('#jw').checked ? (old ? old.wx : freshWx()) : null;
+    const n = Object.assign(old || { id: Date.now() }, { t: new Date($('#jd').value).getTime() || Date.now(), title: t || 'Field note', body, aid: $('#ja').value, wx: w && { place: w.place, temp: w.temp, code: w.code, wind: w.wind, hum: w.hum } });
+    if (!old) l.unshift(n); l.sort((x, y) => y.t - x.t); if (jset(JK, l)) { toast('Note saved'); location.replace('#/notes/journal/' + n.id); } return; }
+  if (d.jdel !== undefined) return sure(b, 'Delete this note', () => { jset(JK, jget(JK, []).filter(x => x.id !== +st.jid)); toast('Note deleted'); location.replace('#/notes/journal'); });
+  if (d.nudge) { const s = b.parentNode.previousElementSibling; s.scrollBy({ left: d.nudge * s.clientWidth * 0.8, behavior: smooth() }); return; }
+  if (d.part) { part = d.part; main.querySelectorAll('[data-part]').forEach(x => x.setAttribute('aria-pressed', x === b)); main.querySelectorAll('.cards').forEach(x => { x.hidden = x.dataset.g !== part; }); reach(); return; }
   // Classic: on the home page and in the almanac a closed card opens as a sheet, so the page stays one screen.
-  if (CL && b.classList.contains('h') && /^(home|insects)$/.test(st.view) && !b.parentElement.querySelector('.wx')) { $('#dlgT').textContent = b.firstChild.textContent; $('#dlgB').innerHTML = b.nextElementSibling.innerHTML; $('#dlg').showModal(); $('#dlg').scrollTop = 0; return; }
-  if (b.classList.contains('h')) { const c = b.parentElement, shut = !c.classList.contains('f'); if (!shut) main.querySelectorAll('.card:not(.f)>button.h').forEach(x => fold(x.parentElement, true)); fold(c, shut); if (CL && !shut) c.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
+  if (CL && b.classList.contains('h') && /^(home|insects)$/.test(st.view) && !b.closest('.card').querySelector('.wx')) return sheet(b.firstChild.textContent, b.closest('.card').querySelector('.cb').innerHTML);
+  if (b.classList.contains('h')) { const c = b.closest('.card'), shut = !c.classList.contains('f'); if (!shut) main.querySelectorAll('.card:not(.f)').forEach(x => { if (x.querySelector('.ch')) fold(x, true); }); fold(c, shut); if (CL && !shut) c.scrollIntoView({ behavior: smooth(), block: 'nearest' }); return; }
   if (d.cat !== undefined) { st.cat = d.cat; document.querySelectorAll('[data-cat]').forEach(x => { x.classList.toggle('on', x.dataset.cat === st.cat); x.setAttribute('aria-pressed', x.dataset.cat === st.cat); }); drawHits(st); return; }
   if (d.who !== undefined) { st.ans.push(d.who); return render(); }
   if (d.whoreset !== undefined) { st.ans = []; return render(); }
@@ -735,29 +827,26 @@ document.addEventListener('click', async e => {
     if (d.share !== undefined) {
       const data = { title: 'Sighting: ' + s.name, text: rec };
       try {
-        if (s.img && navigator.canShare) { const blob = await (await fetch(s.img)).blob(); const file = new File([blob], 'sighting.jpg', { type: 'image/jpeg' }); if (navigator.canShare({ files: [file] })) data.files = [file]; }
+        if (imgOf(s) && navigator.canShare) { const blob = await (await fetch(imgOf(s))).blob(); const file = new File([blob], 'sighting.jpg', { type: 'image/jpeg' }); if (navigator.canShare({ files: [file] })) data.files = [file]; }
         if (navigator.share) { await navigator.share(data); return; }
       } catch (err) { if (err && err.name === 'AbortError') return; }
       try { await navigator.clipboard.writeText(rec); toast('Sharing is not available here. Record copied instead.'); } catch { toast('Select the record to copy it'); }
       return;
     }
-    if (d.del !== undefined) {
-      if (b.dataset.armed) { store.set(store.get().filter(x => x.id !== s.id)); toast('Sighting deleted'); location.hash = '#/notes'; }
-      else { b.dataset.armed = '1'; b.textContent = 'Press again to delete'; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = 'Delete'; } }, 4000); }
-      return;
-    }
+    if (d.del !== undefined) return sure(b, 'Delete this sighting', () => { if (!store.set(store.get().filter(x => x.id !== s.id))) return; putPic(s.id); toast('Sighting deleted'); location.replace('#/notes'); });
   }
 });
-document.addEventListener('keydown', e => { const t = e.target.closest && e.target.closest('[data-tale]'); if (t && e.key === 'Enter') { e.preventDefault(); openTale(+t.dataset.tale); return; } const f = e.target.closest && e.target.closest('[data-flip]'); if (f && e.target === f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); f.classList.toggle('on'); } });
-// A card turns over when the keyboard reaches the link on its back.
-document.addEventListener('focusin', e => { if (e.target.matches('[data-tale]:focus-visible')) e.target.closest('[data-flip]').classList.add('on'); });
+function turn(f, move) {
+  const on = f.classList.toggle('on'), [fa, ba] = [f.querySelector('.fa'), f.querySelector('.ba')];
+  fa.inert = on; ba.inert = !on; if (on) ba.scrollTop = 0;
+  if (move) { const to = on ? ba : fa.querySelector('[data-flip]'); if (on) to.tabIndex = -1; to.focus({ preventScroll: true }); }
+}
 // The address hash picks the page, so the skip link moves focus itself.
 $('.skip').addEventListener('click', e => { e.preventDefault(); main.focus(); });
-window.addEventListener('hashchange', () => { const d = $('#dlg'); if (d.open) d.close(); route(); });
+window.addEventListener('hashchange', () => { if (!X) return; const d = $('#dlg'); if (d.open) d.close(); route(); });
 
 /* ---------- install and offline (Chromebooks, Android, computers) ---------- */
 let installer = null;
-const installed = () => matchMedia('(display-mode: standalone)').matches;
 const savePhotos = async () => { // the installed app keeps every small photo, a few at a time, so the whole guide works offline
   const list = [...TRACKS.map(t => trackImg(t.id)), ...A.map(a => thumb(a.id))];
   for (const u of list) { try { if (!await caches.match(u)) await fetch(u); } catch (e) { return; } }
@@ -766,7 +855,7 @@ window.addEventListener('beforeinstallprompt', (e) => { installer = e; document.
 window.addEventListener('appinstalled', () => { installer = null; document.documentElement.classList.remove('can-install'); savePhotos(); });
 document.addEventListener('click', (e) => { if (!e.target.closest('[data-install]') || !installer) return; installer.prompt(); installer.userChoice.then(() => { installer = null; document.documentElement.classList.remove('can-install'); }); });
 const goOffline = () => {
-  if (!('serviceWorker' in navigator) || location.protocol !== 'https:') return;
+  if (!('serviceWorker' in navigator) || !isSecureContext) return;
   navigator.serviceWorker.register(BASE + 'sw.js').then(() => navigator.serviceWorker.ready).then(() => { if (installed()) savePhotos(); }).catch(() => {});
 };
 
@@ -775,10 +864,13 @@ const goOffline = () => {
 const load = n => fetch(`${BASE}data/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); });
 const failed = () => { main.innerHTML = '<p>BackyardLore could not load its field guide. Please refresh the page.</p>'; };
 let rest = null;
-load('guide').then(g => {
+load('guide').then(async g => {
   G = g; A = g.animals; S = g.societies;
   rest = Promise.all([load('lore'), load('credits')]).then(([l, c]) => { L = l; CR = c; });
-  rest.catch(() => { if (/^(lore|insects|animal)$/.test(st.view)) failed(); });
-  route(); setTimeout(goOffline, 1500);
+  rest.catch(() => { if (NEEDS_LORE.test(st.view)) failed(); });
+  X = window.BLExtras({ esc, card, ul, ext, animal, thumb, photo, trackImg, nb, back, foot, toast, say, sure, sheet, store, jget, jset, shuffle, TRACKS, st, render, imgOf, placeOf, fmtDate, NGSS,
+    A: () => A, L: () => L, S: () => S, CR: () => CR, best: () => best.get(), go: h => location.replace(h), pending: p => { pending = p; } });
+  await Promise.race([openPics(), new Promise(ok => setTimeout(ok, 1500))]);
+  route(); X.refresh(); setTimeout(goOffline, 1500);
 }).catch(failed);
 })();
