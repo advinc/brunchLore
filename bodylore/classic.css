@@ -33,3 +33,6 @@ body[data-tab=pantheon] .ring.pantheon i,body[data-tab=trial] .ring.trial i,body
 @media(max-width:759px) and (max-height:789px){.nt{display:none}.call p{font-size:.875rem}}
 @media(min-width:760px){.room{--room:calc(100dvh - 350px)}#library .room{--room:calc(100dvh - 380px)}:is(#book,#night,#log,#couple) .room{--room:calc(100dvh - 260px)}}
 @media(max-width:759px) and (max-height:740px){.bae{padding:8px 12px}.bae b{font-size:1.25rem}.more{gap:7px}.rows{gap:7px}.call p{font-size:.8438rem;padding:9px 12px}}
+/* One topic, one row: groups that wrapped onto a second line, or ran far down the page, now scroll sideways. Larger text keeps them stacked. */
+html:not(.big) .play .flow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:3px 3px 7px}html:not(.big) .play .flow>*{flex:none}
+html:not(.big) .play .grid2:not(.scroller){display:grid;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:min(74vw,270px);overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:3px 3px 8px;scroll-snap-type:x proximity}html:not(.big) .play .grid2:not(.scroller)>*{scroll-snap-align:start}.play .stack{min-width:0}

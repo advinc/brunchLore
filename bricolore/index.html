@@ -280,6 +280,8 @@ details.sub{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}det
 .hsbust{max-width:300px;margin:0 auto;border-radius:16px;background:color-mix(in srgb,var(--ink) 5%,transparent);touch-action:auto}.hsbust.drawing{touch-action:none;outline:2px dashed var(--violet)}
 .hsbust svg{display:block;width:100%;height:auto}
 .hspres{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;max-height:330px;overflow:auto;padding:2px}
+/* One topic, one row: groups that wrapped onto a second line, or ran far down the page, now scroll sideways. Larger text keeps them stacked. */
+.swatches .sw{min-height:34px}html:not(.a11y-big) :is(#hsFront,#hsBack,#hsEnds,#hsAcc,#hsColors,#skins,#loreTopics,#loreRegions,#muStyle){flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:4px 3px 8px}html:not(.a11y-big) :is(#hsFront,#hsBack,#hsEnds,#hsAcc,#hsColors,#skins,#loreTopics,#loreRegions,#muStyle)>*{flex:none}html:not(.a11y-big) .hspres{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:88px;max-height:none;overflow:auto hidden;scrollbar-width:thin;padding:3px 3px 8px}
 .hsp{display:grid;gap:2px;justify-items:center;padding:4px;border:1.5px solid var(--line);border-radius:12px;background:none;color:var(--ink);font-size:0.75rem;line-height:1.2;cursor:pointer;text-align:center}
 .hsp .hspi{width:100%}.hsp svg{display:block;width:100%;height:auto}
 .bgstage{display:block;width:100%;max-width:380px;margin:6px auto;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -1094,6 +1096,7 @@ main a:not(.btn):not(.tabs a),footer a{padding-block:4px}
 <script src="welcome.js?v=1"></script>
 
 <script src="/assets/lore-voice.js" data-app="BricoLore" defer></script>
+<script src="/assets/fold-all.js?v=2" defer></script>
 <script src="/assets/lore-hint.js?v=1" defer></script>
 </body>
 </html>

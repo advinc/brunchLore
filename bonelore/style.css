@@ -409,3 +409,5 @@ html.site .app-only{display:none!important}
 .artbg{display:none}
 @media screen and (min-width:1480px){.artbg{display:block;position:absolute;left:0;right:0;top:0;overflow:hidden;pointer-events:none;z-index:0}main{position:relative;z-index:1}
 .atile{position:absolute;aspect-ratio:1;border-radius:22px;opacity:.6;box-shadow:0 10px 40px rgba(0,0,0,.35)}.atile .tmath{font-size:1.6rem}}
+/* One topic, one row: groups that wrapped onto a second line, or ran far down the page, now scroll sideways. Larger text keeps them stacked. */
+#subjGrid,#watchFeed,#watchChips{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;gap:10px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:3px 3px 8px;justify-content:start}#watchChips{grid-auto-columns:max-content}#subjGrid{grid-auto-columns:calc(100%/2.5 - 10px)}@media(min-width:760px){#subjGrid{grid-auto-columns:calc(100%/7.5 - 10px)}}#watchFeed{grid-auto-columns:min(66vw,300px)}@media print{#watchChips,#subjGrid,#watchFeed{overflow:visible}}

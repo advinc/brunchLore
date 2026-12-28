@@ -96,7 +96,9 @@ The BrunchLore app for AI assistants only reads the public cards on brunchlore.c
 
 ### What stays on your device
 
-Everything you add to BloomLore: plant names and details, photos, locations you type, health checks, care-log entries and imported sensor files. It is stored only in the app on your iPhone or iPad, and deleting the app deletes it. Plant-name suggestions and signs of illness in photos come from BloomLore's own model on your device; the photo is not uploaded. The microphone is used only while its button is on. Your speech is turned into text on your device, and the sound is not saved or sent. If you turn on Apple Intelligence on the Ask page, it writes answers on your device.
+Everything you add to BloomLore: plant names and details, photos, locations you type, health checks, care-log entries and imported sensor files. It is stored only in the app on your iPhone or iPad, and deleting the app deletes it. Plant-name suggestions and signs of illness in photos come from BloomLore's own model on your device; the photo is not uploaded. In the iPhone and iPad app, the microphone is used only while its button is on. Your speech is turned into text on your device, and the sound is not saved or sent. If you turn on Apple Intelligence on the Ask page, it writes answers on your device.
+
+On the BloomLore website, your plants, photos, notes, care log and settings are saved only in the browser you use and are never sent to us. Clearing that browser's data deletes them. If you tap a microphone button, your browser turns your speech into text, and some browsers send the sound to their own service, such as Google or Apple, to do that.
 
 ### What leaves your device, and why
 
