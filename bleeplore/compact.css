@@ -1,7 +1,8 @@
 :root{color-scheme:light;--op-card:#fff;--op-in:#fffaf0;--op-line:#f1d98a;--op-ink:#2b2622;--op-soft:#6b625a;--op-acc:#8a5a00}
 *{box-sizing:border-box}body{margin:0;background:#fffaf0;color:#2b2622;font:1rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}a{color:#8a5a00}
 .bl-bar,.hero{background:#ffd54a}.hero .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:8px 18px 14px}.hero h1{margin:0;font-size:2.3rem;line-height:1.1;letter-spacing:-.03em}.hero p{margin:3px 0 0;line-height:1.35}.hero .tag{font-weight:700}.hero .say{font-size:.95rem}.hero img{width:72px;height:72px;border-radius:17px;box-shadow:0 0 0 3px #fff}
-main.op{max-width:900px;margin:0 auto;padding:10px 16px}@media(min-width:760px){main.op .folds{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;align-items:start}main.op .folds>[open]{grid-column:1/-1;order:-1}}
+main.op{max-width:900px;margin:0 auto;padding:10px 16px}
+.allbtn{min-height:44px;margin:0 0 4px;padding:.4em 1em;border:1px solid #8a5a00;border-radius:22px;background:#fff;color:#6b4600;font:inherit;font-weight:700;cursor:pointer}.allbtn:focus-visible{outline:3px solid #8a5a00;outline-offset:2px}
 
 /* The Compact view: Classic's colours, lettering, headline, chat and tab bar, with everything else folded into rows underneath. (.op above is the help page.) */
 @font-face{font-family:"BL Sans";src:url(/bloomlore/guide/fonts/sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
