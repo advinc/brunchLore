@@ -153,3 +153,5 @@ footer{padding:10px 16px 18px}footer nav{gap:6px;margin-bottom:4px}
 .moment .era{color:#7d4a00}.stack .moment:nth-child(5n+2) .era{color:#9c1f4c}.stack .moment:nth-child(5n+3) .era{color:#1f6329}.stack .moment:nth-child(5n+4) .era{color:#17567d}.stack .moment:nth-child(5n+5) .era{color:#8a4200}
 /* Large letters: 21.25em is about 340px, and follows the text size picked on the device */
 @media (max-width:21.25em){.bl-bar .bl-home.bl-home{flex:none;font-size:0}.bl-bar .bl-view.bl-view{margin-right:5px}.bl-bar .bl-view.bl-view a{padding:0 8px;font-size:.75rem}.cover .in{flex-wrap:wrap}.cover h1,h1,h2,h3,p,summary{overflow-wrap:break-word}}
+/* Buttons on the orange header: less white behind white words. */
+.cover .chip,.cover .badge{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
