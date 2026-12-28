@@ -639,7 +639,7 @@ html:not(.alone) .turn,html:not(.alone) .turned,.waking .turn{display:none}
 .big :is(.hall,.trio,.who,.scene .who){grid-template-columns:minmax(0,1fr)!important}
 .big .hall .words{order:-1;padding-top:12px}
 .big :is(.menu,.top,.stage>.top,.stage>.top .menu,.hall .menu,#ideas,.seek .filters,.doors,.tabs,.ways){display:flex!important;flex-wrap:wrap!important;overflow:visible;max-width:none;mask:none;margin-inline:0;padding-inline:0;gap:0 1.2em!important}
-.big .stage>.top.top{padding-inline:14px}
+.big .stage>.top{padding-inline:14px!important}
 .big .brand h1{overflow-wrap:normal;white-space:nowrap}
 .big :is(.doors button,#ideas>*,.seek .filters>*){flex:0 1 auto}
 .big i.thumb{font-size:40px}
