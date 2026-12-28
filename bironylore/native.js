@@ -2,7 +2,8 @@
 // On the website and in Chrome `native` is null and none of this runs.
 //
 // The app sets window.ironyApp = { post(message) } before the page loads (ios/BironyLore/Pages.swift) and calls window.ironyShop() with what
-// the App Store sells: { member, plans: [{ id, price, per, note }], reminder: minutes after midnight or null, said }.
+// the App Store sells: { member, plans: [{ id, price, per, note }], reminder: minutes after midnight or null,
+// said, reminderSaid }. `said` is about the plan and `reminderSaid` about the reminder.
 // The Safari extension can't sell anything itself, so it asks the app's own copy on this device and opens the app to pay.
 const inSafari = globalThis.location?.protocol === "safari-web-extension:";
 
@@ -24,7 +25,7 @@ export const native = globalThis.ironyApp ?? (inSafari ? safari() : null);
 
 /** What the App Store sells and whether it was bought. Until it answers, nothing is for sale and nobody is limited. */
 export const shop = native && {
-  member: false, plans: [], reminder: null, said: "",
+  member: false, plans: [], reminder: null, said: "", reminderSaid: "",
   extension: Boolean(native.extension),
   buy: (id) => native.post({ type: "buy", id }),
   restore: () => native.post({ type: "restore" }),
@@ -34,7 +35,7 @@ export const shop = native && {
 const watching = new Set();
 /** Calls `run` whenever the App Store or the reminder changes. Returns how to stop. */
 export function onShop(run) { watching.add(run); return () => watching.delete(run); }
-if (native) globalThis.ironyShop = (news) => { Object.assign(shop, { said: "" }, news); for (const run of [...watching]) run(shop); };
+if (native) globalThis.ironyShop = (news) => { Object.assign(shop, { said: "", reminderSaid: "" }, news); for (const run of [...watching]) run(shop); };
 // The app may have told it before this page was listening, so ask once more.
 if (native && !shop.extension) native.post({ type: "shop" });
 
@@ -56,7 +57,7 @@ export function drawDevice(box, paywall) {
     else if (shop.plans.length) buttons.push(el("button", { type: "button", textContent: "See Plus", onclick: paywall }));
     if (shop.plans.length && !shop.member) buttons.push(el("button", { type: "button", textContent: "Restore a purchase", onclick: shop.restore }));
     box.querySelector(".acts").replaceChildren(...buttons);
-    box.querySelector("[role=status]").textContent = shop.said;
+    box.querySelector("[role=status]").textContent = shop.said || shop.reminderSaid;
   };
   onShop(draw);
   draw();

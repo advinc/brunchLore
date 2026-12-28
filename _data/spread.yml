@@ -190,6 +190,7 @@
   icon_dark: /assets/spread/brunchlore-dark.png   # shown when the reader's device is in dark mode
   blurb: "Facts ;) to drop over mimosas"
   url: https://apps.apple.com/us/app/brunchlore/id6847823691
+  page: https://brunchlore.com/   # its web page, only for spread.json; the menu uses the buttons
   status: live
   buttons:            # website menu shows one BrunchLore row with these two buttons
     - label: App Store

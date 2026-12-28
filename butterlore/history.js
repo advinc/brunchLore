@@ -18,7 +18,7 @@
     top.appendChild(el("span", "era", m.era));
     if (m.date >= recent) top.appendChild(el("span", "newdot", "new"));
     c.appendChild(top);
-    c.appendChild(el(big ? "h3" : "h3", null, m.title));
+    var h = el("h3", null, m.title); if (!document.querySelector("main h2")) h.setAttribute("aria-level", "2"); c.appendChild(h);
     c.appendChild(el("p", null, m.detail));
     var s = el("p", "src");
     (m.sources || []).forEach(function (src, i) {

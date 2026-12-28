@@ -2,6 +2,8 @@
    (pick, mix and draw styles) and the braiding game. Styles are small data:
    {f: top/front, b: back/length, e: ends, a: accessory, c: color, c2: second color, d: drawn strokes} */
 (()=>{const B=window.BRI;if(!B)return;const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// A full browser skips these small notes instead of stopping the game.
+const keep=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const f=n=>(+n).toFixed(1),hex=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#3b2417';
 const mix=(a,b,t)=>{a=hex(a);b=hex(b);const p=(c,i)=>parseInt(c.slice(1+2*i,3+2*i),16);return'#'+[0,1,2].map(i=>Math.round(p(a,i)+(p(b,i)-p(a,i))*t).toString(16).padStart(2,'0')).join('')};
 const sh=(c,t)=>mix(c,t<0?'#000000':'#ffffff',Math.abs(t)),INK='#2a1f2e';
@@ -119,7 +121,7 @@ window.HAIRX={parts:(b,s,plain,pre)=>{const p=parts(b,s,plain,pre);return{back:p
 /* ================= HAIR STUDIO ================= */
 let hx=JSON.parse(localStorage.getItem('bricolore-hair')||'null')||{f:'curly',b:'afro',e:'none',a:'none',c:'#1b1210',c2:'#E5484D',n:'',d:[]};
 let brush='strand',drawing=false,cur=null;
-const save=()=>localStorage.setItem('bricolore-hair',JSON.stringify(hx));
+const save=()=>keep('bricolore-hair',JSON.stringify(hx));
 function bust(x,id){const s=B.st,b=B.body(s.doll,s.size,s.prop),d={...s,items:[],custom:'',hairX:x};const p=parts(b,d,false,id);
  const vx=b.cx-b.rx*3,vw=b.rx*6,vy=b.hy-b.ry*2.9,vh=(b.shY+b.hd*1.1)-vy;
  return{svg:`<svg viewBox="${f(vx)} ${f(vy)} ${f(vw)} ${f(vh)}" aria-hidden="true">${p.back}${B.dollOr(b,{...d,hairX:null,hair:'bald'},false,id)}${p.cap}${p.drape}</svg>`,b}}
@@ -207,8 +209,8 @@ function drawGame(){const svg=$('#bgStage');if(!svg)return;const L=cfg();svg.inn
  const best=JSON.parse(localStorage.getItem('bricolore-braid')||'{}');$$('#bgLevels button').forEach((x,i)=>x.classList.toggle('won',!!best[LV[i].k]));
  $('#bgBeads').hidden=!(L.head&&G.row<0&&G.rows.every(Boolean));$('#bgYarn').checked=G.yarn}
 function win(){const L=cfg(),best=JSON.parse(localStorage.getItem('bricolore-braid')||'{}');
- if(L.head&&G.row>=0){G.rows[G.row]=1;G.row=-1;G.done=0;G.lobes=[];drawGame();if(G.rows.every(Boolean)){best.head=1;localStorage.setItem('bricolore-braid',JSON.stringify(best));B.toast('Every row is braided! Add beads if you like.')}else B.toast('Row done! Pick the next row.');return}
- best[L.k]=1;localStorage.setItem('bricolore-braid',JSON.stringify(best));drawGame();B.say('You did it!',`${L.name}: done. ${L.real}`)}
+ if(L.head&&G.row>=0){G.rows[G.row]=1;G.row=-1;G.done=0;G.lobes=[];drawGame();if(G.rows.every(Boolean)){best.head=1;keep('bricolore-braid',JSON.stringify(best));B.toast('Every row is braided! Add beads if you like.')}else B.toast('Row done! Pick the next row.');return}
+ best[L.k]=1;keep('bricolore-braid',JSON.stringify(best));drawGame();B.say('You did it!',`${L.name}: done. ${L.real}`)}
 function doMove(){const L=cfg(),mv=moveNow();if(!mv)return;if(G.add){G.add=false;G.drag=null;drawGame();return}
  const a=mv[0],m=mv[1];const ia=G.ord[a];if(!L.fish){G.ord[a]=G.ord[m];G.ord[m]=ia}G.lobes.push({c:hairCol(ia),s:a==='R'?1:-1});G.done++;G.drag=null;
  if(L.add)G.add=true;if(G.done>=L.moves){G.add=false;drawGame();win();return}drawGame()}
