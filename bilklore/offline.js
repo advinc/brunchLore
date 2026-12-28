@@ -26,5 +26,17 @@
     e.preventDefault(); offer = e; add.hidden = false;
     add.textContent = /Android/.test(navigator.userAgent) ? 'Add to Home screen' : 'Install on this computer';
   });
-  add.addEventListener('click', function () { if (offer) { offer.prompt(); offer = null; add.hidden = true; } });
+  function ask() { if (!offer) return false; offer.prompt(); offer = null; add.hidden = true; return true; }
+  add.addEventListener('click', ask);
+
+  // The App Store is of use only on Apple devices. Everywhere else the bar offers to install the page, and without Chrome's
+  // question it goes to the written steps. From the Home Screen there is nothing left to install.
+  var get = document.getElementById('get'), apple = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
+  if (!apple) {
+    var install = document.createElement('button'); install.type = 'button'; install.className = 'bl-get'; install.textContent = 'Install'; install.hidden = onHome;
+    install.setAttribute('aria-label', 'Install ' + window.TM_CONFIG.name + ' on this device');
+    install.addEventListener('click', function () { if (!ask()) window.BilkView.open('home'); });
+    window.addEventListener('appinstalled', function () { install.hidden = true; });
+    get.replaceWith(install);
+  }
 })();
