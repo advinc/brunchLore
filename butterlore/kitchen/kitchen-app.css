@@ -102,8 +102,8 @@ a.hello,a.hello:hover,a.banner,a.banner:hover,a.today,a.today:hover,a.rc,a.rc:ho
 .stat small{font:800 .8125rem/1.2 var(--round);color:var(--soft)}
 .chips{margin:0;display:flex;flex-wrap:wrap;gap:8px}
 .chip{margin:0;--c:var(--butter-deep);display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;font:800 .9375rem/1.2 var(--round);text-decoration:none;
-  color:color-mix(in srgb,var(--c) 72%,#000);background:color-mix(in srgb,var(--c) 14%,#fff);transition:transform .15s}
-.chip:hover{color:color-mix(in srgb,var(--c) 72%,#000)}
+  color:color-mix(in srgb,var(--c) 60%,#000);background:color-mix(in srgb,var(--c) 14%,#fff);transition:transform .15s}
+.chip:hover{color:color-mix(in srgb,var(--c) 60%,#000)}
 .chip:active{transform:scale(.95)}
 .chip[aria-pressed=true],.chip.on{background:color-mix(in srgb,var(--c) 88%,#000);color:#fff}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--butter);box-shadow:0 0 6px var(--butter)}
@@ -114,7 +114,7 @@ a.hello,a.hello:hover,a.banner,a.banner:hover,a.today,a.today:hover,a.rc,a.rc:ho
 /* Shelves slide sideways, like the app */
 .shelfhead{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .shelfhead h2{flex:1;font-size:1.25rem}.shelfhead .em{font-size:1.375rem}
-.shelfhead a{font-weight:900;text-decoration:none;color:#a86400;padding:8px 0}
+.shelfhead a{font-weight:900;text-decoration:none;color:var(--rim);padding:8px 0}
 .slide{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:4px 16px 14px;scroll-snap-type:x proximity;scroll-padding-left:16px;scrollbar-width:thin;scrollbar-color:rgba(224,138,0,.45) transparent}
 .slide>*{flex:0 0 156px;scroll-snap-align:start}
 
@@ -142,7 +142,7 @@ a.hello,a.hello:hover,a.banner,a.banner:hover,a.today,a.today:hover,a.rc,a.rc:ho
 .find:focus-within{box-shadow:inset 0 0 0 2.5px var(--butter-deep)}
 .find input::placeholder{color:var(--soft);opacity:1}
 .courses{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.course{--c:var(--tomato);display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px;border-radius:14px;font:900 .8438rem/1.2 var(--round);background:color-mix(in srgb,var(--c) 15%,#fff);color:color-mix(in srgb,var(--c) 74%,#000)}
+.course{--c:var(--tomato);display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px;border-radius:14px;font:900 .8438rem/1.2 var(--round);background:color-mix(in srgb,var(--c) 15%,#fff);color:color-mix(in srgb,var(--c) 62%,#000)}
 .course .em{font-size:1.375rem;line-height:1.2}
 .course[aria-pressed=true],.course[aria-current=page]{background:color-mix(in srgb,var(--c) 90%,#000);color:#fff}
 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -184,7 +184,7 @@ a.rowcard:hover{color:var(--ink)}
 .rowcard .mid{flex:1;min-width:0}
 .rowcard b{display:block;font:900 1.0625rem/1.3 var(--round)}
 .rowcard small{display:block;font:700 .875rem/1.35 var(--round);color:var(--soft)}
-.rowcard i{display:block;font:italic 700 .875rem/1.35 var(--round);color:color-mix(in srgb,var(--c) 72%,#000)}
+.rowcard i{display:block;font:italic 700 .875rem/1.35 var(--round);color:color-mix(in srgb,var(--c) 40%,var(--ivory))}
 .days{display:grid;place-items:center;align-content:center;width:46px;height:46px;border-radius:50%;color:#fff;background:var(--d);font:900 1.0625rem/1 var(--round);flex:none}
 .days em{font:800 .625rem/1.2 var(--round);font-style:normal}
 .go{color:rgba(43,29,14,.4);font-size:1.25rem}
@@ -216,7 +216,7 @@ a.rowcard:hover{color:var(--ink)}
 .ing .o{width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,var(--c) 38%,#fff);flex:none;display:grid;place-items:center;color:#fff;font:900 .75rem/1 var(--round)}
 .ing .o.on{background:var(--herb)}
 .ing .nm{flex:1}
-.ib{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,#fff);color:color-mix(in srgb,var(--c) 80%,#000);font:900 1.0625rem/1 var(--round);flex:none}
+.ib{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,#fff);color:color-mix(in srgb,var(--c) 68%,#000);font:900 1.0625rem/1 var(--round);flex:none}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .steps>li{display:flex;gap:12px}
 .num{width:30px;height:30px;border-radius:50%;color:#fff;background:color-mix(in srgb,var(--c) 90%,#000);display:grid;place-items:center;font:900 .9375rem/1 var(--round);flex:none}
@@ -225,7 +225,7 @@ a.rowcard:hover{color:var(--ink)}
 .btn{--c:var(--butter-deep);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;font:900 1rem/1.2 var(--round);color:#fff;background:color-mix(in srgb,var(--c) 84%,#000);text-decoration:none;box-shadow:0 8px 18px -8px color-mix(in srgb,var(--c) 80%,transparent)}
 .btn:hover{color:#fff}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.5;cursor:default}
 .btn.wide{width:100%}.btn.big{min-height:58px;font-size:1.25rem}
-.btn.soft{background:color-mix(in srgb,var(--c) 15%,#fff);color:color-mix(in srgb,var(--c) 72%,#000);box-shadow:none}
+.btn.soft{background:color-mix(in srgb,var(--c) 15%,#fff);color:color-mix(in srgb,var(--c) 60%,#000);box-shadow:none}
 .nut{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.nut div{padding:10px 4px;border-radius:14px;text-align:center;color:#fff;background:color-mix(in srgb,var(--c) 86%,#000);font:900 1.0625rem/1.3 var(--round)}.nut small{display:block;font:800 .7812rem/1.2 var(--round)}
 .src{margin-top:10px;font:700 .875rem/1.6 var(--round);color:var(--soft)}
 ul.dots{margin:8px 0;padding-left:20px}ul.dots li{margin:5px 0}
@@ -359,3 +359,6 @@ a.hello.sp .sp-t{font:900 1.75rem/1.1 var(--round);text-shadow:0 2px 6px rgba(0,
 .folds{margin:0;text-align:right}.folds .chip{min-height:44px;cursor:pointer;color:color-mix(in srgb,var(--c) 60%,#000)}
 .secs.mini{display:flex;overflow-x:auto;margin-inline:-16px;padding:4px 16px 10px;scrollbar-width:none}.secs.mini::-webkit-scrollbar{display:none}.secs.mini .sec{flex:1 0 5.25rem}
 .specials .slide>*{margin-top:0;margin-bottom:0}
+/* Hints inside boxes, and small labels on photos, light enough to read (WCAG 4.5 to 1). */
+input::placeholder,textarea::placeholder{color:var(--soft);opacity:1}
+.fold .pill.n.n{color:#fff}
