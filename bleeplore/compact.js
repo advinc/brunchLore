@@ -2,7 +2,7 @@
 (() => {
   const tabs = [...document.querySelectorAll('.tabbar a')], bar = document.querySelector('.tabbar'), box = document.querySelector('.rows');
   const mark = () => {
-    const open = box.querySelector(':scope>.r[open]'), id = !open ? 'try' : open.id === 'private' ? 'get' : open.id;
+    const open = box.querySelector(':scope>.r[open]'), id = open ? open.id : 'try';
     tabs.forEach((t, i) => { if (t.hash === '#' + id) { t.setAttribute('aria-current', 'page'); bar.style.setProperty('--i', i); } else t.removeAttribute('aria-current'); });
     document.body.dataset.tab = id;
   };

@@ -5,7 +5,7 @@ html,body{transition:background-color .35s}html:has([data-tab=video]),body[data-
 [data-tab=video] :is(.bl-bar,h2,.vt,.player,.legal){color:#fffaf0}[data-tab=video] h2{color:#ffd54a}
 #try .demo{--b:#5f3f00}#try .menu .ck{display:none}.chat{box-shadow:0 0 0 5px #17130f,0 10px 30px rgba(43,38,34,.28);margin:5px}
 .vid{display:grid;gap:14px}.vt{display:grid;gap:9px;font-size:1.03125rem;line-height:1.45}.vid .ck input{accent-color:#ffd54a}
-.cards.deck{gap:10px;--w:min(10.5rem,80vw)}.card{display:grid;align-content:center;gap:2px;min-height:112px;padding:12px 14px;border-radius:18px;background:#fffaf0;color:var(--ink);text-decoration:none;box-shadow:0 4px 14px rgba(43,38,34,.12)}.card i{font-style:normal;font-size:1.6875rem;line-height:1.2}.card b{font-size:1.0625rem}.card small{font-size:.8125rem;line-height:1.3;color:#6b625a}
+.cards.deck{gap:10px;--w:min(10.5rem,80vw)}.card{display:grid;align-content:center;gap:2px;min-height:112px;padding:12px 14px;border-radius:18px;background:#fffaf0;color:var(--ink);text-decoration:none;box-shadow:0 4px 14px rgba(43,38,34,.12)}.card i{font-style:normal;font-size:1.6875rem;line-height:1.2}.card i{display:grid;place-items:center;width:42px;height:42px;margin-bottom:4px;border-radius:50%;background:#ffd54a}.card b{font-size:1.0625rem}.card small{font-size:.8125rem;line-height:1.3;color:#6b625a}
 .getit{display:grid;gap:10px;font-size:1rem}.gc{border:0;border-radius:18px;background:#fffaf0}.getit a{color:#5f3f00}#get .btn{background:#2b2622;color:#ffd54a;justify-self:center}
 .sheetcard{display:grid;gap:10px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#fff}
 .legal{color:#4a3a14}.tabbar a[aria-current]{color:#7a4f00}
