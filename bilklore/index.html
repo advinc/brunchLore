@@ -175,9 +175,11 @@ h1{font:600 1.75rem/1.15 var(--head);margin:0;overflow-wrap:break-word}h1:focus,
 <meta property="og:image" content="https://brunchlore.com/bilklore/preview.jpg">
 <meta property="og:image:alt" content="A tipped glass salt shaker spilling salt, beside the words Taken, Close and Not found">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="site.css?v=f10c4069ca">
+<link rel="stylesheet" href="site.css?v=18daa0a010">
+<script src="view.js?v=0b9b43f06f"></script>
 </head>
 <body>
+<nav class="bl-bar" aria-label="BrunchLore"><a class="bl-home" href="https://brunchlore.com/" aria-label="BrunchLore home"><img src="brunchlore.webp" alt="" width="24" height="24">BrunchLore</a><a class="bl-get" id="get" href="https://apps.apple.com/us/app/bilklore/id6851873658" rel="noopener" aria-label="Get BilkLore on the App Store">App Store</a><span class="bl-view" id="view" role="group" aria-label="Page layout"><button type="button" data-view="classic" aria-pressed="true">Classic</button><button type="button" data-view="compact" aria-pressed="false">Compact</button></span></nav>
 <div class="app" id="app">
   <div class="side">
   <header class="top"><img class="day" src="icon.png" alt=""><img class="night" src="icon-dark.png" alt=""><div><b id="brand" role="heading" aria-level="1"></b><small id="motto"></small></div></header>
@@ -192,6 +194,7 @@ h1{font:600 1.75rem/1.15 var(--head);margin:0;overflow-wrap:break-word}h1:focus,
   <header class="intro">
     <h1>Check a name against the US trademark list</h1>
     <p>Type it, or press the microphone to say it. You’ll see if it matches or comes close to one on the list.</p>
+    <button type="button" class="more" id="how" hidden>How it works</button>
     <p class="offline" id="offline" hidden>You’re offline. Checking a new name needs the internet.</p>
   </header>
 
@@ -211,7 +214,15 @@ h1{font:600 1.75rem/1.15 var(--head);margin:0;overflow-wrap:break-word}h1:focus,
   <div class="uses" id="uses" role="group" aria-label="What the name is for"></div>
   <div class="tune" id="tune" role="group" aria-label="Notes heard" hidden></div>
   <div id="out" role="tabpanel" aria-labelledby="t-name" tabindex="-1"></div>
+<details class="r caution" id="caution">
+  <summary><span class="tx">A register search, not legal clearance.</span></summary>
+  <div class="in">
+    <p>This is a search of the US register, not legal clearance. A similar name can block yours too, and a business can have rights in a name it never registered. Ask a trademark lawyer to check your final name before you put money into it.</p>
+  </div>
+</details>
 <footer class="about">
+  <div class="group"><h2 class="topic">Good to know</h2>
+  <section class="part" data-small="Taken, Close or not found" data-art="sign">
   <h2>What the answers mean</h2>
   <dl>
     <dt class="TAKEN">Taken</dt><dd>The same or nearly the same name is registered or pending for the kind of things you picked.</dd>
@@ -219,9 +230,19 @@ h1{font:600 1.75rem/1.15 var(--head);margin:0;overflow-wrap:break-word}h1:focus,
     <dt class="CLEAR">We didn’t find a match</dt><dd>Nothing the same or close is registered or pending on the US list. This isn’t legal clearance.</dd>
   </dl>
   <p class="gap">Each match says if it is registered, pending (applied for) or closed (filed before and ended).</p>
-  <h2>Before you use a name</h2>
-  <p>This is a search of the US register, not legal clearance. A similar name can block yours too, and a business can have rights in a name it never registered. Ask a trademark lawyer to check your final name before you put money into it.</p>
-  <section class="home">
+  </section>
+  <section class="part" data-small="3 uses a day" data-art="plan">
+  <h2>What’s free</h2>
+  <p>You get 3 free uses a day on this page. Checking a name, picture or jingle is one use, and so is opening a tool. An answer comes with its links. The iPhone and iPad app has the same. Plus in the app takes the daily limit off.</p>
+  </section>
+  <section class="part" data-small="We don’t save them" data-art="lid">
+  <h2>The names you type</h2>
+  <p>This site doesn’t save the names you type or send them to us. It downloads a part of the public list and compares names on your device. Your browser keeps a count of today’s uses and the layout you picked. It also keeps a copy of this page’s own files, so the page opens offline. The buttons and links that look on other sites, such as an app store, send the name there when you tap them. If you speak, your browser may use its maker’s service to turn your voice into words.</p>
+  <p class="gap"><a href="https://brunchlore.com/privacy/#bilklore">Privacy policy</a></p>
+  </section>
+  </div>
+  <div class="group"><h2 class="topic">Take it with you</h2>
+  <section class="part home" data-small="Opens like an app, even offline" data-art="glass">
   <h2>On your Home Screen</h2>
   <p>Add this page to your phone and it opens like an app, even offline. Checking a new name still needs the internet.</p>
   <button type="button" class="add" id="add" hidden>Add to Home screen</button>
@@ -230,17 +251,17 @@ h1{font:600 1.75rem/1.15 var(--head);margin:0;overflow-wrap:break-word}h1:focus,
     <dt>iPhone or iPad, in Safari</dt><dd>Tap Share, then Add to Home Screen.</dd>
   </dl>
   </section>
+  <section class="part" data-small="The app is on the App Store" data-art="cap">
   <h2>On your iPhone or iPad</h2>
   <p>The BilkLore app checks names, pictures and jingles too. You can also check a name from the Share menu of other apps, or while you type with its keyboard.</p>
   <p class="gap"><a href="https://apps.apple.com/us/app/bilklore/id6851873658">Get BilkLore on the App Store</a></p>
+  </section>
+  <section class="part" data-small="BilkLore for Chrome" data-art="dots">
   <h2>On other web pages</h2>
   <p>BilkLore for Chrome checks a name on any page you’re reading. Highlight the name, right-click and choose Check. It’s free for 3 new names a day.</p>
   <p class="gap"><a href="https://chromewebstore.google.com/detail/bilklore/iohgnidpngcejijnghaajfbljkapbjgc">Add BilkLore to Chrome</a></p>
-  <h2>What’s free</h2>
-  <p>You get 3 free uses a day on this page. Checking a name, picture or jingle is one use, and so is opening a tool. An answer comes with its links. The iPhone and iPad app has the same. Plus in the app takes the daily limit off.</p>
-  <h2>What happens to the names you type</h2>
-  <p>This site doesn’t save the names you type or send them to us. It downloads a part of the public list and compares names on your device. Your browser keeps a count of today’s uses. It also keeps a copy of this page’s own files, so the page opens offline. The buttons and links that look on other sites, such as an app store, send the name there when you tap them. If you speak, your browser may use its maker’s service to turn your voice into words.</p>
-  <p class="gap"><a href="https://brunchlore.com/privacy/#bilklore">Privacy policy</a></p>
+  </section>
+  </div>
 </footer>
 
   </main>
@@ -248,6 +269,53 @@ h1{font:600 1.75rem/1.15 var(--head);margin:0;overflow-wrap:break-word}h1:focus,
   <div class="say" id="say" aria-hidden="true" hidden></div>
   <div class="sr" id="told" role="status"></div>
 </div>
+<dialog class="tour" id="tour" aria-labelledby="tour-0">
+  <section>
+    <div class="top" aria-hidden="true"><img class="day" src="icon.png" alt=""><img class="night" src="icon-dark.png" alt=""><b>BilkLore</b></div>
+    <h2 id="tour-0" tabindex="-1">See if a name is already a trademark</h2>
+    <div class="body">
+      <h3>What it does</h3>
+      <p>BilkLore compares your name idea with the US trademark list. It shows if the same name, or a close one, is registered or pending.</p>
+      <h3>What it doesn’t do</h3>
+      <p>It isn’t legal advice or clearance. It doesn’t check other countries, and a business can have rights in a name it never registered.</p>
+      <p class="free">You get 3 free uses a day, and you don’t need an account.</p>
+    </div>
+    <div class="go"><button type="button" class="big" data-go="next">Show me around</button><button type="button" class="more" data-go="close">Skip and start checking</button></div>
+  </section>
+  <section hidden>
+    <div class="bar"><span>Step 1 of 3</span><button type="button" class="more" data-go="close">Skip</button></div>
+    <h2 id="tour-1" tabindex="-1">Type or say a name</h2>
+    <div class="body">
+      <div class="scene" aria-hidden="true"><div class="typed"><span>Gwimbleforth</span><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div></div>
+      <p>Type it in the box, or press the microphone and say it.</p>
+      <p>Under the box, pick what the name is for, such as apps, mugs or clothes.</p>
+    </div>
+    <div class="go"><button type="button" class="big" data-go="next">Next</button><button type="button" class="more" data-go="back">Back</button></div>
+  </section>
+  <section hidden>
+    <div class="bar"><span>Step 2 of 3</span><button type="button" class="more" data-go="close">Skip</button></div>
+    <h2 id="tour-2" tabindex="-1">Read the answer</h2>
+    <div class="body">
+      <dl>
+        <dt class="TAKEN">Taken</dt><dd>The same or nearly the same name is live. Try another one.</dd>
+        <dt class="CLOSE">Close</dt><dd>Something similar is live. It’s safest to leave this one out.</dd>
+        <dt class="CLEAR">We didn’t find a match</dt><dd>Nothing the same or close is on the US list. Ask a trademark lawyer before you put money into it.</dd>
+      </dl>
+    </div>
+    <div class="go"><button type="button" class="big" data-go="next">Next</button><button type="button" class="more" data-go="back">Back</button></div>
+  </section>
+  <section hidden>
+    <div class="bar"><span>Step 3 of 3</span><button type="button" class="more" data-go="close">Skip</button></div>
+    <h2 id="tour-3" tabindex="-1">Look closer</h2>
+    <div class="body">
+      <p>Tap a match to open its official record.</p>
+      <p><b>Picture</b> finds logos with the same things in them. <b>Jingle</b> looks through sound marks. <b>More</b> has extra tools, such as pet names and word origins.</p>
+      <p><b>Classic</b> and <b>Compact</b> at the top change the layout. Compact folds everything up.</p>
+      <p>The page opens offline, but checking a new name needs the internet.</p>
+    </div>
+    <div class="go"><button type="button" class="big" data-go="close">Start checking</button><button type="button" class="more" data-go="back">Back</button></div>
+  </section>
+</dialog>
 <script src="config.js?v=ceeee79a53"></script>
 <script src="registries.js?v=cffc17f53f"></script>
 <script src="core.js?v=6614b34518"></script>
@@ -257,6 +325,8 @@ h1{font:600 1.75rem/1.15 var(--head);margin:0;overflow-wrap:break-word}h1:focus,
 <script src="app.js?v=01f0e4b7c1"></script>
 <script src="ideas.js?v=ce0fd94713"></script>
 <script src="site.js?v=aea8b01198"></script>
-<script src="offline.js?v=287082298a"></script>
+<script src="offline.js?v=85d4d41fb5"></script>
+<script src="voice.js?v=933d8038d2"></script>
+<script src="welcome.js?v=e12f3ea012"></script>
 </body>
 </html>

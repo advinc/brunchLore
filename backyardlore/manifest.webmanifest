@@ -1,7 +1,7 @@
 {
   "name": "BackyardLore",
   "short_name": "BackyardLore",
-  "description": "An animal field guide and sighting log that stays on your device.",
+  "description": "A field guide to Florida animals, with more regions coming, plus games and a sighting log that stays on your device.",
   "id": "/backyardlore/",
   "start_url": "/backyardlore/",
   "scope": "/backyardlore/",
@@ -9,8 +9,88 @@
   "background_color": "#141311",
   "theme_color": "#141311",
   "icons": [
-    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "img/icon-512.webp", "sizes": "512x512", "type": "image/webp", "purpose": "any" },
-    { "src": "img/icon-512.webp", "sizes": "512x512", "type": "image/webp", "purpose": "maskable" }
+    {
+      "src": "img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "img/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "lang": "en-US",
+  "dir": "ltr",
+  "categories": [
+    "education",
+    
+    "reference"
+  ],
+  "shortcuts": [
+    {
+      "name": "Log a sighting",
+      "url": "/backyardlore/#/sightings/new",
+      "icons": [
+        {
+          "src": "img/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Daily Track",
+      "url": "/backyardlore/#/games/daily",
+      "icons": [
+        {
+          "src": "img/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Who did I see?",
+      "url": "/backyardlore/#/who",
+      "icons": [
+        {
+          "src": "img/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "img/shots/android-home.webp",
+      "sizes": "824x1678",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Home, with the animal of the day"
+    },
+    {
+      "src": "img/shots/android-guide.webp",
+      "sizes": "824x1678",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "The field guide to Florida animals"
+    },
+    {
+      "src": "img/shots/android-games.webp",
+      "sizes": "824x1678",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Eight games and the Daily Track"
+    }
   ]
 }

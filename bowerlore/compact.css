@@ -105,3 +105,30 @@ main.rows{max-width:1000px;padding:10px 14px 4px}.rows{--g:6px;--cols:2}@media (
 .r .wonder{margin:0;padding:16px;gap:12px;grid-template-columns:110px 1fr}.r .wonder h2{font-size:1.15rem;margin:0 0 4px}.r .wonder p{font-size:.95rem}
 .shots2 figure{margin:0}.shots2 img{width:100%;max-height:330px;object-fit:cover;object-position:top;border-radius:16px;border:3px solid var(--ink)}.shots2 figcaption{font-size:.8rem;line-height:1.3;margin-top:6px;color:var(--muted)}
 .tabs a{font-size:.7rem}@media (max-width:759px){.rows:has(>[open]){grid-template-columns:repeat(5,minmax(0,1fr))}.rows:has(>[open])>.r:not([open]) .tx b{font-size:.68rem}}body{padding-bottom:74px}.r>.in{max-height:min(50vh,440px)}@media (min-width:1180px){body{padding-bottom:12px}}
+/* ---------- Classic's look: the forest header, straw paper with the bower's sticks, dashed passport cards, stamps and round pictures, laid out the way BrothLore's Compact does it ---------- */
+body:has(main.rows){--muted:#585044;--op-soft:#585044;background:linear-gradient(#F6EEDC,#EDE3CB) fixed}
+body:has(main.rows)::before{content:"";position:fixed;inset:auto 0 0;z-index:-1;height:min(310px,44vw);background:url(img/sticks.webp) center bottom/min(700px,100%) auto no-repeat;opacity:.38;pointer-events:none}
+body:has(main.rows) .hero{background:#16387C url(img/forest-head.webp) right 62%/cover}body:has(main.rows) .hero::before{display:none}body:has(main.rows) .hero::after{background:linear-gradient(90deg,rgba(22,30,52,.9),rgba(22,30,52,.66) 52%,transparent 92%)!important}
+.hero .in{position:relative}.hero .title.title{max-width:min(74%,560px)}.hero .eyebrow{color:#F2CB6E;font-weight:500;letter-spacing:.13em;font-size:.75rem}.hero h1{font-size:2rem!important;line-height:1.2;margin:2px 0}.hero .say{font-size:.9rem;line-height:1.32}
+.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.round{position:absolute;top:12px;right:16px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,252,240,.9);color:#A83222;box-shadow:0 2px 10px rgba(60,44,20,.22)}.round .ic{width:22px;height:22px}.round:focus-visible{outline:3px solid #F2CB6E;outline-offset:2px}
+.rows .em.em{flex:0 0 42px;width:42px}.rows .em :is(img,i){display:grid;place-items:center;box-sizing:border-box;width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:center}
+/* a passport stamp in the card's own ink */
+.em i{position:relative;background:var(--c);color:#FFFCF5}.em i::after{content:"";position:absolute;inset:3px;border:1px dashed rgba(255,252,245,.75);border-radius:50%}.em i .ic{width:21px;height:21px}
+.r .tx small{font-size:.8125rem}.r>.in{border-top:1.5px dashed color-mix(in srgb,var(--c) 45%,transparent);padding-top:12px}
+/* One open: the closed ones share each line evenly, so one never sits alone. */
+html:not(.tight) main.rows:has(>.r[open]){display:flex;flex-wrap:wrap}html:not(.tight) .rows:has(>.r[open])>.r{flex:1 1 17%}html:not(.tight) .rows:has(>.r[open])>.r[open]{flex:1 0 100%}
+.rows:has(>.r[open])>.r:not([open]) .em.em{flex:none;width:auto}.rows:has(>.r[open])>.r:not([open]) .em :is(img,i){width:28px;height:28px}.rows:has(>.r[open])>.r:not([open]) .em i .ic{width:15px;height:15px}.rows:has(>.r[open])>.r:not([open]) .em i::after{display:none}
+.rows>.r>summary{height:100%}.rows>.r[open]>summary{height:auto}
+/* Classic's tab bar: a glass pill with line icons */
+.tabs{background:rgba(255,252,240,.95);border-color:rgba(255,255,255,.8);box-shadow:0 6px 24px rgba(60,44,20,.22)}.tabs a{color:#161E34;font-weight:700}.tabs .ic{width:23px;height:23px}
+/* One topic, one row: it scrolls sideways. */
+html:not(.tight) .r .bw :is(.under,.grades,.tools){display:flex;gap:10px;overflow-x:auto;scrollbar-width:thin;padding:3px 3px 8px;margin:0 -3px}
+html:not(.tight) .r .bw .under{align-items:stretch}html:not(.tight) .r .bw .under>*{flex:1 0 min(72vw,226px)}html:not(.tight) .r .bw .grades>*{flex:0 0 92px}html:not(.tight) .r .bw .tools>*{flex:1 0 116px}html:not(.tight) .r .bw .tools>.clockcard{flex:2 0 min(70vw,250px)}
+@media(min-width:760px){.hero .in{padding:12px 28px 14px!important}.hero h1{font-size:2.25rem!important}.hero .title.title{max-width:62%}.round{top:auto;bottom:16px;right:28px}
+.tabs{top:3px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);flex-direction:row;padding:3px;border-radius:999px;z-index:20}.tabs a{flex-direction:row;gap:6px;min-height:36px;padding:0 13px;border-radius:999px;font-size:.8125rem}.tabs .ic{width:18px;height:18px}body:has(main.rows){padding-bottom:12px}
+html:not(.tight) .rows:has(>.r[open])>.r{flex-basis:9%}.rows:not(:has(>[open]))>.r>summary{min-height:60px}}
+@media(min-width:760px){body:has(main.rows) .hero{background:linear-gradient(90deg,#1A2A56 calc(100% - 700px),transparent calc(100% - 260px)),#1A2A56 url(img/forest-head.webp) right 72%/700px auto no-repeat}body:has(main.rows) .hero::after{display:none}body main.rows.rows{padding-top:12px}}
+@media(min-width:760px) and (max-width:899px){.tabs a{padding:0 9px}.tabs .ic{display:none}}
+@media(prefers-contrast:more){.rows .r{border-width:2.5px}.tabs{border:2px solid #161E34}}
+@media(forced-colors:active){.em i,.round{border:1px solid ButtonText}}
