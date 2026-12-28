@@ -4,7 +4,7 @@
 <script id="bl-go">try{if(localStorage.getItem("lore.view")==="compact")location.replace("compact.html"+location.hash)}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>/* Android: follow the text size chosen in the phone's settings (a11y.js sizes the page with it). */ if (/Android/.test(navigator.userAgent)) document.write('<meta name="text-scale" content="scale">');</script>
+<script>/* Android: follow the text size chosen in the phone's settings (a11y.js sizes the page with it). */ if (/Android/.test(navigator.userAgent)) { document.write('<meta name="text-scale" content="scale">'); document.documentElement.classList.add('android'); addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.BL_INSTALL = e; document.documentElement.classList.add('installs'); }); }</script>
 <title>BoneLore: The bone that counts. Step-by-step math, free and private</title>
 <meta name="description" content="Type any math problem and see it solved step by step, with links to matching problems in free OpenStax textbooks. Practice side by side, watch free videos, and learn your graphing calculator. Works in your browser on Android, Chromebooks and computers.">
 <link rel="canonical" href="https://brunchlore.com/bonelore/">
@@ -32,14 +32,14 @@
 <script src="windowed.js"></script>
 <script src="gc.js"></script>
 
-<style>html:not(.site) .site-only{display:none!important}.top .getapp{margin-left:auto;padding:6px 12px;border:1px solid currentColor;border-radius:16px;font:700 13px/1.2 system-ui,sans-serif;color:inherit;text-decoration:none;white-space:nowrap}.top .getapp+.helpbtn{margin-left:8px}@media(max-width:360px){.site .top .tag{display:none}}.bl-bar{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;height:34px;margin:0;padding:0;font:700 13px/1 system-ui,sans-serif}.bl-bar a{all:unset;box-sizing:border-box;cursor:pointer;color:inherit}.bl-bar .bl-home{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px 0 10px}.bl-home img{display:block;width:24px;height:24px;margin:0;border-radius:6px}.bl-view{display:flex;margin-right:8px;border:1px solid color-mix(in srgb,currentColor 45%,transparent);border-radius:14px;overflow:hidden}.bl-bar .bl-view a{padding:0 11px;height:26px;line-height:26px;font-size:12px}.bl-bar .bl-view a[aria-current]{background:color-mix(in srgb,currentColor 18%,transparent)}.bl-bar a:focus-visible{outline:3px solid #3b6fe0;outline-offset:-3px}@media print{.bl-bar{display:none}}</style>
+<style>.big #v-ask>:is(h1,p.muted):not(#x){display:block}.android:not(.installs) #getApp{display:none}.android:not(.installs) .top .helpbtn{margin-left:auto}#v-solve:has(#out>*) #askBtn{display:none!important}#askBtn{text-decoration:none}#askQ{font-family:inherit}.photopick{width:min(360px,calc(100vw - 32px));border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--card);color:var(--ink)}.photopick::backdrop{background:rgba(0,0,0,.55)}.photopick h2{margin:0 0 6px}.photopick p{margin:0 0 14px}.photopick .btn{display:block;width:100%;margin-top:8px}html:not(.site) .site-only{display:none!important}.top .getapp{margin-left:auto;padding:6px 12px;border:1px solid currentColor;border-radius:16px;font:700 13px/1.2 system-ui,sans-serif;color:inherit;text-decoration:none;white-space:nowrap}.top .getapp+.helpbtn{margin-left:8px}@media(max-width:360px){.site .top .tag{display:none}}.bl-bar{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;height:34px;margin:0;padding:0;font:700 13px/1 system-ui,sans-serif}.bl-bar a{all:unset;box-sizing:border-box;cursor:pointer;color:inherit}.bl-bar .bl-home{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px 0 10px}.bl-home img{display:block;width:24px;height:24px;margin:0;border-radius:6px}.bl-view{display:flex;margin-right:8px;border:1px solid color-mix(in srgb,currentColor 45%,transparent);border-radius:14px;overflow:hidden}.bl-bar .bl-view a{padding:0 11px;height:26px;line-height:26px;font-size:12px}.bl-bar .bl-view a[aria-current]{background:color-mix(in srgb,currentColor 18%,transparent)}.bl-bar a:focus-visible{outline:3px solid #3b6fe0;outline-offset:-3px}@media print{.bl-bar{display:none}}</style>
 </head>
 <body class="cl">
 <div class="bl-bar"><a class="bl-home" href="https://brunchlore.com/" aria-label="BrunchLore home"><img src="data:image/webp;base64,UklGRgoDAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSNYAAAABgCNJkmqnY9b9pCOw7PfO9uPbYjrTh3OgJWZZn/ZNt8B6Y8uIiAkAYMD2Uf92qRoXd8PeAWD4m7B186qAn5cNGICEciq5sx66S+MSCYbiWRsqILOeC5i15soKmjXfMlwpK+xGNzj8csahf2x35Qpc6XTEKpJzcC9Gom4XCr7Uv7fLaItbMRJ1P6BHqjg6VRXJ1d3+cMahfx3iRps4WVewrblylKx5ywzFszIjcKPnAoaEciy5sx66S9MSCYChcfmpgK83W0j4a8BBb3i3qGN52z/aBgwAVlA4IA4CAAAwCwCdASowADAAPm00lUgkIqIhI4oAgA2JagCxJUFZHlEMygl24l277xjWc5EB57OhXKW9StLP/n9sYMhxiLny6t8KFNhmY5+HY0suQBu0EuJ40lJ35oSiCik6VhQDXQuUAAD+/uONOpisxfPxve2ojkHgGifYDQk6D5uVlL18G/08PWN0uqPws+1U3kmN7CFGz3poorJhlE5xk63v+7DxZPS7m/YlyI+25GIrrv9rDofFlyBNxcg52CUi/IhsARLd+sm3aSUOSiE/DrbSeIzKJkMFJizfQzhvumJT9V8Tfc9WiXG9ixp8Sk0b8ffTkivbIGbawR/zWdvS22oG10RiOMxR1LCvOzXNh1vlaFVnVQnHcrKmgChpsfU7/k5bW47sJos0+flN+H35po+PjtMPW34b+2fPd+ezXi2e38r7NlX1vuMB5+VNAyvxgxg8qxa5Gl4zdCppeK70N9SZVYI2+H6JaHUrG1eP5Uyy8IEqeXAzGrc7vAT/tgsPgiJLIv2MSP5UTuaGA9FSVV7XsLD/eGMubIwUbUe9TOiusuWNCITX2lsSPso0gFp5+pJXMW8rqjo6HEXBVDQP8hP7qpZUnS9jCVdw33xTPSTxfd2TGMUhweAsibkmc3Efw3LlaHXheBITzhle2S9ZnWFXmO1yMsDX9/nHm+TEij+gstKJ3u9nTR8cXFCdtJbvIgAA" alt="" width="24" height="24">BrunchLore</a><span class="bl-view" role="group" aria-label="Page layout"><a href="./" aria-current="page" onclick="try{localStorage.setItem('lore.view','classic')}catch(e){}">Classic</a><a href="compact.html" onclick="try{localStorage.setItem('lore.view','compact')}catch(e){}">Compact</a></span></div>
 <header class="top"><div class="in">
   <a class="logo" href="#solve">Bone<b>Lore</b></a>
   <span class="tag">The bone that counts.</span>
-  <a class="getapp site-only" href="https://apps.apple.com/us/app/bonelore/id6848616966" rel="noopener" aria-label="Get BoneLore free on the App Store">App Store</a>
+  <a class="getapp site-only" id="getApp" href="https://apps.apple.com/us/app/bonelore/id6848616966" rel="noopener" aria-label="Get BoneLore free on the App Store">App Store</a>
   <button class="helpbtn" id="helpBtn" type="button" aria-label="How to use BoneLore">?</button>
 </div></header>
 <nav class="tabs" id="tabs" aria-label="Sections">
@@ -61,7 +61,7 @@
       <label for="q" class="small muted">Type or say your problem</label>
       <textarea id="q" rows="2" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="2(x - 3) = 4x + 10"></textarea>
       <div class="keys" id="keys"></div>
-      <div class="row"><button class="btn" id="go">Solve step by step</button><button class="btn ghost" id="photoBtn" type="button">📷 Photo of homework</button><input type="file" id="photoIn" accept="image/*" capture="environment" hidden></div>
+      <div class="row"><button class="btn" id="go">Solve step by step</button><button class="btn ghost" id="photoBtn" type="button">📷 Photo of homework</button><input type="file" id="photoIn" accept="image/*" capture="environment" hidden><input type="file" id="photoFile" accept="image/*" hidden><a class="btn ghost" id="askBtn" href="#ask">💬 Ask in words</a></div>
       <label class="small muted" style="display:block;margin-top:8px"><input type="checkbox" id="onebyone" checked> Hide each step until I open it</label>
       <div id="photoOut"></div>
       </div>
@@ -197,9 +197,21 @@
     <div id="crossOut"></div>
   </section>
 
+  <section class="view" id="v-ask">
+    <h1>Ask BoneLore</h1>
+    <p class="muted">Ask about math ideas, people and patterns. Answers come from BoneLore's own notes, on this device.</p>
+    <div class="ask card">
+      <label for="askQ" class="small muted">Type or say a question</label>
+      <textarea id="askQ" rows="2" autocomplete="off"></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn" id="askGo" type="button">Ask</button></div>
+    </div>
+    <div id="askOut"></div>
+  </section>
+
   <section class="view" id="v-more">
     <h1>More</h1>
     <div class="morelist">
+      <a class="card" href="#ask"><span>💬</span><b>Ask BoneLore</b><small>Questions about math, people and patterns</small></a>
       <a class="card" href="#watch"><span>📺</span><b>Watch</b><small>Lessons from channels teachers trust</small></a>
       <a class="card" href="#subjects"><span>📚</span><b>Subjects</b><small>Free textbooks and formulas</small></a>
       <a class="card" href="#wonders"><span>🌀</span><b>Wonders</b><small>Patterns, equations and people</small></a>
@@ -210,6 +222,9 @@
   <p class="foot"><span class="site-only"><b><a href="https://apps.apple.com/us/app/bonelore/id6848616966" rel="noopener">Free on the App Store</a>.</b> <b>On Android or a Chromebook? Use it right here in your browser, for free.</b> </span>BoneLore is part of <a href="https://brunchlore.com/">BrunchLore™</a>. <a href="/bonelore/calculators/">Calculator how-to</a> · <a href="privacy/">Privacy</a> · <a href="support/">Help</a> · <a href="#welcome">How to use</a><span class="app-only"> · <a href="#crossroads">🪧 Crossroads · Sources</a></span> · Textbook links go to <a href="https://openstax.org/" rel="noreferrer">OpenStax</a>, free books from Rice University.</p>
 </main>
 <button class="totop" id="toTop" type="button" aria-label="Back to top" hidden>↑</button>
+<dialog class="photopick" id="photoPick" aria-labelledby="ppTitle"><h2 id="ppTitle">Photo of homework</h2>
+  <p>BoneLore reads the problems on this device. The photo isn't saved or sent anywhere.</p>
+  <button class="btn" type="button" data-in="photoIn">Take a photo</button><button class="btn ghost" type="button" data-in="photoFile">Choose from your photos</button><button class="btn ghost" type="button">Cancel</button></dialog>
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden>
   <div class="wbox">
     <div class="wpage on">
@@ -239,7 +254,7 @@
 /* The page shows first, then the math engine loads, in order. A tap that comes in early is kept in the address and answered as soon as it is ready. */
 (function () {
   document.getElementById('go').onclick = function () { var q = document.getElementById('q').value.trim(); if (q && !window.BL_READY) location.hash = 'solve=' + encodeURIComponent(q); };
-  var files = ['lib/math.js', 'lib/katex.min.js', 'a11y.js?v=3', 'engine.js?v=22', 'data-books.js?v=22', 'data-content.js?v=22', 'data-wonders.js?v=21', 'img/people/list.js', 'crossroads.js?v=21', 'wonders.js?v=22', 'premium.js?v=23', 'data-game.js?v=21', 'game.js?v=25', 'data-daily.js?v=21', 'home.js?v=24', 'app.js?v=29'];
+  var files = ['lib/math.js', 'lib/katex.min.js', 'a11y.js?v=3', 'engine.js?v=22', 'data-books.js?v=22', 'data-content.js?v=22', 'data-wonders.js?v=21', 'img/people/list.js', 'crossroads.js?v=21', 'wonders.js?v=22', 'premium.js?v=23', 'data-game.js?v=21', 'game.js?v=25', 'data-daily.js?v=21', 'home.js?v=24', 'ask.js?v=1', 'app.js?v=30'];
   function load() { files.forEach(function (f) { var s = document.createElement('script'); s.src = f; s.async = false; document.body.appendChild(s); }); }
   requestAnimationFrame(function () { setTimeout(load, location.hash.length > 1 ? 0 : 60); });
 })();
