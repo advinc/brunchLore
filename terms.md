@@ -10,9 +10,9 @@ description: "BrunchLore terms of service: the plain rules for using the website
 
 *Last updated December 28, 2026*
 
-These terms cover brunchlore.com, the apps published under BrunchLore, BleepLore, and anything you buy from us directly. BrunchLore is run by Adventure ("we" and "us"). By using them or buying from us, you agree to these terms. If you do not agree, please don't use them.
+These terms cover brunchlore.com, the apps published under BrunchLore, BleepLore, BlotLore, and anything you buy from us directly. BrunchLore is run by Adventure ("we" and "us"). By using them or buying from us, you agree to these terms. If you do not agree, please don't use them.
 
-**Jump to:** [Using BrunchLore](#using) · [Creator plans](#creator-plans) · [Web plans](#web-plans) · [Design tool plans](#design-plus) · [Payments and canceling](#payments) · [Apps](#apps) · [The shop](#shop) · [Accuracy](#accuracy) · [The legal part](#legal) · [Contact](#contact)
+**Jump to:** [Using BrunchLore](#using) · [Creator plans](#creator-plans) · [Web plans](#web-plans) · [Design tool plans](#design-plus) · [BlotLore Plus](#blotlore-plus) · [Payments and canceling](#payments) · [Apps](#apps) · [The shop](#shop) · [Accuracy](#accuracy) · [The legal part](#legal) · [Contact](#contact)
 
 ## Using BrunchLore {#using}
 
@@ -53,9 +53,21 @@ These rules apply if you buy BleepLore Plus or BilkLore Plus inside Figma, Canva
 - **On your other computers.** In Canva, Plus follows your Canva account. On another computer, press "Check payment" there. In Figma and Adobe Express, enter your purchase code there. The code works like a ticket, so please don't share or post it.
 - **Removing the plugin does not cancel your plan.** Cancel with the Manage button in the plugin, or as explained below.
 
+## BlotLore Plus {#blotlore-plus}
+
+These rules apply if you buy BlotLore Plus. They take the place of the design tool rules above.
+
+- **What you get.** BlotLore checks up to 500 words a day for free in each version. BlotLore Plus takes off that daily limit.
+- **What it costs.** In Chrome, Canva and Adobe Express, $9.99 a month or $59.99 a year. Figma and Apple show their own price before you pay.
+- **Where it works.** One plan bought through Stripe works in Chrome, Canva and Adobe Express. A plan bought in Figma works only in Figma. A plan bought from Apple works only in the iPhone, iPad and Mac app, its keyboard and its Safari extension.
+- **Your purchase code.** Copy it from one version and enter it in another to turn on the same Stripe plan there. It works like a ticket, so please don't share or post it.
+- **Free trials.** The Stripe plan does not have a free trial. If Figma gives you one, its payment window says so.
+- **Removing BlotLore does not cancel your plan.** For a Stripe plan, press Manage or Cancel in BlotLore, or use the [manage your plan](https://billing.stripe.com/p/login/9B6cN7gNWeV1fYG73U8so00) page. In Figma, open Settings, Community, Manage Subscription. For Apple, use your Apple Account settings.
+- **Refunds.** For a Stripe plan, email us and we will look into it. If we refund you, we cancel the plan too. Figma says it does not refund plugin subscriptions. Apple decides about its own refunds.
+
 ## Payments and canceling {#payments}
 
-- **Creator plans**, **Plus on the web** and **Plus in Figma, Canva and Adobe Express** are paid through Stripe. **BleepLore Plus in Chrome** is paid through ExtensionPay and Stripe. You need to be 18 or older, or have a parent or guardian buy for you.
+- **Creator plans**, **Plus on the web** and **Plus in Figma, Canva and Adobe Express** are paid through Stripe. **BlotLore Plus in Chrome, Canva and Adobe Express** is paid through Stripe too. **BleepLore Plus in Chrome** is paid through ExtensionPay and Stripe. You need to be 18 or older, or have a parent or guardian buy for you.
 - **Prices** are in US dollars and are shown before you pay. Sales tax may be added where the law asks for it.
 - **Subscriptions renew by themselves** each month or year, at the price shown when you bought, until you cancel.
 - **Cancel any time.** You keep what you paid for until the end of that month or year, and you will not be charged again. For a creator plan, Plus on the web or Plus in a design tool, use the [manage your plan](https://billing.stripe.com/p/login/9B6cN7gNWeV1fYG73U8so00) page or email us. [Every way to cancel](/manage/) is on one page.
@@ -72,7 +84,7 @@ Items at [shop.brunchlore.com](https://shop.brunchlore.com) are made and shipped
 
 ## Accuracy {#accuracy}
 
-We check our cards against sources we list, and we fix mistakes when we find them. We can still get things wrong. BrunchLore and its apps are for learning and fun. They are not medical, legal, financial or other professional advice, so please check with a professional before you act on something that matters, such as your health, a plant you plan to eat, or food safety.
+We check our cards against sources we list, and we fix mistakes when we find them. We can still get things wrong. BrunchLore and its apps are for learning and fun. They are not medical, legal, financial or other professional advice, so please check with a professional before you act on something that matters, such as your health, a plant you plan to eat, or food safety. BlotLore can miss mistakes and can mark good writing, so read your words once more before you print, publish or send them.
 
 We link to other websites, and we are not responsible for what they say or do.
 
