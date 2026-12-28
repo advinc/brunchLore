@@ -765,7 +765,9 @@ $('#bSave').addEventListener('click',async()=>{const name=$('#desName').value.tr
  const ex=mine.find(d=>d.name===name),key=ex?.key||('d'+Date.now()),rec={name,state:snap(),at:Date.now()};
  if(rec.state.length>700000){say('Design too big','Your fabric pictures make this design too big to save. Try fewer photo fabrics.');return}
  if(db&&uid){try{await db.doc('data/users/'+uid+'/designs/'+key).set(rec)}catch(x){say('Could not save','Try again in a moment.');return}}
- if(ex)Object.assign(ex,rec);else mine.push({key,...rec});if(!(db&&uid))lsSet(mine.map(({key,...r})=>({key,...r})));drawMine();toast('Saved “'+name+'”')});
+ const old=ex&&{...ex};if(ex)Object.assign(ex,rec);else mine.push({key,...rec});
+ if(!(db&&uid)&&!lsSet(mine.map(({key,...r})=>({key,...r})))){if(ex)Object.assign(ex,old);else mine.pop();say('Could not save','This browser is out of room for saved designs. Delete a few old designs, or use fewer photo fabrics, then press Save again.');return}
+ drawMine();toast('Saved “'+name+'”')});
 const CGRP=['Holidays','Fairy tales','Animals','Sea and space','Heroes and jobs','Things that go'];
 const CHARS={
  elf:{label:'Elf',grp:'Holidays',doll:'kidg',skin:'#f6c9a0',hair:'long',hairColor:'#a0522d',items:[['dress','solid','#2A9259'],['elfhat','solid','#2A9259'],['elfears','solid','@skin'],['shoes','solid','#E5484D']]},
