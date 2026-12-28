@@ -2,7 +2,7 @@
 // A room is any element with data-play. Its script, the words and the marble figure are fetched the first time one opens.
 // Everything a person enters is kept in this browser (localStorage), and nothing is sent anywhere.
 (() => {
-  const BASE = new URL('..', document.currentScript.src).href, V = '?v=2';
+  const BASE = new URL('..', document.currentScript.src).href, V = '?v=3';
   const GUIDES = {   // name, what they say on the Sky, their Trial, minutes
     ares: ['Ares', 'The temple is open. Come to the Trial tonight.', 'Strength', 14], athena: ['Athena', "I have drawn up tonight's plan. Four labors, done well.", 'Form', 13],
     aphrodite: ['Aphrodite', 'Unroll your mat, darling. We move slowly tonight.', 'Mobility', 9], hermes: ['Hermes', 'I am early, as always. Catch up with me at the Trial.', 'Speed', 14],
@@ -15,6 +15,15 @@
     for (const k in props || {}) { const v = props[k]; if (v == null || v === false) continue; if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (k === 'style') e.style.cssText = v; else if (k in e && !k.includes('-') && k !== 'list') e[k] = v; else e.setAttribute(k, v === true ? (k.startsWith('aria-') ? 'true' : '') : v); }
     if (tag === 'button' && !(props && props.type)) e.type = 'button';
     e.append(...kids.flat(9).filter(x => x != null && x !== false).map(x => x.nodeType ? x : String(x))); return e;
+  }
+  // Drawing a room again must not lose the place: the same button keeps the focus, and rows that scroll sideways (and, with `down`, lists) stay where they were.
+  const TAPS = 'button:not(:disabled),a[href],input,summary', called = e => e.getAttribute('aria-label') || e.placeholder || e.textContent, SIDE = '.chips1,.shelves';
+  function hold(el, draw, down) {
+    return (...a) => {
+      const at = document.activeElement, was = at !== el && el.contains(at) && [...el.querySelectorAll(TAPS)].indexOf(at), name = was === false ? '' : called(at), side = [...el.querySelectorAll(SIDE)].map(x => x.scrollLeft), list = el.querySelector('.scroller'), y = down && list ? list.scrollTop : 0; draw(...a);
+      el.querySelectorAll(SIDE).forEach((x, i) => { x.scrollLeft = side[i] || 0; }); const now = el.querySelector('.scroller'); if (y && now) now.scrollTop = y;
+      if (was !== false && !el.contains(document.activeElement)) { const all = [...el.querySelectorAll(TAPS)], to = all.find(x => called(x) === name) || all[Math.min(Math.max(was, 0), all.length - 1)]; if (to) to.focus({ preventScroll: true }); }
+    };
   }
   const load = (k, d) => { try { const v = localStorage.getItem('bodylore.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
   const save = (k, v) => { try { localStorage.setItem('bodylore.' + k, JSON.stringify(v)); } catch (e) {} };
@@ -36,7 +45,8 @@
   const pick = id => { S.guide = id; S.path = null; delete S.paused.coach; commit(); };
 
   /* ---- free amounts, exactly as in the app. Nobody is limited until BodyLore Plus is on sale on the web. ---- */
-  const FREE = { trial: [2, 'Trials', 'Trials'], practice: [2, 'practices', 'guided practices'], coach: [5, 'questions', 'questions for your coach'], couple: [2, 'bae workouts', 'bae workouts'], games: [3, 'Games', 'Games'], lore: [5, 'stories', 'Lore stories'] };
+  const FREE = { trial: [2, 'Trials', 'Trials', 'A Trial counts once you log your first rep or finish a timed move. Looking and skipping are free.'], practice: [2, 'practices', 'guided practices', 'A practice counts once its first second of practice is done.'], coach: [5, 'questions', 'questions for your coach', 'Each question you send counts. Questions about pain, injury or safety never do.'],
+    couple: [2, 'bae workouts', 'bae workouts', 'A bae workout counts at its first rep or held second.'], games: [3, 'Games', 'Games', 'A game counts when its first round starts.'], lore: [5, 'stories', 'Lore stories', 'A story counts when you open it. One you read today opens again for free.'] };   // the last words say when one is counted
   const FREE_DAY = 'Free every day: 2 Trials, 2 guided practices, 5 questions for your coach, 2 bae workouts, 3 Games and 5 Lore stories. They come back at midnight. Safety advice, injury swaps, the Body Log and your sources are always free.';
   let shop = null; const plus = () => shop || (window.LorePlus && LorePlus.apps.bodylore ? shop = LorePlus.app('bodylore') : null);
   const limited = () => { const p = plus(); return !!p && p.limited(); }, left = f => limited() ? plus().left(f, FREE[f][0]) : Infinity;
@@ -48,7 +58,7 @@
     take: f => { if (!Free.may(f)) return false; Free.spend(f); return true; },
     read: id => { if (!limited()) return true; const r = load('read', {}), k = dayKey(new Date()), seen = r.day === k ? r.ids : []; if (seen.includes(id)) return true; if (!Free.take('lore')) return false; save('read', { day: k, ids: [...seen, id] }); return true; },
     // The counter follows what is used, for as long as it is on the page.
-    count: f => { const b = h('button.count', { onclick: () => Free.show() }), draw = () => { b.hidden = !limited() && !Free.member(); const n = b.hidden ? 0 : left(f); b.textContent = Free.member() ? 'BodyLore Plus' : n ? `${n} of ${FREE[f][0]} free ${FREE[f][1]} left today` : `Today's free ${FREE[f][1]} are used. See Plus`; }; draw(); const again = () => { if (b.isConnected) draw(); else { removeEventListener('bodylore', again); removeEventListener('loreplus', again); } }; setTimeout(() => { addEventListener('bodylore', again); addEventListener('loreplus', again); }); return b; }
+    count: f => { const b = h('button.count', { onclick: () => Free.show() }), rule = h('small', FREE[f][3]), box = h('div.count1', b, rule), draw = () => { box.hidden = !limited() && !Free.member(); const n = box.hidden || Free.member() ? 0 : left(f); rule.hidden = !n; b.textContent = Free.member() ? 'BodyLore Plus' : n ? `${n} of ${FREE[f][0]} free ${FREE[f][1]} left today` : `Today's free ${FREE[f][1]} are used. See Plus`; }; draw(); const again = () => { if (box.isConnected) draw(); else { removeEventListener('bodylore', again); removeEventListener('loreplus', again); } }; setTimeout(() => { addEventListener('bodylore', again); addEventListener('loreplus', again); }); return box; }
   };
 
   /* ---- the moon ---- */
@@ -75,7 +85,7 @@
   /* ---- rooms ---- */
   let kit = null;
   const script = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
-  const sheet = src => new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = src; l.onload = l.onerror = ok; document.head.append(l); });
+  const sheet = src => new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = src; l.onload = l.onerror = ok; const last = document.querySelector('link[href*="access.css"]'); if (last) last.before(l); else document.head.append(l); });
   const get = src => fetch(BASE + src).then(r => { if (!r.ok) throw r.status; return r.json(); });
   function ready() {
     return kit || (kit = Promise.all([get('play/content.json' + V), script(BASE + 'play/figure.js' + V), sheet(BASE + 'play/play.css' + V)]).then(async ([c]) => { Play.C = c; await script(BASE + 'play/rooms.js' + V); paintSky(); }).catch(e => { kit = null; throw e; }));
@@ -91,7 +101,12 @@
   document.addEventListener('shown', look); document.addEventListener('toggle', () => setTimeout(look), true); new MutationObserver(look).observe(document.body, { attributes: true, attributeFilter: ['data-tab'] });
   const redraw = () => document.querySelectorAll('[data-play]').forEach(el => { if (el._shown) mount(el); });
 
-  const Play = window.BodyPlay = { BASE, V, GUIDES, h, load, save, S, fresh, commit, pick, path, moon, night, trainedToday, midnight, daysFrom, dayKey, isToday, MOONS, ROMANS, CHAPTERS, RESTS, Free, phase, phaseName, litPath, get, ready, redraw, rooms: {}, paintSky };
+  const Play = window.BodyPlay = { BASE, V, GUIDES, h, hold, load, save, S, fresh, commit, pick, path, moon, night, trainedToday, midnight, daysFrom, dayKey, isToday, MOONS, ROMANS, CHAPTERS, RESTS, Free, phase, phaseName, litPath, get, ready, redraw, rooms: {}, paintSky };
   paintSky(); addEventListener('load', () => { look(); setTimeout(() => (window.requestIdleCallback || setTimeout)(() => ready().catch(() => {})), 1200); });
+  /* ---- adding BodyLore to the Home Screen. Chrome, Edge and Samsung Internet offer it themselves, so the button shows only when they do. ---- */
+  let offer = null; const inApp = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true, installs = () => { document.querySelectorAll('[data-install]').forEach(b => { b.hidden = !offer; }); document.querySelectorAll('[data-notinstalled]').forEach(b => { b.hidden = inApp(); }); document.querySelectorAll('[data-installed]').forEach(b => { b.hidden = !inApp(); }); };
+  const stay = () => { try { navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(() => {}); } catch (e) {} };   // asks the browser not to clear the saved story when space runs low
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); offer = e; installs(); }); addEventListener('appinstalled', () => { offer = null; installs(); stay(); });
+  document.addEventListener('click', async e => { const b = e.target.closest('[data-install]'); if (!b || !offer) return; const o = offer; offer = null; o.prompt(); try { await o.userChoice; } catch (x) {} installs(); }); installs(); if (inApp()) stay();
   if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register(BASE + 'sw.js').catch(() => {}));
 })();
