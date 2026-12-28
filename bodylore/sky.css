@@ -13,6 +13,7 @@ html.still #cosmos i,html:has(.stage) #cosmos i{animation-play-state:paused}
 html.cosmos :is(main,.legal,.opfoot,.hero){text-shadow:0 0 3px #07060F,0 0 8px #07060F,0 0 14px #07060F}
 html.cosmos :is(.gold,.leaf,.page1,.nt,.call img+span,.plate,.send .up){text-shadow:none}
 html.cosmos :is(.legal,.opfoot){background:rgba(7,6,15,.74);border-radius:16px}
+html.cosmos,html.cosmos .play{--soft:#DAD4E6;--op-soft:#DAD4E6}
 .skyb{font:inherit;color:inherit;background:none;border:0;padding:6px 4px;min-height:32px;text-decoration:underline;cursor:pointer}
 @media(prefers-reduced-motion:reduce){#cosmos i{animation:none}.skyb{display:none}}
 @media(prefers-contrast:more),(forced-colors:active),(prefers-reduced-transparency:reduce){#cosmos,.skyb{display:none}html.cosmos{background:#0B0A16}}
