@@ -29,7 +29,7 @@ a { color: var(--num); }
 /* Each sister site gets its own accent: tinted row, colored icon tile and name. All four themes have dark grounds, so these bright accents stay readable at any hour. */
 .top .spread-menu a.lore, .spread-menu .lore { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; align-items: center; margin: 4px 0; background: rgba(255,255,255,.04); background: color-mix(in srgb, var(--c) 22%, transparent); border-left: 4px solid var(--c); }
 .spread-menu .lore i { grid-row: 1 / span 2; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-style: normal; font-size: 1.375rem; background: var(--c); }
-.spread-menu .lore b { color: var(--c); color: color-mix(in srgb, var(--c) 55%, #fff); }
+.spread-menu .lore b { color: var(--c); color: color-mix(in srgb, var(--c) 38%, #fff); }
 .spread-menu .lore span { color: var(--text); opacity: .8; }
 .top .spread-menu a.lore:hover, .spread-menu a.lore:focus-visible { background: color-mix(in srgb, var(--c) 36%, transparent); }
 /* Real app icons in the tiles; each row takes its accent from its own icon. */
@@ -37,7 +37,7 @@ a { color: var(--num); }
 .spread-menu .lore i picture { display: block; }
 .spread-menu .lore i { grid-row: 1 / span 3; }
 .spread-menu .spread-sub { margin: 0 4px 6px; font-size: .8125rem; color: var(--text); opacity: .85; }
-.top .spread-menu .lore .go { font-style: normal; font-size: .78125rem; font-weight: 700; margin-top: 6px; justify-self: start; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c) 35%, transparent); color: color-mix(in srgb, var(--c) 45%, #fff); opacity: 1; }
+.top .spread-menu .lore .go { font-style: normal; font-size: .78125rem; font-weight: 700; margin-top: 6px; justify-self: start; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c) 35%, transparent); color: color-mix(in srgb, var(--c) 18%, #fff); opacity: 1; }
 .top .spread-menu .lore .go { white-space: nowrap; font-size: .75rem; padding: 3px 8px; }
 .top .spread-menu .lore .go span { color: inherit; opacity: 1; font-size: inherit; }
 .top .spread-menu a.lore:hover .go { background: var(--c); color: #14213D; }
@@ -45,9 +45,9 @@ a { color: var(--num); }
 .spread-menu .lore.duo i { grid-row: 1 / span 3; }
 .top .spread-menu .lore .btns a { white-space: nowrap; }
 .spread-menu .lore .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; opacity: 1; }
-.top .spread-menu .lore .btns a { display: inline-block; min-height: 0; padding: 6px 12px; border-radius: 999px; background: var(--b, var(--c)); color: #14213D; font-size: .8125rem; font-weight: 700; text-decoration: none; }
+.top .spread-menu .lore .btns a { display: inline-block; min-height: 0; padding: 6px 12px; border-radius: 999px; background: var(--b, var(--c)); background: color-mix(in srgb, var(--b, var(--c)) 85%, #fff); color: #14213D; font-size: .8125rem; font-weight: 700; text-decoration: none; }
 .top .spread-menu .lore .btns a:hover, .top .spread-menu .lore .btns a:focus-visible { filter: brightness(1.12); }
-.spread-menu .lore.soon { opacity: .75; border-left-style: dashed; }
+.spread-menu .lore.soon { border-left-style: dashed; }
 /* On phones and small tablets the pill can sit anywhere in the wrapped nav, so the menu hangs full width under the header and always stays on screen. */
 @media (max-width: 720px) { .top { position: relative; } .spread { position: static; } .spread-menu { top: calc(100% - 4px); left: 20px; right: 20px; width: auto; max-width: none; } }
 .top nav a { color: var(--text); text-decoration: none; font-size: .875rem; font-weight: 600; padding: 10px 12px; border-radius: 99px; border: 1.5px solid var(--line); min-height: 44px; display: inline-flex; align-items: center; }
@@ -212,7 +212,7 @@ a { color: var(--num); }
 .creators .promo-go { margin-top: 14px; }
 
 /* A phrase that opens the matching thing in the gift shop. Use rarely: one per page at most, never on BurrowLore. */
-.merch { color: inherit; font-weight: 600; text-decoration: none; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--card) 60%, transparent) 62%); border-bottom: 2px solid var(--card); }
+.merch { color: inherit; font-weight: 600; text-decoration: none; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--card) 34%, transparent) 62%); border-bottom: 2px solid var(--card); }
 .card .body a.merch { background: linear-gradient(transparent 55%, rgba(255,255,255,.75) 55%); text-decoration: none; border-bottom: 2px solid currentColor; }
 .card .body a.merch:hover, .card .body a.merch:focus-visible { background: #fff; color: #121417; }
 .merch:hover, .merch:focus-visible { background: var(--card); color: var(--ink); }
@@ -253,3 +253,7 @@ a { color: var(--num); }
 .intro .easy { display: inline-block; white-space: nowrap; padding: 11px 6px; margin: -11px -6px; color: var(--text); font-size: .9375rem; line-height: 22px; line-height: max(22px, 1.4em); text-underline-offset: 3px; }
 .intro .easy:focus-visible { outline: 3px solid var(--num); outline-offset: -4px; border-radius: 10px; }
 .intro.home { font-size: .9375rem; }
+/* Long words wrap instead of pushing the page wider than a narrow or zoomed screen (WCAG 1.4.10). */
+.page { overflow-wrap: anywhere; }
+/* Increase Contrast on the reader's device: quiet gray text becomes full strength. */
+@media (prefers-contrast: more) { :root { --muted: var(--text) !important; } }

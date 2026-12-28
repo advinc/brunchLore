@@ -63,7 +63,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 @media screen and (prefers-contrast:more) and (prefers-color-scheme:dark){:root{--paper:#000;--card:#12161F;--ink:#fff;--brick:#FFC2B5;--line:#C2B9A8}.small,footer{color:#E6DFD2}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
-</head><body>
+<script defer src="/assets/access.js?v=1"></script></head><body>
 <div class="bl-bar" role="navigation" aria-label="BrunchLore and page view"><a class="bl-home" href="https://brunchlore.com/" aria-label="BrunchLore home"><img src="data:image/webp;base64,UklGRgoDAABXRUJQVlA4WAoAAAAQAAAALwAALwAAQUxQSNYAAAABgCNJkmqnY9b9pCOw7PfO9uPbYjrTh3OgJWZZn/ZNt8B6Y8uIiAkAYMD2Uf92qRoXd8PeAWD4m7B186qAn5cNGICEciq5sx66S+MSCYbiWRsqILOeC5i15soKmjXfMlwpK+xGNzj8csahf2x35Qpc6XTEKpJzcC9Gom4XCr7Uv7fLaItbMRJ1P6BHqjg6VRXJ1d3+cMahfx3iRps4WVewrblylKx5ywzFszIjcKPnAoaEciy5sx66S9MSCYChcfmpgK83W0j4a8BBb3i3qGN52z/aBgwAVlA4IA4CAAAwCwCdASowADAAPm00lUgkIqIhI4oAgA2JagCxJUFZHlEMygl24l277xjWc5EB57OhXKW9StLP/n9sYMhxiLny6t8KFNhmY5+HY0suQBu0EuJ40lJ35oSiCik6VhQDXQuUAAD+/uONOpisxfPxve2ojkHgGifYDQk6D5uVlL18G/08PWN0uqPws+1U3kmN7CFGz3poorJhlE5xk63v+7DxZPS7m/YlyI+25GIrrv9rDofFlyBNxcg52CUi/IhsARLd+sm3aSUOSiE/DrbSeIzKJkMFJizfQzhvumJT9V8Tfc9WiXG9ixp8Sk0b8ffTkivbIGbawR/zWdvS22oG10RiOMxR1LCvOzXNh1vlaFVnVQnHcrKmgChpsfU7/k5bW47sJos0+flN+H35po+PjtMPW34b+2fPd+ezXi2e38r7NlX1vuMB5+VNAyvxgxg8qxa5Gl4zdCppeK70N9SZVYI2+H6JaHUrG1eP5Uyy8IEqeXAzGrc7vAT/tgsPgiJLIv2MSP5UTuaGA9FSVV7XsLD/eGMubIwUbUe9TOiusuWNCITX2lsSPso0gFp5+pJXMW8rqjo6HEXBVDQP8hP7qpZUnS9jCVdw33xTPSTxfd2TGMUhweAsibkmc3Efw3LlaHXheBITzhle2S9ZnWFXmO1yMsDX9/nHm+TEij+gstKJ3u9nTR8cXFCdtJbvIgAA" alt="" width="24" height="24">BrunchLore</a></div>
 <header><div class="tag">BowerLore passport</div>
 <h1>BowerLore and your state</h1>
@@ -500,7 +500,8 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,su
 var pick=document.getElementById('pick');
 pick.onchange=function(){var v=pick.value;document.querySelectorAll('tbody tr').forEach(function(r){r.style.display=(!v||r.dataset.state===v)?'':'none'})};
 var find=document.getElementById('find');find.oninput=function(){var q=find.value.trim().toLowerCase();pick.value='';document.querySelectorAll('tbody tr').forEach(function(r){r.style.display=!q||r.dataset.state.toLowerCase().indexOf(q)>-1?'':'none'})};
-var cells=document.querySelectorAll('[data-k]');
+var cells=document.querySelectorAll('[data-k]'),asks=['Same, close or different?','What we noticed','Date we checked','Your own column'];
+cells.forEach(function(c){var k=c.dataset.k.split('|');if(k[0]==='head')return;c.setAttribute('aria-label',k[0]+', '+asks[+k[1]]);});
 try{var saved=JSON.parse(localStorage.getItem('bowerloreStateNotes')||'{}');
 cells.forEach(function(c){if(saved[c.dataset.k])c.textContent=saved[c.dataset.k];
 c.addEventListener('input',function(){try{saved[c.dataset.k]=c.textContent;localStorage.setItem('bowerloreStateNotes',JSON.stringify(saved))}catch(x){}})})}catch(x){}

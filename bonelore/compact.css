@@ -417,7 +417,7 @@ body[data-view]:not([data-view=solve]):not([data-view=more]) #hub a::after{displ
 #v-solve:has(#out>*)>.banner,#v-solve:has(#out>*)~#hub:not(#x):not(#y){display:none!important}#v-solve:has(#out>*)>.ask{margin:8px 0!important}
 }
 @media screen and (max-width:759px){
-.ask>.row{flex-wrap:nowrap;gap:8px}.ask>.row .btn{flex:1 1 auto;padding:10px 8px;font-size:.88rem;white-space:nowrap;justify-content:center}
+.ask>.row{flex-wrap:nowrap;gap:8px}.ask>.row .btn{flex:1 1 auto;padding:10px 8px;font-size:.88rem;white-space:normal;justify-content:center}
 .big #v-solve.on:not(:has(#out>*)){display:grid;grid-template-columns:1fr 1fr;gap:7px}#v-solve>*{grid-column:1/-1;margin:0!important}#v-solve>details:not(#todayCard):not(#recentCard):not([open]){grid-column:auto}
 #v-solve>details>summary{font-size:.9rem;padding:9px 12px;min-height:44px}.hub{margin-top:7px!important}.ask{padding:9px 12px}.ask .small[style]{margin-top:4px!important}
 /* the problem box takes the room BrothLore's rows have, so on a phone the rows go two by two to stay within two inches of scrolling */

@@ -61,7 +61,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 16px 20px 32px; outline: none
 .sources a { color: var(--muted); }
 
 .set { border-top: 1px solid var(--line); padding: 18px 0; }
-.set h3 { margin: 0 0 6px; font-size: 1.125rem; }
+.set h3, .set .h3 { margin: 0 0 6px; font-size: 1.125rem; }
 .set p { margin: 6px 0; color: var(--muted); line-height: 1.45; font-size: .9375rem; }
 .spread { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
 .spread a { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 14px; border: 1px solid var(--line); border-left: 5px solid var(--c); text-decoration: none; color: inherit; }
@@ -109,3 +109,9 @@ html { scroll-padding: 84px 0 80px; }
   .card { padding: 18px 16px; } .card .top { flex-wrap: wrap; } .label { margin-left: 0; } .card h2 { font-size: 1.5rem; }
   .tiles, .cp .in .tiles, .spread { grid-template-columns: 1fr; } .spread a > span { min-width: 0; } .btn { padding: 8px 18px; }
 }
+
+/* Source links are big enough to tap one at a time (WCAG 2.5.8). */
+.sources a { display: inline-block; padding: 4px 0; }
+
+/* With wide letter spacing the title wraps instead of being cut off (WCAG 1.4.12). */
+.bar h1 { white-space: normal; overflow-wrap: anywhere; }

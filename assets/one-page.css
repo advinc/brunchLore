@@ -8,7 +8,7 @@
 .r[open]>summary::after,.sub[open]>summary::after,.foldh[open]>summary::after{transform:rotate(-135deg);margin-top:-2px}
 .r .em{flex:none;width:34px;text-align:center;font-size:1.45rem;line-height:1}.r .em img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:top;display:block}
 .r .tx{min-width:0;flex:1}.r .tx b{display:block;font-weight:700;font-size:var(--op-hs,1.05rem);line-height:1.2;font-family:var(--op-hf,inherit)}
-.r .tx small{display:block;font-size:.8rem;line-height:1.3;color:var(--op-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r .tx small{display:block;font-size:.8rem;line-height:1.3;color:var(--op-soft);overflow-wrap:anywhere}
 .r>.in{max-height:min(56vh,470px);overflow-y:auto;overflow-x:hidden;padding:2px 16px 14px;font-size:1rem;line-height:1.5;scrollbar-width:thin;overscroll-behavior:auto}
 .in p,.in ul{margin:0 0 .7em;max-width:66ch}.in ul{padding-left:20px}.in li{margin:3px 0}.in h3{margin:0 0 4px;font-size:1.1rem;line-height:1.2}.in>:last-child{margin-bottom:0}.in .note{font-size:.85rem}
 /* One open: it moves to the top, the others become tiles */

@@ -72,3 +72,5 @@ body>main{padding-top:56px}.bl-bar~main{padding-top:56px}
 .legal{margin-top:0;padding-bottom:12px}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 @media print{.tabbar,.bl-bar,.dots{display:none!important}}
+/* Increase Contrast on the reader's device: quiet text and thin lines become full strength. */
+@media(prefers-contrast:more){:root{--soft:var(--ink)!important;--line:var(--ink)!important}}
