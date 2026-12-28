@@ -1,6 +1,6 @@
 /* The games. Colors and cards come from look.css. */
 #shelf>h1,#shelf>.lead,.game>h1,.game>h1+p{display:none} /* They're on the painting. */
-.shelf{padding-top:26px}
+#shelf .set{padding-top:16px}
 .game .box>*+*{margin-top:16px}
 .back{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-style:italic;font-weight:600}
 .box h3{font:400 clamp(1.75rem,3.4vw,2.375rem)/1.2 var(--script)}

@@ -7,6 +7,7 @@ import { biases } from "./biases.js";
 import { rhetoric } from "./rhetoric.js";
 import { lessonReading, shelf } from "./books.js";
 import "../alone.js";
+import { allButton } from "../rail.js";
 import { door, plus } from "../gate.js";
 import { hangRooms } from "../rooms.js";
 import { makeRounds } from "./game.js";
@@ -94,14 +95,16 @@ const heading = (title, ...intro) => [el("h1", { textContent: title }), ...intro
 
 function courseView() {
   const finished = lessons.filter((_, i) => progress.lessons[i + 1]).length;
-  const row = (href, num, title, note, state) => el("li", {}, el("a", { href },
-    el("span", { className: "num", textContent: num }), el("span", {}, el("b", { textContent: title }), note), el("span", { className: "done", textContent: state })));
+  const row = (href, num, title, note, state) => el("li", {}, el("details", {}, el("summary", {},
+    el("span", { className: "num", textContent: num }), el("b", { textContent: title }), el("span", { className: "done", textContent: state })),
+    el("p", {}, note), el("p", {}, link(href, num === "?" ? "Take the exam" : `Go to lesson ${num}`, "pill main"))));
+  const list = el("ol", { className: "lessons" },
+    lessons.map(({ title, hook }, i) => row(`#lesson-${i + 1}`, String(i + 1), title, hook, progress.lessons[i + 1] ? "Done" : "")),
+    row("#exam", "?", "The final exam", `Twelve questions. ${PASS} right earns the diploma.`, progress.exam >= PASS ? "Passed" : progress.exam ? `Best: ${progress.exam}` : ""));
   return [
     ...heading("Logic course", "Ten short lessons on how to be right, and how to spot people who aren't. Each takes about five minutes, or two if you pick the short version. The math and the homework stayed home."),
     el("p", { className: "intro", textContent: finished ? `${finished} of ${lessons.length} lessons done.` : "Start anywhere, but lesson 1 is a good place." }),
-    el("ol", { className: "lessons" },
-      lessons.map(({ title, hook }, i) => row(`#lesson-${i + 1}`, String(i + 1), title, hook, progress.lessons[i + 1] ? "Done" : "")),
-      row("#exam", "?", "The final exam", `Twelve questions. ${PASS} right earns the diploma.`, progress.exam >= PASS ? "Passed" : progress.exam ? `Best: ${progress.exam}` : "")),
+    el("p", { className: "folds" }, allButton(() => list.querySelectorAll("details"))), list,
   ];
 }
 
