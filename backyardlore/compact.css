@@ -1,11 +1,11 @@
-/* BackyardLore Compact: everything on one page, in rows that open and close, the way BrothLore's Compact works: the open row comes to the top and the others shrink to small tiles. The look itself is classic.css; this file is only the layout.
+/* BackyardLore Compact: everything on one page, in rows that open and close, the way BrothLore's Compact works: the open row comes to the top and the others shrink to small tiles, in one line that scrolls sideways. The look itself is classic.css; this file is only the layout.
    Each row's photo is --p, set by compact.js, and always sits behind the words, faded where they are. */
 .one #page{display:block;width:100%;max-width:720px;margin:0 auto;padding:0 12px 82px}.one #page:focus{outline:none}
 .one .planet.planet{display:flex;flex-direction:row;align-items:flex-end;justify-content:space-between;gap:12px;height:auto;min-height:136px;margin:-44px calc(50% - 50vw) 0!important;padding:52px max(16px,calc(50vw - 344px)) 14px}
 .one .planet .disp{font-size:1.5rem;margin:4px 0 2px}.one .planet p{font-size:.8125rem;line-height:1.35}.one .planet .bt{flex:none;min-height:44px;font-size:.9375rem;padding:0 14px}
 #rows{display:grid;gap:7px;margin-top:6px}
 
-html{scroll-padding:8px 0 24px}
+html{scroll-padding:8px 0 84px}@media (min-width:760px){html{scroll-padding-bottom:24px}}
 .one .tl.wide[style]{justify-content:flex-start;align-items:flex-end}
 /* a row: the picture behind its name */
 .rw>h2{margin:0;font:inherit;scroll-margin-top:8px}.rw>h2>button{all:unset;box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;width:100%;min-height:56px;padding:5px 46px 5px 16px;border-radius:18px;border:1.5px solid var(--foam);background:var(--c,#141311);color:#fff;cursor:pointer;scroll-margin-top:8px}
@@ -18,12 +18,11 @@ html{scroll-padding:8px 0 24px}
 .rw-day{--c:#2A1C08}.rw-guide{--c:#10240F}.rw-who{--c:#0C2A33}.rw-sight{--c:#124C2E}.rw-wx{--c:#0C3A46}.rw-tracks{--c:#6E1A10}.rw-lore{--c:#241A42}.rw-ask{--c:#0F2A18}.rw-me{--c:#4A2E06}.rw-report{--c:#0B2238}.rw-help{--c:#2a2418}
 
 /* one open: it holds its contents in one frame, the top of the page gets smaller, the rest are tiles */
-.one-open #rows{grid-template-columns:repeat(4,minmax(0,1fr))}.rw.on{grid-column:1/-1;overflow:hidden;border:1.5px solid var(--foam);border-radius:20px;background:rgba(6,20,34,.62)}
+.one-open #rows{grid-template-columns:minmax(0,1fr)}#rest{display:grid;grid-auto-flow:column;grid-auto-columns:104px;gap:7px;overflow-x:auto;scrollbar-width:none;padding:3px;margin:0 -3px;scroll-padding:0 28px}.rw.on{overflow:hidden;border:1.5px solid var(--foam);border-radius:20px;background:rgba(6,20,34,.62)}
 .one-open .rw:not(.on)>h2,.one-open .rw:not(.on)>h2>button{height:100%}.one-open .rw:not(.on)>h2>button{min-height:64px;padding:6px 2px;justify-content:flex-end;text-align:center;border-radius:14px}
 .one-open .rw:not(.on)>h2 b{max-width:none;font-size:.7188rem;line-height:1.15;overflow-wrap:anywhere}.one-open .rw:not(.on)>h2 .sub,.one-open .rw:not(.on)>h2>button::after{display:none}
 .one-open .rw:not(.on)>h2>button::before{inset:0;opacity:1;-webkit-mask:linear-gradient(#000 20%,rgba(0,0,0,.12) 72%);mask:linear-gradient(#000 20%,rgba(0,0,0,.12) 72%)}
 .one-open .planet.planet{min-height:0;padding-bottom:12px}.one-open .planet :is(p,.bt,small){display:none}.one-open .planet .disp{font-size:1.25rem}
-@media (max-width:405px){.one-open #rows{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .rw.on>h2>button:focus-visible{outline:3px solid #141311!important;outline-offset:-7px;box-shadow:inset 0 0 0 4px #ECBE54,inset 0 0 0 9px #fff!important;border-radius:18px 18px 0 0}
 
 /* what a row holds */
@@ -38,10 +37,8 @@ html{scroll-padding:8px 0 24px}
 .one .tl[style]{isolation:isolate;justify-content:flex-end;color:#fff;background:#141311;min-height:104px}.one .tl[style]::after{content:none}.one :is(.tl,.lore-nav a)[style]>i,.one .tf[style] .em{display:none}
 .one .tl[style]::before,.one .tf[style]::before,.one .lore-nav a::before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(transparent 8%,rgba(12,14,14,.74) 58%,rgba(12,14,14,.86)),var(--p) center 35%/cover}
 .one .tl[style] :is(b,span),.one .tf[style] :is(b,span){text-shadow:0 1px 4px #000}.one .tf[style]{isolation:isolate}.one .tf[style] span{color:#F3EBDA}
-/* alike things sit in one line that scrolls sideways; the next one always shows a little */
-.one .lore-nav,.one[data-view=tracks] .tiles.two,.one .rings{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--gold) transparent;padding:4px 4px 8px;margin:0 -4px;scroll-snap-type:x proximity}
-.one .lore-nav a{position:relative;isolation:isolate;overflow:hidden;flex:0 0 116px;min-height:98px;justify-content:flex-end;padding:8px 6px;font-size:.8125rem;color:#fff;background:#141311;scroll-snap-align:start;text-shadow:0 1px 3px #000}.one .lore-nav a[aria-current=page]{color:#fff;border:3px solid var(--gold);background:#141311}
-.one[data-view=tracks] .tiles.two .tl{flex:0 0 min(46%,190px);min-height:132px;scroll-snap-align:start}.one .rings .ring{flex:1 0 84px}
+.one .lore-nav a{position:relative;isolation:isolate;overflow:hidden;min-height:98px;justify-content:flex-end;padding:8px 6px;font-size:.8125rem;color:#fff;background:#141311;scroll-snap-align:start;text-shadow:0 1px 3px #000}.one .lore-nav a[aria-current=page]{color:#fff;border:3px solid var(--gold);background:#141311}
+.one[data-view=tracks] .tiles.line .tl{min-height:132px}
 .one .hchips i{display:none}
 
 /* a short phone: two rows side by side here too, so the closed page still needs little scrolling */
@@ -52,17 +49,17 @@ html{scroll-padding:8px 0 24px}
 }
 @media (min-width:860px){
   .one #page{max-width:1080px}.one .planet.planet{min-height:176px;padding-inline:max(16px,calc(50vw - 524px))}.one .planet .disp{font-size:2.125rem}.one .planet p{font-size:.9375rem}
-  #rows{grid-template-columns:1fr 1fr;gap:10px}.one-open #rows{grid-template-columns:repeat(5,minmax(0,1fr))}.rw>h2>button{min-height:70px}.rw>h2 b{font-size:1.25rem}.one-open .rw:not(.on)>h2 b{font-size:.9375rem}
+  #rows{grid-template-columns:1fr 1fr;gap:10px}.one-open #rows{grid-template-columns:minmax(0,1fr)}#rest{grid-auto-columns:176px}.rw>h2>button{min-height:70px}.rw>h2 b{font-size:1.25rem}.one-open .rw:not(.on)>h2 b{font-size:.9375rem}
   body:not(.one-open) .rw-help{grid-column:1/-1}.rw-help>h2>button{min-height:56px}.one #page{padding-bottom:14px}.one-open .planet .disp{font-size:1.75rem}
   .day{grid-template-columns:1.1fr 1fr;gap:20px;align-items:center}.day img{height:300px}
   .one:is([data-view=game],[data-view=ask],[data-view=about],[data-view=trackid],[data-view=form],[data-view=jform],[data-view=who],[data-view=wx]) :is(.mn,.nb){max-width:720px;margin-inline:auto}
 }
 /* the largest text: one column, words over a fainter picture, nothing cut */
 @media (max-width:21.25em){
-  .one-open #rows{grid-template-columns:minmax(0,1fr)}.one-open .rw:not(.on)>h2 b{font-size:1rem}.one-open .rw:not(.on)>h2>button{min-height:52px;justify-content:center}
+  #rest{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible}.one-open .rw:not(.on)>h2 b{font-size:1rem}.one-open .rw:not(.on)>h2>button{min-height:52px;justify-content:center}
   .one .planet.planet{flex-direction:column;align-items:stretch}.rw>h2 b,.rw>h2 .sub{max-width:none;overflow-wrap:anywhere}.rw>h2>button::before{inset:0;opacity:.22;-webkit-mask:none;mask:none}
-  .one .lore-nav,.one[data-view=tracks] .tiles.two,.one .rings{display:grid;grid-template-columns:minmax(0,1fr)!important;overflow:visible}.one .lore-nav a{min-height:64px}
+  .one .lore-nav a{min-height:64px}
 }
 @media (prefers-contrast:more){.rw>h2>button{background:#141311;border:2px solid #fff}.rw>h2>button::before,.one :is(.tl,.tf)[style]::before,.one .lore-nav a::before{display:none}.rw>h2 .sub{color:#fff}.rw>h2>button[aria-expanded=true]{border-color:#ECBE54}}
 @media (prefers-reduced-transparency:reduce){.rw>h2>button::before{opacity:.25}}
-@media (forced-colors:active){.one .foot.foot.foot{color:CanvasText}.rw>h2>button{border:2px solid ButtonText;background:ButtonFace;color:ButtonText}.rw>h2 .sub{color:ButtonText}.rw>h2 b,.rw>h2 .sub{text-shadow:none}.rw>h2>button::before,.one :is(.tl,.tf)[style]::before,.one .lore-nav a::before{display:none}.rw>h2>button::after{forced-color-adjust:none}.one .tl[style] :is(b,span),.one .lore-nav a{color:LinkText;text-shadow:none}}
+@media (forced-colors:active){.one .foot.foot.foot{color:CanvasText}.one .foot.foot a{color:LinkText}.rw>h2>button{border:2px solid ButtonText;background:ButtonFace;color:ButtonText}.rw>h2 .sub{color:ButtonText}.rw>h2 b,.rw>h2 .sub{text-shadow:none}.rw>h2>button::before,.one :is(.tl,.tf)[style]::before,.one .lore-nav a::before{display:none}.rw>h2>button::after{forced-color-adjust:none}.one .tl[style] :is(b,span),.one .lore-nav a{color:LinkText;text-shadow:none}}

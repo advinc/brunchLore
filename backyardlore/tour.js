@@ -18,7 +18,7 @@ let d = null, at = 0;
 function draw(focus) {
   const s = STEPS[at], last = at === STEPS.length - 1;
   d.innerHTML = `<div class="tr-pic" style="background-image:url('${s.img}')"></div><div class="tr-b">${at ? `<p class="tr-n">Step ${at} of ${STEPS.length - 1}</p>` : ''}<h2 id="trT" tabindex="-1">${s.t}</h2>${s.html}${s.go ? `<p><a class="lnk" href="${s.go}" data-tr="go">${s.l}</a></p>` : ''}
-    <div class="btns">${at ? `<button class="bt s" data-tr="back">Back</button>` : '<button class="bt s" data-tr="skip">Skip for now</button>'}<button class="bt" data-tr="${last ? 'skip' : 'next'}">${at ? last ? 'Start exploring' : 'Next' : 'Show me around'}</button></div>${at && !last ? '<button class="lnk" data-tr="skip">Skip the rest</button>' : ''}</div>`;
+    <div class="btns">${at ? `<button class="bt s" data-tr="back">Back</button>` : '<button class="bt s" data-tr="skip">Skip</button>'}<button class="bt" data-tr="${last ? 'skip' : 'next'}">${at ? last ? 'Start exploring' : 'Next' : 'Take the walkthrough'}</button></div>${at && !last ? '<button class="lnk" data-tr="skip">Skip the rest</button>' : ''}</div>`;
   d.scrollTop = 0; if (focus) d.querySelector('h2').focus({ preventScroll: true });
 }
 const seen = () => { try { localStorage.setItem(KEY, '1'); } catch (e) { /* private window: it can show again */ } };

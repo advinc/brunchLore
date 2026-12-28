@@ -165,10 +165,10 @@ V.home = () => {
   return `<div class="planet" style="background-image:url('${BASE}img/planet.webp')"><small>PLANET BACKYARDLORE</small><h1 class="disp" tabindex="-1">Meet the neighbors <em>with tails.</em></h1><p>The guide starts with Florida; more regions are coming.</p></div>
   ${flip('aotd', t.common, `<img src="${photo(t.id)}" alt=""><div><small>ANIMAL OF THE DAY</small><b>${esc(t.common)}</b><i>${esc(t.scientific)}</i></div>`,
     `<small>QUICK FACTS</small><b> ${esc(t.common)}</b><p><b>Size:</b> ${esc(i.traits.size)}</p><p><b>Eats:</b> ${esc(i.traits.diet)}</p><p><b>Lives:</b> ${esc(i.traits.lifespan)}</p><a class="lnk" href="#/animal/${t.id}">Open the full page ›</a><br>`)}
-  <div class="tiles four">
+  <div class="tiles line" data-l="Quick ways in">
     <a class="tl g" href="#/sightings/new" data-i="＋"><i aria-hidden="true">＋</i><b>Log a sighting</b></a><a class="tl o" href="#/who" data-i="🔎"><i aria-hidden="true">🔎</i><b>Who did I see?</b></a>
     <a class="tl e" href="#/tracks" data-i="🐾"><i aria-hidden="true">🐾</i><b>Games</b></a><a class="tl f" href="#/notes/weather" data-i="📓"><i aria-hidden="true">📓</i><b>Notebook</b></a>
-    <a class="tl q wide" href="#/ask"><i aria-hidden="true">💬</i><b>Ask BackyardLore</b></a>
+    <a class="tl q" href="#/ask" data-i="💬"><i aria-hidden="true">💬</i><b>Ask BackyardLore</b></a>
   </div>
   ${installed() ? '' : card('Use it like an app', installHelp(), { f: 1 })}
   ${card(w ? `Field weather · ${w.place} · ${Math.round(w.temp)}°` : 'Field weather: who is likely out?', wxCard() + spotsHtml(w), { f: !wxPlaces })}
@@ -183,7 +183,7 @@ V.day = () => { nb('Animal of the day'); const t = today(), i = t.sections.idr;
     <div class="facts">${fact('Size', i.traits.size)}${fact('Eats', i.traits.diet)}${fact('Lives', i.traits.lifespan)}</div><div class="btns"><a class="bt" href="#/animal/${t.id}">Open the full page</a><a class="bt s" href="#/sightings/new/${t.id}">I saw one</a></div></div></div>`; };
 V.wx = () => { nb('Field weather'); return wxCard() + spotsHtml(wxNow()) + '<p><a class="lnk" href="#/notes/weather">Open my weather log</a></p>'; };
 V.progress = () => { nb('My progress'); return ringsHtml() + X.badgeCard(); };
-V.report = () => { nb('Report a sighting'); return card('Where to report', reportHtml()) + card('Wildlife counts', countsHtml(), { f: 1 }); };
+V.report = () => { nb('Report a sighting'); return card('Where to report', reportHtml(), { f: 1 }) + card('Wildlife counts', countsHtml(), { f: 1 }); };
 V.help = () => { nb('Help'); return `<div class="btns"><button class="bt" data-tour>Take the walkthrough</button><a class="bt s" href="${BASE}support/">Read the help page</a></div>
   ${installed() ? '' : card('Use it like an app', installHelp(), { f: 1 })}${card('Phones, tablets and computers', '<p><b>On Android or a Chromebook?</b> Use it right here in your browser, free.</p><p>The free iPhone, iPad and Apple Watch app is coming soon to the App Store.</p>', { f: 1 })}
   <p><a class="lnk" href="#/about">About, photo credits and sources</a></p>`; };
@@ -202,10 +202,13 @@ function setPlace(p) { jset(PK, p); wxPlaces = null; localStorage.removeItem(WK)
 function wxOff() { localStorage.removeItem(PK); localStorage.removeItem(WK); wxPlaces = null; toast('Weather is off. Your weather log is still here.'); render(true); }
 function logWx() { const w = jget(WK, null); if (!w) return; const l = jget(WL, []); l.unshift({ id: Date.now(), t: Date.now(), place: w.place, temp: w.temp, code: w.code, wind: w.wind, hum: w.hum }); jset(WL, l); toast('Weather logged'); render(true); }
 
+const KINDS = [['mammal', 'Mammals'], ['bird', 'Birds'], ['reptile', 'Reptiles'], ['amphibian', 'Amphibians'], ['fish', 'Fish and sea'], ['insect', 'Insects'], ['spider', 'Spiders and kin']];
+const tileRow = (list, name) => `<div class="grid slide" data-l="${name}">${list.map(a => `<a class="tile" href="#/animal/${a.id}"><img src="${thumb(a.id)}" alt="" loading="lazy"><small>${a.category.toUpperCase()} ${pill(a)}</small><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i></a>`).join('')}</div>`;
+const openKinds = new Set(); // the kinds left open, so coming back from an animal finds them open
 V.guide = (st) => {
   nb('Field guide');
   return `<input class="search" id="q" type="search" list="names" placeholder="Search bear, gator, monarch…" value="${esc(st.q)}" aria-label="Search the field guide">
-  <div class="chips" role="group" aria-label="Filter">${[['', 'All'], ['mammal', 'Mammals'], ['bird', 'Birds'], ['reptile', 'Reptiles'], ['amphibian', 'Amphibians'], ['fish', 'Fish and sea'], ['insect', 'Insects'], ['spider', 'Spiders and kin']].map(([k, l]) => `<button class="${st.cat === k ? 'on' : ''}" data-cat="${k}" aria-pressed="${st.cat === k}">${l}</button>`).join('')}</div>
+  <div class="chips" role="group" aria-label="Filter">${[['', 'All'], ...KINDS].map(([k, l]) => `<button class="${st.cat === k ? 'on' : ''}" data-cat="${k}" aria-pressed="${st.cat === k}">${l}</button>`).join('')}</div>
   <div class="tiles two"><a class="tl o" href="#/insects" data-i="🐞"${pic(thumb('monarch'))}><i aria-hidden="true">🐞</i><b>Insect almanac</b></a><a class="tl e" href="#/trackid" data-i="🐾"${pic(trackImg('raccoon'))}><i aria-hidden="true">🐾</i><b>Identify a track</b></a></div>
   <datalist id="names">${A.map(a => `<option value="${esc(a.common)}">`).join('')}</datalist>
   <p class="mut" id="cnt" role="status" style="margin:0 0 8px"></p><div id="hits"></div>
@@ -215,9 +218,10 @@ function drawHits(st) {
   const f = st.q.trim().toLowerCase();
   const hits = A.filter(a => (!st.cat || a.category === st.cat) && (!f || [a.common, a.scientific, ...(a.aliases || [])].some(n => n.toLowerCase().includes(f))));
   const ce = $('#cnt'); if (ce) ce.textContent = `${hits.length} of ${A.length} Florida animals, all free.`;
-  $('#hits').innerHTML = hits.length
-    ? `<div class="grid slide">${hits.map(a => `<a class="tile" href="#/animal/${a.id}"><img src="${thumb(a.id)}" alt="" loading="lazy"><small>${a.category.toUpperCase()} ${pill(a)}</small><b>${esc(a.common)}</b><i>${esc(a.scientific)}</i></a>`).join('')}</div>`
-    : '<p class="mut">No animals match yet. Try another name.</p>';
+  // The whole guide is a list of kinds, closed at first, each one row that scrolls sideways. A search or a chosen kind shows its row at once.
+  $('#hits').innerHTML = !hits.length ? '<p class="mut">No animals match yet. Try another name.</p>' : f || st.cat ? tileRow(hits, 'Matching animals')
+    : KINDS.map(([k, l]) => { const of = hits.filter(a => a.category === k), t = `${l} · ${of.length}`; return card(t, tileRow(of, l), { f: !openKinds.has(t) }); }).join('');
+  dress($('#hits'));
 }
 
 V.animal = (st) => {
@@ -334,10 +338,11 @@ V.notes = (st) => {
   if (s === 'weather') { nb('Notebook', '', ''); return segBar(s) + weatherView(); }
   nb('Notebook', '', '<a href="#/notes/journal/new"><span aria-hidden="true">＋ </span>New note</a>'); return segBar(s) + journalList();
 };
+const byMonth = (l, row) => l.length < 7 ? `<div class="cap">${l.map(row).join('')}</div>` : [...l.reduce((m, x) => { const k = new Date(x.t).toLocaleDateString([], { month: 'long', year: 'numeric' }); return m.set(k, [...(m.get(k) || []), x]); }, new Map())].map(([k, of]) => card(`${k} · ${of.length}`, of.map(row).join(''), { f: 1 })).join('');
 function sightList() {
   const log = store.get();
   if (!log.length) return `<div class="empty"><b>Your sightings go here</b><p class="mut">Log what you see. It stays in this browser until you choose to send it.</p><a class="bt" href="#/sightings/new">＋ Log a sighting</a></div>${foot()}`;
-  return '<div class="cap">' + log.map(s => `<a class="row" href="#/sightings/${s.id}">${imgOf(s) ? `<img src="${imgOf(s)}" alt="">` : s.aid && animal(s.aid) ? `<img src="${thumb(s.aid)}" alt="">` : '<span class="ph0">?</span>'}<span><b>${esc(s.name)}</b><br><span class="mut" style="font-size:0.8125rem">${esc(fmtDate(s.t))} · ${esc(s.place)}</span>${s.wx ? `<br><span class="mut" style="font-size:0.75rem">${WMO(s.wx.code)[0]} ${esc(wxLabel(s.wx))}</span>` : ''}${s.sent.length ? `<br><span class="sent">✓ Sent to ${s.sent.length}</span>` : ''}</span></a>`).join('') + `</div><p class="mut" style="font-size:0.8125rem;margin-top:8px">Saved only in this browser. Clearing your browser data removes them.</p>${foot()}`;
+  return byMonth(log, s => `<a class="row" href="#/sightings/${s.id}">${imgOf(s) ? `<img src="${imgOf(s)}" alt="">` : s.aid && animal(s.aid) ? `<img src="${thumb(s.aid)}" alt="">` : '<span class="ph0">?</span>'}<span><b>${esc(s.name)}</b><br><span class="mut" style="font-size:0.8125rem">${esc(fmtDate(s.t))} · ${esc(s.place)}</span>${s.wx ? `<br><span class="mut" style="font-size:0.75rem">${WMO(s.wx.code)[0]} ${esc(wxLabel(s.wx))}</span>` : ''}${s.sent.length ? `<br><span class="sent">✓ Sent to ${s.sent.length}</span>` : ''}</span></a>`) + `<p class="mut" style="font-size:0.8125rem;margin-top:8px">Saved only in this browser. Clearing your browser data removes them.</p>${foot()}`;
 }
 function chart(l) {
   const pts = l.slice(0, 20).reverse(); if (pts.length < 2) return '<p class="mut">Log the weather on two or more days to see your temperature line.</p>';
@@ -368,7 +373,7 @@ function weatherView() {
 function journalList() {
   const j = jget(JK, []);
   if (!j.length) return `<div class="empty"><b>Your field journal</b><p class="mut">Naturalists have kept field notes for 300 years. Write what you noticed, wondered or drew.</p><a class="bt" href="#/notes/journal/new">＋ Write a note</a></div>${foot()}`;
-  return '<div class="cap">' + j.map(n => `<a class="row" href="#/notes/journal/${n.id}">${!CL && n.aid && animal(n.aid) ? `<img src="${thumb(n.aid)}" alt="">` : `<span class="ph0" aria-hidden="true">${n.wx ? WMO(n.wx.code)[0] : CL ? '📓' : esc(n.title.slice(0, 1))}</span>`}<span><b>${esc(n.title)}</b><br><span class="mut" style="font-size:0.8125rem">${esc(fmtDate(n.t))}${n.aid && animal(n.aid) ? ' · ' + esc(animal(n.aid).common) : ''}</span><br><span style="font-size:0.875rem">${esc(n.body.slice(0, 90))}${n.body.length > 90 ? '…' : ''}</span></span></a>`).join('') + '</div>' + foot();
+  return byMonth(j, n => `<a class="row" href="#/notes/journal/${n.id}">${!CL && n.aid && animal(n.aid) ? `<img src="${thumb(n.aid)}" alt="">` : `<span class="ph0" aria-hidden="true">${n.wx ? WMO(n.wx.code)[0] : CL ? '📓' : esc(n.title.slice(0, 1))}</span>`}<span><b>${esc(n.title)}</b><br><span class="mut" style="font-size:0.8125rem">${esc(fmtDate(n.t))}${n.aid && animal(n.aid) ? ' · ' + esc(animal(n.aid).common) : ''}</span><br><span style="font-size:0.875rem">${esc(n.body.slice(0, 90))}${n.body.length > 90 ? '…' : ''}</span></span></a>`) + foot();
 }
 const localTime = t => new Date(t - new Date(t).getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
 V.jform = (st) => {
@@ -718,7 +723,14 @@ function drawRows() {
   if (!box.children.length) { box.innerHTML = ROWS.map(([k, , t]) => `<div class="rw rw-${k}" data-r="${k}"><h2><button aria-expanded="false" aria-controls="p-${k}" data-row="${k}"><b>${t}</b><span class="sub"></span></button></h2><div class="pn" id="p-${k}" hidden></div></div>`).join(''); $('#pfoot').innerHTML = `<p class="foot">Part of the BrunchLore™ family of Lore apps. No account, ads or tracking. <a href="/backyardlore/animals/">Animals A to Z</a> · <a href="${BASE}support/">Support</a> · <a href="${BASE}privacy/">Privacy</a></p>`; }
   document.body.classList.toggle('one-open', !!openRow);
   const rowOf = k => box.querySelector(`[data-r="${k}"]`), want = [...ROWS.map(r => r[0])].sort((a, b) => (b === openRow) - (a === openRow));
-  if (want.join() !== [...box.children].map(r => r.dataset.r).join()) { const keep = openRow || want[0]; want.forEach(k => { if (k !== keep) box.append(rowOf(k)); }); }
+  // Open: that row, then the rest in one line that scrolls sideways. Closed: all of them in order.
+  let line = $('#rest');
+  if (want.join() !== [...box.querySelectorAll('.rw')].map(r => r.dataset.r).join() || !!openRow !== !!line) {
+    if (openRow && !line) { line = document.createElement('nav'); line.id = 'rest'; line.setAttribute('aria-label', 'Everything else'); }
+    const rows = want.map(rowOf);
+    if (openRow) { line.append(...rows.slice(1)); if (line.parentNode === box) box.prepend(rows[0]); else box.replaceChildren(rows[0], line); line.scrollLeft = 0; dress(box); }
+    else box.replaceChildren(...rows);
+  }
   ROWS.forEach(([k, , , sub, img, at]) => { const r = rowOf(k), b = r.querySelector('button'), on = k === openRow, u = img();
     b.setAttribute('aria-expanded', on); r.classList.toggle('on', on); b.querySelector('.sub').textContent = sub(); if (u && b.dataset.u !== u) { b.dataset.u = u; b.style.setProperty('--p', `url('${u}')`); if (at) b.style.setProperty('--at', at); }
     const p = r.querySelector('.pn'); if (on && main.parentNode !== p) p.append(nbEl, main); p.hidden = !on; });
@@ -774,21 +786,37 @@ function route() {
 function tidy(openWas) {
   if (/^(animal|insects|notes|detail)$/.test(st.view)) main.querySelectorAll('.card>.ch>button').forEach(b => fold(b.closest('.card'), !openWas.includes(b.textContent)));
   if (st.view === 'animal') groups();
-  if (CL && !openWas.length && st.view === 'animal') main.querySelectorAll('.cards>.card:first-child').forEach(c => fold(c, false)); // the app opens the first card
+  if (CL && !openWas.length && st.view === 'animal') main.querySelectorAll('.cards[data-g=Overview]>.card:first-child').forEach(c => fold(c, false)); // the app opens the first card
   main.querySelectorAll('.h2,.eyb,.form .sec,.empty>b').forEach(h => { if (h.closest('.lore-nav')) return; h.setAttribute('role', 'heading'); h.setAttribute('aria-level', (h.closest('.cb') ? 3 : 2) + (CL ? 0 : 1)); });
   if (!CL) main.querySelectorAll('.ch').forEach(h => h.setAttribute('aria-level', 3)); // the rows are level 2
-  main.querySelectorAll('.slide,.slide1').forEach(s => {
-    const n = document.createElement('div'); n.className = 'nudges'; n.innerHTML = '<button data-nudge="-1" aria-label="Scroll back">‹</button><button data-nudge="1" aria-label="Scroll on">›</button>'; s.after(n);
-  });
+  dress(main);
   reach();
 }
-// A box that scrolls and holds nothing to focus gets a focus stop, so the keyboard can scroll it.
-function reach() {
-  main.querySelectorAll('.cb,.step,.why,.cap,.strip,.slide1,[data-view=lore] .card').forEach(e => {
-    if ((e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2) && e.clientHeight && !e.querySelector('a[href],button,input') && /auto|scroll/.test(getComputedStyle(e).overflowY + getComputedStyle(e).overflowX)) { e.tabIndex = 0; e.setAttribute('role', 'group'); const h = e.closest('.card') && e.closest('.card').querySelector('.ch button'); e.setAttribute('aria-label', h ? h.firstChild.textContent : (e.querySelector('b,.h2') || e).textContent.slice(0, 60)); }
+// Rows that scroll sideways: a name for the screen reader, a faded edge while there is more that way, and arrow buttons for a mouse.
+const edges = s => { const over = s.scrollWidth - s.clientWidth, on = getComputedStyle(s).overflowX !== 'visible'; s.classList.toggle('more-l', on && s.scrollLeft > 4); s.classList.toggle('more-r', on && over - s.scrollLeft > 4); const n = s.nextElementSibling; if (n && n.matches('.nudges')) n.hidden = !on || over < 5; };
+const sizes = 'ResizeObserver' in window && new ResizeObserver(l => l.forEach(e => edges(e.target)));
+function dress(root) {
+  root.querySelectorAll('.slide,.slide1,.strip,.chips,.lore-nav,.tiles.line,.parts,#rest').forEach(s => {
+    if (s.dataset.sr) return; s.dataset.sr = 1;
+    if (!s.matches('nav,[aria-label]')) { s.setAttribute('role', 'group'); s.setAttribute('aria-label', s.dataset.l || (s.previousElementSibling && s.previousElementSibling.textContent.slice(0, 60)) || 'More'); }
+    const n = document.createElement('div'); n.className = 'nudges'; n.hidden = true; n.innerHTML = '<button data-nudge="-1" aria-label="Scroll back">‹</button><button data-nudge="1" aria-label="Scroll on">›</button>'; s.after(n);
+    s.addEventListener('scroll', () => edges(s), { passive: true }); if (sizes) sizes.observe(s); edges(s);
+  });
+  // A list of three or more cards that open gets one button for all of them.
+  new Set([...root.querySelectorAll('.card>.ch')].map(h => h.parentNode.parentNode)).forEach(box => {
+    const list = [...box.children].filter(c => c.matches('.card') && c.querySelector(':scope>.ch')); if (list.length < 3 || box.querySelector(':scope>.xp')) return;
+    const x = document.createElement('div'); x.className = 'xp'; x.innerHTML = '<button data-xall></button>'; list[0].before(x); xname(box);
   });
 }
-function fold(c, shut) { c.classList.toggle('f', shut); c.querySelector('button.h').setAttribute('aria-expanded', !shut); if (!shut) reach(); }
+const foldsIn = box => [...box.children].filter(c => c.matches('.card') && c.querySelector(':scope>.ch'));
+const xname = box => { const b = box.querySelector(':scope>.xp>button'); if (b) b.textContent = foldsIn(box).every(c => !c.classList.contains('f')) ? 'Collapse all' : 'Expand all'; };
+// A box that scrolls and holds nothing to focus gets a focus stop, so the keyboard can scroll it.
+function reach() {
+  main.querySelectorAll('.cb,.step,.why,.cap,.strip,.slide1,.parts,.acards,[data-view=lore] .card').forEach(e => {
+    if ((e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2) && e.clientHeight && !e.querySelector('a[href],button,input') && /auto|scroll/.test(getComputedStyle(e).overflowY + getComputedStyle(e).overflowX)) { e.tabIndex = 0; e.setAttribute('role', 'group'); const h = e.closest('.card') && e.closest('.card').querySelector('.ch button'); if (!e.dataset.l) e.setAttribute('aria-label', h ? h.firstChild.textContent : (e.querySelector('b,.h2') || e).textContent.slice(0, 60)); }
+  });
+}
+function fold(c, shut) { c.classList.toggle('f', shut); const h = c.querySelector('button.h'); h.setAttribute('aria-expanded', !shut); xname(c.parentNode); if (c.closest('#hits')) openKinds[shut ? 'delete' : 'add'](h.firstChild.textContent); if (!shut) reach(); }
 // The animal page in four parts, the same as the app: Overview, Spot it, Learn, Report it.
 let part = 'Overview';
 function groups() {
@@ -875,9 +903,8 @@ document.addEventListener('click', async e => {
   if (d.jdel !== undefined) return sure(b, 'Delete this note', () => { jset(JK, jget(JK, []).filter(x => x.id !== +st.jid)); toast('Note deleted'); location.replace('#/notes/journal'); });
   if (d.nudge) { const s = b.parentNode.previousElementSibling; s.scrollBy({ left: d.nudge * s.clientWidth * 0.8, behavior: smooth() }); return; }
   if (d.part) { part = d.part; main.querySelectorAll('[data-part]').forEach(x => x.setAttribute('aria-pressed', x === b)); main.querySelectorAll('.cards').forEach(x => { x.hidden = x.dataset.g !== part; }); reach(); return; }
-  // Classic: on the home page and in the almanac a closed card opens as a sheet, so the page stays one screen.
-  if (CL && b.classList.contains('h') && /^(home|insects)$/.test(st.view) && !b.closest('.card').querySelector('.wx')) return sheet(b.firstChild.textContent, b.closest('.card').querySelector('.cb').innerHTML);
-  if (b.classList.contains('h')) { const c = b.closest('.card'), shut = !c.classList.contains('f'); if (!shut) main.querySelectorAll('.card:not(.f)').forEach(x => { if (x.querySelector('.ch')) fold(x, true); }); fold(c, shut); if (CL && !shut) c.scrollIntoView({ behavior: smooth(), block: 'nearest' }); return; }
+  if (d.xall !== undefined) { const box = b.closest('.xp').parentNode, l = foldsIn(box), shut = l.every(c => !c.classList.contains('f')); l.forEach(c => fold(c, shut)); return say(shut ? 'All closed' : 'All open'); }
+  if (b.classList.contains('h')) { const c = b.closest('.card'); return fold(c, !c.classList.contains('f')); }
   if (d.cat !== undefined) { st.cat = d.cat; document.querySelectorAll('[data-cat]').forEach(x => { x.classList.toggle('on', x.dataset.cat === st.cat); x.setAttribute('aria-pressed', x.dataset.cat === st.cat); }); drawHits(st); return; }
   if (d.who !== undefined) { st.ans.push(d.who); return render(); }
   if (d.whoreset !== undefined) { st.ans = []; return render(); }

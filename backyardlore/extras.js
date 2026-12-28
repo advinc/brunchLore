@@ -274,13 +274,14 @@ const cardPic = (c, log) => { const s = log.find(x => cardHas(c, x) && imgOf(x))
 function cards() {
   nb('Animal Cards', back('#/tracks', 'Games'));
   const log = store.get(), all = allCards(), have = new Set(all.filter(c => log.some(s => cardHas(c, s))).map(c => c.id));
-  const grid = list => `<div class="acards">${list.map(c => have.has(c.id)
+  const grid = (list, name) => `<div class="acards slide" data-l="${name}">${list.map(c => have.has(c.id)
     ? `<button class="ac ${c.rare.toLowerCase()}" data-ac="${c.id}">${cardPic(c, log)}<b>${esc(c.name)}</b><small>${c.rare}</small></button>`
     : `<div class="ac lock"><span class="bigem" aria-hidden="true">🐾</span><b>${esc(c.name)}</b><small><span aria-hidden="true">🔒 </span>Not seen yet</small></div>`).join('')}</div>`;
   return page(`${h2(`${have.size} of ${all.length} collected`, 1)}<p>Log an animal you really saw to win its card. Gold cards are animals at risk. Invader cards are species that people brought here.</p>
     ${SETS.map(([k, l]) => { const m = all.filter(c => c.sets.includes(k)), g = m.filter(c => have.has(c.id)).length; return `<div class="score"><span>${l}</span><span>${g} of ${m.length}</span></div>${meter(g, m.length)}`; }).join('')}
-    <a class="bt w" href="#/sightings/new">Log a sighting</a>`) + grid(all.filter(c => c.sets.length))
-    + page(`${h2('Bonus cards')}<p>More animals from the field guide, some of them rare or shy. The sets do not need them, so never go looking for trouble to get one.</p>`) + grid(all.filter(c => !c.sets.length)) + foot();
+    <a class="bt w" href="#/sightings/new">Log a sighting</a>`) + grid(all.filter(c => c.sets.length), 'The sets')
+    + page(`${h2('Bonus cards')}<p>More animals from the field guide, some of them rare or shy. The sets do not need them, so never go looking for trouble to get one.</p>`)
+    + [['mammal', 'Mammals'], ['bird', 'Birds'], ['reptile', 'Reptiles'], ['amphibian', 'Amphibians'], ['fish', 'Fish and sea'], ['insect', 'Insects'], ['spider', 'Spiders and kin'], ['', 'More Florida animals']].map(([k, l]) => { const of = all.filter(c => !c.sets.length && (c.a ? c.a.category : '') === k); return of.length ? card(`${l}: ${of.filter(c => have.has(c.id)).length} of ${of.length}`, grid(of, l), { f: 1 }) : ''; }).join('') + foot();
 }
 function openAnimalCard(id) {
   const c = allCards().find(x => x.id === id), log = store.get(), seen = log.filter(s => cardHas(c, s)).sort((x, y) => x.t - y.t)[0], t = c.a && c.a.sections.idr.traits, L = X.L();
@@ -403,7 +404,7 @@ function hub() {
   const got = allCards().filter(c => log.some(s => cardHas(c, s))).length, stamped = stampsOf(seasonCard(), log).size;
   const say = { tracks: best && `Your best: ${best} of 8`, lookalike: P.lookalikeBest && `Your best: ${P.lookalikeBest}`, native: P.nativeBest && `Best streak: ${P.nativeBest}`, lore: (P.tales.length || P.people.length) && `${P.tales.length} of 14 tales unlocked`, fable: P.fableBest && `Your best: ${P.fableBest} of 8`, cards: got && `${got} collected`, bingo: stamped && `${stamped} of 9 stamped`, bioblitz: blitzAt(new Date()) && 'On now!' };
   return `<a class="tl g-daily wide" href="#/games/daily"${gpic('daily')}><i aria-hidden="true">${done ? '✅' : '🐾'}</i><span><b>Daily Track</b><br><span>${done ? 'Done for today. A new track comes at midnight.' : 'One track, four guesses. Whose is it?'}${streak ? ` Streak: ${streak}.` : ''}</span></span></a>
-    <div class="tiles two">${TILES.map(([k, em, t, l]) => `<a class="tl g-${k}" href="${k === 'fable' ? '#/lore/game' : '#/games/' + k}"${gpic(k)}><i aria-hidden="true">${em}</i><b>${t}</b><span>${esc(say[k] || l)}</span></a>`).join('')}</div>
+    <div class="tiles line" data-l="Games">${TILES.map(([k, em, t, l]) => `<a class="tl g-${k}" href="${k === 'fable' ? '#/lore/game' : '#/games/' + k}"${gpic(k)}><i aria-hidden="true">${em}</i><b>${t}</b><span>${esc(say[k] || l)}</span></a>`).join('')}</div>
     <a class="bt s w" href="#/trackid">Identify a track from a photo</a>`;
 }
 const GPIC = { lookalike: 'green-anole', native: 'cuban-treefrog', lore: 'osprey', fable: 'american-alligator', cards: 'painted-bunting', bingo: 'monarch', bioblitz: 'white-ibis' };
@@ -484,7 +485,7 @@ function askView() {
 function about() {
   nb('About', back('#/', 'Home'));
   const row = (n, t, l, c) => `<p>${l ? ext(l, n) : `<b>${esc(n)}</b>`}<br>${esc(t)}${c ? `<br><span class="mut">${esc(c)}</span>` : ''}</p>`;
-  return card('Privacy', `<p>BackyardLore does not have accounts, ads or tracking. Your sightings, photos, notes, weather log and game progress are saved only in this browser. A sighting leaves this device only when you share it or open a society's website yourself.</p><p>Weather comes from Open-Meteo.com, and only after you set a place. Your browser sends the town you pick, or a position rounded to about a kilometer.</p><p><a href="privacy/">Read the privacy policy</a></p>`)
+  return card('Privacy', `<p>BackyardLore does not have accounts, ads or tracking. Your sightings, photos, notes, weather log and game progress are saved only in this browser. A sighting leaves this device only when you share it or open a society's website yourself.</p><p>Weather comes from Open-Meteo.com, and only after you set a place. Your browser sends the town you pick, or a position rounded to about a kilometer.</p><p><a href="privacy/">Read the privacy policy</a></p>`, { f: 1 })
     + card('Watch safely', "<p>Watch wildlife from a safe distance. Never feed, touch or move wild animals, and follow your state wildlife agency's rules. Some animals in this guide are venomous, protected or invasive.</p>", { f: 1, w: 1 })
     + card('How this was made', `<p>Each lesson lines up with an NGSS* code. Activities are written in our own words. BackyardLore is part of the BrunchLore family of Lore apps. Made by our family with help from Claude (Anthropic AI).</p>${X.NGSS}`, { f: 1 })
     + card('Photo credits', '<p>Animal photos are free-licensed images from Wikimedia Commons, resized for BackyardLore.</p>' + X.CR().slice().sort((a, b) => (a.animal || a.id).localeCompare(b.animal || b.id)).map(c => `<p><b>${esc(c.animal || (animal(c.id) || {}).common || c.id)}</b><br>${ext(c.url, `${c.artist} · ${c.license}`)}</p>`).join(''), { f: 1 })
