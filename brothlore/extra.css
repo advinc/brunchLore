@@ -56,6 +56,6 @@ h1 em{font-style:normal;color:var(--rim)}
 #stories .back{filter:brightness(.42) saturate(1.06)}
 #cooking .back{filter:brightness(.54) saturate(1.06)}
 .skill::after{background:linear-gradient(0deg,rgba(12,6,2,.74) 12%,rgba(12,6,2,.58) 38%,rgba(12,6,2,0) 82%),linear-gradient(75deg,rgba(12,6,2,.7),rgba(12,6,2,0) 75%)}
-.seats a::before{background:linear-gradient(rgba(18,8,3,0) 30%,rgba(18,8,3,.76) 62%,rgba(18,8,3,.84))}.seats a:has(.cloak)::before{background:linear-gradient(rgba(18,8,3,0) 30%,rgba(18,8,3,.76) 62%,rgba(18,8,3,.84)),linear-gradient(100deg,rgba(255,255,255,.2),rgba(0,0,0,.16) 26%,rgba(255,255,255,.16) 50%,rgba(0,0,0,.2) 76%,rgba(255,255,255,.08))}
-.star::after{background:linear-gradient(rgba(18,8,3,0) 14%,rgba(18,8,3,.8) 66%,rgba(18,8,3,.88))}
+.seats a::before{background:linear-gradient(rgba(18,8,3,0) 30%,rgba(18,8,3,.64) 62%,rgba(18,8,3,.74))}.seats a:has(.cloak)::before{background:linear-gradient(rgba(18,8,3,0) 30%,rgba(18,8,3,.64) 62%,rgba(18,8,3,.74)),linear-gradient(100deg,rgba(255,255,255,.2),rgba(0,0,0,.16) 26%,rgba(255,255,255,.16) 50%,rgba(0,0,0,.2) 76%,rgba(255,255,255,.08))}
+.star::after{background:linear-gradient(rgba(18,8,3,0) 14%,rgba(18,8,3,.68) 66%,rgba(18,8,3,.78))}
 .tonight>p{position:relative;isolation:isolate}.tonight>p::before{content:"";position:absolute;z-index:-1;inset:-10px -16px;left:-24px;right:auto;width:11.5rem;background:radial-gradient(closest-side,rgba(18,10,4,.62) 55%,rgba(18,10,4,0))}
