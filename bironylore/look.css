@@ -48,6 +48,8 @@ button:disabled{opacity:.6;cursor:default}
 .frame{position:absolute;z-index:4;inset:0;pointer-events:none}
 .frame::after,.hall::after,.card.art::after,.tile::after,.painting::after{content:"";position:absolute;inset:0;border:var(--f) solid;border-image:url(art/gallery/frame.webp) 100 round;filter:brightness(.84);pointer-events:none}
 .frame::before{content:"";position:absolute;inset:calc(var(--f) - 1px);border:2px solid color-mix(in srgb,var(--glow) 62%,#000);box-shadow:inset 0 9px 20px -4px #000,inset 7px 0 18px -6px #000}
+/* The gallery and a story fill the frame, so a line around them would be cut off or lie behind the art. The frame shows it instead. */
+.keys .hold:has(#rail:focus-visible,.reel:focus-visible)>.frame::before{border:3px solid #ffe2a0;box-shadow:0 0 0 3px #000,inset 0 0 0 4px #000}
 
 /* A painting that comes up out of the dark, and sinks back into it. */
 .paint{position:absolute;inset:0 0 auto;z-index:-1;width:100%;height:min(100%,var(--tall));object-fit:cover;object-position:var(--at,50% 40%);
@@ -200,7 +202,6 @@ summary::-webkit-details-marker{display:none}
 .answer h3{font-size:1.125rem;margin-top:14px}
 
 /* The way to the other pages: a wall of small framed paintings. */
-.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;padding-block:44px 10px}
 .tile>.paint{z-index:-2}
 .tile{--f:clamp(9px,1vw,13px);--tall:230px;position:relative;isolation:isolate;display:flex;flex-direction:column;padding:calc(var(--tall)*.6) calc(var(--f) + 14px) calc(var(--f) + 12px);text-shadow:0 0 8px #000,0 0 3px #000b}
 .tile>a{text-decoration:none;font-style:italic;flex:1}
@@ -239,7 +240,6 @@ summary::-webkit-details-marker{display:none}
 #example{margin-top:34px}
 #example .chat{margin-top:8px}
 #rooms{padding-block:0}
-.fold .shelf{padding-block:14px 10px}
 #starters{margin-top:4px;background:none}
 #starters[hidden]{display:none}
 #found:empty{display:none}
@@ -511,7 +511,7 @@ ul.from{padding-left:18px}
 .set>p{font-style:italic;color:var(--soft)}
 .set h3{margin-top:18px;display:flex;align-items:center;gap:10px;min-height:44px}
 .set h3 small{font-size:1rem;font-weight:500;color:var(--soft);margin-right:auto}
-.set h3 .slide{width:44px;justify-content:center;font-size:1.5rem;text-decoration:none}
+.set :is(h3,.of) .slide{width:44px;justify-content:center;font-size:1.5rem;text-decoration:none}
 .line-up{list-style:none;padding:0;margin:0 calc(-1*clamp(18px,4vw,32px));padding-inline:clamp(18px,4vw,32px);display:flex;gap:6px 16px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:clamp(18px,4vw,32px);mask:linear-gradient(90deg,#0000,#000 24px calc(100% - 44px),#0000)}
 .doors::-webkit-scrollbar,.line-up::-webkit-scrollbar{display:none}
 .line-up li{flex:0 0 7.375rem;scroll-snap-align:start}
@@ -520,8 +520,8 @@ ul.from{padding-left:18px}
 .line-up b{display:block;font-weight:600;font-size:1.125rem;color:var(--cream)}
 .line-up small{display:block;font-size:.9375rem;font-weight:500;margin-top:2px;text-wrap:balance}
 .line-up button:hover b{color:#fff3d2}.line-up button:hover .thumb{opacity:.95}
-.line-up.plain{flex-wrap:wrap;margin-top:10px;mask:none}
-.line-up.plain li{flex:1 1 calc(25% - 16px);max-width:calc(25% - 12px)}
+.line-up.plain{margin-top:4px}
+.line-up.plain li{flex:0 0 13rem}
 .line-up.plain button{text-align:left;padding:12px 0;background:var(--hair) 0 0/100% 1px no-repeat}
 .line-up.plain b{font-size:1.3125rem}
 .seek{margin-top:34px;padding-top:6px}
@@ -531,7 +531,6 @@ ul.from{padding-left:18px}
 .curtain-words .in>*+*{margin-top:9px}
 .curtain-words .links a{padding-block:4px}
 @media(max-width:700px){
-  .line-up.plain li{flex-basis:calc(50% - 8px);max-width:calc(50% - 8px)}
   .seek .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.seek .filters>*{flex:none}
   .cords{right:calc(var(--f) + 2px)}
 }
@@ -576,7 +575,7 @@ ul.from{padding-left:18px}
 button>small{font:italic 500 .9375rem/1.2 Cormorant,Georgia,serif;color:var(--soft);margin-left:8px;text-decoration:none;display:inline-block}
 .shut .telling:nth-child(n+3){display:none}
 
-.hung,.whole-one,#swap{display:none}
+.hung,.whole-one{display:none}
 /* A tall painting on a wide screen (views.js): the whole of it in a tall frame, and the words on the wall under it. */
 @media(min-width:701px){
   .hall.upright:not(.on){padding-top:0}
@@ -590,9 +589,6 @@ button>small{font:italic 500 .9375rem/1.2 Cormorant,Georgia,serif;color:var(--so
 
 /* The full gallery on phones (views.js): the whole painting in a frame of its own, and the words on the wall under it. */
 @media(max-width:700px){
-  #swap{display:grid;position:absolute;z-index:29;top:calc(var(--f) - 1px);right:calc(var(--f) + clamp(4px,1.2vw,18px) + 92px)}
-  body:not(:has(.cords)) #swap{right:calc(var(--f) + clamp(4px,1.2vw,18px) + 46px)}
-  :is(body:has(:is(.hold,.hall).on),.alone body) #swap{display:none}
   .full :is(.hung,.view)::after{content:"";position:absolute;inset:0;border:var(--f) solid;border-image:url(art/gallery/frame.webp) 100 round;background:none;opacity:1;filter:brightness(.84);pointer-events:none}
   .full .hold:not(.on) .frame,.full .on .view::after{visibility:hidden}
   .full .hold:not(.on) .view{flex:none;min-height:0;inset:auto;margin-inline:auto;box-shadow:0 14px 40px #000c,0 4px 14px #000;background:var(--dark)}
@@ -653,15 +649,12 @@ html:not(.alone) .turn,html:not(.alone) .turned,.waking .turn{display:none}
 .big :is(.sheet>.stamp,.card>.stamp){float:none;margin:0 0 8px}
 .big .stamp{width:auto;text-align:left}.big .stamp :is(img,i){width:112px}
 .big .wall .card:not(:only-child){flex-basis:100%}
-.big .line-up{flex-wrap:wrap;overflow:visible;mask:none;margin-inline:0;padding-inline:0}
-.big .line-up li,.big .line-up.plain li{flex:1 1 100%;max-width:none}
-.big .line-up button{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;text-align:left}.big .line-up .thumb{margin:0}
-.big .line-up :is(b,small){flex:1 1 60%}
+.big .line-up :is(li,.faces>*){flex-basis:min(13rem,80vw)}
 .big :is(.board ul,#found,#picked .names,#list .names){columns:1}
 .big .answer ul,.big .links{font-size:inherit}
 .big #list summary{flex-wrap:wrap;padding-right:0}.big #list details[open]>summary{position:static}.big #found .far{white-space:normal}
 .big #list details details{margin-left:8px}
-.big :is(.nearer button,.set h3 .slide){font-size:30px}
+.big :is(.nearer button,.slide){font-size:30px}
 .big #filters select{max-width:100%}
 .big .entry summary{grid-template-columns:52px minmax(0,1fr) auto}
 .big .lessons a{grid-template-columns:minmax(0,1fr)}
@@ -724,3 +717,50 @@ html:not(.alone) .turn,html:not(.alone) .turned,.waking .turn{display:none}
   .cord svg,.arrow svg{stroke:ButtonText;fill:Canvas}.arrow{opacity:1}
   [aria-pressed=true],[aria-current]{outline:1px solid Highlight}
 }
+
+/* Classic and Compact (views.js), at the end of the menu, under the art. */
+.views{display:flex;gap:14px;margin-left:auto}
+.views button{font-size:1.0625rem;text-decoration-color:#0000}
+.views [aria-pressed=true]{text-decoration-color:var(--warm)}
+.hall .views{display:none}
+@media(max-width:700px){
+  .stage>.top{flex-wrap:wrap}
+  .hall .views{display:flex}
+  :is(.stage>.top,.hall .top)>.views{flex:1 0 100%;order:2;justify-content:flex-end;margin:0}
+  .views button{min-height:44px;font-size:1rem}
+}
+/* Compact's rows (compact.js), like the folds that Classic has. */
+.rows{padding-block:18px 40px}
+.rows>details{background:var(--hair) 0 0/100% 1px no-repeat}
+.rows summary{display:flex;align-items:center;gap:16px;min-height:76px;padding:10px 0;cursor:pointer;list-style:none}
+.rows>details>summary::-webkit-details-marker{display:none}
+.rows>details>summary::after{content:"+";margin-left:auto;font:400 1.625rem/1 Cormorant,Georgia,serif;color:var(--soft)}
+.rows>details[open]>summary::after{content:"–"}
+.rows>details>summary>img{flex:none;width:76px;height:56px;object-fit:cover;border:5px solid;border-image:url(art/gallery/frame.webp) 100 round}
+.rows>details>summary b{display:block;font:600 1.5rem/1.2 Cormorant,Georgia,serif;color:var(--cream)}
+.rows>details>summary small{display:block;font-size:1rem;line-height:1.3;color:var(--soft)}
+.rows .in{padding-block:8px 30px}
+.rows .in>*{padding-block:0}
+.rows .in>*>.wrap{padding-inline:0}
+.rows :is(#look,#board) h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} /* The row says it. */
+.rows>details:has(>.in>[hidden]:only-child){display:none}
+:root:not(.full) #rooms{display:none}
+.shapes .rows>details>summary{border:1px solid currentColor;border-radius:10px;padding-inline:12px;margin-block:3px}
+
+/* One row for each topic's paintings (rail.js), and one button for everything that's folded. */
+.set>.of{display:flex;align-items:center;gap:10px;min-height:44px}
+.of .slide:first-of-type{margin-left:auto}
+.set h3 .slide:first-of-type{margin-left:auto}
+.tiles{gap:18px;align-items:stretch;padding-block:6px 12px}
+.line-up.tiles>.tile{flex:0 0 min(300px,82%);scroll-snap-align:start}
+.tiles .paint{animation:none}
+.big .line-up.tiles>.tile{flex-basis:min(100%,24rem)}
+.folds{display:flex;justify-content:flex-end}
+#page .folds .all,.folds .all{font:500 italic 1.125rem/1.3 Cormorant,Georgia,serif;min-height:44px}
+.rows>.folds,.lessons,.folds+details{margin-top:0}
+.rows #who,.rows #questions{margin:0}
+.rows .set>h3{margin:0}
+.rows .set>h3{font-size:0} /* The row says it, and the arrows stay. */
+:root:not(.full) #folds{display:none}
+.set :is(h3 small,.slide){flex:none;white-space:nowrap}
+.big .lessons .num{min-width:1em;font-size:1.6875rem}

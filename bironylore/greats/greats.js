@@ -1,14 +1,14 @@
 import { STANDINGS } from "../lore.js";
 import { SCENES } from "../art/scenes.js";
 import { artUrl, behind, hallArt, hasStamp, sceneUrl, stamp } from "../stamps.js";
+import { allButton, rail } from "../rail.js";
 import { hangRooms } from "../rooms.js";
-import { ERAS, bornIn, bookLink, booksLink, borrowLink, eraOf, filterPeople, matches, readRow, wikiLink } from "./find.js";
+import { ERAS, bornIn, bookLink, booksLink, borrowLink, eraOf, filterPeople, matches, plain, readRow, wikiLink } from "./find.js";
 
 const page = document.getElementById("page");
 const status = document.getElementById("status");
 const LABELS = { ...STANDINGS, fake: "Fake quote" };
 const KINDS = ["ironic", "sarcastic", "comedic", "philosophical"];
-const STEP = 12;
 
 /** Builds an element. Text always goes in as text, never as markup. */
 function el(tag, props = {}, ...children) {
@@ -149,7 +149,11 @@ async function stamps() {
   const have = people.filter((p) => hasStamp(p.id));
   page.replaceChildren(el("h1", { textContent: "The portrait wall" }),
     el("p", { className: "intro", textContent: "This app wouldn’t exist without them. Here is everybody whose picture is free to use, oldest first. Tap one for the story." }),
-    el("div", { className: "album" }, have.map((p) => stamp(p.id))),
+    el("div", { className: "set" }, ERAS.map((e) => [e, have.filter((p) => eraOf(p) === e.id)]).filter(([, here]) => here.length).flatMap(([e, here]) => {
+      const row = el("div", { className: "line-up faces" }, here.map((p) => stamp(p.id)));
+      return [el("h3", { ariaLevel: "2" }, e.name, el("small", { textContent: here.length }), rail(row, e.name)), row];
+    })),
+    el("p", { className: "folds" }, allButton(() => page.querySelectorAll(".fold"))),
     fold("Where the pictures come from", el("p", {}, "Each one is a real portrait, statue or drawing. We cut it out and turned it into an engraving. Where the license says Share Alike, our version is shared under the same license."),
     el("ul", { className: "everyone" }, have.map((p) => {
       const { by, license, terms, file } = credits[p.id];
@@ -181,16 +185,29 @@ function byEra(rows) {
   return [...parts, undated].filter((p) => p.rows.length);
 }
 
+const nth = (n) => `${n}${[, "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] ?? "th"}`;
+/** The names of each century, in the order they come. A name without a year goes by its first letter. */
+function byCentury(rows) {
+  const parts = new Map();
+  for (const row of rows) {
+    const born = bornIn(row.years);
+    const name = born === null ? row.years || plain(row.name)[0].toUpperCase() : born < 0 ? `${nth(Math.ceil(-born / 100))} century BC` : `${nth(Math.floor(born / 100) + 1)} century`;
+    parts.set(name, [...(parts.get(name) ?? []), row]);
+  }
+  return [...parts];
+}
+
 async function everyone() {
   const rows = (await get("everyone.json")).map(readRow);
   const say = (n) => `${n.toLocaleString("en-US")} ${n === 1 ? "name" : "names"}`;
-  /** Some names, a few at a time. */
+  /** Names, folded by century. Each fold is filled the first time it opens. */
   const some = (found, note) => {
-    const list = el("ul", { className: "everyone" });
-    const more = el("button", { type: "button", textContent: "Show more", onclick: () => { const at = list.children.length; add(); list.children[at]?.querySelector("a").focus(); } });
-    const add = () => { list.append(...found.slice(list.children.length, list.children.length + STEP).map(drawRow)); more.hidden = list.children.length >= found.length; };
-    add();
-    return [el("p", { textContent: note }), list, more];
+    const folds = byCentury(found).map(([name, here]) => {
+      const node = el("details", { className: "fold" }, el("summary", {}, el("span", {}, name, el("small", { textContent: say(here.length) }))));
+      node.addEventListener("toggle", () => { if (node.open && !node.querySelector("ul")) node.append(el("ul", { className: "everyone" }, here.map(drawRow))); });
+      return node;
+    });
+    return [el("p", { textContent: note }), folds.length > 0 && el("p", { className: "folds" }, allButton(() => folds)), ...folds].filter(Boolean);
   };
   let free = false;
   const arts = ["pythagoras", "rumi", "shakespeare", "voltaire", "hurston", "zhuangzi"];
@@ -230,13 +247,10 @@ async function readingList() {
   const [{ books }, { people }] = await Promise.all([get("books.json"), get("people.json")]);
   const born = new Map(people.map((p) => [p.id, p]));
   const some = (n) => `${n} ${n === 1 ? "book" : "books"}`;
-  /** Some books, a few at a time, so a phone never has to scroll past them all. */
+  /** Books of one time, or the ones that were found, in one row. */
   const shelf = (list, note) => {
-    const tiles = el("ul", { className: "books" });
-    const more = el("button", { type: "button", textContent: "Show more", onclick: () => { const at = tiles.children.length; add(); tiles.children[at]?.querySelector("a").focus(); } });
-    const add = () => { tiles.append(...list.slice(tiles.children.length, tiles.children.length + 6).map(bookTile)); more.hidden = tiles.children.length >= list.length; };
-    add();
-    return [el("p", { textContent: note }), tiles, more];
+    const tiles = el("ul", { className: "books line-up tiles" }, list.map(bookTile));
+    return [el("p", { className: "of" }, note, rail(tiles, "these books")), tiles];
   };
   const arts = { ancient: "sophocles", medieval: "chaucer", early: "cervantes", modern: "austen", recent: "kafka" };
   let free = false;
