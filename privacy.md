@@ -8,7 +8,7 @@ description: "BrunchLore privacy policy: the site does not use cookies, analytic
 
 # Privacy policy
 
-*Last updated December 27, 2026*
+*Last updated December 28, 2026*
 
 This one policy covers the BrunchLore website and every app published under BrunchLore. Each app has its own section, so you can go straight to the one you use.
 
@@ -56,7 +56,7 @@ If you buy a [creator plan](/license/), you pay on a page run by Stripe, a payme
 
 ### Plus on the web {#web-plans}
 
-BloomLore, ButterLore, BricoLore, BowerLore, BodyLore, b'ironyLore and BrunchLore Trivia are free to start on this website, and a paid plan lifts the limits on one site or a bundle of them. What you have used today is counted in your own browser and is never sent to us.
+BloomLore, ButterLore, BricoLore, BowerLore, BodyLore, b'ironyLore, BeatLore and BrunchLore Trivia are free to start on this website, and a paid plan lifts the limits on one site or a bundle of them. What you have used today is counted in your own browser and is never sent to us.
 
 If you buy Plus, you pay on Stripe's page, and what Stripe and we can see is the same as for [creator plans](#creator-plans). Stripe then sends you back here with a receipt code. Your browser keeps that code, and about once a day it sends the code, and nothing else about you, to a small checker we run on Cloudflare. The checker asks Stripe whether the plan is still paid and answers yes or no, with an end date. It does not store the code or anything else. Like any web server, Cloudflare sees your IP address while it answers. If you have not bought Plus, your browser never contacts the checker.
 
