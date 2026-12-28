@@ -3,6 +3,7 @@
 import { still } from "./access.js";
 import { onPush, tellAlone } from "./alone.js";
 import { hangCurtain } from "./curtain.js";
+import { rail } from "./rail.js";
 import { door, onPlus, opened, plus } from "./gate.js";
 import { behind, hallArt, sceneUrl } from "./stamps.js";
 
@@ -64,28 +65,14 @@ export function hangRooms(hall, { rooms, body, home, label, story }) {
   const set = make("section", { className: "set" });
 
   const tile = (item) => make("li", {}, make("button", { type: "button", id: `at-${item.id}`, onclick: () => open(item.id) }, item.face, make("b", { textContent: item.name }), item.note && make("small", { textContent: item.note })));
-  function row({ name, items }) {
+  function row({ name, items }, title) {
     const list = make("ul", { className: items[0].face ? "line-up" : "line-up plain" }, items.map(tile));
-    if (!name) return [list];
-    const slide = (way, sign, words) => {
-      const b = make("button", { type: "button", className: "slide", textContent: sign, onclick: () => list.scrollBy({ left: way * list.clientWidth * 0.8, behavior: still.matches ? "auto" : "smooth" }) });
-      b.setAttribute("aria-label", `${words} in ${name}`);
-      return b;
-    };
-    const sides = [slide(-1, "‹", "Back"), slide(1, "›", "More")];
-    const check = () => {
-      const over = list.scrollWidth - list.clientWidth > 4;
-      sides[0].hidden = sides[1].hidden = !over;
-      sides[0].disabled = list.scrollLeft < 4;
-      sides[1].disabled = list.scrollLeft > list.scrollWidth - list.clientWidth - 4;
-    };
-    list.addEventListener("scroll", check, { passive: true });
-    new ResizeObserver(check).observe(list);
-    return [make("h3", { ariaLevel: "2" }, name, make("small", { textContent: items.length }), ...sides), list];
+    return [make(name ? "h3" : "p", name ? { ariaLevel: "2" } : { className: "of" }, name ?? title, name && make("small", { textContent: items.length }), ...rail(list, name || rooms[at].name)), list];
   }
   function draw(groups, note) {
     order = groups.flatMap((g) => g.items.map((i) => i.id));
-    set.replaceChildren(make("p", { textContent: note }), ...groups.flatMap(row));
+    const one = groups.length === 1 && !groups[0].name; // Then the note is the row's own line.
+    set.replaceChildren(...(one ? [] : [make("p", { textContent: note })]), ...groups.flatMap((g) => row(g, note)));
   }
 
   /** Goes to a room: its painting, and its names. */

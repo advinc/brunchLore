@@ -1,10 +1,10 @@
 // Keeps the app, and BrunchLore's cards once they've been used, so it opens without a connection.
 // Only the front page's pictures are saved up front. The rest, and the long lists of museums, are kept as they're seen, and a painting that
 // wasn't seen yet leaves its frame empty until there's a connection.
-const CACHE = "bironylore-v42";
+const CACHE = "bironylore-v45";
 const CARDS = "https://brunchlore.com/feed.json";
 const EMPTY = '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800"/>';
-const FILES = ["./", "index.html", "look.css", "app.js", "lore.js", "deck.js", "search.js", "pages.js", "featured.json", "config.js", "native.js", "welcome.js", "board.js", "made.js", "plus.js", "paywall.js", "gate.js", "paywall.css", "scrub.js", "house.json", "summaries.json", "share.js", "stamps.js", "gallery.js", "curtain.js", "cords.js", "rooms.js", "alone.js", "access.js", "views.js", "drape.js", "art/list.js", "art/names.js", "art/tall.js", "art/scenes.js", "art/shows.js",
+const FILES = ["./", "index.html", "look.css", "app.js", "lore.js", "deck.js", "search.js", "pages.js", "featured.json", "config.js", "native.js", "welcome.js", "board.js", "made.js", "plus.js", "paywall.js", "gate.js", "paywall.css", "scrub.js", "house.json", "summaries.json", "share.js", "stamps.js", "gallery.js", "curtain.js", "cords.js", "rooms.js", "alone.js", "access.js", "views.js", "compact.js", "rail.js", "drape.js", "art/list.js", "art/names.js", "art/tall.js", "art/scenes.js", "art/shows.js",
   "art/twain.webp", "art/scenes/home.webp", "art/whole/home.webp", "art/whole/plato.webp", "art/whole/aristotle.webp", "art/whole/sophocles.webp", "art/whole/epimenides.webp", "art/whole/hurston.webp", "art/whole/voltaire.webp", "art/whole/socrates.webp", "art/whole/shakespeare.webp",
   "art/scenes/twain.webp", "art/scenes/socrates.webp", "art/scenes/shakespeare.webp", "art/scenes/voltaire.webp",
   "art/gallery/curtain.webp", "art/gallery/frame.webp", "art/gallery/o-candles.webp", "art/gallery/o-cap.webp", "art/gallery/o-cup.webp", "art/gallery/o-grip.webp", "art/gallery/o-hand.webp", "art/gallery/o-man.webp", "art/gallery/o-pages.webp", "art/gallery/o-palm.webp", "art/gallery/o-picture.webp", "art/gallery/o-plato.webp", "art/gallery/o-poppy.webp", "art/gallery/o-roses.webp", "art/gallery/o-sky.webp", "art/gallery/o-twig.webp", "art/gallery/o-wife.webp", "art/gallery/p-shakespeare.webp", "art/gallery/p-socrates.webp", "art/gallery/p-voltaire.webp",

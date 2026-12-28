@@ -29,10 +29,10 @@
 #v-fly .fly-plan li{counter-increment:s;position:relative;margin:10px 0;padding:14px 16px 14px 52px;border-radius:20px;background:#fff;box-shadow:0 8px 20px -14px rgba(120,70,0,.5);font:600 1rem/1.5 var(--round)}
 #v-fly .fly-plan li::before{content:counter(s);position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;background:#8f5700;color:#fff;font:900 .875rem/26px var(--round);text-align:center}
 #v-fly .fly-plan li .btn{float:right;margin:-4px 0 4px 8px}
-#v-fly .heat{display:inline-block;margin-bottom:4px;padding:2px 10px;border-radius:999px;font:900 .75rem var(--round);text-transform:uppercase;color:var(--sky);background:color-mix(in srgb,var(--sky) 15%,#fff)}
+#v-fly .heat{display:inline-block;margin-bottom:4px;padding:2px 10px;border-radius:999px;font:900 .75rem var(--round);text-transform:uppercase;color:color-mix(in srgb,var(--sky) 60%,#000);background:color-mix(in srgb,var(--sky) 15%,#fff)}
 #v-fly .heat-medium{color:#8f5700;background:color-mix(in srgb,var(--butter-deep) 15%,#fff)}
-#v-fly .heat-medium-high{color:var(--tangerine);background:color-mix(in srgb,var(--tangerine) 15%,#fff)}
-#v-fly .heat-high{color:var(--tomato);background:color-mix(in srgb,var(--tomato) 15%,#fff)}
+#v-fly .heat-medium-high{color:color-mix(in srgb,var(--tangerine) 60%,#000);background:color-mix(in srgb,var(--tangerine) 15%,#fff)}
+#v-fly .heat-high{color:color-mix(in srgb,var(--tomato) 70%,#000);background:color-mix(in srgb,var(--tomato) 15%,#fff)}
 #v-fly .fly-timers{position:sticky;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 #v-fly .fly-timers .timer{padding:8px 14px;border-radius:999px;background:var(--butter);font:900 1rem var(--round);box-shadow:0 8px 20px -10px rgba(120,70,0,.6)}
 #v-fly .fly-timers .timer.due{background:var(--tomato);color:#fff}

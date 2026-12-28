@@ -1,11 +1,11 @@
 /* ButterLore offline cache. Stores the app's own files on this device so it works without a connection.
    Change a file? Raise its ?v= number in index.html and compact.html, then here, and raise CACHE. */
-const CACHE = 'butterlore-kitchen-v62';
+const CACHE = 'butterlore-kitchen-v66';
 const PHOTOS = 'butterlore-photos-v1'; // photos stay when the pages change
-const FILES = ['./', 'compact.html', 'classic.css?v=2', 'kitchen-app.css?v=10', 'facelift.css?v=15', 'fly.css?v=9', 'app.js?v=39', 'pages.js?v=8', 'fly.js?v=26', 'data.js?v=3',
+const FILES = ['./', 'compact.html', 'classic.css?v=2', 'kitchen-app.css?v=11', 'facelift.css?v=15', 'fly.css?v=11', 'app.js?v=40', 'pages.js?v=9', 'fly.js?v=28', 'data.js?v=3',
   'content/core.json?v=7', 'content/more.json?v=12', 'content/lore.json?v=7', 'kitchen-knowledge.json?v=17', 'manifest.webmanifest', 'icon-192.png?v=2',
   'fonts/gloock.woff2', 'fonts/gloock-ext.woff2', 'img/chef-butter.svg', 'img/chef-butter-face.webp', 'img/header-seasons-tall.webp?v=1', 'img/special-made-at-homie.webp?v=2',
-  '/butterlore/welcome.js?v=1', '/butterlore/welcome.css?v=1', 'img/chef-butter-3d.webp', '/butterlore/style.css?v=5', '/butterlore/history.json', '/butterlore/img/icon.png', '/butterlore/fonts/nunito-latin.woff2'];
+  '/butterlore/welcome.js?v=1', '/butterlore/welcome.css?v=1', 'img/chef-butter-3d.webp', '/butterlore/style.css?v=6', '/butterlore/history.json', '/butterlore/img/icon.png', '/butterlore/fonts/nunito-latin.woff2'];
 // Shared with the other -Lore pages. The kitchen opens without them, so a missing one never stops the rest from being saved.
 const SHARED = ['/assets/lore-plus.js?v=6', '/assets/lore-hint.js?v=1', '/spread.json'];
 const fresh = (f) => new Request(f, { cache: 'reload' });

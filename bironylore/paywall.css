@@ -47,3 +47,15 @@
 .welcome-go{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px}
 /* In the app a painting already hangs there, so the first card doesn't rise out of the dark. */
 .app .welcome[open]{animation:none}
+
+/* On the website every painting hangs whole in its own frame, with the words under it. */
+.alone body>.welcome{visibility:visible}
+.whole section{align-items:center;justify-content:safe center;gap:clamp(8px,2.5dvh,26px);padding:10px}
+.welcome-hung{position:relative;flex:none;padding:var(--f);box-shadow:0 18px 60px #000c,0 4px 14px #000}
+.welcome-hung::after{content:"";position:absolute;inset:0;border:var(--f) solid;border-image:url(art/gallery/frame.webp) 100 round;filter:brightness(.84);pointer-events:none}
+.welcome-hung .welcome-art{display:block;width:auto;height:auto;margin:0;mask-image:none;max-width:calc(100vw - 20px - 2*var(--f));max-height:calc(60dvh - 2*var(--f))}
+.whole .welcome-words{flex:none;align-self:center;padding:0 clamp(8px,2vw,30px) 8px}
+.whole .welcome-go{flex-wrap:wrap;justify-content:flex-start;gap:0 28px}
+/* The page's own words are gone at once, and only the painting and its words fade in. */
+.whole[open]{animation:none}.whole .welcome-rail{animation:pay-rise .9s ease-out}
+@media(prefers-reduced-motion:reduce){.whole .welcome-rail{animation:none}}

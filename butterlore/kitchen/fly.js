@@ -493,7 +493,7 @@
     opts = opts || {};
     var K = window.BLKitchen || {};
     if (!document.querySelector('link[data-fly-css]')) {
-      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/butterlore/kitchen/fly.css?v=9'; l.setAttribute('data-fly-css', '');
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/butterlore/kitchen/fly.css?v=11'; l.setAttribute('data-fly-css', '');
       document.head.appendChild(l);
     }
     el.innerHTML = TEMPLATE;
