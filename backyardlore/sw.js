@@ -1,14 +1,15 @@
 /* BackyardLore offline cache. Stores the guide's own files on this device so it works without a connection.
-   It only manages its own caches. Anything the visitor saves lives in the browser's localStorage, which this file never touches. */
-const PREFIX = 'backyardlore-web-', CACHE = PREFIX + 'v2', PHOTOS = PREFIX + 'photos'; // bump v1 when the files change; the photo cache stays across versions
-const FILES = ['./', 'compact.html', 'classic.css?v=2', 'compact.css?v=2', 'compact.js?v=6', 'manifest.webmanifest', 'data/guide.json', 'data/lore.json', 'data/credits.json', 'fonts/fraunces-latin.woff2', '/bloomlore/guide/fonts/sans.woff2', '/bloomlore/guide/fonts/serif.woff2', '/assets/fonts/inter-latin.woff2', 'img/icon-104.webp', 'img/icon-48.png', 'img/icon-192.png', 'img/planet.webp', 'img/ocean.webp', 'img/sand.webp', 'style.css', 'support/', 'privacy/'];
+   It only manages its own caches. Anything the visitor saves lives in the browser's localStorage and IndexedDB, which this file never touches. */
+const PREFIX = 'backyardlore-web-', CACHE = PREFIX + 'v3', PHOTOS = PREFIX + 'photos'; // bump this when the files change; the photo cache stays across versions
+const FILES = ['./', 'compact.html', 'classic.css?v=4', 'compact.css?v=4', 'extras.css?v=2', 'extras.js?v=2', 'tour.js?v=1', 'compact.js?v=8', 'manifest.webmanifest', 'data/guide.json', 'data/lore.json', 'data/credits.json', 'fonts/fraunces-latin.woff2', '/bloomlore/guide/fonts/sans.woff2', '/bloomlore/guide/fonts/serif.woff2', '/assets/fonts/inter-latin.woff2', 'img/icon-104.webp', 'img/icon-48.png', 'img/icon-192.png', 'img/planet.webp', 'img/ocean.webp', 'img/sand.webp', 'style.css?v=3', 'support/', 'privacy/', '/assets/one-page.css?v=1', '/assets/lore-voice.js', '/assets/lore-hint.js?v=1'];
+const SHARED = FILES.filter((f) => f[0] === '/').map((f) => f.split('?')[0]); // the few files this guide uses from other folders
 const WAIT_MS = 2500; // on a slow connection, wait this long before using the saved copy
-self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith(PREFIX) && k !== CACHE && k !== PHOTOS).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 const save = (name, req, res) => { if (res.ok) { const copy = res.clone(); caches.open(name).then((c) => c.put(req, copy)).catch(() => {}); } return res; };
 self.addEventListener('fetch', (e) => {
   const req = e.request, u = new URL(req.url);
-  if (req.method !== 'GET' || u.origin !== location.origin || !(u.pathname.startsWith('/backyardlore/') || u.pathname === '/assets/fonts/inter-latin.woff2')) return;
+  if (req.method !== 'GET' || u.origin !== location.origin || !(u.pathname.startsWith('/backyardlore/') || SHARED.includes(u.pathname))) return;
   if (/\/img\/(?:web|thumbs|photos|tracks)\//.test(u.pathname)) {
     // Photos: the saved copy at once, refreshed in the background; offline, a large photo falls back to its small copy.
     const net = fetch(req).then((r) => save(PHOTOS, req, r));
