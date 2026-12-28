@@ -1,0 +1,8 @@
+/* The welcome card (welcome.js). Its frame, colors and buttons are the .welcome styles in style.css and compact.css. */
+.wicon{display:block;width:72px;height:72px;border-radius:16px}
+.wpage,.wbtns .btn{overflow-wrap:anywhere}.wpage h2:focus{outline:none}
+.wstep{margin:6px 0 0;color:var(--accent);font-weight:700;font-size:.85rem}.wstep+h2{margin-top:2px}
+.wgo{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:700;text-underline-offset:3px}
+.wbtns #wNext{margin-left:auto}
+/* The words scroll and the buttons stay in sight, unless the text is so large that they would cover it. */
+html:not(.hugetext) .wbtns{position:sticky;bottom:0;padding:8px 0;background:var(--card);box-shadow:0 24px 0 var(--card)}
