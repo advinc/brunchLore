@@ -402,10 +402,12 @@ function hub() {
   const day = dayOf(new Date()), done = dailyDone(day), streak = streakNow(day), log = store.get(), best = X.best();
   const got = allCards().filter(c => log.some(s => cardHas(c, s))).length, stamped = stampsOf(seasonCard(), log).size;
   const say = { tracks: best && `Your best: ${best} of 8`, lookalike: P.lookalikeBest && `Your best: ${P.lookalikeBest}`, native: P.nativeBest && `Best streak: ${P.nativeBest}`, lore: (P.tales.length || P.people.length) && `${P.tales.length} of 14 tales unlocked`, fable: P.fableBest && `Your best: ${P.fableBest} of 8`, cards: got && `${got} collected`, bingo: stamped && `${stamped} of 9 stamped`, bioblitz: blitzAt(new Date()) && 'On now!' };
-  return `<a class="tl g-daily wide" href="#/games/daily"><i aria-hidden="true">${done ? '✅' : '🐾'}</i><span><b>Daily Track</b><br><span>${done ? 'Done for today. A new track comes at midnight.' : 'One track, four guesses. Whose is it?'}${streak ? ` Streak: ${streak}.` : ''}</span></span></a>
-    <div class="tiles two">${TILES.map(([k, em, t, l]) => `<a class="tl g-${k}" href="${k === 'fable' ? '#/lore/game' : '#/games/' + k}"><i aria-hidden="true">${em}</i><b>${t}</b><span>${esc(say[k] || l)}</span></a>`).join('')}</div>
+  return `<a class="tl g-daily wide" href="#/games/daily"${gpic('daily')}><i aria-hidden="true">${done ? '✅' : '🐾'}</i><span><b>Daily Track</b><br><span>${done ? 'Done for today. A new track comes at midnight.' : 'One track, four guesses. Whose is it?'}${streak ? ` Streak: ${streak}.` : ''}</span></span></a>
+    <div class="tiles two">${TILES.map(([k, em, t, l]) => `<a class="tl g-${k}" href="${k === 'fable' ? '#/lore/game' : '#/games/' + k}"${gpic(k)}><i aria-hidden="true">${em}</i><b>${t}</b><span>${esc(say[k] || l)}</span></a>`).join('')}</div>
     <a class="bt s w" href="#/trackid">Identify a track from a photo</a>`;
 }
+const GPIC = { lookalike: 'green-anole', native: 'cuban-treefrog', lore: 'osprey', fable: 'american-alligator', cards: 'painted-bunting', bingo: 'monarch', bioblitz: 'white-ibis' };
+const gpic = k => !document.body.classList.contains('one') ? '' : ` style="--p:url('${GPIC[k] ? thumb(GPIC[k]) : trackImg(k === 'daily' ? 'black-bear' : 'raccoon')}')"`; // Compact shows a real photo in place of the emoji
 const GAMES = { daily, lookalike, native, lore, cards, bingo, bioblitz };
 
 /* ---------- Ask: a question answered from the guide's own notes ---------- */

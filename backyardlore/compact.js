@@ -1,5 +1,5 @@
 /* Saved-data keys keep the old 'beastlore.' name, so visitors don't lose their sightings. */
-/* BackyardLore on the web: the app's five tabs as a hash-routed page.
+/* BackyardLore on the web, hash-routed. Classic shows the app's five tabs. Compact is one page of rows, and the open row holds the current view.
    Sightings live in this browser only: the words in localStorage, new photos in IndexedDB. Nothing is sent anywhere.
    The other games, badges, Ask and About are in extras.js. */
 (() => {
@@ -20,14 +20,15 @@ const TABS = [
   ['sight', '📓', 'Notebook', '#/notes'],
   ['lore', '❧', 'Lore', '#/lore'],
 ];
-// The Classic page (the app's look) uses line icons; the Compact page keeps its own.
-const CL = document.body.classList.contains('cl');
-if (CL) TABS.forEach((t, k) => { t[1] = ['<svg class="ic" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></svg>', '<svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg>', '<svg class="ic" viewBox="0 0 24 24"><circle cx="7" cy="9" r="2"/><circle cx="12" cy="6.500" r="2"/><circle cx="17" cy="9" r="2"/><path d="M12 12c-3 0-5.500 3-5.500 5.300 0 3 3 1.700 5.500 1.700s5.500 1.300 5.500-1.700C17.500 15 15 12 12 12z"/></svg>', '<svg class="ic" viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5zM19 15h-5v5M8.500 8.500h7M8.500 12h5"/></svg>', '<svg class="ic" viewBox="0 0 24 24"><path d="M6 3h13v15H6.500A2.500 2.500 0 0 0 4 20.500V5a2 2 0 0 1 2-2zM19 18v3H6.500M8 3v15"/></svg>'][k]; });
+// Classic has the tab bar; Compact (body.one) is one page of rows in the same look.
+const CL = !document.body.classList.contains('one');
+TABS.forEach((t, k) => { t[1] = ['<svg class="ic" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></svg>', '<svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg>', '<svg class="ic" viewBox="0 0 24 24"><circle cx="7" cy="9" r="2"/><circle cx="12" cy="6.500" r="2"/><circle cx="17" cy="9" r="2"/><path d="M12 12c-3 0-5.500 3-5.500 5.300 0 3 3 1.700 5.500 1.700s5.500 1.300 5.500-1.700C17.500 15 15 12 12 12z"/></svg>', '<svg class="ic" viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5zM19 15h-5v5M8.500 8.500h7M8.500 12h5"/></svg>', '<svg class="ic" viewBox="0 0 24 24"><path d="M6 3h13v15H6.500A2.500 2.500 0 0 0 4 20.500V5a2 2 0 0 1 2-2zM19 18v3H6.500M8 3v15"/></svg>'][k]; });
 // Lighter copies of img/photos: web/ at full size, thumbs/ 360 px wide for tiles and lists. The originals stay for the iPhone and iPad app.
 const photo = id => `${BASE}img/web/${id}.webp`;
 const thumb = id => `${BASE}img/thumbs/${id}.webp`;
 // A new animal without lighter copies yet still shows its original photo.
 document.addEventListener('error', e => { const i = e.target, m = i.tagName === 'IMG' && /\/img\/(?:web|thumbs)\/([^/]+)\.webp$/.exec(i.src); if (m) i.src = `${BASE}img/photos/${m[1]}.jpg`; }, true);
+const pic = u => CL || !u ? '' : ` style="--p:url('${u}')"`; // Compact puts a real photo behind buttons and headings
 const trackImg = id => `${BASE}img/tracks/${id}.jpg`;
 
 /* ---------- storage ---------- */
@@ -82,11 +83,16 @@ const animal = id => A.find(a => a.id === id);
 const credit = id => { const c = CR.find(x => x.id === id); return c ? `<p class="credit">Photo: ${esc(c.artist)}, ${esc(c.license)}, ${ext(c.url, 'Wikimedia Commons')}</p>` : ''; };
 const today = () => { const d = new Date(); return A[Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) % A.length]; }; // a new animal at midnight where you are
 function nb(title, left = '', right = '') {
+  if (!CL) { // the open row already carries the section's name, so only pages inside it get a title and a way back
+    if (/^(who|ask)$/.test(st.view)) left = '';
+    if (st.view === 'about') left = back('#/help', 'Help');
+    nbEl.classList.toggle('bare', !left && !right);
+  }
   nbEl.classList.toggle('sub', !!left);
-  nbEl.innerHTML = `<span>${left}</span>${st.view === 'home' ? `<span class="t">${esc(title)}</span>` : `<h1 class="t" tabindex="-1">${esc(title)}</h1>`}<span class="r">${right}</span>`;
+  nbEl.innerHTML = `<span>${left}</span>${st.view === 'home' ? `<span class="t">${esc(title)}</span>` : `<${CL ? 'h1' : 'h3'} class="t" tabindex="-1">${esc(title)}</${CL ? 'h1' : 'h3'}>`}<span class="r">${right}</span>`;
 }
 const back = (href, label = 'Back') => `<a href="${href}"><span aria-hidden="true">‹ </span><span class="sr">Back to </span>${esc(label)}</a>`;
-const foot = () => `<p class="foot"><b>On Android or a Chromebook? Use it right here in your browser, free.</b> ${CL ? 'Free iPhone, iPad and Apple Watch app coming soon to the App Store. ' : ''}BackyardLore is part of the BrunchLore™ family of Lore apps. It does not need an account, show ads or track you. <button class="lnk install" data-install>Install BackyardLore</button> <a href="#/ask">Ask</a> · <a href="#/about">About and photo credits</a> · <a href="/backyardlore/animals/">Animals A to Z</a> · <a href="${BASE}support/">Support</a> · <a href="${BASE}privacy/">Privacy</a></p>`;
+const foot = () => `<p class="foot"><b>On Android or a Chromebook? Use it right here in your browser, free.</b> ${CL ? 'Free iPhone, iPad and Apple Watch app coming soon to the App Store. ' : ''}BackyardLore is part of the BrunchLore™ family of Lore apps. It does not need an account, show ads or track you. <button class="lnk install" data-install>Install BackyardLore</button> <button class="lnk" data-tour>Take the walkthrough</button> · <a href="#/ask">Ask</a> · <a href="#/about">About and photo credits</a> · <a href="/backyardlore/animals/">Animals A to Z</a> · <a href="${BASE}support/">Support</a> · <a href="${BASE}privacy/">Privacy</a></p>`;
 
 /* ---------- views ---------- */
 const V = {};
@@ -98,6 +104,7 @@ const jset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); retur
 const WMO = c => c === 0 ? ['☀️', 'Clear'] : c <= 2 ? ['⛅', 'Partly cloudy'] : c === 3 ? ['☁️', 'Overcast'] : c <= 48 ? ['🌫️', 'Fog'] : c <= 57 ? ['🌦️', 'Drizzle'] : c <= 67 ? ['🌧️', 'Rain'] : c <= 77 ? ['❄️', 'Snow'] : c <= 82 ? ['🌦️', 'Showers'] : ['⛈️', 'Thunderstorm'];
 const wxLabel = w => w ? `${Math.round(w.temp)}°F, ${WMO(w.code)[1].toLowerCase()}, wind ${Math.round(w.wind)} mph` : '';
 const hm = s => s ? new Date(s).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
+const WXV = () => st.view === 'home' || st.view === 'wx' || (st.view === 'notes' && st.seg === 'weather'); // the views that show the weather
 let wxBusy = false, wxPlaces = null;
 async function loadWx(force) {
   const p = jget(PK, null); if (!p) return null;
@@ -143,11 +150,17 @@ function spotting(w) {
 const ring = (v, max, label, shown) => { const r = 26, C = 2 * Math.PI * r, f = Math.max(0, Math.min(1, max ? v / max : 0));
   return `<div class="ring"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}" fill="none" stroke="#EFE6D2" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="#C9A04A" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - f)}" transform="rotate(-90 32 32)"/><text x="32" y="38" text-anchor="middle">${shown ?? v}</text></svg><span class="sr">${shown ?? v} </span>${label}</div>`; };
 
+const spotsHtml = w => w ? `<div class="eyb">Spotting forecast</div><div class="strip">${spotting(w).map(s => s.warn ? `<div class="spot warn"><b>Stay safe</b><span>${esc(s.text)}</span></div>` : `<a class="spot" href="#/animal/${s.id}"><img src="${thumb(s.id)}" alt=""><div><b>${esc(animal(s.id).common)}</b><span>${esc(s.why)}</span></div></a>`).join('') || '<p class="mut">A quiet day. Try a walk at dusk.</p>'}</div>` : '';
+const speciesSeen = () => new Set(store.get().map(s => s.aid).filter(Boolean)).size;
+const ringsHtml = () => `<div class="rings">${ring(speciesSeen(), A.length, 'Species seen', `${speciesSeen()}/${A.length}`)}${ring(store.get().length, 10, 'Sightings')}${ring(best.get(), 8, 'Tracks best')}${ring(jget(WL, []).length, 10, 'Weather logs')}</div>`;
+const reportHtml = () => '<p>From the whole world down to Florida, these groups turn sightings into science.</p>' + Object.values(S).map(s => `<p>${ext(s.url, s.name)}<br><span class="mut">${esc(s.scope)}</span></p>`).join('');
+const countsHtml = () => `<p>The Christmas Bird Count runs 14 December to 5 January. ${ext('https://www.audubon.org/community-science/christmas-bird-count', 'Join a count')}</p>`;
+const wxNow = () => freshWx() && jget(PK, null) ? jget(WK, null) : null;
+
 V.home = () => {
+  if (!CL) { nb('BackyardLore'); return ''; } // Compact: every row is closed
   nb('BackyardLore');
-  const t = today(), log = store.get(), w = freshWx() && jget(PK, null) ? jget(WK, null) : null;
-  const species = new Set(log.map(s => s.aid).filter(Boolean)).size;
-  const spots = spotting(w);
+  const t = today(), w = wxNow();
   const i = t.sections.idr;
   return `<div class="planet" style="background-image:url('${BASE}img/planet.webp')"><small>PLANET BACKYARDLORE</small><h1 class="disp" tabindex="-1">Meet the neighbors <em>with tails.</em></h1><p>The guide starts with Florida; more regions are coming.</p></div>
   ${flip('aotd', t.common, `<img src="${photo(t.id)}" alt=""><div><small>ANIMAL OF THE DAY</small><b>${esc(t.common)}</b><i>${esc(t.scientific)}</i></div>`,
@@ -158,16 +171,26 @@ V.home = () => {
     <a class="tl q wide" href="#/ask"><i aria-hidden="true">💬</i><b>Ask BackyardLore</b></a>
   </div>
   ${installed() ? '' : card('Use it like an app', installHelp(), { f: 1 })}
-  ${card(w ? `Field weather · ${w.place} · ${Math.round(w.temp)}°` : 'Field weather: who is likely out?', wxCard() + (w ? `<div class="eyb">Spotting forecast</div><div class="strip">${spots.map(s => s.warn ? `<div class="spot warn"><b>Stay safe</b><span>${esc(s.text)}</span></div>` : `<a class="spot" href="#/animal/${s.id}"><img src="${thumb(s.id)}" alt=""><div><b>${esc(animal(s.id).common)}</b><span>${esc(s.why)}</span></div></a>`).join('') || '<p class="mut">A quiet day. Try a walk at dusk.</p>'}</div>` : ''), { f: !wxPlaces })}
-  ${card('My progress', `<p>${esc(X.badgeLine())}</p><div class="rings">${ring(species, A.length, 'Species seen', `${species}/${A.length}`)}${ring(log.length, 10, 'Sightings')}${ring(best.get(), 8, 'Tracks best')}${ring(jget(WL, []).length, 10, 'Weather logs')}</div>`, { f: 1 })}
-  ${card('Where to report', '<p>From the whole world down to Florida, these groups turn sightings into science.</p>' + Object.values(S).map(s => `<p>${ext(s.url, s.name)}<br><span class="mut">${esc(s.scope)}</span></p>`).join(''), { f: 1 })}
-  ${card('Wildlife counts', `<p>The Christmas Bird Count runs 14 December to 5 January. ${ext('https://www.audubon.org/community-science/christmas-bird-count', 'Join a count')}</p>`, { f: 1 })}
+  ${card(w ? `Field weather · ${w.place} · ${Math.round(w.temp)}°` : 'Field weather: who is likely out?', wxCard() + spotsHtml(w), { f: !wxPlaces })}
+  ${card('My progress', `<p>${esc(X.badgeLine())}</p>` + ringsHtml(), { f: 1 })}
+  ${card('Where to report', reportHtml(), { f: 1 })}
+  ${card('Wildlife counts', countsHtml(), { f: 1 })}
   ${foot()}`;
 };
+/* Compact's own rows: what Classic keeps on its home page */
+V.day = () => { nb('Animal of the day'); const t = today(), i = t.sections.idr;
+  return `<div class="day"><a href="#/animal/${t.id}" tabindex="-1" aria-hidden="true"><img src="${photo(t.id)}" alt=""></a><div><div class="h2">${esc(t.common)} ${pill(t)}</div><i class="mut">${esc(t.scientific)}</i><p>${esc(t.sections.spot.fieldMarks[0])}</p>
+    <div class="facts">${fact('Size', i.traits.size)}${fact('Eats', i.traits.diet)}${fact('Lives', i.traits.lifespan)}</div><div class="btns"><a class="bt" href="#/animal/${t.id}">Open the full page</a><a class="bt s" href="#/sightings/new/${t.id}">I saw one</a></div></div></div>`; };
+V.wx = () => { nb('Field weather'); return wxCard() + spotsHtml(wxNow()) + '<p><a class="lnk" href="#/notes/weather">Open my weather log</a></p>'; };
+V.progress = () => { nb('My progress'); return ringsHtml() + X.badgeCard(); };
+V.report = () => { nb('Report a sighting'); return card('Where to report', reportHtml()) + card('Wildlife counts', countsHtml(), { f: 1 }); };
+V.help = () => { nb('Help'); return `<div class="btns"><button class="bt" data-tour>Take the walkthrough</button><a class="bt s" href="${BASE}support/">Read the help page</a></div>
+  ${installed() ? '' : card('Use it like an app', installHelp(), { f: 1 })}${card('Phones, tablets and computers', '<p><b>On Android or a Chromebook?</b> Use it right here in your browser, free.</p><p>The free iPhone, iPad and Apple Watch app is coming soon to the App Store.</p>', { f: 1 })}
+  <p><a class="lnk" href="#/about">About, photo credits and sources</a></p>`; };
 async function refreshWx(force) {
   if (wxBusy) return; wxBusy = true;
   try { await loadWx(force); } catch { toast('The weather could not load. Try again soon.'); }
-  wxBusy = false; if (st.view === 'home' || (st.view === 'notes' && st.seg === 'weather')) render(true);
+  wxBusy = false; if (WXV()) render(true);
 }
 async function findPlace(q) {
   if (!q) return toast('Type a town first');
@@ -183,7 +206,7 @@ V.guide = (st) => {
   nb('Field guide');
   return `<input class="search" id="q" type="search" list="names" placeholder="Search bear, gator, monarch…" value="${esc(st.q)}" aria-label="Search the field guide">
   <div class="chips" role="group" aria-label="Filter">${[['', 'All'], ['mammal', 'Mammals'], ['bird', 'Birds'], ['reptile', 'Reptiles'], ['amphibian', 'Amphibians'], ['fish', 'Fish and sea'], ['insect', 'Insects'], ['spider', 'Spiders and kin']].map(([k, l]) => `<button class="${st.cat === k ? 'on' : ''}" data-cat="${k}" aria-pressed="${st.cat === k}">${l}</button>`).join('')}</div>
-  <div class="tiles two"><a class="tl o" href="#/insects" data-i="🐞"><i aria-hidden="true">🐞</i><b>Insect almanac</b></a><a class="tl e" href="#/trackid" data-i="🐾"><i aria-hidden="true">🐾</i><b>Identify a track</b></a></div>
+  <div class="tiles two"><a class="tl o" href="#/insects" data-i="🐞"${pic(thumb('monarch'))}><i aria-hidden="true">🐞</i><b>Insect almanac</b></a><a class="tl e" href="#/trackid" data-i="🐾"${pic(trackImg('raccoon'))}><i aria-hidden="true">🐾</i><b>Identify a track</b></a></div>
   <datalist id="names">${A.map(a => `<option value="${esc(a.common)}">`).join('')}</datalist>
   <p class="mut" id="cnt" role="status" style="margin:0 0 8px"></p><div id="hits"></div>
   <p style="margin-top:14px"><a class="lnk" href="#/who">Not sure what it was? Who did I see?</a></p>${foot()}`;
@@ -345,7 +368,7 @@ function weatherView() {
 function journalList() {
   const j = jget(JK, []);
   if (!j.length) return `<div class="empty"><b>Your field journal</b><p class="mut">Naturalists have kept field notes for 300 years. Write what you noticed, wondered or drew.</p><a class="bt" href="#/notes/journal/new">＋ Write a note</a></div>${foot()}`;
-  return '<div class="cap">' + j.map(n => `<a class="row" href="#/notes/journal/${n.id}"><span class="ph0" aria-hidden="true">${n.wx ? WMO(n.wx.code)[0] : '📓'}</span><span><b>${esc(n.title)}</b><br><span class="mut" style="font-size:0.8125rem">${esc(fmtDate(n.t))}${n.aid && animal(n.aid) ? ' · ' + esc(animal(n.aid).common) : ''}</span><br><span style="font-size:0.875rem">${esc(n.body.slice(0, 90))}${n.body.length > 90 ? '…' : ''}</span></span></a>`).join('') + '</div>' + foot();
+  return '<div class="cap">' + j.map(n => `<a class="row" href="#/notes/journal/${n.id}">${!CL && n.aid && animal(n.aid) ? `<img src="${thumb(n.aid)}" alt="">` : `<span class="ph0" aria-hidden="true">${n.wx ? WMO(n.wx.code)[0] : CL ? '📓' : esc(n.title.slice(0, 1))}</span>`}<span><b>${esc(n.title)}</b><br><span class="mut" style="font-size:0.8125rem">${esc(fmtDate(n.t))}${n.aid && animal(n.aid) ? ' · ' + esc(animal(n.aid).common) : ''}</span><br><span style="font-size:0.875rem">${esc(n.body.slice(0, 90))}${n.body.length > 90 ? '…' : ''}</span></span></a>`).join('') + '</div>' + foot();
 }
 const localTime = t => new Date(t - new Date(t).getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
 V.jform = (st) => {
@@ -437,6 +460,7 @@ V.detail = (st) => {
 
 /* Lore, interactive */
 const PARTS = [['people', '🧭', 'People'], ['humans', '🪶', 'People and animals'], ['skills', '🔭', 'Skills'], ['origins', '🌍', 'Origins'], ['tales', '📖', 'Tales'], ['why', '📊', 'Why'], ['game', '🎲', 'Fact or fable?']];
+const PARTPIC = { people: 'painted-bunting', humans: 'white-tailed-deer', skills: 'barred-owl', origins: 'sandhill-crane', tales: 'american-alligator', why: 'honey-bee', game: 'raccoon' };
 const TALE_EMOJI = ['🐢', '🪶', '🐊', '🐘', '🦋', '🐸', '🕷️', '🐢', '🐇', '🐅', '🦢', '🐎', '🐋', '🐦‍⬛'];
 const FF = [
   ['A gopher tortoise burrow can give shelter to more than 350 other kinds of animals.', 1, 'Fact. Snakes, frogs, mice, owls and insects all use tortoise burrows, which is why the tortoise is called a keystone species.'],
@@ -455,7 +479,7 @@ let personIx = 0, skillIx = 0;
 V.lore = (st) => {
   nb('Animal lore');
   const p = PARTS.some(x => x[0] === st.part) ? st.part : 'people';
-  const nav = `<nav class="lore-nav" aria-label="Lore">${PARTS.map(([k, i, l]) => `<a href="#/lore/${k}" ${k === p ? 'aria-current="page"' : ''}><i aria-hidden="true">${i}</i>${l}</a>`).join('')}</nav>`;
+  const nav = `<nav class="lore-nav" aria-label="Lore">${PARTS.map(([k, i, l]) => `<a href="#/lore/${k}" ${k === p ? 'aria-current="page"' : ''}${pic(thumb(PARTPIC[k]))}><i aria-hidden="true">${i}</i>${l}</a>`).join('')}</nav>`;
   let body = '';
   if (p === 'humans') {
     if (st.sub) { const k = L.humans.findIndex(x => x.id === st.sub); if (k >= 0) humanIx = k; st.sub = ''; }
@@ -471,9 +495,9 @@ V.lore = (st) => {
       <button class="bt w ${done.includes(x.id) ? 'done' : ''}" data-practised="${esc(x.id)}">${done.includes(x.id) ? '✓ Practised' : 'I practised this'}</button>
       <div class="stepnav"><button class="bt s" data-skill="-1" ${skillIx ? '' : 'disabled'}>‹ Back</button><span class="mut">${done.length} of ${L.skills.length} practised</span><button class="bt s" data-skill="1" ${skillIx < L.skills.length - 1 ? '' : 'disabled'}>Next ›</button></div></div>`;
   } else if (p === 'origins') {
-    body = `<p class="mut">Turn a card over to read its story.</p><div class="fgrid slide1">${L.origins.map((o, i) => flip('', o.name, `<div class="tf c${i % 4 + 1}"><span class="em" aria-hidden="true">${['🐦', '🏷️', '🚢'][i] || '🌍'}</span><b>${esc(o.name)}</b><span>${esc(o.place)} · ${esc(o.when)}</span></div>`, `<small>${esc(o.when)}</small><p>${esc(o.story)}</p>`)).join('')}</div>`;
+    body = `<p class="mut">Turn a card over to read its story.</p><div class="fgrid slide1">${L.origins.map((o, i) => flip('', o.name, `<div class="tf c${i % 4 + 1}"${pic(thumb(['mourning-dove', 'northern-cardinal', 'green-iguana'][i] || 'osprey'))}><span class="em" aria-hidden="true">${['🐦', '🏷️', '🚢'][i] || '🌍'}</span><b>${esc(o.name)}</b><span>${esc(o.place)} · ${esc(o.when)}</span></div>`, `<small>${esc(o.when)}</small><p>${esc(o.story)}</p>`)).join('')}</div>`;
   } else if (p === 'tales') {
-    body = `<p class="mut">Famous animals from stories told around the world. Turn a card over to meet the real animal.</p><div class="fgrid slide1">${L.tales.map((t, i) => flip('', t.title, `<div class="tf c${i % 4 + 1}"><span class="em" aria-hidden="true">${TALE_EMOJI[i] || '📖'}</span><b>${esc(t.title)}</b><span>${esc(t.teller)} · ${esc(t.place)}</span></div>`,
+    body = `<p class="mut">Famous animals from stories told around the world. Turn a card over to meet the real animal.</p><div class="fgrid slide1">${L.tales.map((t, i) => flip('', t.title, `<div class="tf c${i % 4 + 1}"${pic((t.animals || []).some(animal) && thumb(t.animals.find(animal)))}><span class="em" aria-hidden="true">${TALE_EMOJI[i] || '📖'}</span><b>${esc(t.title)}</b><span>${esc(t.teller)} · ${esc(t.place)}</span></div>`,
       `<small>THE REAL ANIMAL</small><p style="font-size:0.875rem">${esc(t.real)}</p><button class="lnk" data-tale="${i}" aria-label="Read the tale: ${esc(t.title)}">Read the tale ›</button> `)).join('')}</div>`;
   } else if (p === 'why') {
     body = '<div class="slide1 whys">' + L.why.map(w => `<div class="why"><b>${esc(w.title)}</b><p>${esc(w.body)}</p>${w.examples ? '<ul>' + w.examples.map(e => `<li>${esc(e)}</li>`).join('') + '</ul>' : ''}</div>`).join('') + '</div>';
@@ -670,6 +694,38 @@ V.about = () => X.about();
 const installHelp = () => `<p>Put BackyardLore on your Home Screen. It opens full screen and works without a connection, without an app store.</p><button class="bt w install" data-install>Install BackyardLore</button>
   <p><b>Android, in Chrome:</b> tap the menu (three dots), then Add to Home screen or Install and create shortcut, then Install.</p><p><b>Samsung Internet or Firefox:</b> open the menu, then Add to Home screen or Install.</p><p><b>iPhone or iPad:</b> tap Share, then Add to Home Screen.</p>`;
 
+/* ---------- Compact: the rows ---------- */
+const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const rowPic = id => innerWidth < 860 ? thumb(id) : photo(id);
+const ROWS = [ // key, address, name, line under it, photo, how far down the photo the animal is
+  ['day', '#/day', 'Animal of the day', () => A ? today().common : 'A new neighbor every day', () => A && rowPic(today().id)],
+  ['guide', '#/guide', 'Field guide', () => `${A ? A.length : 103} animals and their tracks`, () => rowPic('florida-panther'), '52%'],
+  ['who', '#/who', 'Who did I see?', () => 'Answer three questions', () => rowPic('eastern-screech-owl'), '22%'],
+  ['sight', '#/notes', 'Notebook', () => { const n = store.get().length; return n ? count(n, 'sighting', 'sightings') + ' saved here' : 'Sightings, weather and notes'; }, () => rowPic('great-blue-heron'), '5%'],
+  ['wx', '#/weather', 'Field weather', () => { const w = wxNow(); return w ? `${Math.round(w.temp)}° in ${w.place}` : 'See who is likely out'; }, () => rowPic('roseate-spoonbill'), '22%'],
+  ['tracks', '#/tracks', 'Games', () => 'Daily Track and eight more', () => trackImg('black-bear')],
+  ['lore', '#/lore', 'Lore', () => 'People, tales and field skills', () => rowPic('florida-black-bear'), '60%'],
+  ['ask', '#/ask', 'Ask BackyardLore', () => 'Answers from our own notes', () => rowPic('green-treefrog'), '50%'],
+  ['me', '#/progress', 'My progress', () => A ? `${speciesSeen()} of ${A.length} species seen` : 'Species and badges', () => rowPic('monarch'), '45%'],
+  ['report', '#/report', 'Report a sighting', () => 'Where your record helps', () => rowPic('bald-eagle'), '45%'],
+  ['help', '#/help', 'Help and walkthrough', () => 'Tour, install and credits', () => rowPic('raccoon'), '25%'],
+];
+const inRow = v => ({ home: '', day: 'day', who: 'who', wx: 'wx', ask: 'ask', progress: 'me', report: 'report', help: 'help', about: 'help' })[v];
+let openRow = '';
+// As on BrothLore: the open row comes first and the others shrink to small tiles after it, in the page's order as well as on screen.
+function drawRows() {
+  if (CL) return; const box = $('#rows');
+  if (!box.children.length) { box.innerHTML = ROWS.map(([k, , t]) => `<div class="rw rw-${k}" data-r="${k}"><h2><button aria-expanded="false" aria-controls="p-${k}" data-row="${k}"><b>${t}</b><span class="sub"></span></button></h2><div class="pn" id="p-${k}" hidden></div></div>`).join(''); $('#pfoot').innerHTML = `<p class="foot">Part of the BrunchLore™ family of Lore apps. No account, ads or tracking. <a href="/backyardlore/animals/">Animals A to Z</a> · <a href="${BASE}support/">Support</a> · <a href="${BASE}privacy/">Privacy</a></p>`; }
+  document.body.classList.toggle('one-open', !!openRow);
+  const rowOf = k => box.querySelector(`[data-r="${k}"]`), want = [...ROWS.map(r => r[0])].sort((a, b) => (b === openRow) - (a === openRow));
+  if (want.join() !== [...box.children].map(r => r.dataset.r).join()) { const keep = openRow || want[0]; want.forEach(k => { if (k !== keep) box.append(rowOf(k)); }); }
+  ROWS.forEach(([k, , , sub, img, at]) => { const r = rowOf(k), b = r.querySelector('button'), on = k === openRow, u = img();
+    b.setAttribute('aria-expanded', on); r.classList.toggle('on', on); b.querySelector('.sub').textContent = sub(); if (u && b.dataset.u !== u) { b.dataset.u = u; b.style.setProperty('--p', `url('${u}')`); if (at) b.style.setProperty('--at', at); }
+    const p = r.querySelector('.pn'); if (on && main.parentNode !== p) p.append(nbEl, main); p.hidden = !on; });
+  if (!openRow && main.parentNode !== $('#park')) $('#park').append(nbEl, main);
+}
+const rowBtn = k => document.querySelector(`[data-row="${k}"]`);
+
 /* ---------- router ---------- */
 const NEEDS_LORE = /^(lore|insects|animal|ask|about|game)$/; // pages that wait for the second download
 let shown = null;
@@ -695,13 +751,22 @@ function route() {
   else if (a === 'notes') { tab = 'sight'; view = 'notes'; st.seg = b === 'weather' ? 'weather' : 'journal'; }
   else if (a === 'lore') { tab = 'lore'; view = 'lore'; st.part = b; st.sub = c || ''; }
   else if (a === 'insects') { tab = 'guide'; view = 'insects'; }
+  else if (!CL && /^(day|weather|progress|report|help)$/.test(a)) view = a === 'weather' ? 'wx' : a;
+  if (a === 'tour') { history.replaceState(null, '', '#/'); setTimeout(() => window.BLTour && BLTour.open(1)); }
+  const row = CL ? '' : inRow(view) ?? tab, left = openRow;
+  if (!CL) { openRow = row; drawRows(); }
   st.view = view; if (view === 'animal') part = 'Overview'; if (view !== 'form') pending = null;
   if (!L && NEEDS_LORE.test(view)) { main.innerHTML = '<p class="mut">Opening the almanac…</p>'; rest.then(route); }
-  if (!tabsEl.children.length) tabsEl.innerHTML = TABS.map(([, i, l, h]) => `<a href="${h}"><i aria-hidden="true">${i}</i><span>${l}</span></a>`).join('');
-  [...tabsEl.children].forEach((t, k) => { if (TABS[k][0] === tab) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
+  if (tabsEl && !tabsEl.children.length) tabsEl.innerHTML = TABS.map(([, i, l, h]) => `<a href="${h}"><i aria-hidden="true">${i}</i><span>${l}</span></a>`).join('');
+  if (tabsEl) [...tabsEl.children].forEach((t, k) => { if (TABS[k][0] === tab) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
   if (!L && NEEDS_LORE.test(view)) return;
   render();
   // A new page: the keyboard and the screen reader start at its title.
+  if (!CL) { // a row that opens keeps the keyboard on its own button; a page inside it starts at its title
+    const b = rowBtn(row || left), h = row && nbEl.classList.contains('sub') ? nbEl.querySelector('.t') : b;
+    if (shown !== null && h && !document.querySelector('dialog[open]')) h.focus({ preventScroll: true });
+    shown = view; return;
+  }
   if (shown !== null) { const h = view === 'home' ? main.querySelector('h1') : nbEl.querySelector('h1'); if (h) h.focus({ preventScroll: true }); }
   shown = view;
 }
@@ -710,7 +775,8 @@ function tidy(openWas) {
   if (/^(animal|insects|notes|detail)$/.test(st.view)) main.querySelectorAll('.card>.ch>button').forEach(b => fold(b.closest('.card'), !openWas.includes(b.textContent)));
   if (st.view === 'animal') groups();
   if (CL && !openWas.length && st.view === 'animal') main.querySelectorAll('.cards>.card:first-child').forEach(c => fold(c, false)); // the app opens the first card
-  main.querySelectorAll('.h2,.eyb,.form .sec,.empty>b').forEach(h => { if (h.closest('.lore-nav')) return; h.setAttribute('role', 'heading'); h.setAttribute('aria-level', h.closest('.cb') ? 3 : 2); });
+  main.querySelectorAll('.h2,.eyb,.form .sec,.empty>b').forEach(h => { if (h.closest('.lore-nav')) return; h.setAttribute('role', 'heading'); h.setAttribute('aria-level', (h.closest('.cb') ? 3 : 2) + (CL ? 0 : 1)); });
+  if (!CL) main.querySelectorAll('.ch').forEach(h => h.setAttribute('aria-level', 3)); // the rows are level 2
   main.querySelectorAll('.slide,.slide1').forEach(s => {
     const n = document.createElement('div'); n.className = 'nudges'; n.innerHTML = '<button data-nudge="-1" aria-label="Scroll back">‹</button><button data-nudge="1" aria-label="Scroll on">›</button>'; s.after(n);
   });
@@ -749,7 +815,7 @@ function render(keepScroll) {
     drawHits(st);
     $('#q').addEventListener('input', e => { st.q = e.target.value; drawHits(st); });
   }
-  if ((st.view === 'home' || (st.view === 'notes' && st.seg === 'weather')) && jget(PK, null) && !freshWx()) refreshWx();
+  if (WXV() && jget(PK, null) && !freshWx()) refreshWx();
   const tw = $('#town'); if (tw) tw.closest('form').addEventListener('submit', e => { e.preventDefault(); findPlace(tw.value.trim()); });
   const tf = $('#tfile'); if (tf) tf.addEventListener('change', e => { const f = e.target.files[0]; if (f) tidFile(f); });
   const fa = $('#fa'); if (fa) fa.addEventListener('change', () => { $('#fnl').hidden = !!fa.value; });
@@ -770,6 +836,7 @@ function render(keepScroll) {
     to.focus({ preventScroll: true });
   }
   if (keepScroll) scrollTo(0, y); else scrollTo(0, 0);
+  if (!CL) drawRows(); // the lines under the names follow what was just saved
   if (keepScroll && to && to.matches('[data-focus]')) to.scrollIntoView({ behavior: smooth(), block: 'nearest' }); // the answer, if it is below the fold
 }
 
@@ -778,6 +845,7 @@ document.addEventListener('click', async e => {
   const b = e.target.closest('button,a[data-open],[data-close]');
   if (!b) { const f = e.target.closest('.flip'); if (f && !e.target.closest('a')) turn(f); return; } // a tap anywhere on the card turns it too
   const d = b.dataset; if (main.contains(b)) pressed = b;
+  if (d.row) { const r = ROWS.find(x => x[0] === d.row); location.hash = openRow === d.row ? '#/' : r[1]; return; }
   if (X && X.click(b)) return;
   if (d.close !== undefined) { $('#dlg').close(); return; }
   if (d.card) return openCard(d.card);
@@ -842,7 +910,7 @@ function turn(f, move) {
   if (move) { const to = on ? ba : fa.querySelector('[data-flip]'); if (on) to.tabIndex = -1; to.focus({ preventScroll: true }); }
 }
 // The address hash picks the page, so the skip link moves focus itself.
-$('.skip').addEventListener('click', e => { e.preventDefault(); main.focus(); });
+$('.skip').addEventListener('click', e => { e.preventDefault(); (CL ? main : $('#page')).focus(); });
 window.addEventListener('hashchange', () => { if (!X) return; const d = $('#dlg'); if (d.open) d.close(); route(); });
 
 /* ---------- install and offline (Chromebooks, Android, computers) ---------- */
@@ -862,8 +930,9 @@ const goOffline = () => {
 /* ---------- boot ---------- */
 // The guide comes first so the page can show; the lore and the photo credits follow while it is being read.
 const load = n => fetch(`${BASE}data/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); });
-const failed = () => { main.innerHTML = '<p>BackyardLore could not load its field guide. Please refresh the page.</p>'; };
+const failed = () => { if (!CL) $('#rows').before(main); main.innerHTML = '<p>BackyardLore could not load its field guide. Please refresh the page.</p>'; };
 let rest = null;
+drawRows();
 load('guide').then(async g => {
   G = g; A = g.animals; S = g.societies;
   rest = Promise.all([load('lore'), load('credits')]).then(([l, c]) => { L = l; CR = c; });
@@ -872,5 +941,6 @@ load('guide').then(async g => {
     A: () => A, L: () => L, S: () => S, CR: () => CR, best: () => best.get(), go: h => location.replace(h), pending: p => { pending = p; } });
   await Promise.race([openPics(), new Promise(ok => setTimeout(ok, 1500))]);
   route(); X.refresh(); setTimeout(goOffline, 1500);
+  if (st.view === 'home' && window.BLTour) BLTour.first();
 }).catch(failed);
 })();
