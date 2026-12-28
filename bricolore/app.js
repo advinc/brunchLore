@@ -92,8 +92,8 @@ function bodyPath(b){const{cx,hy,ry,hd,nw,sw,ww,hw,shY,waistY,hipY,ankleY,footY}
  const legO=[.04,.1,.18,.26,.34,.42,.48,.52,.57,.63,.7,.78,.86,.93,1].map(Lg.out),legI=[1,.93,.86,.78,.7,.63,.57,.52,.47,.4,.32,.24,.16].filter(u=>u>uc).map(Lg.inn);
  const foot=[[ax+T*.34,ankleY+fy*.3],[ax+T*.4,ankleY+fy*.78],[ax+T*.24,footY+fy*.22],[ax+T*.03,footY+fy*.45],[ax-T*.2,footY+fy*.24],[ax-T*.34,ankleY+fy*.8],[ax-T*.3,ankleY+fy*.32]];
  const R=[[nw*.58,hy+ry*.55],[nw*.62,b.neckY+hd*.06],[nw*.95,shY-hd*.07],[sw*.5,shY-hd*.035],[sw*.8,shY-hd*.005],...outer,...inner,A.at(A.ts,1),[A.tx(jy)-.5,jy],
-  ...(jy<waistY-4?[[A.tx((jy+waistY)/2),(jy+waistY)/2],[ww,waistY]]:[]),[ww+(hw-ww)*.74,(waistY+hipY)/2],[hw*.995,hipY-hd*.03],...legO,...foot,...legI,[Math.max(1.5,b.lc*.12),b.crotchY-hd*.01]];
- const P=[...R.map(p=>[cx+p[0],p[1]]),[cx,b.crotchY],...R.slice().reverse().map(p=>[cx-p[0],p[1]])];return smooth(P,true)}
+  ...(jy<waistY-4?[[A.tx((jy+waistY)/2),(jy+waistY)/2],[ww,waistY]]:[]),[ww+(hw-ww)*.74,(waistY+hipY)/2],[hw*.995,hipY-hd*.03],...legO,...foot,...legI];
+ const P=[...R.map(p=>[cx+p[0],p[1]]),[cx,b.crotchY-hd*.02],...R.slice().reverse().map(p=>[cx-p[0],p[1]])];return smooth(P,true)}
 function armLine(b){const A=armGeom(b),P=[];for(let t=.08;t<=A.ts+.001;t+=.03)P.push(A.at(t,1));if(P.length<2)return'';return[1,-1].map(g=>smooth(P.map(p=>[b.cx+g*p[0],p[1]]),false)).join(' ')}
 // anatomy hint lines (soft): collarbones, elbows, knees, ankles, toes
 function anatomyLines(b){const{cx,hd,nw,sw,shY}=b,A=armGeom(b),Lg=legGeom(b),T=Lg.T,f=f1;let d='';
@@ -114,16 +114,17 @@ function baseClothes(b,pre,sl,plain,items){const its=(items||[]).filter(i=>Math.
  const arm=g=>{const pts=[];for(let t=.12;t<=A.ts+.001;t+=.04){const p=A.at(t,1);pts.push(`${f(cx+g*(p[0]-1.5))},${f(p[1])}`)}return pts};
  const strap=nw+hd*.06,neckD=hd*.08,jy=A.at(A.ts,1)[1]+hd*.04;
  const side=(g,y0,y1)=>{const o=[];for(let k=0;k<=6;k++){const y=y0+(y1-y0)*k/6;o.push(`${f(cx+g*(A.tx(y)+1.5))},${f(y)}`)}return o};
- const top=(g,yEnd)=>[`${f(cx+g*(strap+hd*.09))},${f(shY-hd*.05)}`,`${f(cx+g*(sw*.62))},${f(shY+hd*.12)}`,...arm(g),...side(g,jy,yEnd)];
+ const top=(g,yEnd)=>[`${f(cx+g*(strap+hd*.09))},${f(shY-hd*.05)}`,`${f(cx+g*(sw*.75))},${f(shY-hd*.14)}`,`${f(cx+g*(sw+hd*.35))},${f(shY-hd*.1)}`,...arm(g),...side(g,jy,yEnd)];
  const neck=`M${f(cx-strap)},${f(shY-hd*.06)} Q${f(cx)},${f(shY-hd*.06+neckD*2)} ${f(cx+strap)},${f(shY-hd*.06)}`;
  const hem=hipY-hd*.02,L=top(1,hem),Rr=top(-1,hem).reverse(),shape=`${neck} L${L.join(' L')} Q${f(cx)},${f(hem+hd*.03)} ${Rr.join(' L')} Z`;
  /* knee-length shorts: a wide panel, the body outline cuts it into two legs */
  const W=hw+2,kn=b.kneeY-hd*.02;
- const shorts=`<path d="M${f(cx-W)},${f(waistY)} L${f(cx+W)},${f(waistY)} L${f(cx+W)},${f(kn)} L${f(cx-W)},${f(kn)}Z" fill="${c2}"/><path d="M${f(cx-W)},${f(kn)} L${f(cx+W)},${f(kn)}" stroke="${sl}" stroke-width="1.6"/><path d="M${f(cx)},${f(crotchY-hd*.1)} L${f(cx)},${f(crotchY)}" stroke="${sl}" stroke-width="1" opacity=".5"/>`;
+ const shorts=`<path d="M${f(cx-W)},${f(waistY)} L${f(cx+W)},${f(waistY)} L${f(cx+W)},${f(kn)} L${f(cx-W)},${f(kn)}Z" fill="${c2}"/><path d="M${f(cx-W)},${f(kn)} L${f(cx+W)},${f(kn)}" stroke="${sl}" stroke-width="1.6"/>`;
  /* short sleeves over the top of each arm */
  const sleeves=[-1,1].map(g=>{const[a,w]=armPts(b,g),t=.36,e=[a[0]+(w[0]-a[0])*t,a[1]+(w[1]-a[1])*t],dx=w[0]-a[0],dy=w[1]-a[1],m=Math.hypot(dx,dy),nx=-dy/m,ny=dx/m,R=b.armW*1.6;
   return`<path d="M${f(a[0]-dx/m*hd*.1)},${f(a[1]-dy/m*hd*.1)} L${f(e[0])},${f(e[1])}" stroke="${c}" stroke-width="${f(R*2)}" stroke-linecap="butt"/><path d="M${f(e[0]-nx*R)},${f(e[1]-ny*R)} L${f(e[0]+nx*R)},${f(e[1]+ny*R)}" stroke="${sl}" stroke-width="1.4"/>`}).join('');
- return`<defs><clipPath id="${cid}"><path d="${bodyPath(b)}"/></clipPath></defs><g clip-path="url(#${cid})">${noShorts?'':shorts}${noSleeve?'':sleeves}<path d="${shape}" fill="${c}" stroke="${sl}" stroke-width="1.2" stroke-linejoin="round"/></g><path d="${armLine(b)}" fill="none" stroke="${sl}" stroke-width="1.3" opacity=".55"/>`}
+ const seam=noSleeve?'':[-1,1].map(g=>`<path d="M${arm(g).join(' L')}" fill="none" stroke="${sl}" stroke-width="1" opacity=".35" stroke-linecap="round"/>`).join('');
+ return`<path d="${armLine(b)}" fill="none" stroke="${sl}" stroke-width="1.3" opacity=".55"/><defs><clipPath id="${cid}"><path d="${bodyPath(b)}"/></clipPath></defs><g clip-path="url(#${cid})">${noShorts?'':shorts}<path d="${shape}" fill="${c}" stroke="${sl}" stroke-width="1.2" stroke-linejoin="round"/>${noSleeve?'':sleeves}${seam}</g>`}
 function armPath(b,s){const[a,w]=armPts(b,s),dx=w[0]-a[0],dy=w[1]-a[1],L=Math.hypot(dx,dy),u=[dx/L,dy/L],n=[-u[1],u[0]],W=b.armW;
  const prof=[[0,1.12],[.12,1.08],[.3,.95],[.46,.8],[.58,.86],[.8,.72],[.96,.6],[1,.58]],at=(t,k)=>[a[0]+u[0]*t*L+n[0]*k,a[1]+u[1]*t*L+n[1]*k];
  const P=[[a[0]-u[0]*W*.7,a[1]-u[1]*W*.7],...prof.map(([t,k])=>at(t,W*k)),...prof.slice().reverse().map(([t,k])=>at(t,-W*k))];return{d:smooth(P,true),w,u,W}}
@@ -631,6 +632,8 @@ function render(){const b=body(st.doll,st.size,st.prop);
  const c=cur();if(c)o+=`<path d="${G[c.t].make(b).d}" transform="translate(${c.dx||0},${c.dy||0})" fill="none" stroke="#2F72D6" stroke-width="3" stroke-dasharray="7 5" pointer-events="none"/>`;
  if(mode==='body')o+=handlesSVG(b);
  svg.innerHTML=o;
+ /* VoiceOver reads what is on the doll (WCAG 1.1.1). Base tee and knee shorts are always on. */
+ {const on=st.items.filter(x=>G[x.t]).map(x=>G[x.t].label.toLowerCase()),who=st.custom?'Your own character':st.name&&!/^My /.test(st.name)?st.name:((BODIES[st.doll]||{}).label||'Paper doll');svg.setAttribute('role','img');svg.setAttribute('aria-label',who+(on.length?', wearing '+on.join(', '):', in a plain tee and knee shorts')+(c?'. Picked: '+G[c.t].label:''))}
  $('#selName').textContent=c?'Picked: '+G[c.t].label:'Pick a piece of clothing on the doll.';
  if(c){$('#c1').value=hex(c.c1);$('#c2').value=hex(c.c2)}
  $$('#pats button').forEach(x=>x.classList.toggle('on',!!c&&x.dataset.p===(c.pat||'solid')));
@@ -802,8 +805,8 @@ const CHARS={
  astro:{label:'Astronaut',grp:'Sea and space',doll:'kidg',skin:'#6e452a',hair:'puffs',hairColor:'#1b120c',items:[['pants','solid','#E9EEF3'],['longtee','solid','#E9EEF3'],['helmet','solid','#E9EEF3'],['shoes','solid','#55505E']]},
  alien:{label:'Alien',grp:'Sea and space',doll:'little',skin:'#8DD18A',hair:'bald',hairColor:'#33401f',items:[['pants','solid','#B9C0C8'],['longtee','stars','#B9C0C8','#ffffff'],['antennae','solid','#5DBB63'],['shoes','solid','#8E4EC6']]},
  robot:{label:'Robot',grp:'Sea and space',doll:'kidb',skin:'#f6c9a0',hair:'short',hairColor:'#3b2417',items:[['pants','solid','#9AA3AD'],['robotbox','solid','#9AA3AD'],['robothead','solid','#9AA3AD'],['shoes','solid','#55505E']]},
- hero:{label:'Superhero',grp:'Heroes and jobs',doll:'kidb',skin:'#9c6640',hair:'short',hairColor:'#1b120c',items:[['cape','solid','#D62D3A'],['pants','solid','#2F72D6'],['longtee','solid','#2F72D6'],['mask','solid','#D62D3A'],['shoes','solid','#D62D3A']]},
- heroine:{label:'Super girl',grp:'Heroes and jobs',doll:'kidg',skin:'#f6c9a0',hair:'pony',hairColor:'#1d1410',items:[['cape','solid','#8E4EC6'],['pants','solid','#1E1B2E'],['tee','stars','#8E4EC6','#F5C232'],['mask','solid','#8E4EC6'],['shoes','solid','#F5C232']]},
+ hero:{label:'Caped hero',grp:'Heroes and jobs',doll:'kidb',skin:'#9c6640',hair:'short',hairColor:'#1b120c',items:[['cape','solid','#D62D3A'],['pants','solid','#2F72D6'],['longtee','solid','#2F72D6'],['mask','solid','#D62D3A'],['shoes','solid','#D62D3A']]},
+ heroine:{label:'Hero girl',grp:'Heroes and jobs',doll:'kidg',skin:'#f6c9a0',hair:'pony',hairColor:'#1d1410',items:[['cape','solid','#8E4EC6'],['pants','solid','#1E1B2E'],['tee','stars','#8E4EC6','#F5C232'],['mask','solid','#8E4EC6'],['shoes','solid','#F5C232']]},
  ninja:{label:'Ninja',grp:'Heroes and jobs',doll:'kidb',skin:'#e0a878',hair:'short',hairColor:'#1b120c',items:[['pants','solid','#1E1B2E'],['longtee','solid','#1E1B2E'],['ninjahood','solid','#1E1B2E'],['shoes','solid','#1E1B2E']]},
  fire:{label:'Firefighter',grp:'Heroes and jobs',doll:'kidg',skin:'#4a2e1c',hair:'puffs',hairColor:'#1b120c',items:[['pants','solid','#C9A227'],['jacket','solid','#C9A227'],['firehelmet','solid','#D62D3A'],['shoes','solid','#1E1B2E']]},
  doctor:{label:'Doctor',grp:'Heroes and jobs',doll:'woman',skin:'#c68a5c',hair:'bob',hairColor:'#1d1410',items:[['pants','solid','#2C6E6A'],['tee','solid','#2C6E6A'],['labcoat','solid','#ffffff'],['glasses','solid','#1E1B2E'],['shoes','solid','#ffffff']]},
@@ -1342,4 +1345,9 @@ window.BRI={saveFile,shrink,dataBlob,say,toast,get sample(){return sample},get s
  $('#introTour').addEventListener('click',()=>{done();s=0;T.hidden=false;show()});
  let seen=false;try{seen=!!localStorage.getItem(KEY)}catch(e){}
  if(!seen&&!/[?&]nointro/.test(location.search))setTimeout(open,500)}
+
+/* Headings never skip a level for VoiceOver's heading list (WCAG 1.3.1). Cards fold, so the page's own
+   levels can jump from the page title to a card's h3; give those the level they read as. */
+{let q=0;const fix=()=>{q=0;document.querySelectorAll('main section[id^=v-]').forEach(s=>{let last=1;s.querySelectorAll('h1,h2,h3,h4').forEach(h=>{const n=+h.tagName[1],want=n>last+1?last+1:n;if(want!==n)h.setAttribute('aria-level',want);else h.removeAttribute('aria-level');last=want})})};
+ new MutationObserver(()=>{if(!q)q=requestAnimationFrame(fix)}).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});fix()}
 }
