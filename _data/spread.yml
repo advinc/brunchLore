@@ -164,7 +164,7 @@
   kind: lore
   name: BeatLore
   emoji: "🎶"
-  color: "#7A2A78"
+  color: "#D98AD6"   # used by the apps for the name on a dark page, so it is lighter than the icon
   accent: "#7A2A78"   # plum from the icon, a little lighter so it shows on the dark menu
   icon: /assets/spread/beatlore.png   # one picture for light and dark until there is a dark one
   blurb: "From Hum to Toe"
@@ -174,7 +174,7 @@
   kind: lore
   name: BeforeLore
   emoji: "🧰"
-  color: "#C4281C"
+  color: "#FF8A7D"   # same reason
   accent: "#C4281C"
   icon: /assets/spread/beforelore.png
   icon_dark: /assets/spread/beforelore-dark.png   # shown when the reader's device is in dark mode
