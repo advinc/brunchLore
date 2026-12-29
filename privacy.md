@@ -73,7 +73,11 @@ The BrunchLore app does not need an account, show ads, use analytics or track yo
 
 ### Ask BrunchLore and voice typing
 
-"Ask BrunchLore" answers from the cards inside the app and shows which card each answer comes from. If you turn on the Apple Intelligence switch (it is off until you do), Apple's model reads your question on your device; nothing is sent to us or to Apple. The microphone button on a text box listens only while it is on, and your iPhone, iPad or Mac turns your speech into text on the device itself. The sound is not saved or sent. When a trivia question is read out loud, your device's own voice reads it.
+"Ask BrunchLore" answers from the cards inside the app and shows which card each answer comes from. If you turn on the Apple Intelligence switch (it is off until you do), Apple's model reads your question on your device; nothing is sent to us or to Apple. The microphone button on a text box listens only while it is on, and your iPhone, iPad or Mac turns your speech into text on the device itself. The sound is not saved or sent. When a trivia question or a card is read out loud, your device's own voice reads it.
+
+### Translating and selecting words
+
+The Translate button under a card uses Apple's translation, which runs on your device. The first time you pick a language, your device asks to download it from Apple. We never learn which card or language you picked. Apple may count how the feature is used, such as which app and which languages, but not the words themselves, as its [privacy policy](https://www.apple.com/legal/privacy/) describes. If you select words and use your device's own menu, such as Look Up or Translate, that is your device's feature and follows its settings. Nothing from it comes to us.
 
 ## BrunchLore Trivia {#trivia}
 
