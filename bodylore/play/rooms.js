@@ -71,10 +71,17 @@
   function questions() {
     const box = h('div.stack'), draw = hold(box, () => box.replaceChildren(...[['injury', 'Is anything still mending?', C.labels.injury], ['stopped', 'Why did you stop last time?', C.labels.stop.label], ['worked', 'What has worked for you before?', C.labels.worked.label]].map(([k, q, o]) => h('div', h('h2.h3', q), flow(...Object.keys(o).map(v => choice(o[v], S[k] === v, () => { S[k] = v; commit(); draw(); }))))))); draw(); return box;
   }
-  // The app asks these once, before anything else. Here they come before the first workout.
-  function remembered(then) {
-    if (S.asked) return then();
-    stage.show([h('div.bar', pill('‹ Back', () => stage.leave())), h('div.narrow.stack', eye(me().name + ' asks'), h('h2', 'What should we remember?'), questions(), h('p.small', medical), h('p.small', 'Your answers stay in this browser.'), gold('Continue', () => { S.asked = true; if (!S.trials.length) S.began = Date.now(); commit(); then(); }))]);
+  // Nothing is asked before a workout. These come up on the winning screen until they are answered, and they are always in What we remember.
+  function askNow(then) {
+    stage.show([h('div.bar', pill('‹ Not now', then)), h('div.narrow.stack', eye(me().name + ' asks'), h('h2', 'What should we remember?'), questions(), h('p.small', medical), h('p.small', 'Your answers stay in this browser.'), gold('Save', () => { S.asked = true; commit(); then(); }))]);
+  }
+  // In the middle of a workout: say what is sore, and the risky moves are swapped at once.
+  function sore() {
+    return new Promise(done => {
+      let picked = null; const d = h('dialog.how.sore.play', { 'aria-label': 'What is sore?' }), t = h('h2', { tabIndex: -1 }, 'What is sore?');
+      d.append(h('div.bar', h('span'), pill('Back to workout', () => d.close())), h('div.stack', t, h('p', 'I will swap the moves that load it.'), flow(...Object.keys(C.labels.injury).map(v => choice(C.labels.injury[v], S.injury === v, () => { picked = v; d.close(); }))), h('p.small', 'If a move hurts, stop. Ask a doctor about pain or an injury.')));
+      d.addEventListener('click', e => { if (e.target === d) d.close(); }); d.addEventListener('cancel', e => e.stopPropagation()); d.addEventListener('close', () => { d.remove(); done(picked); }); document.body.append(d); d.showModal(); t.focus({ preventScroll: true });
+    });
   }
 
   /* ---- how to do a move ---- */
@@ -88,42 +95,55 @@
   const workOf = p => [p.totalReps ? many(p.totalReps, 'rep') : null, p.totalSeconds ? `${p.totalSeconds} seconds held` : null].filter(Boolean).join(' · ');
   const savedPlace = t => { const p = S.paused[t.key]; return p && t.plan[p.index] ? p : null; };
   rooms.trial = el => {
-    const t = tonight(), g = me(), p = savedPlace(t), start = keep => { if (keep ? workOf(p) || Free.may('trial') : Free.may('trial')) { if (!keep) { delete S.paused[t.key]; commit(); } remembered(() => runTrial(tonight(), keep ? p : null)); } }; let sure = false;
-    const foot = h('div.foot'), feet = hold(foot, () => foot.replaceChildren(...(p ? [gold('Pick up where you left off', () => start(true)), flow(pill(sure ? 'Yes, start over' : 'Start over', () => { if (!workOf(p) || sure) start(false); else { sure = true; feet(); } }), workOf(p) ? pill('Finish here and save', () => { record({ reps: p.totalReps, seconds: p.totalSeconds, labors: p.laborsDone, path: t.key === 'coach' }); delete S.paused[t.key]; commit(); goTo('studio'); }) : null), sure ? h('p.small', `The ${workOf(p)} from this Trial will not be saved.`) : null] : [Free.count('trial'), gold('Begin the Trial', () => start(false))]).filter(Boolean))); feet();
+    const t = tonight(), g = me(), p = savedPlace(t), start = keep => { if (keep ? workOf(p) || Free.may('trial') : Free.may('trial')) { if (!keep) { delete S.paused[t.key]; commit(); } runTrial(tonight(), keep ? p : null); } }; let sure = false;
+    const foot = h('div.foot'), feet = hold(foot, () => foot.replaceChildren(...(p ? [gold('Pick up where you left off', () => start(true)), flow(pill(sure ? 'Yes, start over' : 'Start over', () => { if (!workOf(p) || sure) start(false); else { sure = true; feet(); } }), workOf(p) ? pill('Finish here and save', () => { record({ reps: p.totalReps, seconds: p.totalSeconds, labors: p.laborsDone, path: t.key === 'coach' }); delete S.paused[t.key]; commit(); goTo('studio'); }) : null), sure ? h('p.small', `The ${workOf(p)} from this Trial will not be saved.`) : null] : [Free.count('trial'), gold('Start My Workout', () => start(false))]).filter(Boolean))); feet();
     el.replaceChildren(h('div.who1', face(g.id, 62, 14), h('div', eye(`${t.name} · ${t.min} min`), h('h2', p ? 'Your place is saved' : "Tonight's labors"), h('p.small', p ? `Labor ${ROMANS[p.index]} of ${ROMANS[t.plan.length - 1]}${workOf(p) ? ' · ' + workOf(p) : ''}` : 'Tap one to see how it is done.')), h('a.pill', { href: '#pantheon' }, 'Guides')),
       h('div.scroller.grid2', t.plan.map(x => h('button.labor', { onclick: () => howTo(x, 'Done') }, figure(x.name), h('span', h('b', x.name), h('small', x.detail), x.swapped ? h('small.sea', `Kind to your ${part()}`) : null)))), foot,
       h('p.small', 'The camera coach is in the iPhone and iPad app. Here you tap to count, and every other part of the Trial is the same.'));
   };
 
+  // Straight into tonight's workout, or back to the saved place in it.
+  P.quick = () => { const t = tonight(), p = savedPlace(t); if (stage.open || !(p && workOf(p)) && !Free.may('trial')) return; if (!S.trials.length && !p) { S.began = Date.now(); commit(); } runTrial(t, p); };
+
   function runTrial(t, from) {
-    const g = me(), plan = t.plan, T = { index: 0, set: 1, reps: 0, setsDone: 0, totalReps: 0, totalSeconds: 0, laborsDone: 0, ...(from || {}) }; let paid = !!(from && workOf(from)), ends = 0, over = false, halfSaid = false, tenSaid = false;
+    const g = me(); let plan = t.plan, byRep = load('byrep', false), pressed = 0; const T = { index: 0, set: 1, reps: 0, setsDone: 0, totalReps: 0, totalSeconds: 0, laborsDone: 0, ...(from || {}) }; let paid = !!(from && workOf(from)), ends = 0, over = false, halfSaid = false, tenSaid = false;
     const x = () => plan[T.index], done = () => T.setsDone >= x().l.sets, last = () => T.index === plan.length - 1, any = () => T.totalReps + T.totalSeconds > 0;
     const park = () => { if (over || !(any() || T.index)) return; S.paused[t.key] = { ...T }; save('saga', S); }, hide = () => { if (document.hidden) park(); }, leave = () => { document.removeEventListener('visibilitychange', hide); removeEventListener('pagehide', park); park(); stage.back = null; P.paintSky(); };
     document.addEventListener('visibilitychange', hide); addEventListener('pagehide', park);
     const worked = () => { if (!paid) { paid = true; Free.spend('trial'); } };
-    const endSet = () => { T.setsDone++; if (done()) T.laborsDone++; else T.set++; buzz(40); stage.cheer(line(g.id, done() ? 'labor' : 'set', T.setsDone + T.index)); park(); };
+    // The last set of a move opens the next move by itself. It waits there, so there is time to breathe.
+    const endSet = () => { T.setsDone++; pressed = Date.now(); buzz(40); if (done()) { T.laborsDone++; return onward(line(g.id, 'labor', T.setsDone + T.index)); } T.set++; stage.cheer(line(g.id, 'set', T.setsDone + T.index)); park(); };
+    function onward(word) { ends = 0; if (last()) { if (T.laborsDone) power(); else finish(0); return; } T.index++; T.set = 1; T.reps = 0; T.setsDone = 0; park(); labor(); stage.cheer(word || line(g.id, 'begin', T.index)); }
     function labor() {
-      const a = x(), f = form(a.name), l = a.l, fig = posed(figure(a.name, { cues: C.cues[a.name] || [] }), a.name), num = h('b'), unit = h('span'), note = h('p.small'), one = h('button.move'), all = h('button.move', 'Count the whole set'), on = h('button.move');
+      if (done()) return onward();   // a place saved by the older screen, which stopped on a finished move
+      const a = x(), f = form(a.name), l = a.l, fig = posed(figure(a.name, { cues: C.cues[a.name] || [] }), a.name), num = h('b'), unit = h('span'), note = h('p.setof'), main = h('button.gold.big1'), way = l.timed ? null : pill('', () => { byRep = !byRep; save('byrep', byRep); paint(); announce(byRep ? 'Each tap counts one rep.' : 'Each tap counts a whole set.'); });
       const paint = () => {
-        const fin = done(), left = ends ? Math.max(0, Math.ceil((ends - Date.now()) / 1000)) : l.amount; num.textContent = fin ? 'Done' : l.timed ? left : T.reps; num.classList.toggle('won', fin); unit.textContent = fin ? '' : l.timed ? 'seconds' : '/ ' + l.amount; note.textContent = fin ? 'Breathe. Move on when you are ready.' : `Set ${T.set} of ${l.sets}`;
-        const held = [one, all].includes(document.activeElement); one.hidden = all.hidden = fin; if (l.timed) all.hidden = true; if (held && document.activeElement !== one && (fin || document.activeElement.hidden || document.activeElement === document.body)) (fin ? on : one).focus({ preventScroll: true }); one.textContent = l.timed ? ends ? 'Stop the clock' : 'Start the clock' : 'Count a rep'; on.textContent = last() ? 'Complete the Trial' : fin ? 'Next labor' : 'Skip to the next labor'; on.classList.toggle('go', fin || last()); one.classList.toggle('go', !fin && !last()); fig._f.o.mirrored !== !!(f.sides && T.set % 2 === 0) && fig.set({ mirrored: !!(f.sides && T.set % 2 === 0) });
+        const left = ends ? Math.max(0, Math.ceil((ends - Date.now()) / 1000)) : l.amount; num.textContent = l.timed ? left : byRep ? T.reps : l.amount; unit.textContent = l.timed ? 'seconds' : byRep ? `of ${l.amount} reps` : 'reps'; note.textContent = `Set ${T.set} of ${l.sets}${!a.swapped && l.gear ? ' · ' + l.gear : ''}`;
+        main.textContent = l.timed ? ends ? 'Stop the Clock' : 'Start the Clock' : byRep ? 'Count a Rep' : T.set < l.sets ? 'Set Done' : last() ? 'Done, Finish' : 'Done, Next Move'; if (way) way.textContent = byRep ? 'Count whole sets' : 'Count each rep'; fig._f.o.mirrored !== !!(f.sides && T.set % 2 === 0) && fig.set({ mirrored: !!(f.sides && T.set % 2 === 0) });
       };
-      one.onclick = () => {
+      main.onclick = () => {
+        if (Date.now() - pressed < 500) return;   // a double tap never skips a set
         if (l.timed) { ends = ends ? 0 : Date.now() + l.amount * 1000; halfSaid = tenSaid = false; paint(); announce(ends ? `Go. ${l.amount} seconds.` : 'The clock is stopped.'); return; }
+        if (!byRep) { T.totalReps += l.amount - T.reps; T.reps = 0; worked(); announce(`Set ${T.set} done.`); endSet(); return paint(); }
         T.reps++; T.totalReps++; buzz(12); worked(); announce(`${T.reps} of ${l.amount}`); if (T.reps === l.amount) { T.reps = 0; endSet(); } else if (T.reps === l.amount / 2 | 0) stage.cheer(line(g.id, 'half', T.set + T.index)); else if (T.reps === l.amount - 2 && l.amount > 6) stage.cheer(line(g.id, 'last', T.set + T.index)); paint();
       };
-      all.onclick = () => { T.totalReps += l.amount - T.reps; T.reps = 0; worked(); endSet(); paint(); };
-      on.onclick = () => { ends = 0; if (last()) { if (T.laborsDone) power(); else finish(0); return; } T.index++; T.set = 1; T.reps = 0; T.setsDone = 0; park(); labor(); stage.cheer(line(g.id, 'begin', T.index)); };
-      const help = async () => { park(); const rest = ends ? Math.max(1000, ends - Date.now()) : 0; ends = 0; paint(); await howTo(a, 'Back to workout'); if (rest && stage.open) ends = Date.now() + rest; paint(); };
+      const paused = async f => { park(); const rest = ends ? Math.max(1000, ends - Date.now()) : 0; ends = 0; paint(); const r = await f(); return [r, rest]; }, back = rest => { if (rest && stage.open) ends = Date.now() + rest; paint(); };
+      const help = async () => { const [, rest] = await paused(() => howTo(a, 'Back to workout')); back(rest); };
+      const hurts = async () => {
+        const [v, rest] = await paused(sore); if (!stage.open) return; if (v == null || v === S.injury) return back(rest);
+        S.injury = v; commit(); plan = tonight().plan; const at = plan.findIndex(y => y.l === l); T.index = at < 0 ? Math.min(T.index, plan.length - 1) : at;
+        if (at >= 0 && x().name === a.name) { back(rest); if (v !== 'none') stage.cheer(`I will remember your ${v}. This move stays the same. If it hurts, skip it.`); return; }
+        T.reps = 0; if (at < 0) { T.set = 1; T.setsDone = 0; } park(); labor(); stage.cheer(x().swapped ? `Swapped. ${x().name} is kinder to your ${v}.` : `Back to ${x().name}.`);
+      };
       fig.onclick = help; paint();
-      stage.show([h('div.bar', pill('‹ Back', () => stage.leave()), h('span.eye', `Labor ${ROMANS[T.index]} of ${ROMANS[plan.length - 1]} `, h('span', { 'aria-hidden': 'true' }, plan.map((_, i) => h('i.leaf', { style: i <= T.index ? '' : 'opacity:.25' }, '❧')))), pill('How to', help)),
-        h('div.pair', h('div.fig1', fig), h('div.stack.mid', h('h2', a.name), h('p.small', a.detail), h('div.num', num, unit), h('div.stack', note), speech(g.name, h('p', a.say), a.swapped ? h('p.small.sea', h('b', "Hygieia's blessing: "), `${a.name} replaces ${l.name.toLowerCase()}, for your ${part()}.`) : null, h('div.moves', one, all, on))))], { tone: 'temple', leave, keys: { space: () => (done() ? on : one).click(), enter: () => on.click() } });
+      stage.show([h('div.bar', pill('‹ Back', () => stage.leave()), h('span.eye', `Move ${T.index + 1} of ${plan.length}`), pill('How to', help)),
+        h('div.pair', h('div.fig1', fig), h('div.stack.mid.simple', h('h2', a.name), note, h('div.num', num, unit), h('p.tip1', a.say), a.swapped ? h('p.small.sea', `In place of ${l.name.toLowerCase()}, to be kind to your ${part()}.`) : null, main, h('div.flow.side2', way, pill('Something sore?', hurts), pill(last() ? 'Finish' : 'Skip', () => onward())), !S.asked && !any() ? h('p.small', 'For general fitness, not medical advice. If a move hurts, stop.') : null))], { tone: 'temple', leave, keys: { space: () => main.click(), enter: () => onward() } });
       stage.every(200, () => { if (!ends) return; const left = Math.ceil((ends - Date.now()) / 1000); if (!tenSaid && l.amount > 15 && left <= 10 && left > 0) { tenSaid = true; announce('10 seconds left'); } if (!halfSaid && l.amount >= 20 && left <= l.amount / 2) { halfSaid = true; stage.cheer(line(g.id, 'half', T.set + T.index)); } if (left <= 0) { ends = 0; T.totalSeconds += l.amount; worked(); announce('Time is up.'); endSet(); } paint(); });
     }
     function finish(seconds) {
       over = true; T.totalSeconds += seconds; delete S.paused[t.key]; if (!any()) { commit(); stage.leave(() => goTo('sky')); return; }
       const newMoon = record({ reps: T.totalReps, seconds: T.totalSeconds, labors: T.laborsDone, path: t.key === 'coach' }); buzz([60, 60, 120]);
-      stage.show(h('div.narrow.stack.mid.win', seconds >= 40 ? h('div.fig2', dancing(g.id)) : h('div.laurel', { 'aria-hidden': 'true' }, '🏆'), seconds >= 40 ? h('b.goldtext', `Power Round won with ${g.name}`) : null, eye('The Trial is won'), h('h2', newMoon ? 'A new moon rises' : S.trials.length === 1 ? 'The first strike of the chisel' : 'One more strike of the chisel'), h('p', [`${T.laborsDone} of ${plan.length} labors`, workOf(T)].filter(Boolean).join(' · ')), h('p.quote', `“${g.quote}”`), gold('See your statue', () => goTo('studio')), quiet('Return to the Sky', () => goTo('sky'))), { tone: 'temple', leave });
+      stage.show(h('div.narrow.stack.mid.win', seconds >= 40 ? h('div.fig2', dancing(g.id)) : h('div.laurel', { 'aria-hidden': 'true' }, '🏆'), seconds >= 40 ? h('b.goldtext', `Power Round won with ${g.name}`) : null, eye('The Trial is won'), h('h2', newMoon ? 'A new moon rises' : S.trials.length === 1 ? 'The first strike of the chisel' : 'One more strike of the chisel'), h('p', [`${T.laborsDone} of ${plan.length} labors`, workOf(T)].filter(Boolean).join(' · ')), S.asked ? h('p.quote', `“${g.quote}”`) : h('div.askcard', h('p', h('b', 'Now the boring part.'), ' Three quick questions, so your next workout fits you.'), pill('Answer them now', () => askNow(() => goTo('studio'))), h('p.small', 'Or leave it. I will ask again next time.')), gold('See your statue', () => goTo('studio')), quiet('Return to the Sky', () => goTo('sky'))), { tone: 'temple', leave });
     }
     function power() {
       const a = plan[Math.min({ artemis: 1, siren: 1 }[g.id] || 0, plan.length - 1)], LEN = 40; let end = 0, told = ''; const said = new Set(), big = h('b.lead'), sec = h('b'), ring = h('div.ring1', { hidden: true, role: 'timer', 'aria-label': 'Seconds left' }, sec), info = h('p.small', `${a.name}. ${a.say}`), sub = h('p', `${LEN} seconds with ${g.name}, side by side`), foot = h('div.stack.mid');
@@ -283,7 +303,7 @@
   rooms.practices = el => {
     const arts = C.halls.flatMap(x => x.arts.map(a => [a, x])); art = art || arts[0][0].id;
     const draw = hold(el, () => {
-      const [a, hall] = arts.find(x => x[0].id === art), tint = TINT[hall.id] || '#E9B949', begin = i => { if (Free.may('practice')) remembered(() => practise(a, hall, i, tint)); };
+      const [a, hall] = arts.find(x => x[0].id === art), tint = TINT[hall.id] || '#E9B949', begin = i => { if (Free.may('practice')) practise(a, hall, i, tint); };
       el.replaceChildren(h('div.chips1', arts.map(([x]) => choice(x.name, x.id === art, () => { art = x.id; draw(); })), h('button.pick', { onclick: walk }, "Hermes' walk")), h('div.scroller.stack', h('div.who1', face(hall.guideID, 46), h('div', h('h2.h3', hall.name), h('p.small', a.line))), h('div.grid2', a.moves.map((m, i) => h('button.labor', { onclick: () => begin(i) }, F({ frames: poses(m), playing: false, tunic: tint }), h('span', h('b', m.name), h('small', m.seconds >= 60 && m.seconds % 60 === 0 ? m.seconds / 60 + ' min' : m.seconds + ' seconds'), (m.loads || []).includes(S.injury) ? h('small.sea', `Easier way ready for your ${part()}`) : null)))), fold('Before you begin', h('p.small', a.caution + ' This is general fitness, not medical advice. If something hurts, stop.')), fold('Where this comes from', h('p.links', a.sources.map(s => link(s[0], s[1]))), h('p.small', "The words and drawings are BodyLore's own. These sources have not reviewed or endorsed the app."))), h('div.foot', Free.count('practice'), gold(`Begin ${a.name.toLowerCase()} · ${artMin(a)} min`, () => begin(0))));
     }); draw();
   };
@@ -340,7 +360,7 @@
 
   /* ---- Eros & Psyche, with the app's practice partner ---- */
   rooms.couple = el => {
-    const mine = S.guide; el.replaceChildren(h('div.scroller.stack', h('div.who1', face(mine, 54), face('aphrodite', 54), h('div', h('h2.h3', 'Train beside Psyche'), h('p.small', 'Named for the couple who went through trials for each other. Pick a workout, and a practice partner keeps pace with you.'))), h('div.grid2', C.routines.map(r => h('button.row1', { onclick: () => { if (Free.may('couple')) remembered(() => duet(r)); } }, h('span', h('b', r.name), h('small', r.line))))), h('p.small', 'Training together on two devices, held close, is in the iPhone and iPad app. The practice partner works right here.')), Free.count('couple'));
+    const mine = S.guide; el.replaceChildren(h('div.scroller.stack', h('div.who1', face(mine, 54), face('aphrodite', 54), h('div', h('h2.h3', 'Train beside Psyche'), h('p.small', 'Named for the couple who went through trials for each other. Pick a workout, and a practice partner keeps pace with you.'))), h('div.grid2', C.routines.map(r => h('button.row1', { onclick: () => { if (Free.may('couple')) duet(r); } }, h('span', h('b', r.name), h('small', r.line))))), h('p.small', 'Training together on two devices, held close, is in the iPhone and iPad app. The practice partner works right here.')), Free.count('couple'));
   };
   function duet(r) {
     const name = 'Psyche', steps = once(planned(r.moves.map(m => pool[m]).filter(Boolean))).flatMap(x => [x, x]), pick = a => a[Math.random() * a.length | 0], said = new Set(), t0 = Date.now(); let at = 0, reps = 0, total = 0, held = 0, ends = 0, over = false, paid = false;
@@ -363,15 +383,30 @@
     });
   }
 
+  /* ---- Wonders and Inventions: real Greek and Roman places, art and machines, each with its source. Always free. ---- */
+  let W = { art: {}, wonders: [], stories: {} }, seen = null; const marvels = () => seen || (seen = P.get('data/wonders.json' + P.V).then(x => W = x).catch(e => { seen = null; throw e; }));
+  const shot = (id, small) => `${BASE}img/w/${small ? 't/' : ''}${id}.webp`, licence = l => l === 'CC BY 2.0' || l === 'CC BY 4.0' ? link(l, `https://creativecommons.org/licenses/by/${l.slice(6)}/`) : l;
+  const credited = a => h('p.small', link(a.title, a.page), `, ${a.credit}. `, licence(a.license), '.');
+  rooms.wonders = async el => {
+    await marvels(); const was = [...el.querySelectorAll('.wrow')].map(d => d.open), rows = [...new Set(W.wonders.map(w => w.row))];
+    el.replaceChildren(...rows.map((r, i) => { const list = W.wonders.filter(w => w.row === r); return h('details.fold1.wrow', { open: was.length ? was[i] : false }, h('summary', h('img', { src: shot(list[0].id, 1), alt: '' }), h('b', r), h('small', String(list.length))), h('div.wonders', list.map(w => h('button.wonder1', { onclick: () => marvel(w) }, h('img', { src: shot(w.id, 1), alt: '', loading: 'lazy' }), h('span', h('b', w.name), h('small', w.when), h('small', w.hook)))))); }), h('p.small', 'Tap a picture to see it large and read its story. Every fact has a source.'));
+  };
+  function marvel(w) {
+    const a = W.art[w.id], same = W.wonders.filter(x => x.row === w.row), next = same[(same.indexOf(w) + 1) % same.length], done = () => stage.leave();
+    stage.show(h('article.page1', h('div.bar', eye(w.row), pill('Done', done)), h('img.painting.whole', { src: shot(w.id), alt: a.title }), credited(a), eye(w.when), h('h2', w.name), h('p.hook', w.hook), h('p', w.fact), h('h2.h3', 'Read more'), h('p.links', link(w.source.label, w.source.url)), share('Share this fact', `${w.name}: ${w.fact} (from BodyLore)`), h('div.flow', pill('Next: ' + next.name, () => marvel(next)), pill('Done', done))), { tone: 'paper' });
+  }
+  // The picture for a story: its own painting, then a real place or object, then the god it is about.
+  const picture = (e, shelf, small) => e.image ? `${BASE}img/lore/${e.image}.webp` : W.stories[e.id] ? shot(W.stories[e.id], small) : '';
+
   /* ---- The Lore Library ---- */
-  let books = null; const library = () => books || (books = P.get('data/lore-library.json').catch(e => { books = null; throw e; }));
+  let books = null; const library = () => books || (books = Promise.all([P.get('data/lore-library.json'), marvels().catch(() => 0)]).then(x => x[0]).catch(e => { books = null; throw e; }));
   const LATIN = { Mars: 'ares', Minerva: 'athena', Venus: 'aphrodite', Mercury: 'hermes', Diana: 'artemis' }, artOf = (e, shelf) => e.figures.map(f => LATIN[f] || (C.guides.find(g => g.name === f) || {}).id).find(x => x && x !== shelf) || shelf, fold1 = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const TONGUES = { All: () => true, Greek: e => e.sourceTexts.some(t => t.language.includes('Greek')), Latin: e => e.sourceTexts.some(t => t.language === 'Latin'), Lexicon: e => e.sourceTexts.some(t => t.author === 'The Suda'), Other: e => !e.sourceTexts.length || e.sourceTexts.some(t => !t.language.includes('Greek') && t.language !== 'Latin') };
   const L1 = { shelf: null, tongue: 'All', words: '' };
   rooms.library = async el => {
     const L = await library(), list = h('div.scroller.stack'), folded = new Set(), shelves = h('div.shelves'), tongues = h('div.flow'), total = sum(L.deities, d => d.entries.length); L1.shelf = L1.shelf || S.guide;
     const text = e => e._t || (e._t = fold1([e.title, e.hook, ...e.body, ...e.figures, ...e.sourceTexts.flatMap(t => [t.author, t.work, t.language])].join(' ')));
-    const card = (e, shelf, named) => h('button.tale1', { onclick: () => { if (Free.read(e.id)) tell(e, shelf); } }, e.image ? h('img', { src: `${BASE}img/lore/${e.image}.webp`, alt: '', loading: 'lazy' }) : face(artOf(e, shelf), 48, 10), h('span', h('em', [named ? guideOf(shelf).name : null, L.kinds[e.kind]].filter(Boolean).join(' · ')), h('b', e.title), h('small', e.hook), h('small.sea', e.sourceTexts.length ? `${e.sourceTexts[0].author}, ${e.sourceTexts[0].work} · ${[...new Set(e.sourceTexts.map(t => t.language))].join(' and ')}` : 'Modern history')));
+    const card = (e, shelf, named) => h('button.tale1', { onclick: () => { if (Free.read(e.id)) tell(e, shelf); } }, picture(e, shelf, 1) ? h('img', { src: picture(e, shelf, 1), alt: '', loading: 'lazy' }) : face(artOf(e, shelf), 48, 10), h('span', h('em', [named ? guideOf(shelf).name : null, L.kinds[e.kind]].filter(Boolean).join(' · ')), h('b', e.title), h('small', e.hook), h('small.sea', e.sourceTexts.length ? `${e.sourceTexts[0].author}, ${e.sourceTexts[0].work} · ${[...new Set(e.sourceTexts.map(t => t.language))].join(' and ')}` : 'Modern history')));
     const steady = [hold(shelves, () => drawShelves()), hold(tongues, () => tongues.replaceChildren(...Object.keys(TONGUES).map(t => choice(t, t === L1.tongue, () => { L1.tongue = t; draw(); }))))], many1 = n => many(n, 'story').replace('storys', 'stories');
     const drawShelves = () => shelves.replaceChildren(...L.deities.map(x => h('button', { 'aria-pressed': x.id === L1.shelf, onclick: () => { L1.shelf = x.id; L1.tongue = 'All'; draw(); } }, face(x.id, 44, 9), h('small', guideOf(x.id).name), h('small', x.entries.length, h('span.vh', ' stories')))));
     // Every shelf can match a search, so the results fold up by shelf instead of making one long list.
@@ -392,12 +427,12 @@
   async function tonightStory() {
     const at = document.querySelectorAll('[data-tale]'); if (!at.length) return; let L; try { L = await library(); } catch (e) { return; }
     const shelf = L.deities.find(d => d.id === S.guide) || L.deities[0], now = new Date(), e = shelf.entries[Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5) % shelf.entries.length];
-    at.forEach(x => { if (x._id === e.id) return; x._id = e.id; x.replaceChildren(h('button.tale2', { onclick: () => { if (Free.read(e.id)) tell(e, shelf.id); } }, h('img', { src: e.image ? `${BASE}img/lore/${e.image}.webp` : `${BASE}img/${artOf(e, shelf.id)}.webp`, alt: '', loading: 'lazy' }), h('span', eye("Tonight's story"), h('b', e.title), h('small', e.hook)))); });
+    at.forEach(x => { if (x._id === e.id) return; x._id = e.id; x.replaceChildren(h('button.tale2', { onclick: () => { if (Free.read(e.id)) tell(e, shelf.id); } }, h('img', { src: picture(e, shelf.id) || `${BASE}img/${artOf(e, shelf.id)}.webp`, alt: '', loading: 'lazy' }), h('span', eye("Tonight's story"), h('b', e.title), h('small', e.hook)))); });
   }
   addEventListener('bodylore', tonightStory); tonightStory();
   async function tell(e, shelf) {
     const L = await library(), pic = e.image && L.images[e.image], who = guideOf(artOf(e, shelf)), note = (t, s) => h('p.note1', h('b', t), h('br'), s), done = () => stage.leave();
-    stage.show(h('article.page1', h('div.bar', eye(L.kinds[e.kind]), pill('Done', done)), pic ? [h('img.painting', { src: `${BASE}img/lore/${e.image}.webp`, alt: pic.title }), h('p.small', link(pic.title, pic.commons), `, ${pic.artist}, ${pic.date}${pic.where && pic.where !== 'Private collection' ? ', ' + pic.where : ''}. Detail. Public domain.`)] : h('div.who1', face(who.id, 84), h('p.small', link(who.credit, who.art), '. Detail. Public domain.')), eye(e.era), h('h2', e.title), h('p.hook', e.hook), e.body.map(t => h('p', t)), note('Myth or history?', e.verdict), e.figures.length ? note('Who is in it', e.figures.join(', ')) : null, h('h2.h3', 'Where it was written'), e.sourceTexts.length ? e.sourceTexts.map(t => h('p.src', h('b', t.author + ', ', h('i', t.work), t.passage ? ' ' + t.passage : ''), h('br'), h('small', `${t.language} · ${t.date}`))) : h('p', 'Modern history. The reading links are below.'), note('Tell a friend', e.guruLine), share('Share this fact', e.guruLine + ' (from BodyLore)'), h('h2.h3', 'Read more'), h('p.links', e.sources.map(s => s.url ? link(s.label, s.url) : h('span', s.label))), h('p.small', L.disclaimer), pill('Done', done)), { tone: 'paper' });
+    stage.show(h('article.page1', h('div.bar', eye(L.kinds[e.kind]), pill('Done', done)), pic ? [h('img.painting', { src: `${BASE}img/lore/${e.image}.webp`, alt: pic.title }), h('p.small', link(pic.title, pic.commons), `, ${pic.artist}, ${pic.date}${pic.where && pic.where !== 'Private collection' ? ', ' + pic.where : ''}. Detail. Public domain.`)] : W.stories[e.id] ? [h('img.painting', { src: picture(e, shelf), alt: W.art[W.stories[e.id]].title }), credited(W.art[W.stories[e.id]])] : h('div.who1', face(who.id, 84), h('p.small', link(who.credit, who.art), '. Detail. Public domain.')), eye(e.era), h('h2', e.title), h('p.hook', e.hook), e.body.map(t => h('p', t)), note('Myth or history?', e.verdict), e.figures.length ? note('Who is in it', e.figures.join(', ')) : null, h('h2.h3', 'Where it was written'), e.sourceTexts.length ? e.sourceTexts.map(t => h('p.src', h('b', t.author + ', ', h('i', t.work), t.passage ? ' ' + t.passage : ''), h('br'), h('small', `${t.language} · ${t.date}`))) : h('p', 'Modern history. The reading links are below.'), note('Tell a friend', e.guruLine), share('Share this fact', e.guruLine + ' (from BodyLore)'), h('h2.h3', 'Read more'), h('p.links', e.sources.map(s => s.url ? link(s.label, s.url) : h('span', s.label))), h('p.small', L.disclaimer), pill('Done', done)), { tone: 'paper' });
   }
 
   /* ---- What we remember: the answers, the sources, Plus and a clean start ---- */
@@ -406,7 +441,7 @@
     const entry = (n, t, u) => h('p.small', h('b', n), h('br'), t, u ? [' ', link(new URL(u).host.replace('www.', ''), u)] : null), seen = new Set(), all = C.halls.flatMap(x => x.arts).flatMap(a => a.sources).filter(s => !seen.has(s[1]) && seen.add(s[1]));
     el.replaceChildren(h('div.scroller.stack', questions(),
       fold('Crossroads: where this knowledge comes from', entry('Wikipedia', 'Further reading at the end of most Lore Library stories. Text under CC BY-SA 4.0.', 'https://en.wikipedia.org'), entry('Theoi Greek Mythology', 'Further reading for some of the gods and their cults in the Lore Library.', 'https://www.theoi.com'), entry('UNESCO Intangible Cultural Heritage', 'Further reading on the zurkhaneh rituals and the Mediterranean diet.', 'https://ich.unesco.org'), entry('Your browser', 'If you use a microphone button, your browser turns what you say into words. Some browsers send the sound to their own service, such as Google or Apple, to do that. BodyLore only gets the words.'), entry('Ancient and classic texts', 'Homer, Pausanias, Plutarch, Ovid and other old writers. Each Lore Library story names the book and passage it comes from.'), entry('2024 Adult Compendium of Physical Activities', 'The energy each kind of exercise uses, for the Body Log.', 'https://pacompendium.com/conditioning-exercise'), entry('The Mifflin-St Jeor equation', 'The resting calorie estimate in the Body Log (Mifflin and St Jeor, 1990).', 'https://pubmed.ncbi.nlm.nih.gov/2305711/'), entry('Wikimedia Commons', 'The seven coach portraits and the Lore Library paintings and photographs. Public domain (PD-Art and PD-old).', 'https://commons.wikimedia.org'), entry("The coach's notes", 'Your coach answers questions only from these pages.'), h('p.links', [...new Map(C.notes.map(n => [n.source.url, n.source])).values()].map(s => link(s.title, s.url))), h('p.small', h('b', 'Practice guides'), h('br'), 'The breathing, yoga, tai chi and qigong practices follow these guides from the VA, NIH, NHS, MedlinePlus, Wikipedia and others.'), h('p.links', all.map(s => link(s[0], s[1])))),
-      fold('About the artwork', C.guides.map(g => h('div.who1', face(g.id, 36, 8), h('p.small', h('b', `${g.name} · ${g.domain}`), h('br'), link(g.credit, g.art)))), h('p.small', 'All seven are public-domain works, from Wikimedia Commons.')),
+      fold('About the artwork', C.guides.map(g => h('div.who1', face(g.id, 36, 8), h('p.small', h('b', `${g.name} · ${g.domain}`), h('br'), link(g.credit, g.art)))), h('p.small', 'All seven are public-domain works, from Wikimedia Commons.'), h('div.artlist', Object.values(W.art).map(credited))),
       Free.selling() ? fold('BodyLore Plus', h('p.small', Free.member() ? "You're a member. Thank you for keeping BodyLore going." : Free.day + ' Plus lifts every limit.'), Free.member() ? link('Manage or cancel', LorePlus.manage) : pill('See BodyLore Plus', Free.show)) : null, h('p.small', medical), wipe));
   };
   P.tell = tell; P.stage = stage; P.announce = announce;
