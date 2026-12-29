@@ -9,7 +9,7 @@ description: "BrunchLore privacy policy: the site does not use cookies, analytic
 
 # Privacy policy
 
-*Last updated December 28, 2026*
+*Last updated December 29, 2026*
 
 This one policy covers the BrunchLore website and every app published under BrunchLore. Each app has its own section, so you can go straight to the one you use.
 
@@ -128,7 +128,7 @@ Nothing your family writes. BowerLore fetches new lore, state-standards links an
 
 The Outside today card in YardLore never asks for your location. If you already allowed location, or typed a town or ZIP code, it sends only a rough spot (rounded to about a kilometre) to Apple Weather to get the weather. Nothing else about your family goes with it. Apple Weather is run by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
 
-Game Center is optional. If you are signed in to Apple's Game Center, the achievements you earn (such as a first passport stamp) and two totals, how many nature journal pages you have and how many species you have seen, go to Game Center, where other players can see leaderboard scores with your Game Center nickname. Names, grades and anything your family wrote are never sent there. Game Center is run by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
+Game Center is optional. If you are signed in to Apple's Game Center, the achievements you earn (such as a first passport stamp) and two totals, how many nature journal pages you have (or on how many different days you made them, depending on the version) and how many species you have seen, go to Game Center, where other players can see leaderboard scores with your Game Center nickname. Names, grades and anything your family wrote are never sent there. Game Center is run by Apple under [Apple's privacy policy](https://www.apple.com/legal/privacy/).
 
 BowerLore Plus is an optional subscription. In the app it is sold by Apple through the App Store. Apple handles the payment and your Apple Account, so we never see your payment details. On the web it is bought through Stripe, as [Plus on the web](#web-plans) explains.
 
