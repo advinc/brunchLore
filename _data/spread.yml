@@ -145,7 +145,12 @@
   icon_dark: /assets/spread/bironylore-dark.png   # shown when the reader's device is in dark mode
   blurb: "Oh, the irony"
   url: /bironylore/
-  status: app_soon
+  status: live
+  buttons:
+    - label: App Store
+      url: https://apps.apple.com/us/app/bironylore/id6852321989
+    - label: Android + Chromebook
+      url: /bironylore/
 - id: brothlore
   kind: lore
   name: BrothLore
@@ -179,8 +184,13 @@
   icon: /assets/spread/beforelore.png
   icon_dark: /assets/spread/beforelore-dark.png   # shown when the reader's device is in dark mode
   blurb: "From Talk to Table"
-  url: ""            # its page is not up yet: add the address and set status app_soon when it is
-  status: soon
+  url: /beforelore/
+  status: live
+  buttons:
+    - label: App Store
+      url: https://apps.apple.com/us/app/beforelore/id6852641988
+    - label: Android + Chromebook
+      url: /beforelore/
 - id: brunchlore-iphone
   kind: brunchlore
   name: BrunchLore

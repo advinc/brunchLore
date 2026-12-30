@@ -6,8 +6,7 @@
 <title>BeforeLore: From Talk to Table</title>
 <meta name="description" content="A general project planning app that helps you organize your life and your work. Start from the big day and work back. BeforeLore works right in your browser on a phone, a tablet or a computer. It does not show ads, and it does not have an account to sign in to.">
 <meta name="referrer" content="no-referrer"><meta name="text-scale" content="scale">
-<!-- Not announced yet: not linked from other pages, not in the sitemap, not in search. -->
-<meta name="robots" content="noindex">
+<meta name="apple-itunes-app" content="app-id=6852641988">
 <link rel="canonical" href="https://brunchlore.com/beforelore/">
 <meta property="og:site_name" content="BrunchLore"><meta property="og:type" content="website"><meta property="og:url" content="https://brunchlore.com/beforelore/">
 <meta property="og:title" content="BeforeLore"><meta property="og:description" content="A general project planning app that helps you organize your life and your work. Start from the big day and work back."><meta property="og:image" content="https://brunchlore.com/beforelore/img/icon-512.png">
@@ -1093,8 +1092,8 @@ const howTo=()=>onIOS?`<ol><li>${onSafari?'Tap the Share button':'Open this page
 const SAFE=()=>onIOS?' Safari can clear the saved work of a website you have not used for a week. A copy on your Home Screen is not cleared that way.':onSafari?' Safari can clear the saved work of a website you have not used for a week, so export a copy now and then.':'';
 DO.install=async()=>{if(offer){const o=offer;offer=null;try{o.prompt();await o.userChoice}catch(e){}return foot()}
  $('dlg').innerHTML=`<h2 id="dt">Keep BeforeLore with your apps</h2><p style="margin:10px 0">It opens from its own icon, fills the screen and works offline.${SAFE()}</p>${howTo()}<div class="row" style="margin-top:16px"><button class="go" data-close>Close</button></div>`;pop()};
-const foot_=foot;foot=function(){foot_();const bar=$('site').querySelector('div');$('site').classList.toggle('can',!installed());if(!installed())bar.querySelector('a').insertAdjacentHTML('afterend','<button class="ins" data-do="install">Install</button>');bar.querySelector('.look').innerHTML=['classic','compact'].map(v=>`<button data-do="${v}" aria-pressed="${lookV===v}">${v==='classic'?'Classic':'Compact'}</button>`).join('');
- $('foot').innerHTML=`<p><b>All of BeforeLore works right here in your browser.</b> What you write stays in this browser on this device, and BeforeLore does not have an account to sign in to.${SAFE()} <a href="support/">Help</a> · <a href="privacy/">Privacy</a> · part of <a href="https://brunchlore.com/">BrunchLore</a></p>`};
+const foot_=foot;foot=function(){foot_();const bar=$('site').querySelector('div');$('site').classList.toggle('can',!installed());bar.querySelector('a').insertAdjacentHTML('afterend','<a class="ins" href="https://apps.apple.com/us/app/beforelore/id6852641988" rel="noopener">App Store</a>'+(installed()?'':'<button class="ins" data-do="install">Install</button>'));bar.querySelector('.look').innerHTML=['classic','compact'].map(v=>`<button data-do="${v}" aria-pressed="${lookV===v}">${v==='classic'?'Classic':'Compact'}</button>`).join('');
+ $('foot').innerHTML=`<p><b><a href="https://apps.apple.com/us/app/beforelore/id6852641988" rel="noopener">Get BeforeLore on the App Store</a>.</b> <b>All of BeforeLore works right here in your browser.</b> What you write stays in this browser on this device, and BeforeLore does not have an account to sign in to.${SAFE()} <a href="support/">Help</a> · <a href="privacy/">Privacy</a> · part of <a href="https://brunchlore.com/">BrunchLore</a></p>`};
 
 /* The two views, Classic and Compact, are in the app's page. Here the choice is kept in lore.view, like on the other Lore sites, and a look saved with someone's projects is left alone. */
 look=function(v){try{if(v)localStorage.setItem('lore.view',v);v||=localStorage.getItem('lore.view')}catch(e){}lookV=v==='compact'?'compact':'classic';document.documentElement.dataset.look='steps';document.documentElement.dataset.view=lookV;foot()};
