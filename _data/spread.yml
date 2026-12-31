@@ -191,6 +191,22 @@
       url: https://apps.apple.com/us/app/beforelore/id6852641988
     - label: Android + Chromebook
       url: /beforelore/
+- id: blotlore
+  kind: lore
+  name: BlotLore
+  emoji: "🖋️"
+  color: "#D8B98A"
+  accent: "#2B2622"
+  icon: /assets/spread/blotlore.png
+  blurb: "To Edit or Not to Edit."
+  url: /blotlore/
+  status: live
+  button_color: "#D8B98A"   # website menu only: dark accent would hide button text
+  buttons:
+    - label: App Store
+      url: https://apps.apple.com/us/app/blotlore/id6852873074
+    - label: Android + Chromebook
+      url: /blotlore/
 - id: brunchlore-iphone
   kind: brunchlore
   name: BrunchLore
