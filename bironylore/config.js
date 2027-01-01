@@ -6,7 +6,7 @@ const BOARD = {
   read: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSnsFcV6PkM5S1bQuzjiQQvsorBQRdiiBa7OD2MgKZpEZrQdjA8uPZpVi3-I8AD4eZM3WLIT-JmI47_/pub?gid=393083635&single=true&output=csv",
 };
 // On the website and in the Chrome extension.
-export const board = location.hostname === "brunchlore.com" || location.protocol === "chrome-extension:" ? BOARD : null;
+export const board = location.hostname === "brunchlore.com" || location.protocol === "chrome-extension:" ? null : null;
 
 // The iPhone, iPad and Mac app keeps its own copy, so it works with no connection.
 export const feed = globalThis.ironyApp ? "/feed.json" : "https://brunchlore.com/feed.json";
