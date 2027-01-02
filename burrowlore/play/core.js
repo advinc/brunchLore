@@ -2,7 +2,7 @@
 // Rooms are the .pop sheets with data-play. The room's script and the words are fetched the first time it opens.
 // Everything a child makes or wins is kept in this browser (localStorage), and nothing is sent anywhere.
 (() => {
-  const BASE = new URL('..', document.currentScript.src).href, V = '?v=1';
+  const BASE = new URL('..', document.currentScript.src).href, V = '?v=2';
   const FILES = { little: 'letters numbers shapes guess rhymes trace mix stickers experiments make idea play kick-the-can simon-says i-see-something story-in-turns', earth: 'earth', sky: 'name-it stars planets moon-phases', music: 'music instrument listen music-lore meet-instruments homemade theory', night: 'stories night-sounds', big: 'big-kids journal sudoku balloon code wordsearch picture maze tower solitaire quizzes deeper notebook reading game-maker', boards: 'chess checkers mancala' };
   const fileOf = {}; for (const f in FILES) FILES[f].split(' ').forEach(r => fileOf[r] = f);
   const rooms = {}, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
