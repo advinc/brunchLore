@@ -142,14 +142,15 @@
 
   /* ---------- Garden ---------- */
   const ready = () => plants.some(p => p.check && p.check.score < 75) && !F;
-  const guideOf = p => { const g = byId(p.g); if (!g && !p.check) return null; const f = g && full1(g.id); return { water: g ? g.water : 3, harvest: g ? g.harvest : 0, grow: f && f.sections.grow, symptoms: F && F.symptoms }; };
+  const guideOf = p => { const g = byId(p.g); if (!g && !p.check) return null; const f = g && full1(g.id); return { water: g ? g.water : 3, harvest: g ? g.harvest : 0, grow: f && f.sections.grow, idr: f && f.sections.idr, symptoms: F && F.symptoms }; };
   const tasksNow = () => C.tasks(plants, logs, guideOf, metric());
   const dayNo = () => C.since('1970-01-01', C.today());
   const tryThese = n => { const have = new Set(plants.map(p => p.g)), pool = G.plants.filter(p => !have.has(p.id)), out = []; for (let i = 0; out.length < Math.min(n, pool.length) && i < 300; i++) { const p = pool[(dayNo() * 11 + i * 17) % pool.length]; if (!out.includes(p)) out.push(p); } return out; };
   const taskRow = (t, i) => {
-    const one = t.kind === 'water' || t.kind === 'harvest', words = `<span class="tx"><b>${esc(t.title)}</b><small>${esc(t.why)}</small></span>`, dot = `<span class="tick">${ic('check')}</span>`;
+    const one = t.kind === 'water' || t.kind === 'harvest' || t.kind === 'feed' || t.kind === 'pot', words = `<span class="tx"><b>${esc(t.title)}</b><small>${esc(t.why)}</small></span>`, dot = `<span class="tick">${ic('check')}</span>`;
     if (t.done) return `<li class="task done">${dot}${words}<span class="vh">Done</span></li>`;
-    return `<li class="task">${one ? `<button type="button" data-task="${t.kind}" data-id="${t.p.id}">${dot}${words}<span class="vh">Log it as done</span></button>` : `<a href="#/${t.kind === 'recheck' ? 'health' : 'mine'}/${t.p.id}">${dot}${words}${ic('right')}</a>`}</li>`;
+    const logKind = t.kind === 'feed' ? 'fertilizer' : t.kind === 'pot' ? 'repot' : t.kind;
+    return `<li class="task">${one ? `<button type="button" data-task="${logKind}" data-id="${t.p.id}">${dot}${words}<span class="vh">Log it as done</span></button>` : `<a href="#/${t.kind === 'recheck' ? 'health' : 'mine'}/${t.p.id}">${dot}${words}${ic('right')}</a>`}</li>`;
   };
   const plantCard = (p, tasks) => { const [t, tone] = C.status(p, tasks), g = byId(p.g); return `<li><a class="pcard" href="#/mine/${p.id}"><span class="pic">${face(p)}${p.check ? ring(p.check.score, true) : ''}</span>${pill(t, tone)}<b>${esc(p.name)}</b><i>${esc(p.sci || (g ? g.scientific : 'Not in the guide yet'))}</i></a></li>`; };
   const tryCard = p => `<li><a class="shot try" style="--sh:${HUES[p.category]}" href="#/add/${p.id}/try">${bg(`thumbs/photo-${p.id}.webp`)}<span class="tx"><b><span class="vh">Try growing </span>${esc(p.common)}</b><small>${esc(CATS[p.category])}</small></span></a></li>`;
@@ -285,7 +286,7 @@
     const none = `<p class="box">${esc(name)} isn’t in the free guide yet. The free guide covers ${G.plants.length} plants and grows with every update. <a href="#/edit/${own ? own.id : ''}">Choose the closest one under Edit</a>, or keep logging its care here.</p>`;
     const parts = { overview: () => overview(own, p, day), care: () => p ? care(own, p, day) : none, log: () => plantLog(own), learn: () => p ? learn(p) : none, market: () => p ? market(own, p) : none };
     app.innerHTML = `${top}${nav}${tab === 'log' ? '' : allBtn}<div class="cards">${parts[tab]()}</div>`;
-    if (tab === 'market' && p) wireMarket(own, p); if (tab === 'log') wireLog(own);
+    if (tab === 'market' && p) wireMarket(own, p); if (tab === 'log') wireLog(own); if (tab === 'care' && p) wireLightCheck(p);
   }
   const recoveryCard = own => {
     if (!own || !own.check || own.check.score >= 75) return ''; const g = full1(own.g), plan = C.recovery(own, g && g.sections.grow, F.symptoms); if (!plan) return '';
@@ -305,13 +306,68 @@
   const firstPick = d => !d ? '' : d < 365 ? `About day ${d} after planting` : `About ${many(Math.round(d / 365), 'year')} after planting`;
   const dxList = (dx, name) => dx.length ? dx.map(c => `<div class="item"><h3>${esc(c.cause)}</h3>${pill(`${c.likelihood} likelihood`, c.likelihood === 'high' ? 'bad' : c.likelihood === 'medium' ? 'warn' : '')}<p class="fine">${esc(c.symptom)}</p>${say2('Evidence', c.evidence)}<p><b>Fix:</b> ${esc(c.fix)}</p>${howLinks(c.fix, name)}${refLine(c)}</div>`).join('') : '<p>BloomLore didn’t find any discoloration or leaf problems.</p>';
 
+  function feedPotCard(own, p) {
+    const g = p.sections.grow, idr = p.sections.idr, mineLogs = own ? logs.filter(l => l.p === own.id) : [];
+    const plan = C.feeding(g && g.fertilizer);
+    const fmtDue = d => d <= C.today() ? 'Due now' : C.short(d);
+    let feedLine = '';
+    if (own) {
+      const fDue = C.feedDue(own, mineLogs, g, C.today());
+      const lastFed = mineLogs.filter(l => l.t === 'fertilizer').reduce((m, l) => l.d > m ? l.d : m, '');
+      if (own.check && own.check.score < 60) feedLine = say2('Next feeding', 'Wait until this plant looks better');
+      else if (fDue) feedLine = say2('Next feeding', fmtDue(fDue));
+      else if (plan.kind === 'byNeed') feedLine = '<p>Feeding depends on a soil test for this plant, so BloomLore does not set a feeding reminder.</p>';
+      else feedLine = say2('Next feeding', 'Done for this season');
+      if (lastFed) feedLine += say2('Last fed', C.long(lastFed));
+      feedLine += `<div class="btns"><button type="button" class="soft" data-feed-log="${own.id}">${ic('fertilizer')}I fed it today</button></div>`;
+    }
+    let potBlock = '';
+    if (own && C.inPot(own)) {
+      const pDue = C.potDue(own, mineLogs, idr, C.today());
+      potBlock = `<hr>${pDue ? say2('Next pot check', fmtDue(pDue)) : ''}${ul(['Look for roots coming out of the drainage holes, or a plant that wilts soon after watering.', 'If the roots fill the pot, choose one 1 or 2 inches wider.', 'Spring and early summer are the best times, while the plant is growing.'])}<div class="btns"><button type="button" class="soft" data-pot-ok="${own.id}">Checked, still fits</button><button type="button" class="soft" data-pot-repot="${own.id}">Repotted today</button></div>`;
+    }
+    if (!own) return '';
+    return card('Feeding and pot', feedLine + potBlock + note('Feeding rests in winter for indoor plants and while a plant is recovering.'), { id: 'feedpot' });
+  }
+
+  function lightCheckBox(p) {
+    const li = p.sections.grow.light || {}, noteTxt = [li.type, li.hours].filter(Boolean).join('. ');
+    return `<div class="lightcheck" data-light-note="${esc(noteTxt)}"><h3>Check this spot’s light</h3><p class="fine">Pick a photo you took right where the plant stands (flash off). BloomLore reads only the camera’s exposure settings and works out an estimate in lux and foot-candles. The photo is never kept or sent.</p><label class="soft filebtn">${ic('camera')}<span>Choose a photo to check light</span><input type="file" id="lcFile" accept="image/*" class="vh"></label><div id="lcOut" role="status" aria-live="polite"></div><details class="ref many"><summary>Or pick the light in words</summary><div class="btns" id="lcWords">${C.LIGHT_LEVELS.map(lv => `<button type="button" class="soft" data-lc-level="${lv.id}">${esc(lv.name)}</button>`).join('')}</div></details><p class="fine">Estimate only, not a light meter (formula: 250 &times; f-number&sup2; &divide; (seconds &times; ISO), adjusted for exposure bias). Sources: University of Maryland Extension, University of Florida IFAS.</p></div>`;
+  }
+  function wireLightCheck(p) {
+    const box = $('.lightcheck', app); if (!box) return;
+    const out = $('#lcOut', box), noteTxt = box.dataset.lightNote || '';
+    const showLevel = (lv, wordsLine) => {
+      const verdict = C.lightVerdict(lv, noteTxt);
+      out.innerHTML = `<div class="box"><p><b>${esc(lv.name)}</b>${wordsLine ? ' · ' + esc(wordsLine) : ''}</p><p>${esc(lv.usual)}</p>${verdict ? `<p><b>For this plant:</b> ${esc(verdict)}</p>` : ''}</div>`;
+    };
+    const fileInput = $('#lcFile', box);
+    if (fileInput) fileInput.addEventListener('change', async e => {
+      const f = e.target.files[0]; if (!f) return; e.target.value = '';
+      try {
+        const res = C.readExifLux(await f.arrayBuffer());
+        if (res.error === 'flash') { out.innerHTML = '<p class="box">That photo used the flash, which changes the light reading. Turn the flash off and take another photo, or pick the light in words below.</p>'; return; }
+        if (res.error) { out.innerHTML = '<p class="box">That photo’s camera settings could not be read. Some phones remove those settings when you choose a photo. Pick the light in words below instead.</p>'; const d = $('details', box); if (d) d.open = true; return; }
+        showLevel(res.level, C.lightWords(res.lux));
+      } catch (err) {
+        out.innerHTML = '<p class="box">That photo’s camera settings could not be read. Pick the light in words below instead.</p>';
+      }
+    });
+    box.addEventListener('click', e => {
+      const b = e.target.closest('[data-lc-level]'); if (!b) return;
+      const lv = C.LIGHT_LEVELS.find(x => x.id === b.dataset.lcLevel);
+      if (lv) showLevel(lv, '');
+    });
+  }
+
   function care(own, p, day) {
     const g = p.sections.grow, w = g.water, li = g.light, so = g.soil, te = g.temperature || {}, pr = g.projection || {}, hv = g.harvest, co = g.companions, nm = own ? own.name : p.common, m = metric();
     const curve = (pr.curve || []).filter(c => isFinite(c.day) && isFinite(c.height)).map(c => [+c.day, +c.height]), last = curve.length ? curve[curve.length - 1] : null, unit = pr.unit === 'in' ? 'inches' : pr.unit || '';
     const first = hv.firstDay ? own && own.on ? `Day ${hv.firstDay} · ${C.long(C.add(own.on, hv.firstDay))}` : firstPick(hv.firstDay) : '', end = Math.max(1, day || 0, ...(g.timeline || []).map(x => x.endDay));
     const pals = list => list.map(c => `<li><p><b>${esc(c.plant)}:</b> ${esc(c.why)}</p>${refLine(c)}</li>`).join('');
     return recoveryCard(own) + card('Water', facts(['Amount', w.amount], ['How often', w.frequency]) + (w.method ? `<p>${esc(w.method)}</p>` : '') + (own ? `<p class="box"><b>Based on your log:</b> ${esc(C.waterAdvice(own, logs, w.intervalDays || 3, m))}</p><p><a class="soft" href="#/log/${own.id}/water">${ic('plus')}Log a watering</a></p>` : '') + say2('Too much', w.signsOver) + say2('Too little', w.signsUnder), { open: !(own && own.check && own.check.score < 75) })
-      + card('Light, soil and temperature', facts(['Direct sun', li.hours], ['Light type', li.type], ['Soil pH', so.ph], ['N-P-K', so.npk], ['Ideal temperature', te.ideal], [te.max ? 'Min / max' : 'Lowest temperature', [te.min, te.max].filter(Boolean).join(' / ')]) + (own ? say2('Sun check', C.lightAdvice(own, logs, li.hours, m)) : '') + say2('Soil', [so.texture, so.amendments].filter(Boolean).join('. ')))
+      + feedPotCard(own, p)
+      + card('Light, soil and temperature', facts(['Direct sun', li.hours], ['Light type', li.type], ['Soil pH', so.ph], ['N-P-K', so.npk], ['Ideal temperature', te.ideal], [te.max ? 'Min / max' : 'Lowest temperature', [te.min, te.max].filter(Boolean).join(' / ')]) + (own ? say2('Sun check', C.lightAdvice(own, logs, li.hours, m)) : '') + lightCheckBox(p) + say2('Soil', [so.texture, so.amendments].filter(Boolean).join('. ')))
       + card('Grow it well', howList(g.maximize, nm) + say2('Feeding', g.fertilizer) + say2('Pruning', g.pruning))
       + card('Projected growth', facts(['Max height', pr.maxHeight ? `${pr.maxHeight} ${unit}` : ''], ['Max spread', pr.maxSpread ? `${pr.maxSpread} ${unit}` : ''], ['Days to maturity', pr.daysToMaturity]) + (curve.length > 1 ? line(curve, { now: day, label: `Projected height, from ${curve[0][1]} ${unit} on day ${curve[0][0]} to ${last[1]} ${unit} on day ${last[0]}${day != null && day <= last[0] ? `. Today is day ${day}` : ''}`, from: `day ${curve[0][0]}: ${curve[0][1]} ${unit}`, to: `day ${last[0]}: ${last[1]} ${unit}` }) : '') + (pr.assumptions ? note(pr.assumptions) : ''))
       + card('Harvest timing', facts(['First harvest', first], ['Window', hv.window], ['How often', hv.frequency], ['Expected yield', hv.yield]) + say2('Ready when', hv.signs) + say2('How', hv.method) + (first || hv.yield ? note('The first harvest day, how often to pick and the yield are BloomLore’s own estimates. Weather, variety and care change them.') : ''))
@@ -604,6 +660,9 @@
     else if ('sample' in d) sample();
     else if ('all' in d) { const open = b.getAttribute('aria-expanded') !== 'true'; byAll = true; if (open) $$('[data-reveal][aria-expanded=false]', app).forEach(x => fold(x, true)); foldsOf().forEach(x => { x.open = open; }); if (!open) $$('[data-reveal][aria-expanded=true]', app).forEach(x => fold(x, false)); syncAll(); tell(open ? 'Everything is open' : 'Everything is closed'); setTimeout(() => { byAll = false; }, 300); }
     else if ('reveal' in d) { const open = b.getAttribute('aria-expanded') !== 'true', list = b.previousElementSibling; fold(b, open); if (open) { const f = list.children[+d.reveal], t = f && (f.matches('a,summary') ? f : $('a,button,summary', f)); if (t) t.focus({ preventScroll: true }); pics.fill(); } else b.scrollIntoView({ block: 'center' }); }
+    else if (d.feedLog) { const p = mine(d.feedLog); if (!p || !mayLog()) return; if (addLog({ d: C.today(), p: p.id, t: 'fertilizer', n: 'Fed' })) { say('Feeding logged.'); route(true); const fp = document.getElementById('feedpot'); if (fp) fp.open = true; } }
+    else if (d.potOk) { const p = mine(d.potOk); if (!p || !mayLog()) return; if (addLog({ d: C.today(), p: p.id, t: 'repot', n: 'Checked the pot. The roots still have room.' })) { say('Pot check logged.'); route(true); const fp = document.getElementById('feedpot'); if (fp) fp.open = true; } }
+    else if (d.potRepot) { const p = mine(d.potRepot); if (!p || !mayLog()) return; if (addLog({ d: C.today(), p: p.id, t: 'repot', n: 'Repotted' })) { say('Repotting logged.'); route(true); const fp = document.getElementById('feedpot'); if (fp) fp.open = true; } }
     else if (d.task) { const p = mine(d.id); if (!p) return; if (!mayLog()) return; if (addLog({ d: C.today(), p: p.id, t: d.task, n: 'Logged from Today' })) { say(`${C.label(d.task)} logged for ${p.name}`); route(true); const n = $('.task button,.task a') || $('h1'); n.focus({ preventScroll: true }); } }
     else if (d.del) sure('Delete this entry?', 'It is removed from this plant’s log.', 'Delete', () => { if (change(() => { logs = logs.filter(l => l.i !== d.del); })) { say('Entry deleted'); const id = $('#histcard') ? 'histcard' : 'allhist'; route(true); const h = document.getElementById(id); if (h) { h.open = true; $('summary', h).focus(); } } });
     else if (d.gone) { const p = mine(d.gone); if (p) sure(`Delete ${p.name}?`, 'Its photo and health history are removed. Its care log stays in your Log.', 'Delete plant', () => { if (change(() => { plants = plants.filter(x => x.id !== p.id); })) { pics.del(p.id).catch(() => { }); say(`${p.name} was deleted`); swap('#/today'); } }); }
