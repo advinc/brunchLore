@@ -39,6 +39,15 @@ FROM = {
     "bonelore": people,
 }
 
+# Where each item came from, shown beside its maker.
+SOURCES = {"commons.wikimedia.org": "Wikimedia Commons", "flickr.com": "Flickr", "inaturalist.org": "iNaturalist", "metmuseum.org": "The Met",
+           "artic.edu": "Art Institute of Chicago", "clevelandart.org": "Cleveland Museum of Art", "lacma.org": "LACMA", "nasa.gov": "NASA",
+           "rawpixel.com": "rawpixel", "nps.gov": "National Park Service", "github.com": "GitHub", "gutenberg.org": "Project Gutenberg"}
+def source(url, by):
+    host = urllib.parse.urlparse(url).netloc.lower()
+    found = next((n for h, n in SOURCES.items() if host == h or host.endswith("." + h)), "")
+    return "" if found and found.lower() in by.lower() else found
+
 def tidy(row):
     title, by, lic, url = (html.unescape(str(x)).strip() for x in row)
     title = re.sub(r"\.(jpe?g|png|webp|svg)$", "", title, flags=re.I).replace("_", " ")
@@ -46,7 +55,7 @@ def tidy(row):
     by = re.sub(r"^photo by ", "", by)
     if len(by) > 90: by = by[:90].rsplit(" ", 1)[0].rstrip(",;") + "…"
     assert title and lic and url.startswith("http"), row
-    return {"title": title, "by": by, "license": lic, "url": url}
+    return {"title": title, "by": by, "license": lic, "from": source(url, by), "url": url}
 
 def main():
     more = load("hosting/credits-more.json")
