@@ -1,0 +1,24 @@
+/* The credits page: one row of apps, then one folded list for each. */
+.cr-row { display: flex; gap: 10px; margin: 14px -20px 6px; padding: 4px 20px 10px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 20px; scrollbar-width: thin; }
+.cr-row a { position: relative; flex: 0 0 auto; width: 10rem; aspect-ratio: 3 / 2; border-radius: 14px; overflow: hidden; scroll-snap-align: start; text-decoration: none; background: #121417; }
+.cr-row img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cr-row b { position: absolute; inset: auto 0 0; padding: 26px 10px 8px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.62) 45%, rgba(0,0,0,.86)); }
+.cr-row a:focus-visible, .cr-app summary:focus-visible, .cr-all button:focus-visible { outline: 3px solid var(--card); outline-offset: 2px; }
+.cr-all { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin: 6px 0 10px; }
+.cr-all button { min-height: 44px; padding: 0 16px; border: 1.5px solid currentColor; border-radius: 22px; background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.cr-app { border: 1.5px solid var(--line); border-radius: 14px; margin: 8px 0; scroll-margin-top: 12px; }
+.cr-app summary { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 6px 14px 6px 8px; cursor: pointer; list-style: none; }
+.cr-app summary::-webkit-details-marker { display: none; }
+.cr-app summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-left: auto; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.cr-app[open] summary::after { transform: rotate(-135deg); }
+.cr-app summary img { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.cr-app summary span { min-width: 0; } .cr-app summary b, .cr-app summary small { display: block; }
+.cr-app small, .cr-in li span { color: var(--muted); }
+.cr-in { max-height: 60vh; overflow-y: auto; padding: 0 14px 12px; border-top: 1.5px solid var(--line); scrollbar-width: thin; overscroll-behavior-y: auto; }
+.cr .cr-in h2 { font-size: 1.05rem; margin: 14px 0 4px; }
+.cr-in ul { list-style: none; margin: 0; padding: 0; }
+.cr-in li { padding: 7px 0; border-bottom: 1px solid var(--line); line-height: 1.4; content-visibility: auto; contain-intrinsic-size: auto 52px; }
+.cr-in li:last-child { border-bottom: 0; } .cr-in li > span { display: block; font-size: .9rem; }
+@media (min-width: 760px) { .cr-in ul { columns: 2; column-gap: 28px; } .cr-in li { break-inside: avoid; } }
+@media (prefers-contrast: more) { .cr-row b { background: #000; padding-top: 8px; } .cr-row a, .cr-app { border: 2px solid currentColor; } }
+@media print { .cr-row, .cr-all { display: none; } .cr-in { max-height: none; } }
