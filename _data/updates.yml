@@ -2,6 +2,12 @@
 # done: only things people can use now. next: what is being worked on, without dates or promises.
 # Leave out apps that are not public yet, prices, and anything still being decided.
 done:
+  - { date: 2026-12-31, name: BleepLore, what: "Version 1.0.2 of the app is out. Pick a Mild, Standard or Strict word list, add your own words in the app, and swap words as you type.", url: "https://apps.apple.com/us/app/bleeplore/id6850870657" }
+  - { date: 2026-12-30, name: BlotLore, what: "The app is out for iPhone and iPad. It finds spelling, grammar and title mistakes and tells you why.", url: "https://apps.apple.com/us/app/blotlore/id6852873074" }
+  - { date: 2026-12-30, name: BeforeLore, what: "The project planning app is out for iPhone, iPad and Apple Watch.", url: "https://apps.apple.com/us/app/beforelore/id6852641988" }
+  - { date: 2026-12-30, name: "b’ironyLore", what: "The app is out for iPhone, iPad and Apple Watch. Say what’s ironic, and it answers with a true story.", url: "https://apps.apple.com/us/app/bironylore/id6852321989" }
+  - { date: 2026-12-29, name: BrunchLore, what: "Version 1.7 of the app is out. Listen to any card, or read it in another language.", url: "https://apps.apple.com/us/app/brunchlore/id6847823691" }
+  - { date: 2026-12-29, name: BoneLore, what: "Version 1.3 of the app is out, with better answers in Solve.", url: "https://apps.apple.com/us/app/bonelore/id6848616966" }
   - { date: 2026-12-27, name: BleepLore, what: "The Chrome extension is out, free. It bleeps curse words on websites and AI chats.", url: "https://chromewebstore.google.com/detail/bleeplore/ogkpjaglodihelodapadiifhphjelobh" }
   - { date: 2026-12-26, name: Every website, what: "Plus now comes in bundles that cover two or three websites at once.", url: /plus/ }
   - { date: 2026-12-26, name: BilkLore, what: "The app is out, free to download. It checks a name against US trademarks.", url: "https://apps.apple.com/us/app/bilklore/id6851873658" }
@@ -12,11 +18,11 @@ done:
   - { date: 2026-12-26, name: Every website, what: "Hundreds of new pages on plants, animals, recipes, exercises and more, and one page that lists every app.", url: /apps/ }
   - { date: 2026-12-24, name: BoneLore, what: "The math helper app is out, and it is free.", url: "https://apps.apple.com/us/app/bonelore/id6848616966" }
 next:
-  - { name: BrunchLore, what: "Speak instead of typing, a shorter page view, and a Mac version." }
+  - { name: BrunchLore, what: "A Mac version." }
   - { name: ButterLore, what: "Long lists that fold away." }
   - { name: BurrowLore, what: "New places to visit, such as the rainforest and the ocean, and a new Good night." }
   - { name: BloomLore, what: "Plant notes corrected and matched to their sources." }
   - { name: BackyardLore, what: "A field guide that folds into groups." }
   - { name: BodyLore, what: "A camera coach that is easier to find during a workout." }
   - { name: BowerLore, what: "Small fixes to typing, speaking and the weather." }
-  - { name: "b’ironyLore", what: "An app for iPhone, iPad, Mac and Apple Watch." }
+  - { name: "b’ironyLore", what: "Versions for Chrome, Canva, Adobe Express and Figma." }
