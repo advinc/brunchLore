@@ -48,6 +48,12 @@ def source(url, by):
     found = next((n for h, n in SOURCES.items() if host == h or host.endswith("." + h)), "")
     return "" if found and found.lower() in by.lower() else found
 
+# The maker's own page, where the link tells us which one it is. hosting/credits-makers.json adds more: {item link: maker's page}.
+MAKERS = load("hosting/credits-makers.json")
+def maker(url):
+    m = re.match(r"https://(?:www\.)?flickr\.com/photos/([^/]+)/", url)
+    return MAKERS.get(urllib.parse.unquote(url)) or (f"https://www.flickr.com/photos/{m[1]}/" if m else "")
+
 def tidy(row):
     title, by, lic, url = (html.unescape(str(x)).strip() for x in row)
     title = re.sub(r"\.(jpe?g|png|webp|svg)$", "", title, flags=re.I).replace("_", " ")
@@ -55,7 +61,7 @@ def tidy(row):
     by = re.sub(r"^photo by ", "", by)
     if len(by) > 90: by = by[:90].rsplit(" ", 1)[0].rstrip(",;") + "…"
     assert title and lic and url.startswith("http"), row
-    return {"title": title, "by": by, "license": lic, "from": source(url, by), "url": url}
+    return {"title": title, "by": by, "license": lic, "from": source(url, by), "maker": maker(url), "url": url}
 
 def main():
     more = load("hosting/credits-more.json")

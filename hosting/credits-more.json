@@ -254,11 +254,5 @@
    ["Yale Bright Star Catalogue, fifth edition", "Yale University Observatory", "Free with credit", "http://tdc-www.harvard.edu/catalogs/bsc5.html"],
    ["Kokoro, the reading voice", "hexgrad", "Apache 2.0", "https://huggingface.co/hexgrad/Kokoro-82M"]
   ]
- },
- "butterlore": {
-  "photos": [
-   ["Spring Rolls", "Donna Benjamin", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Spring_Rolls_(3357696061).jpg"],
-   ["Tacos al Pastor", "Matt Saunders", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Tacos-al-Pastor.jpg"]
-  ]
  }
 }
