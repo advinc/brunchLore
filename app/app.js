@@ -97,7 +97,198 @@
   }
   function actionsHTML(p) {
     return '<div class="actions"><button class="btn primary" data-share="' + esc(p.id) + '">Share</button>' +
-      '<button class="btn" data-save="' + esc(p.id) + '">' + (isSaved(p) ? "Saved \u2713" : "Save") + '</button></div>';
+      '<button class="btn" data-save="' + esc(p.id) + '">' + (isSaved(p) ? "Saved \u2713" : "Save") + '</button>' +
+      (hasLocalVoice() ? '<button class="btn" data-listen="' + esc(p.id) + '">' + (speakingId === p.id ? (speakPaused ? "Continue" : "Pause") : "Listen") + '</button>' +
+        (speakingId === p.id ? '<button class="btn" data-stop-listen="1">Stop</button>' : '') : '') +
+      '</div>';
+  }
+
+  // ---------- Listen (device local voices only) & Translate (Chrome on-device Translator or browser hint) ----------
+  var speakingId = null, speakPaused = false, translatedCard = null;
+  function localVoices() {
+    if (!("speechSynthesis" in window)) return [];
+    return (speechSynthesis.getVoices() || []).filter(function (v) { return v.localService === true; });
+  }
+  function hasLocalVoice() { return localVoices().length > 0; }
+  if ("speechSynthesis" in window && "onvoiceschanged" in speechSynthesis) {
+    speechSynthesis.onvoiceschanged = function () { if (loaded) render(); };
+  }
+  function cardScript(p) {
+    var d = document.createElement("div"); d.innerHTML = p.html || "";
+    var parts = [p.title];
+    var paras = Array.prototype.slice.call(d.querySelectorAll("p, li")).map(function (n) { return (n.textContent || "").trim(); }).filter(Boolean);
+    if (paras.length) parts = parts.concat(paras); else if (p.summary) parts.push(p.summary);
+    if (p.starter) parts.push("Conversation starter. " + p.starter);
+    return parts.map(function (s) { s = s.replace(/\u2022\s*/g, "").trim(); return /[.!?"\u201D]$/.test(s) ? s : s + "."; }).join("\n");
+  }
+  function stopSpeaking(redraw) {
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    var was = speakingId !== null;
+    speakingId = null; speakPaused = false;
+    if (redraw && was) render();
+  }
+  function toggleListen(p) {
+    var vs = localVoices(); if (!vs.length || !p) return;
+    if (speakingId === p.id && !speakPaused) { speechSynthesis.pause(); speakPaused = true; render(); return; }
+    if (speakingId === p.id && speakPaused) { speechSynthesis.resume(); speakPaused = false; render(); return; }
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(cardScript(p));
+    var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+    try { u.voice = vs.find(function (v) { return (v.lang || "").toLowerCase().indexOf(lang) === 0; }) || vs[0]; } catch (e) {}
+    speakingId = p.id; speakPaused = false;
+    u.onend = u.onerror = function () { if (speakingId === p.id) { speakingId = null; speakPaused = false; render(); } };
+    speechSynthesis.speak(u);
+    render();
+  }
+  window.addEventListener("pagehide", function () { stopSpeaking(false); });
+
+  var TR_LANGS = [["es", "Spanish"], ["fr", "French"], ["de", "German"], ["it", "Italian"], ["pt", "Portuguese"], ["ja", "Japanese"], ["ko", "Korean"], ["zh", "Chinese"]];
+  function builtinTranslator() {
+    if ("Translator" in self && typeof self.Translator.create === "function") return self.Translator;
+    if (self.ai && self.ai.translator && typeof self.ai.translator.create === "function") return self.ai.translator;
+    return null;
+  }
+  function translateHTML(p) {
+    var api = builtinTranslator();
+    if (!api) {
+      return '<div class="read-tools"><p class="tr-note">To read in another language, use your browser\u2019s Translate button in the address bar or menu. Nothing is sent by BrunchLore.</p></div>';
+    }
+    var cur = translatedCard && translatedCard.id === p.id ? translatedCard : null;
+    return '<div class="read-tools"><div class="read-row"><select class="tr-sel" id="trLang" aria-label="Language for translation">' +
+      TR_LANGS.map(function (l) { return '<option value="' + l[0] + '"' + (cur && cur.lang === l[0] ? ' selected' : '') + '>' + esc(l[1]) + '</option>'; }).join("") +
+      '</select><button class="btn" data-translate="' + esc(p.id) + '">Translate on this device</button>' +
+      (cur ? '<button class="btn" data-translate-reset="1">Show original</button>' : '') +
+      '</div><p class="tr-status" id="trStatus" role="status" aria-live="polite">' + esc(cur ? cur.status : "") + '</p></div>';
+  }
+  async function runTranslate(p) {
+    var api = builtinTranslator(), sel = document.getElementById("trLang"), st = document.getElementById("trStatus");
+    if (!api || !sel || !p) return;
+    var lang = sel.value, label = sel.options[sel.selectedIndex].text;
+    if (st) st.textContent = "Getting on-device translation ready\u2026";
+    try {
+      var tr = await api.create({
+        sourceLanguage: "en",
+        targetLanguage: lang,
+        monitor: function (m) {
+          if (m && m.addEventListener) m.addEventListener("downloadprogress", function (e) {
+            var pct = e && e.loaded != null && e.total ? Math.round(e.loaded / e.total * 100) : Math.round((e.loaded || 0) * 100);
+            if (st) st.textContent = "Downloading language pack (" + pct + "%)\u2026";
+          });
+        }
+      });
+      var d = document.createElement("div"); d.innerHTML = p.html || "";
+      var paras = Array.prototype.slice.call(d.querySelectorAll("p, li")).map(function (n) { return (n.textContent || "").trim(); }).filter(Boolean);
+      if (!paras.length && p.summary) paras = [p.summary];
+      var outTitle = await tr.translate(p.title);
+      var outParas = [];
+      for (var k = 0; k < paras.length; k++) outParas.push(await tr.translate(paras[k]));
+      var outStarter = p.starter ? await tr.translate(p.starter) : "";
+      translatedCard = { id: p.id, lang: lang, title: outTitle, paras: outParas, starter: outStarter, status: "Translated on this device into " + label + "." };
+      render();
+    } catch (e) {
+      if (st) st.textContent = "Built-in translation could not start here. Use your browser\u2019s Translate button instead.";
+    }
+  }
+
+  // ---------- Ask BrunchLore (reuses BackyardLore makeFinder over /feed.json) ----------
+  var ASK_SMALL = new Set("a about after come came often today all also am an and any are as at be because been before best but by can could did do doe does each for from get give go goe had ha have he her here him hi how i if in into is it its just know let like look made make many may me mean more most much my need of on or our out please say she should so some tell than that the their them then there these they thi those to up us use wa want was we were what when where which who why will with would you your explain happen thing kind".split(" "));
+  function askRoot(w) {
+    if (w.length > 4 && w.endsWith("ies")) return w.slice(0, -3) + "y";
+    if (w.length > 4 && w.endsWith("ves")) return w.slice(0, -3) + "f";
+    if (w.length > 4 && /(ches|shes|sses|xes)$/.test(w)) return w.slice(0, -2);
+    if (w.length > 2 && /[^s]s$/.test(w)) w = w.slice(0, -1);
+    var full = w.length;
+    if (w.length > 5 && w.endsWith("ing")) w = w.slice(0, -3); else if (w.length > 4 && w.endsWith("ed")) w = w.slice(0, -2);
+    if (w.length === 3 && full > 3 && /^[^aeiou][aeiou][^aeiouwxy]$/.test(w)) return w + "e";
+    return w.length > 4 && w.endsWith("e") ? w.slice(0, -1) : w;
+  }
+  function askWords(t) {
+    return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/['\u2019]s?\b/g, "")
+      .split(/[^a-z0-9]+/).filter(Boolean).map(askRoot).filter(function (w) { return !ASK_SMALL.has(w) && (w.length > 1 || /\d/.test(w)); });
+  }
+  function makeFinder(cards) {
+    var notes = [];
+    cards.forEach(function (p) {
+      var text = (p.body || p.summary || "").replace(/\s+([.,;:!?])/g, "$1").replace(/(?<!\.)\.\.(?!\.)/g, ".").trim();
+      if (p.starter) text = (text ? text + " " : "") + p.starter;
+      var sents = text.match(/[^.!?]+(?:[.!?]+(?=\s|$)|[.!?]+(?=\S)[^.!?]*)*\s*/g) || [text];
+      var part = "";
+      function push() { if (part.trim()) notes.push({ id: p.id, title: p.title, text: part.trim(), url: p.url, lane: p.lane }); part = ""; }
+      sents.forEach(function (s) { if (part && part.length + s.length > 650) push(); part += s; });
+      push();
+    });
+    var list = notes.map(function (note, at) {
+      var t = askWords(note.title), all = t.concat(askWords(note.text)), counts = new Map();
+      all.forEach(function (w) { counts.set(w, (counts.get(w) || 0) + 1); });
+      return { note: note, at: at, title: new Set(t), counts: counts, len: all.length };
+    });
+    var usual = Math.max(1, list.reduce(function (n, e) { return n + e.len; }, 0) / Math.max(1, list.length));
+    var seen = new Map();
+    list.forEach(function (e) { e.counts.forEach(function (_, w) { seen.set(w, (seen.get(w) || 0) + 1); }); });
+    var rare = function (w) { return Math.log(1 + list.length / (seen.get(w) || 1)); };
+    var unknown = Math.log(1 + list.length);
+    return function (q, most, share, floor) {
+      most = most || 4; share = share == null ? 0.4 : share; floor = floor == null ? 0.45 : floor;
+      var asked = Array.from(new Set(askWords(q))); if (!asked.length) return [];
+      var whole = asked.reduce(function (n, w) { return n + (seen.has(w) ? rare(w) : unknown); }, 0);
+      var hits = list.map(function (e) {
+        var score = 0, got = 0;
+        for (var k = 0; k < asked.length; k++) {
+          var w = asked[k], n = e.counts.get(w); if (!n) continue;
+          var r = rare(w); got += r;
+          score += r * n * 2.2 / (n + 0.3 + 0.9 * e.len / usual);
+          if (e.title.has(w)) score += r * 1.5;
+        }
+        return got && got >= whole * share ? { e: e, score: score } : null;
+      }).filter(Boolean).sort(function (a, b) { return b.score - a.score; });
+      if (!hits.length) return [];
+      var top = hits.slice(0, most).filter(function (h) { return h.score >= hits[0].score * floor; }).map(function (h) { return h.e; });
+      var order = Array.from(new Set(top.map(function (e) { return e.note.title; })));
+      return order.reduce(function (acc, title) {
+        return acc.concat(top.filter(function (e) { return e.note.title === title; }).sort(function (a, b) { return a.at - b.at; }).map(function (e) { return e.note; }));
+      }, []);
+    };
+  }
+  var ASK_EXAMPLES = ["Who named brunch?", "Eggnog at West Point", "Gossip about Louis XVI"];
+  var askState = { q: "", done: false, found: [], unsure: false, sorry: false, more: [] }, askFinder = null, askKey = "";
+  function getAskFinder() {
+    var list = visible(), k = list.length + ":" + settings.afterHours;
+    if (!askFinder || askKey !== k) { askFinder = makeFinder(list); askKey = k; }
+    return askFinder;
+  }
+  function runAsk(q) {
+    q = String(q || "").trim();
+    if (!q) { toast("Type a question first"); return; }
+    var find = getAskFinder();
+    askState = { q: q, done: true, found: find(q), unsure: false, sorry: false, more: [] };
+    askState.unsure = askState.found.length > 0 && find(q, 4, 0.6).length === 0;
+    render();
+  }
+  function askNoteHTML(n) {
+    return '<div class="ask-note"><b>' + esc(n.title) + '</b><p>' + esc(n.text) + '</p><div class="links">' +
+      '<a href="#card/' + encodeURIComponent(n.id) + '">Open this card \u203A</a>' +
+      (safeUrl(n.url) !== "#" ? '<a href="' + esc(safeUrl(n.url)) + '" target="_blank" rel="noopener noreferrer">Read on BrunchLore.com</a>' : '') +
+      '</div></div>';
+  }
+  function askPage() {
+    var form = '<form class="ask-form" id="askForm"><label for="askQ">Ask about anything the daily cards have covered.</label>' +
+      '<textarea class="ask-input" id="askQ" rows="2" maxlength="400" placeholder="Type a question">' + esc(askState.q) + '</textarea>' +
+      '<div class="read-row"><button class="btn primary" type="submit">Ask</button>' +
+      (askState.done ? '<button class="btn" type="button" data-ask-clear="1">Clear</button>' : '') + '</div></form>';
+    if (!posts.length) return form + emptyState(loadError || "The cards have not arrived yet. Check your connection and try again.");
+    if (!askState.done) {
+      return form + '<p class="muted">Try one:</p><div class="ask-examples">' +
+        ASK_EXAMPLES.map(function (t) { return '<button class="chip" type="button" data-ask-try="' + esc(t) + '">' + esc(t) + '</button>'; }).join("") +
+        '</div><p class="muted">Answers come only from cards BrunchLore has published, with links to each card. Questions stay in this browser.</p>';
+    }
+    var heading = askState.found.length
+      ? (askState.unsure ? "That may not be in BrunchLore\u2019s cards. These are the closest ones:" : "From BrunchLore\u2019s cards")
+      : "Sorry, that is not in BrunchLore\u2019s cards yet.";
+    var extra = askState.found.length ? "" : '<p class="muted">Try other words, or one main word. BrunchLore does not guess outside its published cards.</p>';
+    var moreBtn = askState.sorry
+      ? '<p><b>' + (askState.more.length ? "Was it one of these?" : "There is not a closer card yet, though other words may find one.") + '</b></p>' + askState.more.map(askNoteHTML).join("")
+      : '<button class="btn" type="button" data-ask-more="1">Not what you meant?</button>';
+    return form + '<p role="status" aria-live="polite"><b>' + esc(heading) + '</b></p>' + extra + askState.found.map(askNoteHTML).join("") + '<div class="actions">' + moreBtn + '</div>';
   }
   function rowHTML(p, n, snippet) {
     return '<a class="row" href="#card/' + encodeURIComponent(p.id) + '">' + (n ? '<span class="n">' + n + '</span>' : "") +
@@ -113,14 +304,15 @@
     if (!p) return '<p class="when">' + esc(currentPalette().when + ": " + currentPalette().name) + '</p>' + emptyState(loadError || "There is not a card yet. Check back soon.");
     var favs = favoriteCards(list, p);
     return '<p class="when">' + esc(currentPalette().when + ": " + currentPalette().name) + '</p>' +
-      '<div class="today"><div>' + cardHTML(p, "Today\u2019s card", true) + actionsHTML(p) + '</div>' +
+      '<div class="today"><div>' + cardHTML(p, "Today\u2019s card", true) + actionsHTML(p) +
+      '<div class="actions"><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#ask">Ask BrunchLore</a></div></div>' +
       (favs.length ? '<section class="list"><h3>Reader favorites this week</h3>' + favs.map(function (f, i) { return rowHTML(f, i + 1); }).join("") + '</section>' : "") + '</div>' +
       (installHTML() || (standalone ? "" : '<p class="muted center">On Android or a Chromebook? Use it right here in your browser, free.</p>'));
   }
   function favoriteCards(list, p) { return favorites.map(function (id) { return list.filter(function (x) { return x.id === id; })[0]; }).filter(function (x) { return x && x.id !== p.id; }).slice(0, 5); }
 
   // ---------- Compact view: the same screens as dropdowns on one page ----------
-  var FOLDS = ["today", "favorites", "topics", "trivia", "saved", "spread", "settings"];
+  var FOLDS = ["today", "ask", "favorites", "topics", "trivia", "saved", "spread", "settings"];
   function compactPage(open) {
     var list = visible(), now = new Date(), p = list.filter(function (x) { return x.date <= now; })[0] || list[list.length - 1];
     if (!p) return emptyState(loadError || "There is not a card yet. Check back soon.");
@@ -129,6 +321,7 @@
     }
     return '<div class="rows">' +
       fold("today", "\uD83E\uDD42", "Today\u2019s card", p.title, function () { return cardHTML(p, "", true) + actionsHTML(p); }) +
+      fold("ask", "\uD83D\uDCAC", "Ask BrunchLore", "Answers from our published cards", askPage) +
       fold("favorites", "\u2B50", "Reader favorites", "Five to pass around this week", function () { return favoriteCards(list, p).map(function (f, i) { return rowHTML(f, i + 1); }).join(""); }) +
       fold("topics", "\uD83D\uDCDA", "Topics", "Search and browse every card", topics) +
       fold("trivia", "\u265B", "Trivia", "Ten questions a day, free", function () { return '<p>Ten questions, twenty seconds each. Everyone gets the same ones today.</p><a class="btn primary playlink" href="/trivia/play/">Play today\u2019s free round</a>'; }) +
@@ -143,7 +336,7 @@
       '<div class="tiles">' + ts.map(function (t) {
         return '<a class="tile' + (t.cheeky ? " cheeky" : "") + '" href="#topic/' + encodeURIComponent(t.name) + '"><b>' + esc(t.name) + '</b><span>' + esc(t.blurb) + '</span>' + (t.cheeky ? "<em>CHEEKY</em>" : "") + '</a>';
       }).join("") + '</div>' +
-      '<section class="list"><a class="row" href="#all"><div class="t">See all past cards \u203A</div></a></section>';
+      '<section class="list"><a class="row" href="#ask"><div class="t">Ask BrunchLore a question \u203A</div></a><a class="row" href="#all"><div class="t">See all past cards \u203A</div></a></section>';
   }
   function topicList(name) {
     var t = TOPICS.filter(function (x) { return x.name === name; })[0];
@@ -177,13 +370,18 @@
     var p = byId(id);
     if (!p) return emptyState(loaded ? "That card is not on the table anymore." : "Setting the table\u2026");
     var src = (p.sources || []).filter(function (s) { return s && s.url; });
+    var tr = translatedCard && translatedCard.id === p.id ? translatedCard : null;
+    var titleTxt = tr ? tr.title : p.title;
+    var bodyHTML = tr ? tr.paras.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join("") : p.html;
+    var starterTxt = tr ? tr.starter : p.starter;
     return '<div class="article"><div class="card" style="padding:20px 24px"><div class="top"><span class="lane">' + esc(p.lane) + '</span><span class="label">' + (p.number ? "Daily Inquiry #" + p.number : "Daily Inquiry") + '</span>' +
       '<button class="like" data-like="' + esc(p.id) + '" aria-pressed="' + isLiked(p) + '" aria-label="Like">' + (isLiked(p) ? "\u2665" : "\u2661") + '</button></div>' +
-      '<h2>' + esc(p.title) + '</h2></div>' +
+      '<h2>' + esc(titleTxt) + '</h2></div>' +
       '<p class="date">' + esc(p.date.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })) + '</p>' +
-      '<div class="body">' + p.html + '</div>' +   // content_html is the post body built by the BrunchLore site itself.
-      (p.starter ? '<div class="starterbox"><p class="kicker">Conversation starter</p><p style="margin:0;font-weight:500">' + esc(p.starter) + '</p></div>' : "") +
+      '<div class="body">' + bodyHTML + '</div>' +   // content_html is the post body built by the BrunchLore site itself.
+      (starterTxt ? '<div class="starterbox"><p class="kicker">Conversation starter</p><p style="margin:0;font-weight:500">' + esc(starterTxt) + '</p></div>' : "") +
       actionsHTML(p) +
+      translateHTML(p) +
       (src.length ? '<div class="sources"><p class="kicker">Fact-checked against</p><ul>' + src.map(function (s) { return '<li><a href="' + esc(safeUrl(s.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(s.name) + '</a></li>'; }).join("") + '</ul></div>' : "") +
       '</div>';
   }
@@ -245,14 +443,15 @@
     var i = h.indexOf("/"), name = i < 0 ? h : h.slice(0, i), arg = i < 0 ? "" : h.slice(i + 1);
     return { name: name, arg: arg };
   }
-  var TITLES = { today: "BrunchLore", topics: "Topics", all: "All past cards", saved: "Saved", settings: "Settings", search: "Search", card: "BrunchLore" };
-  var TAB_OF = { today: "today", card: "today", topics: "topics", topic: "topics", all: "topics", search: "topics", saved: "saved", settings: "settings" };
+  var TITLES = { today: "BrunchLore", ask: "Ask BrunchLore", topics: "Topics", all: "All past cards", saved: "Saved", settings: "Settings", search: "Search", card: "BrunchLore" };
+  var TAB_OF = { today: "today", card: "today", ask: "topics", topics: "topics", topic: "topics", all: "topics", search: "topics", saved: "saved", settings: "settings" };
   function render() {
     var r = route(), html, compact = LoreView.compact();
     if (!compact && ["favorites", "spread", "trivia"].indexOf(r.name) >= 0) r.name = r.name === "spread" ? "settings" : "today"; // these rows only exist in Compact
     if (compact && loaded && FOLDS.indexOf(r.name) >= 0) html = compactPage(location.hash.length > 1 ? r.name : "");
     else if (!loaded && r.name !== "settings" && r.name !== "saved") { view.innerHTML = emptyState("Setting the table\u2026"); }
     else switch (r.name) {
+      case "ask": html = askPage(); break;
       case "topics": html = topics(); break;
       case "topic": html = topicList(r.arg); break;
       case "all": html = allCards(r.arg); break;
@@ -264,7 +463,7 @@
     }
     if (html !== undefined) view.innerHTML = html;
     document.getElementById("title").textContent = r.name === "topic" ? r.arg : (TITLES[r.name] || "BrunchLore");
-    document.getElementById("back").hidden = ["card", "topic", "all", "search"].indexOf(r.name) < 0;
+    document.getElementById("back").hidden = ["card", "topic", "all", "search", "ask"].indexOf(r.name) < 0;
     var tab = TAB_OF[r.name] || "today";
     document.querySelectorAll(".tabs a").forEach(function (a) { if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     var q = document.getElementById("q");
@@ -274,7 +473,7 @@
     }
   }
   var lastHash = location.hash;
-  window.addEventListener("hashchange", function () { render(); var r = route(); if (r.name !== "search") { window.scrollTo(0, 0); (view.querySelector(".r[open] > summary") || view).focus({ preventScroll: true }); } lastHash = location.hash; });
+  window.addEventListener("hashchange", function () { stopSpeaking(false); translatedCard = null; render(); var r = route(); if (r.name !== "search") { window.scrollTo(0, 0); (view.querySelector(".r[open] > summary") || view).focus({ preventScroll: true }); } lastHash = location.hash; });
 
   // ---------- Taps ----------
   document.getElementById("back").addEventListener("click", function () { if (history.length > 1) history.back(); else location.hash = "#today"; });
@@ -295,6 +494,23 @@
       var s = byId(b.dataset.share), data = { title: s.title, text: s.starter || s.summary || s.title, url: s.url };
       if (navigator.share) navigator.share(data).catch(function () {});
       else if (navigator.clipboard) navigator.clipboard.writeText(s.url).then(function () { toast("Link copied"); });
+    } else if (b.dataset.listen) {
+      toggleListen(byId(b.dataset.listen));
+    } else if (b.dataset.stopListen) {
+      stopSpeaking(true);
+    } else if (b.dataset.translate) {
+      runTranslate(byId(b.dataset.translate));
+    } else if (b.dataset.translateReset) {
+      translatedCard = null; render();
+    } else if (b.dataset.askTry) {
+      runAsk(b.dataset.askTry);
+    } else if (b.dataset.askClear) {
+      askState = { q: "", done: false, found: [], unsure: false, sorry: false, more: [] }; render();
+    } else if (b.dataset.askMore) {
+      var shown = new Set(askState.found.map(function (n) { return n.id + ":" + n.text; }));
+      askState.sorry = true;
+      askState.more = getAskFinder()(askState.q, 8, 0.15, 0.1).filter(function (n) { return !shown.has(n.id + ":" + n.text); }).slice(0, 3);
+      render();
     } else if (b.dataset.filter !== undefined) {
       history.replaceState(null, "", "#all/" + encodeURIComponent(b.dataset.filter)); render(); var on = view.querySelector('.chip[aria-pressed="true"]'); if (on) on.focus();
     } else if (b.id === "install" && deferredInstall) {
@@ -307,6 +523,12 @@
     e.preventDefault(); var id = s.dataset.row;
     if (s.parentNode.open) { history.pushState(null, "", location.pathname + location.search); render(); scrollTo(0, 0); view.querySelector('[data-row="' + id + '"]').focus({ preventScroll: true }); }
     else location.hash = "#" + id;
+  });
+  document.addEventListener("submit", function (e) {
+    if (e.target && e.target.id === "askForm") { e.preventDefault(); var a = document.getElementById("askQ"); runAsk(a ? a.value : ""); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.target && e.target.id === "askQ" && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); runAsk(e.target.value); }
   });
   document.addEventListener("lore-view", render);
   document.addEventListener("change", function (e) {

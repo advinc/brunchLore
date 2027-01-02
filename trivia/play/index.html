@@ -31,6 +31,12 @@ views: true
 .tv .tv-pick select { font: inherit; min-height:44px; padding:0 .8rem; border-radius:999px; border:1px solid var(--line); background: var(--ground); color: var(--text); }
 .tv .tv-src { font-size:.85rem; color: var(--muted); }
 .tv .tv-q:focus { outline: none; }
+.tv .tv-row { display:flex; align-items:center; gap:.5rem; margin:.4rem 0; }
+.tv .tv-row input[type="text"] { flex:1; min-width:0; min-height:44px; padding:0 .9rem; border-radius:999px; border:1px solid var(--line); background: var(--ground); color: var(--text); font: inherit; }
+.tv .tv-stand { list-style:none; margin:.8rem 0; padding:0; display:grid; gap:.5rem; }
+.tv .tv-stand li { display:flex; align-items:center; justify-content:space-between; gap:.8rem; padding:.75rem 1rem; border-radius:1rem; border:1px solid var(--line); background: color-mix(in srgb, var(--line) 45%, transparent); }
+.tv .tv-stand .pts { font-weight:700; color: var(--num); white-space:nowrap; }
+.tv .tv-tools { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.4rem 0 .8rem; }
 /* Compact: everything on one screen, with Bottomless Trivia folded away. */
 .cp .tv h1 { font-size: 1.7rem; margin: .4rem 0; } .cp .tv p { margin: .4rem 0; line-height: 1.4; } .cp .tv h2 { font-size: 1.15rem; margin: .5rem 0 0; }
 .cp .tv .tv-q { padding: .9rem 1.1rem; font-size: 1.12rem; border-radius: 1rem; } .cp .tv .tv-bar { margin-bottom: .6rem; }
@@ -42,8 +48,9 @@ views: true
 </style>
 <script>
 (function () {
-  var SECONDS = 20, ROUND = 10, calm = false;
+  var SECONDS = 20, ROUND = 10, calm = false, autoRead = false;
   try { calm = localStorage.getItem("bl.triviaNoClock") === "1"; } catch (e) {}
+  try { autoRead = localStorage.getItem("bl.triviaReadAloud") === "1"; } catch (e) {}
   var root = document.getElementById("tv");
   var params = new URLSearchParams(location.search);
   var ids = (params.get("q") || "").split(".").filter(Boolean).slice(0, 20);
@@ -54,6 +61,43 @@ views: true
   // Same as the iPhone app: the daily round and friends' challenges are free, and Bottomless Trivia is the paid part.
   var plus = window.LorePlus && LorePlus.live ? LorePlus.app("brunchlore") : null, bank = null, bottomless = false, filter = { cat: "", era: "", region: "" };
   var round = [], i = 0, score = 0, right = 0, timer = null, askedAt = 0, answered = false;
+  var passGame = null, speaking = false, speakBtnRef = null;
+
+  function localVoices() {
+    if (!("speechSynthesis" in window)) return [];
+    return (speechSynthesis.getVoices() || []).filter(function (v) { return v.localService === true; });
+  }
+  function stopRead() {
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    speaking = false;
+    if (speakBtnRef) speakBtnRef.textContent = "Read aloud";
+  }
+  function readText(txt) {
+    var vs = localVoices(); if (!vs.length || !txt) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(txt);
+    var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+    try { u.voice = vs.find(function (v) { return (v.lang || "").toLowerCase().indexOf(lang) === 0; }) || vs[0]; } catch (e) {}
+    speaking = true;
+    if (speakBtnRef) speakBtnRef.textContent = "Stop reading";
+    u.onend = u.onerror = function () { speaking = false; if (speakBtnRef) speakBtnRef.textContent = "Read aloud"; };
+    speechSynthesis.speak(u);
+  }
+  function qScript(item, num) {
+    var letters = ["A", "B", "C", "D", "E", "F"];
+    var parts = ["Question " + num + ".", item.q.q];
+    item.order.forEach(function (k, pos) { parts.push(letters[Math.min(pos, 5)] + ": " + item.q.answers[k] + "."); });
+    return parts.join(" ");
+  }
+  function revealScript(item, pickedK) {
+    var ans = item.q.answers[0];
+    var verdict = pickedK === null ? "Time\u2019s up. The answer is " + ans + "." : pickedK === 0 ? "Right! " + ans + "." : "Not quite. The answer is " + ans + ".";
+    return item.q.fact ? verdict + " " + item.q.fact : verdict;
+  }
+  if ("speechSynthesis" in window && "onvoiceschanged" in speechSynthesis) {
+    speechSynthesis.onvoiceschanged = function () { if (screen) screen(); };
+  }
+  window.addEventListener("pagehide", stopRead);
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function clear() { while (root.firstChild) root.removeChild(root.firstChild); }
@@ -101,17 +145,108 @@ views: true
   }
   function bottomlessBox() {
     if (!plus) return;
-    var folded = LoreView.compact(), box = el(folded ? "details" : "section", "tv-more"), row = el("div", "tv-pick"), count = el("p", "tv-src"), b = el("button", "tv-btn ghost", (plus.limited() ? "\uD83D\uDD12 " : "") + "Play a round");
-    function tally() { var n = matching().length; count.textContent = n ? n + (n === 1 ? " question" : " questions") : "Nothing matches that mix yet. Try a wider topic."; b.disabled = !n; }
+    var folded = LoreView.compact(), box = el(folded ? "details" : "section", "tv-more"), row = el("div", "tv-pick"), count = el("p", "tv-src"), b = el("button", "tv-btn ghost", (plus.limited() ? "\uD83D\uDD12 " : "") + "Play a round"), pp = el("button", "tv-btn ghost", (plus.limited() ? "\uD83D\uDD12 " : "") + "Pass the phone");
+    function tally() { var n = matching().length; count.textContent = n ? n + (n === 1 ? " question" : " questions") : "Nothing matches that mix yet. Try a wider topic."; b.disabled = !n; pp.disabled = !n; }
     box.appendChild(el(folded ? "summary" : "h2", null, "Bottomless Trivia"));
-    box.appendChild(el("p", null, "Every question in the bank, any topic you like, as many rounds as you want."));
+    box.appendChild(el("p", null, "Every question in the bank, any topic you like, as many rounds as you want, plus Pass the phone around one device."));
     [["cat", "Topic"], ["era", "Era"], ["region", "Place"]].forEach(function (f) {
       var s = el("select"); s.setAttribute("aria-label", f[1]); s.appendChild(new Option(f[1] + ": all", ""));
       Array.from(new Set(bank.questions.map(function (q) { return q[f[0]]; }).filter(Boolean))).sort().forEach(function (v) { s.appendChild(new Option(v, v)); });
       s.value = filter[f[0]]; s.addEventListener("change", function () { filter[f[0]] = s.value; tally(); }); row.appendChild(s);
     });
-    b.addEventListener("click", pour); tally();
-    box.appendChild(row); box.appendChild(count); box.appendChild(b); root.appendChild(box);
+    b.addEventListener("click", pour);
+    pp.addEventListener("click", function () { if (plus.limited()) { plus.open(); return; } passSetup(); });
+    tally();
+    box.appendChild(row); box.appendChild(count); box.appendChild(b); box.appendChild(pp); root.appendChild(box);
+  }
+
+  // ---------- Pass the phone (up to 8 players on one device, same round for everyone) ----------
+  var passNames = ["", ""], passCount = 5;
+  try {
+    var savedTable = (localStorage.getItem("bl.triviaTable") || "").split("\n").filter(Boolean);
+    if (savedTable.length >= 2) passNames = savedTable.slice(0, 8);
+  } catch (e) {}
+
+  function passSetup() {
+    stopRead(); clear(); screen = passSetup;
+    root.appendChild(el("h1", null, "Pass the phone"));
+    root.appendChild(el("p", null, "Up to 8 players on one device. Everyone gets the same questions, one turn at a time. Names stay on this device."));
+    var list = el("div");
+    passNames.forEach(function (nm, idx) {
+      var r = el("div", "tv-row");
+      var inp = el("input"); inp.type = "text"; inp.maxLength = 20; inp.placeholder = "Player " + (idx + 1); inp.value = nm; inp.setAttribute("aria-label", "Player " + (idx + 1));
+      inp.addEventListener("input", function () { passNames[idx] = inp.value; });
+      r.appendChild(inp);
+      if (passNames.length > 2) {
+        var rm = el("button", "tv-btn ghost", "Remove"); rm.type = "button"; rm.setAttribute("aria-label", "Remove player " + (idx + 1));
+        rm.addEventListener("click", function () { passNames.splice(idx, 1); passSetup(); });
+        r.appendChild(rm);
+      }
+      list.appendChild(r);
+    });
+    root.appendChild(list);
+    if (passNames.length < 8) {
+      var add = el("button", "tv-btn ghost", "Add a player"); add.type = "button";
+      add.addEventListener("click", function () { passNames.push(""); passSetup(); });
+      root.appendChild(add);
+    }
+    var qRow = el("div", "tv-row");
+    var qLbl = el("label", null, "Questions each: "); qLbl.htmlFor = "ppCount";
+    var qSel = el("select"); qSel.id = "ppCount";
+    qSel.style.cssText = "font:inherit;min-height:44px;padding:0 .8rem;border-radius:999px;border:1px solid var(--line);background:var(--ground);color:var(--text)";
+    for (var n = 3; n <= 10; n++) qSel.appendChild(new Option(n + " questions", String(n)));
+    qSel.value = String(passCount);
+    qSel.addEventListener("change", function () { passCount = parseInt(qSel.value, 10) || 5; });
+    qRow.appendChild(qLbl); qRow.appendChild(qSel); root.appendChild(qRow);
+    var go = el("button", "tv-btn", "Start the game");
+    go.addEventListener("click", function () {
+      var players = passNames.map(function (nm, idx) { var t = (nm || "").trim().slice(0, 20); return t || ("Player " + (idx + 1)); });
+      try { localStorage.setItem("bl.triviaTable", players.join("\n")); } catch (e) {}
+      var pool = matching(), seen = [];
+      try { seen = JSON.parse(localStorage.getItem("bl.triviaRecent")) || []; } catch (e) {}
+      var fresh = pool.filter(function (q) { return seen.indexOf(q.id) < 0; });
+      var picked = shuffle(fresh.length >= passCount ? fresh : pool).slice(0, passCount);
+      if (!picked.length) return;
+      try { localStorage.setItem("bl.triviaRecent", JSON.stringify(picked.map(function (q) { return q.id; }).concat(seen).slice(0, 200))); } catch (e) {}
+      passGame = { players: players, turn: 0, scores: players.map(function () { return 0; }), rights: players.map(function () { return 0; }), round: deal(picked) };
+      passHandoff();
+    });
+    var backBtn = el("button", "tv-btn ghost", "Back"); backBtn.type = "button";
+    backBtn.addEventListener("click", function () { passGame = null; intro(); });
+    root.appendChild(go); root.appendChild(backBtn);
+  }
+
+  function passHandoff() {
+    stopRead(); clear(); screen = passHandoff;
+    var who = passGame.players[passGame.turn];
+    root.appendChild(el("p", "tv-src", "Player " + (passGame.turn + 1) + " of " + passGame.players.length));
+    root.appendChild(el("h1", null, "Pass it to " + who));
+    root.appendChild(el("p", null, "Everyone gets the same " + passGame.round.length + " questions. Hand it over, and do not peek."));
+    var ready = el("button", "tv-btn", "I\u2019m " + who + ". Go!");
+    ready.addEventListener("click", function () {
+      round = passGame.round; i = 0; score = 0; right = 0; ask();
+    });
+    root.appendChild(ready);
+  }
+
+  function passStandings() {
+    stopRead(); clear(); screen = passStandings;
+    root.appendChild(el("h1", null, "Final scores"));
+    var rows = passGame.players.map(function (nm, idx) { return { name: nm, score: passGame.scores[idx], right: passGame.rights[idx] }; })
+      .sort(function (a, b) { return b.score - a.score; });
+    var ul = el("ol", "tv-stand");
+    rows.forEach(function (r, idx) {
+      var li = el("li");
+      li.appendChild(el("span", null, (idx + 1) + ". " + r.name + " (" + r.right + " of " + passGame.round.length + " right)"));
+      li.appendChild(el("span", "pts", r.score + " pts"));
+      ul.appendChild(li);
+    });
+    root.appendChild(ul);
+    var again = el("button", "tv-btn", "Play Pass the phone again");
+    again.addEventListener("click", function () { passGame = null; passSetup(); });
+    var home = el("button", "tv-btn ghost", "Back to Trivia");
+    home.addEventListener("click", function () { passGame = null; intro(); });
+    root.appendChild(again); root.appendChild(home);
   }
 
   // Changing the view redraws the start and score pages; a question in play keeps its clock.
@@ -130,23 +265,35 @@ views: true
     var free = el("label", "tv-free"), tick = el("input"); tick.type = "checkbox"; tick.checked = calm;
     tick.addEventListener("change", function () { calm = tick.checked; try { localStorage.setItem("bl.triviaNoClock", calm ? "1" : "0"); } catch (e) {} });
     free.appendChild(tick); free.appendChild(document.createTextNode("Play without the clock (100 points for each right answer)")); root.appendChild(free);
+    if (localVoices().length) {
+      var rd = el("label", "tv-free"), rtick = el("input"); rtick.type = "checkbox"; rtick.checked = autoRead;
+      rtick.addEventListener("change", function () { autoRead = rtick.checked; try { localStorage.setItem("bl.triviaReadAloud", autoRead ? "1" : "0"); } catch (e) {} });
+      rd.appendChild(rtick); rd.appendChild(document.createTextNode("Read questions aloud on this device")); root.appendChild(rd);
+    }
     var go = el("button", "tv-btn", "Start");
-    go.addEventListener("click", function () { i = 0; score = 0; right = 0; ask(); });
+    go.addEventListener("click", function () { passGame = null; i = 0; score = 0; right = 0; ask(); });
     root.appendChild(go);
     bottomlessBox();
     if (!round.length) { go.disabled = true; root.appendChild(el("p", null, "This challenge link looks incomplete. Ask your friend to send it again.")); }
   }
 
   function ask() {
-    answered = false; screen = null;
+    stopRead(); answered = false; screen = null; speakBtnRef = null;
     var item = round[i], q = item.q;
     clear();
     var meta = el("div", "tv-meta");
-    meta.appendChild(el("span", null, "Question " + (i + 1) + " of " + round.length));
+    meta.appendChild(el("span", null, (passGame ? passGame.players[passGame.turn] + " \u00B7 " : "") + "Question " + (i + 1) + " of " + round.length));
     var clock = el("span", null, calm ? "" : SECONDS + "s"); clock.setAttribute("aria-hidden", "true"); // read once at the start, not every second
     meta.appendChild(clock);
     root.appendChild(meta);
     var bar = el("div", "tv-bar"), fill = el("i"); bar.appendChild(fill); if (!calm) root.appendChild(bar);
+    if (localVoices().length) {
+      var tools = el("div", "tv-tools"), rb = el("button", "tv-btn ghost", "Read aloud");
+      rb.type = "button"; speakBtnRef = rb;
+      rb.addEventListener("click", function () { if (speaking) stopRead(); else readText(qScript(item, i + 1)); });
+      tools.appendChild(rb); root.appendChild(tools);
+      if (autoRead) readText(qScript(item, i + 1));
+    }
     var ask1 = el("h1", "tv-q", q.q); ask1.tabIndex = -1; root.appendChild(ask1);
     var box = el("div", "tv-choices"), buttons = [];
     item.order.forEach(function (k, pos) {
@@ -192,8 +339,22 @@ views: true
       var p = el("p", "tv-src"), a = el("a", null, item.q.card ? "Read the whole card" : "Fact-checked against " + src.name);
       a.href = url; a.rel = "noopener"; p.appendChild(a); root.appendChild(p);
     }
-    var next = el("button", "tv-btn", i + 1 < round.length ? "Next question" : "See results");
-    next.addEventListener("click", function () { i++; if (i < round.length) ask(); else results(); });
+    var nextLabel = i + 1 < round.length ? "Next question" : passGame ? (passGame.turn + 1 < passGame.players.length ? "Next player" : "See standings") : "See results";
+    var next = el("button", "tv-btn", nextLabel);
+    next.addEventListener("click", function () {
+      stopRead();
+      i++;
+      if (i < round.length) { ask(); return; }
+      if (passGame) {
+        passGame.scores[passGame.turn] = score;
+        passGame.rights[passGame.turn] = right;
+        if (passGame.turn + 1 < passGame.players.length) { passGame.turn++; passHandoff(); }
+        else passStandings();
+        return;
+      }
+      results();
+    });
+    if (autoRead && localVoices().length) readText(revealScript(item, k));
     root.appendChild(next);
     next.focus();
   }
