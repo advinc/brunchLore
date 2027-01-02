@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 command -v jekyll >/dev/null && gem list -i jekyll-redirect-from >/dev/null || gem install --no-document jekyll:4.4.1 jekyll-redirect-from:0.16.0
 rm -rf .site-out
+python3 hosting/credits.py || echo "::warning::The credits list was not refreshed; the saved one is used."
 JEKYLL_ENV=production jekyll build -q -d .site-out
 python3 hosting/topics.py .site-out
 python3 hosting/prepare.py .site-out

@@ -1,0 +1,56 @@
+---
+layout: default
+title: Free Photos and Music We Use
+permalink: /credits/
+description: "Every free photo, painting, recording and data set in BrunchLore and the -Lore apps, with its maker, its license and a link to the original."
+---
+{%- comment -%} The lists come from _data/credits.json, made by hosting/credits.py. To add something, see the note at the top of that file. {%- endcomment -%}
+{%- assign C = site.data.credits -%}
+<link rel="stylesheet" href="{{ '/assets/credits/credits.css' | relative_url }}?v=1">
+<section class="page cr">
+  <h1>Free Photos and Music We Use</h1>
+  <p>Generous people share their work for anyone to use. This is our thank-you list: {{ C.total.photos | divided_by: 1000 }},{{ C.total.photos | modulo: 1000 | prepend: "000" | slice: -3, 3 }} photos and paintings, {{ C.total.music }} recordings and instruments, and {{ C.total.data }} data sets and tools. It grows with every app, and each name links to the original.</p>
+
+  <nav class="cr-row" aria-label="Jump to an app">{% for a in C.apps %}
+    <a href="#{{ a.id }}"><img src="{{ '/assets/credits/' | append: a.id | append: '.webp' | relative_url }}" alt="" width="160" height="107"{% if forloop.index > 4 %} loading="lazy"{% endif %}><b>{{ a.name }}</b></a>{% endfor %}
+  </nav>
+
+  <p class="cr-all"><button type="button" data-all="1">Expand All</button><button type="button" data-all="0">Collapse All</button></p>
+  <div id="cr-lists">{% for a in C.apps %}{% assign np = a.photos | size %}{% assign nm = a.music | size %}{% assign nd = a.data | size %}
+  <details class="cr-app" id="{{ a.id }}">
+    <summary><img src="{{ '/assets/credits/' | append: a.id | append: '.webp' | relative_url }}" alt="" width="48" height="48" loading="lazy"><span><b>{{ a.name }}</b><small>{% if np > 0 %}{{ np }} picture{% if np != 1 %}s{% endif %}{% if nm > 0 or nd > 0 %}, {% endif %}{% endif %}{% if nm > 0 %}{{ nm }} for music and sound{% if nd > 0 %}, {% endif %}{% endif %}{% if nd > 0 %}{{ nd }} for data and tools{% endif %}</small></span></summary>
+    <div class="cr-in" tabindex="0" role="region" aria-label="{{ a.name }} credits">{% if np > 0 %}
+      <h2>Photos and Paintings</h2><ul>{% for r in a.photos %}<li><a href="{{ r.url | escape }}" rel="noopener">{{ r.title | escape }}</a> <span>{{ r.by | escape }}{% if r.by != "" %}, {% endif %}{{ r.license }}</span></li>{% endfor %}</ul>{% endif %}{% if nm > 0 %}
+      <h2>Music and Sound</h2><ul>{% for r in a.music %}<li><a href="{{ r.url | escape }}" rel="noopener">{{ r.title | escape }}</a> <span>{{ r.by | escape }}, {{ r.license }}</span></li>{% endfor %}</ul>{% endif %}{% if nd > 0 %}
+      <h2>Data and Tools</h2><ul>{% for r in a.data %}<li><a href="{{ r.url | escape }}" rel="noopener">{{ r.title | escape }}</a> <span>{{ r.by | escape }}, {{ r.license }}</span></li>{% endfor %}</ul>{% endif %}
+    </div>
+  </details>{% endfor %}
+  <details class="cr-app" id="licenses">
+    <summary><img src="{{ '/assets/credits/licenses.webp' | relative_url }}" alt="" width="48" height="48" loading="lazy"><span><b>What the Licenses Mean</b><small>And what we changed</small></span></summary>
+    <div class="cr-in"><ul>
+      <li><b>Public domain</b> and <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>: free for everyone. We credit the maker anyway.</li>
+      <li><b>CC BY</b>: free with credit. Versions <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">2.0</a>, <a href="https://creativecommons.org/licenses/by/2.5/" rel="noopener">2.5</a>, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener">3.0</a>, <a href="https://creativecommons.org/licenses/by/3.0/us/" rel="noopener">3.0 us</a> and <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">4.0</a>.</li>
+      <li><b>CC BY-SA</b>: free with credit, and a changed copy is shared under the same license. Versions <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="noopener">2.0</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/kr/" rel="noopener">2.0 kr</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5/" rel="noopener">2.5</a>, <a href="https://creativecommons.org/licenses/by-sa/2.5/br/" rel="noopener">2.5 br</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">3.0</a> and <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">4.0</a>.</li>
+      <li><b>BSD</b>, <b>MIT</b>, <b>Apache 2.0</b> and <b>MPL 2.0</b>: free for apps, with the maker’s notice kept.</li>
+      <li><b>What we changed:</b> photos are cropped, resized, and some are darkened, recolored or cut out. Our cropped copies of CC BY-SA photos are free to share under that same license.</li>
+      <li>The makers don’t endorse BrunchLore or the apps.</li>
+    </ul></div>
+  </details>
+  </div>
+  <p>Is something of yours here with the wrong credit? Write to <a href="mailto:hello@brunchlore.com?subject=Photo%20or%20music%20credit">hello@brunchlore.com</a> and we will fix it.</p>
+</section>
+<script>
+(function () {
+  var all = [].slice.call(document.querySelectorAll(".cr-app"));
+  document.querySelector(".cr-all").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    all.forEach(function (d) { d.open = b.dataset.all === "1"; });
+  });
+  function jump() {
+    var d = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (d && d.matches(".cr-app")) { d.open = true; d.scrollIntoView({ block: "start" }); d.querySelector("summary").focus({ preventScroll: true }); }
+  }
+  addEventListener("hashchange", jump); jump();
+  document.querySelector(".cr-row").addEventListener("click", function (e) { var a = e.target.closest("a"); if (a && a.hash === location.hash) { e.preventDefault(); jump(); } });
+})();
+</script>

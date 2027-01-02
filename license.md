@@ -41,6 +41,7 @@ A creator plan lets you reuse those cards in your own work, with credit to Brunc
 - **Use it in your own work.** You can shorten a card to fit, as long as the facts and quotes stay true to it. Please don't resell the cards or packs, or publish them as a collection of their own.
 - **After you cancel,** your plan runs to the end of the time you paid for. Anything you already published can stay up. New reuse stops.
 - **The facts.** We check every card, and we fix mistakes on the card itself. Pictures and quotes that belong to someone else stay theirs.
+- **Photos and music.** The free ones we use, with their makers and licenses, are on [our credits page]({{ '/credits/' | relative_url }}).
 - **Something wrong?** Email [hello@brunchlore.com](mailto:hello@brunchlore.com).
 
 Host a trivia night? Try [ten free questions]({{ '/license/sample/' | relative_url }}) first.

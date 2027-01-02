@@ -1,0 +1,264 @@
+{
+ "beatlore": {
+  "music": [
+   ["Drums and instruments from the Versilian Community Sample Library", "Versilian Studios", "CC0", "https://github.com/sgossner/VCSL"],
+   ["Instruments from VSCO 2 Community Edition", "Versilian Studios", "CC0", "https://github.com/sgossner/VSCO-2-CE"]
+  ],
+  "data": [
+   ["Body model for the dancer outline", "MakeHuman", "CC0", "https://static.makehumancommunity.org/"],
+   ["CMU Pronouncing Dictionary, for rhymes", "Carnegie Mellon University", "BSD", "http://www.speech.cs.cmu.edu/cgi-bin/cmudict"],
+   ["SCOWL word lists", "Kevin Atkinson and others", "Free with notice", "http://wordlist.aspell.net/"],
+   ["MediaPipe, which finds the dancer in a video", "Google", "Apache 2.0", "https://github.com/google-ai-edge/mediapipe"],
+   ["Mediabunny, which writes the video file", "Vanilagy", "MPL 2.0", "https://github.com/Vanilagy/mediabunny"]
+  ]
+ },
+ "beforelore": {
+  "photos": [
+   ["A wooden workshop with a bench and hand tools", "s w (wengenroad)", "CC0", "https://commons.wikimedia.org/wiki/File:Woodworking_workshop_(Unsplash).jpg"],
+   ["Cooks in a restaurant kitchen", "Michael Browning (michaelwb)", "CC0", "https://commons.wikimedia.org/wiki/File:Chefs_at_Work_(Unsplash).jpg"],
+   ["An open planner with a pencil and coffee", "Hope House Press", "CC0", "https://commons.wikimedia.org/wiki/File:Planning_over_coffee_(Unsplash).jpg"],
+   ["A tape measure on a wooden floor", "Stilfehler", "Public domain", "https://commons.wikimedia.org/wiki/File:Measuring_Tape_Inch%2BCM.jpg"],
+   ["Brooklyn Bridge", "Anthony Delanoix", "CC0", "https://commons.wikimedia.org/wiki/File:Bridge_Structures_(Unsplash).jpg"],
+   ["Hand tools laid out on dark wood", "Todd Quackenbush", "CC0", "https://commons.wikimedia.org/wiki/File:Toolkit_and_tools_(Unsplash).jpg"],
+   ["Library shelves", "Davide Cantelli", "CC0", "https://commons.wikimedia.org/wiki/File:Library_Books_Bookshelves_(Unsplash).jpg"],
+   ["Pancakes on a breakfast table", "Anthony Delanoix", "CC0", "https://commons.wikimedia.org/wiki/File:Breakfast_table_with_pancakes_(Unsplash).jpg"]
+  ]
+ },
+ "bilklore": {
+  "data": [
+   ["Webster’s Dictionary, 1913", "Noah Webster and others", "Public domain", "https://www.gutenberg.org/ebooks/29765"],
+   ["Trademark and patent records", "United States Patent and Trademark Office", "Public domain", "https://data.uspto.gov/"]
+  ]
+ },
+ "bironylore": {
+  "data": [
+   ["Museum and gallery list", "Overture Maps Foundation", "Free with credit", "https://docs.overturemaps.org/attribution/"],
+   ["Coasts, borders and regions", "Natural Earth", "Public domain", "https://www.naturalearthdata.com/"],
+   ["Stars and constellation lines", "Olaf Frohn, d3-celestial", "BSD", "https://github.com/ofrohn/d3-celestial"],
+   ["ZIP code places", "Dav Glass", "BSD", "https://github.com/davglass/zipcodes"]
+  ],
+  "photos": [
+   ["The School of Athens", "Raphael, 1509 to 1511", "Public domain", "https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg"]
+  ]
+ },
+ "bleeplore": {
+  "data": [
+   ["Verses from the King James Bible", "Project Gutenberg edition", "Public domain", "https://www.gutenberg.org/ebooks/10"]
+  ]
+ },
+ "bloomlore": {
+  "data": [
+   ["Plant photos that trained the plant finder", "iNaturalist contributors", "Free with credit", "https://github.com/inaturalist/inaturalist-open-data"],
+   ["PlantDoc leaf photos", "Pratik Kayal and others", "CC BY 4.0", "https://github.com/pratikkayal/PlantDoc-Dataset"]
+  ]
+ },
+ "blotlore": {
+  "data": [
+   ["SCOWL word lists", "Kevin Atkinson and others", "Free with notice", "http://wordlist.aspell.net/"],
+   ["Hunspell American English dictionary", "Kevin Atkinson and others", "Free with notice", "http://wordlist.aspell.net/dicts/"],
+   ["Emoji names", "Mu-An Chiou", "MIT", "https://github.com/muan/unicode-emoji-json"]
+  ]
+ },
+ "bodylore": {
+  "photos": [
+   ["Mars Resting, for Ares", "Diego Velázquez, c. 1638", "Public domain", "https://commons.wikimedia.org/wiki/File:Vel%C3%A1zquez_-_Dios_Marte_(Museo_del_Prado,_c._1638).jpg"],
+   ["Pallas Athene, for Athena", "Gustav Klimt, 1898", "Public domain", "https://commons.wikimedia.org/wiki/File:Klimt_-_Pallas_Athene.jpeg"],
+   ["The Birth of Venus (head detail), for Aphrodite", "Sandro Botticelli, c. 1485", "Public domain", "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg"],
+   ["Hermes Ingenui (Roman marble statue), for Hermes", "Unknown Roman sculptor", "Public domain", "https://commons.wikimedia.org/wiki/File:Hermes_Ingenui_Pio-Clementino_Inv544.jpg"],
+   ["Diana the Huntress, for Artemis", "School of Fontainebleau, c. 1550", "Public domain", "https://commons.wikimedia.org/wiki/File:Diana_Huntress_Fontainebleau.jpg"],
+   ["Hygieia, detail of the ceiling painting Medicine, for Hygieia", "Gustav Klimt, 1900 to 1907", "Public domain", "https://commons.wikimedia.org/wiki/File:Klimt_hygeia.jpg"],
+   ["The Siren, for The Siren", "John William Waterhouse, 1900", "Public domain", "https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_-_The_Siren,_1900.jpg"],
+   ["Hubble view of star cluster LH 95", "NASA, ESA and the Hubble Heritage Team", "Public domain", "https://commons.wikimedia.org/wiki/File:LH_95.jpg"],
+   ["Hubble Ultra Deep Field 2014", "NASA, ESA, H. Teplitz, M. Rafelski and others", "Public domain", "https://commons.wikimedia.org/wiki/File:NASA-HS201427a-HubbleUltraDeepField2014-20140603.jpg"]
+  ],
+  "data": [
+   ["Pose finder for the camera coach", "Google MediaPipe", "Apache 2.0", "https://github.com/google-ai-edge/mediapipe"]
+  ]
+ },
+ "bowerlore": {
+  "photos": [
+   ["Satin bowerbird and tree", "Abby Darrah", "CC BY 4.0", "https://www.inaturalist.org/observations/318710403"],
+   ["Bower", "Sockrosma", "CC BY 4.0", "https://www.inaturalist.org/observations/198630842"]
+  ],
+  "data": [
+   ["ZIP code places", "Dav Glass", "BSD", "https://github.com/davglass/zipcodes"]
+  ]
+ },
+ "bricolore": {
+  "photos": [
+   ["Bronze kohl tube, western Iran", "Los Angeles County Museum of Art", "Public domain", "https://collections.lacma.org/object/4618"],
+   ["Cockleshells aryballos, a Greek perfume bottle", "Marie-Lan Nguyen", "CC BY 2.5", "https://commons.wikimedia.org/wiki/File:Cockleshells_aryballos_Met_23.160.33.jpg"]
+  ],
+  "data": [
+   ["jsPDF, which makes the printable patterns", "Parallax and others", "MIT", "https://github.com/parallax/jsPDF"]
+  ]
+ },
+ "brothlore": {
+  "photos": [
+   ["Blue Marble, the Earth by day", "NASA", "Public domain", "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/"],
+   ["Black Marble, the Earth by night", "NASA", "Public domain", "https://svs.gsfc.nasa.gov/30876"]
+  ],
+  "data": [
+   ["Country flags", "Panayiotis Lipiridis", "MIT", "https://github.com/lipis/flag-icons"]
+  ]
+ },
+ "brunchlore": {
+  "photos": [
+   ["Open book, in Easy English", "Scott Akerman", "CC BY 2.0", "https://www.flickr.com/photos/sterlic/11742257435"],
+   ["Naan, in Easy English", "snowpea&bokchoi", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Annapurna_Naan.jpg"],
+   ["Bread, in Easy English", "Jeremy Keith", "CC BY 2.0", "https://www.flickr.com/photos/adactio/34949605"],
+   ["Jars, in Easy English", "Tom Head", "CC BY 2.0", "https://www.flickr.com/photos/tomhead/4005284013"],
+   ["Dolphin, in Easy English", "NASA", "Public domain", "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01-cropped.jpg"],
+   ["Set table, in Easy English", "Andreas Praefcke", "Public domain", "https://commons.wikimedia.org/wiki/File:Silbertafel_Reiss_3_rem.jpg"]
+  ],
+  "music": [
+   ["Chopin, Nocturne in E-flat major, Op. 9 No. 2", "Musopen", "CC0", "https://commons.wikimedia.org/wiki/File:Nocturne_Op._9_no._2_in_E_flat_major.mp3"],
+   ["Beethoven, Moonlight Sonata, first movement", "Paul Pitman for Musopen", "Public domain", "https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_sonata_no._14_in_c_sharp_minor_%27moonlight%27,_op._27_no._2_-_i._adagio_sostenuto.ogg"],
+   ["Brahms, Lullaby, Op. 49 No. 4", "Pracchia-78", "Public domain", "https://commons.wikimedia.org/wiki/File:Johannes_Brahms_ninna_nanna_op_49_n_4.ogg"]
+  ]
+ },
+ "burrowlore": {
+  "photos": [
+   ["Monarch", "Thomas Bresson", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Danaus_plexippus_(7).jpg"],
+   ["Roses for Letters, Guess first and Experiments, recoloured and cut out", "Bernard Spragg", "CC0", "https://www.flickr.com/photos/88123769@N02/8098167473"],
+   ["A second rose by the same photographer", "Bernard Spragg", "CC0", "https://www.flickr.com/photos/88123769@N02/8098185146"],
+   ["Rose for Numbers, recoloured and cut out", "Natalka Ukraine (baby-bear.org)", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Rosa_Karma_flower_close-up_view_by_baby-bear.org_Natalka_Ukraine.jpg"],
+   ["Rose for Shapes, recoloured and cut out", "Caleb Woods", "CC0", "https://commons.wikimedia.org/wiki/File:Pink_flower_in_close-up_(Unsplash).jpg"],
+   ["Rose for Trace, recoloured and cut out", "AsaQuathern", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Pink_Rose_Closeup_With_Black_Background.jpg"],
+   ["Rose leaves, recoloured and cut out", "Scott Wylie", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Rose_(5469347875).jpg"],
+   ["Daisies against the sky, cut out", "Dhilung Kirat", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:DaisySky_(3504430338).jpg"],
+   ["Wind turbines card", "janie.hernandez55", "CC BY 2.0", "https://www.flickr.com/photos/56227271@N03/5204475317"],
+   ["Windmill card", "Carol M Highsmith", "CC0", "https://www.rawpixel.com/image/433779/free-photo-image-windmill-memorabilia-renewable-energy"],
+   ["Windmill in the Outback, cut out", "Randy Son Of Robert", "CC BY 2.0", "https://www.flickr.com/photos/46042146@N00/1389029231"],
+   ["Bee card", "USFWS Midwest Region", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Rusty_Patched_Bumble_Bee_(43003882235).jpg"],
+   ["Bee on the flowers, cut out", "USGS Bee Inventory and Monitoring Lab", "Public domain", "https://commons.wikimedia.org/wiki/File:Bombus_affinis,_queen,_racine_wi,_LW_Macior_1965_back_2017-01-26-12.23_(32539693186).jpg"],
+   ["Tamarin card", "Rawpixel Ltd", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Golden_Lion_Tamarin_(2018)_by_Skip_Brown._Original_from_Smithsonian's_National_Zoo._Digitally_enhanced_by_rawpixel._(51129518055).jpg"],
+   ["Tamarin in the Rainforest, cut out", "Mab Shoot", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Golde_lion_tamarin_portrait_4.jpg"],
+   ["Black rhinos, cut out", "Mussi Katz", "CC0", "https://commons.wikimedia.org/wiki/File:Rhinos_(22441049399).jpg"],
+   ["Vulture card", "Selixshiraii", "CC0", "https://commons.wikimedia.org/wiki/File:Egyptian_Vulture_in_Prague_Zoo.jpg"],
+   ["Vulture flying, cut out", "Wildmishra", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Egyptian_Vulture_rear_(106032435).jpg"],
+   ["Oriental stork, cut out", "Christoph Moning", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Ciconia_boyciana_102491887.jpg"],
+   ["Bilby, cut out", "Unknown author", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Greater_bilby_at_its_burrow,_Astrebla_Downs_National_Park,_2024.jpg"],
+   ["Tortoise card", "U.S. Fish and Wildlife Service", "Public domain", "https://commons.wikimedia.org/wiki/File:Desert_tortoise_turtle_gopherus_morafkai.jpg"],
+   ["Tortoise in the Desert, cut out", "Pacific Southwest Region USFWS", "Public domain", "https://commons.wikimedia.org/wiki/File:Desert_Tortoise_(6215569730).jpg"],
+   ["Dam card", "Lee Ann Ratledge", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Douglas_Dam_Close-Up_-_Sevier_County,_Tennessee_-_October_19,_2014.jpg"],
+   ["Dam on the Mountain, cut out", "David Ratledge", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Douglas_Dam_on_the_French_Broad_River_-_Sevier_County,_Tennessee_-_October_19,_2014.jpg"],
+   ["Solar panels, cut out", "U.S. Fish and Wildlife Service - Midwest Region", "Public domain", "https://commons.wikimedia.org/wiki/File:Solar_field_(48306874341).jpg"],
+   ["Hummingbird on the rose, cut out", "Watts", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File%3ARuby-throated_Hummingbird_-_Hampton_Roads_-_Virginia_-_Flickr_-_watts_photos.jpg"],
+   ["Honey bee on the rose, cut out", "Conall", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File%3AHoney_bee_on_Rose_%22Garvey%22_%2843712075604%29.jpg"],
+   ["Swallowtail butterfly on the rose, cut out", "Joselodos", "CC0", "https://commons.wikimedia.org/wiki/File%3ASwallowtail_butterfly_up_close.jpg"],
+   ["Hummingbird moth on the rose, cut out", "Insects Unlocked", "CC0", "https://commons.wikimedia.org/wiki/File%3ABumblebee_Hawkmoth%2C_Hemaris_sp._%2834307101735%29.jpg"],
+   ["Ladybug on the rose, cut out", "Romzig", "CC0", "https://commons.wikimedia.org/wiki/File%3AMarienk%C3%A4fer_%28M%C3%A4rz_2026%29_1.jpg"],
+   ["Monarch butterfly on the rose, cut out", "Thomas Bresson", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File%3AComputerHotline_-_Danaus_plexippus_%28by%29_%283%29.jpg"],
+   ["Tiny ladybug on the stem, cut out", "Cole Shoemaker", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File%3ACoccinella_septempunctata_117254742.jpg"],
+   ["Meadow, with the sky cut away", "Nicholas A. Tonelli", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Flickr_-_Nicholas_T_-_Midday_(2).jpg"],
+   ["Rainforest, made lighter", "Paul Balfe", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Deep_in_the_rainforest_near_Terania_Creek,_Nightcap_National_Park_(34560149114).jpg"],
+   ["Under the ocean", "USFWS Pacific", "Public domain", "https://commons.wikimedia.org/wiki/File:Rose_Atoll_coral_(53588138166).jpg"],
+   ["Octopus in the sea, recoloured and cut out", "Rohan Arthur", "CC BY 4.0", "https://www.inaturalist.org/photos/260686058"],
+   ["Clownfish in an anemone in the sea, recoloured and cut out", "Tim", "CC BY 4.0", "https://www.inaturalist.org/photos/202401374"],
+   ["Clownfish in the sea, recoloured and cut out", "Petr Knotek", "CC BY 4.0", "https://www.inaturalist.org/photos/325718858"],
+   ["Two clownfish in the sea, recoloured and cut out", "Gregor Bailar", "CC BY 4.0", "https://www.inaturalist.org/photos/776423878"],
+   ["Blue tang in the sea, recoloured and cut out", "Jim Moore (Maryland)", "CC BY 4.0", "https://www.inaturalist.org/photos/451069340"],
+   ["Blue tang in the sea, recoloured and cut out", "Lisa Bennett", "CC BY 4.0", "https://www.inaturalist.org/photos/752751041"],
+   ["Moorish idol in the sea, recoloured and cut out", "Rusty", "CC BY 4.0", "https://www.inaturalist.org/photos/242697"],
+   ["Guineafowl puffer in the sea, recoloured and cut out", "Alberto Alcalá", "CC BY 4.0", "https://www.inaturalist.org/photos/220525356"],
+   ["Blackspotted puffer in the sea, recoloured and cut out", "portioid", "CC BY 4.0", "https://www.inaturalist.org/photos/269239848"],
+   ["Royal gramma in the sea, recoloured and cut out", "Jay Brasher", "CC BY 4.0", "https://www.inaturalist.org/photos/571452706"],
+   ["Royal gramma in the sea, recoloured and cut out", "Daniel Z", "CC BY 4.0", "https://www.inaturalist.org/photos/590321717"],
+   ["Yellow tang in the sea, recoloured and cut out", "Robin White", "CC BY 4.0", "https://www.inaturalist.org/photos/460397260"],
+   ["Yellow tang in the sea, recoloured and cut out", "Cricket Raspet", "CC BY 4.0", "https://www.inaturalist.org/photos/594614211"],
+   ["Green sea turtle in the sea, recoloured and cut out", "Falk Viczian Solarboot-Projekte gGmbH", "CC BY 4.0", "https://www.inaturalist.org/photos/454035212"],
+   ["Spotted eagle ray in the sea, recoloured and cut out", "B Jaeger-Stanley", "CC BY 4.0", "https://www.inaturalist.org/photos/237046382"],
+   ["Seahorse in the sea, recoloured and cut out", "Daniel Eisenhauer", "CC BY 4.0", "https://www.inaturalist.org/photos/364753654"],
+   ["Compass jelly in the sea, recoloured and cut out", "Fraser Higgins", "CC BY 4.0", "https://www.inaturalist.org/photos/664933334"],
+   ["Moon jelly in the sea, recoloured and cut out", "Fraser Higgins", "CC BY 4.0", "https://www.inaturalist.org/photos/649274082"],
+   ["Comb jelly in the sea, recoloured and cut out", "Klaus Kevin Kristensen", "CC BY 4.0", "https://www.inaturalist.org/photos/173832279"],
+   ["Lanternfish in the sea, recoloured and cut out", "cello caruso-turiello", "CC BY 4.0", "https://www.inaturalist.org/photos/696741923"],
+   ["Blue sea star in the sea, recoloured and cut out", "Charlène Selva", "CC BY 4.0", "https://www.inaturalist.org/photos/83235574"],
+   ["Cleaner shrimp in the sea, recoloured and cut out", "Dan Schofield", "CC BY 4.0", "https://www.inaturalist.org/photos/85168919"],
+   ["Passionflower on the vines, recoloured and cut out", "Tomás Carranza Perales", "CC BY 4.0", "https://www.inaturalist.org/photos/461315875"],
+   ["Passionflower on the vines, recoloured and cut out", "Pablo Bombín", "CC BY 4.0", "https://www.inaturalist.org/photos/438573732"],
+   ["Wisteria on the vines, recoloured and cut out", "An iNaturalist photographer", "CC0", "https://www.inaturalist.org/photos/185375125"],
+   ["Jasmine on the vines, recoloured and cut out", "An iNaturalist photographer", "CC0", "https://www.inaturalist.org/photos/706132529"],
+   ["Jasmine on the vines, recoloured and cut out", "An iNaturalist photographer", "CC0", "https://www.inaturalist.org/photos/744676293"],
+   ["Grapes on the vines, recoloured and cut out", "Александр Тихонов", "CC BY 4.0", "https://www.inaturalist.org/photos/31384169"],
+   ["Honeysuckle on the vines, recoloured and cut out", "Derek Winterburn", "CC BY 4.0", "https://www.inaturalist.org/photos/202759401"],
+   ["Honeysuckle on the vines, recoloured and cut out", "Carrie Seltzer", "CC BY 4.0", "https://www.inaturalist.org/photos/8670533"],
+   ["Morning glory on the vines, recoloured and cut out", "M. Whitson", "CC BY 4.0", "https://www.inaturalist.org/photos/338150047"],
+   ["Morning glory on the vines, recoloured and cut out", "An iNaturalist photographer", "CC0", "https://www.inaturalist.org/photos/323328828"],
+   ["Blue dawn flower on the vines, recoloured and cut out", "Ricard Busquets Reverte", "CC BY 4.0", "https://www.inaturalist.org/photos/247534633"],
+   ["Beach", "Vyacheslav Argenberg", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Havelock_Island,_Sandy_lagoon,_Andaman_Islands.jpg"],
+   ["Island", "Vyacheslav Argenberg", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Island_lagoon_in_Bacuit_Bay,_El_Nido,_Palawan,_Philippines.jpg"],
+   ["Lagoon", "Vyacheslav Argenberg", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Lagoon_in_Bacuit_Bay,_El_Nido,_Palawan,_Philippines.jpg"],
+   ["Cliffs", "Sonse", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Cliffs_of_Moher_(41232953615).jpg"],
+   ["Grand Canyon", "Grand Canyon NPS", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Grand_Canyon_National_Park_in_2019_-_48431427612.jpg"],
+   ["Hot springs", "NPS/Matt Poyner", "Public domain", "https://commons.wikimedia.org/wiki/File:Black_Sand_Pool,_Upper_Geyser_Basin_(33422917375).jpg"],
+   ["Outer space", "NASA, ESA, CSA and STScI", "Public domain", "https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_Webb_Reveals_Cosmic_Cliffs,_Glittering_Landscape_of_Star_Birth.jpg"],
+   ["Cumulus clouds, also in the home sky", "Lee Ann Ratledge", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Cumulus_Humilis_Clouds_-_Tennessee,_USA_-_July_7,_2014.jpg"],
+   ["Cirrus clouds", "Shocksingularity", "CC0", "https://commons.wikimedia.org/wiki/File:Cirrus_clouds_on_a_sunny_day.jpg"],
+   ["Altocumulus clouds", "Magpieturtle", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Altocumulus_cloud_over_Arden,_NY,_July_18,_2025_01.jpg"],
+   ["Plane trail", "M. Cristian-Ioan", "Public domain", "https://commons.wikimedia.org/wiki/File:Contrails_3May_2025_(3).jpg"],
+   ["Storm cloud", "belgianchocolate", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:15_october...ready_for_Madagascar._-_Flickr_-_belgianchocolate.jpg"],
+   ["Fog", "Evelix210", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:20170812_210647_LLS.jpg"],
+   ["Buttercup", "Tb240904", "Public domain", "https://commons.wikimedia.org/wiki/File:Buttercup_(Ranunculus)_1.JPG"],
+   ["Dandelions", "liz west", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:4_dandelions.jpg"],
+   ["Dandelion seeds", "Phil Sellens", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Dandelion_Seed_Head_(Taraxacum_officinale)_(3560536510).jpg"],
+   ["Red clover", "AnRo0002", "CC0", "https://commons.wikimedia.org/wiki/File:20190604Trifolium_pratense2.jpg"],
+   ["Oxeye daisy", "Phil Sellens", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Oxeye_Daisy_(Leucanthemum_vulgare)_(4650296605).jpg"],
+   ["Seven-spot ladybird", "gailhampshire", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:7-spot_Ladybird._Coccinella_7-punctata_-_Flickr_-_gailhampshire.jpg"],
+   ["Grasshopper", "gailhampshire", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:-_Flickr_-_gailhampshire_(62).jpg"],
+   ["Bumblebee", "Mgimelfarb", "Public domain", "https://commons.wikimedia.org/wiki/File:Bumblebee_on_Tithonia_rotundifolia_Flower.jpg"],
+   ["Soil in the burrow and the app icon, recoloured", "Mclund", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Soil_profile_0-125cm.jpg"],
+   ["Northern lights", "Sindre Skrede", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_Bergen,_Norway_(30990582790).jpg"],
+   ["Shooting stars", "Stephan Sprinz", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Aurora_and_perseids.jpg"],
+   ["Comet", "WI-Photos", "CC0", "https://commons.wikimedia.org/wiki/File:Neowise_Comet_Wisconsin1.jpg"],
+   ["Solar eclipse", "Brucewaters", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:2024_Total_Solar_Eclipse_Corona.jpg"],
+   ["Airplane", "Dominik Scythe", "CC0", "https://commons.wikimedia.org/wiki/File:Launching_(Unsplash).jpg"],
+   ["Cell tower, also on the meadow with its sky cut away", "David Ratledge", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Cellular_Telephone_Tower_-_Knoxville,_Tennessee_-_May_26,_2014.jpg"],
+   ["Rainbow", "The Eloquent Peasant", "CC0", "https://commons.wikimedia.org/wiki/File:Rainbow_in_Wahiawa,_Hawaii_03.jpg"],
+   ["Lightning", "U.S. Air Force, Edward Aspera Jr.", "Public domain", "https://commons.wikimedia.org/wiki/File:Lightning3.jpg"],
+   ["Serengeti savanna, with the sky cut away", "Michelle Maria", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Acacia_Tree_in_the_Serengeti,_Tanzania_-_panoramio.jpg"],
+   ["Mountain meadow, with the sky cut away", "Bouke ten Cate", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Tymfristos_flower-rich_grassland.jpg"],
+   ["Lotus pond at Tō-ji in Kyoto, with the sky cut away and flowers added", "Jakub Hałun", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:View_of_the_Five-storied_Pagoda_from_the_Lotus_Pond,_T%C5%8D-ji_Temple,_Kyoto,_20240821_1015_5226.jpg"],
+   ["Drone, cut out, with the brand names taken off", "Josh Sorenson", "CC0", "https://commons.wikimedia.org/wiki/File:Quadcopter_camera_drone_in_flight.jpg"],
+   ["Lotus flowers in the pond, cut out", "Yoshikazu Takada", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Lotus_Flower_(20617483881).jpg"],
+   ["Uluru, with the sky cut away", "Annette Teng", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Everlastings_at_The_Rock_-_panoramio.jpg"],
+   ["Sonoran Desert, with the sky cut away", "George Gentry, U.S. Fish and Wildlife Service", "Public domain", "https://commons.wikimedia.org/wiki/File:Saguaro_Cacti_-_DPLA_-_158e44c7609cd9180ed25b9b7ae7f2fe.jpg"],
+   ["The moon", "NASA's Scientific Visualization Studio, from Lunar Reconnaissance Orbiter data", "Public domain", "https://svs.gsfc.nasa.gov/4720"],
+   ["Hubble Space Telescope, also in the night sky", "NASA", "Public domain", "https://images.nasa.gov/details/s125e012050"],
+   ["Artemis I launch, also in the night sky", "NASA/Joel Kowsky", "Public domain", "https://images.nasa.gov/details/NHQ202211160009"],
+   ["Perseverance on Mars", "NASA/JPL-Caltech/MSSS", "Public domain", "https://images.nasa.gov/details/PIA26344"],
+   ["Space station", "NASA", "Public domain", "https://images.nasa.gov/details/s132e013215"],
+   ["The planets", "NASA and partners", "Public domain", "https://science.nasa.gov/solar-system/planets/"],
+   ["Amazon rainforest, with the sky cut away", "Andre Deak", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Amazonia.jpg"],
+   ["The moon, from a NASA map", "NASA", "Public domain", "https://science.nasa.gov/moon/"],
+   ["Satellite, rocket, Mars rover and space station", "NASA", "Public domain", "https://images.nasa.gov/"]
+  ],
+  "music": [
+   ["Chopin, Nocturne in E-flat major, Op. 9 No. 2", "Musopen", "CC0", "https://commons.wikimedia.org/wiki/File:Nocturne_Op._9_no._2_in_E_flat_major.mp3"],
+   ["Beethoven, Moonlight Sonata, first movement", "Paul Pitman for Musopen", "Public domain", "https://commons.wikimedia.org/wiki/File:Ludwig_van_Beethoven_-_sonata_no._14_in_c_sharp_minor_%27moonlight%27,_op._27_no._2_-_i._adagio_sostenuto.ogg"],
+   ["Brahms, Lullaby, Op. 49 No. 4", "Pracchia-78", "Public domain", "https://commons.wikimedia.org/wiki/File:Johannes_Brahms_ninna_nanna_op_49_n_4.ogg"],
+   ["Tchaikovsky, Waltz of the Flowers", "Pracchia-78", "Public domain", "https://commons.wikimedia.org/wiki/File:Pyotr_Ilyich_Tchaikovsky_Valzer_dei_fiori.ogg"],
+   ["Mozart, The Marriage of Figaro, overture", "Musopen Symphony", "Public domain", "https://commons.wikimedia.org/wiki/File:Mozart_-_Le_nozze_di_Figaro,_K492_-_Overture_(Musopen_Symphony).flac"],
+   ["Vivaldi, Spring, first movement", "The Modena Chamber Orchestra, for Musopen", "Public domain", "https://commons.wikimedia.org/wiki/File:The_Modena_Chamber_Orchestra_-_Vivaldi%27s_Spring,_RV_269_-_I._Allegro.ogg"],
+   ["Grieg, In the Hall of the Mountain King", "Musopen Symphony", "Public domain", "https://commons.wikimedia.org/wiki/File:Musopen_-_In_the_Hall_Of_The_Mountain_King.ogg"],
+   ["Grieg, Morning Mood", "Musopen Symphony", "Public domain", "https://commons.wikimedia.org/wiki/File:Musopen_-_Morning.ogg"],
+   ["Grieg, Anitra’s Dance", "Musopen Symphony", "Public domain", "https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_III._Anitra%27s_Dance_(Musopen_Symphony).flac"],
+   ["Schumann, Dreaming", "Musopen", "Public domain", "https://commons.wikimedia.org/wiki/File:Robert_Schumann_-_scenes_from_childhood,_op._15_-_vii._dreaming.ogg"],
+   ["Schumann, Child Falling Asleep", "Musopen", "Public domain", "https://commons.wikimedia.org/wiki/File:Robert_Schumann_-_scenes_from_childhood,_op._15_-_xii._child_falling_asleep.ogg"],
+   ["Crickets at night", "National Park Service", "Public domain", "https://home.nps.gov/subjects/sound/sounds-crickets.htm"],
+   ["Thunder", "National Park Service", "Public domain", "https://home.nps.gov/subjects/sound/sounds-thunder.htm"],
+   ["Sheet music for Joplin’s Solace and Bethena, Satie’s Gymnopédie No. 1 and Tárrega’s Adelita", "the Mutopia Project, played by BurrowLore", "Public domain", "https://www.mutopiaproject.org/"]
+  ],
+  "data": [
+   ["Yale Bright Star Catalogue, fifth edition", "Yale University Observatory", "Free with credit", "http://tdc-www.harvard.edu/catalogs/bsc5.html"],
+   ["Kokoro, the reading voice", "hexgrad", "Apache 2.0", "https://huggingface.co/hexgrad/Kokoro-82M"]
+  ]
+ },
+ "butterlore": {
+  "photos": [
+   ["Spring Rolls", "Donna Benjamin", "CC BY-SA 2.0", "https://commons.wikimedia.org/wiki/File:Spring_Rolls_(3357696061).jpg"],
+   ["Tacos al Pastor", "Matt Saunders", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Tacos-al-Pastor.jpg"]
+  ]
+ }
+}
