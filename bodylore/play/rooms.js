@@ -99,7 +99,7 @@
     const foot = h('div.foot'), feet = hold(foot, () => foot.replaceChildren(...(p ? [gold('Pick up where you left off', () => start(true)), flow(pill(sure ? 'Yes, start over' : 'Start over', () => { if (!workOf(p) || sure) start(false); else { sure = true; feet(); } }), workOf(p) ? pill('Finish here and save', () => { record({ reps: p.totalReps, seconds: p.totalSeconds, labors: p.laborsDone, path: t.key === 'coach' }); delete S.paused[t.key]; commit(); goTo('studio'); }) : null), sure ? h('p.small', `The ${workOf(p)} from this Trial will not be saved.`) : null] : [Free.count('trial'), gold('Start My Workout', () => start(false))]).filter(Boolean))); feet();
     el.replaceChildren(h('div.who1', face(g.id, 62, 14), h('div', eye(`${t.name} · ${t.min} min`), h('h2', p ? 'Your place is saved' : "Tonight's labors"), h('p.small', p ? `Labor ${ROMANS[p.index]} of ${ROMANS[t.plan.length - 1]}${workOf(p) ? ' · ' + workOf(p) : ''}` : 'Tap one to see how it is done.')), h('a.pill', { href: '#pantheon' }, 'Guides')),
       h('div.scroller.grid2', t.plan.map(x => h('button.labor', { onclick: () => howTo(x, 'Done') }, figure(x.name), h('span', h('b', x.name), h('small', x.detail), x.swapped ? h('small.sea', `Kind to your ${part()}`) : null)))), foot,
-      h('p.small', 'The camera coach is in the iPhone and iPad app. Here you tap to count, and every other part of the Trial is the same.'));
+      h('p.small', 'Tap to count or turn on the camera coach right in this browser. Video stays on this device and is never saved or sent.'));
   };
 
   // Straight into tonight's workout, or back to the saved place in it.
@@ -108,17 +108,58 @@
   function runTrial(t, from) {
     const g = me(); let plan = t.plan, byRep = load('byrep', false), pressed = 0; const T = { index: 0, set: 1, reps: 0, setsDone: 0, totalReps: 0, totalSeconds: 0, laborsDone: 0, ...(from || {}) }; let paid = !!(from && workOf(from)), ends = 0, over = false, halfSaid = false, tenSaid = false;
     const x = () => plan[T.index], done = () => T.setsDone >= x().l.sets, last = () => T.index === plan.length - 1, any = () => T.totalReps + T.totalSeconds > 0;
-    const park = () => { if (over || !(any() || T.index)) return; S.paused[t.key] = { ...T }; save('saga', S); }, hide = () => { if (document.hidden) park(); }, leave = () => { document.removeEventListener('visibilitychange', hide); removeEventListener('pagehide', park); park(); stage.back = null; P.paintSky(); };
+    let stopCam = null;
+    const camOff = () => { if (stopCam) { const fn = stopCam; stopCam = null; fn(); } };
+    const park = () => { if (over || !(any() || T.index)) return; S.paused[t.key] = { ...T }; save('saga', S); }, hide = () => { if (document.hidden) { camOff(); park(); } }, leave = () => { camOff(); document.removeEventListener('visibilitychange', hide); removeEventListener('pagehide', park); park(); stage.back = null; P.paintSky(); };
     document.addEventListener('visibilitychange', hide); addEventListener('pagehide', park);
     const worked = () => { if (!paid) { paid = true; Free.spend('trial'); } };
     // The last set of a move opens the next move by itself. It waits there, so there is time to breathe.
-    const endSet = () => { T.setsDone++; pressed = Date.now(); buzz(40); if (done()) { T.laborsDone++; return onward(line(g.id, 'labor', T.setsDone + T.index)); } T.set++; stage.cheer(line(g.id, 'set', T.setsDone + T.index)); park(); };
-    function onward(word) { ends = 0; if (last()) { if (T.laborsDone) power(); else finish(0); return; } T.index++; T.set = 1; T.reps = 0; T.setsDone = 0; park(); labor(); stage.cheer(word || line(g.id, 'begin', T.index)); }
+    const endSet = () => { T.setsDone++; pressed = Date.now(); buzz(40); if (done()) { camOff(); T.laborsDone++; return onward(line(g.id, 'labor', T.setsDone + T.index)); } T.set++; stage.cheer(line(g.id, 'set', T.setsDone + T.index)); park(); };
+    function onward(word) { camOff(); ends = 0; if (last()) { if (T.laborsDone) power(); else finish(0); return; } T.index++; T.set = 1; T.reps = 0; T.setsDone = 0; park(); labor(); stage.cheer(word || line(g.id, 'begin', T.index)); }
+    let coachLoad = null;
+    const loadCoach = () => coachLoad || (coachLoad = new Promise((ok, no) => { if (P.Coach) return ok(P.Coach); const s = document.createElement('script'); s.src = BASE + 'play/coach.js?v=1'; s.onload = () => ok(P.Coach); s.onerror = () => { coachLoad = null; s.remove(); no(new Error('load')); }; document.head.append(s); }));
     function labor() {
+      camOff();
       if (done()) return onward();   // a place saved by the older screen, which stopped on a finished move
-      const a = x(), f = form(a.name), l = a.l, fig = posed(figure(a.name, { cues: C.cues[a.name] || [] }), a.name), num = h('b'), unit = h('span'), note = h('p.setof'), main = h('button.gold.big1'), way = l.timed ? null : pill('', () => { byRep = !byRep; save('byrep', byRep); paint(); announce(byRep ? 'Each tap counts one rep.' : 'Each tap counts a whole set.'); });
+      const a = x(), f = form(a.name), l = a.l, fig = posed(figure(a.name, { cues: C.cues[a.name] || [] }), a.name), figWrap = h('div.fig1', fig), num = h('b'), unit = h('span'), note = h('p.setof'), main = h('button.gold.big1'), way = l.timed ? null : pill('', () => { byRep = !byRep; save('byrep', byRep); paint(); announce(byRep ? 'Each tap counts one rep.' : 'Each tap counts a whole set.'); });
+      const camBtn = pill('Camera coach', async () => {
+        if (stopCam) { camOff(); return; }
+        camBtn.textContent = 'Starting camera…';
+        try {
+          const Coach = await loadCoach();
+          if (!stage.open) return;
+          if (!l.timed && !byRep) { byRep = true; save('byrep', true); paint(); }
+          camBtn.textContent = 'Stop camera';
+          stopCam = Coach.startCamera(figWrap, a.name, {
+            onRep: () => {
+              if (!stage.open || l.timed) return;
+              T.reps++; T.totalReps++; buzz(12); worked(); announce(`${T.reps} of ${l.amount}`);
+              if (T.reps >= l.amount) { T.reps = 0; endSet(); }
+              else if (T.reps === (l.amount / 2 | 0)) stage.cheer(line(g.id, 'half', T.set + T.index));
+              else if (T.reps === l.amount - 2 && l.amount > 6) stage.cheer(line(g.id, 'last', T.set + T.index));
+              paint();
+            },
+            onHold: sec => {
+              if (!stage.open || !l.timed) return;
+              T.reps += sec; T.totalSeconds += sec; worked();
+              if (T.reps >= l.amount) { T.reps = 0; announce('Time is up.'); endSet(); }
+              paint();
+            },
+            onStop: msg => {
+              stopCam = null;
+              camBtn.textContent = 'Camera coach';
+              figWrap.replaceChildren(fig);
+              if (msg) announce(msg);
+            }
+          });
+        } catch (e) {
+          camBtn.textContent = 'Camera coach';
+          figWrap.replaceChildren(fig);
+          announce('Camera coach could not load. You can tap to count.');
+        }
+      });
       const paint = () => {
-        const left = ends ? Math.max(0, Math.ceil((ends - Date.now()) / 1000)) : l.amount; num.textContent = l.timed ? left : byRep ? T.reps : l.amount; unit.textContent = l.timed ? 'seconds' : byRep ? `of ${l.amount} reps` : 'reps'; note.textContent = `Set ${T.set} of ${l.sets}${!a.swapped && l.gear ? ' · ' + l.gear : ''}`;
+        const left = ends ? Math.max(0, Math.ceil((ends - Date.now()) / 1000)) : Math.max(0, l.amount - (l.timed && stopCam ? T.reps : 0)); num.textContent = l.timed ? left : byRep ? T.reps : l.amount; unit.textContent = l.timed ? 'seconds' : byRep ? `of ${l.amount} reps` : 'reps'; note.textContent = `Set ${T.set} of ${l.sets}${!a.swapped && l.gear ? ' · ' + l.gear : ''}`;
         main.textContent = l.timed ? ends ? 'Stop the Clock' : 'Start the Clock' : byRep ? 'Count a Rep' : T.set < l.sets ? 'Set Done' : last() ? 'Done, Finish' : 'Done, Next Move'; if (way) way.textContent = byRep ? 'Count whole sets' : 'Count each rep'; fig._f.o.mirrored !== !!(f.sides && T.set % 2 === 0) && fig.set({ mirrored: !!(f.sides && T.set % 2 === 0) });
       };
       main.onclick = () => {
@@ -137,7 +178,7 @@
       };
       fig.onclick = help; paint();
       stage.show([h('div.bar', pill('‹ Back', () => stage.leave()), h('span.eye', `Move ${T.index + 1} of ${plan.length}`), pill('How to', help)),
-        h('div.pair', h('div.fig1', fig), h('div.stack.mid.simple', h('h2', a.name), note, h('div.num', num, unit), h('p.tip1', a.say), a.swapped ? h('p.small.sea', `In place of ${l.name.toLowerCase()}, to be kind to your ${part()}.`) : null, main, h('div.flow.side2', way, pill('Something sore?', hurts), pill(last() ? 'Finish' : 'Skip', () => onward())), !S.asked && !any() ? h('p.small', 'For general fitness, not medical advice. If a move hurts, stop.') : null))], { tone: 'temple', leave, keys: { space: () => main.click(), enter: () => onward() } });
+        h('div.pair', figWrap, h('div.stack.mid.simple', h('h2', a.name), note, h('div.num', num, unit), h('p.tip1', a.say), a.swapped ? h('p.small.sea', `In place of ${l.name.toLowerCase()}, to be kind to your ${part()}.`) : null, main, h('div.flow.side2', camBtn, way, pill('Something sore?', hurts), pill(last() ? 'Finish' : 'Skip', () => onward())), !S.asked && !any() ? h('p.small', 'For general fitness, not medical advice. If a move hurts, stop.') : null))], { tone: 'temple', leave, keys: { space: () => main.click(), enter: () => onward() } });
       stage.every(200, () => { if (!ends) return; const left = Math.ceil((ends - Date.now()) / 1000); if (!tenSaid && l.amount > 15 && left <= 10 && left > 0) { tenSaid = true; announce('10 seconds left'); } if (!halfSaid && l.amount >= 20 && left <= l.amount / 2) { halfSaid = true; stage.cheer(line(g.id, 'half', T.set + T.index)); } if (left <= 0) { ends = 0; T.totalSeconds += l.amount; worked(); announce('Time is up.'); endSet(); } paint(); });
     }
     function finish(seconds) {
@@ -440,7 +481,7 @@
     let sure = false; const wipe = h('div.stack'), draw = hold(wipe, () => wipe.replaceChildren(...(sure ? [h('p', h('b', 'Erase every Trial, page and answer? '), 'This cannot be undone.'), flow(pill('Erase everything', () => { for (const k of Object.keys(S)) delete S[k]; Object.assign(S, P.fresh()); for (const k of ['saga', 'guide', 'hide', 'read']) try { localStorage.removeItem('bodylore.' + k); } catch (e) {} talk.length = 0; sure = false; commit(); goTo('sky'); }), pill('Keep my story', () => { sure = false; draw(); }))] : [quiet('Erase my story and start over', () => { sure = true; draw(); })]))); draw();
     const entry = (n, t, u) => h('p.small', h('b', n), h('br'), t, u ? [' ', link(new URL(u).host.replace('www.', ''), u)] : null), seen = new Set(), all = C.halls.flatMap(x => x.arts).flatMap(a => a.sources).filter(s => !seen.has(s[1]) && seen.add(s[1]));
     el.replaceChildren(h('div.scroller.stack', questions(),
-      fold('Crossroads: where this knowledge comes from', entry('Wikipedia', 'Further reading at the end of most Lore Library stories. Text under CC BY-SA 4.0.', 'https://en.wikipedia.org'), entry('Theoi Greek Mythology', 'Further reading for some of the gods and their cults in the Lore Library.', 'https://www.theoi.com'), entry('UNESCO Intangible Cultural Heritage', 'Further reading on the zurkhaneh rituals and the Mediterranean diet.', 'https://ich.unesco.org'), entry('Your browser', 'If you use a microphone button, your browser turns what you say into words. Some browsers send the sound to their own service, such as Google or Apple, to do that. BodyLore only gets the words.'), entry('Ancient and classic texts', 'Homer, Pausanias, Plutarch, Ovid and other old writers. Each Lore Library story names the book and passage it comes from.'), entry('2024 Adult Compendium of Physical Activities', 'The energy each kind of exercise uses, for the Body Log.', 'https://pacompendium.com/conditioning-exercise'), entry('The Mifflin-St Jeor equation', 'The resting calorie estimate in the Body Log (Mifflin and St Jeor, 1990).', 'https://pubmed.ncbi.nlm.nih.gov/2305711/'), entry('Wikimedia Commons', 'The seven coach portraits and the Lore Library paintings and photographs. Public domain (PD-Art and PD-old).', 'https://commons.wikimedia.org'), entry("The coach's notes", 'Your coach answers questions only from these pages.'), h('p.links', [...new Map(C.notes.map(n => [n.source.url, n.source])).values()].map(s => link(s.title, s.url))), h('p.small', h('b', 'Practice guides'), h('br'), 'The breathing, yoga, tai chi and qigong practices follow these guides from the VA, NIH, NHS, MedlinePlus, Wikipedia and others.'), h('p.links', all.map(s => link(s[0], s[1])))),
+      fold('Crossroads: where this knowledge comes from', entry('Wikipedia', 'Further reading at the end of most Lore Library stories. Text under CC BY-SA 4.0.', 'https://en.wikipedia.org'), entry('Theoi Greek Mythology', 'Further reading for some of the gods and their cults in the Lore Library.', 'https://www.theoi.com'), entry('UNESCO Intangible Cultural Heritage', 'Further reading on the zurkhaneh rituals and the Mediterranean diet.', 'https://ich.unesco.org'), entry('Your browser', 'If you use a microphone button, your browser turns what you say into words. Some browsers send the sound to their own service, such as Google or Apple, to do that. BodyLore only gets the words.'), entry('Ancient and classic texts', 'Homer, Pausanias, Plutarch, Ovid and other old writers. Each Lore Library story names the book and passage it comes from.'), entry('2024 Adult Compendium of Physical Activities', 'The energy each kind of exercise uses, for the Body Log.', 'https://pacompendium.com/conditioning-exercise'), entry('The Mifflin-St Jeor equation', 'The resting calorie estimate in the Body Log (Mifflin and St Jeor, 1990).', 'https://pubmed.ncbi.nlm.nih.gov/2305711/'), entry('Wikimedia Commons', 'The seven coach portraits and the Lore Library paintings and photographs. Public domain (PD-Art and PD-old).', 'https://commons.wikimedia.org'), entry('MediaPipe Pose Landmarker (Google)', 'On-device pose landmarks for the browser camera coach, under the Apache License 2.0.', 'https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker'), entry("The coach's notes", 'Your coach answers questions only from these pages.'), h('p.links', [...new Map(C.notes.map(n => [n.source.url, n.source])).values()].map(s => link(s.title, s.url))), h('p.small', h('b', 'Practice guides'), h('br'), 'The breathing, yoga, tai chi and qigong practices follow these guides from the VA, NIH, NHS, MedlinePlus, Wikipedia and others.'), h('p.links', all.map(s => link(s[0], s[1])))),
       fold('About the artwork', C.guides.map(g => h('div.who1', face(g.id, 36, 8), h('p.small', h('b', `${g.name} · ${g.domain}`), h('br'), link(g.credit, g.art)))), h('p.small', 'All seven are public-domain works, from Wikimedia Commons.'), h('div.artlist', Object.values(W.art).map(credited))),
       Free.selling() ? fold('BodyLore Plus', h('p.small', Free.member() ? "You're a member. Thank you for keeping BodyLore going." : Free.day + ' Plus lifts every limit.'), Free.member() ? link('Manage or cancel', LorePlus.manage) : pill('See BodyLore Plus', Free.show)) : null, h('p.small', medical), wipe));
   };
