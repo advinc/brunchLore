@@ -9,11 +9,11 @@ description: "BrunchLore privacy policy: the site does not use cookies, analytic
 
 # Privacy policy
 
-*Last updated December 29, 2026*
+*Last updated January 1, 2027*
 
 This one policy covers the BrunchLore website and every app published under BrunchLore. Each app has its own section, so you can go straight to the one you use.
 
-**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [Trivia](#trivia) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BackyardLore](#backyardlore) · [BodyLore](#bodylore) · [BricoLore](#bricolore) · [BleepLore](#bleeplore) · [BilkLore](#bilklore) · [BlotLore](#blotlore) · [Plus in design tools](#design-plus) · [BrothLore](#brothlore) · [b'ironyLore](#bironylore) · [BeatLore](#beatlore) · [Children](#children) · [Contact](#contact)
+**Jump to:** [Website](#website) · [BrunchLore app](#brunchlore-app) · [Trivia](#trivia) · [BloomLore](#bloomlore) · [BowerLore](#bowerlore) · [BoneLore](#bonelore) · [ButterLore](#butterlore) · [BurrowLore](#burrowlore) · [BackyardLore](#backyardlore) · [BodyLore](#bodylore) · [BricoLore](#bricolore) · [BleepLore](#bleeplore) · [BilkLore](#bilklore) · [BlotLore](#blotlore) · [BeforeLore](#beforelore) · [Plus in design tools](#design-plus) · [BrothLore](#brothlore) · [b'ironyLore](#bironylore) · [BeatLore](#beatlore) · [Children](#children) · [Contact](#contact)
 
 ## The short version {#short-version}
 
@@ -300,7 +300,7 @@ BleepLore is a browser extension for Chrome and Safari, and an iPhone, iPad and 
 
 ### What stays on your device
 
-Everything BleepLore reads and changes. It looks at the text of the page you have open and at the captions of the video you are watching, and makes its swaps right there on your device. On YouTube, it asks YouTube again for the caption file the video already uses, so it can mute on time. The pages you read, the words you type and the captions are never sent to us or anyone else, and BleepLore does not use any analytics or tracking. Your settings, your own word list, the family PIN (saved only as a scrambled code) and the swear-jar count are kept in your browser's storage. The swear jar saves only a number, never the words. Removing BleepLore erases all of it.
+Everything BleepLore reads and changes. It looks at the text of the page you have open and at the captions of the video you are watching, and makes its swaps right there on your device. On YouTube, it asks YouTube again for the caption file the video already uses, so it can mute on time. The pages you read, the words you type and the captions are never sent to us or anyone else, and BleepLore does not use any analytics or tracking. Your settings, your own word list, the family PIN (saved only as a scrambled code) and the swear-jar count are kept on your device, in your browser's storage. On iPhone and iPad, the BleepLore app keeps a copy of your own words too, so the app and Safari share one list. The swear jar saves only a number, never the words. Removing BleepLore erases all of it.
 
 ### BleepLore for Claude
 
@@ -367,6 +367,10 @@ BlotLore checks spelling, grammar, titles and recipes. It is an app for iPhone, 
 - **Plus in Figma:** Figma sells the plan and takes the payment. The plugin only learns from Figma whether Plus is on, and it stays offline.
 - **Plus on iPhone, iPad and Mac:** Apple sells the plan and takes the payment, and we never see your payment details. The app only learns from Apple whether the plan is active and until when, and passes that to its keyboard and Safari extension on your device.
 
+## BeforeLore, the project planner {#beforelore}
+
+BeforeLore keeps your projects on your own device and does not collect your data. The [BeforeLore privacy page](/beforelore/privacy/) has the full details.
+
 ## Plus in Figma, Canva and Adobe Express {#design-plus}
 
 This section covers BleepLore Plus and BilkLore Plus when you buy them inside Figma, Canva or Adobe Express.
@@ -407,9 +411,8 @@ BrothLore is a bookshelf of free, open cookbooks, in an app and on [its page her
 
 b'ironyLore is a web page [on this site](/bironylore/), an app for iPhone, iPad, Mac and Apple Watch, an extension for Chrome and Safari, and an add-on for Canva, Adobe Express and Figma. You tell it what's ironic, and it answers with a true story and its source. It does not need an account, show ads, use analytics or track anyone.
 
-- **What you type:** the match is found on your device. What you type is not sent to us or anyone else, unless you agree to post a question.
+- **What you type:** the match is found on your device. What you type is not sent to us or anyone else.
 - **The cards:** the web page, the apps and the Chrome extension download our public list of cards from this site, which tells us nothing about you. In Canva, Adobe Express and Figma the cards come packed in.
-- **Questions you post (the web page and the Chrome extension):** if no card fits, it can offer to post your question in its public section, "History is typing…". It shows you the exact words first, and nothing is posted until you press "I agree, post it". Names and contact details are taken out before that, but the filter can miss something, so read it over. Posts travel through a Google Form and are kept in a Google Sheet we run, with the time and nothing about who posted. Google sees your IP address when you post, and when the section loads, under [Google's privacy policy](https://policies.google.com/privacy). Anyone can read a post. We take it down when it gets a card, or sooner if you email us its words.
 - **Kept on your device:** your last 50 questions and their answers, and which stories you read today, until you remove them, delete the app or clear your browser's data. In Canva, Adobe Express and Figma, only today's count and which cards you got are kept.
 - **Your designs:** in Canva, Adobe Express and Figma, it reads only the text you select. It puts a story or a picture in your design only when you press a button, and it does not send your design anywhere.
 - **The browser extensions** cannot read the pages you visit.
