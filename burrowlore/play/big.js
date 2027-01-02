@@ -126,7 +126,63 @@
   /* ---- quizzes and big lessons ---- */
   function solo(el, set, done) { let q = [], i = 0, right = 0; const start = () => { q = shuffle(set.questions).map(x => { const a = x.choices[x.answer || 0]; return { ...x, choices: shuffle(x.choices.filter(Boolean)), a }; }); i = right = 0; ask(); };
     function ask() { if (i >= q.length) { if (right === q.length) B.party(); return el.replaceChildren(done, h('div.win', h('div.star', set.emoji), h('h3', `${right} of ${q.length}`), h('p', right === q.length ? 'Every one right!' : 'Nicely done.'), h('button.btn', { onclick: start }, 'Play again'))); } const x = q[i], foot = h('div.foot', { 'aria-live': 'polite' }), l = h('div.choices', x.choices.map(c => h('button', { onclick: e => { if (l.dataset.done) return; l.dataset.done = 1; [...l.children].forEach(b => { if (b.textContent === x.a) b.classList.add('yes'); }); if (c === x.a) right++; else e.currentTarget.classList.add('no'); foot.replaceChildren(x.fact ? h('p', x.fact) : '', h('button.btn.go1', { onclick: () => { i++; ask(); } }, 'Next →')); foot.scrollIntoView({ block: 'nearest' }); } }, c))); el.replaceChildren(done, h('small', `${i + 1} of ${q.length}`), h('div.saybox', h('p.line1', x.prompt), B.sayBtn(x.prompt)), l, foot); } start(); }
-  room('quizzes', (el, ctx) => { const list = () => { ctx.title('Quizzes'); ctx.top(); el.replaceChildren(tiles([...C().quizzes, ...mine('quizzes')].map(s => ({ e: s.emoji, t: s.title, d: s.questions.length === 1 ? '1 question' : `${s.questions.length} questions`, go: () => { ctx.title(s.title); solo(el, s, back('All quizzes', list)); } })))); }; list(); });
+  const TEAM_NAMES = ['Mighty Otters', 'Clever Owls', 'Sunny Foxes', 'Busy Bees', 'Brave Badgers', 'Happy Hedgehogs'];
+  room('quizzes', (el, ctx) => { const list = () => { ctx.title('Quizzes'); ctx.top(); el.replaceChildren(h('div.blk', h('p', 'Playing in the same room? Take turns on one screen using the built-in quizzes and built-in group names.'), h('a.btn', { href: '#play-together' }, 'Play together on one screen')), tiles([...C().quizzes, ...mine('quizzes')].map(s => ({ e: s.emoji, t: s.title, d: s.questions.length === 1 ? '1 question' : `${s.questions.length} questions`, go: () => { ctx.title(s.title); solo(el, s, back('All quizzes', list)); } })))); }; list(); });
+  room('play-together', (el, ctx) => {
+    let count = 2, picked = C().quizzes[0];
+    function setup() {
+      ctx.title('Play together'); ctx.top();
+      const teams = TEAM_NAMES.slice(0, count);
+      el.replaceChildren(
+        h('p', 'Take turns on one screen with a built-in quiz and built-in group names. Quizzes you write in Game maker stay on this device for solo play.'),
+        h('p.soft', 'Playing across two iPhones or iPads together is in the iPhone and iPad app.'),
+        B.seg('How many groups', [[2, '2 groups'], [3, '3 groups'], [4, '4 groups'], [5, '5 groups'], [6, '6 groups']], count, n => { count = n; setup(); }),
+        h('p.soft', 'Groups: ' + teams.join(', ')),
+        h('h3', 'Pick a built-in quiz'),
+        tiles(C().quizzes.map(s => ({ e: s.emoji, t: s.title, d: `${s.questions.length} questions`, on: picked === s, go: () => { picked = s; play(s, teams); } })))
+      );
+    }
+    function play(set, teams) {
+      const q = shuffle(set.questions).map(x => { const a = x.choices[x.answer || 0]; return { ...x, choices: shuffle(x.choices.filter(Boolean)), a }; });
+      const scores = teams.map(() => 0);
+      let i = 0, sharedRight = 0;
+      ctx.title(set.title);
+      function ask() {
+        ctx.top();
+        if (i >= q.length) {
+          if (sharedRight === q.length) B.party();
+          const ranked = teams.map((n, k) => [n, scores[k]]).sort((a, b) => b[1] - a[1]);
+          return el.replaceChildren(
+            back('Play together', setup),
+            h('div.win',
+              h('div.star', set.emoji),
+              h('h3', `${sharedRight} of ${q.length} right together`),
+              ...ranked.map(([n, s]) => h('p', `${n}: ${s}`)),
+              h('button.btn', { onclick: () => play(set, teams) }, 'Play again')
+            )
+          );
+        }
+        const turn = i % teams.length, x = q[i], foot = h('div.foot', { 'aria-live': 'polite' });
+        const l = h('div.choices', x.choices.map(c => h('button', {
+          onclick: e => {
+            if (l.dataset.done) return; l.dataset.done = 1;
+            [...l.children].forEach(b => { if (b.textContent === x.a) b.classList.add('yes'); });
+            if (c === x.a) { scores[turn]++; sharedRight++; B.chime(); } else e.currentTarget.classList.add('no');
+            foot.replaceChildren(x.fact ? h('p', x.fact) : '', h('button.btn.go1', { onclick: () => { i++; ask(); } }, 'Next →'));
+            foot.scrollIntoView({ block: 'nearest' });
+          }
+        }, c)));
+        el.replaceChildren(
+          back('Play together', setup),
+          h('p', h('b', `${teams[turn]}’s turn`), ` · Question ${i + 1} of ${q.length} · Together: ${sharedRight} right`),
+          h('div.saybox', h('p.line1', x.prompt), B.sayBtn(x.prompt)),
+          l, foot
+        );
+      }
+      ask();
+    }
+    setup();
+  });
   const num = (prompt, a, near) => { const w = []; for (const c of [...near, a + 1, a - 1, a + 2, a + 10, a - 2]) { if (c > 0 && c !== a && !w.includes(c)) w.push(c); if (w.length === 3) break; } return { prompt, choices: [a, ...w].map(String), answer: 0 }; }, ten = (n, f) => Array.from({ length: n }, f);
   const practice = { times: () => ten(10, () => { const m = older() ? 12 : 10, a = between(2, m), b = between(2, m); return num(`What is ${a} × ${b}?`, a * b, [a * b + a, a * b - b, a * (b + 1) + 1]); }), fractions: t => [...ten(8, () => { const b = pick([2, 3, 4, 5, 6, 8, 10]), a = between(1, b - 1), w = b * between(2, older() ? 10 : 5); return num(`What is ${a}/${b} of ${w}?`, w / b * a, [w / b, w - w / b * a, w / b * a + b]); }), ...t.questions], money: () => ten(8, () => { const p = between(1, older() ? 19 : 9) * 100 + pick([0, 25, 50, 75, 10, 60, 90]), paid = (Math.floor(p / 100) + 1 + (older() ? between(0, 5) : 0)) * 100, c = paid - p, m = x => `$${Math.floor(x / 100)}.${String(x % 100).padStart(2, '0')}`; return { prompt: `It costs ${m(p)}. You pay ${m(paid)}. What is your change?`, choices: [m(c), ...shuffle([c + 100, c - 10, c + 25, c + 50].filter(x => x > 0 && x !== c)).slice(0, 3).map(m)], answer: 0 }; }) };
   room('deeper', (el, ctx) => { const list = () => { ctx.title('Big lessons'); ctx.top(); el.replaceChildren(tiles([...C().deep.map(t => ({ e: t.emoji, t: t.title, go: () => one(t) })), { e: '🧪', t: 'Science notebook', href: '#notebook' }])); }, one = t => { ctx.title(t.title); ctx.top(); el.replaceChildren(back('All lessons', list), ...t.cards.map((c, i) => h('div.saybox', h('p', h('b', `${i + 1}  `), c), B.sayBtn(c))), h('button.btn', { onclick: () => { ctx.top(); solo(el, { emoji: t.emoji, questions: practice[t.id] ? practice[t.id](t) : t.questions }, back(t.title, () => one(t))); } }, '▶ Practise')); }; list(); });
@@ -168,7 +224,7 @@
       el.replaceChildren(seg('Make', [['quiz', 'Quiz'], ['words', 'Word list']], kind, k => { kind = k; draw(); }), name, h('div.crayons.em', EM.map(e => h('button', { 'aria-pressed': e === emoji, onclick: ev => { emoji = e; [...ev.currentTarget.parentNode.children].forEach(b => b.removeAttribute('aria-pressed')); ev.currentTarget.setAttribute('aria-pressed', true); } }, e))),
         ...(kind === 'quiz' ? [...qs.map((q, i) => h('div.blk', h('div.row', h('b', `Question ${i + 1}`), h('button.bin', { onclick: () => { qs.splice(i, 1); draw(); } }, 'Take away')), h('input', { value: q.prompt, placeholder: 'Question', 'aria-label': 'Question', oninput: e => { q.prompt = e.target.value; check(); } }), ...q.choices.map((c, k) => h('div.row.nowrap', h('input', { type: 'radio', name: 'q' + i, checked: q.answer === k, 'aria-label': `Choice ${k + 1} is the right answer`, onchange: () => { q.answer = k; check(); } }), h('input', { value: c, placeholder: `Choice ${k + 1}`, 'aria-label': `Choice ${k + 1}`, oninput: e => { q.choices[k] = e.target.value; check(); } }))), h('input', { value: q.fact || '', placeholder: 'Fun fact (optional)', 'aria-label': 'Fun fact', oninput: e => q.fact = e.target.value }))), h('button.pill', { onclick: () => { qs.push({ prompt: '', choices: ['', '', '', ''], answer: 0, fact: '' }); draw(); } }, '＋ Add a question'), h('p.soft', 'Mark the dot beside the right answer.')]
           : [typed, h('button.pill', { onclick: () => { const have = new Set(ws.map(w => w.word)); typed.value.split(/[\n,]+/).map(w => w.trim().toUpperCase().replace(/[^A-Z]/g, '')).filter(w => w.length > 1 && w.length < 13).forEach(w => { if (!have.has(w)) { have.add(w); ws.push({ word: w, fact: '' }); } }); draw(); } }, 'Add these words'), ...ws.map((w, i) => h('div.row.nowrap', h('b', w.word), h('input', { value: w.fact, placeholder: 'Fact or meaning (optional)', 'aria-label': `About ${w.word}`, oninput: e => w.fact = e.target.value }), h('button.bin', { 'aria-label': 'Take away', onclick: () => { ws.splice(i, 1); draw(); } }, '✕')))]),
-        go, made.length ? h('h3', 'Games you made') : '', ...made.map(([e, t, k, i, to]) => h('div.idea', h('i', e), h('a', { href: to }, t), h('button.bin', { 'aria-label': `Delete ${t}`, onclick: ev => { if (B.sure(ev.currentTarget, 'Delete?')) { const l = mine(k); l.splice(i, 1); save('my' + k, l); draw(); } } }, '✕'))), h('p.soft', 'Quizzes go to the Quizzes shelf. Word lists go to Balloon words and Word search. They are kept only in this browser.'));
+        go, made.length ? h('h3', 'Games you made') : '', ...made.map(([e, t, k, i, to]) => h('div.idea', h('i', e), h('a', { href: to }, t), h('button.bin', { 'aria-label': `Delete ${t}`, onclick: ev => { if (B.sure(ev.currentTarget, 'Delete?')) { const l = mine(k); l.splice(i, 1); save('my' + k, l); draw(); } } }, '✕'))), h('p.soft', 'Quizzes go to the Quizzes shelf for solo play on this device. Play together uses only the built-in quizzes. Word lists go to Balloon words and Word search. Everything is kept only in this browser.'));
     } draw();
   });
 })();

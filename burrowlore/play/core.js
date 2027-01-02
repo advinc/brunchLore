@@ -3,7 +3,7 @@
 // Everything a child makes or wins is kept in this browser (localStorage), and nothing is sent anywhere.
 (() => {
   const BASE = new URL('..', document.currentScript.src).href, V = '?v=2';
-  const FILES = { little: 'letters numbers shapes guess rhymes trace mix stickers experiments make idea play kick-the-can simon-says i-see-something story-in-turns', earth: 'earth', sky: 'name-it stars planets moon-phases', music: 'music instrument listen music-lore meet-instruments homemade theory', night: 'stories night-sounds', big: 'big-kids journal sudoku balloon code wordsearch picture maze tower solitaire quizzes deeper notebook reading game-maker', boards: 'chess checkers mancala' };
+  const FILES = { little: 'letters numbers shapes guess rhymes trace mix stickers experiments make idea play kick-the-can simon-says i-see-something story-in-turns', earth: 'earth', sky: 'name-it stars planets moon-phases', music: 'music instrument listen music-lore meet-instruments homemade theory', night: 'stories night-sounds', big: 'big-kids journal sudoku balloon code wordsearch picture maze tower solitaire quizzes play-together deeper notebook reading game-maker', boards: 'chess checkers mancala', grown: 'family-voice out-and-about' };
   const fileOf = {}; for (const f in FILES) FILES[f].split(' ').forEach(r => fileOf[r] = f);
   const rooms = {}, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -89,13 +89,31 @@
     (document.querySelector('.sheet[open]') || document.body).append(box); setTimeout(() => box.remove(), 3600);
   }
 
-  /* ---- a quick sum before anything that leaves BurrowLore ---- */
+  /* ---- a grown-up times table before anything that leaves BurrowLore or opens grown-up tools ---- */
   function grownUp(then, why = 'This part is for a grown-up.') {
-    const a = between(6, 9), b = between(6, 9), box = h('input', { inputMode: 'numeric', autocomplete: 'off', 'aria-label': `${a} plus ${b}` }), note = h('p.soft');
-    const d = h('dialog.ask', h('form', { onsubmit: e => { e.preventDefault(); if (+box.value === a + b) { d.close(); then(); } else { note.textContent = 'Not quite. Try again.'; box.value = ''; box.focus(); } } }, h('h3', 'Ask a grown-up'), h('p', why), h('p.sum', `${a} + ${b} = `, box), note, h('div.row', h('button.btn.quiet', { onclick: () => d.close() }, 'Go back'), h('button.btn', { type: 'submit' }, 'Open'))));
+    let a = between(12, 19), b = between(3, 9);
+    const q = h('span'), box = h('input', { inputMode: 'numeric', autocomplete: 'off' }), note = h('p.soft', { 'aria-live': 'polite' });
+    const roll = () => { a = between(12, 19); b = between(3, 9); q.textContent = `${a} × ${b} = `; box.setAttribute('aria-label', `${a} times ${b}`); };
+    roll();
+    const d = h('dialog.ask', h('form', { onsubmit: e => { e.preventDefault(); if (parseInt(box.value.trim(), 10) === a * b) { d.close(); then(); } else { note.textContent = 'Not quite. Here is a new one.'; box.value = ''; roll(); box.focus(); } } }, h('h3', 'Ask a grown-up'), h('p', why), h('p.sum', q, box), note, h('div.row', h('button.btn.quiet', { type: 'button', onclick: () => d.close() }, 'Go back'), h('button.btn', { type: 'submit' }, 'Open'))));
     d.addEventListener('close', () => d.remove()); document.body.append(d); d.showModal();
   }
-  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="http"]'); if (!a || a.host === location.host || a.host === 'brunchlore.com') return; e.preventDefault(); grownUp(() => window.open(a.href, '_blank', 'noopener'), 'This link leaves BurrowLore.'); });
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="http"]'); if (!a || a.host === location.host || a.host === 'brunchlore.com' || a.dataset.grownOk === '1') return; e.preventDefault(); grownUp(() => window.open(a.href, '_blank', 'noopener'), 'This link leaves BurrowLore.'); });
+
+  /* ---- browser IndexedDB store for Family voice & bedtime story recordings ---- */
+  let vdb = null;
+  const openVDB = () => vdb ? Promise.resolve(vdb) : new Promise((ok, no) => {
+    const r = indexedDB.open('burrowlore-voice', 1);
+    r.onupgradeneeded = () => { if (!r.result.objectStoreNames.contains('clips')) r.result.createObjectStore('clips', { keyPath: 'id' }); };
+    r.onsuccess = () => ok(vdb = r.result);
+    r.onerror = () => no(r.error);
+  });
+  const voiceDB = {
+    all: () => openVDB().then(db => new Promise((ok, no) => { const r = db.transaction('clips', 'readonly').objectStore('clips').getAll(); r.onsuccess = () => ok((r.result || []).sort((a, b) => (b.at || 0) - (a.at || 0))); r.onerror = () => no(r.error); })),
+    get: id => openVDB().then(db => new Promise((ok, no) => { const r = db.transaction('clips', 'readonly').objectStore('clips').get(id); r.onsuccess = () => ok(r.result || null); r.onerror = () => no(r.error); })),
+    put: rec => openVDB().then(db => new Promise((ok, no) => { const r = db.transaction('clips', 'readwrite').objectStore('clips').put(rec); r.onsuccess = () => ok(rec); r.onerror = () => no(r.error); })),
+    del: id => openVDB().then(db => new Promise((ok, no) => { const r = db.transaction('clips', 'readwrite').objectStore('clips').delete(id); r.onsuccess = () => ok(); r.onerror = () => no(r.error); }))
+  };
 
   /* ---- rooms ---- */
   let open = null, words = null; const scripts = {};
@@ -118,7 +136,7 @@
   const tiles = (list, cls = '') => h('div.tiles' + (cls && '.' + cls), list.map(t => h(t.href ? 'a.tl' : 'button.tl', { href: t.href, onclick: t.go, style: t.c ? `--c:${t.c}` : null, 'aria-pressed': t.on }, t.img ? h('img', { src: BASE + 'img/play/' + t.img + '.webp', alt: '', loading: 'lazy' }) : h('i', { 'aria-hidden': 'true' }, t.e), h('b', t.t), t.d && h('small', t.d))));
   const seg = (label, list, now, go) => { const el = h('div.seg', { role: 'group', 'aria-label': label }); const draw = v => el.replaceChildren(...list.map(([k, t]) => h('button', { 'aria-pressed': k === v, onclick: () => { draw(k); go(k); } }, t))); draw(now); return el; };
   const back = (label, go) => h('button.back', { onclick: go }, '‹ ' + label);
-  const B = window.Burrow = { h, load, save, rand, pick, between, shuffle, cap, day, rgb, say, hush, speak, sayBtn, vox, sound: () => soundOn, music, chime, stars, total, stickers, unlocked, star, party, grownUp, tiles, seg, back, calm, BASE, room: (id, f) => rooms[id] = f, c: null };
+  const B = window.Burrow = { h, load, save, rand, pick, between, shuffle, cap, day, rgb, say, hush, speak, sayBtn, vox, sound: () => soundOn, music, chime, stars, total, stickers, unlocked, star, party, grownUp, voiceDB, tiles, seg, back, calm, BASE, room: (id, f) => rooms[id] = f, c: null };
   // A room opened by its address was shown before this script was ready.
   const now = document.querySelector('.sheet[open] .pop[data-play]'); if (now) enter(now);
   if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register(BASE + 'sw.js').catch(() => {}));
