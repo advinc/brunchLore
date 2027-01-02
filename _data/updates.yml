@@ -2,6 +2,7 @@
 # done: only things people can use now. next: what is being worked on, without dates or promises.
 # Leave out apps that are not public yet, prices, and anything still being decided.
 done:
+  - { date: 2027-01-02, name: Every website, what: "Report a Problem: one page that takes you to the official service for threats, cyberbullying, private pictures, scams, copied work and more.", url: /report/ }
   - { date: 2027-01-02, name: Every website, what: "A thank-you page that names and links everyone whose free photos, music and data we use.", url: /credits/ }
   - { date: 2026-12-31, name: BleepLore, what: "Version 1.0.2 of the app is out. Pick a Mild, Standard or Strict word list, add your own words in the app, and swap words as you type.", url: "https://apps.apple.com/us/app/bleeplore/id6850870657" }
   - { date: 2026-12-30, name: BlotLore, what: "The app is out for iPhone and iPad. It finds spelling, grammar and title mistakes and tells you why.", url: "https://apps.apple.com/us/app/blotlore/id6852873074" }
@@ -19,6 +20,7 @@ done:
   - { date: 2026-12-26, name: Every website, what: "Hundreds of new pages on plants, animals, recipes, exercises and more, and one page that lists every app.", url: /apps/ }
   - { date: 2026-12-24, name: BoneLore, what: "The math helper app is out, and it is free.", url: "https://apps.apple.com/us/app/bonelore/id6848616966" }
 next:
+  - { name: Every app, what: "Report a Problem inside each app, with your own record in it, starting with BurrowLore." }
   - { name: Every app, what: "The same thank-you list, with a link to each maker." }
   - { name: BrunchLore, what: "A Mac version." }
   - { name: ButterLore, what: "Long lists that fold away." }
