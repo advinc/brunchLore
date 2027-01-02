@@ -758,8 +758,27 @@ async function loadDesigns(){
  else mine=lsGet();
  drawMine()}
 function drawMine(){mine.sort((a,b)=>(b.at||0)-(a.at||0));$('#mydes').innerHTML=mine.length?mine.map((d,i)=>`<span class="row" style="gap:2px"><button class="btn sm ghost" data-i="${i}">${esc(d.name||'Untitled')}</button><button class="btn sm ghost" data-del="${i}" aria-label="Delete ${esc(d.name||'design')}" title="Delete">×</button></span>`).join(''):'<span class="hint">Nothing saved yet. Name your design and press Save.</span>'}
+let lastDel=null,lastDelTimer=null;
+function showUndoDel(){
+ const m=$('#saveMsg');if(!m)return;
+ m.setAttribute('role','status');m.setAttribute('aria-live','polite');
+ if(!lastDel){m.textContent='';return}
+ const nm=lastDel.name||'Untitled';
+ m.innerHTML=`<span>Deleted \u201C${esc(nm)}\u201D. </span><button type="button" class="btn sm" id="bUndoDel" aria-label="Undo deleting ${esc(nm)}">Undo</button>`;
+ const ub=$('#bUndoDel');
+ if(ub){ub.focus();ub.addEventListener('click',async()=>{
+  if(!lastDel)return;const rec=lastDel;lastDel=null;clearTimeout(lastDelTimer);
+  if(db&&uid&&rec.key){try{const {key,...body}=rec;await db.doc('data/users/'+uid+'/designs/'+key).set(body)}catch(x){}}
+  if(!mine.some(x=>x.key===rec.key&&x.at===rec.at))mine.push(rec);
+  if(!(db&&uid))lsSet(mine);
+  drawMine();
+  m.textContent=`Restored \u201C${rec.name||'Untitled'}\u201D.`;
+  const idx=mine.findIndex(x=>x.key===rec.key&&x.at===rec.at);
+  const btn=idx>=0&&$(`#mydes button[data-i="${idx}"]`);if(btn)btn.focus();
+ })}
+}
 $('#mydes').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.del!=null){const d=mine[+b.dataset.del];mine.splice(+b.dataset.del,1);if(db&&uid&&d.key){try{await db.doc('data/users/'+uid+'/designs/'+d.key).delete()}catch(x){}}else lsSet(mine);drawMine();return}
+ if(b.dataset.del!=null){const d=mine[+b.dataset.del];if(!d)return;lastDel={...d};mine.splice(+b.dataset.del,1);if(db&&uid&&d.key){try{await db.doc('data/users/'+uid+'/designs/'+d.key).delete()}catch(x){}}else lsSet(mine);drawMine();showUndoDel();clearTimeout(lastDelTimer);lastDelTimer=setTimeout(()=>{lastDel=null;const m=$('#saveMsg');if(m&&$('#bUndoDel'))m.textContent=''},15000);return}
  const d=mine[+b.dataset.i];try{push();restore(d.state);$('#desName').value=d.name||''}catch(x){toast('Could not open that design')}});
 $('#bSave').addEventListener('click',async()=>{const name=$('#desName').value.trim()||'My design '+(mine.length+1);st.name=name;
  const ex=mine.find(d=>d.name===name),key=ex?.key||('d'+Date.now()),rec={name,state:snap(),at:Date.now()};
