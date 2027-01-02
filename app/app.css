@@ -115,3 +115,18 @@ html { scroll-padding: 84px 0 80px; }
 
 /* With wide letter spacing the title wraps instead of being cut off (WCAG 1.4.12). */
 .bar h1 { white-space: normal; overflow-wrap: anywhere; }
+
+/* Ask, Listen, and Translate controls */
+.ask-form { display: grid; gap: 10px; margin-bottom: 14px; }
+.ask-form label { font-weight: 600; line-height: 1.4; }
+.ask-input { width: 100%; min-height: 64px; border-radius: 18px; border: 1px solid var(--line); background: rgba(255,255,255,.06); color: var(--text); padding: 12px 16px; font: inherit; resize: vertical; }
+.ask-examples { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+.ask-note { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin: 10px 0; background: rgba(255,255,255,.03); }
+.ask-note b { display: block; font-family: "Space Grotesk", Inter, sans-serif; margin-bottom: 6px; }
+.ask-note p { margin: 0 0 8px; line-height: 1.5; }
+.ask-note .links { display: flex; flex-wrap: wrap; gap: 12px; font-size: .875rem; color: var(--num); }
+.read-tools { display: grid; gap: 10px; margin: 14px 0 6px; }
+.read-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tr-sel { min-height: 48px; padding: 0 14px; border-radius: 24px; border: 1px solid var(--line); background: var(--ground); color: var(--text); font: inherit; max-width: 100%; }
+.tr-note { margin: 0; font-size: .875rem; color: var(--muted); line-height: 1.45; }
+.tr-status { margin: 0; font-size: .875rem; color: var(--num); }

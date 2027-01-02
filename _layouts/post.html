@@ -8,7 +8,7 @@ layout: default
   </div>
   <h1>{{ page.title }}</h1>
   <p class="byline">{{ page.date | date: "%B %-d, %Y" }} · {{ page.author | default: site.pen_name }}</p>
-  {% if page.picture %}<img src="{{ page.picture | relative_url }}" alt="{{ page.picture_alt | escape }}" width="{{ page.picture_width | default: 970 }}" height="{{ page.picture_height | default: 1240 }}" style="display:block;width:min(100%,{{ page.picture_show | default: 400 }}px);height:auto;margin:18px auto">{% endif %}
+  {% if page.picture %}<img src="{{ page.picture | relative_url }}" alt="{{ page.picture_alt | escape }}" width="970" height="1240" style="display:block;width:min(100%,400px);height:auto;margin:18px auto">{% endif %}
   {% if page.merch %}{% capture merch %}<a class="merch" href="{{ page.merch.url }}" rel="noopener" title="{{ page.merch.on }}">{{ page.merch.phrase }}</a>{% endcapture %}<div class="body">{{ content | replace_first: page.merch.phrase, merch }}</div>{% else %}<div class="body">{{ content }}</div>{% endif %}
   {% if page.starter %}
   <aside class="starter">
@@ -33,6 +33,124 @@ layout: default
     <a href="mailto:?subject={{ page.title | url_encode }}&amp;body={{ t }}{{ u }}">Email</a>
   </div>
 </div>
+<div class="card-read" id="cardRead" style="margin:14px 0 6px;display:grid;gap:10px">
+  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center" id="listenWrap" hidden>
+    <button type="button" id="listenBtn" style="min-height:44px;padding:0 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer">Listen to the story</button>
+    <button type="button" id="listenStop" hidden style="min-height:44px;padding:0 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer">Stop</button>
+  </div>
+  <div id="trWrap" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"></div>
+  <p id="readStatus" role="status" aria-live="polite" style="margin:0;font-size:.875rem;opacity:.85"></p>
+</div>
+<script>
+(function () {
+  var art = document.querySelector("article.card");
+  if (!art) return;
+  var listenWrap = document.getElementById("listenWrap"), listenBtn = document.getElementById("listenBtn"), listenStop = document.getElementById("listenStop"), status = document.getElementById("readStatus");
+  var trWrap = document.getElementById("trWrap");
+  function localVoices() {
+    if (!("speechSynthesis" in window)) return [];
+    return (speechSynthesis.getVoices() || []).filter(function (v) { return v.localService === true; });
+  }
+  function syncVoiceUI() {
+    var vs = localVoices();
+    listenWrap.hidden = !vs.length;
+  }
+  if ("speechSynthesis" in window) {
+    syncVoiceUI();
+    if ("onvoiceschanged" in speechSynthesis) speechSynthesis.onvoiceschanged = syncVoiceUI;
+  }
+  function storyScript() {
+    var parts = [];
+    var h1 = art.querySelector("h1"); if (h1) parts.push(h1.textContent);
+    var body = art.querySelector(".body");
+    if (body) body.querySelectorAll("p, li").forEach(function (n) { var t = (n.textContent || "").trim(); if (t) parts.push(t); });
+    var st = art.querySelector(".starter p"); if (st && st.textContent.trim()) parts.push("Conversation starter. " + st.textContent.trim());
+    return parts.map(function (s) { s = s.replace(/\u2022\s*/g, "").trim(); return /[.!?"\u201D]$/.test(s) ? s : s + "."; }).join("\n");
+  }
+  var speaking = false, paused = false;
+  function stopSpeak() {
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    speaking = false; paused = false;
+    listenBtn.textContent = "Listen to the story"; listenStop.hidden = true;
+  }
+  listenBtn.addEventListener("click", function () {
+    var vs = localVoices(); if (!vs.length) return;
+    if (speaking && !paused) { speechSynthesis.pause(); paused = true; listenBtn.textContent = "Continue"; return; }
+    if (speaking && paused) { speechSynthesis.resume(); paused = false; listenBtn.textContent = "Pause"; return; }
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(storyScript());
+    var lang = (navigator.language || "en").slice(0, 2).toLowerCase();
+    try { u.voice = vs.find(function (v) { return (v.lang || "").toLowerCase().indexOf(lang) === 0; }) || vs[0]; } catch (e) {}
+    u.onend = u.onerror = function () { speaking = false; paused = false; listenBtn.textContent = "Listen to the story"; listenStop.hidden = true; };
+    speaking = true; paused = false;
+    listenBtn.textContent = "Pause"; listenStop.hidden = false;
+    speechSynthesis.speak(u);
+  });
+  listenStop.addEventListener("click", stopSpeak);
+  window.addEventListener("pagehide", stopSpeak);
+
+  // On-device translation in Chrome when built-in Translator is available; plain browser hint everywhere else.
+  var hasBuiltin = ("Translator" in self && typeof self.Translator.create === "function") || (self.ai && self.ai.translator && typeof self.ai.translator.create === "function");
+  if (!hasBuiltin) {
+    var tip = document.createElement("p");
+    tip.style.cssText = "margin:0;font-size:.875rem;opacity:.85";
+    tip.textContent = "To read in another language, use your browser\u2019s Translate button in the address bar or menu. Nothing is sent by BrunchLore.";
+    trWrap.appendChild(tip);
+  } else {
+    var LANGS = [["es", "Spanish"], ["fr", "French"], ["de", "German"], ["it", "Italian"], ["pt", "Portuguese"], ["ja", "Japanese"], ["ko", "Korean"], ["zh", "Chinese"]];
+    var sel = document.createElement("select");
+    sel.setAttribute("aria-label", "Language for translation");
+    sel.style.cssText = "min-height:44px;padding:0 12px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit";
+    LANGS.forEach(function (l) { sel.appendChild(new Option(l[1], l[0])); });
+    var go = document.createElement("button");
+    go.type = "button"; go.textContent = "Translate on this device";
+    go.style.cssText = "min-height:44px;padding:0 16px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer";
+    var reset = document.createElement("button");
+    reset.type = "button"; reset.textContent = "Show original"; reset.hidden = true;
+    reset.style.cssText = go.style.cssText;
+    trWrap.appendChild(sel); trWrap.appendChild(go); trWrap.appendChild(reset);
+    var originals = null;
+    function targets() {
+      var list = [];
+      var h1 = art.querySelector("h1"); if (h1) list.push(h1);
+      var body = art.querySelector(".body"); if (body) body.querySelectorAll("p, li").forEach(function (n) { list.push(n); });
+      var st = art.querySelector(".starter p"); if (st) list.push(st);
+      return list;
+    }
+    go.addEventListener("click", async function () {
+      var nodes = targets();
+      if (!originals) originals = nodes.map(function (n) { return n.textContent; });
+      go.disabled = true; status.textContent = "Getting on-device translation ready\u2026";
+      try {
+        var api = "Translator" in self ? self.Translator : self.ai.translator;
+        var tr = await api.create({
+          sourceLanguage: "en",
+          targetLanguage: sel.value,
+          monitor: function (m) {
+            if (m && m.addEventListener) m.addEventListener("downloadprogress", function (e) {
+              var pct = e && e.loaded != null && e.total ? Math.round(e.loaded / e.total * 100) : Math.round((e.loaded || 0) * 100);
+              status.textContent = "Downloading language pack (" + pct + "%)\u2026";
+            });
+          }
+        });
+        for (var k = 0; k < nodes.length; k++) {
+          if (originals[k] && originals[k].trim()) nodes[k].textContent = await tr.translate(originals[k]);
+        }
+        status.textContent = "Translated on this device into " + sel.options[sel.selectedIndex].text + ".";
+        reset.hidden = false;
+      } catch (err) {
+        status.textContent = "Built-in translation could not start here. Use your browser\u2019s Translate button instead.";
+      } finally { go.disabled = false; }
+    });
+    reset.addEventListener("click", function () {
+      if (!originals) return;
+      var nodes = targets();
+      for (var k = 0; k < nodes.length; k++) nodes[k].textContent = originals[k];
+      reset.hidden = true; status.textContent = "Showing the original English card.";
+    });
+  }
+})();
+</script>
 {% include promo.html %}
 <nav class="pager" aria-label="More inquiries">
   {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
