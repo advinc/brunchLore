@@ -27,6 +27,7 @@
     fertilizer: ['Fertilizer', [['product', 'Product', 'text'], ['amount', 'Amount', 'text'], ['organic', 'Organic', 'yes']]],
     pest: ['Pesticide / treatment', [['product', 'Product or method', 'text'], ['target', 'Target pest or disease', 'text'], ['amount', 'Amount / rate', 'text'], ['natural', 'Natural or organic', 'yes']]],
     prune: ['Pruning', [['method', 'What was cut', 'text']]],
+    repot: ['Pot check / repot', []],
     harvest: ['Harvest', [['amount', 'Amount harvested', 'weight']]],
     observation: ['Observation', []]
   };
@@ -136,9 +137,159 @@
         else out.push({ kind: 'recover', p, title: `${p.name} · today’s recovery steps`, why: 'All done for today', done: true });
       }
       if (p.check && p.check.score < 60 && ago(p.check.d) >= 3) out.push({ kind: 'recheck', p, title: `Re-check the ${C.inSentence(p.name)}`, why: `Health ${p.check.score} · run a new health check`, done: false });
+      const fDue = C.feedDue(p, mine, g.grow, today), fedNow = newest(mine.filter(l => l.t === 'fertilizer')) === today;
+      if (fedNow || (fDue && fDue <= today)) out.push({ kind: 'feed', p, title: `Feed the ${C.inSentence(p.name)}`, why: fedNow ? 'Logged today' : `Feeding due (${C.short(fDue)})`, done: fedNow });
+      const pDue = C.potDue(p, mine, g.idr, today), potNow = newest(mine.filter(l => l.t === 'repot')) === today;
+      if (potNow || (pDue && pDue <= today)) out.push({ kind: 'pot', p, title: `Check the pot for ${C.inSentence(p.name)}`, why: potNow ? 'Logged today' : `Spring pot check due (${C.short(pDue)})`, done: potNow });
     });
-    const order = { recover: -1, water: 0, harvest: 1, recheck: 2 };
+    const order = { recover: -1, water: 0, harvest: 1, feed: 2, pot: 3, recheck: 4 };
     return out.map((t, i) => [t, i]).sort((a, b) => a[0].done - b[0].done || order[a[0].kind] - order[b[0].kind] || a[1] - b[1]).map(x => x[0]);
+  };
+
+  /* ---------- feeding and pot checks (matches FeedAndPot.swift) ---------- */
+  C.feeding = note => {
+    const t = String(note || '').toLowerCase();
+    if (t.includes('march to september')) return { kind: 'every', days: 60, restsInWinter: true };
+    if (t.includes('every two weeks')) return { kind: 'every', days: 14, restsInWinter: false };
+    if (t.includes('once a month')) return { kind: 'every', days: 30, restsInWinter: false };
+    if (t.includes('once, at planting')) return { kind: 'onceEarly' };
+    return { kind: 'byNeed' };
+  };
+  C.feedDue = (p, mine, grow, today) => {
+    today = today || C.today();
+    if (p.check && p.check.score < 60) return null; // struggling plants rest
+    const plan = C.feeding(grow && grow.fertilizer);
+    if (plan.kind === 'byNeed') return null;
+    const planted = p.on || today, fed = newest((mine || []).filter(l => l.t === 'fertilizer'));
+    if (plan.kind === 'onceEarly') {
+      if (fed) return null;
+      const due = C.add(planted, 14), end = C.add(planted, 60);
+      return today < end ? due : null;
+    }
+    const due = C.add(fed || planted, plan.days);
+    const day = due > today ? due : today;
+    const growing = d => {
+      const m = +d.slice(5, 7);
+      if (m >= 3 && m <= 9) return true;
+      return !plan.restsInWinter && C.since(planted, d) <= 120;
+    };
+    if (growing(day)) return due;
+    const yr = +day.slice(0, 4) + (+day.slice(5, 7) >= 3 ? 1 : 0);
+    return `${yr}-03-01`;
+  };
+  C.inPot = p => {
+    const words = new Set(String(p.box || '').toLowerCase().split(/[^a-z]+/).filter(Boolean));
+    for (const w of ['pot', 'pots', 'basket', 'box', 'bag', 'planter', 'container', 'tub', 'bucket', 'maceta']) if (words.has(w)) return true;
+    return !p.out && !String(p.box || '').trim();
+  };
+  C.potDue = (p, mine, idr, today) => {
+    today = today || C.today();
+    const life = String((idr && idr.traits && idr.traits.lifecycle) || '').toLowerCase();
+    if (!C.inPot(p) || life.includes('annual')) return null;
+    const since = newest((mine || []).filter(l => l.t === 'repot')) || p.on || today;
+    const ready = C.add(since, p.g === 'orchid' ? 640 : 270);
+    const day = ready > today ? ready : today;
+    const m = +day.slice(5, 7);
+    if (m >= 3 && m <= 5) return ready;
+    const yr = +day.slice(0, 4) + (m >= 3 ? 1 : 0);
+    return `${yr}-03-01`;
+  };
+
+  /* ---------- light check from photo EXIF camera settings (matches LightCheck.swift) ---------- */
+  C.LIGHT_LEVELS = [
+    { id: 'veryLow', rank: 0, name: 'Very low light', usual: 'Darker than the lowest level in our sources, which starts at 25 foot-candles.' },
+    { id: 'low', rank: 1, name: 'Low light', usual: '25 to 100 foot-candles, like a north-facing window or a room lit by lamps.' },
+    { id: 'medium', rank: 2, name: 'Medium to bright light', usual: '100 to 500 foot-candles, like an east- or west-facing window.' },
+    { id: 'high', rank: 3, name: 'High light', usual: '500 to 1,000 foot-candles, like a south-facing window.' },
+    { id: 'direct', rank: 4, name: 'As strong as direct sun', usual: 'Over 1,000 foot-candles, like a sunny spot with direct sun.' },
+  ];
+  C.lightLux = (fNumber, seconds, iso, bias) => {
+    bias = bias || 0;
+    if (!(fNumber > 0 && seconds > 0 && iso > 0 && isFinite(fNumber) && isFinite(seconds) && isFinite(iso) && isFinite(bias) && Math.abs(bias) <= 10)) return null;
+    const lx = 250 * fNumber * fNumber / (seconds * iso) * Math.pow(2, bias);
+    return isFinite(lx) ? lx : null;
+  };
+  C.lightLevel = lux => {
+    const fc = lux / 10.764;
+    if (fc < 25) return C.LIGHT_LEVELS[0];
+    if (fc < 100) return C.LIGHT_LEVELS[1];
+    if (fc < 500) return C.LIGHT_LEVELS[2];
+    if (fc <= 1000) return C.LIGHT_LEVELS[3];
+    return C.LIGHT_LEVELS[4];
+  };
+  C.lightRound = n => {
+    if (!isFinite(n) || n < 1) return 0;
+    const step = Math.pow(10, Math.max(0, Math.floor(Math.log10(n)) - 1));
+    return Math.round(Math.min(n, 1000000) / step) * step;
+  };
+  C.lightWords = lux => {
+    const fc = C.lightRound(lux / 10.764), lx = C.lightRound(lux);
+    if (fc < 1) return 'Less than 1 foot-candle';
+    return `About ${fc.toLocaleString()} foot-candle${fc === 1 ? '' : 's'} (${lx.toLocaleString()} lux)`;
+  };
+  C.lightNeed = note => {
+    const words = new Set(String(note || '').toLowerCase().split(/[^a-z]+/).filter(Boolean));
+    const indirect = words.has('indirect') || (words.has('keep') && words.has('out') && words.has('hot') && words.has('sun'));
+    if (words.has('low')) return { least: 1, avoidsDirect: indirect, countsHours: false };
+    if (indirect && (words.has('medium') || words.has('bright'))) return { least: 2, avoidsDirect: true, countsHours: false };
+    if (words.has('bright') && words.has('light') && words.has('direct')) return { least: 3, avoidsDirect: false, countsHours: false };
+    if (words.has('sun') || words.has('shade')) return { least: 4, avoidsDirect: false, countsHours: true };
+    return null;
+  };
+  C.lightVerdict = (level, note) => {
+    const need = C.lightNeed(note); if (!need || !level) return null;
+    if (need.avoidsDirect && level.rank === 4) return 'That is about as strong as direct sun. This plant’s note asks for indirect light, so try a spot a little farther from the window.';
+    if (level.rank < need.least) {
+      return need.countsHours ? 'That is less than direct sun right now. If you measured in the middle of the day, try a sunnier spot.' : 'That is less than this plant’s note asks for. Try a spot closer to a window.';
+    }
+    return need.countsHours ? 'That is direct sun right now. This plant’s note counts hours of sun, so check again later in the day.' : 'That fits this plant’s note at this moment.';
+  };
+  // Reads only EXIF exposure tags (FNumber, ExposureTime, ISO, ExposureBias, Flash) from a JPEG ArrayBuffer. Never decodes or keeps the picture.
+  C.readExifLux = buf => {
+    const v = new DataView(buf);
+    if (v.byteLength < 12 || v.getUint16(0, false) !== 0xFFD8) return { error: 'missing' };
+    let off = 2, tiff = -1;
+    while (off + 4 <= v.byteLength) {
+      const m = v.getUint16(off, false); off += 2;
+      if (m === 0xFFDA || m === 0xFFD9) break;
+      const len = v.getUint16(off, false);
+      if (m === 0xFFE1 && off + 8 <= v.byteLength && v.getUint32(off + 2, false) === 0x45786966 && v.getUint16(off + 6, false) === 0) { tiff = off + 8; break; }
+      off += len;
+    }
+    if (tiff < 0 || tiff + 8 > v.byteLength) return { error: 'missing' };
+    const le = v.getUint16(tiff, false) === 0x4949;
+    if (!le && v.getUint16(tiff, false) !== 0x4D4D) return { error: 'missing' };
+    const u16 = p => v.getUint16(p, le), u32 = p => v.getUint32(p, le), i32 = p => v.getInt32(p, le);
+    const ifd0 = tiff + u32(tiff + 4);
+    if (ifd0 + 2 > v.byteLength) return { error: 'missing' };
+    let exifOff = -1;
+    const n0 = u16(ifd0);
+    for (let k = 0; k < n0 && ifd0 + 2 + (k + 1) * 12 <= v.byteLength; k++) {
+      const e = ifd0 + 2 + k * 12;
+      if (u16(e) === 0x8769) { exifOff = tiff + u32(e + 8); break; }
+    }
+    if (exifOff < 0 || exifOff + 2 > v.byteLength) return { error: 'missing' };
+    const n1 = u16(exifOff);
+    let fNumber = null, seconds = null, iso = null, bias = 0, flash = 0;
+    const readVal = (type, count, valOff) => {
+      if (type === 3) return u16(valOff);
+      if (type === 4) return u32(valOff);
+      if (type === 5) { const p = tiff + u32(valOff); if (p + 8 <= v.byteLength) { const den = u32(p + 4); return den ? u32(p) / den : null; } }
+      if (type === 10) { const p = tiff + u32(valOff); if (p + 8 <= v.byteLength) { const den = i32(p + 4); return den ? i32(p) / den : null; } }
+      return null;
+    };
+    for (let k = 0; k < n1 && exifOff + 2 + (k + 1) * 12 <= v.byteLength; k++) {
+      const e = exifOff + 2 + k * 12, tag = u16(e), type = u16(e + 2), cnt = u32(e + 4);
+      if (tag === 0x829D) fNumber = readVal(type, cnt, e + 8);
+      else if (tag === 0x829A) seconds = readVal(type, cnt, e + 8);
+      else if (tag === 0x8827) iso = readVal(type, cnt, e + 8);
+      else if (tag === 0x9204) { const b = readVal(type, cnt, e + 8); if (b != null) bias = b; }
+      else if (tag === 0x9209) { const fl = readVal(type, cnt, e + 8); if (fl != null) flash = fl; }
+    }
+    if ((flash & 1) === 1) return { error: 'flash' };
+    const lux = C.lightLux(fNumber, seconds, iso, bias);
+    if (lux == null) return { error: 'missing' };
+    return { lux, fNumber, seconds, iso, bias, level: C.lightLevel(lux) };
   };
   C.status = (p, tasks) => {
     const open = tasks.filter(t => t.p === p && !t.done).map(t => t.kind), has = k => open.includes(k);
@@ -338,9 +489,13 @@
     const fold = s => { const out = []; let line = ''; for (const c of s) { if (new TextEncoder().encode(line + c).length > 73) { out.push(line); line = ' '; } line += c; } return [...out, line].join('\r\n'); };
     const add = (uid, d, title, text, rule) => ev.push('BEGIN:VEVENT', `UID:${uid}@bloomlore.brunchlore.com`, `DTSTAMP:${stamp}`, `DTSTART:${day(d)}T080000`, `DTEND:${day(d)}T081500`, ...(rule ? [rule] : []), `SUMMARY:${clean(title)}`, `DESCRIPTION:${clean(text)}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${clean(title)}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT');
     plants.forEach(p => {
-      const g = guide(p) || {}, every = g.water || 3, last = newest(logs.filter(l => l.p === p.id && l.t === 'water')); let next = last ? C.add(last, every) : C.add(today, 1); if (next <= today) next = C.add(today, 1);
+      const g = guide(p) || {}, mine = logs.filter(l => l.p === p.id), every = g.water || 3, last = newest(mine.filter(l => l.t === 'water')); let next = last ? C.add(last, every) : C.add(today, 1); if (next <= today) next = C.add(today, 1);
       add(`water-${p.id}`, next, `Water the ${C.inSentence(p.name)}`, 'Check the soil an inch down first.', `RRULE:FREQ=DAILY;INTERVAL=${every};COUNT=${Math.ceil(90 / every)}`);
       if (g.harvest && p.on && C.add(p.on, g.harvest) > today) add(`harvest-${p.id}`, C.add(p.on, g.harvest), `Harvest time: ${p.name}`, 'Its harvest window opens about now. BloomLore’s own estimate.');
+      const fDue = C.feedDue(p, mine, g.grow, today);
+      if (fDue) add(`feed-${p.id}`, fDue <= today ? C.add(today, 1) : fDue, `Feed the ${C.inSentence(p.name)}`, (g.grow && g.grow.fertilizer) || 'Check feeding notes in BloomLore.');
+      const pDue = C.potDue(p, mine, g.idr, today);
+      if (pDue) add(`pot-${p.id}`, pDue <= today ? C.add(today, 1) : pDue, `Check the pot: ${p.name}`, 'Look for roots at the drainage holes or a plant that wilts soon after watering.');
     });
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//BrunchLore//BloomLore//EN', 'CALSCALE:GREGORIAN', ...ev, 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
   };
