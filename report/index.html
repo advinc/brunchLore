@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="text-scale" content="scale">
+<title>Report a Problem | BrunchLore</title>
+<meta name="description" content="Pick what happened, and go straight to the official service that can help: threats, cyberbullying, private pictures, scams, copied work and more.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://brunchlore.com/report/">
+<meta property="og:title" content="Report a Problem">
+<meta property="og:description" content="Pick what happened, and go straight to the official service that can help.">
+<meta property="og:url" content="https://brunchlore.com/report/"><meta property="og:type" content="website"><meta property="og:site_name" content="BrunchLore">
+<meta property="og:image" content="https://brunchlore.com/assets/spread/brunchlore.png"><meta name="twitter:card" content="summary">
+<!-- One page for every -Lore website and app. Open it as /report/#bonelore to show that app's name and icon.
+     #burrowlore and #bricolore open the children's page first, with the links behind a grown-up gate. It sends nothing and saves nothing.
+     See Your Record is inside it. A website cannot read an app's log, so here it is a labeled sample. An app sets window.LORE_IN_APP = true before
+     this script to get the switch, the eraser, the writing box and the export, and replaces LOG and KEPT with its own rows. -->
+<style>
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(/assets/fonts/space-grotesk-700-latin.woff2) format("woff2")}
+@font-face{font-family:"Burrow Script";font-display:swap;src:url(/burrowlore/fonts/burrow-script.woff2) format("woff2")}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--g);color:var(--t);font:1rem/1.5 var(--f);color-scheme:dark;
+--g:#2a1a22;--c:#3a2731;--in:#2f1f28;--t:#fff;--m:#e4c9d2;--l:#5b4150;--x:#ff8fb1;--b:#fbdce4;--bt:#2a1a22;--d:#c9184a;--r:16px;--h:"Space Grotesk",Inter,system-ui,sans-serif;--f:Inter,system-ui,-apple-system,sans-serif}
+body.kids{color-scheme:light;--g:#d9effc;--c:#fff;--in:#eef8fe;--t:#17324a;--m:#3e5a72;--l:#9dbdd2;--x:#1c7638;--b:#1c7638;--bt:#fff;--d:#b3261e;--r:22px;--h:ui-rounded,"SF Pro Rounded",Inter,system-ui,sans-serif;--f:ui-rounded,"SF Pro Rounded",Inter,system-ui,sans-serif}
+button,summary,input{font:inherit}button,summary{cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid var(--x);outline-offset:2px}
+.top{min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;padding:14px max(16px,calc(50vw - 504px)) 16px;color:#fff;background:linear-gradient(rgba(20,10,16,.5),rgba(20,10,16,.2) 42%,rgba(20,10,16,.86)),url(img/top.webp) center/cover}
+.kids .top{background-image:linear-gradient(rgba(20,10,16,.45),rgba(20,10,16,.1) 42%,rgba(20,10,16,.84)),url(img/kids.webp)}
+.nav{display:flex;align-items:center;gap:10px;font-weight:700}.nav img{width:34px;height:34px;border-radius:9px}.nav b.sc{font:400 1.9rem/1 "Burrow Script",cursive}
+.nav a,.nav button{margin-left:auto;display:inline-flex;align-items:center;background:rgba(0,0,0,.45);color:#fff;border:1.5px solid rgba(255,255,255,.7);border-radius:99px;min-height:44px;padding:0 16px;font-weight:600;font-size:.94rem;text-decoration:none}
+.top h1{overflow-wrap:anywhere;hyphens:auto;font:700 2rem/1.08 var(--h);margin:0 0 4px;text-shadow:0 1px 8px rgba(0,0,0,.5)}.top p{margin:0;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.in{max-width:1040px;margin:0 auto;padding:14px 16px 28px;display:grid;gap:12px}
+.now{background:var(--d);color:#fff;border-radius:var(--r);padding:14px 16px}.now h2{margin:0 0 4px;font:700 1.25rem/1.2 var(--h)}.now p{margin:0 0 10px}.now p:last-child{margin:0;font-size:.94rem}.now a:not(.btn){color:#fff}.now :focus-visible{outline-color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:10px 18px;border-radius:99px;border:2px solid var(--b);background:var(--b);color:var(--bt);font-weight:700;text-decoration:none;line-height:1.25}
+.btn.two{background:none;color:var(--t);border-color:var(--x)}.now .btn{background:#fff;color:#8f1030;border-color:#fff;margin-bottom:10px}
+.where{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.seg{display:flex;border:1.5px solid var(--l);border-radius:99px;overflow:hidden}.seg button{border:0;background:none;color:inherit;padding:0 14px;min-height:44px;font-size:.94rem;font-weight:600}.seg button[aria-pressed=true]{background:var(--b);color:var(--bt)}.seg button:focus-visible{outline-offset:-4px}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}.hd h2{margin:0;flex:1 1 auto;font:700 1.3rem/1.2 var(--h)}
+.lk{background:none;border:0;color:var(--x);font-weight:700;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:3px;font-size:.94rem}
+.rows{display:grid;gap:8px}.row{background:var(--c);border:1px solid var(--l);border-radius:var(--r);overflow:hidden}
+.row summary{display:flex;align-items:center;gap:12px;padding:8px 38px 8px 10px;min-height:64px;list-style:none;position:relative}.row summary::-webkit-details-marker{display:none}.row summary:focus-visible{outline-offset:-4px;border-radius:var(--r)}
+.row summary::after{content:"";position:absolute;right:18px;top:50%;width:9px;height:9px;margin-top:-8px;border:solid var(--x);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.row[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
+.row img{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover}.row b{display:block;font:700 1.06rem/1.25 var(--h)}.row small{display:block;color:var(--m);font-size:.88rem;line-height:1.35}
+.body{padding:4px 16px 16px;overflow-wrap:anywhere}.body p{margin:0 0 10px}.body p b{display:inline;font:inherit;font-weight:700}.body ul{margin:0 0 12px;padding-left:20px}.body li{margin:4px 0}.body a:not(.btn){color:var(--x)}
+.acts{display:grid;gap:12px}.acts .btn{width:100%}.acts small{margin:4px 4px 0}
+.big{background:var(--c);border:1px solid var(--l);border-radius:var(--r);padding:18px}.big h2{margin:0 0 6px;font:800 1.55rem/1.15 var(--h)}.big ol{margin:10px 0 0;padding-left:26px;font-size:1.25rem;font-weight:700}.big p{margin:0 0 10px;font-size:1.12rem}
+.big form{display:flex;flex-wrap:wrap;gap:8px}.big input{width:120px;min-height:48px;border-radius:12px;border:2px solid var(--l);background:#fff;color:#17324a;padding:0 12px;font-size:1.25rem}
+.foot{font-size:.88rem;color:var(--m);margin:4px 0 0}.foot a{color:inherit}.stack{display:grid;gap:12px;align-content:start}
+.rec{display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:inherit;background:var(--c);border:2px solid var(--x);border-radius:var(--r);padding:10px 16px 10px 10px;min-height:68px}.rec img{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover}.rec b{display:block;font:700 1.06rem/1.25 var(--h)}.rec small{display:block;color:var(--m);font-size:.88rem;line-height:1.35}
+h2.s{margin:0 0 8px;font:700 1.3rem/1.2 var(--h)}.in section p{margin:0 0 10px}.in section p:last-child{margin-bottom:0}
+.say{background:var(--c);border:1px solid var(--l);border-radius:var(--r);padding:16px;font-size:1.06rem}.say .lk{display:inline;min-height:0;padding:0;font-size:inherit;text-align:left}
+.res{background:var(--in);border:1px solid var(--l);border-radius:12px;padding:12px 14px;margin-top:10px}.res a{color:var(--x)}.sub{color:var(--m);font-size:.94rem}.two-up{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.two-up .btn{flex:1 1 150px}
+/* The spreadsheet stays white in every app, like a real one. */
+.book{background:#fff;color:#1b1b1b;color-scheme:light;border:1px solid var(--l);border-radius:12px;overflow:hidden;scroll-margin-top:12px}.book h2{margin:0;background:#1d6b41;color:#fff;padding:9px 12px;font:700 .94rem/1.4 Inter,system-ui,sans-serif}
+.grid{overflow:auto;max-height:390px}table{border-collapse:separate;border-spacing:0;font:.88rem/1.35 Inter,system-ui,sans-serif;width:max-content;min-width:100%}
+th,td{border:solid #d3d8d5;border-width:0 1px 1px 0;padding:8px 10px;text-align:left;vertical-align:top;max-width:230px;overflow-wrap:anywhere}thead th{position:sticky;top:0;background:#e7f0ea;z-index:1}td:first-child,th:first-child{background:#f0f3f1;color:#4a5550;text-align:right;padding-inline:8px}td:last-child{font-family:ui-monospace,Menlo,monospace}.bad td{background:#fde0dd!important;color:#7a120b}
+.tabs{display:flex;background:#eef2ef;border-top:1px solid #d3d8d5}.tabs button{border:0;border-right:1px solid #d3d8d5;background:none;color:#33403a;min-height:44px;padding:0 14px;font-size:.94rem}.tabs button[aria-pressed=true]{background:#fff;color:#1d6b41;font-weight:700;box-shadow:inset 0 -3px #1d6b41}.book :focus-visible{outline-color:#1d6b41;outline-offset:-3px}.in .empty{padding:26px 16px;margin:0}
+.set{display:flex;align-items:center;gap:14px;background:var(--c);border:1px solid var(--l);border-radius:var(--r);padding:12px 16px}.set div{flex:1}.set b{display:block;font:700 1.06rem/1.25 var(--h)}
+.sw{flex:none;width:58px;height:44px;border:0;background:none;padding:5px 0}.sw i{display:block;width:58px;height:34px;border-radius:99px;background:#7d7378;position:relative}.sw i::after{content:"";position:absolute;width:28px;height:28px;border-radius:50%;background:#fff;top:3px;left:3px}.sw[aria-checked=true] i{background:#2f9e57}.sw[aria-checked=true] i::after{left:27px}
+.res label{display:block;font-weight:700;margin:0 0 4px}select,textarea{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--l);background:var(--in);color:var(--t);padding:10px 12px;font:inherit;margin:0 0 12px}.files{list-style:none;margin:0 0 10px;padding:0}.files li{border-top:1px solid var(--l);padding:9px 0}.files b{display:block}
+.honor{border-radius:var(--r);color:#fff;padding:96px 16px 16px;background:linear-gradient(rgba(14,18,12,.05),rgba(14,18,12,.9) 46%),url(img/bully.webp) center 30%/cover}.honor a{color:#fff}.honor li{margin:8px 0}.honor ul{margin:0 0 10px;padding-left:20px}
+@media (forced-colors:active){.sw i{border:1px solid}.sw[aria-checked=true] i{background:Highlight;forced-color-adjust:none}}
+@media (min-width:760px){.honor{padding:130px 28px 22px}.top{min-height:240px}.top h1{font-size:2.6rem}.top p{font-size:1.12rem}.in{gap:16px;padding-top:18px}
+.now.wide{display:grid;grid-template-columns:1fr auto;gap:0 24px;align-items:center}.now.wide .btn{grid-column:2;grid-row:1/3;margin:0}.now.wide p:last-child{grid-column:1/-1}
+.rows{grid-template-columns:1fr 1fr;align-items:start}.row[open]{grid-column:1/-1}.acts{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}}
+@media (prefers-contrast:more){.row,.big{border-width:2px;border-color:currentColor}}
+</style><script defer src="/assets/access.js?v=1"></script></head><body>
+<div id="page"></div>
+<noscript><div class="in"><h1>Report a Problem</h1><p><b>Is someone in danger right now?</b> Call your local emergency number. In the US, call 911.</p><ul>
+<li><a href="https://report.cybertip.org/">Sexual content involving a child: CyberTipline</a>, or 1-800-843-5678</li><li><a href="https://tips.fbi.gov/">A threat: FBI tips</a></li>
+<li><a href="https://takeitdown.ncmec.org/">A private picture, under 18: Take It Down</a></li><li><a href="https://stopncii.org/">A private picture, 18 or older: StopNCII</a></li>
+<li><a href="https://www.stopbullying.gov/cyberbullying/how-to-report">Cyberbullying: how to report it</a></li><li><a href="https://reportfraud.ftc.gov/">A scam: FTC</a></li><li><a href="https://www.copyright.gov/512/">Copied work: takedown notices</a></li>
+<li>Anything else: hello@brunchlore.com</li></ul></div></noscript>
+<script>
+{
+// The apps whose websites link here. kids: the children's page comes first.
+const APPS={brunchlore:'BrunchLore',bonelore:'BoneLore',bilklore:'BilkLore',bleeplore:'BleepLore',brothlore:'BrothLore',bloomlore:'BloomLore',bowerlore:'BowerLore',burrowlore:'BurrowLore',butterlore:'ButterLore',bodylore:'BodyLore',bricolore:'BricoLore',backyardlore:'BackyardLore',bironylore:'b’ironyLore',beatlore:'BeatLore',beforelore:'BeforeLore',blotlore:'BlotLore'};
+const KIDS=['burrowlore','bricolore'],MAIL='hello@brunchlore.com',$=s=>document.querySelector(s);
+const TID=['Under 18 in the picture: Take It Down','https://takeitdown.ncmec.org/','Free, works in any country. The picture stays on your device.'],NCII=['18 or older: StopNCII','https://stopncii.org/','Works in any country. The picture stays on your device.'];
+// us: services in the United States. all: services for everyone else. Each one: [button, address, short note].
+const ITEMS=[
+{id:'child',t:'Sexual content involving a child',s:'A picture, a message or a request',
+ p:['<b>Do not copy or send the picture to anyone, including us.</b> You do not need it to make a report.','You can leave your name out.'],
+ us:[['Report to the CyberTipline','https://report.cybertip.org/','The national center that passes reports to the police.'],TID],usp:'Or call <a href="tel:18008435678">1-800-843-5678</a>, day or night.',
+ all:[['Find the hotline for your country','https://inhope.org/EN','Hotlines in more than 50 countries.'],['Report to the CyberTipline','https://report.cybertip.org/','It takes reports from any country.']]},
+{id:'threat',t:'A threat',s:'Someone says they will hurt a person',p:['If it could happen soon, call the emergency number first.'],li:['Keep the message.','Write down the date, the time and who sent it.'],
+ us:[['Send a tip to the FBI','https://tips.fbi.gov/','For threats of violence. You can leave your name out.']],all:[],allp:'Report it to your local police.'},
+{id:'private',t:'A private picture of me',s:'Shared, or someone says they will share it',p:['This is not your fault. These services help stop it from spreading.'],li:['If someone wants money or more pictures, do not pay and do not send more.','Keep the messages.'],
+ us:[TID,NCII,['Tell the FBI','https://ncii.ic3.gov/','A form for people whose pictures were taken or shared without permission.']],all:[TID,NCII]},
+{id:'bully',t:'Cyberbullying',s:'Mean messages, rumors or fake accounts',li:['Do not answer or forward the messages.','Save screenshots with the dates. If a picture is sexual, do not save it.','Block the person, and report them to the app where it happened.','If you are in school, tell a teacher or counselor.','If there is a threat or stalking, tell the police.'],
+ us:[['See how to report cyberbullying','https://www.stopbullying.gov/cyberbullying/how-to-report','From the US government, with links for the big apps.']],all:[],allp:'Your school, the app where it happened and the local police can help.'},
+{id:'scam',t:'A scam',s:'Someone tricked you, or tried to',p:['<b>Already paid?</b> Call your bank or card company first and ask for your money back. Sooner is better.'],
+ us:[['Report it to the FTC','https://reportfraud.ftc.gov/','Police across the country can use these reports.'],['Online crime: tell the FBI','https://www.ic3.gov/','For hacking, blackmail and money lost online.']],
+ all:[['Report it at econsumer.gov','https://econsumer.gov/','For scams that cross borders. Open to everyone.']]},
+{id:'copied',t:'Someone copied my work',s:'Writing, pictures, music, video or code',p:['Copyright protects what you made. It does not protect an idea by itself.'],li:['Save a picture of the copy, its link and the date.','Ask the website to take it down. That is called a takedown notice.'],
+ us:[['Write a takedown notice','https://www.copyright.gov/512/','The Copyright Office has a sample you can fill in.'],['Ask for money: Copyright Claims Board','https://ccb.gov/','For claims up to $30,000 against someone in the US.'],['Report fakes and piracy','https://www.iprcenter.gov/referral/','Goes to the federal center for these crimes.']],
+ all:[['Find the office in your country','https://www.wipo.int/directory/en/urls.jsp','A list from the United Nations agency for creative work.']]},
+{id:'other',t:'Something else',s:'Spam, rude words or something broken',p:['Tell us what happened, in words.'],us:[],all:[]}];
+// Your Record. Each row: [date and time, what happened, details].
+const LOG={big:[['Dec 29, 2026 8:02 AM','App opened','iPhone'],['Dec 29, 2026 8:05 AM','Favorite saved','1 item. Its name is not logged.'],['Dec 30, 2026 9:41 PM','Problem','A picture did not load. Code 204.'],['Dec 31, 2026 7:15 PM','Backup made','Saved on this device'],['Jan 1, 2027 10:20 AM','App updated','To the newest version'],['Jan 2, 2027 1:03 PM','Report screen opened','The choice made there is not logged'],['Jan 2, 2027 1:06 PM','Record kept','1 added by you'],['Jan 2, 2027 1:09 PM','Your Record opened','']],
+ kids:[['Dec 30, 2026 4:10 PM','Problem','A sound did not play. Code 118.'],['Jan 1, 2027 11:32 AM','App updated','To the newest version']]};
+const KEPT=[['Jan 2, 2027 1:06 PM','Cyberbullying','Three messages since Friday from the same account. I have screenshots with the dates.']];
+const LEARN=[['threat','Keep the original','Do not edit, crop or delete it','Save the whole message, picture or email as it arrived. Work from a copy. An edited original is harder to trust.'],
+['scam','Write down when','Date, time and time zone','Note it as soon as you can, while you remember. Write when it started, how often it happens and whether it is getting worse.'],
+['copied','Write down who and where','Username, link and app','Copy the exact username and the web link, because names and posts can change. Show the whole screen in a screenshot, with the date.'],
+['private','Say who had it','Investigators call it chain of custody','Keep a short list of who held the phone or file, when, and what they did with it. Give copies, and keep your original.'],
+['other','Know what a fingerprint shows','If a row changed after it was logged','Each row gets a code made from its words and the row before it. Change one letter and the codes stop matching. It cannot show who held the phone or whether a story is true.'],
+['child','Leave some things alone','Sexual content involving a child','Do not save, copy or send it, even as proof. Report what you saw at <a href="https://report.cybertip.org/">report.cybertip.org</a>. Our apps never save or export it.']];
+const BAR='Sexual content involving a child',NEW=()=>({tab:'log',on:1,swap:0,chk:0,erased:0,ask:0,out:0,sent:0,add:0,kind:'Cyberbullying',note:'',kept:[],learn:[],copy:''});
+let inside=!!window.LORE_IN_APP,view='',q=NEW(),now=[],orig=[];
+let app,place='us',open=[],fate=0,gate=0,bad=0,sum=[14,7];
+const kid=()=>KIDS.includes(app),home=()=>app==='brunchlore'?'/':`/${app}/`;
+const act=([t,h,n],i)=>`<div><a class="btn${i?' two':''}" href="${h}" rel="noopener">${t}</a><small>${n}</small></div>`;
+const mail=x=>`mailto:${MAIL}?subject=${encodeURIComponent('Report: '+x.t+' ('+APPS[app]+')')}&body=${encodeURIComponent('What happened, in words:\n\n\nPlease do not add a picture or a screenshot.')}`;
+const body=x=>`<div class="body">${(x.p||[]).map(p=>`<p>${p}</p>`).join('')}${x.li?`<ul>${x.li.map(l=>`<li>${l}</li>`).join('')}</ul>`:''}${x[place+'p']?`<p>${x[place+'p']}</p>`:''}
+<div class="acts">${x[place].map(act).join('')}<div><a class="btn two" href="${mail(x)}">${x.id==='other'?'Email BrunchLore':'Tell BrunchLore too'}</a><small>Opens an email to ${MAIL}, in words only.${x.id==='child'?' We report what you tell us to the CyberTipline.':''}</small></div></div></div>`;
+const top=(h,p,b)=>`<header class="top"><div class="nav"><img src="/assets/spread/${app}.png" alt="" width="34" height="34"><b${app==='burrowlore'?' class="sc"':''}>${APPS[app]}</b>${b}</div><div><h1>${h}</h1><p>${p}</p></div></header>`;
+const full=()=>`${top('Report a Problem','Pick what happened. We will show you who can help.',kid()?'<button data-do="back">Back</button>':`<a href="${home()}">Close</a>`)}<main class="in">
+<section class="now wide"><h2>Is someone in danger right now?</h2><p>${place==='us'?'Call 911.':'Call your local emergency number. In many countries it is 112.'}</p>${place==='us'?'<a class="btn" href="tel:911">Call 911</a>':''}<p>${place==='us'?'Thinking about hurting yourself? Call or text <a href="tel:988">988</a>, day or night.':'Thinking about hurting yourself? Call your local crisis line.'}</p></section>
+<div class="where"><b id="w">Where are you?</b><div class="seg" role="group" aria-labelledby="w"><button data-place="us" aria-pressed="${place==='us'}">United States</button><button data-place="all" aria-pressed="${place==='all'}">Another country</button></div></div>
+<div class="hd"><h2>What happened?</h2><button class="lk" data-do="all">Expand All</button><button class="lk" data-do="none">Collapse All</button></div>
+<div class="rows">${ITEMS.map(x=>`<details class="row" data-row="${x.id}"${open.includes(x.id)?' open':''}><summary><img src="img/${x.id}.webp" alt="" width="48" height="48"><span><b>${x.t}</b><small>${x.s}</small></span></summary>${body(x)}</details>`).join('')}</div>
+<button class="rec" data-do="see"><img src="img/${kid()?'kids':'top'}.webp" alt="" width="48" height="48"><span><b>See Your Record</b><small>${inside?`What ${APPS[app]} has logged${kid()?'':', and the notes you keep'}`:'A sample of the proof you can bring along'}</small></span></button>
+<details class="row" data-row="fate"${fate?' open':''}><summary style="padding-left:16px"><span><b>What happens to my report?</b><small>What we see, and what we do not</small></span></summary><div class="body"><p>It goes to the official service you choose. We do not see what you send there.</p><p>We cooperate with the authorities. When the law requires it, we give them what we have. That is very little, because what you make stays on your device.</p></div></details>
+<p class="foot">This page does not save or send anything. Links checked January 2, 2027. Photos: <a href="/credits/#bloomlore">BloomLore</a> and <a href="/credits/#backyardlore">BackyardLore</a> credits. <a href="/privacy/">Privacy</a></p></main>`;
+const child=()=>`${top('Something Wrong?','You did the right thing by telling.',`<a href="${home()}">Close</a>`)}<main class="in pair"><section class="big"><h2>Get a grown-up you trust.</h2><p>It is not your fault.</p><ol><li>Stop.</li><li>Put the screen down.</li><li>Tell your grown-up.</li></ol></section>
+<div class="stack"><section class="now"><h2>Hurt or in danger?</h2><p>Tell a grown-up, or call the emergency number. In the US, that is 911.</p></section>
+${gate===1?`<section class="big"><h2>For grown-ups</h2><p><label for="gate">What is ${sum[0]} times ${sum[1]}?</label></p><form><input id="gate" inputmode="numeric" autocomplete="off"><button class="btn">Open</button></form>${bad?'<p role="alert" style="margin:10px 0 0">That is not it. Here is a new one.</p>':''}</section>`:'<button class="btn" data-do="gate">I am a grown-up</button>'}</div></main>`;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rowsOf=(tab,swap)=>{if(q.erased)return tab==='kept'?q.kept:[];if(tab==='kept')return kid()?[]:[...KEPT,...q.kept];
+ const r=LOG[kid()?'kids':'big'].map(x=>[...x]);if(swap)r[1][2]=kid()?'To an older version':'2 items. Its name is not logged.';if(!q.on)r.push(['Jan 2, 2027 1:10 PM','Log turned off','New events are not logged']);return r};
+async function codes(list){let p='';const o=[];try{for(const r of list){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(p+r.join('|')));p=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('');o.push(p)}}catch{return list.map(()=>'')}return o}
+const tsv=()=>{const c=r=>r.map(x=>String(x).replace(/[\t\n\r]+/g,' ').replace(/^([=+@-])/,"'$1")).join('\t');return[c(['Sheet','Date and time','What happened','Details']),...['log','kept'].flatMap(t=>rowsOf(t,q.swap).map(r=>c([t==='log'?'App Log':'Records You Kept',r[0]+' ET',r[1],r[2]])))].join('\n')};
+const btn=(d,t,two)=>`<button class="btn${two?' two':''}" data-do="${d}">${t}</button>`;
+const sheet=()=>{const r=rowsOf(q.tab,q.swap),f=q.chk?now.findIndex((p,i)=>p!==orig[i]):-1;
+ return `<section><div class="book" id="book" tabindex="-1"><h2>${APPS[app]} record, ${inside?'on this device':'a sample'}</h2>${r.length?`<div class="grid" tabindex="0" role="region" aria-label="Spreadsheet, scrolls sideways"><table><thead><tr>${['<span aria-label="Row">#</span>','Date and time','What happened','Details','Fingerprint'].map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${r.map((x,i)=>`<tr${f>=0&&i>=f?' class="bad"':''}><td>${i+1}</td><td>${x[0]} ET</td><td>${esc(x[1])}</td><td>${esc(x[2])}</td><td>${(now[i]||'').slice(0,8)}</td></tr>`).join('')}</tbody></table></div>`:`<p class="empty">${q.erased?'Erased. This sheet is empty.':'Nothing here yet.'}</p>`}
+${kid()?'':`<div class="tabs"><button data-tab="log" aria-pressed="${q.tab==='log'}">App Log</button><button data-tab="kept" aria-pressed="${q.tab==='kept'}">Records You Kept</button></div>`}</div>
+<div class="two-up">${btn('chk','Check for Changes')}${q.tab==='log'&&!q.erased&&!inside?btn('swap',q.swap?'Put the Row Back':'Try It: Change a Row',1):''}${inside&&!q.erased?btn('copy','Copy for Excel',1):''}</div>
+${q.chk?`<div class="res" role="status">${!r.length?'There are not any rows to check.':f<0?'<b>Unchanged.</b> Every fingerprint matches.':`<b>Changed at row ${f+1}.</b> That row was edited after it was logged, so its code and every code after it stopped matching.`}</div>`:''}${q.copy?`<p class="sub" role="status" style="margin-top:8px">${q.copy}</p>`:''}</section>`};
+const write=()=>`<section><h2 class="s">Keep a Record</h2><p>When something happens, write it down here. It stays until you erase it.</p>${q.add?`<div class="res"><label for="kind">What happened?</label><select id="kind">${['Cyberbullying','A threat','A scam','Someone copied my work',BAR].map(k=>`<option${k===q.kind?' selected':''}>${k}</option>`).join('')}</select>
+${q.kind===BAR?'<p role="status"><b>Nothing is saved here.</b> Do not copy or send the picture to anyone, including us. Report what you saw to the <a href="https://report.cybertip.org/">CyberTipline</a>, or call <a href="tel:18008435678">1-800-843-5678</a>, day or night.</p><p>Outside the US, <a href="https://inhope.org/EN">find your country’s hotline</a>.</p>':`<label for="note">In your own words</label><textarea id="note" rows="3" autocomplete="on" placeholder="Who, where and when">${esc(q.note)}</textarea>${btn('keep','Keep It')}`}</div>`:btn('add','Write a Record',1)}</section>`;
+const files=`<ul class="files"><li><b>Your Record spreadsheet</b><span class="sub">The same rows you see above</span></li><li><b>Read Me First, a PDF</b><span class="sub">A plain copy to print, with what the app logged and what you added kept apart</span></li><li><b>Fingerprints</b><span class="sub">So anyone can check that nothing changed</span></li></ul>`;
+const tools=()=>`<div class="pair"><div class="set"><div><b id="swl">Keep an app log</b><span class="sub">${q.on?'On. Rows clear after 30 days.':'Off. New events are not logged.'}</span></div><button class="sw" role="switch" aria-checked="${!!q.on}" aria-labelledby="swl" data-do="on"><i></i></button></div>
+<div class="set"><div><b>Erase everything</b><span class="sub">${q.erased?'Erased. We cannot get it back.':q.ask?'Erase it all? We cannot get it back.':'The whole record, right away.'}</span></div>${q.erased?'':`<button class="lk" data-do="${q.ask?'erase':'ask'}">${q.ask?'Yes, Erase':'Erase'}</button>`}</div></div>
+<div class="pair">${kid()?'':write()}<section><h2 class="s">Export</h2><p>Nothing leaves your device until you send it.</p>${q.out?`<div class="res">${q.sent?'<p role="status"><b>The Share menu opens here.</b> You choose who gets it.</p>':`${files}<p>Look for other people’s private details before you share.</p><div class="two-up">${btn('sent','Choose Who Gets It')}${btn('out','Cancel',1)}</div>`}</div>`:btn('out','Export My Record')}</section></div>`;
+const record=()=>`${top('See Your Record',inside?(kid()?'For grown-ups. This app logs only problems.':'What this app knows, in plain sight.'):'The proof you can bring along.','<button data-do="leave">Back</button>')}<main class="in">
+${inside?'':`<section class="res" style="margin:0"><p><b>This is a sample.</b> A website cannot see inside an app. Your real record will open in the app, on your own device. It is coming next, and BurrowLore gets it first.</p></section>`}
+<section class="say"><p>Our apps are not made to hurt, scare or trick anyone.</p><p>${inside?'This app keeps a small record of what it does, and the record stays on your device. <button class="lk" data-do="jump">See everything it has logged.</button>':'With this screen, an app keeps a small record of what it does, and the record stays on your device. <button class="lk" data-do="jump">See what one looks like.</button>'}</p><p>You never have to use it or share it. If something happens, a clear record can help the people who look into it.</p></section>
+${sheet()}${inside?tools():`<section><h2 class="s">In the App, It Is Your Choice</h2><ul style="margin:0;padding-left:20px"><li>Turn the app log off, or erase everything.</li>${kid()?'':'<li>Write down what happened, in your own words.</li>'}<li>Export a spreadsheet and a page to print, and choose who gets them.</li><li>Words you type, pictures, sound, location, contacts and names stay out of the app log.</li></ul></section>`}
+<section><div class="hd"><h2>What Helps Investigators</h2><button class="lk" data-do="lall">Expand All</button><button class="lk" data-do="lnone">Collapse All</button></div><div class="rows" style="margin-top:8px">${LEARN.map(x=>`<details class="row" data-learn="${x[0]}"${q.learn.includes(x[0])?' open':''}><summary><img src="img/${x[0]}.webp" alt="" width="48" height="48"><span><b>${x[1]}</b><small>${x[2]}</small></span></summary><div class="body"><p>${x[3]}</p></div></details>`).join('')}</div></section>
+<section class="honor"><h2 class="s">In Honor of Missing and Exploited Children</h2><p>Then, now and always. If you know something, tell someone who can act on it.</p><ul><li><b>In danger right now:</b> call 911 in the US, or your local emergency number.</li><li><b>Saw a missing child?</b> Call 1-800-843-5678, the <a href="https://www.missingkids.org/gethelp">National Center for Missing &amp; Exploited Children</a>.</li><li><b>Know about a crime?</b> Tell <a href="https://www.crimestoppersusa.org/">Crime Stoppers USA</a> without giving your name, or see <a href="https://csiworld.org">Crime Stoppers International</a>.</li></ul><p>These organizations are independent. They are not connected to us.</p></section></main>`;
+const newSum=()=>{sum=[12+Math.floor(Math.random()*8),3+Math.floor(Math.random()*7)]};
+async function draw(f){const rec=view==='record'&&!(kid()&&gate<2);if(rec){const a=await codes(rowsOf(q.tab,q.swap)),b=await codes(rowsOf(q.tab,0));now=a;orig=b}
+ const g=$('.grid'),x=g?.scrollLeft||0,y=g?.scrollTop||0;document.body.className=kid()?'kids':'';$('#page').innerHTML=kid()&&gate<2?child():rec?record():full();
+ if($('.grid')){$('.grid').scrollLeft=x;$('.grid').scrollTop=y}if(f)$(f)?.focus({preventScroll:true})}
+function show(v,f){view=v;draw(f).then(()=>scrollTo(0,0))}
+addEventListener('popstate',e=>{if(e.state||view)show(e.state?.v||'')});
+function start(){const h=location.hash.slice(1).toLowerCase();app=APPS[h]?h:'brunchlore';open=[];view='';q=NEW();fate=gate=bad=0;draw()}
+addEventListener('hashchange',start);
+document.addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;
+ if(d.place){place=d.place;draw(`[data-place=${d.place}]`)}
+ else if(d.tab){q.tab=d.tab;q.chk=0;draw(`[data-tab=${d.tab}]`)}
+ else if(d.do==='see'){try{history.pushState({v:'record'},'')}catch{}show('record','[data-do=leave]')}
+ else if(d.do==='leave'){try{history.replaceState(null,'')}catch{}show('','[data-do=see]')}
+ else if(d.do==='jump'){const t=$('#book');t.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});t.focus({preventScroll:true})}
+ else if(view==='record'&&d.do)press(d.do);
+ else if(d.do){if(d.do==='all'){open=ITEMS.map(x=>x.id);fate=1}if(d.do==='none'){open=[];fate=0}if(d.do==='back')gate=bad=0;if(d.do==='gate'){gate=1;newSum();draw('#gate');return}draw(`[data-do=${d.do}]`)}});
+function press(k){let to=k;
+ if(k==='lall')q.learn=LEARN.map(x=>x[0]);else if(k==='lnone')q.learn=[];else if(k==='chk')q.chk=1;else if(k==='swap'){q.swap=q.swap?0:1;q.chk=1}
+ else if(k==='out'){q.out=q.out?0:1;q.sent=0}else if(k==='ask'){q.ask=1;to='erase'}else if(k==='erase'){Object.assign(q,{erased:1,ask:0,chk:0,swap:0,kept:[],out:0,sent:0});to='on'}
+ else if(k==='copy'){const say=m=>{q.copy=m;draw('[data-do=copy]')};try{navigator.clipboard.writeText(tsv()).then(()=>say('Copied. Paste it into Excel or Numbers.'),()=>say('Copying is blocked here.'))}catch{say('Copying is blocked here.')}return}
+ else if(k==='keep'){const t=q.note.trim();if(!t||q.kind===BAR){$('#note')?.focus();return}q.kept.push([new Date().toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}).replace(/(\d{4}),/,'$1'),q.kind,t]);Object.assign(q,{note:'',add:0,tab:'kept',chk:0});draw('#book').then(()=>$('#book').scrollIntoView({block:'center'}));return}
+ else q[k]=q[k]?0:1;draw(`[data-do=${to}]`)}
+document.addEventListener('input',e=>{if(e.target.id==='note')q.note=e.target.value});
+document.addEventListener('change',e=>{if(e.target.id==='kind'){q.kind=e.target.value;if(q.kind===BAR)q.note='';draw('#kind')}});
+document.addEventListener('submit',e=>{e.preventDefault();if(Number($('#gate').value.trim())===sum[0]*sum[1]){gate=2;bad=0;draw()}else{bad=1;newSum();draw('#gate')}});
+document.addEventListener('toggle',e=>{const d=e.target.dataset||{},r=d.row;if(d.learn)q.learn=e.target.open?[...new Set([...q.learn,d.learn])]:q.learn.filter(x=>x!==d.learn);if(!r)return;if(r==='fate')fate=e.target.open?1:0;else open=e.target.open?[...new Set([...open,r])]:open.filter(x=>x!==r)},true);
+start();
+}
+</script></body></html>
