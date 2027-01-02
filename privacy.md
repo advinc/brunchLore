@@ -9,7 +9,7 @@ description: "BrunchLore privacy policy: the site does not use cookies, analytic
 
 # Privacy policy
 
-*Last updated January 1, 2027*
+*Last updated January 2, 2027*
 
 This one policy covers the BrunchLore website and every app published under BrunchLore. Each app has its own section, so you can go straight to the one you use.
 
@@ -19,7 +19,7 @@ This one policy covers the BrunchLore website and every app published under Brun
 
 BrunchLore and its apps do not collect anything about you. They do not need an account, show ads, use analytics or track you, and we never sell data. What you put into an app stays on your device, and deleting the app deletes it.
 
-Some optional features use other services, such as Apple Weather, Apple Maps or Game Center, and each app's section below says which ones. BodyLore also has a workout for two, where your name and progress go straight to the phone you pair with. It is explained in the [BodyLore section](#bodylore-pair). Buying BleepLore Plus in Chrome means giving the payment service your email address, as the [BleepLore section](#bleeplore) explains. Buying BlotLore Plus in Chrome, Canva or Adobe Express means giving Stripe your email address and payment details, as the [BlotLore section](#blotlore) explains. Buying a [creator plan](#creator-plans), [Plus on the web](#web-plans) or [Plus in Figma, Canva or Adobe Express](#design-plus) works the same way.
+Some optional features use other services, such as Apple Weather, Apple Maps or Game Center, and each app's section below says which ones. BodyLore also has a workout for two, where your guide, whether you have Plus, and your workout progress go straight to the phone you pair with after you both say yes. Names you type stay on your phone. It is explained in the [BodyLore section](#bodylore-pair). Buying BleepLore Plus in Chrome means giving the payment service your email address, as the [BleepLore section](#bleeplore) explains. Buying BlotLore Plus in Chrome, Canva or Adobe Express means giving Stripe your email address and payment details, as the [BlotLore section](#blotlore) explains. Buying a [creator plan](#creator-plans), [Plus on the web](#web-plans) or [Plus in Figma, Canva or Adobe Express](#design-plus) works the same way.
 
 ## Apple Watch {#watch}
 
@@ -239,7 +239,7 @@ BurrowLore is a read-together game of letters, numbers, shapes and guess-first e
 
 ### What stays on your device
 
-Your guide, your answers about old injuries and past training, your finished Trials, your statue, your Book, your night log, your step goal, and anything you put in the Body Log, such as weight, height, birth year, food and calories, are saved only in the app on your iPhone or iPad. The BodyLore widget shows your next Trial and, if you train with someone, their name and progress. BodyLore does not have a server, and does not send anything to us. The app goes online only to check, at most every 6 hours, for an updated Lore Library in a public file at brunchlore.com/bodylore/data/ (nothing about you is sent), for the links you tap, and for the App Store, if you look at or buy a subscription. If you are signed in to Game Center, your Trial totals, streak, best coach reps and achievements also go to Apple Game Center, as [explained below](#bodylore-game-center).
+Your guide, your answers about old injuries and past training, your finished Trials, your statue, your Book, your night log, your step goal, and anything you put in the Body Log, such as weight, height, birth year, food and calories, are saved only in the app on your iPhone or iPad. The BodyLore widget shows your next Trial and, if you train with someone, what you call them and their progress. BodyLore does not have a server, and does not send anything to us. The app goes online only to check, at most every 6 hours, for an updated Lore Library in a public file at brunchlore.com/bodylore/data/ (nothing about you is sent), for the links you tap, and for the App Store, if you look at or buy a subscription. If you are signed in to Game Center, your Trial totals, streak, best coach reps and achievements also go to Apple Game Center, as [explained below](#bodylore-game-center).
 
 ### Apple Health
 
@@ -255,7 +255,7 @@ You can type to the coach or talk. The microphone is used only while its button 
 
 ### Training with someone {#bodylore-pair}
 
-Eros & Psyche is optional. When you look for a partner, your iPhone shows your chosen name and guide to other iPhones nearby that are looking in BodyLore at the same time. After you both agree, the two phones send each other your name, your guide, your workout progress, playful messages, workout dates, and whether you have BodyLore Plus. This goes straight from phone to phone, encrypted, and does not pass through us. Distance between the phones is measured only to pair them. Health data and the Body Log are never shared. You can tap Disconnect or Forget at any time.
+Eros & Psyche is optional. It is made for couples, 18 and older, and the app leaves it out if the birth year you enter shows that you are not an adult. When you look for a partner, your iPhone announces only a new random label. Other iPhones nearby that are looking in BodyLore at the same time see "Someone nearby" and three matching pictures. What you call your partner stays on your phone and is never sent. The first time you pair, nothing else is shared until you both say yes. After that, the two phones send each other your guide, your workout progress, ready-made playful messages, workout dates, and whether you have BodyLore Plus. They also share a random pairing code, so the two phones can recognize each other next time. When you both have the page open again, one tap on either phone reconnects you after that code is checked. This goes straight from phone to phone, encrypted, and does not pass through us. Health data and the Body Log are never shared. You can tap Disconnect at any time. Stop and forget erases the saved pairing, the workout date and its reminder.
 
 ### Game Center (optional) {#bodylore-game-center}
 
