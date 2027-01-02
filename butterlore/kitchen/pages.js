@@ -170,9 +170,69 @@
   const CRAVE = [['🌮', 'Tacos'], ['🍜', 'Ramen'], ['🥞', 'Brunch'], ['🍣', 'Sushi'], ['🍕', 'Pizza'], ['🍔', 'Burgers'], ['🥗', 'Vegan'], ['🥖', 'Bakery'], ['☕️', 'Coffee'], ['🍷', 'Wine bar'], ['🕯️', 'Fine dining'], ['🍦', 'Ice cream']];
   let place = '';
   const reviews = () => { const q = enc(place.trim()); return [['Google reviews', 'https://www.google.com/maps/search/?api=1&query=', '⭐️'], ['Yelp', 'https://www.yelp.com/search?find_desc=', '💬'], ['Tripadvisor', 'https://www.tripadvisor.com/Search?q=', '✈️'], ['OpenTable', 'https://www.opentable.com/s?term=', '📅'], ['Resy', 'https://resy.com/?query=', '🗓️'], ['Michelin Guide', 'https://guide.michelin.com/us/en/search?q=', '🌟'], ['Better Business Bureau', 'https://www.bbb.org/search?find_text=', '🏛️']].map((r) => link(r[1] + q, r[2], r[0], r[0] === 'OpenTable' ? 'Book and review' : r[0] === 'Better Business Bureau' ? 'Billing or service complaints' : '', C.plum)); };
+  const INSP = [
+    { id: 'nyc', area: 'New York City', agency: 'NYC Department of Health and Mental Hygiene', agencyURL: 'https://www.nyc.gov/site/doh/business/food-operators/letter-grading-for-restaurants.page', datasetURL: 'https://data.cityofnewyork.us/Health/DOHMH-New-York-City-Restaurant-Inspection-Results/43nn-pn8j', endpoint: 'https://data.cityofnewyork.us/resource/43nn-pn8j.json', nameField: 'dba', zipField: 'zipcode', dateField: 'inspection_date', resultFields: ['grade', 'score'], violationField: 'violation_description' },
+    { id: 'chi', area: 'Chicago', agency: 'Chicago Department of Public Health', agencyURL: 'https://www.chicago.gov/city/en/depts/cdph/provdrs/food_safety/svcs/restaurant_food_inspection.html', datasetURL: 'https://data.cityofchicago.org/Health-Human-Services/Food-Inspections/4ijn-s7e5', endpoint: 'https://data.cityofchicago.org/resource/4ijn-s7e5.json', nameField: 'dba_name', zipField: 'zip', dateField: 'inspection_date', resultFields: ['results'], violationField: 'violations' },
+    { id: 'atx', area: 'Austin', agency: 'Austin Public Health', agencyURL: 'https://austintexas.gov/service/restaurant-inspection-scores', datasetURL: 'https://data.austintexas.gov/Health-and-Community-Services/Food-Establishment-Inspection-Scores/ecmv-9xxi', endpoint: 'https://data.austintexas.gov/resource/ecmv-9xxi.json', nameField: 'restaurant_name', zipField: 'zip_code', dateField: 'inspection_date', resultFields: ['score'], violationField: '' }
+  ];
+  const NACCHO = 'https://www.naccho.org/membership/lhd-directory';
+  let inspCity = 'nyc', inspName = '', inspZip = '';
+  const inspProvider = (id) => INSP.find((p) => p.id === id) || null;
+  function inspDate(s) {
+    if (!s || typeof s !== 'string') return null;
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s.trim());
+    if (!m) return null;
+    const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  async function fetchInspections(p, name, zip) {
+    const cleaned = String(name || '').trim().toUpperCase().replace(/'/g, "''").replace(/%/g, '');
+    if (!cleaned) return [];
+    let where = `upper(${p.nameField}) like '%${cleaned}%'`;
+    const z = String(zip || '').replace(/\D/g, '').slice(0, 5);
+    if (z) where += ` AND ${p.zipField} = '${z}'`;
+    const u = new URL(p.endpoint);
+    u.searchParams.set('$where', where);
+    u.searchParams.set('$order', `${p.dateField} DESC`);
+    u.searchParams.set('$limit', '300');
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    const t = ctrl ? setTimeout(() => ctrl.abort(), 12000) : 0;
+    try {
+      const res = await fetch(u.toString(), ctrl ? { signal: ctrl.signal } : undefined);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const rows = await res.json();
+      if (!Array.isArray(rows)) throw new Error('Bad data');
+      const cutoff = new Date(); cutoff.setFullYear(cutoff.getFullYear() - 3);
+      const byDate = new Map();
+      for (const row of rows) {
+        if (!row || typeof row !== 'object') continue;
+        const d = inspDate(row[p.dateField]);
+        if (!d || d < cutoff) continue;
+        const k = d.toISOString().slice(0, 10);
+        const result = p.resultFields.map((f) => {
+          const v = row[f]; if (v == null) return '';
+          const s = String(v).trim(); if (!s || s === 'N/A') return '';
+          return f.includes('score') ? 'Score ' + s : s;
+        }).filter(Boolean).join(' · ');
+        const v = byDate.get(k) || { date: d, place: String(row[p.nameField] || '').trim(), result, violations: [] };
+        if (!v.result && result) v.result = result;
+        if (p.violationField && typeof row[p.violationField] === 'string' && row[p.violationField].trim()) {
+          for (const piece of row[p.violationField].split(' | ')) {
+            const clean = piece.trim();
+            if (clean && !v.violations.includes(clean)) v.violations.push(clean);
+          }
+        }
+        byDate.set(k, v);
+      }
+      return [...byDate.values()].sort((a, b) => b.date - a.date);
+    } finally { if (t) clearTimeout(t); }
+  }
+  K.fetchInspections = fetchInspections;
+  K.INSP = INSP;
   routes.dine = () => dinePage('dine', `<form class="line" data-form="dine"><input name="q" required aria-label="What are you hungry for?" placeholder="Tacos, ramen, brunch…" autocomplete="off" enterkeyhint="search">${mic()}<button class="btn" style="--c:${C.tomato}">Find</button></form>
     <div class="chips swipe">${CRAVE.map((c) => `<a class="chip" style="--c:${C.tomato}" target="_blank" rel="noopener" href="${esc(mapLink(c[1] + ' near me'))}">${c[0]} ${c[1]}</a>`).join('')}</div><p class="small">These open a map search on your device. ButterLore does not see your location.</p>
     ${card('Check a place before you go', '💬', C.plum, `<div class="line" style="margin-bottom:12px"><input id="placeq" value="${esc(place)}" aria-label="Restaurant and city" placeholder="Restaurant and city" autocomplete="off">${mic()}</div><div id="reviews" class="rows two">${reviews().join('')}</div>`)}
+    ${card('Restaurant inspections', '🏛️', C.sky, `<form id="inspForm" class="stack tight"><div class="line" style="align-items:flex-end;flex-wrap:wrap"><label class="field" style="flex:1 1 150px">City<select id="inspCity" name="city">${INSP.map((p) => `<option value="${p.id}"${p.id === inspCity ? ' selected' : ''}>${esc(p.area)}</option>`).join('')}<option value="other"${inspCity === 'other' ? ' selected' : ''}>Other city</option></select></label><label class="field" style="flex:2 1 180px">Restaurant name<input id="inspName" name="name" value="${esc(inspName)}" placeholder="Restaurant name" autocomplete="off"></label><label class="field" style="flex:0 1 110px">ZIP (optional)<input id="inspZip" name="zip" value="${esc(inspZip)}" inputmode="numeric" maxlength="5" placeholder="10001" autocomplete="off"></label><button class="btn" id="inspGo" style="--c:${C.sky}">Check records</button></div><p class="small">Searches that city's official public inspection dataset straight from your browser. Only the restaurant name and optional ZIP code are sent to that city's open-data site.</p></form><div id="inspOut" aria-live="polite" style="margin-top:10px"></div>`)}
     ${card('Tip calculator', '💵', C.herb, `<div class="line" style="align-items:flex-end"><label class="field" style="flex:1">Bill before tax<input id="bill" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label><label class="field" style="flex:1">Tip %<input id="pct" type="number" min="0" max="50" value="20" inputmode="numeric"></label><label class="field" style="flex:1">People<input id="people" type="number" min="1" value="1" inputmode="numeric"></label></div><p id="tipOut" style="font:900 1.25rem/1.4 var(--round)" role="status"></p><table>${window.BL_TIPS.map((t) => `<tr><td>${esc(t[0])}</td><td>${esc(t[1])}</td></tr>`).join('')}</table><p class="small">Source: ${out('https://emilypost.com/advice/general-tipping-guide', 'Emily Post Institute tipping guide')}. Check the bill first: some restaurants already add a service charge.</p>`)}
     ${link('#report', '📣', 'Something went wrong?', 'How to say it, and who to call about food safety', C.tomato)}`);
   forms.dine = (f) => { window.open(mapLink(f.elements.q.value.trim() + ' near me'), '_blank', 'noopener'); };
@@ -180,6 +240,40 @@
     $('#placeq').addEventListener('input', (e) => { place = e.target.value; $('#reviews').innerHTML = reviews().join(''); });
     const calc = () => { const b = +$('#bill').value, p = +$('#pct').value, n = Math.max(1, parseInt($('#people').value, 10) || 1), t = b * p / 100; $('#tipOut').textContent = b > 0 ? 'Tip $' + t.toFixed(2) + ' · Total $' + (b + t).toFixed(2) + (n > 1 ? ' · Each $' + ((b + t) / n).toFixed(2) : '') : ''; };
     ['#bill', '#pct', '#people'].forEach((s) => $(s).addEventListener('input', calc));
+    const iCity = $('#inspCity'), iName = $('#inspName'), iZip = $('#inspZip'), iGo = $('#inspGo'), iOut = $('#inspOut'), iForm = $('#inspForm');
+    const syncCity = () => {
+      inspCity = iCity.value;
+      const other = inspCity === 'other';
+      iName.disabled = iZip.disabled = iGo.disabled = other;
+      if (other) {
+        iOut.innerHTML = `<p>For cities outside New York City, Chicago and Austin, look up your local health department in the official US directory.</p><div class="rows">${link(NACCHO, '🏥', 'Find your local health department', 'NACCHO directory', C.sky)}${link('https://www.foodsafety.gov/report/problem/', '📋', 'Food safety contacts', 'FoodSafety.gov', C.sky)}</div>`;
+      } else {
+        const p = inspProvider(inspCity);
+        iOut.innerHTML = `<p class="small">Source: ${out(p.agencyURL, esc(p.agency))} · ${out(p.datasetURL, 'Public dataset')}</p>`;
+      }
+    };
+    iCity.addEventListener('change', syncCity);
+    syncCity();
+    iForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const p = inspProvider(iCity.value);
+      if (!p) { syncCity(); return; }
+      inspName = iName.value.trim(); inspZip = iZip.value.replace(/\D/g, '').slice(0, 5);
+      if (!inspName) { iOut.innerHTML = '<p class="small">Type a restaurant name to check its inspection records.</p>'; iName.focus(); return; }
+      iOut.innerHTML = `<p class="small">Checking ${esc(p.area)} inspection records…</p>`;
+      try {
+        const visits = await fetchInspections(p, inspName, inspZip);
+        const src = `<p class="small" style="margin-top:8px">Source: ${out(p.agencyURL, esc(p.agency))} · ${out(p.datasetURL, 'Public dataset')}</p>`;
+        if (!visits.length) {
+          iOut.innerHTML = `<p>Nothing matched "${esc(inspName)}" in ${esc(p.area)} records from the last three years. Try a shorter name, remove the ZIP code, or check the city's official page directly.</p>${src}`;
+          return;
+        }
+        const fmt = (d) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+        iOut.innerHTML = visits.slice(0, 15).map((v) => `<div style="border-top:1px solid var(--line,rgba(0,0,0,.12));padding:8px 0"><p style="margin:0"><b>${esc(fmt(v.date))}</b>${v.place ? ' · ' + esc(v.place) : ''}${v.result ? ' · <span>' + esc(v.result) + '</span>' : ''}</p>${v.violations.length ? `<ul class="dots" style="margin:6px 0 0">${v.violations.slice(0, 8).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="small" style="margin:4px 0 0">Violation text was not listed on this record. Check the official dataset for full notes.</p>'}</div>`).join('') + src;
+      } catch (err) {
+        iOut.innerHTML = `<p>The city's inspection records could not be reached right now.</p><p class="small">You can check directly at ${out(p.agencyURL, esc(p.agency))}.</p>`;
+      }
+    });
   };
   const starText = (n) => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(n);
   routes.ratings = () => dinePage('ratings', S.ratings.length ? rows(S.ratings.map((r, i) => `<button class="rowcard squish" data-act="rate" data-i="${i}" style="--c:${C.butterDeep}"><span class="fi" aria-hidden="true">🍽️</span><span class="mid"><b>${esc(r.name)}</b><i style="font-style:normal" aria-label="${plural(r.stars, 'star')}">${starText(r.stars)}</i><small>${esc(r.note || new Date(r.at).toLocaleDateString())}</small></span><span class="go" aria-hidden="true">›</span></button>`)) : `<div class="empty"><span class="em" aria-hidden="true">⭐️</span><h2>Rate your first place</h2><p class="muted">Your ratings stay on this device.</p><button class="btn" data-act="rate">Add a rating</button></div>`, S.ratings.length ? '<button class="btn wide" data-act="rate">+ Add a rating</button>' : '');
@@ -253,9 +347,103 @@
   let installer = null; window.addEventListener('beforeinstallprompt', (e) => { installer = e; });
   acts.install = () => { if (installer) { installer.prompt(); installer = null; } else toast(apple ? 'In Safari, tap the Share button, then "Add to Home Screen."' : 'In your browser menu, choose "Add to Home screen" or "Install."'); };
 
-  K.myRecipes = () => `<p class="pills" style="margin-bottom:10px"><button class="btn" style="--c:${C.berry}" data-act="addrecipe">+ Write a recipe</button>${S.mine.length ? `<button class="btn soft" style="--c:${C.berry}" data-act="exportmine">Export as text</button>` : ''}</p>` + S.mine.map((r, i) => card(r.name, '📝', C.berry, `${r.ings ? `<ul class="dots">${r.ings.split('\n').filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<p style="white-space:pre-line">${esc(r.steps)}</p><button class="btn soft" style="--c:${C.tomato}" data-act="delmine" data-i="${i}">Delete</button>`)).join('<div style="height:10px"></div>');
-  acts.addrecipe = () => sheet('Write a recipe', `<form data-form="mine"><label class="field" for="mname">Dish name</label><div class="line"><input id="mname" name="name" required maxlength="80" autocomplete="off">${mic()}</div><label class="field" for="mings">Ingredients, one per line</label><div class="line field" style="margin:0"><textarea id="mings" name="ings" rows="4"></textarea>${mic()}</div><label class="field" for="msteps">Steps and notes</label><div class="line field" style="margin:0"><textarea id="msteps" name="steps" rows="5"></textarea>${mic()}</div><p style="margin-top:18px"><button class="btn wide" style="--c:${C.berry}">Save recipe</button></p></form>`);
-  forms.mine = (f) => { if (!K.plus.fits(S.mine.length, K.FREE.mine, `You can keep ${K.FREE.mine} recipes of your own free, and they all stay. Write as many as you like with Plus.`)) return; S.mine.unshift({ name: f.elements.name.value.trim(), ings: f.elements.ings.value.trim(), steps: f.elements.steps.value.trim(), at: Date.now() }); save('mine', S.mine); closeSheet(); keepFolds(() => draw(true)); toast('Saved in My recipes'); };
+  function decodeEnt(s) {
+    return String(s || '').replace(/&amp;/g, '&').replace(/&#39;|&#x27;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
+  }
+  function isoMinutes(iso) {
+    if (!iso || typeof iso !== 'string' || iso[0] !== 'P') return 0;
+    let total = 0, num = '';
+    for (const ch of iso) {
+      if (ch >= '0' && ch <= '9') num += ch;
+      else {
+        const n = parseInt(num, 10) || 0;
+        if (ch === 'H') total += n * 60; else if (ch === 'M') total += n; else if (ch === 'D') total += n * 1440;
+        num = '';
+      }
+    }
+    return total;
+  }
+  function findLDRecipe(node) {
+    if (!node) return null;
+    if (Array.isArray(node)) { for (const x of node) { const r = findLDRecipe(x); if (r) return r; } return null; }
+    if (typeof node === 'object') {
+      const t = node['@type'];
+      if (t === 'Recipe' || (Array.isArray(t) && t.includes('Recipe'))) return node;
+      if (node['@graph']) return findLDRecipe(node['@graph']);
+    }
+    return null;
+  }
+  function parsePastedRecipe(raw) {
+    const text = String(raw || '').trim();
+    if (!text) return null;
+    const blocks = [];
+    const re = /<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi;
+    let m; while ((m = re.exec(text)) !== null) blocks.push(m[1]);
+    if (!blocks.length && /^[\[{]/.test(text)) blocks.push(text);
+    for (const b of blocks) {
+      try {
+        const json = JSON.parse(b.trim());
+        const r = findLDRecipe(json);
+        if (!r) continue;
+        const steps = [];
+        const collect = (any) => {
+          if (typeof any === 'string') { const s = decodeEnt(any); if (s) steps.push(s); }
+          else if (Array.isArray(any)) any.forEach(collect);
+          else if (any && typeof any === 'object') {
+            if (typeof any.text === 'string') { const s = decodeEnt(any.text); if (s) steps.push(s); }
+            if (any.itemListElement) collect(any.itemListElement);
+          }
+        };
+        collect(r.recipeInstructions);
+        const ings = Array.isArray(r.recipeIngredient) ? r.recipeIngredient.map(decodeEnt).filter(Boolean) : [];
+        const mins = isoMinutes(r.totalTime) || isoMinutes(r.cookTime) || 0;
+        let serv = 0;
+        const y = Array.isArray(r.recipeYield) ? r.recipeYield[0] : r.recipeYield;
+        if (typeof y === 'number') serv = y;
+        else if (typeof y === 'string') { const d = y.replace(/\D/g, '').slice(0, 2); if (d) serv = parseInt(d, 10) || 0; }
+        const src = typeof r.url === 'string' && /^https?:\/\//i.test(r.url) ? r.url : '';
+        return { name: decodeEnt(r.name || 'Imported recipe'), ings: ings.join('\n'), steps: steps.join('\n\n'), source: src, minutes: mins, servings: serv, kind: 'json-ld' };
+      } catch (e) {}
+    }
+    const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    if (!lines.length) return null;
+    let source = '';
+    const keep = [];
+    for (const l of lines) {
+      if (!source && /^https?:\/\/\S+$/i.test(l)) { source = l; continue; }
+      keep.push(l);
+    }
+    if (!keep.length) return { name: '', ings: '', steps: '', source, minutes: 0, servings: 0, kind: 'url-only' };
+    const name = keep.shift().replace(/^#+\s*/, '').slice(0, 80);
+    let mode = 'auto';
+    const ings = [], steps = [];
+    for (const l of keep) {
+      if (/^(ingredients|what you need)\s*:?$/i.test(l)) { mode = 'ings'; continue; }
+      if (/^(directions|instructions|steps|method|preparation|how to make it)\s*:?$/i.test(l)) { mode = 'steps'; continue; }
+      const clean = l.replace(/^[-*•]\s+/, '');
+      if (mode === 'ings') ings.push(clean);
+      else if (mode === 'steps') steps.push(clean.replace(/^\d+[.)]\s+/, ''));
+      else if (/^(\d+[\s\/.-]|\u00BC|\u00BD|\u00BE|\d+\s*(cups?|tbsp|tsp|oz|lb|g|kg|ml|cloves?|pinch|slices?|cans?)\b|[-*•])/i.test(l) && l.length < 90) ings.push(clean);
+      else steps.push(clean.replace(/^\d+[.)]\s+/, ''));
+    }
+    return { name, ings: ings.join('\n'), steps: steps.join('\n\n'), source, minutes: 0, servings: 0, kind: 'text' };
+  }
+  K.parsePastedRecipe = parsePastedRecipe;
+  const mineForm = (d = {}) => `<form data-form="mine">${d.note ? `<p class="small">${esc(d.note)}</p>` : ''}<label class="field" for="mname">Dish name</label><div class="line"><input id="mname" name="name" required maxlength="80" autocomplete="off" value="${esc(d.name || '')}">${mic()}</div><label class="field" for="mings">Ingredients, one per line</label><div class="line field" style="margin:0"><textarea id="mings" name="ings" rows="4">${esc(d.ings || '')}</textarea>${mic()}</div><label class="field" for="msteps">Steps and notes</label><div class="line field" style="margin:0"><textarea id="msteps" name="steps" rows="5">${esc(d.steps || '')}</textarea>${mic()}</div><label class="field" for="msrc">Source link (optional)</label><div class="line"><input id="msrc" name="source" type="url" maxlength="300" placeholder="https://..." autocomplete="off" value="${esc(d.source || '')}"></div><p style="margin-top:18px"><button class="btn wide" style="--c:${C.berry}">Save recipe</button></p></form>`;
+  K.myRecipes = () => `<p class="pills" style="margin-bottom:10px"><button class="btn" style="--c:${C.berry}" data-act="addrecipe">+ Write a recipe</button><button class="btn soft" style="--c:${C.berry}" data-act="pasterecipe">Paste a recipe</button>${S.mine.length ? `<button class="btn soft" style="--c:${C.berry}" data-act="exportmine">Export as text</button>` : ''}</p>` + S.mine.map((r, i) => card(r.name, '📝', C.berry, `${r.ings ? `<ul class="dots">${r.ings.split('\n').filter(Boolean).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<p style="white-space:pre-line">${esc(r.steps)}</p>${r.source && /^https?:\/\//i.test(r.source) ? `<p class="small">Source: ${out(r.source, esc(r.source.replace(/^https?:\/\/(www\.)?/i, '').split('/')[0]))}</p>` : ''}<button class="btn soft" style="--c:${C.tomato}" data-act="delmine" data-i="${i}">Delete</button>`)).join('<div style="height:10px"></div>');
+  acts.addrecipe = () => sheet('Write a recipe', mineForm());
+  acts.pasterecipe = () => sheet('Paste the recipe', `<form data-form="paste"><p class="small">Paste the words of a recipe, or a page's schema.org JSON-LD recipe block. Fetching a web link straight from another site needs a small server.</p><label class="field" for="mpaste">Recipe text</label><textarea id="mpaste" name="raw" rows="8" required placeholder="Dish name&#10;&#10;Ingredients&#10;2 cups flour&#10;1 cup milk&#10;&#10;Steps&#10;Mix and bake for 20 minutes."></textarea><p style="margin-top:14px"><button class="btn wide" style="--c:${C.berry}">Review before saving</button></p></form>`);
+  forms.paste = (f) => {
+    const parsed = parsePastedRecipe(f.elements.raw.value);
+    if (!parsed || parsed.kind === 'url-only') {
+      sheet('Review your recipe', mineForm({ source: parsed && parsed.source || '', note: 'Fetching a link straight from another site needs a small server. Copy the recipe words from the page and paste them, or type them below.' }));
+      return;
+    }
+    const extra = [parsed.minutes ? parsed.minutes + ' min' : '', parsed.servings ? plural(parsed.servings, 'serving') : ''].filter(Boolean).join(' · ');
+    const note = parsed.kind === 'json-ld' ? ('Read from recipe data' + (extra ? ' (' + extra + ')' : '') + '. Check it below and edit anything before saving.') : 'Check the dish name, ingredients and steps below before saving.';
+    sheet('Review your recipe', mineForm({ ...parsed, note }));
+  };
+  forms.mine = (f) => { if (!K.plus.fits(S.mine.length, K.FREE.mine, `You can keep ${K.FREE.mine} recipes of your own free, and they all stay. Write as many as you like with Plus.`)) return; const src = (f.elements.source && f.elements.source.value || '').trim(); S.mine.unshift({ name: f.elements.name.value.trim(), ings: f.elements.ings.value.trim(), steps: f.elements.steps.value.trim(), source: /^https?:\/\//i.test(src) ? src : '', at: Date.now() }); save('mine', S.mine); closeSheet(); keepFolds(() => draw(true)); toast('Saved in My recipes'); };
   acts.delmine = (el) => { const r = S.mine[+el.dataset.i]; sheet('Delete this recipe?', `<p>${esc(r.name)} will be gone from this device.</p><p class="pills"><button class="btn" style="--c:${C.tomato}" data-act="delmine2" data-i="${el.dataset.i}">Delete</button><button class="btn soft" data-act="close">Keep it</button></p>`); };
   acts.delmine2 = (el) => { S.mine.splice(+el.dataset.i, 1); save('mine', S.mine); closeSheet(); keepFolds(() => draw(true)); };
   acts.exportmine = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([S.mine.map((r) => r.name.toUpperCase() + '\n\nIngredients:\n' + r.ings + '\n\nSteps:\n' + r.steps).join('\n\n----------\n\n')], { type: 'text/plain' })); a.download = 'my-butterlore-recipes.txt'; a.click(); };
