@@ -56,7 +56,9 @@ views: true
   var ids = (params.get("q") || "").split(".").filter(Boolean).slice(0, 20);
   var theirScore = parseInt(params.get("s"), 10);
   var theirRight = parseInt(params.get("c"), 10);
-  var theirName = (params.get("n") || "").trim().slice(0, 24);
+  // Only ready-made names are shown, never words typed into a link. Same list as the app.
+  var NAMES = ["Bagel", "Biscuit", "Blueberry", "Croissant", "Honey", "Maple", "Marmalade", "Muffin", "Pancake", "Peach", "Strawberry", "Waffle"];
+  var theirName = NAMES.indexOf(params.get("n")) > -1 ? params.get("n") : "";
   var appURL = "https://apps.apple.com/us/app/brunchlore/id6847823691";
   // Same as the iPhone app: the daily round and friends' challenges are free, and Bottomless Trivia is the paid part.
   var plus = window.LorePlus && LorePlus.live ? LorePlus.app("brunchlore") : null, bank = null, bottomless = false, filter = { cat: "", era: "", region: "" };
