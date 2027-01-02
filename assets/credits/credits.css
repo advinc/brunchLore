@@ -22,3 +22,4 @@
 @media (min-width: 760px) { .cr-in ul { columns: 2; column-gap: 28px; } .cr-in li { break-inside: avoid; } }
 @media (prefers-contrast: more) { .cr-row b { background: #000; padding-top: 8px; } .cr-row a, .cr-app { border: 2px solid currentColor; } }
 @media print { .cr-row, .cr-all { display: none; } .cr-in { max-height: none; } }
+.cr-in .cr-thanks { margin: 12px 0 0; }

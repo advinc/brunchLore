@@ -6,10 +6,10 @@ description: "Every free photo, painting, recording and data set in BrunchLore a
 ---
 {%- comment -%} The lists come from _data/credits.json, made by hosting/credits.py. To add something, see the note at the top of that file. {%- endcomment -%}
 {%- assign C = site.data.credits -%}
-<link rel="stylesheet" href="{{ '/assets/credits/credits.css' | relative_url }}?v=1">
+<link rel="stylesheet" href="{{ '/assets/credits/credits.css' | relative_url }}?v=2">
 <section class="page cr">
   <h1>Free Photos and Music We Use</h1>
-  <p>Generous people share their work for anyone to use. This is our thank-you list: {{ C.total.photos | divided_by: 1000 }},{{ C.total.photos | modulo: 1000 | prepend: "000" | slice: -3, 3 }} photos and paintings, {{ C.total.music }} recordings and instruments, and {{ C.total.data }} data sets and tools. It grows with every app, and each name links to the original. Special thanks to Wikimedia Commons, where most of it lives, and to Flickr, iNaturalist, Musopen and the museums that open their collections.</p>
+  <p>Generous people share their work for anyone to use. This is our thank-you list: {{ C.total.photos | divided_by: 1000 }},{{ C.total.photos | modulo: 1000 | prepend: "000" | slice: -3, 3 }} photos and paintings, {{ C.total.music }} recordings and instruments, and {{ C.total.data }} data sets and tools. It grows with every app, and each name links to the original. Special thanks to Wikimedia Commons, where most of it lives, and to Flickr, iNaturalist, Musopen and the museums that open their collections. The apps will show these credits too, in an upcoming update.</p>
 
   <nav class="cr-row" aria-label="Jump to an app">{% for a in C.apps %}
     <a href="#{{ a.id }}"><img src="{{ '/assets/credits/' | append: a.id | append: '.webp' | relative_url }}" alt="" width="160" height="107"{% if forloop.index > 4 %} loading="lazy"{% endif %}><b>{{ a.name }}</b></a>{% endfor %}
@@ -19,10 +19,11 @@ description: "Every free photo, painting, recording and data set in BrunchLore a
   <div id="cr-lists">{% for a in C.apps %}{% assign np = a.photos | size %}{% assign nm = a.music | size %}{% assign nd = a.data | size %}
   <details class="cr-app" id="{{ a.id }}">
     <summary><img src="{{ '/assets/credits/' | append: a.id | append: '.webp' | relative_url }}" alt="" width="48" height="48" loading="lazy"><span><b>{{ a.name }}</b><small>{% if np > 0 %}{{ np }} picture{% if np != 1 %}s{% endif %}{% if nm > 0 or nd > 0 %}, {% endif %}{% endif %}{% if nm > 0 %}{{ nm }} for music and sound{% if nd > 0 %}, {% endif %}{% endif %}{% if nd > 0 %}{{ nd }} for data and tools{% endif %}</small></span></summary>
-    <div class="cr-in" tabindex="0" role="region" aria-label="{{ a.name }} credits">{% if np > 0 %}
-      <h2>Photos and Paintings</h2><ul>{% for r in a.photos %}<li><a href="{{ r.url | escape }}" rel="noopener">{{ r.title | escape }}</a> <span>{{ r.by | escape }}{% if r.by != "" %}, {% endif %}{{ r.license }}{% if r.from != "" %}, from {{ r.from }}{% endif %}</span></li>{% endfor %}</ul>{% endif %}{% if nm > 0 %}
-      <h2>Music and Sound</h2><ul>{% for r in a.music %}<li><a href="{{ r.url | escape }}" rel="noopener">{{ r.title | escape }}</a> <span>{{ r.by | escape }}, {{ r.license }}{% if r.from != "" %}, from {{ r.from }}{% endif %}</span></li>{% endfor %}</ul>{% endif %}{% if nd > 0 %}
-      <h2>Data and Tools</h2><ul>{% for r in a.data %}<li><a href="{{ r.url | escape }}" rel="noopener">{{ r.title | escape }}</a> <span>{{ r.by | escape }}, {{ r.license }}{% if r.from != "" %}, from {{ r.from }}{% endif %}</span></li>{% endfor %}</ul>{% endif %}
+    <div class="cr-in" tabindex="0" role="region" aria-label="{{ a.name }} credits">
+      <p class="cr-thanks">Thank you to everyone here. Tap a name to see their work at its source.</p>{% if np > 0 %}
+      <h2>Photos and Paintings</h2><ul>{% for r in a.photos %}<li><a href="{{ r.url | escape }}" rel="noopener">{{ r.title | escape }}</a> <span>{% if r.maker != "" %}<a href="{{ r.maker | escape }}" rel="noopener">{{ r.by | escape }}</a>{% else %}{{ r.by | escape }}{% endif %}{% if r.by != "" %}, {% endif %}{{ r.license }}{% if r.from != "" %}, from {{ r.from }}{% endif %}</span></li>{% endfor %}</ul>{% endif %}{% if nm > 0 %}
+      <h2>Music and Sound</h2><ul>{% for r in a.music %}<li><a href="{{ r.url | escape }}" rel="noopener">{{ r.title | escape }}</a> <span>{% if r.maker != "" %}<a href="{{ r.maker | escape }}" rel="noopener">{{ r.by | escape }}</a>{% else %}{{ r.by | escape }}{% endif %}, {{ r.license }}{% if r.from != "" %}, from {{ r.from }}{% endif %}</span></li>{% endfor %}</ul>{% endif %}{% if nd > 0 %}
+      <h2>Data and Tools</h2><ul>{% for r in a.data %}<li><a href="{{ r.url | escape }}" rel="noopener">{{ r.title | escape }}</a> <span>{% if r.maker != "" %}<a href="{{ r.maker | escape }}" rel="noopener">{{ r.by | escape }}</a>{% else %}{{ r.by | escape }}{% endif %}, {{ r.license }}{% if r.from != "" %}, from {{ r.from }}{% endif %}</span></li>{% endfor %}</ul>{% endif %}
     </div>
   </details>{% endfor %}
   <details class="cr-app" id="licenses">

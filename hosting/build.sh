@@ -7,4 +7,5 @@ rm -rf .site-out
 python3 hosting/credits.py || echo "::warning::The credits list was not refreshed; the saved one is used."
 JEKYLL_ENV=production jekyll build -q -d .site-out
 python3 hosting/topics.py .site-out
+python3 hosting/thanks.py .site-out || echo "::warning::The thank-you lines were not added."
 python3 hosting/prepare.py .site-out
